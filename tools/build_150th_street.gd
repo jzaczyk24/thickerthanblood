@@ -30,16 +30,21 @@ const INTERACTIVE_PROPS: Array[String] = ["bus_stop"]
 ## Extra reach around a prop's footprint for its Interactable.
 const INTERACT_MARGIN: float = 8.0
 
-## The pizzeria (placeholder storefront until James picks one): the food and
-## drink building at the south-west corner of 150th Street and 14th Avenue.
-## Its door goes in this cell of the building's south wall.
-const PIZZERIA_DOOR_CELL: Vector2i = Vector2i(4, 58)
+## The pizzeria is Freddy's, 12-66 150th Street (James, 2026-12-16). OSM
+## has no 12-66, so it takes the corner building OSM calls 12-68 (way
+## 284640453, cells x 21-26, y 52-58), with its door on the east wall facing
+## 150th Street. The building is repainted with the food palette.
+const PIZZERIA_OSM_ID: int = 284640453
+const PIZZERIA_DOOR_CELL: Vector2i = Vector2i(26, 55)
+const FOOD_PALETTE_ROW: int = 6
+## A new game starts on the sidewalk a few steps north of Freddy's door.
+const NEW_GAME_SPAWN: Vector2 = Vector2(27 * 32 + 16, 51 * 32 + 16)
 const PIZZERIA_LEVEL: String = "res://src/levels/pizzeria/pizzeria.tscn"
 const FOOD_DOOR_ATLAS: Vector2i = Vector2i(3, 6)
 const PIZZERIA_ENCOUNTER: String = "res://data/encounters/pizzeria_street.tres"
-## The street fight waits on the sidewalk, east of the pizzeria door, from
-## the spawn point outside the door (task 17).
-const ENCOUNTER_OFFSET: Vector2 = Vector2(96, 0)
+## The street fight waits on the sidewalk south of Freddy's door, between it
+## and 14th Avenue (task 17), offset from the spawn point outside the door.
+const ENCOUNTER_OFFSET: Vector2 = Vector2(0, 64)
 
 const PROPS: Dictionary[String, Array] = {
 	"bus_stop": [Vector2(8, 48), 8.0, Color(0.2, 0.45, 0.8)],
@@ -75,8 +80,13 @@ func _initialize() -> void:
 		var row: String = rows[y]
 		for x: int in row.length():
 			ground.set_cell(Vector2i(x, y), SOURCE, GROUND_TILES[row[x]])
+	var pizzeria: Rect2i = _building_rect(data, PIZZERIA_OSM_ID)
 	for entry: Array in data["solids"]:
-		solids.set_cell(Vector2i(int(entry[0]), int(entry[1])), SOURCE, Vector2i(int(entry[2]), int(entry[3])))
+		var cell := Vector2i(int(entry[0]), int(entry[1]))
+		var atlas := Vector2i(int(entry[2]), int(entry[3]))
+		if pizzeria.has_point(cell):
+			atlas.y = FOOD_PALETTE_ROW
+		solids.set_cell(cell, SOURCE, atlas)
 
 	var block_scene: PackedScene = load("res://src/world/props/placeholder_block.tscn")
 	var counts: Dictionary[String, int] = {}
@@ -98,8 +108,7 @@ func _initialize() -> void:
 
 	var player: Node2D = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	player.name = "Player"
-	var spawn: Array = data["player_spawn"]
-	player.position = Vector2(float(spawn[0]), float(spawn[1]))
+	player.position = NEW_GAME_SPAWN
 	_own(root, world, player)
 	player.unique_name_in_owner = true
 
@@ -129,18 +138,29 @@ func _initialize() -> void:
 	quit(0 if err == OK else 1)
 
 
-## Door tile on the pizzeria's south wall, a walk-in trigger just below it,
-## and the spawn point for coming back out.
+## Door tile on Freddy's east wall, a thin walk-in trigger against it (walk
+## into the wall to enter, so walking up the one-tile sidewalk doesn't), and
+## the spawn point for coming back out, just south of the door.
 func _add_pizzeria_door(root: Node, world: Node, solids: TileMapLayer) -> void:
 	var cell: Vector2i = PIZZERIA_DOOR_CELL
 	solids.set_cell(cell, SOURCE, FOOD_DOOR_ATLAS)
-	var wall_bottom: float = (cell.y + 1) * TILE
-	var trigger := Rect2(cell.x * TILE + 4.0, wall_bottom, TILE - 8.0, 12.0)
+	var wall_east: float = (cell.x + 1) * TILE
+	var trigger := Rect2(wall_east, cell.y * TILE + 4.0, 4.0, TILE - 8.0)
 	Parts.add_door(root, world, "PizzeriaDoor", trigger, PIZZERIA_LEVEL, &"entrance")
 	# Feet circle top (origin - 18) clears the trigger's bottom edge.
-	var front := Vector2(cell.x * TILE + TILE / 2.0, wall_bottom + 32.0)
+	var front := Vector2(wall_east + TILE / 2.0, (cell.y + 1) * TILE + 16.0)
 	Parts.add_spawn(root, world, &"pizzeria_front", front, Vector2.DOWN)
 	Parts.add_encounter(root, world, "PizzeriaStreetFight", front + ENCOUNTER_OFFSET, PIZZERIA_ENCOUNTER)
+
+
+## Cells of the building with OSM id [param osm_id], from its bounds.
+func _building_rect(data: Dictionary, osm_id: int) -> Rect2i:
+	for building: Dictionary in data["buildings"]:
+		if int(building["osm_id"]) == osm_id:
+			var b: Array = building["bounds"]
+			return Rect2i(int(b[0]), int(b[1]), int(b[2]) - int(b[0]) + 1, int(b[3]) - int(b[1]) + 1)
+	push_error("no building %d in the blockout" % osm_id)
+	return Rect2i()
 
 
 ## An Interactable covering the prop's solid footprint plus a margin.

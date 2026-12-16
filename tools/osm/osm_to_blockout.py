@@ -252,8 +252,11 @@ def main(src, dst):
                 col = 2 if x % 2 else 1
             solid[(x, y)] = [col, row]
         addr = (t.get("addr:housenumber", "") + " " + t.get("addr:street", "")).strip()
+        xs = [c[0] for c in cells]
+        ys = [c[1] for c in cells]
         buildings.append(dict(osm_id=w["id"], palette=palette, cells=len(cells), address=addr,
-                              height_m=height, uses=sorted(kinds)))
+                              height_m=height, uses=sorted(kinds),
+                              bounds=[min(xs), min(ys), max(xs), max(ys)]))
 
     # Street furniture props.
     props = []
