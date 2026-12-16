@@ -46,12 +46,13 @@ Rules that keep these pieces independent:
   through a narrow interface (an encounter Resource in, a result out), so it can be
   developed and tested in its own test scene.
 
-## What is built (Milestone 0.1, tasks 1 and 2)
+## What is built (Milestone 0.1, tasks 1 to 3)
 
 | Piece | Path | Responsibility |
 |---|---|---|
 | `Direction8` | `src/core/direction_8.gd` | Pure static helpers: snap a vector to 8 directions, index and name them. |
-| `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`. |
+| `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`, drives its `DirectionalSprite`. |
+| `DirectionalSprite` | `src/actors/directional_sprite.gd` | `AnimatedSprite2D` that plays `idle_<dir>` / `walk_<dir>` for 8 directions; reusable by NPCs. Keeps the step frame when turning mid-walk. |
 | `GameCamera` | `src/camera/` | `Camera2D` that follows any `Node2D` target on the physics tick. Level sets limits. |
 | `PlaceholderBlock` | `src/world/props/` | `@tool` coloured solid rectangle with a configurable footprint, standing in for cars, poles and small props. |
 | Street tileset | `assets/placeholder/tiles/` | 16 px placeholder `TileSet`. Physics layer 0 = `world`; only building tiles have collision. Image drawn by `tools/make_placeholder_tiles.gd`. |

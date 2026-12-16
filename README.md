@@ -2,7 +2,8 @@
 
 Single-player, 16-bit-inspired narrative JRPG set in Queens, New York, in 2002.
 Godot 4.8, typed GDScript. Current target: **Milestone 0.1**, a vertical slice on one
-street in Whitestone. Tasks 1 (player controller) and 2 (tile-based street) are built, plus a placeholder
+street in Whitestone. Tasks 1 (player controller), 2 (tile-based street) and 3 (8-direction walk animation)
+are built, plus a placeholder
 blockout of the real 150th Street (12th Road to the Cross Island Parkway), modelled
 from OpenStreetMap; see [the level notes](docs/levels/150th_street.md).
 
@@ -47,7 +48,7 @@ godot --headless --path . --import          # first time only, builds the class 
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Expected output ends with `30 passed, 0 failed` and exit code 0. A failure prints the
+Expected output ends with `36 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal
@@ -55,7 +56,7 @@ headings, partial analog input, facing memory, wall blocking, sliding along wall
 world edges, the level wiring the camera to the player, and the street's tile
 layers (building tiles solid, ground walkable, gaps between buildings open), and the
 150th Street level (wiring, solid buildings and parkway railing, walkable sidewalk
-and bridge).
+and bridge), and the walk and idle animations in all 8 directions.
 
 Manual checklist (a few minutes):
 
@@ -82,7 +83,10 @@ section of `project.godot`.
 - **Placeholder visuals only.** Coloured rectangles stand in for the player, buildings,
   props and street. The street is a generic layout, not a representation of any real
   Whitestone block, and contains no story content.
-- **No animation.** The player is a rectangle with a small arrow showing facing.
+- **Placeholder character.** `assets/placeholder/characters/player_sheet.png` is drawn
+  by `tools/make_placeholder_character.gd`: 16×24 px frames, one row per direction,
+  an idle pose and a 4-frame walk at 8 fps. Swap in real art by replacing the sheet
+  (same layout) or the SpriteFrames.
 - **Placeholder tileset.** `assets/placeholder/tiles/street_tiles.png` is drawn by
   `tools/make_placeholder_tiles.gd`: flat colours, three building palettes, one window
   and one door tile. Doors are decoration until task 6.
