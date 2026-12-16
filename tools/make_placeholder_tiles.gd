@@ -11,12 +11,16 @@ extends SceneTree
 ##   row 0  ground: 0 grass, 1 sidewalk, 2 asphalt, 3 asphalt with centre line,
 ##          4 curb (sidewalk with kerb edge at the bottom),
 ##          5 curb (sidewalk with kerb edge at the top)
-##   rows 1-3  building palettes A, B, C:
-##          0 roof, 1 wall, 2 wall with window, 3 wall with door
+##   rows 1-4  building palettes (1 residential A, 2 retail, 3 civic,
+##          4 residential B): 0 roof, 1 wall, 2 wall with window, 3 wall with door
+##   row 5  more ground and edges: 0 asphalt with vertical centre line (on the
+##          right edge), 1 sidewalk with kerb on the right, 2 sidewalk with kerb on
+##          the left, 3 crosswalk (bars run up-down), 4 crosswalk (bars run
+##          left-right), 5 parking lot, 6 railing (solid), 7 parkway lanes (solid)
 
 const TILE: int = 16
 const COLUMNS: int = 8
-const ROWS: int = 4
+const ROWS: int = 6
 const OUTPUT: String = "res://assets/placeholder/tiles/street_tiles.png"
 
 const GRASS: Color = Color(0.3, 0.42, 0.28)
@@ -33,7 +37,12 @@ const PALETTES: Array[Array] = [
 	[Color(0.55, 0.45, 0.4), Color(0.4, 0.3, 0.28)],
 	[Color(0.6, 0.55, 0.45), Color(0.45, 0.4, 0.32)],
 	[Color(0.5, 0.5, 0.58), Color(0.35, 0.35, 0.42)],
+	[Color(0.7, 0.62, 0.52), Color(0.38, 0.33, 0.3)],
 ]
+const CROSSWALK: Color = Color(0.85, 0.85, 0.82)
+const PARKING: Color = Color(0.3, 0.3, 0.32)
+const RAILING: Color = Color(0.55, 0.55, 0.5)
+const PARKWAY: Color = Color(0.17, 0.17, 0.2)
 
 
 func _initialize() -> void:
@@ -41,6 +50,7 @@ func _initialize() -> void:
 	_draw_ground(image)
 	for palette: int in PALETTES.size():
 		_draw_building(image, palette + 1, PALETTES[palette][0], PALETTES[palette][1])
+	_draw_extras(image, 5)
 	var err: Error = image.save_png(OUTPUT)
 	print("Saved %s: %s" % [OUTPUT, error_string(err)])
 	quit(0 if err == OK else 1)
@@ -58,6 +68,27 @@ func _draw_ground(image: Image) -> void:
 	_fill(image, 4, 0, Rect2i(0, TILE - 3, TILE, 3), KERB)
 	_fill(image, 5, 0, Rect2i(0, 0, TILE, TILE), SIDEWALK)
 	_fill(image, 5, 0, Rect2i(0, 0, TILE, 3), KERB)
+
+
+func _draw_extras(image: Image, row: int) -> void:
+	_fill(image, 0, row, Rect2i(0, 0, TILE, TILE), ASPHALT)
+	_fill(image, 0, row, Rect2i(TILE - 2, 0, 2, TILE), LINE)
+	_fill(image, 1, row, Rect2i(0, 0, TILE, TILE), SIDEWALK)
+	_fill(image, 1, row, Rect2i(TILE - 3, 0, 3, TILE), KERB)
+	_fill(image, 2, row, Rect2i(0, 0, TILE, TILE), SIDEWALK)
+	_fill(image, 2, row, Rect2i(0, 0, 3, TILE), KERB)
+	_fill(image, 3, row, Rect2i(0, 0, TILE, TILE), ASPHALT)
+	_fill(image, 4, row, Rect2i(0, 0, TILE, TILE), ASPHALT)
+	for i: int in 4:
+		_fill(image, 3, row, Rect2i(i * 4 + 1, 0, 2, TILE), CROSSWALK)
+		_fill(image, 4, row, Rect2i(0, i * 4 + 1, TILE, 2), CROSSWALK)
+	_fill(image, 5, row, Rect2i(0, 0, TILE, TILE), PARKING)
+	_fill(image, 5, row, Rect2i(0, 0, 1, TILE), CROSSWALK)
+	_fill(image, 6, row, Rect2i(0, 0, TILE, TILE), PARKWAY)
+	_fill(image, 6, row, Rect2i(0, 5, TILE, 4), RAILING)
+	_fill(image, 6, row, Rect2i(0, 9, TILE, 2), RAILING.darkened(0.4))
+	_fill(image, 7, row, Rect2i(0, 0, TILE, TILE), PARKWAY)
+	_fill(image, 7, row, Rect2i(7, 2, 2, 6), CROSSWALK.darkened(0.2))
 
 
 func _draw_building(image: Image, row: int, wall: Color, roof: Color) -> void:

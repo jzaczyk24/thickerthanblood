@@ -1,0 +1,534 @@
+{
+ "about": "Blockout of 150th Street, Whitestone, from 12th Road to the Cross Island Parkway service road. Generated from OpenStreetMap building centroids (ODbL); 1 tile = 2 m; north is up; the street is straightened (real bearing about 16 degrees east of north).",
+ "size": [
+  48,
+  152
+ ],
+ "street_centre_x": 24,
+ "metres_per_tile": 2.0,
+ "roadway": [
+  21,
+  26
+ ],
+ "sidewalks": [
+  [
+   19,
+   20
+  ],
+  [
+   27,
+   28
+  ]
+ ],
+ "cross_streets": [
+  {
+   "name": "12th Road",
+   "centre_y": 9.0,
+   "width": 5
+  },
+  {
+   "name": "14th Avenue",
+   "centre_y": 63.5,
+   "width": 6
+  },
+  {
+   "name": "Cross Island Parkway Service Road North",
+   "centre_y": 140.5,
+   "width": 6
+  }
+ ],
+ "parkway_rows": [
+  144,
+  151
+ ],
+ "buildings": [
+  {
+   "x": 12,
+   "y": 16,
+   "w": 7,
+   "h": 6,
+   "palette": "residential_a",
+   "source": "12-42 150th Street (yes), 6.9 m tall"
+  },
+  {
+   "x": 12,
+   "y": 22,
+   "w": 7,
+   "h": 4,
+   "palette": "residential_b",
+   "source": "12-48 150th Street (yes), 7.3 m tall"
+  },
+  {
+   "x": 12,
+   "y": 26,
+   "w": 7,
+   "h": 4,
+   "palette": "residential_a",
+   "source": "12-50 150th Street (yes), 6.7 m tall"
+  },
+  {
+   "x": 12,
+   "y": 30,
+   "w": 7,
+   "h": 3,
+   "palette": "residential_b",
+   "source": "12-52 150th Street (yes), 6.4 m tall"
+  },
+  {
+   "x": 12,
+   "y": 33,
+   "w": 7,
+   "h": 4,
+   "palette": "residential_a",
+   "source": "12-54 150th Street (yes), 7.4 m tall"
+  },
+  {
+   "x": 12,
+   "y": 37,
+   "w": 7,
+   "h": 3,
+   "palette": "residential_b",
+   "source": "12-56 150th Street (yes), 7.3 m tall"
+  },
+  {
+   "x": 12,
+   "y": 40,
+   "w": 7,
+   "h": 4,
+   "palette": "residential_a",
+   "source": "12-58 150th Street (yes), 7.6 m tall"
+  },
+  {
+   "x": 12,
+   "y": 44,
+   "w": 7,
+   "h": 4,
+   "palette": "residential_b",
+   "source": "12-62 150th Street (yes), 7.1 m tall"
+  },
+  {
+   "x": 12,
+   "y": 48,
+   "w": 7,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "12-64 150th Street (yes), 7.7 m tall"
+  },
+  {
+   "x": 12,
+   "y": 53,
+   "w": 7,
+   "h": 6,
+   "palette": "residential_b",
+   "source": "12-68 150th Street (yes), 10.3 m tall"
+  },
+  {
+   "x": 0,
+   "y": 16,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "149-38 12th Road (rear, yes), 7.5 m tall"
+  },
+  {
+   "x": 0,
+   "y": 52,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_b",
+   "source": "149-41 14th Avenue (rear, yes), 7.0 m tall"
+  },
+  {
+   "x": 0,
+   "y": 44,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_b",
+   "source": "unaddressed (rear, yes), 4.3 m tall"
+  },
+  {
+   "x": 0,
+   "y": 36,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "unaddressed (rear, yes), 3.0 m tall"
+  },
+  {
+   "x": 6,
+   "y": 53,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "unaddressed (rear, yes), 9.1 m tall"
+  },
+  {
+   "x": 12,
+   "y": 69,
+   "w": 7,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "unaddressed (yes), 9.1 m tall"
+  },
+  {
+   "x": 12,
+   "y": 74,
+   "w": 7,
+   "h": 6,
+   "palette": "residential_b",
+   "source": "149-56 14th Avenue (yes), 11.4 m tall"
+  },
+  {
+   "x": 12,
+   "y": 80,
+   "w": 7,
+   "h": 6,
+   "palette": "residential_a",
+   "source": "14-14 150th Street (yes), 7.6 m tall"
+  },
+  {
+   "x": 12,
+   "y": 86,
+   "w": 7,
+   "h": 4,
+   "palette": "residential_b",
+   "source": "14-16 150th Street (yes), 7.6 m tall"
+  },
+  {
+   "x": 12,
+   "y": 90,
+   "w": 7,
+   "h": 4,
+   "palette": "residential_a",
+   "source": "14-18 150th Street (yes), 6.5 m tall"
+  },
+  {
+   "x": 12,
+   "y": 94,
+   "w": 7,
+   "h": 3,
+   "palette": "retail",
+   "source": "14-20 150th Street (retail), 6.8 m tall"
+  },
+  {
+   "x": 12,
+   "y": 97,
+   "w": 7,
+   "h": 3,
+   "palette": "retail",
+   "source": "14-22 150th Street (retail), 6.8 m tall"
+  },
+  {
+   "x": 12,
+   "y": 100,
+   "w": 7,
+   "h": 3,
+   "palette": "retail",
+   "source": "14-24 150th Street (retail), 6.7 m tall"
+  },
+  {
+   "x": 12,
+   "y": 103,
+   "w": 7,
+   "h": 3,
+   "palette": "retail",
+   "source": "14-26 150th Street (retail), 3.9 m tall"
+  },
+  {
+   "x": 12,
+   "y": 106,
+   "w": 7,
+   "h": 7,
+   "palette": "retail",
+   "source": "14-28 150th Street (retail), 7.0 m tall"
+  },
+  {
+   "x": 12,
+   "y": 113,
+   "w": 7,
+   "h": 8,
+   "palette": "civic",
+   "source": "unaddressed (retail, post_office), 7.2 m tall"
+  },
+  {
+   "x": 0,
+   "y": 71,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "149-40 14th Avenue (rear, yes), 4.7 m tall"
+  },
+  {
+   "x": 2,
+   "y": 81,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "149-48 14th Avenue (rear, yes), 3.8 m tall"
+  },
+  {
+   "x": 3,
+   "y": 113,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_b",
+   "source": "unaddressed (rear, yes), 4.9 m tall"
+  },
+  {
+   "x": 0,
+   "y": 107,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_b",
+   "source": "unaddressed (rear, yes), 6.0 m tall"
+  },
+  {
+   "x": 29,
+   "y": 16,
+   "w": 7,
+   "h": 6,
+   "palette": "civic",
+   "source": "unaddressed (retail, place_of_worship), 5.4 m tall"
+  },
+  {
+   "x": 29,
+   "y": 32,
+   "w": 7,
+   "h": 6,
+   "palette": "residential_b",
+   "source": "unaddressed (yes), 6.4 m tall"
+  },
+  {
+   "x": 29,
+   "y": 38,
+   "w": 7,
+   "h": 6,
+   "palette": "residential_a",
+   "source": "12-53 150th Street (yes), 8.0 m tall"
+  },
+  {
+   "x": 29,
+   "y": 44,
+   "w": 7,
+   "h": 5,
+   "palette": "residential_b",
+   "source": "12-57 150th Street (yes), 10.4 m tall"
+  },
+  {
+   "x": 29,
+   "y": 49,
+   "w": 7,
+   "h": 3,
+   "palette": "residential_a",
+   "source": "12-59 150th Street (yes), 4.6 m tall"
+  },
+  {
+   "x": 29,
+   "y": 52,
+   "w": 7,
+   "h": 3,
+   "palette": "residential_b",
+   "source": "12-61 150th Street (yes), 4.3 m tall"
+  },
+  {
+   "x": 29,
+   "y": 55,
+   "w": 7,
+   "h": 4,
+   "palette": "residential_a",
+   "source": "unaddressed (yes), 6.9 m tall"
+  },
+  {
+   "x": 39,
+   "y": 52,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "150-07 14th Avenue (rear, yes), 3.3 m tall"
+  },
+  {
+   "x": 43,
+   "y": 43,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_b",
+   "source": "150-15 14th Avenue (rear, yes), 5.1 m tall"
+  },
+  {
+   "x": 43,
+   "y": 30,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "unaddressed (rear, yes), 3.4 m tall"
+  },
+  {
+   "x": 37,
+   "y": 27,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "unaddressed (rear, yes), 8.4 m tall"
+  },
+  {
+   "x": 29,
+   "y": 72,
+   "w": 7,
+   "h": 3,
+   "palette": "residential_a",
+   "source": "unaddressed (yes), 8.1 m tall"
+  },
+  {
+   "x": 29,
+   "y": 75,
+   "w": 7,
+   "h": 5,
+   "palette": "residential_b",
+   "source": "150-06 14th Avenue (yes), 6.1 m tall"
+  },
+  {
+   "x": 29,
+   "y": 80,
+   "w": 7,
+   "h": 9,
+   "palette": "residential_a",
+   "source": "14-09 150th Street (yes), 9.7 m tall"
+  },
+  {
+   "x": 29,
+   "y": 89,
+   "w": 7,
+   "h": 7,
+   "palette": "retail",
+   "source": "14-17 150th Street (retail), 6.3 m tall"
+  },
+  {
+   "x": 29,
+   "y": 96,
+   "w": 7,
+   "h": 4,
+   "palette": "retail",
+   "source": "14-19 150th Street (retail), 3.2 m tall"
+  },
+  {
+   "x": 29,
+   "y": 100,
+   "w": 7,
+   "h": 4,
+   "palette": "retail",
+   "source": "14-23 150th Street (retail), 7.7 m tall"
+  },
+  {
+   "x": 29,
+   "y": 104,
+   "w": 7,
+   "h": 4,
+   "palette": "retail",
+   "source": "14-25 150th Street (retail), 3.5 m tall"
+  },
+  {
+   "x": 29,
+   "y": 108,
+   "w": 7,
+   "h": 5,
+   "palette": "retail",
+   "source": "14-27 150th Street (retail), 6.0 m tall"
+  },
+  {
+   "x": 29,
+   "y": 113,
+   "w": 7,
+   "h": 5,
+   "palette": "retail",
+   "source": "unaddressed (retail), 8.4 m tall"
+  },
+  {
+   "x": 29,
+   "y": 118,
+   "w": 7,
+   "h": 5,
+   "palette": "retail",
+   "source": "14-35 150th Street (retail), 9.4 m tall"
+  },
+  {
+   "x": 29,
+   "y": 123,
+   "w": 7,
+   "h": 3,
+   "palette": "retail",
+   "source": "14-37 150th Street (retail), 3.5 m tall"
+  },
+  {
+   "x": 29,
+   "y": 126,
+   "w": 7,
+   "h": 5,
+   "palette": "retail",
+   "source": "14-41 150th Street (retail), 7.3 m tall"
+  },
+  {
+   "x": 29,
+   "y": 131,
+   "w": 7,
+   "h": 3,
+   "palette": "residential_a",
+   "source": "150-07 14th Road (yes), 7.8 m tall"
+  },
+  {
+   "x": 29,
+   "y": 134,
+   "w": 7,
+   "h": 2,
+   "palette": "retail",
+   "source": "unaddressed (retail), 8.6 m tall"
+  },
+  {
+   "x": 39,
+   "y": 127,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "150-11 14th Road (rear, yes), 5.7 m tall"
+  },
+  {
+   "x": 43,
+   "y": 71,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_b",
+   "source": "150-12 14th Avenue (rear, yes), 6.7 m tall"
+  },
+  {
+   "x": 43,
+   "y": 122,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_a",
+   "source": "150-15 14th Road (rear, yes), 4.5 m tall"
+  },
+  {
+   "x": 43,
+   "y": 82,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_b",
+   "source": "150-20 1/2 14th Avenue (rear, yes), 7.5 m tall"
+  },
+  {
+   "x": 40,
+   "y": 114,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_b",
+   "source": "unaddressed (rear, yes), 3.2 m tall"
+  },
+  {
+   "x": 43,
+   "y": 97,
+   "w": 5,
+   "h": 5,
+   "palette": "residential_b",
+   "source": "unaddressed (rear, yes), 4.0 m tall"
+  }
+ ]
+}
