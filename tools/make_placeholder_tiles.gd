@@ -17,10 +17,13 @@ extends SceneTree
 ##          right edge), 1 sidewalk with kerb on the right, 2 sidewalk with kerb on
 ##          the left, 3 crosswalk (bars run up-down), 4 crosswalk (bars run
 ##          left-right), 5 parking lot, 6 railing (solid), 7 parkway lanes (solid)
+##   rows 6-7  building palettes (6 food and drink, 7 garages and sheds),
+##          same columns as rows 1-4
+##   row 8  0 concrete (driveways), 1 water (solid), 2 trees (solid), 3 dirt
 
 const TILE: int = 16
 const COLUMNS: int = 8
-const ROWS: int = 6
+const ROWS: int = 9
 const OUTPUT: String = "res://assets/placeholder/tiles/street_tiles.png"
 
 const GRASS: Color = Color(0.3, 0.42, 0.28)
@@ -38,7 +41,15 @@ const PALETTES: Array[Array] = [
 	[Color(0.6, 0.55, 0.45), Color(0.45, 0.4, 0.32)],
 	[Color(0.5, 0.5, 0.58), Color(0.35, 0.35, 0.42)],
 	[Color(0.7, 0.62, 0.52), Color(0.38, 0.33, 0.3)],
+	[Color(0.85, 0.55, 0.3), Color(0.55, 0.25, 0.2)],
+	[Color(0.6, 0.6, 0.6), Color(0.45, 0.45, 0.47)],
 ]
+## Atlas row of each palette above.
+const PALETTE_ROWS: Array[int] = [1, 2, 3, 4, 6, 7]
+const CONCRETE: Color = Color(0.7, 0.7, 0.66)
+const WATER: Color = Color(0.3, 0.55, 0.75)
+const TREE: Color = Color(0.2, 0.35, 0.18)
+const DIRT: Color = Color(0.5, 0.42, 0.3)
 const CROSSWALK: Color = Color(0.85, 0.85, 0.82)
 const PARKING: Color = Color(0.3, 0.3, 0.32)
 const RAILING: Color = Color(0.55, 0.55, 0.5)
@@ -49,8 +60,9 @@ func _initialize() -> void:
 	var image: Image = Image.create_empty(TILE * COLUMNS, TILE * ROWS, false, Image.FORMAT_RGBA8)
 	_draw_ground(image)
 	for palette: int in PALETTES.size():
-		_draw_building(image, palette + 1, PALETTES[palette][0], PALETTES[palette][1])
+		_draw_building(image, PALETTE_ROWS[palette], PALETTES[palette][0], PALETTES[palette][1])
 	_draw_extras(image, 5)
+	_draw_nature(image, 8)
 	var err: Error = image.save_png(OUTPUT)
 	print("Saved %s: %s" % [OUTPUT, error_string(err)])
 	quit(0 if err == OK else 1)
@@ -89,6 +101,19 @@ func _draw_extras(image: Image, row: int) -> void:
 	_fill(image, 6, row, Rect2i(0, 9, TILE, 2), RAILING.darkened(0.4))
 	_fill(image, 7, row, Rect2i(0, 0, TILE, TILE), PARKWAY)
 	_fill(image, 7, row, Rect2i(7, 2, 2, 6), CROSSWALK.darkened(0.2))
+
+
+func _draw_nature(image: Image, row: int) -> void:
+	_fill(image, 0, row, Rect2i(0, 0, TILE, TILE), CONCRETE)
+	_fill(image, 0, row, Rect2i(0, TILE - 1, TILE, 1), CONCRETE.darkened(0.15))
+	_fill(image, 1, row, Rect2i(0, 0, TILE, TILE), WATER)
+	_fill(image, 1, row, Rect2i(3, 4, 6, 1), WATER.lightened(0.4))
+	_fill(image, 1, row, Rect2i(8, 10, 5, 1), WATER.lightened(0.4))
+	_fill(image, 2, row, Rect2i(0, 0, TILE, TILE), GRASS)
+	_fill(image, 2, row, Rect2i(1, 1, 14, 12), TREE)
+	_fill(image, 2, row, Rect2i(3, 2, 5, 4), TREE.lightened(0.2))
+	_fill(image, 2, row, Rect2i(7, 12, 2, 4), DOOR)
+	_fill(image, 3, row, Rect2i(0, 0, TILE, TILE), DIRT)
 
 
 func _draw_building(image: Image, row: int, wall: Color, roof: Color) -> void:

@@ -3,9 +3,9 @@
 Single-player, 16-bit-inspired narrative JRPG set in Queens, New York, in 2002.
 Godot 4.8, typed GDScript. Current target: **Milestone 0.1**, a vertical slice on one
 street in Whitestone. Tasks 1 (player controller), 2 (tile-based street) and 3 (8-direction walk animation)
-are built, plus a placeholder
-blockout of the real 150th Street (12th Road to the Cross Island Parkway), modelled
-from OpenStreetMap; see [the level notes](docs/levels/150th_street.md).
+are built, plus the real 150th Street (12th Road to the Cross Island Parkway) traced
+from OpenStreetMap footprints, lots, trees and street furniture, with placeholder art. Press F3 to
+show what OSM lists there today as reference labels; see [the level notes](docs/levels/150th_street.md).
 
 ![150th Street at the player's start](docs/images/150th_street_spawn.png)
 
@@ -55,8 +55,8 @@ What they cover: direction snapping, input bindings, speed on cardinal and diago
 headings, partial analog input, facing memory, wall blocking, sliding along walls,
 world edges, the level wiring the camera to the player, and the street's tile
 layers (building tiles solid, ground walkable, gaps between buildings open), and the
-150th Street level (wiring, solid buildings and parkway railing, walkable sidewalk
-and bridge), and the walk and idle animations in all 8 directions.
+150th Street level (wiring, solid map detail, 150th Street open end to end,
+walls stop the player, reference labels follow the debug toggle), and the walk and idle animations in all 8 directions.
 
 Manual checklist (a few minutes):
 

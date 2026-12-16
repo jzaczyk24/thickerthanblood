@@ -16,9 +16,10 @@ const TILE: int = 16
 const GROUND: Array[Vector2i] = [
 	Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(5, 0),
 	Vector2i(0, 5), Vector2i(1, 5), Vector2i(2, 5), Vector2i(3, 5), Vector2i(4, 5), Vector2i(5, 5),
+	Vector2i(0, 8), Vector2i(3, 8),
 ]
-const SOLID_EXTRAS: Array[Vector2i] = [Vector2i(6, 5), Vector2i(7, 5)]
-const BUILDING_ROWS: Array[int] = [1, 2, 3, 4]
+const SOLID_EXTRAS: Array[Vector2i] = [Vector2i(6, 5), Vector2i(7, 5), Vector2i(1, 8), Vector2i(2, 8)]
+const BUILDING_ROWS: Array[int] = [1, 2, 3, 4, 6, 7]
 
 
 func _initialize() -> void:

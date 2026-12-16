@@ -1,71 +1,86 @@
 extends SceneTree
-## One-time blockout generator for the 150th Street level.
+## Builds the 150th Street level scene from the OpenStreetMap blockout.
 ##
+##   python3 tools/osm/osm_to_blockout.py tools/osm/150th_street_osm.json tools/data/150th_street_blockout.json
 ##   godot --headless --path . -s res://tools/build_150th_street.gd
 ##
-## Reads tools/data/150th_street_blockout.json (real measurements from
-## OpenStreetMap, converted at 1 tile = 2 m, see docs/levels/150th_street.md)
-## and writes src/levels/whitestone_150th_st/whitestone_150th_st.tscn.
-## Once the level is hand-edited in the editor, don't re-run this: it
-## overwrites the scene.
+## Reads tools/data/150th_street_blockout.json and writes
+## src/levels/whitestone_150th_st/whitestone_150th_st.tscn. It overwrites the
+## scene, so once the level is edited by hand in the editor, stop using it.
+## See docs/levels/150th_street.md.
 
 const DATA: String = "res://tools/data/150th_street_blockout.json"
 const OUTPUT: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
 const TILE: int = 16
 const SOURCE: int = 0
 
-const GRASS: Vector2i = Vector2i(0, 0)
-const SIDEWALK: Vector2i = Vector2i(1, 0)
-const ASPHALT: Vector2i = Vector2i(2, 0)
-const LINE_HORIZONTAL: Vector2i = Vector2i(3, 0)
-const KERB_BOTTOM: Vector2i = Vector2i(4, 0)
-const KERB_TOP: Vector2i = Vector2i(5, 0)
-const LINE_VERTICAL: Vector2i = Vector2i(0, 5)
-const KERB_RIGHT: Vector2i = Vector2i(1, 5)
-const KERB_LEFT: Vector2i = Vector2i(2, 5)
-const CROSSWALK_VERTICAL_BARS: Vector2i = Vector2i(3, 5)
-const CROSSWALK_HORIZONTAL_BARS: Vector2i = Vector2i(4, 5)
-const RAILING: Vector2i = Vector2i(6, 5)
-const PARKWAY: Vector2i = Vector2i(7, 5)
-const PALETTE_ROWS: Dictionary[String, int] = {
-	"residential_a": 1, "retail": 2, "civic": 3, "residential_b": 4,
+## Ground legend written by osm_to_blockout.py -> atlas coordinates.
+const GROUND_TILES: Dictionary[String, Vector2i] = {
+	".": Vector2i(0, 0), "s": Vector2i(1, 0), "a": Vector2i(2, 0), "h": Vector2i(3, 0),
+	"B": Vector2i(4, 0), "T": Vector2i(5, 0), "l": Vector2i(0, 5), "R": Vector2i(1, 5),
+	"L": Vector2i(2, 5), "v": Vector2i(3, 5), "z": Vector2i(4, 5), "p": Vector2i(5, 5),
+	"c": Vector2i(0, 8), "d": Vector2i(3, 8),
 }
-const ROOF: int = 0
-const WALL: int = 1
-const WINDOW: int = 2
 
-var _size: Vector2i
-var _ground: TileMapLayer
-var _solids: TileMapLayer
+## Street furniture: size in px, solid footprint height, colour.
+const PROPS: Dictionary[String, Array] = {
+	"bus_stop": [Vector2(4, 24), 4.0, Color(0.2, 0.45, 0.8)],
+	"traffic_signal": [Vector2(3, 30), 3.0, Color(0.25, 0.3, 0.25)],
+	"bike_rack": [Vector2(12, 6), 4.0, Color(0.55, 0.55, 0.6)],
+	"mailbox": [Vector2(8, 12), 6.0, Color(0.2, 0.3, 0.6)],
+	"hydrant": [Vector2(6, 9), 5.0, Color(0.8, 0.2, 0.2)],
+	"street_lamp": [Vector2(3, 32), 3.0, Color(0.35, 0.35, 0.38)],
+}
 
 
 func _initialize() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 	var size_array: Array = data["size"]
-	_size = Vector2i(int(size_array[0]), int(size_array[1]))
+	var size := Vector2i(int(size_array[0]), int(size_array[1]))
 	var tile_set: TileSet = load("res://assets/placeholder/tiles/street_tiles.tres")
 
 	var root := Node2D.new()
 	root.name = "Whitestone150thSt"
-	_ground = _add_layer(root, root, "Ground", tile_set)
-	_ground.z_index = -10
-	_add_bounds(root)
+	var ground: TileMapLayer = _add_layer(root, root, "Ground", tile_set)
+	ground.z_index = -10
+	_add_bounds(root, size)
 	var world := Node2D.new()
 	world.name = "World"
 	world.y_sort_enabled = true
 	_own(root, root, world)
-	_solids = _add_layer(root, world, "Buildings", tile_set)
-	_solids.y_sort_enabled = true
+	var solids: TileMapLayer = _add_layer(root, world, "Buildings", tile_set)
+	solids.y_sort_enabled = true
 
-	_paint_ground(data)
-	for building: Dictionary in data["buildings"]:
-		_paint_building(building)
+	var rows: Array = data["ground"]
+	for y: int in rows.size():
+		var row: String = rows[y]
+		for x: int in row.length():
+			ground.set_cell(Vector2i(x, y), SOURCE, GROUND_TILES[row[x]])
+	for entry: Array in data["solids"]:
+		solids.set_cell(Vector2i(int(entry[0]), int(entry[1])), SOURCE, Vector2i(int(entry[2]), int(entry[3])))
+
+	var block_scene: PackedScene = load("res://src/world/props/placeholder_block.tscn")
+	var counts: Dictionary[String, int] = {}
+	for prop: Dictionary in data["props"]:
+		var kind: String = prop["kind"]
+		var spec: Array = PROPS[kind]
+		counts[kind] = counts.get(kind, 0) + 1
+		var block: PlaceholderBlock = block_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+		block.name = "%s%d" % [kind.to_pascal_case(), counts[kind]]
+		block.position = Vector2(float(prop["x"]), float(prop["y"]))
+		block.size = spec[0]
+		block.footprint_height = spec[1]
+		block.color = spec[2]
+		_own(root, world, block)
 
 	var player: Node2D = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	player.name = "Player"
-	player.position = Vector2(19 * TILE + 8, 15 * TILE + 12)
+	var spawn: Array = data["player_spawn"]
+	player.position = Vector2(float(spawn[0]), float(spawn[1]))
 	_own(root, world, player)
 	player.unique_name_in_owner = true
+
+	_add_labels(root, data["labels"])
 
 	var camera: GameCamera = (load("res://src/camera/game_camera.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_own(root, root, camera)
@@ -73,8 +88,8 @@ func _initialize() -> void:
 	camera.target = player
 	camera.limit_left = 0
 	camera.limit_top = 0
-	camera.limit_right = _size.x * TILE
-	camera.limit_bottom = _size.y * TILE
+	camera.limit_right = size.x * TILE
+	camera.limit_bottom = size.y * TILE
 
 	var overlay: DebugOverlay = (load("res://src/debug/debug_overlay.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_own(root, root, overlay)
@@ -89,79 +104,29 @@ func _initialize() -> void:
 	quit(0 if err == OK else 1)
 
 
-func _paint_ground(data: Dictionary) -> void:
-	var roadway: Array = data["roadway"]
-	var road_x0: int = int(roadway[0])
-	var road_x1: int = int(roadway[1])
-	var centre_x: int = int(data["street_centre_x"])
-	var parkway_rows: Array = data["parkway_rows"]
-	var railing_y: int = int(parkway_rows[0])
-
-	for y: int in _size.y:
-		for x: int in _size.x:
-			_ground.set_cell(Vector2i(x, y), SOURCE, GRASS)
-
-	# 150th Street, full height (it continues north of 12th Road and over the parkway).
-	for y: int in _size.y:
-		_ground.set_cell(Vector2i(road_x0 - 2, y), SOURCE, SIDEWALK)
-		_ground.set_cell(Vector2i(road_x0 - 1, y), SOURCE, KERB_RIGHT)
-		for x: int in range(road_x0, road_x1 + 1):
-			_ground.set_cell(Vector2i(x, y), SOURCE, LINE_VERTICAL if x == centre_x - 1 else ASPHALT)
-		_ground.set_cell(Vector2i(road_x1 + 1, y), SOURCE, KERB_LEFT)
-		_ground.set_cell(Vector2i(road_x1 + 2, y), SOURCE, SIDEWALK)
-
-	# Cross streets, full width, with sidewalks and crosswalks over 150th Street.
-	for street: Dictionary in data["cross_streets"]:
-		var width: int = int(street["width"])
-		var centre: float = float(street["centre_y"])
-		var top: int = floori(centre - width / 2.0 + 0.5)
-		var bottom: int = top + width - 1
-		var has_centre_line: bool = not String(street["name"]).contains("Service Road")
-		for x: int in _size.x:
-			var in_150th: bool = x >= road_x0 - 2 and x <= road_x1 + 2
-			for y: int in range(top, bottom + 1):
-				var tile: Vector2i = ASPHALT
-				if has_centre_line and y == floori(centre - 0.01) and not (x >= road_x0 and x <= road_x1):
-					tile = LINE_HORIZONTAL
-				if in_150th and (x < road_x0 or x > road_x1):
-					tile = CROSSWALK_HORIZONTAL_BARS
-				_ground.set_cell(Vector2i(x, y), SOURCE, tile)
-			if top - 2 >= 0 and not (x >= road_x0 and x <= road_x1):
-				_ground.set_cell(Vector2i(x, top - 2), SOURCE, SIDEWALK)
-				_ground.set_cell(Vector2i(x, top - 1), SOURCE, KERB_BOTTOM)
-			elif x >= road_x0 and x <= road_x1 and top - 2 >= 0:
-				_ground.set_cell(Vector2i(x, top - 2), SOURCE, CROSSWALK_VERTICAL_BARS)
-				_ground.set_cell(Vector2i(x, top - 1), SOURCE, ASPHALT)
-			if bottom + 2 < railing_y:
-				if x >= road_x0 and x <= road_x1:
-					_ground.set_cell(Vector2i(x, bottom + 1), SOURCE, ASPHALT)
-					_ground.set_cell(Vector2i(x, bottom + 2), SOURCE, CROSSWALK_VERTICAL_BARS)
-				else:
-					_ground.set_cell(Vector2i(x, bottom + 1), SOURCE, KERB_TOP)
-					_ground.set_cell(Vector2i(x, bottom + 2), SOURCE, SIDEWALK)
-
-	# Cross Island Parkway: below grade, behind a railing; 150th Street crosses on a bridge.
-	for y: int in range(railing_y, _size.y):
-		for x: int in _size.x:
-			if x >= road_x0 - 2 and x <= road_x1 + 2:
-				continue
-			var bridge_edge: bool = x == road_x0 - 3 or x == road_x1 + 3
-			var tile: Vector2i = RAILING if y == railing_y or bridge_edge else PARKWAY
-			_solids.set_cell(Vector2i(x, y), SOURCE, tile)
-
-
-func _paint_building(building: Dictionary) -> void:
-	var x0: int = int(building["x"])
-	var y0: int = int(building["y"])
-	var w: int = int(building["w"])
-	var h: int = int(building["h"])
-	var row: int = PALETTE_ROWS[String(building["palette"])]
-	for y: int in range(y0, y0 + h):
-		for x: int in range(x0, x0 + w):
-			var column: int = ROOF
-			if y == y0 + h - 1:
-				column = WINDOW if (x - x0) % 2 == 1 else WALL
-			_solids.set_cell(Vector2i(x, y), SOURCE, Vector2i(column, row))
+## Reference labels for what OpenStreetMap lists at each spot today. They are
+## in the "debug_only" group, so the debug overlay's toggle shows and hides them.
+func _add_labels(root: Node, labels: Array) -> void:
+	var holder := Node2D.new()
+	holder.name = "MapLabels"
+	holder.z_index = 50
+	_own(root, root, holder)
+	holder.add_to_group(&"debug_only", true)
+	for i: int in labels.size():
+		var entry: Dictionary = labels[i]
+		var label := Label.new()
+		label.name = "Label%d" % (i + 1)
+		var title: String = entry["name"]
+		label.text = "%s\n(%s)" % [title, entry["kind"]] if not title.is_empty() else String(entry["kind"])
+		label.position = Vector2(float(entry["x"]) * TILE - 40.0, float(entry["y"]) * TILE - 8.0)
+		label.size = Vector2(80.0, 16.0)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.add_theme_font_size_override(&"font_size", 6)
+		label.add_theme_constant_override(&"line_spacing", -2)
+		label.add_theme_constant_override(&"outline_size", 2)
+		label.add_theme_color_override(&"font_outline_color", Color.BLACK)
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_own(root, holder, label)
 
 
 func _add_layer(root: Node, parent: Node, layer_name: String, tile_set: TileSet) -> TileMapLayer:
@@ -172,14 +137,14 @@ func _add_layer(root: Node, parent: Node, layer_name: String, tile_set: TileSet)
 	return layer
 
 
-func _add_bounds(root: Node) -> void:
+func _add_bounds(root: Node, size: Vector2i) -> void:
 	var bounds := StaticBody2D.new()
 	bounds.name = "Bounds"
 	bounds.collision_mask = 0
 	_own(root, root, bounds)
 	var edges: Array[Array] = [
-		[Vector2.DOWN, 0.0], [Vector2.UP, -float(_size.y * TILE)],
-		[Vector2.RIGHT, 0.0], [Vector2.LEFT, -float(_size.x * TILE)],
+		[Vector2.DOWN, 0.0], [Vector2.UP, -float(size.y * TILE)],
+		[Vector2.RIGHT, 0.0], [Vector2.LEFT, -float(size.x * TILE)],
 	]
 	for i: int in edges.size():
 		var shape := WorldBoundaryShape2D.new()
