@@ -1,10 +1,18 @@
-[gd_resource type="Resource" script_class="ShopData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="ShopData" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_shop"]
-[ext_resource type="Resource" path="res://data/items/pizza_slice.tres" id="2_slice"]
+[ext_resource type="Resource" path="res://data/items/pizza_slice.tres" id="2_pizza_slice"]
+[ext_resource type="Resource" path="res://data/items/spark_cola.tres" id="3_spark_cola"]
+[ext_resource type="Resource" path="res://data/items/spark_orange.tres" id="4_spark_orange"]
+[ext_resource type="Resource" path="res://data/items/spark_citrus.tres" id="5_spark_citrus"]
+[ext_resource type="Resource" path="res://data/items/diet_spark.tres" id="6_diet_spark"]
+[ext_resource type="Resource" path="res://data/items/chillsteep_lemon.tres" id="7_chillsteep_lemon"]
+[ext_resource type="Resource" path="res://data/items/chillsteep_peach.tres" id="8_chillsteep_peach"]
+[ext_resource type="Resource" path="res://data/items/chillsteep_raspberry.tres" id="9_chillsteep_raspberry"]
+[ext_resource type="Resource" path="res://data/items/turbolixr.tres" id="10_turbolixr"]
 
 [resource]
 script = ExtResource("1_shop")
 id = &"pizzeria"
 display_name = "PLACEHOLDER pizzeria"
-stock = Array[Resource]([ExtResource("2_slice")])
+stock = Array[Resource]([ExtResource("2_pizza_slice"), ExtResource("3_spark_cola"), ExtResource("4_spark_orange"), ExtResource("5_spark_citrus"), ExtResource("6_diet_spark"), ExtResource("7_chillsteep_lemon"), ExtResource("8_chillsteep_peach"), ExtResource("9_chillsteep_raspberry"), ExtResource("10_turbolixr")])

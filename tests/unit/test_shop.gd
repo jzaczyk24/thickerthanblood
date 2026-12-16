@@ -84,7 +84,7 @@ func test_shop_menu_buy_and_leave() -> void:
 	assert_eq(GameState.inventory.get_count(SLICE), 1, "bought one")
 	await _press(&"interact")
 	assert_eq(GameState.inventory.get_count(SLICE), 2, "bought another")
-	await _press(&"move_down")
+	await _press(&"move_up")  # wraps to Leave, the last row
 	await _press(&"interact")
 	assert_true(not menu.is_open(), "Leave closes it")
 	assert_true(player.controls_enabled, "player free")
@@ -167,3 +167,16 @@ func test_full_pizzeria_loop_buy_and_eat() -> void:
 	assert_true(level.item_menu.is_open(), "item menu")
 	await _press(&"interact")
 	assert_eq(GameState.player.health, start_health + SLICE.restore_health, "recovered HP")
+
+
+func test_pizzeria_sells_drinks() -> void:
+	var drinks: Array[ItemData] = []
+	for item: ItemData in PIZZERIA_SHOP.stock:
+		if item.is_drink:
+			drinks.append(item)
+	var names: Array[String] = []
+	for drink: ItemData in drinks:
+		names.append(drink.display_name)
+	for wanted: String in ["Spark Cola", "Spark Orange", "Diet Spark", "Spark Citrus",
+			"Chillsteep Lemon", "Chillsteep Peach", "Chillsteep Raspberry", "Turbolixr"]:
+		assert_true(names.has(wanted), "sells %s" % wanted)

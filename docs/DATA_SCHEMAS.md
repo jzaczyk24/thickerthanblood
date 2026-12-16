@@ -75,8 +75,10 @@ they can be unit tested without scenes.
 | `description` | `String` | |
 | `restore_health` | `int` | 0 if none |
 | `restore_stamina` | `int` | 0 if none |
+| `cost_health` | `int` | HP lost after use, never below 1 HP (energy drinks) |
 | `price` | `int` | default shop price |
 | `usable_in_combat` | `bool` | |
+| `is_drink` | `bool` | drinks say "drank"; by convention food restores HP and drinks SP (James, 2026-12-16) |
 | `icon` | `Texture2D` | |
 
 ### ShopData — `data/shops/`

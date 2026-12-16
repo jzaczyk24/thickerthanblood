@@ -137,7 +137,7 @@ func test_item_heals_and_uses_turn() -> void:
 	var action: BattleAction = battle.use_item(SLICE)
 	assert_eq(action.kind, BattleAction.Kind.ITEM)
 	assert_eq(action.amount, 30)
-	assert_eq(action.stamina_amount, 5)
+	assert_eq(action.stamina_amount, 0, "food is for HP")
 	assert_eq(player.health, 80)
 	assert_true(not inventory.has(SLICE), "eaten")
 	assert_true(not battle.is_player_turn())

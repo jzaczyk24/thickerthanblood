@@ -8,5 +8,4 @@ id = &"pizza_slice"
 display_name = "Slice of pizza"
 description = "PLACEHOLDER description."
 restore_health = 30
-restore_stamina = 5
 price = 150
