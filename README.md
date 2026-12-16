@@ -51,7 +51,7 @@ godot --headless --path . --import          # first time only, builds the class 
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Expected output ends with `108 passed, 0 failed` and exit code 0. A failure prints the
+Expected output ends with `119 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal
@@ -67,7 +67,8 @@ and out of the pizzeria lands you at the right spot, arrivals don't bounce back)
 sample script, error messages with line numbers, every file in `data/dialogue/` valid), and the dialogue box (locks movement, advances,
 menus wrap, one press is never read twice, controls come back after closing), and NPCs (block the player, turn to face you,
 the counter guy's conversation reaches the shop), and stats (damage, healing and
-stamina never go past their limits).
+stamina never go past their limits), and items (stacks, eating heals without
+overhealing, food isn't wasted at full health, every item file is valid).
 
 Manual checklist (a few minutes):
 
