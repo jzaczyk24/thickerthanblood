@@ -94,7 +94,9 @@ func test_walking_into_the_pizzeria_door_goes_inside() -> void:
 	var street: Level = await _go_to(STREET, &"pizzeria_front")
 	var door: Door = street.get_node("World/PizzeriaDoor")
 	assert_eq(door.target_level, PIZZERIA)
-	await _walk(&"move_up", 30)
+	# Freddy's door faces 150th Street: up the sidewalk, then into the wall.
+	await _walk(&"move_up", 12)
+	await _walk(&"move_left", 30)
 	var inside: Level = await _await_scene(PIZZERIA)
 	assert_eq(GameState.spawn, &"entrance")
 	assert_vec_almost_eq(inside.player.global_position, inside.find_spawn(&"entrance").global_position, 1.0, "at the entrance")

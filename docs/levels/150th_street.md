@@ -41,11 +41,14 @@ grey for small outbuildings such as garages.
 
 ## Doors
 
-- **Pizzeria** (placeholder storefront until James picks one): the food and drink
-  building at the south-west corner of 150th Street and 14th Avenue, door in cell (4, 58)
-  of its south wall. Walk into it to enter `src/levels/pizzeria/pizzeria.tscn`; walking
-  out of the pizzeria puts you at spawn point `pizzeria_front`. Set in
-  `tools/build_150th_street.gd` (`PIZZERIA_DOOR_CELL`).
+- **Pizzeria = Freddy's, 12-66 150th Street** (James, 2026-12-16). OSM has no 12-66, so
+  it is the corner building OSM tags 12-68 (way 284640453), repainted orange, door in cell
+  (26, 55) of its east wall facing 150th Street. Walk into the wall at the door to enter
+  `src/levels/pizzeria/pizzeria.tscn` (walking up the sidewalk past it doesn't); walking
+  out puts you at spawn point `pizzeria_front`, just south of the door. A new game starts
+  a few steps north of the door. Set in `tools/build_150th_street.gd`
+  (`PIZZERIA_OSM_ID`, `PIZZERIA_DOOR_CELL`, `NEW_GAME_SPAWN`). The blockout now records
+  each building's cell bounds.
 
 ## Reference labels (debug only)
 
@@ -57,7 +60,7 @@ They are reference only, not game content: no real business name goes into the g
 |---|---|---|
 | Jumbo 99 Cent Discount | general store | Block 1, west, at 12th Road |
 | Blessed Presbyterian Church | place of worship | Block 1, east, at 12th Road |
-| Casa Asia | restaurant | Block 1, west, at 14th Avenue |
+| Casa Asia | restaurant | Block 1, west, at 14th Avenue. James: a Chinese and sushi place that does everything, none of it well |
 | End Zone Sports Bar | bar | Block 2, west, at 14th Avenue |
 | 7-Eleven | convenience store | Block 2, west |
 | Two dentists | dentist | Block 2, east |

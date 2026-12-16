@@ -85,8 +85,8 @@ func test_win_round_trip_keeps_position_flags_and_items() -> void:
 	var level: Level = await _to_street_outside_pizzeria()
 	var trigger: EncounterTrigger = _trigger(level)
 	var player: Player = level.player
-	player.global_position = trigger.global_position + Vector2(-40, 0)
-	player.facing = Vector2.RIGHT
+	player.global_position = trigger.global_position + Vector2(0, -40)
+	player.facing = Vector2.DOWN
 	var started_at: Vector2 = player.global_position
 	trigger.start(player)
 	var combat: CombatScene = await _await_scene(GameState.COMBAT_SCENE) as CombatScene
@@ -100,7 +100,7 @@ func test_win_round_trip_keeps_position_flags_and_items() -> void:
 	combat.confirm()
 	level = await _await_scene(STREET) as Level
 	assert_eq(level.player.global_position, started_at, "back where the fight started")
-	assert_eq(level.player.facing, Vector2.RIGHT)
+	assert_eq(level.player.facing, Vector2.DOWN)
 	assert_eq(GameState.inventory.get_count(SLICE), 2, "items kept")
 	assert_eq(GameState.get_flag(&"some_story_flag"), 3, "flags kept")
 	assert_eq(GameState.money, money + ENCOUNTER.reward_money, "rewarded")
@@ -139,3 +139,13 @@ func test_title_new_game_starts_fresh_on_the_street() -> void:
 
 func test_title_is_the_main_scene() -> void:
 	assert_eq(ProjectSettings.get_setting("application/run/main_scene"), GameState.TITLE_SCENE)
+
+
+func test_walking_up_the_sidewalk_past_freddys_does_not_go_inside() -> void:
+	var level: Level = await _to_street_outside_pizzeria()
+	Input.action_press(&"move_up")
+	for i: int in 40:
+		await tree.physics_frame
+	Input.action_release(&"move_up")
+	assert_eq(tree.current_scene, level, "still on the street")
+	assert_true(level.player.global_position.y < 55 * 32, "walked past the door")

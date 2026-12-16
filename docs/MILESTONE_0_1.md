@@ -104,8 +104,8 @@ After the loop: the bodega and clothing shop (rest of 6 and 14), equipment (12),
 pause menu (13), quests and the substory (18, 19), saving (20), title screen (21),
 builds (22) and polish (23).
 
-Placeholders until James decides: which storefront on 150th Street is the pizzeria
-(the generator picks a food-and-drink building near 14th Avenue), all dialogue lines,
+Placeholders until James decides: (the pizzeria is Freddy's, 12-66 150th Street,
+decided 2026-12-16), all dialogue lines,
 the slice's price and healing, and the street encounter's enemy.
 
 
