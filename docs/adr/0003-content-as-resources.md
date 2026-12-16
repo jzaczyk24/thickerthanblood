@@ -14,8 +14,9 @@ are JSON/CSV files with our own loader, or Godot custom Resources (`.tres`).
 - **Dialogue tooling is undecided.** Options: (a) our own `DialogueData` Resources as
   in DATA_SCHEMAS.md, edited in the inspector, simple but clumsy for long branching
   scenes; (b) a writer-friendly text format (an existing addon such as Dialogue
-  Manager, or our own small parser) that compiles to data. This depends on how the
-  narrative team writes, so it is a question for the team before task 6.
+  Manager, or our own small parser) that compiles to data.
+- Update 2026-12-16: James writes all dialogue himself. The tooling choice should fit
+  his writing workflow; to be settled with him before task 6.
 
 ## Consequences
 - No custom loaders or schema validation code for most data.
