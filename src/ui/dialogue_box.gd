@@ -22,9 +22,9 @@ var _runner: DialogueRunner
 var _options: PackedStringArray = []
 var _selected: int = 0
 var _revealed: float = 0.0
-## True until interact has been let go after opening or confirming, so one
-## press is never read twice.
-var _needs_release: bool = false
+## One press is never read twice: not the one that opened the box, and not
+## by the next menu after it closes.
+var _guard := PressGuard.new()
 
 @onready var _speaker: Label = %Speaker
 @onready var _text: Label = %Text
@@ -51,11 +51,9 @@ func play(dialogue: DialogueScript, section: StringName = DialogueScript.START) 
 	_runner.choices_shown.connect(_on_choices)
 	_runner.event_raised.connect(func(event_name: StringName) -> void: event_raised.emit(event_name))
 	_runner.finished.connect(_on_finished)
-	# The press that opened the box may already be let go but still count as
-	# "just pressed" for the rest of this physics frame.
-	_needs_release = Input.is_action_pressed(&"interact") or Input.is_action_just_pressed(&"interact")
+	_guard.arm(&"interact")
 	if is_instance_valid(player):
-		player.controls_enabled = false
+		player.lock_controls(&"dialogue")
 	visible = true
 	_runner.start(section)
 
@@ -75,18 +73,13 @@ func get_selected() -> int:
 func _physics_process(_delta: float) -> void:
 	if not is_open():
 		return
-	# A press only counts once the previous one was let go, checked before
-	# clearing so a quick tap that opened the box can't also advance it.
-	var confirm: bool = not _needs_release and Input.is_action_just_pressed(&"interact")
-	if _needs_release and not Input.is_action_pressed(&"interact"):
-		_needs_release = false
+	var confirm: bool = _guard.take(&"interact")
 	if is_choosing():
 		if Input.is_action_just_pressed(&"move_down"):
 			_select(_selected + 1)
 		elif Input.is_action_just_pressed(&"move_up"):
 			_select(_selected - 1)
 	if confirm:
-		_needs_release = true
 		_confirm()
 
 
@@ -151,4 +144,4 @@ func _on_finished() -> void:
 	# box doesn't also start a new conversation.
 	await get_tree().physics_frame
 	if is_instance_valid(player) and not is_open():
-		player.controls_enabled = true
+		player.unlock_controls(&"dialogue")

@@ -20,8 +20,18 @@ const INTERACT_REACH: float = 28.0
 ## future animation and interaction can use it.
 var facing: Vector2 = Vector2.DOWN
 
-## Set false while a menu or dialogue owns input.
-var controls_enabled: bool = true
+## False while anything holds a lock (see [method lock_controls]). Setting it
+## directly adds or removes a generic lock, for tests and quick hacks.
+var controls_enabled: bool:
+	get:
+		return _locks.is_empty()
+	set(value):
+		if value:
+			_locks.erase(&"manual")
+		else:
+			_locks[&"manual"] = true
+
+var _locks: Dictionary[StringName, bool] = {}
 
 @onready var _sprite: DirectionalSprite = %Sprite
 @onready var _probe: RayCast2D = %InteractProbe
@@ -42,6 +52,16 @@ func _physics_process(_delta: float) -> void:
 	_sprite.show_state(get_facing_index(), direction != Vector2.ZERO)
 	if controls_enabled and Input.is_action_just_pressed(&"interact"):
 		try_interact()
+
+
+## Stops movement and interaction until every holder has unlocked, so a
+## dialogue closing can't hand control back while a shop is still open.
+func lock_controls(holder: StringName) -> void:
+	_locks[holder] = true
+
+
+func unlock_controls(holder: StringName) -> void:
+	_locks.erase(holder)
 
 
 ## Interacts with the [Interactable] directly in front of the player, if any.

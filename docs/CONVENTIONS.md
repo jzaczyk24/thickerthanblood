@@ -83,9 +83,9 @@ re-run it rather than hand-editing the input map, so bindings stay reviewable.
 |---|---|---|
 | `move_left/right/up/down` | WASD (physical keys) and arrow keys | D-pad and left stick (deadzone 0.25) |
 | `interact` | E, Space, Enter | A (bottom face button) |
+| `cancel` | Escape, Backspace | B (right face button) |
+| `menu_open` | Tab, Escape | Start |
 | `debug_toggle_overlay` | F3 | Back / Select / View |
-
-Future actions follow the same `verb_object` pattern: `cancel`, `menu_open`.
 
 ## Tiles
 
