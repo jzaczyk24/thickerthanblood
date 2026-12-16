@@ -18,6 +18,12 @@ are JSON/CSV files with our own loader, or Godot custom Resources (`.tres`).
 - Update 2026-12-16: James writes all dialogue himself. The tooling choice should fit
   his writing workflow; to be settled with him before task 6.
 
+Update 2026-12-16 (task 7): **James chose plain-text script files.** Conversations are
+`.txt` files in `data/dialogue/` in a small screenplay-like format of our own
+(docs/DIALOGUE_FORMAT.md), parsed at run time by `DialogueScript` and played by
+`DialogueRunner`. No addon. Parse errors carry file and line numbers. Exports must
+include `data/dialogue/*.txt` (non-resource files), set in the export presets.
+
 ## Consequences
 - No custom loaders or schema validation code for most data.
 - Bulk editing many items is slower in the inspector than in a spreadsheet; an import
