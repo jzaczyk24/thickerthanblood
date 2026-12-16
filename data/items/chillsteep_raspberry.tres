@@ -4,9 +4,10 @@
 
 [resource]
 script = ExtResource("1_item")
-id = &"soda"
-display_name = "Can of soda"
+id = &"chillsteep_raspberry"
+display_name = "Chillsteep Raspberry"
 description = "PLACEHOLDER description."
-restore_stamina = 10
-price = 100
+restore_stamina = 15
+cost_health = 0
+price = 150
 is_drink = true

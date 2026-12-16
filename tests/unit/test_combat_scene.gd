@@ -142,7 +142,7 @@ func test_cancel_leaves_item_menu() -> void:
 func test_drinking_in_combat() -> void:
 	var player := CharacterState.new(_character(100, 30, 10, 10))
 	player.spend_stamina(20)
-	inventory.add(preload("res://data/items/soda.tres"))
+	inventory.add(preload("res://data/items/spark_cola.tres"))
 	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
 	await _wait_for(combat, CombatScene.Mode.COMMAND)
 	combat.choose(2)
@@ -150,3 +150,15 @@ func test_drinking_in_combat() -> void:
 	assert_eq(player.stamina, 20)
 	assert_true(combat.get_message().contains("drinks"), combat.get_message())
 	assert_true(combat.get_message().contains("SP +10"))
+
+
+func test_turbolixr_in_combat_shows_the_cost() -> void:
+	var player := CharacterState.new(_character(100, 50, 10, 10))
+	player.spend_stamina(50)
+	inventory.add(preload("res://data/items/turbolixr.tres"))
+	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
+	await _wait_for(combat, CombatScene.Mode.COMMAND)
+	combat.choose(2)
+	combat.choose(0)
+	assert_eq(player.health, 85)
+	assert_true(combat.get_message().contains("SP +40, HP -15"), combat.get_message())

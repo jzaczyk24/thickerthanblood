@@ -2,8 +2,9 @@ extends TestCase
 ## Task 11: consumables and the inventory.
 
 const SLICE: ItemData = preload("res://data/items/pizza_slice.tres")
-const SODA: ItemData = preload("res://data/items/soda.tres")
-const ICED_TEA: ItemData = preload("res://data/items/iced_tea.tres")
+const SODA: ItemData = preload("res://data/items/spark_cola.tres")
+const TEA: ItemData = preload("res://data/items/chillsteep_peach.tres")
+const TURBO: ItemData = preload("res://data/items/turbolixr.tres")
 const ITEM_DIR: String = "res://data/items/"
 
 var player: CharacterState
@@ -65,9 +66,32 @@ func test_stamina_alone_is_reason_enough() -> void:
 
 func test_food_restores_hp_and_drinks_restore_sp() -> void:
 	assert_true(SLICE.restore_health > 0 and SLICE.restore_stamina == 0, "slice: HP only")
-	for drink: ItemData in [SODA, ICED_TEA]:
+	for drink: ItemData in [SODA, TEA, TURBO]:
 		assert_true(drink.is_drink, "%s is a drink" % drink.id)
 		assert_true(drink.restore_stamina > 0 and drink.restore_health == 0, "%s: SP only" % drink.id)
+
+
+func test_turbolixr_trades_hp_for_lots_of_sp() -> void:
+	assert_true(TURBO.restore_stamina > 2 * TEA.restore_stamina, "a ton of SP")
+	player.spend_stamina(30)
+	inventory.add(TURBO)
+	assert_true(inventory.use(TURBO, player))
+	assert_eq(player.stamina, mini(TURBO.restore_stamina, 30), "capped at max SP")
+	assert_eq(player.health, 100 - TURBO.cost_health, "costs HP")
+
+
+func test_turbolixr_never_knocks_you_out() -> void:
+	player.take_damage(95)
+	player.spend_stamina(30)
+	inventory.add(TURBO)
+	assert_true(inventory.use(TURBO, player))
+	assert_eq(player.health, 1, "left at 1 HP")
+
+
+func test_turbolixr_refused_at_full_sp() -> void:
+	inventory.add(TURBO)
+	assert_true(not inventory.use(TURBO, player), "no SP to gain, so no HP lost")
+	assert_eq(player.health, 100)
 
 
 func test_drink_not_needed_at_full_stamina() -> void:
@@ -80,6 +104,7 @@ func test_describe_restored() -> void:
 	assert_eq(ItemData.describe_restored(30, 0), "HP +30")
 	assert_eq(ItemData.describe_restored(0, 10), "SP +10")
 	assert_eq(ItemData.describe_restored(5, 10), "HP +5, SP +10")
+	assert_eq(ItemData.describe_restored(-15, 30), "SP +30, HP -15")
 	assert_eq(SODA.get_use_verb(), "Drank")
 	assert_eq(SLICE.get_use_verb(), "Ate")
 

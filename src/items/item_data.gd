@@ -9,6 +9,9 @@ extends Resource
 @export_multiline var description: String = ""
 @export var restore_health: int = 0
 @export var restore_stamina: int = 0
+## Health it takes away when used, after restoring: energy drinks
+## (James, 2026-12-16). Never drops the user below 1 HP.
+@export var cost_health: int = 0
 ## Default shop price, in cents.
 @export var price: int = 0
 @export var usable_in_combat: bool = true
@@ -32,13 +35,16 @@ func get_use_verb() -> String:
 	return "Drank" if is_drink else "Ate"
 
 
-## What using it did, such as "HP +30" or "SP +10", for messages.
+## What using it did, such as "HP +30", "SP +10" or "SP +40, HP -15", for
+## messages. Takes the change in each, so a loss shows as negative.
 static func describe_restored(health: int, stamina: int) -> String:
 	var parts := PackedStringArray()
 	if health > 0:
 		parts.append("HP +%d" % health)
 	if stamina > 0:
 		parts.append("SP +%d" % stamina)
+	if health < 0:
+		parts.append("HP %d" % health)
 	return ", ".join(parts)
 
 
@@ -49,4 +55,6 @@ func use_on(target: CharacterState) -> bool:
 		target.heal(restore_health)
 	if restore_stamina > 0:
 		target.restore_stamina(restore_stamina)
+	if cost_health > 0:
+		target.take_damage(mini(cost_health, target.health - 1))
 	return true

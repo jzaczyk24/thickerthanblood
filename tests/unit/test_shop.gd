@@ -174,4 +174,9 @@ func test_pizzeria_sells_drinks() -> void:
 	for item: ItemData in PIZZERIA_SHOP.stock:
 		if item.is_drink:
 			drinks.append(item)
-	assert_eq(drinks.size(), 2, "soda and iced tea")
+	var names: Array[String] = []
+	for drink: ItemData in drinks:
+		names.append(drink.display_name)
+	for wanted: String in ["Spark Cola", "Spark Orange", "Diet Spark", "Spark Citrus",
+			"Chillsteep Lemon", "Chillsteep Peach", "Chillsteep Raspberry", "Turbolixr"]:
+		assert_true(names.has(wanted), "sells %s" % wanted)
