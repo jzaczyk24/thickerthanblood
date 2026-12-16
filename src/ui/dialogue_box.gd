@@ -51,7 +51,9 @@ func play(dialogue: DialogueScript, section: StringName = DialogueScript.START) 
 	_runner.choices_shown.connect(_on_choices)
 	_runner.event_raised.connect(func(event_name: StringName) -> void: event_raised.emit(event_name))
 	_runner.finished.connect(_on_finished)
-	_needs_release = Input.is_action_pressed(&"interact")
+	# The press that opened the box may already be let go but still count as
+	# "just pressed" for the rest of this physics frame.
+	_needs_release = Input.is_action_pressed(&"interact") or Input.is_action_just_pressed(&"interact")
 	if is_instance_valid(player):
 		player.controls_enabled = false
 	visible = true

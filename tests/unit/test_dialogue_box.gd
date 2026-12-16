@@ -160,3 +160,14 @@ func test_levels_have_a_wired_dialogue_box() -> void:
 	scratch.add_child(level)
 	assert_true(level.dialogue_box != null, "pizzeria has a dialogue box")
 	assert_eq(level.dialogue_box.player, level.player, "wired to the player")
+
+
+func test_tap_released_before_the_box_runs_is_not_read_twice() -> void:
+	# A quick tap: let go in the same physics frame the box opens, before the
+	# box's own physics step, while the press still counts as "just pressed".
+	Input.action_press(&"interact")
+	await tree.physics_frame
+	Input.action_release(&"interact")
+	box.play(DialogueScript.parse(SCRIPT_TEXT))
+	await physics_frames(3)
+	assert_eq(_text(), "First line.", "still on the first line")
