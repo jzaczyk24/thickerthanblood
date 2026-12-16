@@ -13,6 +13,7 @@ pillar appears once, at vertical-slice scope:
 | Combat | One complete turn-based encounter: basic attack, one special ability (costs stamina), consumables, victory and defeat | Advanced mechanics, status effects, party management |
 | Progression and equipment | Clothing, weapon and accessory slots; data-driven stat modifiers; a handful of items | Extensive catalogues, levelling curves, relationship systems |
 | Food and drink | One bodega and one pizzeria selling consumables that restore health and stamina | Business management |
+| Shopping for gear | One clothing and gear shop selling equipment | Large catalogues |
 | Substories | One short substory: NPC interaction, quest progression, a fight, a reward | Multiple substories |
 | Saving | One save slot: player state, inventory, equipment, money, location, quest progress, flags | Multiple slots, autosave |
 | Builds | Standalone Windows and macOS builds | Other platforms, store integration |
@@ -42,12 +43,12 @@ macOS build.
 | DoD | Criteria | Tasks |
 |---|---|---|
 | 1 | From the title screen, **New Game** starts on the street. The whole street is walkable with keyboard or gamepad; collision and camera behave at every edge. | 1, 2, 3, 21 |
-| 2 | A door leads into the bodega (and the pizzeria). Buying food deducts money and adds the item; it can't be bought without enough money. Leaving returns the player outside the door. | 4, 5, 6, 14 |
+| 2 | A door leads into the bodega (and the pizzeria, and the clothing and gear shop). Buying food deducts money and adds the item; it can't be bought without enough money. Leaving returns the player outside the door. | 4, 5, 6, 14 |
 | 3 | Interacting with the NPC opens branching dialogue (James's script); choices set story flags that change later dialogue. | 7, 8, 9 |
 | 4 | The substory leads into a turn-based fight: basic attack, one special ability that spends stamina, item use, victory and defeat. | 15, 16, 17 |
 | 5 | Food restores health and/or stamina, from the pause menu and during combat, and can't overheal. | 11, 13, 15 |
 | 6 | The substory starts from the NPC, advances through its stages, and on completion grants its reward exactly once. | 18, 19 |
-| 7 | Better clothing can be bought, equipped in the clothing slot, and visibly improves stats in the menu. Weapon and accessory slots work the same way. | 12, 13, 14 |
+| 7 | Better clothing can be bought at the clothing and gear shop, equipped in the clothing slot, and visibly improves stats in the menu. Weapon and accessory slots work the same way. | 12, 13, 14 |
 | 8 | **Save**, quit, launch again, **Continue**: location, position, health, stamina, money, inventory, equipment, flags and quest stage are restored exactly. | 20, 21 |
 
 Overall: a playthrough takes roughly 10 to 15 minutes with no blocking bugs, and the
@@ -71,7 +72,7 @@ automated suite passes headless with each task's tests included.
 | 1 | Player controller and placeholder test street: 8-direction movement, collision, keyboard + gamepad, camera follow | | Tests: speed on every heading, analog snapping, facing, wall block and slide, world edges, camera wiring. Manual: walk with keyboard and a controller. | **Done** |
 | 2 | Tile-based street: placeholder 16 px tileset, ground and building `TileMapLayer`s with collision, replacing the ColorRect ground and block buildings | 1 | Tests: building tiles block the player, ground tiles don't, every building tile has collision. Manual: street reads the same as before. | **Done, in review** |
 | 2b | 150th Street blockout: the real two blocks from 12th Road to the Cross Island Parkway, from OpenStreetMap at 1 tile = 2 m; becomes the main scene | 2 | Tests: level wiring, ground walkable, buildings and parkway railing solid, sidewalk and bridge walkable. | **Done, in review** |
-| 3 | Directional walk animation with placeholder frames, driven by `facing` and moving/idle | 1 | Test: animation matches facing and state in all 8 directions. Needs a decision: 4- or 8-direction sprites. | |
+| 3 | Directional walk animation with placeholder frames for **8 directions** (decided), driven by `facing` and moving/idle | 1 | Test: animation matches facing and state in all 8 directions. | |
 | 4 | Interaction: `interact` action, facing probe on the player, `Interactable` Area2D (layer 4) emitting `interacted` | 1 | Tests: interacting while facing an interactable fires once; facing away does not. | |
 | 5 | `GameState` autoload: story flags, money, current location; `changed` signals | | Unit tests for every operation. | |
 | 6 | Doors and scene transitions: a `Door` interactable that loads a level and places the player at a named spawn point; placeholder bodega and pizzeria interiors | 4, 5 | Tests: entering and leaving puts the player at the right spawn in the right level. | |
@@ -92,7 +93,7 @@ automated suite passes headless with each task's tests included.
 | 11 | Items and inventory: `ItemData` (consumables restoring health and/or stamina), `Inventory` with stack counts | 10 | Unit tests: add, remove, use, can't use at full health, can't go below zero. | |
 | 12 | Equipment: `EquipmentData` with clothing, weapon and accessory slots and stat modifiers; equip and unequip on `CharacterState` | 10, 11 | Unit tests for totals with and without gear; a test validates every `.tres` in `data/`. | |
 | 13 | Pause menu: status (health, stamina, stats, money), inventory with item use, equipment screen | 8, 11, 12 | Test: using a consumable from the menu restores stats. Manual: navigate with keyboard and gamepad. | |
-| 14 | Shops: `ShopData` (stock and prices), shop UI, bodega and pizzeria counters with placeholder stock | 6, 9, 11, 13 | Tests: buying deducts money and adds the item; can't buy without enough money. | |
+| 14 | Shops: `ShopData` (stock and prices), shop UI; three shops with placeholder stock: the bodega and pizzeria (food and drink) and a clothing and gear shop (equipment) | 6, 9, 11, 13 | Tests: buying deducts money and adds the item; can't buy without enough money. | |
 
 ### Combat
 
@@ -113,14 +114,16 @@ automated suite passes headless with each task's tests included.
 | 22 | Desktop export: Windows and macOS presets and a documented build command; builds launch and reach the title screen | 21 | Manual: run both builds. See limitations on macOS signing. | |
 | 23 | Slice polish: full playthrough, pacing to 10 to 15 minutes, bug fixes, placeholder audio | all | Slice acceptance criteria above all pass. | |
 
+## Decided
+
+- **Sprites face 8 directions** (James, 2026-12-16).
+- **Clothing is sold in its own clothing and gear shop** (James, 2026-12-16). Which
+  storefront on 150th Street it occupies is still to be chosen.
+- **2D top-down, north up, FFVI-style building fronts** (James, 2026-12-16).
+
 ## Open decisions
 
 - **Dialogue format** (before task 7): what James finds fastest to write in.
-- **Sprite directions** (before task 3): 4 or 8 directional sprites. Movement stays
-  8-way either way.
 - **Defeat handling** (before task 17): retry the fight, or reload the last save.
-- **Where clothing is sold** (before task 14): DoD 7 needs a place to buy clothing,
-  but only the bodega and pizzeria are named. Options: a third storefront, a street
-  vendor, or one of the two shops also selling clothing. James's call.
 - **macOS distribution** (before task 22): unsigned builds need a right-click → Open
   on first launch; signing and notarisation need an Apple Developer account.
