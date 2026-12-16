@@ -13,6 +13,11 @@ testing scenes in isolation.
   expose properties and never reach up the tree.
 - Avoid an event bus until two unrelated systems actually need to talk.
 
+Update 2026-12-16 (task 5): `GameState` is now an autoload, as planned. Its script
+has `class_name GameStateNode` (an autoload can't share its name with a class), so tests
+create a fresh instance instead of touching the global one. It holds money, story flags
+and location; inventory, party and quest progress join it in later tasks.
+
 ## Consequences
 - Every scene built so far runs on its own (F6) and in tests.
 - Some wiring lives in level scenes. That's intended: the level is where pieces meet.

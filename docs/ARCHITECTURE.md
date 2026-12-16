@@ -39,17 +39,18 @@ Rules that keep these pieces independent:
   reaches up the tree (`get_parent()`, absolute paths); it emits a signal or exposes a
   property, and the parent wires it. The level wires `GameCamera.target` to the
   `Player`; the player does not know a camera exists.
-- **No global state until it is needed.** There are no autoloads in 0.1. The first
-  likely autoload is a `GameState` for story flags and save data, added with the
-  first system that needs to persist something (ADR 0006).
+- **One piece of global state.** `GameState` (task 5) is the only autoload: money,
+  story flags and the player's location. Everything else is wired by parents
+  (ADR 0006). Scenes read and write `GameState`; it never reaches into scenes.
 - **Exploration and combat are separate scenes.** Combat will be entered and exited
   through a narrow interface (an encounter Resource in, a result out), so it can be
   developed and tested in its own test scene.
 
-## What is built (Milestone 0.1, tasks 1 to 4)
+## What is built (Milestone 0.1, tasks 1 to 5)
 
 | Piece | Path | Responsibility |
 |---|---|---|
+| `GameState` | `src/core/game_state.gd` | Autoload (class `GameStateNode`). Money in whole cents (`add_money`, `spend_money` refuses if short, `can_afford`), story flags (`set_flag`, `get_flag`, `is_flag_set`, `clear_flag`), location (`set_location(level_path, spawn)`), `reset()` for a new game. Emits `money_changed`, `flag_changed`, `location_changed`. Placeholder starting money: $20.00. |
 | `Direction8` | `src/core/direction_8.gd` | Pure static helpers: snap a vector to 8 directions, index and name them. |
 | `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`, drives its `DirectionalSprite`. On `interact` it casts a 14 px `RayCast2D` from its feet along `facing` and calls `interact()` on the `Interactable` it hits, then emits `interacted(target)`. `controls_enabled` lets a future menu or dialogue lock movement and interaction. |
 | `Interactable` | `src/world/interaction/` | `Area2D` on layer 4 with an `enabled` flag; `interact(by)` emits `interacted(by)`. Owners (doors, NPCs) listen and decide what happens. The bus stops on 150th Street carry one as a placeholder. |

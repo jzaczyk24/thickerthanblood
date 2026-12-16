@@ -115,7 +115,7 @@ the slice's price and healing, and the street encounter's enemy.
 | 2c | OSM detail pass: real footprints, parking, parkway interchange, trees, walls, bus stops and bike racks; today's POIs as debug-only labels | 2b | Tests: level wiring, all map detail solid, 150th Street open end to end, walls stop the player, labels follow the debug toggle. | **Done** |
 | 3 | Directional walk animation with placeholder frames for **8 directions** (decided), driven by `facing` and moving/idle | 1 | Test: animation matches facing and state in all 8 directions. | **Done** |
 | 4 | Interaction: `interact` action, facing probe on the player, `Interactable` Area2D (layer 4) emitting `interacted` | 1 | Tests: interacting while facing an interactable fires once; facing away does not. | **Done, in review** |
-| 5 | `GameState` autoload: story flags, money, current location; `changed` signals | | Unit tests for every operation. | |
+| 5 | `GameState` autoload: story flags, money, current location; `changed` signals | | Unit tests for every operation. | **Done, in review** |
 | 6 | Doors and scene transitions: a `Door` interactable that loads a level and places the player at a named spawn point; placeholder bodega and pizzeria interiors | 4, 5 | Tests: entering and leaving puts the player at the right spawn in the right level. | |
 
 ### Dialogue and NPCs

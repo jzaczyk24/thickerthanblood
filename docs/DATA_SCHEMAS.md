@@ -125,7 +125,7 @@ Tooling is an open decision (ADR 0003). If we build our own, the minimum is:
 
 ## Story flags
 
-- Stored in `GameState` (future autoload) as `Dictionary[StringName, Variant]`
+- Stored in the `GameState` autoload as `Dictionary[StringName, Variant]`
   (mostly `bool`, sometimes `int`).
 - Naming: `<scope>_<subject>_<state>`, for example `main_<chapter>_<event>` or
   `sub_<substory_id>_<stage>`. The narrative docs decide the actual flags.

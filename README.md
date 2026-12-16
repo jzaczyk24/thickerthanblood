@@ -49,7 +49,7 @@ godot --headless --path . --import          # first time only, builds the class 
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Expected output ends with `50 passed, 0 failed` and exit code 0. A failure prints the
+Expected output ends with `64 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal
@@ -57,9 +57,10 @@ headings, partial analog input, facing memory, wall blocking, sliding along wall
 world edges, the level wiring the camera to the player, and the street's tile
 layers (building tiles solid, ground walkable, gaps between buildings open), and the
 150th Street level (wiring, solid map detail, 150th Street open end to end,
-walls stop the player, reference labels follow the debug toggle), the walk and idle animations in all 8 directions, and interaction (fires once per
+walls stop the player, reference labels follow the debug toggle), the walk and idle animations in all 8 directions, interaction (fires once per
 press, only on what's in front of you and within reach, in all 8 directions, never when
-disabled or while controls are locked).
+disabled or while controls are locked), and `GameState` (money can't go negative,
+flags, location, reset).
 
 Manual checklist (a few minutes):
 
