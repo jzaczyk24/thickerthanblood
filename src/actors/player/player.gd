@@ -12,21 +12,22 @@ extends CharacterBody2D
 ## future animation and interaction can use it.
 var facing: Vector2 = Vector2.DOWN
 
-@onready var _facing_marker: Node2D = %FacingMarker
+@onready var _sprite: DirectionalSprite = %Sprite
 
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-	_update_facing_marker()
+	_sprite.show_state(get_facing_index(), false)
 
 
 func _physics_process(_delta: float) -> void:
 	var direction: Vector2 = Direction8.snap(read_move_input())
 	velocity = direction * move_speed
-	if direction != Vector2.ZERO and direction != facing:
+	if direction != Vector2.ZERO:
 		facing = direction
-		_update_facing_marker()
 	move_and_slide()
+	# Walking into a wall still animates the walk, as in classic JRPGs.
+	_sprite.show_state(get_facing_index(), direction != Vector2.ZERO)
 
 
 ## Raw analog/digital movement input in the range [-1, 1] on each axis.
@@ -38,7 +39,3 @@ func read_move_input() -> Vector2:
 ## Facing as a [Direction8] index (0 = east, clockwise).
 func get_facing_index() -> int:
 	return Direction8.to_index(facing)
-
-
-func _update_facing_marker() -> void:
-	_facing_marker.rotation = facing.angle()
