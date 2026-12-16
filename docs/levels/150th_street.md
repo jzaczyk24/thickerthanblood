@@ -47,10 +47,11 @@ tile blocks at their real offsets, skipped where they would overlap.
 - **2002 accuracy.** OSM shows the street as it is today. Uses and even some buildings
   may differ from 2002. Business names are deliberately left out: what each storefront
   was in 2002, and which ones become the game's bodega and pizzeria, is James's call.
-- **Facades face east and west.** With north up, street-facing walls aren't visible in
-  a 3/4 top-down view; only roofs and the south wall row show. Options: keep it (most
-  faithful), or rotate the map so 150th Street runs left to right and the facades on
-  one side face the camera. Decide before final art.
+- **Orientation: north up (decided by James, 2026-12-16).** The game is a 2D top-down
+  16-bit JRPG homage in the vein of Final Fantasy VI. Following that convention,
+  buildings will be drawn with their front wall facing the camera (south), with doors
+  on that wall, even where the real storefront faces 150th Street to the east or west.
+  Final art and door placement (task 6) follow this rule.
 - **Lot detail** (driveways, the parking lot behind the west side of block 2, yards,
   fences, trees, the on-ramp near the south end of block 2) isn't modelled yet.
 - **Street furniture** (lamp posts, hydrants, parked cars, bus stops) isn't placed yet.
