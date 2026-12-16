@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ability"]
+
+[resource]
+script = ExtResource("1_ability")
+id = &"enemy_special"
+display_name = "PLACEHOLDER enemy special"
+description = "PLACEHOLDER description."
+stamina_cost = 5
+power_percent = 150

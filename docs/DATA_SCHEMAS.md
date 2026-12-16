@@ -47,6 +47,8 @@ they can be unit tested without scenes.
 | `id` | `StringName` | |
 | `display_name` | `String` | |
 | `base_stats` | `StatBlock` | |
+| `special` | `AbilityData` | the one special ability usable in combat, optional (built, task 15) |
+| `special_chance` | `float` | enemies only: 0 to 1 chance to use `special` when affordable (built, task 15) |
 | `growth_per_level` | `StatBlock` | simple linear growth to start |
 | `portrait` | `Texture2D` | optional, for dialogue |
 | `overworld_sprites` | `SpriteFrames` | optional |
@@ -85,6 +87,18 @@ they can be unit tested without scenes.
 | `display_name` | `String` | |
 | `stock` | `Array[ItemData]` | unlimited stock in 0.1 |
 | `price_overrides` | `Dictionary[StringName, int]` | item id → price, optional |
+
+### AbilityData — `data/abilities/` (built, task 15)
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | `StringName` | |
+| `display_name` | `String` | |
+| `description` | `String` | |
+| `stamina_cost` | `int` | |
+| `power_percent` | `int` | damage as a percentage of a basic attack |
+
+Damage: `attack * power / 100 - defense / 2`, at least 1, then ±10% variance.
 
 ### EncounterData — `data/encounters/`
 

@@ -144,7 +144,7 @@ the slice's price and healing, and the street encounter's enemy.
 
 | # | Task | Depends on | Done when | Status |
 |---|---|---|---|---|
-| 15 | Combat rules (no UI): turn order by speed, basic attack, one special ability costing stamina, item use, enemy AI picking actions, victory and defeat | 10, 11 | Headless tests run scripted battles to victory and to defeat. | |
+| 15 | Combat rules (no UI): turn order by speed, basic attack, one special ability costing stamina, item use, enemy AI picking actions, victory and defeat | 10, 11 | Headless tests run scripted battles to victory and to defeat. | **Done, in review** (`src/combat/`: `Battle`, `Combatant`, `BattleAction`, `AbilityData`; placeholder enemy in `data/enemies/`) |
 | 16 | Combat scene: command menu, placeholder combatants, health and stamina bars, action feedback | 15 | Manual: complete a fight with keyboard and gamepad. Test: scene reports the result signal. | |
 | 17 | Encounter flow: start from exploration with an `EncounterData`, return to the same spot; rewards (money, items) on victory; defeat leads to retry or reload | 6, 16 | Tests: position, flags and inventory survive the round trip; rewards are granted once. | |
 
