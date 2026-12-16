@@ -46,7 +46,7 @@ Rules that keep these pieces independent:
   through a narrow interface (an encounter Resource in, a result out), so it can be
   developed and tested in its own test scene.
 
-## What is built (Milestone 0.1, tasks 1 to 8)
+## What is built (Milestone 0.1, tasks 1 to 9)
 
 | Piece | Path | Responsibility |
 |---|---|---|
@@ -58,6 +58,7 @@ Rules that keep these pieces independent:
 | `DialogueScript` | `src/dialogue/` | Parses James's plain-text dialogue files (`data/dialogue/*.txt`, format in `docs/DIALOGUE_FORMAT.md`) into sections of steps; collects errors with file and line. |
 | `DialogueRunner` | `src/dialogue/` | Plays a `DialogueScript` with no UI: `start`, `advance`, `choose`; emits `line_shown`, `choices_shown`, `event_raised` (`~ do`), `finished`. Reads and writes flags on a `GameStateNode`. |
 | `DialogueBox` | `src/ui/` | `CanvasLayer` with speaker, letter-by-letter text and choice menus. `play(dialogue)` locks the player's controls; interact reveals then advances, up and down pick a choice; `~ do` events come out as `event_raised`; `closed` when done. One per level (`Level.dialogue_box`), added by the level generators. A press is only read once it was let go, so the press that opens or closes the box never does anything else. |
+| `Npc` | `src/actors/npc/` | `StaticBody2D` on layer 3 with a `DirectionalSprite` and an `Interactable`. Plays `dialogue_path` in the level's `DialogueBox` (wired by the level) and turns to face the player. `talk_reach` extends the talk area downward for talking across a counter. The pizzeria's counter guy is the first one. |
 | `Direction8` | `src/core/direction_8.gd` | Pure static helpers: snap a vector to 8 directions, index and name them. |
 | `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`, drives its `DirectionalSprite`. On `interact` it casts a 28 px `RayCast2D` from its feet along `facing` and calls `interact()` on the `Interactable` it hits, then emits `interacted(target)`. `controls_enabled` lets a future menu or dialogue lock movement and interaction. |
 | `Interactable` | `src/world/interaction/` | `Area2D` on layer 4 with an `enabled` flag; `interact(by)` emits `interacted(by)`. Owners (doors, NPCs) listen and decide what happens. The bus stops on 150th Street carry one as a placeholder. |

@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://src/actors/npc/npc.gd" id="1_npc"]
+[ext_resource type="Script" path="res://src/actors/directional_sprite.gd" id="2_sprite"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/player_frames.tres" id="3_frames"]
+[ext_resource type="Script" path="res://src/world/interaction/interactable.gd" id="4_interact"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
+radius = 10.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_talk"]
+size = Vector2(40, 40)
+
+[node name="Npc" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_npc")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(0.75, 0.9, 1, 1)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_s"
+offset = Vector2(0, -24)
+script = ExtResource("2_sprite")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_feet")
+
+[node name="Interactable" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_interact")
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable"]
+unique_name_in_owner = true
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_talk")

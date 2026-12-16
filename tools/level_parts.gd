@@ -71,3 +71,16 @@ static func add_dialogue_box(root: Node, player: Node) -> CanvasLayer:
 	box.unique_name_in_owner = true
 	box.set(&"player", player)
 	return box
+
+
+## An NPC that talks through [param box]. [param talk_reach] grows its
+## Interactable downward, for talking across a counter.
+static func add_npc(root: Node, parent: Node, npc_name: String, at: Vector2, dialogue_path: String, box: Node, talk_reach: float = 0.0) -> Node2D:
+	var npc: Node2D = (load("res://src/actors/npc/npc.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	npc.name = npc_name
+	npc.position = at
+	npc.set(&"dialogue_path", dialogue_path)
+	own(root, parent, npc)
+	npc.set(&"dialogue_box", box)
+	npc.set(&"talk_reach", talk_reach)
+	return npc
