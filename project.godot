@@ -15,6 +15,10 @@ config/description="16-bit-inspired narrative JRPG. Milestone 0.1 vertical slice
 run/main_scene="res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
+[autoload]
+
+GameState="*res://src/core/game_state.gd"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=2
