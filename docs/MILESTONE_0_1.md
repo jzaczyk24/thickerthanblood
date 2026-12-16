@@ -70,6 +70,7 @@ automated suite passes headless with each task's tests included.
 |---|---|---|---|---|
 | 1 | Player controller and placeholder test street: 8-direction movement, collision, keyboard + gamepad, camera follow | | Tests: speed on every heading, analog snapping, facing, wall block and slide, world edges, camera wiring. Manual: walk with keyboard and a controller. | **Done** |
 | 2 | Tile-based street: placeholder 16 px tileset, ground and building `TileMapLayer`s with collision, replacing the ColorRect ground and block buildings | 1 | Tests: building tiles block the player, ground tiles don't, every building tile has collision. Manual: street reads the same as before. | **Done, in review** |
+| 2b | 150th Street blockout: the real two blocks from 12th Road to the Cross Island Parkway, from OpenStreetMap at 1 tile = 2 m; becomes the main scene | 2 | Tests: level wiring, ground walkable, buildings and parkway railing solid, sidewalk and bridge walkable. | **Done, in review** |
 | 3 | Directional walk animation with placeholder frames, driven by `facing` and moving/idle | 1 | Test: animation matches facing and state in all 8 directions. Needs a decision: 4- or 8-direction sprites. | |
 | 4 | Interaction: `interact` action, facing probe on the player, `Interactable` Area2D (layer 4) emitting `interacted` | 1 | Tests: interacting while facing an interactable fires once; facing away does not. | |
 | 5 | `GameState` autoload: story flags, money, current location; `changed` signals | | Unit tests for every operation. | |

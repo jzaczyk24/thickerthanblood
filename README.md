@@ -2,9 +2,11 @@
 
 Single-player, 16-bit-inspired narrative JRPG set in Queens, New York, in 2002.
 Godot 4.8, typed GDScript. Current target: **Milestone 0.1**, a vertical slice on one
-street in Whitestone. Tasks 1 (player controller) and 2 (tile-based test street) are built.
+street in Whitestone. Tasks 1 (player controller) and 2 (tile-based street) are built, plus a placeholder
+blockout of the real 150th Street (12th Road to the Cross Island Parkway), modelled
+from OpenStreetMap; see [the level notes](docs/levels/150th_street.md).
 
-![Placeholder test street](docs/images/test_street.png)
+![150th Street at the player's start](docs/images/150th_street_spawn.png)
 
 ## Docs
 
@@ -19,7 +21,10 @@ street in Whitestone. Tasks 1 (player controller) and 2 (tile-based test street)
 1. Install [Godot 4.8 stable](https://godotengine.org/download) (standard build, not .NET).
 2. In the Project Manager choose **Import**, pick this folder's `project.godot`, then
    **Import & Edit**. The first open imports assets and takes a few seconds.
-3. Press **F5** (Run Project). The main scene is `src/levels/test_street/test_street.tscn`.
+3. Press **F5** (Run Project). The main scene is
+   `src/levels/whitestone_150th_st/whitestone_150th_st.tscn`. The simpler
+   `src/levels/test_street/test_street.tscn` stays as a controller test bed (open it and
+   press F6).
 
 From a terminal: `godot --path .` runs the game directly.
 
@@ -42,13 +47,15 @@ godot --headless --path . --import          # first time only, builds the class 
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Expected output ends with `24 passed, 0 failed` and exit code 0. A failure prints the
+Expected output ends with `30 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal
 headings, partial analog input, facing memory, wall blocking, sliding along walls,
 world edges, the level wiring the camera to the player, and the street's tile
-layers (building tiles solid, ground walkable, gaps between buildings open).
+layers (building tiles solid, ground walkable, gaps between buildings open), and the
+150th Street level (wiring, solid buildings and parkway railing, walkable sidewalk
+and bridge).
 
 Manual checklist (a few minutes):
 

@@ -56,7 +56,8 @@ Rules that keep these pieces independent:
 | `PlaceholderBlock` | `src/world/props/` | `@tool` coloured solid rectangle with a configurable footprint, standing in for cars, poles and small props. |
 | Street tileset | `assets/placeholder/tiles/` | 16 px placeholder `TileSet`. Physics layer 0 = `world`; only building tiles have collision. Image drawn by `tools/make_placeholder_tiles.gd`. |
 | `DebugOverlay` | `src/debug/` | F3 / gamepad Back toggles a readout of facing, speed, position and last input device. |
-| `TestStreet` | `src/levels/test_street/` | Placeholder level wiring the pieces together. Main scene. |
+| `TestStreet` | `src/levels/test_street/` | Small placeholder level for controller testing. |
+| `Whitestone150thSt` | `src/levels/whitestone_150th_st/` | 150th Street from 12th Road to the Cross Island Parkway, blocked out from OpenStreetMap. Main scene. See `docs/levels/150th_street.md`. |
 | Test runner | `tests/` | Headless runner and unit/integration tests, no addon. |
 | Input map | `tools/setup_input_map.gd` | Generates the input actions in `project.godot`. |
 
