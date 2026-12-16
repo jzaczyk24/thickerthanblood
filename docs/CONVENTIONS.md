@@ -69,7 +69,7 @@ Named in Project Settings → Layer Names → 2D Physics.
 | 1 | world | buildings, props, world bounds |
 | 2 | player | the player body |
 | 3 | npc | NPC bodies (later) |
-| 4 | interactable | Area2Ds the player can inspect (later) |
+| 4 | interactable | `Interactable` Area2Ds the player can interact with |
 
 The player is on layer 2 and collides with layers 1 and 3. Static world bodies set
 their mask to 0; they don't need to detect anything.
@@ -82,9 +82,10 @@ re-run it rather than hand-editing the input map, so bindings stay reviewable.
 | Action | Keyboard | Gamepad |
 |---|---|---|
 | `move_left/right/up/down` | WASD (physical keys) and arrow keys | D-pad and left stick (deadzone 0.25) |
+| `interact` | E, Space, Enter | A (bottom face button) |
 | `debug_toggle_overlay` | F3 | Back / Select / View |
 
-Future actions follow the same `verb_object` pattern: `interact`, `cancel`, `menu_open`.
+Future actions follow the same `verb_object` pattern: `cancel`, `menu_open`.
 
 ## Tiles
 

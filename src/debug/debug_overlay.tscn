@@ -10,7 +10,7 @@ script = ExtResource("1_overlay")
 offset_left = 2.0
 offset_top = 2.0
 offset_right = 164.0
-offset_bottom = 24.0
+offset_bottom = 34.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.6)
 
@@ -19,7 +19,7 @@ unique_name_in_owner = true
 offset_left = 4.0
 offset_top = 3.0
 offset_right = 164.0
-offset_bottom = 24.0
+offset_bottom = 34.0
 theme_override_font_sizes/font_size = 8
 theme_override_constants/line_spacing = 0
 text = "debug"

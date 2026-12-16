@@ -46,17 +46,18 @@ Rules that keep these pieces independent:
   through a narrow interface (an encounter Resource in, a result out), so it can be
   developed and tested in its own test scene.
 
-## What is built (Milestone 0.1, tasks 1 to 3)
+## What is built (Milestone 0.1, tasks 1 to 4)
 
 | Piece | Path | Responsibility |
 |---|---|---|
 | `Direction8` | `src/core/direction_8.gd` | Pure static helpers: snap a vector to 8 directions, index and name them. |
-| `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`, drives its `DirectionalSprite`. |
+| `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`, drives its `DirectionalSprite`. On `interact` it casts a 14 px `RayCast2D` from its feet along `facing` and calls `interact()` on the `Interactable` it hits, then emits `interacted(target)`. `controls_enabled` lets a future menu or dialogue lock movement and interaction. |
+| `Interactable` | `src/world/interaction/` | `Area2D` on layer 4 with an `enabled` flag; `interact(by)` emits `interacted(by)`. Owners (doors, NPCs) listen and decide what happens. The bus stops on 150th Street carry one as a placeholder. |
 | `DirectionalSprite` | `src/actors/directional_sprite.gd` | `AnimatedSprite2D` that plays `idle_<dir>` / `walk_<dir>` for 8 directions; reusable by NPCs. Keeps the step frame when turning mid-walk. |
 | `GameCamera` | `src/camera/` | `Camera2D` that follows any `Node2D` target on the physics tick. Level sets limits. |
 | `PlaceholderBlock` | `src/world/props/` | `@tool` coloured solid rectangle with a configurable footprint, standing in for cars, poles and small props. |
 | Street tileset | `assets/placeholder/tiles/` | 16 px placeholder `TileSet`. Physics layer 0 = `world`; only building tiles have collision. Image drawn by `tools/make_placeholder_tiles.gd`. |
-| `DebugOverlay` | `src/debug/` | F3 / gamepad Back toggles a readout of facing, speed, position and last input device. |
+| `DebugOverlay` | `src/debug/` | F3 / gamepad Back toggles a readout of facing, speed, position, last input device and last interaction, plus every `debug_only` node such as the map labels. |
 | `TestStreet` | `src/levels/test_street/` | Small placeholder level for controller testing. |
 | `Whitestone150thSt` | `src/levels/whitestone_150th_st/` | 150th Street from 12th Road to the Cross Island Parkway, traced from OpenStreetMap by `tools/osm/osm_to_blockout.py` and `tools/build_150th_street.gd`. Main scene. See `docs/levels/150th_street.md`. |
 | Test runner | `tests/` | Headless runner and unit/integration tests, no addon. |
@@ -95,6 +96,14 @@ Anything that stands up has its origin at its feet or base, so `y_sort_enabled` 
 - The collision shape is a 5 px circle at the feet, so the player rounds corners
   instead of snagging and can stand in front of a building's facade.
 
+### Interaction
+
+Polling `Input.is_action_just_pressed(&"interact")` in `_physics_process` fires once
+per press, also when several physics ticks run in one frame. The probe ignores bodies
+and does not hit from inside, so standing on an interactable while facing away does
+nothing. Interactables don't monitor anything themselves (`monitoring = false`); only
+the probe looks for them. Facing matters, as in FFVI: you talk to what you face.
+
 ### Rendering and camera
 
 - Base resolution 320×180, scaled by whole numbers to the window (1280×720 by
@@ -109,8 +118,6 @@ Anything that stands up has its origin at its feet or base, so `y_sort_enabled` 
 These are listed so 0.1 tasks don't paint us into a corner. Each gets its own design
 note when it's picked up.
 
-- **Interaction**: an `Interactable` Area2D on layer 4; the player casts a short probe
-  in its `facing` direction and calls `interact()` on what it finds.
 - **Dialogue**: a runner that plays a dialogue Resource and emits signals the UI
   listens to. Branch conditions read story flags. Tool choice (custom vs. an addon)
   is an open question, see ADR 0003.
