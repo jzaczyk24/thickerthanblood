@@ -145,7 +145,7 @@ the slice's price and healing, and the street encounter's enemy.
 | # | Task | Depends on | Done when | Status |
 |---|---|---|---|---|
 | 15 | Combat rules (no UI): turn order by speed, basic attack, one special ability costing stamina, item use, enemy AI picking actions, victory and defeat | 10, 11 | Headless tests run scripted battles to victory and to defeat. | **Done, in review** (`src/combat/`: `Battle`, `Combatant`, `BattleAction`, `AbilityData`; placeholder enemy in `data/enemies/`) |
-| 16 | Combat scene: command menu, placeholder combatants, health and stamina bars, action feedback | 15 | Manual: complete a fight with keyboard and gamepad. Test: scene reports the result signal. | |
+| 16 | Combat scene: command menu, placeholder combatants, health and stamina bars, action feedback | 15 | Manual: complete a fight with keyboard and gamepad. Test: scene reports the result signal. | **Done, in review** (`src/combat/combat_scene.tscn`; run it on its own to fight the placeholder enemy) |
 | 17 | Encounter flow: start from exploration with an `EncounterData`, return to the same spot; rewards (money, items) on victory; defeat leads to retry or reload | 6, 16 | Tests: position, flags and inventory survive the round trip; rewards are granted once. | |
 
 ### Substory, saving, builds
@@ -169,6 +169,6 @@ the slice's price and healing, and the street encounter's enemy.
 ## Open decisions
 
 - **Dialogue format** (before task 7): what James finds fastest to write in.
-- **Defeat handling** (before task 17): retry the fight, or reload the last save.
+- **Defeat handling: decided** (James, 2026-12-16): a game over screen, then back to the title. A placeholder title screen comes with task 17.
 - **macOS distribution** (before task 22): unsigned builds need a right-click → Open
   on first launch; signing and notarisation need an Apple Developer account.
