@@ -1,35 +1,125 @@
 # Milestone 0.1: Whitestone street vertical slice
 
-Goal: a small playable slice on a single street in Whitestone that proves the core
-loop with placeholder assets.
+## Goal
 
-**Open scope question.** The brief names exploration, turn-based combat, progression,
-equipment, branching dialogue and substories as game pillars, but not which of them
-0.1 must show. Tasks 1 to 8 are the exploration and dialogue core and are almost
-certainly needed. Tasks 9 to 15 are candidates; please mark which are in scope.
-All story content (characters, lines, what happens on the street) is written by
-James, the game's writer; tasks below only build the machinery and use placeholder text.
+A complete, playable **10 to 15 minute** experience on a single street in Whitestone
+that shows the core identity of Thicker Than Blood, using placeholder assets. Every
+pillar appears once, at vertical-slice scope:
 
-Each task is one branch / pull request, has its own tests and can be reviewed on its
-own. "Test" means an automated test in `tests/unit/` unless it says manual.
+| Pillar | In 0.1 | Deferred to later milestones |
+|---|---|---|
+| Exploration | A small section of one street, NPCs, interaction, doors into two small businesses | Additional neighbourhoods |
+| Dialogue | Branching dialogue written by James, driven by story flags | Large dialogue tooling, voice |
+| Combat | One complete turn-based encounter: basic attack, one special ability (costs stamina), consumables, victory and defeat | Advanced mechanics, status effects, party management |
+| Progression and equipment | Clothing, weapon and accessory slots; data-driven stat modifiers; a handful of items | Extensive catalogues, levelling curves, relationship systems |
+| Food and drink | One bodega and one pizzeria selling consumables that restore health and stamina | Business management |
+| Substories | One short substory: NPC interaction, quest progression, a fight, a reward | Multiple substories |
+| Saving | One save slot: player state, inventory, equipment, money, location, quest progress, flags | Multiple slots, autosave |
+| Builds | Standalone Windows and macOS builds | Other platforms, store integration |
+
+All story content (characters, dialogue, what happens on the street, the substory's
+plot) is written by James. Tasks build the machinery and test it with placeholder text
+and placeholder data until his content is ready to drop in.
+
+## Definition of done (from James)
+
+The player should be able to:
+
+1. Walk around a small section of Whitestone.
+2. Enter a bodega and purchase food.
+3. Speak to an NPC who needs help.
+4. Get into a fight.
+5. Use food to recover health.
+6. Complete the substory and receive a reward.
+7. Purchase and equip better clothing.
+8. Save, quit and resume playing.
+
+## Acceptance criteria
+
+Each item of the definition of done, made checkable. All must hold on a Windows and a
+macOS build.
+
+| DoD | Criteria | Tasks |
+|---|---|---|
+| 1 | From the title screen, **New Game** starts on the street. The whole street is walkable with keyboard or gamepad; collision and camera behave at every edge. | 1, 2, 3, 21 |
+| 2 | A door leads into the bodega (and the pizzeria). Buying food deducts money and adds the item; it can't be bought without enough money. Leaving returns the player outside the door. | 4, 5, 6, 14 |
+| 3 | Interacting with the NPC opens branching dialogue (James's script); choices set story flags that change later dialogue. | 7, 8, 9 |
+| 4 | The substory leads into a turn-based fight: basic attack, one special ability that spends stamina, item use, victory and defeat. | 15, 16, 17 |
+| 5 | Food restores health and/or stamina, from the pause menu and during combat, and can't overheal. | 11, 13, 15 |
+| 6 | The substory starts from the NPC, advances through its stages, and on completion grants its reward exactly once. | 18, 19 |
+| 7 | Better clothing can be bought, equipped in the clothing slot, and visibly improves stats in the menu. Weapon and accessory slots work the same way. | 12, 13, 14 |
+| 8 | **Save**, quit, launch again, **Continue**: location, position, health, stamina, money, inventory, equipment, flags and quest stage are restored exactly. | 20, 21 |
+
+Overall: a playthrough takes roughly 10 to 15 minutes with no blocking bugs, and the
+automated suite passes headless with each task's tests included.
+
+## How we work
+
+- One task at a time, in order. Each task is a branch and a pull request with its own
+  automated tests, validated (full suite green, manual check where listed) and
+  committed before the next starts.
+- "Test" means an automated test in `tests/unit/` unless it says manual.
+- Content tasks marked **needs James** wait for his writing; the machinery before them
+  does not.
+
+## Tasks
+
+### Exploration foundation
 
 | # | Task | Depends on | Done when | Status |
 |---|---|---|---|---|
-| 1 | Player controller and placeholder test street: 8-direction movement, collision, keyboard + gamepad, camera follow | none | Tests cover speed on every heading, analog snapping, facing, wall blocking and sliding, world edges, camera wiring. Manual: walk the street with keyboard and a controller. | **Done, in review** |
-| 2 | Tile-based street blockout: `TileMapLayer` with a placeholder 16 px tileset and a physics layer, replacing the ColorRect ground and block buildings where it makes sense | 1 | Test: player is blocked by a solid tile. Manual: street reads the same as before. | |
-| 3 | Directional walk animation: `AnimatedSprite2D` driven by `facing` and moving/idle, placeholder frames | 1 | Test: animation name matches facing and state for all 8 directions. Needs a decision: 4- or 8-direction sprites. | |
-| 4 | Interaction: `interact` action, a facing probe on the player, an `Interactable` Area2D on layer 4 that emits `interacted` | 1 | Tests: interacting while facing an interactable fires once; facing away does not. | |
-| 5 | `GameState` autoload with in-memory story flags (get, set, has, `flag_changed` signal) | none | Unit tests for flag operations. | |
-| 6 | Dialogue data and runner (no UI): Resources per DATA_SCHEMAS, a runner that advances lines, offers choices, checks and sets flags | 5 | Headless tests walk a placeholder dialogue through each branch. Needs the tooling decision in ADR 0003 first, chosen to fit how James writes. | |
-| 7 | Dialogue box UI: shows speaker and text, advances on input, lists choices, locks player movement while open | 4, 6 | Test: player can't move while dialogue is open. Manual: read a placeholder conversation with keyboard and gamepad. | |
-| 8 | NPC actor: static body on layer 3 with an Interactable that starts a dialogue Resource and turns to face the player | 4, 7 | Test: NPC blocks movement; interacting starts its dialogue. | |
-| 9 | Stats and equipment data: `StatBlock`, `CharacterData`, `EquipmentData`, derived-stat functions | none | Unit tests for stat totals; a test validates every `.tres` in `data/`. | candidate |
-| 10 | Turn-based combat scene, minimal: one party member vs one placeholder enemy, attack only, win/lose | 9 | Headless test runs a scripted battle to a result. | candidate |
-| 11 | Exploration ↔ combat transition: trigger an `EncounterData`, return to the same spot with the result | 10 | Test: player position and flags survive the round trip. | candidate |
-| 12 | Equipment menu: equip/unequip changes derived stats | 9 | Test: equipping changes totals; UI manual check. | candidate |
-| 13 | Substory hook: `SubstoryData`, availability from flags, stage tracking in `GameState` | 5 | Unit tests with a placeholder substory. | candidate |
-| 14 | Save and load of `GameState` and player position | 5 | Round-trip test. | candidate |
-| 15 | Desktop export presets and a smoke-tested build | any | Build launches and reaches the street. | candidate |
+| 1 | Player controller and placeholder test street: 8-direction movement, collision, keyboard + gamepad, camera follow | | Tests: speed on every heading, analog snapping, facing, wall block and slide, world edges, camera wiring. Manual: walk with keyboard and a controller. | **Done** |
+| 2 | Tile-based street: placeholder 16 px tileset, ground and building `TileMapLayer`s with collision, replacing the ColorRect ground and block buildings | 1 | Tests: building tiles block the player, ground tiles don't, every building tile has collision. Manual: street reads the same as before. | **In progress** |
+| 3 | Directional walk animation with placeholder frames, driven by `facing` and moving/idle | 1 | Test: animation matches facing and state in all 8 directions. Needs a decision: 4- or 8-direction sprites. | |
+| 4 | Interaction: `interact` action, facing probe on the player, `Interactable` Area2D (layer 4) emitting `interacted` | 1 | Tests: interacting while facing an interactable fires once; facing away does not. | |
+| 5 | `GameState` autoload: story flags, money, current location; `changed` signals | | Unit tests for every operation. | |
+| 6 | Doors and scene transitions: a `Door` interactable that loads a level and places the player at a named spawn point; placeholder bodega and pizzeria interiors | 4, 5 | Tests: entering and leaving puts the player at the right spawn in the right level. | |
 
-Suggested order: 1, 2, 4, 5, 6, 7, 8, then the chosen candidates. Task 3 can happen
-whenever placeholder sprites exist.
+### Dialogue and NPCs
+
+| # | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| 7 | Dialogue data and runner (no UI): lines, choices, flag conditions and effects. Format chosen with James to suit how he writes (ADR 0003) | 5 | Headless tests walk a placeholder dialogue through every branch. | |
+| 8 | Dialogue box UI: speaker, text, advance, choices; locks movement while open | 4, 7 | Test: player can't move during dialogue. Manual: keyboard and gamepad. | |
+| 9 | NPC actor: body on layer 3 plus an Interactable that starts a dialogue Resource and turns to face the player | 4, 8 | Tests: NPC blocks movement; interacting starts its dialogue. | |
+
+### Characters, items and equipment
+
+| # | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| 10 | Stats: `StatBlock` (health, stamina, attack, defense, speed), `CharacterData`, a runtime `CharacterState` with current health and stamina | | Unit tests for damage, healing and stamina clamping. | |
+| 11 | Items and inventory: `ItemData` (consumables restoring health and/or stamina), `Inventory` with stack counts | 10 | Unit tests: add, remove, use, can't use at full health, can't go below zero. | |
+| 12 | Equipment: `EquipmentData` with clothing, weapon and accessory slots and stat modifiers; equip and unequip on `CharacterState` | 10, 11 | Unit tests for totals with and without gear; a test validates every `.tres` in `data/`. | |
+| 13 | Pause menu: status (health, stamina, stats, money), inventory with item use, equipment screen | 8, 11, 12 | Test: using a consumable from the menu restores stats. Manual: navigate with keyboard and gamepad. | |
+| 14 | Shops: `ShopData` (stock and prices), shop UI, bodega and pizzeria counters with placeholder stock | 6, 9, 11, 13 | Tests: buying deducts money and adds the item; can't buy without enough money. | |
+
+### Combat
+
+| # | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| 15 | Combat rules (no UI): turn order by speed, basic attack, one special ability costing stamina, item use, enemy AI picking actions, victory and defeat | 10, 11 | Headless tests run scripted battles to victory and to defeat. | |
+| 16 | Combat scene: command menu, placeholder combatants, health and stamina bars, action feedback | 15 | Manual: complete a fight with keyboard and gamepad. Test: scene reports the result signal. | |
+| 17 | Encounter flow: start from exploration with an `EncounterData`, return to the same spot; rewards (money, items) on victory; defeat leads to retry or reload | 6, 16 | Tests: position, flags and inventory survive the round trip; rewards are granted once. | |
+
+### Substory, saving, builds
+
+| # | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| 18 | Quests: `QuestData` (stages, start condition, reward), quest progress in `GameState`, a minimal quest log in the pause menu | 5, 13 | Unit tests: start, advance, complete, reward once. | |
+| 19 | The substory: James's NPCs, dialogue and encounter wired together on the street | 9, 14, 17, 18 | Manual: play it start to finish. Test: scripted run reaches completion. **Needs James.** | |
+| 20 | Save and load, one slot: location, position, health, stamina, money, inventory, equipment, flags, quest stages | 5, 12, 18 | Round-trip test compares the full state; a corrupt or missing file is handled. | |
+| 21 | Title screen: New Game, Continue (only if a save exists), Quit | 20 | Manual: both paths start correctly. | |
+| 22 | Desktop export: Windows and macOS presets and a documented build command; builds launch and reach the title screen | 21 | Manual: run both builds. See limitations on macOS signing. | |
+| 23 | Slice polish: full playthrough, pacing to 10 to 15 minutes, bug fixes, placeholder audio | all | Slice acceptance criteria above all pass. | |
+
+## Open decisions
+
+- **Dialogue format** (before task 7): what James finds fastest to write in.
+- **Sprite directions** (before task 3): 4 or 8 directional sprites. Movement stays
+  8-way either way.
+- **Defeat handling** (before task 17): retry the fight, or reload the last save.
+- **Where clothing is sold** (before task 14): DoD 7 needs a place to buy clothing,
+  but only the bodega and pizzeria are named. Options: a third storefront, a street
+  vendor, or one of the two shops also selling clothing. James's call.
+- **macOS distribution** (before task 22): unsigned builds need a right-click → Open
+  on first launch; signing and notarisation need an Apple Developer account.

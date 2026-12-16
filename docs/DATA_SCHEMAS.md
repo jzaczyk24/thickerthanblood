@@ -31,8 +31,9 @@ Common rules for every schema:
 
 | Field | Type | Notes |
 |---|---|---|
-| `max_hp` | `int` | |
-| `attack` | `int` | names and set of stats TBD by design |
+| `max_health` | `int` | |
+| `max_stamina` | `int` | spent by special abilities; restored by food and drink |
+| `attack` | `int` | further stats TBD by design |
 | `defense` | `int` | |
 | `speed` | `int` | likely drives turn order |
 
@@ -57,11 +58,33 @@ they can be unit tested without scenes.
 | `id` | `StringName` | |
 | `display_name` | `String` | |
 | `description` | `String` | |
-| `slot` | `enum Slot` | slot list TBD by design |
+| `slot` | `enum Slot` | `CLOTHING`, `WEAPON`, `ACCESSORY` for 0.1 |
 | `stat_modifiers` | `Dictionary[StringName, int]` | keys are StatBlock field names; validated by a test |
 | `price` | `int` | |
 | `icon` | `Texture2D` | |
 | `equippable_by` | `Array[CharacterData]` | empty = anyone |
+
+### ItemData — `data/items/`
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | `StringName` | |
+| `display_name` | `String` | |
+| `description` | `String` | |
+| `restore_health` | `int` | 0 if none |
+| `restore_stamina` | `int` | 0 if none |
+| `price` | `int` | default shop price |
+| `usable_in_combat` | `bool` | |
+| `icon` | `Texture2D` | |
+
+### ShopData — `data/shops/`
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | `StringName` | |
+| `display_name` | `String` | |
+| `stock` | `Array[ItemData]` | unlimited stock in 0.1 |
+| `price_overrides` | `Dictionary[StringName, int]` | item id → price, optional |
 
 ### EncounterData — `data/encounters/`
 
@@ -88,7 +111,7 @@ Tooling is an open decision (ADR 0003). If we build our own, the minimum is:
 `DialogueChoice`: `text: String`, `next: StringName`,
 `requires_flags: Array[StringName]`.
 
-### SubstoryData — `data/substories/`
+### QuestData — `data/quests/` (substories)
 
 | Field | Type | Notes |
 |---|---|---|
@@ -97,6 +120,8 @@ Tooling is an open decision (ADR 0003). If we build our own, the minimum is:
 | `start_requires_flags` | `Array[StringName]` | when it becomes available |
 | `stages` | `Array[StringName]` | ordered stage ids; current stage stored in GameState |
 | `completion_flag` | `StringName` | |
+| `reward_money` | `int` | |
+| `reward_items` | `Array[ItemData]` | equipment allowed too |
 
 ## Story flags
 

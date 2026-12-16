@@ -114,7 +114,7 @@ note when it's picked up.
   or flee plus rewards.
 - **Progression and equipment**: stats and items as Resources; derived stats computed
   by plain functions, so they are unit-testable without scenes.
-- **Substories**: a substory is data (id, trigger conditions, stages, flags it sets),
+- **Substories**: a substory is a `QuestData` (id, start condition, stages, reward),
   driven by the same flag store as the main story.
 - **Saving**: a single `GameState` autoload serialises flags, party and inventory.
 
