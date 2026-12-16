@@ -1,0 +1,26 @@
+# The guy behind the pizzeria counter.
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+# Format guide: docs/DIALOGUE_FORMAT.md
+
+== start
+[if not sub_pizzeria_met] -> first_time
+COUNTER GUY: PLACEHOLDER greeting for a returning customer.
+-> menu
+
+== first_time
+COUNTER GUY: PLACEHOLDER greeting the first time you walk in.
+~ set sub_pizzeria_met
+-> menu
+
+== menu
+COUNTER GUY: PLACEHOLDER asks what you want.
+* PLACEHOLDER: buy a slice. -> buy
+* PLACEHOLDER: never mind. -> goodbye
+
+== buy
+~ do open_shop
+-> END
+
+== goodbye
+COUNTER GUY: PLACEHOLDER goodbye.
+-> END

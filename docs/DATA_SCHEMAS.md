@@ -95,21 +95,11 @@ they can be unit tested without scenes.
 | `can_flee` | `bool` | |
 | `rewards` | `Array[EquipmentData]` + `int` money/xp | shape TBD |
 
-### DialogueData — `data/dialogue/`
+### Dialogue — `data/dialogue/*.txt`
 
-Tooling is an open decision (ADR 0003). If we build our own, the minimum is:
-
-| Field | Type | Notes |
-|---|---|---|
-| `id` | `StringName` | |
-| `lines` | `Array[DialogueLine]` | first line is the entry point |
-
-`DialogueLine`: `id: StringName`, `speaker: CharacterData`, `text: String`,
-`next: StringName` (empty = end), `choices: Array[DialogueChoice]`,
-`sets_flags: Array[StringName]`.
-
-`DialogueChoice`: `text: String`, `next: StringName`,
-`requires_flags: Array[StringName]`.
+Plain-text scripts in James's format, not Resources (ADR 0003). The format is in
+`docs/DIALOGUE_FORMAT.md`. `DialogueScript` parses a file into sections of steps (line,
+choices, set, clear, do, jump), each with an optional flag condition.
 
 ### QuestData — `data/quests/` (substories)
 

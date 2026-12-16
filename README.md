@@ -11,6 +11,7 @@ show what OSM lists there today as reference labels; see [the level notes](docs/
 
 ## Docs
 
+- [Writing dialogue](docs/DIALOGUE_FORMAT.md): the plain-text format for conversations
 - [Architecture](docs/ARCHITECTURE.md): system boundaries, what's built, what's planned
 - [Conventions](docs/CONVENTIONS.md): naming, folders, scenes, physics layers, input
 - [Data schemas](docs/DATA_SCHEMAS.md): proposed Resource types for content
@@ -49,7 +50,7 @@ godot --headless --path . --import          # first time only, builds the class 
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Expected output ends with `72 passed, 0 failed` and exit code 0. A failure prints the
+Expected output ends with `82 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal
@@ -61,7 +62,8 @@ walls stop the player, reference labels follow the debug toggle), the walk and i
 press, only on what's in front of you and within reach, in all 8 directions, never when
 disabled or while controls are locked), `GameState` (money can't go negative,
 flags, location, reset), and doors (every door leads to a real spawn point, walking in
-and out of the pizzeria lands you at the right spot, arrivals don't bounce back).
+and out of the pizzeria lands you at the right spot, arrivals don't bounce back), and dialogue (parsing, every branch and condition of a
+sample script, error messages with line numbers, every file in `data/dialogue/` valid).
 
 Manual checklist (a few minutes):
 
