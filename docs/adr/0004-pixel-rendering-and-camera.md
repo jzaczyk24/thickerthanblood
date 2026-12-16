@@ -27,6 +27,20 @@ Movement happens on the physics tick (60 Hz) but many displays run faster.
   detailed pixel art James wants. Placeholder art is still drawn on a 16 px grid and
   upscaled 2× by the generator scripts; real art replaces it at full 32 px detail.
 
+## Update 2026-12-16 (task 8): stretch mode `canvas_items`
+To render text, menus and portraits sharper than the world, the stretch mode is now
+`canvas_items` (still integer scaling, base size 640×360). Everything is laid out in
+640×360 units, but drawn at window resolution: at 1080p a 12 px font is rasterised at
+36 px instead of being upscaled. World art is unaffected because it's nearest-filtered,
+never rotated or scaled, and `snap_2d_transforms_to_pixel` keeps sprites on whole screen
+pixels. The visible difference in the world is smoother camera and walk motion (screen
+pixel steps instead of art pixel steps).
+
+Rejected for now: rendering the world in a 640×360 `SubViewport` with UI in the main
+window. It locks the world strictly to art pixels but needs scene changes routed
+through a host scene. Revisit if mixed pixel sizes ever show up (for example a scaled
+or rotated sprite); the switch is contained.
+
 ## Update 2026-12-16: from 320×180 to 640×360 (James)
 James chose 640×360 with doubled asset sizes (tiles 16 → 32 px, characters 16×24 →
 32×48), keeping the window at 1280×720 and the on-screen framing unchanged. All pixel
@@ -34,10 +48,6 @@ values doubled with it: walk speed 80 → 160 px/s (still 5 tiles/s), feet circl
 5 → 10, interact reach 14 → 28.
 
 Planned, not built yet:
-- **UI at a higher resolution than the world.** Dialogue, menus and character portraits
-  should render sharper than 640×360. The likely approach is to render the world in a
-  640×360 `SubViewport` scaled by whole numbers, and draw UI in the main window at
-  window resolution. To be decided with the dialogue box (task 8).
 - **Dynamic lighting, weather effects and high-resolution illustrated dialogue
   portraits** are later work, after the pizzeria loop. The goal they serve: someone from
   Whitestone recognises the place from a screenshot.

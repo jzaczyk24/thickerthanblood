@@ -61,3 +61,13 @@ static func add_bounds(root: Node, size_px: Vector2) -> void:
 		collision.name = "Edge%d" % i
 		collision.shape = shape
 		own(root, bounds, collision)
+
+
+## The level's [DialogueBox], wired to lock [param player]. Loaded, not typed,
+## for the same reason as doors (it reads GameState).
+static func add_dialogue_box(root: Node, player: Node) -> CanvasLayer:
+	var box: CanvasLayer = (load("res://src/ui/dialogue_box.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	own(root, root, box)
+	box.unique_name_in_owner = true
+	box.set(&"player", player)
+	return box

@@ -127,7 +127,7 @@ the slice's price and healing, and the street encounter's enemy.
 | # | Task | Depends on | Done when | Status |
 |---|---|---|---|---|
 | 7 | Dialogue data and runner (no UI): lines, choices, flag conditions and effects. Format chosen with James to suit how he writes (ADR 0003) | 5 | Headless tests walk a placeholder dialogue through every branch. | **Done, in review** (plain-text scripts, docs/DIALOGUE_FORMAT.md) |
-| 8 | Dialogue box UI: speaker, text, advance, choices; locks movement while open | 4, 7 | Test: player can't move during dialogue. Manual: keyboard and gamepad. | |
+| 8 | Dialogue box UI: speaker, text, advance, choices; locks movement while open | 4, 7 | Test: player can't move during dialogue. Manual: keyboard and gamepad. | **Done, in review** (manual check comes with the counter guy, task 9) |
 | 9 | NPC actor: body on layer 3 plus an Interactable that starts a dialogue Resource and turns to face the player | 4, 8 | Tests: NPC blocks movement; interacting starts its dialogue. | |
 
 ### Characters, items and equipment
