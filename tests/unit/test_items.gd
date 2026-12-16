@@ -1,0 +1,105 @@
+extends TestCase
+## Task 11: consumables and the inventory.
+
+const SLICE: ItemData = preload("res://data/items/pizza_slice.tres")
+const ITEM_DIR: String = "res://data/items/"
+
+var player: CharacterState
+var inventory: Inventory
+
+
+func before_each() -> void:
+	var stats := StatBlock.new()
+	stats.max_health = 100
+	stats.max_stamina = 30
+	var data := CharacterData.new()
+	data.base_stats = stats
+	player = CharacterState.new(data)
+	inventory = Inventory.new()
+
+
+func test_add_and_count() -> void:
+	inventory.add(SLICE)
+	inventory.add(SLICE, 2)
+	assert_eq(inventory.get_count(SLICE), 3)
+	assert_eq(inventory.get_items(), [SLICE] as Array[ItemData], "one stack")
+
+
+func test_remove() -> void:
+	inventory.add(SLICE, 2)
+	assert_true(inventory.remove(SLICE))
+	assert_eq(inventory.get_count(SLICE), 1)
+	assert_true(inventory.remove(SLICE))
+	assert_true(inventory.is_empty(), "empty stack goes away")
+
+
+func test_cannot_remove_more_than_carried() -> void:
+	inventory.add(SLICE)
+	assert_true(not inventory.remove(SLICE, 2), "refused")
+	assert_eq(inventory.get_count(SLICE), 1, "can't go below zero")
+
+
+func test_using_food_heals_and_consumes_it() -> void:
+	player.take_damage(40)
+	player.spend_stamina(10)
+	inventory.add(SLICE)
+	assert_true(inventory.use(SLICE, player), "ate it")
+	assert_eq(player.health, 60 + SLICE.restore_health)
+	assert_eq(player.stamina, 20 + SLICE.restore_stamina)
+	assert_eq(inventory.get_count(SLICE), 0, "used up")
+
+
+func test_cannot_use_at_full_health_and_stamina() -> void:
+	inventory.add(SLICE)
+	assert_true(not inventory.use(SLICE, player), "refused")
+	assert_eq(inventory.get_count(SLICE), 1, "not wasted")
+
+
+func test_stamina_alone_is_reason_enough() -> void:
+	player.spend_stamina(10)
+	inventory.add(SLICE)
+	assert_true(inventory.use(SLICE, player), "eaten for stamina at full health")
+
+
+func test_cannot_use_what_you_dont_have() -> void:
+	player.take_damage(40)
+	assert_true(not inventory.use(SLICE, player))
+	assert_eq(player.health, 60)
+
+
+func test_healing_does_not_overheal() -> void:
+	player.take_damage(10)
+	inventory.add(SLICE)
+	inventory.use(SLICE, player)
+	assert_eq(player.health, 100, "capped at max")
+
+
+func test_changed_signal() -> void:
+	var count: Array[int] = [0]
+	inventory.changed.connect(func() -> void: count[0] += 1)
+	inventory.add(SLICE)
+	inventory.remove(SLICE)
+	assert_eq(count[0], 2)
+
+
+func test_every_item_resource_is_valid() -> void:
+	var ids: Array[StringName] = []
+	for file: String in DirAccess.get_files_at(ITEM_DIR):
+		if not file.ends_with(".tres"):
+			continue
+		var item: ItemData = load(ITEM_DIR + file) as ItemData
+		assert_true(item != null, "%s is an ItemData" % file)
+		assert_true(not String(item.id).is_empty(), "%s has an id" % file)
+		assert_true(not ids.has(item.id), "%s id is unique" % file)
+		ids.append(item.id)
+		assert_true(item.restore_health > 0 or item.restore_stamina > 0, "%s restores something" % file)
+		assert_true(item.price >= 0, "%s price" % file)
+	assert_true(ids.has(&"pizza_slice"), "the slice exists")
+
+
+func test_game_state_inventory_resets() -> void:
+	var game := GameStateNode.new()
+	scratch.add_child(game)
+	game.inventory.add(SLICE)
+	game.reset()
+	assert_true(game.inventory.is_empty())

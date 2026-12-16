@@ -23,6 +23,7 @@ var money: int = STARTING_MONEY:
 	set(value):
 		money = maxi(value, 0)
 var player: CharacterState = _new_player()
+var inventory: Inventory = Inventory.new()
 var level_path: String = ""
 var spawn: StringName = &""
 
@@ -33,6 +34,7 @@ var _flags: Dictionary[StringName, Variant] = {}
 func reset() -> void:
 	money = STARTING_MONEY
 	player = _new_player()
+	inventory.clear()
 	_flags.clear()
 	level_path = ""
 	spawn = &""
