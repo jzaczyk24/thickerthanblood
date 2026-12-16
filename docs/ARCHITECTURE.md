@@ -46,7 +46,7 @@ Rules that keep these pieces independent:
   through a narrow interface (an encounter Resource in, a result out), so it can be
   developed and tested in its own test scene.
 
-## What is built (Milestone 0.1, tasks 1 to 9)
+## What is built (Milestone 0.1, tasks 1 to 10)
 
 | Piece | Path | Responsibility |
 |---|---|---|
@@ -59,6 +59,8 @@ Rules that keep these pieces independent:
 | `DialogueRunner` | `src/dialogue/` | Plays a `DialogueScript` with no UI: `start`, `advance`, `choose`; emits `line_shown`, `choices_shown`, `event_raised` (`~ do`), `finished`. Reads and writes flags on a `GameStateNode`. |
 | `DialogueBox` | `src/ui/` | `CanvasLayer` with speaker, letter-by-letter text and choice menus. `play(dialogue)` locks the player's controls; interact reveals then advances, up and down pick a choice; `~ do` events come out as `event_raised`; `closed` when done. One per level (`Level.dialogue_box`), added by the level generators. A press is only read once it was let go, so the press that opens or closes the box never does anything else. |
 | `Npc` | `src/actors/npc/` | `StaticBody2D` on layer 3 with a `DirectionalSprite` and an `Interactable`. Plays `dialogue_path` in the level's `DialogueBox` (wired by the level) and turns to face the player. `talk_reach` extends the talk area downward for talking across a counter. The pizzeria's counter guy is the first one. |
+| `StatBlock`, `CharacterData` | `src/stats/` | Resources: stats (max health, max stamina, attack, defense, speed; `StatBlock.sum` for modifiers) and who a character is. Placeholder player at `data/characters/player.tres`. |
+| `CharacterState` | `src/stats/` | Current health and stamina, clamped to the stats: `take_damage`, `heal` (not past max, not when defeated), `spend_stamina` (refuses if short), `restore_stamina`; signals for changes and defeat. `GameState.player` holds the player's, starting at 60/100 health for the pizzeria loop. |
 | `Direction8` | `src/core/direction_8.gd` | Pure static helpers: snap a vector to 8 directions, index and name them. |
 | `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`, drives its `DirectionalSprite`. On `interact` it casts a 28 px `RayCast2D` from its feet along `facing` and calls `interact()` on the `Interactable` it hits, then emits `interacted(target)`. `controls_enabled` lets a future menu or dialogue lock movement and interaction. |
 | `Interactable` | `src/world/interaction/` | `Area2D` on layer 4 with an `enabled` flag; `interact(by)` emits `interacted(by)`. Owners (doors, NPCs) listen and decide what happens. The bus stops on 150th Street carry one as a placeholder. |
