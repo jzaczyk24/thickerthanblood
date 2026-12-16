@@ -1,11 +1,15 @@
 extends TestCase
-## The 150th Street level (12th Road to the Cross Island Parkway): wiring,
-## tile rules, and walkability of the real layout.
+## The 150th Street level (12th Road to the Cross Island Parkway), generated
+## from OpenStreetMap. The checks avoid fixed coordinates where they can, so a
+## regenerated map does not break them.
 
 const LevelScene: PackedScene = preload("res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn")
-const SIZE_TILES: Vector2i = Vector2i(48, 152)
 const TILE: int = 16
-const RAILING_ROW: int = 144
+## The 150th Street centre line column, east of which runs the southbound lane.
+const CENTRE_LINE_ATLAS: Vector2i = Vector2i(0, 5)
+const PARKWAY_ATLAS: Vector2i = Vector2i(7, 5)
+const TREES_ATLAS: Vector2i = Vector2i(2, 8)
+const SIDEWALK_ATLAS: Vector2i = Vector2i(1, 0)
 
 var level: Node
 var player: Player
@@ -28,49 +32,88 @@ func _place_player(at: Vector2) -> void:
 	await tree.physics_frame
 
 
+func _cell_centre(cell: Vector2i) -> Vector2:
+	return Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE / 2.0)
+
+
 func test_camera_wired_and_limited_to_level() -> void:
 	var camera: GameCamera = level.get_node("%GameCamera")
+	var size_px: Vector2i = ground.get_used_rect().size * TILE
 	assert_eq(camera.target, player, "camera target")
-	assert_eq(camera.limit_right, SIZE_TILES.x * TILE, "right limit")
-	assert_eq(camera.limit_bottom, SIZE_TILES.y * TILE, "bottom limit")
+	assert_eq(ground.get_used_rect().position, Vector2i.ZERO, "level starts at origin")
+	assert_eq(camera.limit_right, size_px.x, "right limit")
+	assert_eq(camera.limit_bottom, size_px.y, "bottom limit")
 
 
 func test_ground_covers_level_and_is_walkable() -> void:
-	assert_eq(ground.get_used_rect(), Rect2i(Vector2i.ZERO, SIZE_TILES), "ground rect")
-	assert_eq(ground.get_used_cells().size(), SIZE_TILES.x * SIZE_TILES.y, "no holes")
+	var rect: Rect2i = ground.get_used_rect()
+	assert_eq(ground.get_used_cells().size(), rect.size.x * rect.size.y, "no holes")
 	for cell: Vector2i in ground.get_used_cells():
 		if ground.get_cell_tile_data(cell).get_collision_polygons_count(0) > 0:
 			fail("ground tile at %s is solid" % cell)
 			return
 
 
-func test_every_building_layer_tile_is_solid() -> void:
-	assert_true(buildings.get_used_cells().size() > 500, "buildings painted")
+func test_every_world_tile_is_solid() -> void:
+	assert_true(buildings.get_used_cells().size() > 1000, "map detail painted")
 	for cell: Vector2i in buildings.get_used_cells():
 		if buildings.get_cell_tile_data(cell).get_collision_polygons_count(0) == 0:
 			fail("tile at %s has no collision" % cell)
 			return
 
 
-func test_spawn_is_clear_and_sidewalk_runs_to_14th_avenue() -> void:
+func test_parkway_and_trees_are_painted_solid() -> void:
+	assert_true(buildings.get_used_cells_by_id(0, PARKWAY_ATLAS).size() > 0, "parkway painted")
+	assert_true(buildings.get_used_cells_by_id(0, TREES_ATLAS).size() > 0, "trees painted")
+
+
+func test_spawn_is_clear_and_sidewalk_runs_south() -> void:
 	var start: Vector2 = player.global_position
 	Input.action_press(&"move_down")
 	await physics_frames(120)
 	var travelled: float = player.global_position.y - start.y
 	assert_almost_eq(travelled, player.move_speed * 2.0, 6.0, "walked 2 s south unobstructed")
-	assert_almost_eq(player.global_position.x, start.x, 0.5, "stayed on the sidewalk line")
+	assert_almost_eq(player.global_position.x, start.x, 0.5, "stayed in a straight line")
 
 
-func test_railing_stops_player_at_parkway() -> void:
-	await _place_player(Vector2(5 * TILE, 137 * TILE))
+func test_150th_street_open_from_12th_road_to_the_parkway() -> void:
+	# The southbound lane, one column east of the centre line, must have no
+	# solid tile from the top of the map past 14th Avenue to the parkway service road.
+	var lines: Array[Vector2i] = ground.get_used_cells_by_id(0, CENTRE_LINE_ATLAS)
+	assert_true(lines.size() > 100, "centre line painted")
+	var column: int = lines[0].x + 1
+	var height: int = ground.get_used_rect().size.y
+	var open_rows: int = 0
+	for y: int in range(height):
+		if buildings.get_cell_source_id(Vector2i(column, y)) != -1:
+			break
+		open_rows += 1
+	assert_true(open_rows > height * 3 / 4, "lane open for %d of %d rows" % [open_rows, height])
+
+
+func test_solid_detail_stops_player() -> void:
+	# First sidewalk tile with a solid tile directly south of it.
+	var start: Vector2i = Vector2i(-1, -1)
+	for cell: Vector2i in ground.get_used_cells_by_id(0, SIDEWALK_ATLAS):
+		if buildings.get_cell_source_id(cell) == -1 and buildings.get_cell_source_id(cell + Vector2i.DOWN) != -1 \
+				and buildings.get_cell_source_id(cell + Vector2i.LEFT + Vector2i.DOWN) != -1 \
+				and buildings.get_cell_source_id(cell + Vector2i.RIGHT + Vector2i.DOWN) != -1:
+			start = cell
+			break
+	assert_true(start.x >= 0, "found a sidewalk tile above a wall")
+	await _place_player(_cell_centre(start) + Vector2(0, -4))
 	Input.action_press(&"move_down")
-	await physics_frames(90)
+	await physics_frames(60)
 	# Feet circle bottom is 1 px below the origin.
-	assert_almost_eq(player.global_position.y, RAILING_ROW * TILE - 1.0, 1.0, "stopped at the railing")
+	assert_almost_eq(player.global_position.y, (start.y + 1) * TILE - 1.0, 1.0, "stopped at the wall")
 
 
-func test_bridge_over_parkway_is_walkable() -> void:
-	await _place_player(Vector2(23 * TILE + 8, 137 * TILE))
-	Input.action_press(&"move_down")
-	await physics_frames(150)
-	assert_true(player.global_position.y > (RAILING_ROW + 2) * TILE, "walked onto the bridge (y=%f)" % player.global_position.y)
+func test_map_labels_are_debug_only_and_follow_overlay() -> void:
+	var labels: Node2D = level.get_node("MapLabels")
+	assert_true(labels.is_in_group(&"debug_only"), "labels in debug_only group")
+	assert_true(labels.get_child_count() > 0, "labels present")
+	var overlay: DebugOverlay = level.get_node("DebugOverlay")
+	var shown: bool = overlay.visible
+	assert_eq(labels.visible, shown, "labels start in step with overlay")
+	overlay.toggle()
+	assert_eq(labels.visible, not shown, "labels follow the toggle")

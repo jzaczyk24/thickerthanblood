@@ -2,7 +2,8 @@ class_name DebugOverlay
 extends CanvasLayer
 ## On-screen readout for testing the controller: facing, velocity, position
 ## and which input device was used last. Toggle with F3 or the gamepad Back
-## button. Development aid only; not part of the game UI.
+## button; the toggle also shows or hides every node in the "debug_only"
+## group (such as map reference labels). Development aid only.
 
 @export var player: Player
 
@@ -11,9 +12,14 @@ var _last_device: String = "none"
 @onready var _label: Label = %Label
 
 
+func _ready() -> void:
+	# Deferred so nodes later in the scene have joined the group.
+	_sync_debug_nodes.call_deferred()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"debug_toggle_overlay"):
-		visible = not visible
+		toggle()
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey:
@@ -22,6 +28,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		_last_device = "gamepad"
 	elif event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.25:
 		_last_device = "gamepad"
+
+
+## Shows or hides the overlay and every "debug_only" node with it.
+func toggle() -> void:
+	visible = not visible
+	_sync_debug_nodes()
+
+
+func _sync_debug_nodes() -> void:
+	get_tree().call_group(&"debug_only", &"set_visible", visible)
 
 
 func _process(_delta: float) -> void:

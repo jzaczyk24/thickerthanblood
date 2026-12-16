@@ -58,7 +58,7 @@ Rules that keep these pieces independent:
 | Street tileset | `assets/placeholder/tiles/` | 16 px placeholder `TileSet`. Physics layer 0 = `world`; only building tiles have collision. Image drawn by `tools/make_placeholder_tiles.gd`. |
 | `DebugOverlay` | `src/debug/` | F3 / gamepad Back toggles a readout of facing, speed, position and last input device. |
 | `TestStreet` | `src/levels/test_street/` | Small placeholder level for controller testing. |
-| `Whitestone150thSt` | `src/levels/whitestone_150th_st/` | 150th Street from 12th Road to the Cross Island Parkway, blocked out from OpenStreetMap. Main scene. See `docs/levels/150th_street.md`. |
+| `Whitestone150thSt` | `src/levels/whitestone_150th_st/` | 150th Street from 12th Road to the Cross Island Parkway, traced from OpenStreetMap by `tools/osm/osm_to_blockout.py` and `tools/build_150th_street.gd`. Main scene. See `docs/levels/150th_street.md`. |
 | Test runner | `tests/` | Headless runner and unit/integration tests, no addon. |
 | Input map | `tools/setup_input_map.gd` | Generates the input actions in `project.godot`. |
 
