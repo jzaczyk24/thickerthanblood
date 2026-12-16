@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="ShopData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="ShopData" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_shop"]
 [ext_resource type="Resource" path="res://data/items/pizza_slice.tres" id="2_slice"]
+[ext_resource type="Resource" path="res://data/items/soda.tres" id="3_soda"]
+[ext_resource type="Resource" path="res://data/items/iced_tea.tres" id="4_tea"]
 
 [resource]
 script = ExtResource("1_shop")
 id = &"pizzeria"
 display_name = "PLACEHOLDER pizzeria"
-stock = Array[Resource]([ExtResource("2_slice")])
+stock = Array[Resource]([ExtResource("2_slice"), ExtResource("3_soda"), ExtResource("4_tea")])

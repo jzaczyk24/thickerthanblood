@@ -34,9 +34,11 @@ func _on_pick(index: int) -> void:
 	if index >= _items.size():
 		return
 	var item: ItemData = _items[index]
-	var before: int = GameState.player.health
+	var health_before: int = GameState.player.health
+	var stamina_before: int = GameState.player.stamina
 	if GameState.inventory.use(item, GameState.player):
-		set_message("Ate: %s (HP +%d)" % [item.display_name, GameState.player.health - before])
+		set_message("%s: %s (%s)" % [item.get_use_verb(), item.display_name, ItemData.describe_restored(
+				GameState.player.health - health_before, GameState.player.stamina - stamina_before)])
 		used.emit(item)
 	else:
 		set_message("Not needed right now.")

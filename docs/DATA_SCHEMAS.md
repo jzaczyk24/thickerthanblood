@@ -77,6 +77,7 @@ they can be unit tested without scenes.
 | `restore_stamina` | `int` | 0 if none |
 | `price` | `int` | default shop price |
 | `usable_in_combat` | `bool` | |
+| `is_drink` | `bool` | drinks say "drank"; by convention food restores HP and drinks SP (James, 2026-12-16) |
 | `icon` | `Texture2D` | |
 
 ### ShopData — `data/shops/`

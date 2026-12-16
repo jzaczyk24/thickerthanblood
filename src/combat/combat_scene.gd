@@ -232,10 +232,14 @@ func _on_action(action: BattleAction) -> void:
 		BattleAction.Kind.SPECIAL:
 			_show_message("%s uses %s. %s takes %d damage." % [who, action.ability.display_name, whom, action.amount])
 		BattleAction.Kind.ITEM:
-			_show_message("%s eats %s. HP +%d, SP +%d." % [who, action.item.display_name, action.amount, action.stamina_amount])
+			var verb: String = "drinks" if action.item.is_drink else "eats"
+			_show_message("%s %s %s. %s." % [who, verb, action.item.display_name,
+					ItemData.describe_restored(action.amount, action.stamina_amount)])
 	_refresh()
 	_flash(action.target, action.kind != BattleAction.Kind.ITEM)
-	_popup(action.target, action.amount, action.kind == BattleAction.Kind.ITEM)
+	var shown: int = action.amount if action.amount > 0 or action.kind != BattleAction.Kind.ITEM \
+			else action.stamina_amount
+	_popup(action.target, shown, action.kind == BattleAction.Kind.ITEM)
 	_just_acted = true
 
 

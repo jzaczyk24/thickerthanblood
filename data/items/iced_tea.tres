@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"iced_tea"
+display_name = "Bottle of iced tea"
+description = "PLACEHOLDER description."
+restore_stamina = 15
+price = 150
+is_drink = true

@@ -137,3 +137,16 @@ func test_cancel_leaves_item_menu() -> void:
 	assert_eq(combat.get_options()[0], "(nothing)")
 	await _press(&"cancel")
 	assert_eq(combat.mode, CombatScene.Mode.COMMAND)
+
+
+func test_drinking_in_combat() -> void:
+	var player := CharacterState.new(_character(100, 30, 10, 10))
+	player.spend_stamina(20)
+	inventory.add(preload("res://data/items/soda.tres"))
+	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
+	await _wait_for(combat, CombatScene.Mode.COMMAND)
+	combat.choose(2)
+	combat.choose(0)
+	assert_eq(player.stamina, 20)
+	assert_true(combat.get_message().contains("drinks"), combat.get_message())
+	assert_true(combat.get_message().contains("SP +10"))

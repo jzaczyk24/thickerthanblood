@@ -2,6 +2,8 @@ extends TestCase
 ## Task 11: consumables and the inventory.
 
 const SLICE: ItemData = preload("res://data/items/pizza_slice.tres")
+const SODA: ItemData = preload("res://data/items/soda.tres")
+const ICED_TEA: ItemData = preload("res://data/items/iced_tea.tres")
 const ITEM_DIR: String = "res://data/items/"
 
 var player: CharacterState
@@ -57,8 +59,29 @@ func test_cannot_use_at_full_health_and_stamina() -> void:
 
 func test_stamina_alone_is_reason_enough() -> void:
 	player.spend_stamina(10)
-	inventory.add(SLICE)
-	assert_true(inventory.use(SLICE, player), "eaten for stamina at full health")
+	inventory.add(SODA)
+	assert_true(inventory.use(SODA, player), "drunk for stamina at full health")
+
+
+func test_food_restores_hp_and_drinks_restore_sp() -> void:
+	assert_true(SLICE.restore_health > 0 and SLICE.restore_stamina == 0, "slice: HP only")
+	for drink: ItemData in [SODA, ICED_TEA]:
+		assert_true(drink.is_drink, "%s is a drink" % drink.id)
+		assert_true(drink.restore_stamina > 0 and drink.restore_health == 0, "%s: SP only" % drink.id)
+
+
+func test_drink_not_needed_at_full_stamina() -> void:
+	player.take_damage(40)
+	inventory.add(SODA)
+	assert_true(not inventory.use(SODA, player), "SP is full, so it isn't wasted on HP")
+
+
+func test_describe_restored() -> void:
+	assert_eq(ItemData.describe_restored(30, 0), "HP +30")
+	assert_eq(ItemData.describe_restored(0, 10), "SP +10")
+	assert_eq(ItemData.describe_restored(5, 10), "HP +5, SP +10")
+	assert_eq(SODA.get_use_verb(), "Drank")
+	assert_eq(SLICE.get_use_verb(), "Ate")
 
 
 func test_cannot_use_what_you_dont_have() -> void:
