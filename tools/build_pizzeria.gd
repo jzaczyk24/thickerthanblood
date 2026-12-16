@@ -95,6 +95,7 @@ func _initialize() -> void:
 	var overlay: DebugOverlay = (load("res://src/debug/debug_overlay.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	Parts.own(root, root, overlay)
 	overlay.player = player
+	Parts.add_dialogue_box(root, player)
 
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)

@@ -6,6 +6,8 @@ extends Node2D
 
 @onready var player: Player = %Player
 @onready var camera: GameCamera = %GameCamera
+## Shared by everyone in the level who talks (NPCs, shops).
+@onready var dialogue_box: DialogueBox = get_node_or_null(^"%DialogueBox")
 
 
 func _ready() -> void:
