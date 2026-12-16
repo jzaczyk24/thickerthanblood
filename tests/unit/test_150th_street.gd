@@ -4,7 +4,7 @@ extends TestCase
 ## regenerated map does not break them.
 
 const LevelScene: PackedScene = preload("res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn")
-const TILE: int = 16
+const TILE: int = 32
 ## The 150th Street centre line column, east of which runs the southbound lane.
 const CENTRE_LINE_ATLAS: Vector2i = Vector2i(0, 5)
 const PARKWAY_ATLAS: Vector2i = Vector2i(7, 5)
@@ -101,11 +101,11 @@ func test_solid_detail_stops_player() -> void:
 			start = cell
 			break
 	assert_true(start.x >= 0, "found a sidewalk tile above a wall")
-	await _place_player(_cell_centre(start) + Vector2(0, -4))
+	await _place_player(_cell_centre(start) + Vector2(0, -8))
 	Input.action_press(&"move_down")
 	await physics_frames(60)
-	# Feet circle bottom is 1 px below the origin.
-	assert_almost_eq(player.global_position.y, (start.y + 1) * TILE - 1.0, 1.0, "stopped at the wall")
+	# Feet circle bottom is 2 px below the origin (centre 8 up, radius 10).
+	assert_almost_eq(player.global_position.y, (start.y + 1) * TILE - 2.0, 1.0, "stopped at the wall")
 
 
 func test_map_labels_are_debug_only_and_follow_overlay() -> void:

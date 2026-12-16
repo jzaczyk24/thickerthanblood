@@ -52,12 +52,12 @@ Rules that keep these pieces independent:
 |---|---|---|
 | `GameState` | `src/core/game_state.gd` | Autoload (class `GameStateNode`). Money in whole cents (`add_money`, `spend_money` refuses if short, `can_afford`), story flags (`set_flag`, `get_flag`, `is_flag_set`, `clear_flag`), location (`set_location(level_path, spawn)`), `reset()` for a new game. Emits `money_changed`, `flag_changed`, `location_changed`. Placeholder starting money: $20.00. |
 | `Direction8` | `src/core/direction_8.gd` | Pure static helpers: snap a vector to 8 directions, index and name them. |
-| `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`, drives its `DirectionalSprite`. On `interact` it casts a 14 px `RayCast2D` from its feet along `facing` and calls `interact()` on the `Interactable` it hits, then emits `interacted(target)`. `controls_enabled` lets a future menu or dialogue lock movement and interaction. |
+| `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`, drives its `DirectionalSprite`. On `interact` it casts a 28 px `RayCast2D` from its feet along `facing` and calls `interact()` on the `Interactable` it hits, then emits `interacted(target)`. `controls_enabled` lets a future menu or dialogue lock movement and interaction. |
 | `Interactable` | `src/world/interaction/` | `Area2D` on layer 4 with an `enabled` flag; `interact(by)` emits `interacted(by)`. Owners (doors, NPCs) listen and decide what happens. The bus stops on 150th Street carry one as a placeholder. |
 | `DirectionalSprite` | `src/actors/directional_sprite.gd` | `AnimatedSprite2D` that plays `idle_<dir>` / `walk_<dir>` for 8 directions; reusable by NPCs. Keeps the step frame when turning mid-walk. |
 | `GameCamera` | `src/camera/` | `Camera2D` that follows any `Node2D` target on the physics tick. Level sets limits. |
 | `PlaceholderBlock` | `src/world/props/` | `@tool` coloured solid rectangle with a configurable footprint, standing in for cars, poles and small props. |
-| Street tileset | `assets/placeholder/tiles/` | 16 px placeholder `TileSet`. Physics layer 0 = `world`; only building tiles have collision. Image drawn by `tools/make_placeholder_tiles.gd`. |
+| Street tileset | `assets/placeholder/tiles/` | 32 px placeholder `TileSet`. Physics layer 0 = `world`; only building tiles have collision. Image drawn by `tools/make_placeholder_tiles.gd`. |
 | `DebugOverlay` | `src/debug/` | F3 / gamepad Back toggles a readout of facing, speed, position, last input device and last interaction, plus every `debug_only` node such as the map labels. |
 | `TestStreet` | `src/levels/test_street/` | Small placeholder level for controller testing. |
 | `Whitestone150thSt` | `src/levels/whitestone_150th_st/` | 150th Street from 12th Road to the Cross Island Parkway, traced from OpenStreetMap by `tools/osm/osm_to_blockout.py` and `tools/build_150th_street.gd`. Main scene. See `docs/levels/150th_street.md`. |
@@ -88,13 +88,13 @@ Anything that stands up has its origin at its feet or base, so `y_sort_enabled` 
 - Input comes from `Input.get_vector()` over four actions, so keyboard, d-pad and the
   left stick all feed the same path, with per-action deadzones (0.25 for the stick).
 - The vector is snapped to the nearest of 8 directions, then multiplied by
-  `move_speed` (80 px/s = 5 tiles/s). Diagonals are unit length, so speed is the same
+  `move_speed` (160 px/s = 5 tiles/s). Diagonals are unit length, so speed is the same
   on every heading.
 - Analog input past the deadzone moves at full speed. This matches a d-pad and suits
   a 16-bit feel; walk/run can be added later as a separate action.
 - `CharacterBody2D` uses floating motion mode (no floor or gravity) and
   `move_and_slide()`, so the player slides along walls when moving diagonally.
-- The collision shape is a 5 px circle at the feet, so the player rounds corners
+- The collision shape is a 10 px radius circle at the feet, so the player rounds corners
   instead of snagging and can stand in front of a building's facade.
 
 ### Interaction
@@ -107,8 +107,8 @@ the probe looks for them. Facing matters, as in FFVI: you talk to what you face.
 
 ### Rendering and camera
 
-- Base resolution 320×180, scaled by whole numbers to the window (1280×720 by
-  default), nearest-neighbour filtering, transforms snapped to pixels (ADR 0004).
+- Base resolution 640×360 with 32 px tiles and 32×48 characters, scaled by whole
+  numbers to the window (1280×720 by default), nearest-neighbour filtering, transforms snapped to pixels (ADR 0004).
 - 2D physics interpolation is on. The camera moves on the physics tick with the
   player, and the engine interpolates both, so the picture stays smooth on 120 Hz+
   displays.

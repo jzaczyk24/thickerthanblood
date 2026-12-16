@@ -11,7 +11,7 @@ extends SceneTree
 
 const DATA: String = "res://tools/data/150th_street_blockout.json"
 const OUTPUT: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
-const TILE: int = 16
+const TILE: int = 32
 const SOURCE: int = 0
 
 ## Ground legend written by osm_to_blockout.py -> atlas coordinates.
@@ -26,15 +26,15 @@ const GROUND_TILES: Dictionary[String, Vector2i] = {
 ## Props the player can interact with (placeholder, no content yet).
 const INTERACTIVE_PROPS: Array[String] = ["bus_stop"]
 ## Extra reach around a prop's footprint for its Interactable.
-const INTERACT_MARGIN: float = 4.0
+const INTERACT_MARGIN: float = 8.0
 
 const PROPS: Dictionary[String, Array] = {
-	"bus_stop": [Vector2(4, 24), 4.0, Color(0.2, 0.45, 0.8)],
-	"traffic_signal": [Vector2(3, 30), 3.0, Color(0.25, 0.3, 0.25)],
-	"bike_rack": [Vector2(12, 6), 4.0, Color(0.55, 0.55, 0.6)],
-	"mailbox": [Vector2(8, 12), 6.0, Color(0.2, 0.3, 0.6)],
-	"hydrant": [Vector2(6, 9), 5.0, Color(0.8, 0.2, 0.2)],
-	"street_lamp": [Vector2(3, 32), 3.0, Color(0.35, 0.35, 0.38)],
+	"bus_stop": [Vector2(8, 48), 8.0, Color(0.2, 0.45, 0.8)],
+	"traffic_signal": [Vector2(6, 60), 6.0, Color(0.25, 0.3, 0.25)],
+	"bike_rack": [Vector2(24, 12), 8.0, Color(0.55, 0.55, 0.6)],
+	"mailbox": [Vector2(16, 24), 12.0, Color(0.2, 0.3, 0.6)],
+	"hydrant": [Vector2(12, 18), 10.0, Color(0.8, 0.2, 0.2)],
+	"street_lamp": [Vector2(6, 64), 6.0, Color(0.35, 0.35, 0.38)],
 }
 
 
@@ -139,12 +139,12 @@ func _add_labels(root: Node, labels: Array) -> void:
 		label.name = "Label%d" % (i + 1)
 		var title: String = entry["name"]
 		label.text = "%s\n(%s)" % [title, entry["kind"]] if not title.is_empty() else String(entry["kind"])
-		label.position = Vector2(float(entry["x"]) * TILE - 40.0, float(entry["y"]) * TILE - 8.0)
-		label.size = Vector2(80.0, 16.0)
+		label.position = Vector2(float(entry["x"]) * TILE - 80.0, float(entry["y"]) * TILE - 16.0)
+		label.size = Vector2(160.0, 32.0)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.add_theme_font_size_override(&"font_size", 6)
+		label.add_theme_font_size_override(&"font_size", 12)
 		label.add_theme_constant_override(&"line_spacing", -2)
-		label.add_theme_constant_override(&"outline_size", 2)
+		label.add_theme_constant_override(&"outline_size", 4)
 		label.add_theme_color_override(&"font_outline_color", Color.BLACK)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_own(root, holder, label)

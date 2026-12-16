@@ -10,7 +10,7 @@ extends SceneTree
 
 const IMAGE: String = "res://assets/placeholder/tiles/street_tiles.png"
 const OUTPUT: String = "res://assets/placeholder/tiles/street_tiles.tres"
-const TILE: int = 16
+const TILE: int = 32
 
 ## Atlas coordinates of every tile, and whether it is solid.
 const GROUND: Array[Vector2i] = [

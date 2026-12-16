@@ -12,9 +12,9 @@ extends CharacterBody2D
 signal interacted(target: Interactable)
 
 ## How far in front of the feet the interact probe reaches.
-const INTERACT_REACH: float = 14.0
+const INTERACT_REACH: float = 28.0
 
-@export_range(10.0, 400.0, 1.0, "suffix:px/s") var move_speed: float = 80.0
+@export_range(10.0, 400.0, 1.0, "suffix:px/s") var move_speed: float = 160.0
 
 ## Last non-zero movement direction, as a unit vector. Kept while idle so
 ## future animation and interaction can use it.

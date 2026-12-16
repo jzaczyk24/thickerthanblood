@@ -12,7 +12,9 @@ extends SceneTree
 ## (E, SE, S, SW, W, NW, N, NE). Column 0 is the idle pose, columns 1-4 the walk
 ## cycle. Animations are named idle_<dir> and walk_<dir>, e.g. walk_ne.
 
+## Drawn on a 16 x 24 design grid, saved at SCALE times that (32 x 48 frames).
 const FRAME: Vector2i = Vector2i(16, 24)
+const SCALE: int = 2
 const WALK_FRAMES: int = 4
 const WALK_FPS: float = 8.0
 const SHEET: String = "res://assets/placeholder/characters/player_sheet.png"
@@ -44,6 +46,7 @@ func _draw_sheet() -> Error:
 			var stride: int = [0, 1, 0, -1, 0][column]
 			var bob: int = 1 if column in [2, 4] else 0
 			_draw_figure(image, Vector2i(column * FRAME.x, direction * FRAME.y), direction, stride, bob)
+	image.resize(image.get_width() * SCALE, image.get_height() * SCALE, Image.INTERPOLATE_NEAREST)
 	var err: Error = image.save_png(SHEET)
 	print("Saved %s: %s" % [SHEET, error_string(err)])
 	return err
@@ -149,5 +152,6 @@ func _build_frames() -> Error:
 func _region(texture: Texture2D, column: int, row: int) -> AtlasTexture:
 	var atlas := AtlasTexture.new()
 	atlas.atlas = texture
-	atlas.region = Rect2(column * FRAME.x, row * FRAME.y, FRAME.x, FRAME.y)
+	var size: Vector2i = FRAME * SCALE
+	atlas.region = Rect2(column * size.x, row * size.y, size.x, size.y)
 	return atlas

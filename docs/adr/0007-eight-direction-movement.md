@@ -13,7 +13,7 @@ faster than cardinals.
 - Analog input past the 0.25 deadzone moves at full speed, like a d-pad. No
   acceleration: movement starts and stops instantly, as in classic 16-bit JRPGs.
 - `facing` keeps the last non-zero direction for animation and interaction.
-- Collision is a 5 px circle at the feet, `CharacterBody2D` in floating mode with
+- Collision is a 10 px radius circle at the feet, `CharacterBody2D` in floating mode with
   `move_and_slide()`.
 
 ## Consequences

@@ -10,14 +10,14 @@
 normal = Vector2(0, 1)
 
 [sub_resource type="WorldBoundaryShape2D" id="Boundary_1"]
-distance = -352.0
+distance = -704.0
 
 [sub_resource type="WorldBoundaryShape2D" id="Boundary_2"]
 normal = Vector2(1, 0)
 
 [sub_resource type="WorldBoundaryShape2D" id="Boundary_3"]
 normal = Vector2(-1, 0)
-distance = -960.0
+distance = -1920.0
 
 [node name="TestStreet" type="Node2D" unique_id=230390084]
 
@@ -50,66 +50,66 @@ tile_map_data = PackedByteArray("AAABAAIAAAAAAAEAAAACAAIAAAAAAAEAAAADAAIAAAAAAAE
 tile_set = ExtResource("5_tiles")
 
 [node name="Pole1" parent="World" unique_id=326592554 instance=ExtResource("3_block")]
-position = Vector2(128, 126)
-size = Vector2(3, 28)
-footprint_height = 3.0
+position = Vector2(256, 252)
+size = Vector2(6, 56)
+footprint_height = 6.0
 color = Color(0.35, 0.35, 0.38, 1)
 
 [node name="Pole2" parent="World" unique_id=1990490784 instance=ExtResource("3_block")]
-position = Vector2(368, 126)
-size = Vector2(3, 28)
-footprint_height = 3.0
+position = Vector2(736, 252)
+size = Vector2(6, 56)
+footprint_height = 6.0
 color = Color(0.35, 0.35, 0.38, 1)
 
 [node name="Pole3" parent="World" unique_id=2049992490 instance=ExtResource("3_block")]
-position = Vector2(608, 126)
-size = Vector2(3, 28)
-footprint_height = 3.0
+position = Vector2(1216, 252)
+size = Vector2(6, 56)
+footprint_height = 6.0
 color = Color(0.35, 0.35, 0.38, 1)
 
 [node name="Pole4" parent="World" unique_id=526673424 instance=ExtResource("3_block")]
-position = Vector2(848, 126)
-size = Vector2(3, 28)
-footprint_height = 3.0
+position = Vector2(1696, 252)
+size = Vector2(6, 56)
+footprint_height = 6.0
 color = Color(0.35, 0.35, 0.38, 1)
 
 [node name="SmallProp1" parent="World" unique_id=817673215 instance=ExtResource("3_block")]
-position = Vector2(268, 112)
-size = Vector2(6, 9)
+position = Vector2(536, 224)
+size = Vector2(12, 18)
 color = Color(0.75, 0.2, 0.2, 1)
 
 [node name="SmallProp2" parent="World" unique_id=780873768 instance=ExtResource("3_block")]
-position = Vector2(560, 240)
-size = Vector2(6, 9)
+position = Vector2(1120, 480)
+size = Vector2(12, 18)
 color = Color(0.75, 0.2, 0.2, 1)
 
 [node name="SmallProp3" parent="World" unique_id=612613450 instance=ExtResource("3_block")]
-position = Vector2(740, 112)
-size = Vector2(6, 9)
+position = Vector2(1480, 224)
+size = Vector2(12, 18)
 color = Color(0.75, 0.2, 0.2, 1)
 
 [node name="ParkedCar1" parent="World" unique_id=1295449271 instance=ExtResource("3_block")]
-position = Vector2(420, 150)
-size = Vector2(40, 20)
-footprint_height = 14.0
+position = Vector2(840, 300)
+size = Vector2(80, 40)
+footprint_height = 28.0
 color = Color(0.25, 0.4, 0.65, 1)
 
 [node name="ParkedCar2" parent="World" unique_id=909897537 instance=ExtResource("3_block")]
-position = Vector2(690, 222)
-size = Vector2(40, 20)
-footprint_height = 14.0
+position = Vector2(1380, 444)
+size = Vector2(80, 40)
+footprint_height = 28.0
 color = Color(0.6, 0.6, 0.62, 1)
 
 [node name="Player" parent="World" unique_id=207366644 instance=ExtResource("1_player")]
 unique_name_in_owner = true
-position = Vector2(160, 116)
+position = Vector2(320, 232)
 
 [node name="GameCamera" parent="." unique_id=2083979858 node_paths=PackedStringArray("target") instance=ExtResource("2_camera")]
 unique_name_in_owner = true
 limit_left = 0
 limit_top = 0
-limit_right = 960
-limit_bottom = 352
+limit_right = 1920
+limit_bottom = 704
 target = NodePath("../World/Player")
 
 [node name="DebugOverlay" parent="." unique_id=1152934341 node_paths=PackedStringArray("player") instance=ExtResource("4_overlay")]

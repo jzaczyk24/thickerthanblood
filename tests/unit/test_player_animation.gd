@@ -77,9 +77,9 @@ func test_walking_into_wall_still_animates_walk() -> void:
 	var wall := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
 	var box := RectangleShape2D.new()
-	box.size = Vector2(16, 100)
+	box.size = Vector2(32, 200)
 	shape.shape = box
-	wall.position = Vector2(12, 0)
+	wall.position = Vector2(28, 0)
 	wall.add_child(shape)
 	scratch.add_child(wall)
 	Input.action_press(&"move_right")

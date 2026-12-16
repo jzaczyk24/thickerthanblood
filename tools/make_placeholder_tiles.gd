@@ -1,5 +1,5 @@
 extends SceneTree
-## Draws the placeholder street tileset image (16 px tiles, flat colours).
+## Draws the placeholder street tileset image (32 px tiles, flat colours).
 ##
 ##   godot --headless --path . -s res://tools/make_placeholder_tiles.gd
 ##
@@ -21,7 +21,10 @@ extends SceneTree
 ##          same columns as rows 1-4
 ##   row 8  0 concrete (driveways), 1 water (solid), 2 trees (solid), 3 dirt
 
+## Placeholders are drawn on a 16 px design grid and saved at SCALE times that,
+## so the atlas holds 32 px tiles (ADR 0004).
 const TILE: int = 16
+const SCALE: int = 2
 const COLUMNS: int = 8
 const ROWS: int = 9
 const OUTPUT: String = "res://assets/placeholder/tiles/street_tiles.png"
@@ -63,6 +66,7 @@ func _initialize() -> void:
 		_draw_building(image, PALETTE_ROWS[palette], PALETTES[palette][0], PALETTES[palette][1])
 	_draw_extras(image, 5)
 	_draw_nature(image, 8)
+	image.resize(image.get_width() * SCALE, image.get_height() * SCALE, Image.INTERPOLATE_NEAREST)
 	var err: Error = image.save_png(OUTPUT)
 	print("Saved %s: %s" % [OUTPUT, error_string(err)])
 	quit(0 if err == OK else 1)
