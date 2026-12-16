@@ -1,0 +1,139 @@
+extends TestCase
+## Task 16: the combat scene drives a Battle and reports the result.
+
+const SCENE: PackedScene = preload("res://src/combat/combat_scene.tscn")
+const SLICE: ItemData = preload("res://data/items/pizza_slice.tres")
+
+var inventory: Inventory
+var results: Array[Battle.Outcome] = []
+
+
+func before_each() -> void:
+	inventory = Inventory.new()
+	results.clear()
+
+
+func _character(health: int, stamina: int, attack: int, speed: int, special: AbilityData = null) -> CharacterData:
+	var stats := StatBlock.new()
+	stats.max_health = health
+	stats.max_stamina = stamina
+	stats.attack = attack
+	stats.speed = speed
+	var data := CharacterData.new()
+	data.display_name = "test"
+	data.base_stats = stats
+	data.special = special
+	return data
+
+
+func _scene(player: CharacterState, enemies: Array[CharacterData]) -> CombatScene:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var combat: CombatScene = SCENE.instantiate()
+	combat.turn_delay = 0.0
+	combat.setup(enemies, player, inventory, rng)
+	combat.finished.connect(func(outcome: Battle.Outcome) -> void: results.append(outcome))
+	scratch.add_child(combat)
+	return combat
+
+
+func _wait_for(combat: CombatScene, wanted: CombatScene.Mode, frames: int = 60) -> bool:
+	for i: int in frames:
+		if combat.mode == wanted:
+			return true
+		await tree.process_frame
+	return combat.mode == wanted
+
+
+func _press(action: StringName) -> void:
+	Input.action_press(action)
+	await tree.physics_frame
+	await tree.physics_frame
+	Input.action_release(action)
+	await tree.physics_frame
+
+
+func test_shows_commands_on_players_turn() -> void:
+	var player := CharacterState.new(_character(50, 10, 10, 10, AbilityData.new()))
+	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
+	assert_true(await _wait_for(combat, CombatScene.Mode.COMMAND), "command menu")
+	assert_eq(combat.get_options().size(), 3)
+	assert_eq(combat.get_options()[0], "Attack")
+
+
+func test_attacking_to_victory_reports_result_once() -> void:
+	var player := CharacterState.new(_character(50, 0, 30, 10))
+	var combat := _scene(player, [_character(40, 0, 1, 1)] as Array[CharacterData])
+	for i: int in 10:
+		if not await _wait_for(combat, CombatScene.Mode.COMMAND, 20):
+			break
+		combat.choose(0)
+	assert_true(await _wait_for(combat, CombatScene.Mode.ENDED), "result shown")
+	assert_eq(combat.get_message(), "Victory!")
+	assert_eq(results.size(), 0, "waits for confirm")
+	combat.confirm()
+	combat.confirm()
+	assert_eq(results, [Battle.Outcome.VICTORY] as Array[Battle.Outcome])
+
+
+func test_defeat_reports_result() -> void:
+	var player := CharacterState.new(_character(20, 0, 1, 1))
+	var combat := _scene(player, [_character(500, 0, 30, 10)] as Array[CharacterData])
+	for i: int in 10:
+		if combat.mode == CombatScene.Mode.COMMAND:
+			combat.choose(0)
+		if await _wait_for(combat, CombatScene.Mode.ENDED, 10):
+			break
+	assert_eq(combat.mode, CombatScene.Mode.ENDED)
+	assert_eq(combat.get_message(), "Defeated...")
+	assert_true(player.is_defeated(), "damage lands on the real player state")
+	combat.confirm()
+	assert_eq(results, [Battle.Outcome.DEFEAT] as Array[Battle.Outcome])
+
+
+func test_special_without_stamina_keeps_menu() -> void:
+	var special := AbilityData.new()
+	special.stamina_cost = 50
+	var player := CharacterState.new(_character(50, 10, 10, 10, special))
+	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
+	await _wait_for(combat, CombatScene.Mode.COMMAND)
+	combat.choose(1)
+	assert_eq(combat.get_message(), "Not enough SP.")
+	assert_eq(combat.mode, CombatScene.Mode.COMMAND)
+	assert_eq(combat.battle.enemies[0].state.health, 50, "no turn taken")
+
+
+func test_eating_from_item_menu() -> void:
+	var player := CharacterState.new(_character(100, 10, 10, 10))
+	player.take_damage(50)
+	inventory.add(SLICE)
+	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
+	await _wait_for(combat, CombatScene.Mode.COMMAND)
+	combat.choose(2)
+	assert_eq(combat.mode, CombatScene.Mode.ITEM)
+	assert_true(combat.get_options()[0].begins_with(SLICE.display_name))
+	combat.choose(0)
+	assert_eq(player.health, 80)
+	assert_true(not inventory.has(SLICE))
+	assert_true(combat.get_message().contains("HP +30"))
+
+
+func test_keyboard_picks_special() -> void:
+	var special := AbilityData.new()
+	special.stamina_cost = 4
+	var player := CharacterState.new(_character(50, 10, 10, 10, special))
+	var combat := _scene(player, [_character(200, 0, 1, 1)] as Array[CharacterData])
+	await _wait_for(combat, CombatScene.Mode.COMMAND)
+	await _press(&"move_down")
+	await _press(&"interact")
+	assert_eq(player.stamina, 6, "special used")
+
+
+func test_cancel_leaves_item_menu() -> void:
+	var player := CharacterState.new(_character(50, 10, 10, 10))
+	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
+	await _wait_for(combat, CombatScene.Mode.COMMAND)
+	combat.choose(2)
+	assert_eq(combat.get_options()[0], "(nothing)")
+	await _press(&"cancel")
+	assert_eq(combat.mode, CombatScene.Mode.COMMAND)
