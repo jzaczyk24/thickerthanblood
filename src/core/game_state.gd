@@ -10,12 +10,19 @@ signal money_changed(cents: int)
 signal flag_changed(flag: StringName, value: Variant)
 signal location_changed(level_path: String, spawn: StringName)
 
+## Placeholder player stats until James sets real ones.
+const PLAYER_DATA: CharacterData = preload("res://data/characters/player.tres")
+## The pizzeria loop starts the player hurt so eating visibly heals
+## (docs/MILESTONE_0_1.md). Placeholder, not a story choice.
+const STARTING_HEALTH: int = 60
+
 ## Placeholder starting money for the vertical slice, in cents.
 const STARTING_MONEY: int = 2000
 
 var money: int = STARTING_MONEY:
 	set(value):
 		money = maxi(value, 0)
+var player: CharacterState = _new_player()
 var level_path: String = ""
 var spawn: StringName = &""
 
@@ -25,6 +32,7 @@ var _flags: Dictionary[StringName, Variant] = {}
 ## Back to a new game: starting money, no flags, no location.
 func reset() -> void:
 	money = STARTING_MONEY
+	player = _new_player()
 	_flags.clear()
 	level_path = ""
 	spawn = &""
@@ -84,3 +92,9 @@ func set_location(new_level_path: String, new_spawn: StringName) -> void:
 	level_path = new_level_path
 	spawn = new_spawn
 	location_changed.emit(level_path, spawn)
+
+
+static func _new_player() -> CharacterState:
+	var state := CharacterState.new(PLAYER_DATA)
+	state.take_damage(state.get_max_health() - STARTING_HEALTH)
+	return state

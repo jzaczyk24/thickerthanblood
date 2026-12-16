@@ -134,7 +134,7 @@ the slice's price and healing, and the street encounter's enemy.
 
 | # | Task | Depends on | Done when | Status |
 |---|---|---|---|---|
-| 10 | Stats: `StatBlock` (health, stamina, attack, defense, speed), `CharacterData`, a runtime `CharacterState` with current health and stamina | | Unit tests for damage, healing and stamina clamping. | |
+| 10 | Stats: `StatBlock` (health, stamina, attack, defense, speed), `CharacterData`, a runtime `CharacterState` with current health and stamina | | Unit tests for damage, healing and stamina clamping. | **Done, in review** |
 | 11 | Items and inventory: `ItemData` (consumables restoring health and/or stamina), `Inventory` with stack counts | 10 | Unit tests: add, remove, use, can't use at full health, can't go below zero. | |
 | 12 | Equipment: `EquipmentData` with clothing, weapon and accessory slots and stat modifiers; equip and unequip on `CharacterState` | 10, 11 | Unit tests for totals with and without gear; a test validates every `.tres` in `data/`. | |
 | 13 | Pause menu: status (health, stamina, stats, money), inventory with item use, equipment screen | 8, 11, 12 | Test: using a consumable from the menu restores stats. Manual: navigate with keyboard and gamepad. | |

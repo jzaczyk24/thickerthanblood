@@ -39,7 +39,8 @@ From a terminal: `godot --path .` runs the game directly.
 | Toggle debug overlay | F3 | Back / Select / View |
 
 The debug overlay (top-left) shows facing, speed, position, the last input device used,
-how many gamepads are connected, and the last thing you interacted with.
+how many gamepads are connected, the last thing you interacted with, and the player's
+health, stamina and money.
 
 ## Test it
 
@@ -50,7 +51,7 @@ godot --headless --path . --import          # first time only, builds the class 
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Expected output ends with `96 passed, 0 failed` and exit code 0. A failure prints the
+Expected output ends with `108 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal
@@ -65,7 +66,8 @@ flags, location, reset), and doors (every door leads to a real spawn point, walk
 and out of the pizzeria lands you at the right spot, arrivals don't bounce back), and dialogue (parsing, every branch and condition of a
 sample script, error messages with line numbers, every file in `data/dialogue/` valid), and the dialogue box (locks movement, advances,
 menus wrap, one press is never read twice, controls come back after closing), and NPCs (block the player, turn to face you,
-the counter guy's conversation reaches the shop).
+the counter guy's conversation reaches the shop), and stats (damage, healing and
+stamina never go past their limits).
 
 Manual checklist (a few minutes):
 

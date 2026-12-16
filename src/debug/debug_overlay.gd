@@ -46,7 +46,7 @@ func _sync_debug_nodes() -> void:
 func _process(_delta: float) -> void:
 	if not visible or not is_instance_valid(player):
 		return
-	_label.text = "facing %s  speed %d\npos %d,%d  input %s  pads %d\ninteracted %s" % [
+	_label.text = "facing %s  speed %d\npos %d,%d  input %s  pads %d\ninteracted %s\nHP %d/%d  SP %d/%d  $%d.%02d" % [
 		Direction8.name_of(player.get_facing_index()),
 		roundi(player.velocity.length()),
 		roundi(player.global_position.x),
@@ -54,6 +54,9 @@ func _process(_delta: float) -> void:
 		_last_device,
 		Input.get_connected_joypads().size(),
 		_last_interaction,
+		GameState.player.health, GameState.player.get_max_health(),
+		GameState.player.stamina, GameState.player.get_max_stamina(),
+		GameState.money / 100, GameState.money % 100,
 	]
 
 
