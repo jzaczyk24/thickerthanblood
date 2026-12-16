@@ -26,6 +26,9 @@ func _initialize() -> void:
 		_key(KEY_S), _key(KEY_DOWN),
 		_joy_button(JOY_BUTTON_DPAD_DOWN), _joy_axis(JOY_AXIS_LEFT_Y, 1.0),
 	])
+	_set_action(&"interact", DEFAULT_DEADZONE, [
+		_key(KEY_E), _key(KEY_SPACE), _key(KEY_ENTER), _joy_button(JOY_BUTTON_A),
+	])
 	_set_action(&"debug_toggle_overlay", DEFAULT_DEADZONE, [
 		_key(KEY_F3), _joy_button(JOY_BUTTON_BACK),
 	])

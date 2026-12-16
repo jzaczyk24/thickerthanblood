@@ -23,6 +23,11 @@ const GROUND_TILES: Dictionary[String, Vector2i] = {
 }
 
 ## Street furniture: size in px, solid footprint height, colour.
+## Props the player can interact with (placeholder, no content yet).
+const INTERACTIVE_PROPS: Array[String] = ["bus_stop"]
+## Extra reach around a prop's footprint for its Interactable.
+const INTERACT_MARGIN: float = 4.0
+
 const PROPS: Dictionary[String, Array] = {
 	"bus_stop": [Vector2(4, 24), 4.0, Color(0.2, 0.45, 0.8)],
 	"traffic_signal": [Vector2(3, 30), 3.0, Color(0.25, 0.3, 0.25)],
@@ -72,6 +77,8 @@ func _initialize() -> void:
 		block.footprint_height = spec[1]
 		block.color = spec[2]
 		_own(root, world, block)
+		if kind in INTERACTIVE_PROPS:
+			_add_interactable(root, block, spec[0].x, spec[1])
 
 	var player: Node2D = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	player.name = "Player"
@@ -102,6 +109,20 @@ func _initialize() -> void:
 	print("Saved %s: %s" % [OUTPUT, error_string(err)])
 	root.free()
 	quit(0 if err == OK else 1)
+
+
+## An Interactable covering the prop's solid footprint plus a margin.
+func _add_interactable(root: Node, block: Node2D, width: float, footprint: float) -> void:
+	var area := Interactable.new()
+	area.name = "Interactable"
+	_own(root, block, area)
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(width, footprint) + Vector2.ONE * INTERACT_MARGIN * 2.0
+	shape.shape = rect
+	shape.position = Vector2(0.0, -footprint / 2.0)
+	shape.name = "Shape"
+	_own(root, area, shape)
 
 
 ## Reference labels for what OpenStreetMap lists at each spot today. They are

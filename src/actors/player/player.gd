@@ -4,7 +4,15 @@ extends CharacterBody2D
 ##
 ## Reads the move_* input actions, snaps them to eight directions and moves
 ## with collision. Speed is constant on every heading, diagonals included.
-## Knows nothing about the camera, levels or other game systems.
+## Pressing interact calls [method Interactable.interact] on whatever the
+## facing probe touches. Knows nothing about the camera, levels or other game
+## systems.
+
+## Emitted after the player interacts with [param target].
+signal interacted(target: Interactable)
+
+## How far in front of the feet the interact probe reaches.
+const INTERACT_REACH: float = 14.0
 
 @export_range(10.0, 400.0, 1.0, "suffix:px/s") var move_speed: float = 80.0
 
@@ -12,7 +20,11 @@ extends CharacterBody2D
 ## future animation and interaction can use it.
 var facing: Vector2 = Vector2.DOWN
 
+## Set false while a menu or dialogue owns input.
+var controls_enabled: bool = true
+
 @onready var _sprite: DirectionalSprite = %Sprite
+@onready var _probe: RayCast2D = %InteractProbe
 
 
 func _ready() -> void:
@@ -21,13 +33,27 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	var direction: Vector2 = Direction8.snap(read_move_input())
+	var direction: Vector2 = Direction8.snap(read_move_input()) if controls_enabled else Vector2.ZERO
 	velocity = direction * move_speed
 	if direction != Vector2.ZERO:
 		facing = direction
 	move_and_slide()
 	# Walking into a wall still animates the walk, as in classic JRPGs.
 	_sprite.show_state(get_facing_index(), direction != Vector2.ZERO)
+	if controls_enabled and Input.is_action_just_pressed(&"interact"):
+		try_interact()
+
+
+## Interacts with the [Interactable] directly in front of the player, if any.
+## Returns true if something was interacted with.
+func try_interact() -> bool:
+	_probe.target_position = facing * INTERACT_REACH
+	_probe.force_raycast_update()
+	var target: Interactable = _probe.get_collider() as Interactable
+	if target == null or not target.interact(self):
+		return false
+	interacted.emit(target)
+	return true
 
 
 ## Raw analog/digital movement input in the range [-1, 1] on each axis.

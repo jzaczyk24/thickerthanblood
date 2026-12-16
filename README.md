@@ -34,10 +34,11 @@ From a terminal: `godot --path .` runs the game directly.
 | Action | Keyboard | Gamepad |
 |---|---|---|
 | Move (8 directions) | WASD or arrow keys | D-pad or left stick |
+| Interact (with what you're facing) | E, Space or Enter | A / Cross |
 | Toggle debug overlay | F3 | Back / Select / View |
 
 The debug overlay (top-left) shows facing, speed, position, the last input device used,
-and how many gamepads are connected.
+how many gamepads are connected, and the last thing you interacted with.
 
 ## Test it
 
@@ -48,7 +49,7 @@ godot --headless --path . --import          # first time only, builds the class 
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Expected output ends with `36 passed, 0 failed` and exit code 0. A failure prints the
+Expected output ends with `50 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal
@@ -56,7 +57,9 @@ headings, partial analog input, facing memory, wall blocking, sliding along wall
 world edges, the level wiring the camera to the player, and the street's tile
 layers (building tiles solid, ground walkable, gaps between buildings open), and the
 150th Street level (wiring, solid map detail, 150th Street open end to end,
-walls stop the player, reference labels follow the debug toggle), and the walk and idle animations in all 8 directions.
+walls stop the player, reference labels follow the debug toggle), the walk and idle animations in all 8 directions, and interaction (fires once per
+press, only on what's in front of you and within reach, in all 8 directions, never when
+disabled or while controls are locked).
 
 Manual checklist (a few minutes):
 
@@ -71,6 +74,10 @@ Manual checklist (a few minutes):
    stick movements under about a quarter tilt do nothing; anything more walks at full
    speed in the nearest of 8 directions.
 6. Resize the window: the picture scales by whole numbers with black borders.
+7. On 150th Street, walk up to a bus stop (blue post on the sidewalk), face it and
+   press E or the A button. The overlay's last line reads `interacted BusStopN`.
+   Turn away and press again: nothing changes. Bus stops are the only interactables
+   until doors (task 6) and NPCs (task 9).
 
 ## Changing input bindings
 

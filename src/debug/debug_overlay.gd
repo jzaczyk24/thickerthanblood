@@ -8,11 +8,14 @@ extends CanvasLayer
 @export var player: Player
 
 var _last_device: String = "none"
+var _last_interaction: String = "none"
 
 @onready var _label: Label = %Label
 
 
 func _ready() -> void:
+	if is_instance_valid(player):
+		player.interacted.connect(_on_player_interacted)
 	# Deferred so nodes later in the scene have joined the group.
 	_sync_debug_nodes.call_deferred()
 
@@ -43,11 +46,16 @@ func _sync_debug_nodes() -> void:
 func _process(_delta: float) -> void:
 	if not visible or not is_instance_valid(player):
 		return
-	_label.text = "facing %s  speed %d\npos %d,%d  input %s  pads %d" % [
+	_label.text = "facing %s  speed %d\npos %d,%d  input %s  pads %d\ninteracted %s" % [
 		Direction8.name_of(player.get_facing_index()),
 		roundi(player.velocity.length()),
 		roundi(player.global_position.x),
 		roundi(player.global_position.y),
 		_last_device,
 		Input.get_connected_joypads().size(),
+		_last_interaction,
 	]
+
+
+func _on_player_interacted(target: Interactable) -> void:
+	_last_interaction = String(target.get_parent().name if target.name == &"Interactable" else target.name)
