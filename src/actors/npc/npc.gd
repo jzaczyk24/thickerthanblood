@@ -1,0 +1,56 @@
+class_name Npc
+extends StaticBody2D
+## A character the player can talk to. Solid (physics layer 3), with an
+## [Interactable] that plays a dialogue script in the level's [DialogueBox]
+## and turns to face whoever started the conversation.
+
+signal talked
+
+## A file in data/dialogue/, in James's plain-text format.
+@export_file("*.txt") var dialogue_path: String = ""
+@export var dialogue_section: StringName = DialogueScript.START
+## Wired by the level (call down): the box this NPC talks through.
+@export var dialogue_box: DialogueBox
+## Extra reach of the talk area below the NPC, for talking across a counter.
+@export_range(0.0, 128.0, 1.0, "suffix:px") var talk_reach: float = 0.0
+## Facing when the level loads, as a [Direction8] index.
+@export_range(0, 7) var start_facing: int = Direction8.SOUTH
+
+var facing: int = Direction8.SOUTH
+
+@onready var _sprite: DirectionalSprite = %Sprite
+@onready var _interactable: Interactable = %Interactable
+@onready var _talk_shape: CollisionShape2D = %Shape
+
+
+func _ready() -> void:
+	face(start_facing)
+	if talk_reach > 0.0:
+		var base: RectangleShape2D = _talk_shape.shape
+		var rect := RectangleShape2D.new()
+		rect.size = base.size + Vector2(0.0, talk_reach)
+		_talk_shape.shape = rect
+		_talk_shape.position.y += talk_reach / 2.0
+	_interactable.interacted.connect(_on_interacted)
+
+
+func face(direction: int) -> void:
+	facing = direction
+	_sprite.show_state(direction, false)
+
+
+## Turns toward [param target] and starts this NPC's conversation.
+func talk_to(target: Node2D) -> void:
+	if dialogue_box == null or dialogue_box.is_open():
+		return
+	var dialogue: DialogueScript = DialogueScript.load_file(dialogue_path)
+	if not dialogue.is_valid():
+		push_error("\n".join(dialogue.errors))
+		return
+	face(Direction8.to_index(target.global_position - global_position))
+	talked.emit()
+	dialogue_box.play(dialogue, dialogue_section)
+
+
+func _on_interacted(by: Node2D) -> void:
+	talk_to(by)
