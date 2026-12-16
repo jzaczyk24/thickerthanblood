@@ -1,0 +1,63 @@
+extends RefCounted
+## Shared pieces for the level generator scripts in tools/. Static helpers
+## only; preload it: `const Parts := preload("res://tools/level_parts.gd")`.
+##
+## Door and SpawnPoint are loaded at run time, not named as types: a `-s`
+## tool script is compiled before autoloads exist, and Door uses GameState.
+
+const DOOR_SCRIPT: String = "res://src/world/door.gd"
+const SPAWN_SCRIPT: String = "res://src/world/spawn_point.gd"
+
+
+static func own(root: Node, parent: Node, child: Node) -> void:
+	parent.add_child(child)
+	child.owner = root
+
+
+## A walk-in [Door] covering [param rect] (level pixels).
+static func add_door(root: Node, parent: Node, door_name: String, rect: Rect2, target_level: String, target_spawn: StringName) -> Area2D:
+	var door := Area2D.new()
+	door.set_script(load(DOOR_SCRIPT))
+	door.name = door_name
+	door.position = rect.get_center()
+	door.set(&"target_level", target_level)
+	door.set(&"target_spawn", target_spawn)
+	own(root, parent, door)
+	var shape := CollisionShape2D.new()
+	shape.name = "Shape"
+	var box := RectangleShape2D.new()
+	box.size = rect.size
+	shape.shape = box
+	own(root, door, shape)
+	return door
+
+
+static func add_spawn(root: Node, parent: Node, id: StringName, at: Vector2, facing: Vector2) -> Marker2D:
+	var spawn := Marker2D.new()
+	spawn.set_script(load(SPAWN_SCRIPT))
+	spawn.name = "Spawn_" + String(id)
+	spawn.set(&"id", id)
+	spawn.position = at
+	spawn.set(&"facing", facing)
+	own(root, parent, spawn)
+	return spawn
+
+
+## Four world-boundary edges around a level of [param size_px].
+static func add_bounds(root: Node, size_px: Vector2) -> void:
+	var bounds := StaticBody2D.new()
+	bounds.name = "Bounds"
+	bounds.collision_mask = 0
+	own(root, root, bounds)
+	var edges: Array[Array] = [
+		[Vector2.DOWN, 0.0], [Vector2.UP, -size_px.y],
+		[Vector2.RIGHT, 0.0], [Vector2.LEFT, -size_px.x],
+	]
+	for i: int in edges.size():
+		var shape := WorldBoundaryShape2D.new()
+		shape.normal = edges[i][0]
+		shape.distance = edges[i][1]
+		var collision := CollisionShape2D.new()
+		collision.name = "Edge%d" % i
+		collision.shape = shape
+		own(root, bounds, collision)

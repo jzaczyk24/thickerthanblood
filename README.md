@@ -49,7 +49,7 @@ godot --headless --path . --import          # first time only, builds the class 
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Expected output ends with `64 passed, 0 failed` and exit code 0. A failure prints the
+Expected output ends with `72 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal
@@ -59,8 +59,9 @@ layers (building tiles solid, ground walkable, gaps between buildings open), and
 150th Street level (wiring, solid map detail, 150th Street open end to end,
 walls stop the player, reference labels follow the debug toggle), the walk and idle animations in all 8 directions, interaction (fires once per
 press, only on what's in front of you and within reach, in all 8 directions, never when
-disabled or while controls are locked), and `GameState` (money can't go negative,
-flags, location, reset).
+disabled or while controls are locked), `GameState` (money can't go negative,
+flags, location, reset), and doors (every door leads to a real spawn point, walking in
+and out of the pizzeria lands you at the right spot, arrivals don't bounce back).
 
 Manual checklist (a few minutes):
 
@@ -77,8 +78,11 @@ Manual checklist (a few minutes):
 6. Resize the window: the picture scales by whole numbers with black borders.
 7. On 150th Street, walk up to a bus stop (blue post on the sidewalk), face it and
    press E or the A button. The overlay's last line reads `interacted BusStopN`.
-   Turn away and press again: nothing changes. Bus stops are the only interactables
-   until doors (task 6) and NPCs (task 9).
+   Turn away and press again: nothing changes.
+8. Walk to the south-west corner of 150th Street and 14th Avenue (the orange building,
+   labelled with today's restaurant under F3) and walk up into its door. You're inside
+   the placeholder pizzeria. Walk down through the doorway to come back out in front of
+   the door.
 
 ## Changing input bindings
 

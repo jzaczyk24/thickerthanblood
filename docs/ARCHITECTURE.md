@@ -46,11 +46,15 @@ Rules that keep these pieces independent:
   through a narrow interface (an encounter Resource in, a result out), so it can be
   developed and tested in its own test scene.
 
-## What is built (Milestone 0.1, tasks 1 to 5)
+## What is built (Milestone 0.1, tasks 1 to 6)
 
 | Piece | Path | Responsibility |
 |---|---|---|
 | `GameState` | `src/core/game_state.gd` | Autoload (class `GameStateNode`). Money in whole cents (`add_money`, `spend_money` refuses if short, `can_afford`), story flags (`set_flag`, `get_flag`, `is_flag_set`, `clear_flag`), location (`set_location(level_path, spawn)`), `reset()` for a new game. Emits `money_changed`, `flag_changed`, `location_changed`. Placeholder starting money: $20.00. |
+| `Level` | `src/levels/level.gd` | Root script of playable levels. On load, if `GameState` says the player arrived through a door, moves `%Player` to that `SpawnPoint` (position and facing) and snaps `%GameCamera`. Otherwise records the level as the current location. |
+| `Door` | `src/world/door.gd` | Walk-in `Area2D` (mask: player), FFVI-style, no button. Sets `GameState` location to `target_level` / `target_spawn` and changes scene. Fires once. |
+| `SpawnPoint` | `src/world/spawn_point.gd` | `Marker2D` with an `id` unique in its level and an arrival `facing`. Kept outside door shapes so arrivals don't bounce back. |
+| `Pizzeria` | `src/levels/pizzeria/` | Placeholder one-room interior (counter, two tables, doorway back to 150th Street), built by `tools/build_pizzeria.gd`. |
 | `Direction8` | `src/core/direction_8.gd` | Pure static helpers: snap a vector to 8 directions, index and name them. |
 | `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`, drives its `DirectionalSprite`. On `interact` it casts a 28 px `RayCast2D` from its feet along `facing` and calls `interact()` on the `Interactable` it hits, then emits `interacted(target)`. `controls_enabled` lets a future menu or dialogue lock movement and interaction. |
 | `Interactable` | `src/world/interaction/` | `Area2D` on layer 4 with an `enabled` flag; `interact(by)` emits `interacted(by)`. Owners (doors, NPCs) listen and decide what happens. The bus stops on 150th Street carry one as a placeholder. |
