@@ -86,6 +86,15 @@ re-run it rather than hand-editing the input map, so bindings stay reviewable.
 
 Future actions follow the same `verb_object` pattern: `interact`, `cancel`, `menu_open`.
 
+## Tiles
+
+- Floor goes on a `Ground` TileMapLayer with no collision. Anything solid and
+  tile-shaped (building walls) goes on a y-sorted TileMapLayer inside `World`, with a
+  collision polygon on TileSet physics layer 0 and `y_sort_origin` at the tile's bottom.
+- Free-standing objects (cars, poles, NPCs) are scenes, not tiles.
+- Placeholder tile atlases document their layout at the top of the script that draws
+  them; keep atlas coordinates stable once tiles are painted.
+
 ## Pixels and units
 
 - 1 tile = 16 px. Base resolution 320×180 (20×11.25 tiles on screen).

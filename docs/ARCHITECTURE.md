@@ -46,14 +46,15 @@ Rules that keep these pieces independent:
   through a narrow interface (an encounter Resource in, a result out), so it can be
   developed and tested in its own test scene.
 
-## What is built (Milestone 0.1, task 1)
+## What is built (Milestone 0.1, tasks 1 and 2)
 
 | Piece | Path | Responsibility |
 |---|---|---|
 | `Direction8` | `src/core/direction_8.gd` | Pure static helpers: snap a vector to 8 directions, index and name them. |
 | `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`. |
 | `GameCamera` | `src/camera/` | `Camera2D` that follows any `Node2D` target on the physics tick. Level sets limits. |
-| `PlaceholderBlock` | `src/world/props/` | `@tool` coloured solid rectangle with a configurable footprint, standing in for buildings, cars and props. |
+| `PlaceholderBlock` | `src/world/props/` | `@tool` coloured solid rectangle with a configurable footprint, standing in for cars, poles and small props. |
+| Street tileset | `assets/placeholder/tiles/` | 16 px placeholder `TileSet`. Physics layer 0 = `world`; only building tiles have collision. Image drawn by `tools/make_placeholder_tiles.gd`. |
 | `DebugOverlay` | `src/debug/` | F3 / gamepad Back toggles a readout of facing, speed, position and last input device. |
 | `TestStreet` | `src/levels/test_street/` | Placeholder level wiring the pieces together. Main scene. |
 | Test runner | `tests/` | Headless runner and unit/integration tests, no addon. |
@@ -65,10 +66,11 @@ Every level follows this tree, so systems added later know where things go:
 
 ```
 TestStreet (Node2D)               level root; owns wiring, no gameplay logic
-├── Ground (Node2D, z_index -10)  floor visuals; later a TileMapLayer
+├── Ground (TileMapLayer, z -10)  floor tiles, no collision
 ├── Bounds (StaticBody2D)         invisible world edges
 ├── World (Node2D, y_sort)        everything that stands up and y-sorts
-│   ├── BuildingN1 … (PlaceholderBlock)
+│   ├── Buildings (TileMapLayer, y_sort)  solid building tiles
+│   ├── ParkedCar1, Pole1 … (PlaceholderBlock)
 │   └── Player
 ├── GameCamera                    target = World/Player, limit_* = level size
 └── DebugOverlay (CanvasLayer)    development only

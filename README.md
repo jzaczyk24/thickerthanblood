@@ -2,8 +2,7 @@
 
 Single-player, 16-bit-inspired narrative JRPG set in Queens, New York, in 2002.
 Godot 4.8, typed GDScript. Current target: **Milestone 0.1**, a vertical slice on one
-street in Whitestone. Only task 1 (player controller and placeholder test street) is
-built.
+street in Whitestone. Tasks 1 (player controller) and 2 (tile-based test street) are built.
 
 ![Placeholder test street](docs/images/test_street.png)
 
@@ -43,12 +42,13 @@ godot --headless --path . --import          # first time only, builds the class 
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Expected output ends with `18 passed, 0 failed` and exit code 0. A failure prints the
+Expected output ends with `24 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal
 headings, partial analog input, facing memory, wall blocking, sliding along walls,
-world edges, and the level wiring the camera to the player.
+world edges, the level wiring the camera to the player, and the street's tile
+layers (building tiles solid, ground walkable, gaps between buildings open).
 
 Manual checklist (a few minutes):
 
@@ -76,7 +76,9 @@ section of `project.godot`.
   props and street. The street is a generic layout, not a representation of any real
   Whitestone block, and contains no story content.
 - **No animation.** The player is a rectangle with a small arrow showing facing.
-- **Ground isn't a TileMap yet.** It's a few ColorRects; task 2 replaces it.
+- **Placeholder tileset.** `assets/placeholder/tiles/street_tiles.png` is drawn by
+  `tools/make_placeholder_tiles.gd`: flat colours, three building palettes, one window
+  and one door tile. Doors are decoration until task 6.
 - **Analog stick is digital in feel.** Past the deadzone it always walks at full speed in
   one of 8 directions. No walk/run. Intentional (ADR 0007), easy to revisit.
 - **Pixel snapping on diagonals.** Diagonal speed is about 56.6 px/s per axis, so
@@ -90,5 +92,5 @@ section of `project.godot`.
 - **`PlaceholderBlock` makes a new collision shape per instance** at load time. Fine for a
   test street, not meant for final levels.
 - **Debug overlay text is tiny** at 320×180 (8 px default font). It's a dev tool.
-- **No pause, menus, audio, saving, interaction, NPCs, dialogue, combat or inventory**,
-  by design for this task.
+- **No pause, menus, audio, saving, interaction, NPCs, dialogue, combat or inventory**
+  yet. They follow in the task order in `docs/MILESTONE_0_1.md`.
