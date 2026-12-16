@@ -1,0 +1,115 @@
+extends SceneTree
+## Builds the placeholder pizzeria interior.
+##
+##   godot --headless --path . -s res://tools/build_pizzeria.gd
+##
+## Writes src/levels/pizzeria/pizzeria.tscn: one room with a counter, two
+## tables and a doorway at the bottom that leads back to 150th Street. Layout
+## and colours are placeholders, not a design. Overwrites the scene, so stop
+## using it once the room is edited by hand.
+
+const Parts := preload("res://tools/level_parts.gd")
+
+const OUTPUT: String = "res://src/levels/pizzeria/pizzeria.tscn"
+const STREET_LEVEL: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
+const TILE: int = 32
+const SOURCE: int = 0
+const SIZE: Vector2i = Vector2i(20, 12)
+## Doorway columns in the bottom wall.
+const DOOR_COLUMNS: Array[int] = [9, 10]
+
+const FLOOR: Vector2i = Vector2i(0, 8)
+const WALL_TOP: Vector2i = Vector2i(0, 6)
+const WALL: Vector2i = Vector2i(1, 6)
+const WALL_WINDOW: Vector2i = Vector2i(2, 6)
+## Rows of back wall at the top.
+const BACK_WALL_ROWS: int = 3
+
+const COUNTER_COLOR: Color = Color(0.55, 0.35, 0.2)
+const TABLE_COLOR: Color = Color(0.75, 0.7, 0.6)
+
+
+func _initialize() -> void:
+	var tile_set: TileSet = load("res://assets/placeholder/tiles/street_tiles.tres")
+	var root := Node2D.new()
+	root.set_script(load("res://src/levels/level.gd"))
+	root.name = "Pizzeria"
+
+	var ground := TileMapLayer.new()
+	ground.name = "Ground"
+	ground.tile_set = tile_set
+	ground.z_index = -10
+	Parts.own(root, root, ground)
+	Parts.add_bounds(root, Vector2(SIZE * TILE))
+
+	var world := Node2D.new()
+	world.name = "World"
+	world.y_sort_enabled = true
+	Parts.own(root, root, world)
+	var walls := TileMapLayer.new()
+	walls.name = "Buildings"
+	walls.tile_set = tile_set
+	walls.y_sort_enabled = true
+	Parts.own(root, world, walls)
+
+	for y: int in SIZE.y:
+		for x: int in SIZE.x:
+			var cell := Vector2i(x, y)
+			ground.set_cell(cell, SOURCE, FLOOR)
+			if y < BACK_WALL_ROWS:
+				var window: bool = y == BACK_WALL_ROWS - 1 and x % 4 == 2
+				walls.set_cell(cell, SOURCE, WALL_WINDOW if window else WALL)
+			elif x == 0 or x == SIZE.x - 1:
+				walls.set_cell(cell, SOURCE, WALL_TOP)
+			elif y == SIZE.y - 1 and x not in DOOR_COLUMNS:
+				walls.set_cell(cell, SOURCE, WALL_TOP)
+
+	var block_scene: PackedScene = load("res://src/world/props/placeholder_block.tscn")
+	_add_block(root, world, block_scene, "Counter", Vector2(SIZE.x * TILE / 2.0, 5 * TILE), Vector2(12 * TILE, 40), 32.0, COUNTER_COLOR)
+	_add_block(root, world, block_scene, "Table1", Vector2(4 * TILE, 8.5 * TILE), Vector2(48, 32), 24.0, TABLE_COLOR)
+	_add_block(root, world, block_scene, "Table2", Vector2(16 * TILE, 8.5 * TILE), Vector2(48, 32), 24.0, TABLE_COLOR)
+
+	# Exit: a strip at the bottom of the doorway; the arrival spawn sits above it.
+	var door_left: float = DOOR_COLUMNS[0] * TILE
+	var door_width: float = DOOR_COLUMNS.size() * TILE
+	var bottom: float = SIZE.y * TILE
+	Parts.add_door(root, world, "ExitDoor", Rect2(door_left, bottom - 12.0, door_width, 12.0), STREET_LEVEL, &"pizzeria_front")
+	var spawn_at := Vector2(door_left + door_width / 2.0, bottom - 32.0)
+	Parts.add_spawn(root, world, &"entrance", spawn_at, Vector2.UP)
+
+	var player: Player = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	player.name = "Player"
+	player.position = spawn_at
+	Parts.own(root, world, player)
+	player.unique_name_in_owner = true
+
+	var camera: GameCamera = (load("res://src/camera/game_camera.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	Parts.own(root, root, camera)
+	camera.unique_name_in_owner = true
+	camera.target = player
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = SIZE.x * TILE
+	camera.limit_bottom = SIZE.y * TILE
+
+	var overlay: DebugOverlay = (load("res://src/debug/debug_overlay.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	Parts.own(root, root, overlay)
+	overlay.player = player
+
+	var packed := PackedScene.new()
+	var err: Error = packed.pack(root)
+	if err == OK:
+		err = ResourceSaver.save(packed, OUTPUT)
+	print("Saved %s: %s" % [OUTPUT, error_string(err)])
+	root.free()
+	quit(0 if err == OK else 1)
+
+
+func _add_block(root: Node, parent: Node, scene: PackedScene, block_name: String, at: Vector2, size: Vector2, footprint: float, color: Color) -> void:
+	var block: PlaceholderBlock = scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	block.name = block_name
+	block.position = at
+	block.size = size
+	block.footprint_height = footprint
+	block.color = color
+	Parts.own(root, parent, block)

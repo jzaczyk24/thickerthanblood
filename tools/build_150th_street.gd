@@ -9,6 +9,8 @@ extends SceneTree
 ## scene, so once the level is edited by hand in the editor, stop using it.
 ## See docs/levels/150th_street.md.
 
+const Parts := preload("res://tools/level_parts.gd")
+
 const DATA: String = "res://tools/data/150th_street_blockout.json"
 const OUTPUT: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
 const TILE: int = 32
@@ -28,6 +30,13 @@ const INTERACTIVE_PROPS: Array[String] = ["bus_stop"]
 ## Extra reach around a prop's footprint for its Interactable.
 const INTERACT_MARGIN: float = 8.0
 
+## The pizzeria (placeholder storefront until James picks one): the food and
+## drink building at the south-west corner of 150th Street and 14th Avenue.
+## Its door goes in this cell of the building's south wall.
+const PIZZERIA_DOOR_CELL: Vector2i = Vector2i(4, 58)
+const PIZZERIA_LEVEL: String = "res://src/levels/pizzeria/pizzeria.tscn"
+const FOOD_DOOR_ATLAS: Vector2i = Vector2i(3, 6)
+
 const PROPS: Dictionary[String, Array] = {
 	"bus_stop": [Vector2(8, 48), 8.0, Color(0.2, 0.45, 0.8)],
 	"traffic_signal": [Vector2(6, 60), 6.0, Color(0.25, 0.3, 0.25)],
@@ -45,6 +54,7 @@ func _initialize() -> void:
 	var tile_set: TileSet = load("res://assets/placeholder/tiles/street_tiles.tres")
 
 	var root := Node2D.new()
+	root.set_script(load("res://src/levels/level.gd"))
 	root.name = "Whitestone150thSt"
 	var ground: TileMapLayer = _add_layer(root, root, "Ground", tile_set)
 	ground.z_index = -10
@@ -80,6 +90,8 @@ func _initialize() -> void:
 		if kind in INTERACTIVE_PROPS:
 			_add_interactable(root, block, spec[0].x, spec[1])
 
+	_add_pizzeria_door(root, world, solids)
+
 	var player: Node2D = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	player.name = "Player"
 	var spawn: Array = data["player_spawn"]
@@ -109,6 +121,18 @@ func _initialize() -> void:
 	print("Saved %s: %s" % [OUTPUT, error_string(err)])
 	root.free()
 	quit(0 if err == OK else 1)
+
+
+## Door tile on the pizzeria's south wall, a walk-in trigger just below it,
+## and the spawn point for coming back out.
+func _add_pizzeria_door(root: Node, world: Node, solids: TileMapLayer) -> void:
+	var cell: Vector2i = PIZZERIA_DOOR_CELL
+	solids.set_cell(cell, SOURCE, FOOD_DOOR_ATLAS)
+	var wall_bottom: float = (cell.y + 1) * TILE
+	var trigger := Rect2(cell.x * TILE + 4.0, wall_bottom, TILE - 8.0, 12.0)
+	Parts.add_door(root, world, "PizzeriaDoor", trigger, PIZZERIA_LEVEL, &"entrance")
+	# Feet circle top (origin - 18) clears the trigger's bottom edge.
+	Parts.add_spawn(root, world, &"pizzeria_front", Vector2(cell.x * TILE + TILE / 2.0, wall_bottom + 32.0), Vector2.DOWN)
 
 
 ## An Interactable covering the prop's solid footprint plus a margin.

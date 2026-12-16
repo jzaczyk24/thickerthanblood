@@ -1,0 +1,34 @@
+class_name Level
+extends Node2D
+## Root script for playable levels. On load, if [code]GameState[/code] says
+## the player arrived here through a door, moves the player to that
+## [SpawnPoint] and snaps the camera to them.
+
+@onready var player: Player = %Player
+@onready var camera: GameCamera = %GameCamera
+
+
+func _ready() -> void:
+	if GameState.level_path == scene_file_path and not GameState.spawn.is_empty():
+		var spawn: SpawnPoint = find_spawn(GameState.spawn)
+		if spawn != null:
+			place_player(spawn)
+		else:
+			push_warning("%s has no spawn point %s" % [scene_file_path, GameState.spawn])
+	elif not scene_file_path.is_empty():
+		GameState.set_location(scene_file_path, &"")
+
+
+func find_spawn(id: StringName) -> SpawnPoint:
+	for node: Node in get_tree().get_nodes_in_group(SpawnPoint.GROUP):
+		var spawn: SpawnPoint = node as SpawnPoint
+		if spawn != null and spawn.id == id and is_ancestor_of(spawn):
+			return spawn
+	return null
+
+
+func place_player(spawn: SpawnPoint) -> void:
+	player.global_position = spawn.global_position
+	player.facing = spawn.facing
+	player.reset_physics_interpolation()
+	camera.snap_to_target()

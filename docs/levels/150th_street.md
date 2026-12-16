@@ -39,6 +39,14 @@ Building colours (placeholder palettes): brown and tan for residential or unknow
 olive for retail, blue-grey for civic (church, post office), red for food and drink,
 grey for small outbuildings such as garages.
 
+## Doors
+
+- **Pizzeria** (placeholder storefront until James picks one): the food and drink
+  building at the south-west corner of 150th Street and 14th Avenue, door in cell (4, 58)
+  of its south wall. Walk into it to enter `src/levels/pizzeria/pizzeria.tscn`; walking
+  out of the pizzeria puts you at spawn point `pizzeria_front`. Set in
+  `tools/build_150th_street.gd` (`PIZZERIA_DOOR_CELL`).
+
 ## Reference labels (debug only)
 
 What OSM lists on the stretch **today** is shown as small labels in the level. They are
