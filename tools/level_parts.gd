@@ -73,6 +73,24 @@ static func add_dialogue_box(root: Node, player: Node) -> CanvasLayer:
 	return box
 
 
+## The shop menu and the item menu, wired to lock [param player]. Returns the
+## shop menu for NPCs that sell things.
+static func add_menus(root: Node, player: Node) -> CanvasLayer:
+	var shop_menu := CanvasLayer.new()
+	shop_menu.set_script(load("res://src/ui/shop_menu.gd"))
+	shop_menu.name = "ShopMenu"
+	own(root, root, shop_menu)
+	shop_menu.unique_name_in_owner = true
+	shop_menu.set(&"player", player)
+	var item_menu := CanvasLayer.new()
+	item_menu.set_script(load("res://src/ui/item_menu.gd"))
+	item_menu.name = "ItemMenu"
+	own(root, root, item_menu)
+	item_menu.unique_name_in_owner = true
+	item_menu.set(&"player", player)
+	return shop_menu
+
+
 ## An NPC that talks through [param box]. [param talk_reach] grows its
 ## Interactable downward, for talking across a counter.
 static func add_npc(root: Node, parent: Node, npc_name: String, at: Vector2, dialogue_path: String, box: Node, talk_reach: float = 0.0) -> Node2D:

@@ -11,12 +11,18 @@ signal talked
 @export var dialogue_section: StringName = DialogueScript.START
 ## Wired by the level (call down): the box this NPC talks through.
 @export var dialogue_box: DialogueBox
+## What this NPC sells, if anything. "~ do open_shop" in their dialogue
+## opens it once the conversation ends.
+@export var shop: ShopData
+## Wired by the level, like the dialogue box.
+@export var shop_menu: ShopMenu
 ## Extra reach of the talk area below the NPC, for talking across a counter.
 @export_range(0.0, 128.0, 1.0, "suffix:px") var talk_reach: float = 0.0
 ## Facing when the level loads, as a [Direction8] index.
 @export_range(0, 7) var start_facing: int = Direction8.SOUTH
 
 var facing: int = Direction8.SOUTH
+var _shop_requested: bool = false
 
 @onready var _sprite: DirectionalSprite = %Sprite
 @onready var _interactable: Interactable = %Interactable
@@ -48,8 +54,23 @@ func talk_to(target: Node2D) -> void:
 		push_error("\n".join(dialogue.errors))
 		return
 	face(Direction8.to_index(target.global_position - global_position))
+	_shop_requested = false
+	dialogue_box.event_raised.connect(_on_dialogue_event)
+	dialogue_box.closed.connect(_on_dialogue_closed, CONNECT_ONE_SHOT)
 	talked.emit()
 	dialogue_box.play(dialogue, dialogue_section)
+
+
+func _on_dialogue_event(event_name: StringName) -> void:
+	if event_name == &"open_shop":
+		_shop_requested = true
+
+
+func _on_dialogue_closed() -> void:
+	dialogue_box.event_raised.disconnect(_on_dialogue_event)
+	if _shop_requested and shop != null and shop_menu != null:
+		shop_menu.open(shop)
+	_shop_requested = false
 
 
 func _on_interacted(by: Node2D) -> void:

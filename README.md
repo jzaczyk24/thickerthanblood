@@ -36,6 +36,8 @@ From a terminal: `godot --path .` runs the game directly.
 |---|---|---|
 | Move (8 directions) | WASD or arrow keys | D-pad or left stick |
 | Interact (with what you're facing) | E, Space or Enter | A / Cross |
+| Items (eat food) | Tab or Escape | Start |
+| Back / close a menu | Escape or Backspace | B / Circle |
 | Toggle debug overlay | F3 | Back / Select / View |
 
 The debug overlay (top-left) shows facing, speed, position, the last input device used,
@@ -51,7 +53,7 @@ godot --headless --path . --import          # first time only, builds the class 
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Expected output ends with `119 passed, 0 failed` and exit code 0. A failure prints the
+Expected output ends with `131 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal
@@ -68,7 +70,9 @@ sample script, error messages with line numbers, every file in `data/dialogue/` 
 menus wrap, one press is never read twice, controls come back after closing), and NPCs (block the player, turn to face you,
 the counter guy's conversation reaches the shop), and stats (damage, healing and
 stamina never go past their limits), and items (stacks, eating heals without
-overhealing, food isn't wasted at full health, every item file is valid).
+overhealing, food isn't wasted at full health, every item file is valid), and the pizzeria shop (buying takes money and adds the
+slice, refused when short, the item menu eats it, and the whole loop from the door to
+recovered HP).
 
 Manual checklist (a few minutes):
 
@@ -92,8 +96,10 @@ Manual checklist (a few minutes):
    the door.
 9. In the pizzeria, walk up to the counter and press interact facing the counter guy.
    His (placeholder) conversation opens; interact advances, up and down pick a choice.
-   You can't walk while it's open. "Buy a slice" ends the conversation for now; the
-   shop comes in task 14.
+   You can't walk while it's open. "Buy a slice" opens the shop when the
+   conversation ends: interact buys ($1.50 each), "Leave" or Escape closes it.
+10. Press Tab (or Start) to open your items and pick the slice to eat it. HP goes from
+    60 to 90 (F3 shows HP and money).
 
 ## Changing input bindings
 

@@ -110,10 +110,11 @@ func _initialize() -> void:
 	camera.limit_right = size.x * TILE
 	camera.limit_bottom = size.y * TILE
 
-	var overlay: DebugOverlay = (load("res://src/debug/debug_overlay.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	var overlay: CanvasLayer = (load("res://src/debug/debug_overlay.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_own(root, root, overlay)
-	overlay.player = player
+	overlay.set(&"player", player)
 	Parts.add_dialogue_box(root, player)
+	Parts.add_menus(root, player)
 
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)
