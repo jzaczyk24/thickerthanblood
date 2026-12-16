@@ -1,0 +1,94 @@
+# Thicker Than Blood
+
+Single-player, 16-bit-inspired narrative JRPG set in Queens, New York, in 2002.
+Godot 4.8, typed GDScript. Current target: **Milestone 0.1**, a vertical slice on one
+street in Whitestone. Only task 1 (player controller and placeholder test street) is
+built.
+
+![Placeholder test street](docs/images/test_street.png)
+
+## Docs
+
+- [Architecture](docs/ARCHITECTURE.md): system boundaries, what's built, what's planned
+- [Conventions](docs/CONVENTIONS.md): naming, folders, scenes, physics layers, input
+- [Data schemas](docs/DATA_SCHEMAS.md): proposed Resource types for content
+- [Milestone 0.1 tasks](docs/MILESTONE_0_1.md): small, testable tasks and their status
+- [Decision records](docs/adr/README.md)
+
+## Run it
+
+1. Install [Godot 4.8 stable](https://godotengine.org/download) (standard build, not .NET).
+2. In the Project Manager choose **Import**, pick this folder's `project.godot`, then
+   **Import & Edit**. The first open imports assets and takes a few seconds.
+3. Press **F5** (Run Project). The main scene is `src/levels/test_street/test_street.tscn`.
+
+From a terminal: `godot --path .` runs the game directly.
+
+## Controls
+
+| Action | Keyboard | Gamepad |
+|---|---|---|
+| Move (8 directions) | WASD or arrow keys | D-pad or left stick |
+| Toggle debug overlay | F3 | Back / Select / View |
+
+The debug overlay (top-left) shows facing, speed, position, the last input device used,
+and how many gamepads are connected.
+
+## Test it
+
+Automated tests run headless:
+
+```sh
+godot --headless --path . --import          # first time only, builds the class cache
+godot --headless --path . -s res://tests/run_tests.gd
+```
+
+Expected output ends with `18 passed, 0 failed` and exit code 0. A failure prints the
+test name and message and exits with code 1.
+
+What they cover: direction snapping, input bindings, speed on cardinal and diagonal
+headings, partial analog input, facing memory, wall blocking, sliding along walls,
+world edges, and the level wiring the camera to the player.
+
+Manual checklist (a few minutes):
+
+1. Walk all 8 directions with the keyboard. The overlay speed reads 80 on every heading,
+   including diagonals.
+2. Walk into a building and a parked car; you stop at the base of each. Walk diagonally
+   into a wall; you slide along it.
+3. Walk up into the gaps between buildings and behind the top of a parked car; the car
+   draws over you.
+4. Walk to each end of the street; the camera stops at the edge and you can't leave.
+5. Plug in a controller. Repeat steps 1 and 2 with the d-pad and the left stick. Small
+   stick movements under about a quarter tilt do nothing; anything more walks at full
+   speed in the nearest of 8 directions.
+6. Resize the window: the picture scales by whole numbers with black borders.
+
+## Changing input bindings
+
+Edit `tools/setup_input_map.gd`, then run
+`godot --headless --path . -s res://tools/setup_input_map.gd`. It rewrites the input
+section of `project.godot`.
+
+## Known limitations (task 1)
+
+- **Placeholder visuals only.** Coloured rectangles stand in for the player, buildings,
+  props and street. The street is a generic layout, not a representation of any real
+  Whitestone block, and contains no story content.
+- **No animation.** The player is a rectangle with a small arrow showing facing.
+- **Ground isn't a TileMap yet.** It's a few ColorRects; task 2 replaces it.
+- **Analog stick is digital in feel.** Past the deadzone it always walks at full speed in
+  one of 8 directions. No walk/run. Intentional (ADR 0007), easy to revisit.
+- **Pixel snapping on diagonals.** Diagonal speed is about 56.6 px/s per axis, so
+  movement may step unevenly by a pixel at times. Needs a look on real hardware with
+  real sprites.
+- **Gamepad tested only through simulated input.** Tests press the same actions a pad
+  would, but a physical controller hasn't been tried; please check step 5 above.
+  Godot maps controllers through SDL's database, so unusual pads may need a mapping.
+- **Rendering checked only under a virtual display**, not on a real GPU or a high
+  refresh rate monitor.
+- **`PlaceholderBlock` makes a new collision shape per instance** at load time. Fine for a
+  test street, not meant for final levels.
+- **Debug overlay text is tiny** at 320×180 (8 px default font). It's a dev tool.
+- **No pause, menus, audio, saving, interaction, NPCs, dialogue, combat or inventory**,
+  by design for this task.

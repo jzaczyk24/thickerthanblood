@@ -1,0 +1,60 @@
+extends SceneTree
+## Writes the project's input actions into project.godot.
+##
+## Keeping the bindings in code makes them reviewable in diffs and easy to
+## regenerate. Run from the project root:
+##   godot --headless --path . -s res://tools/setup_input_map.gd
+
+const STICK_DEADZONE: float = 0.25
+const DEFAULT_DEADZONE: float = 0.5
+
+
+func _initialize() -> void:
+	_set_action(&"move_left", STICK_DEADZONE, [
+		_key(KEY_A), _key(KEY_LEFT),
+		_joy_button(JOY_BUTTON_DPAD_LEFT), _joy_axis(JOY_AXIS_LEFT_X, -1.0),
+	])
+	_set_action(&"move_right", STICK_DEADZONE, [
+		_key(KEY_D), _key(KEY_RIGHT),
+		_joy_button(JOY_BUTTON_DPAD_RIGHT), _joy_axis(JOY_AXIS_LEFT_X, 1.0),
+	])
+	_set_action(&"move_up", STICK_DEADZONE, [
+		_key(KEY_W), _key(KEY_UP),
+		_joy_button(JOY_BUTTON_DPAD_UP), _joy_axis(JOY_AXIS_LEFT_Y, -1.0),
+	])
+	_set_action(&"move_down", STICK_DEADZONE, [
+		_key(KEY_S), _key(KEY_DOWN),
+		_joy_button(JOY_BUTTON_DPAD_DOWN), _joy_axis(JOY_AXIS_LEFT_Y, 1.0),
+	])
+	_set_action(&"debug_toggle_overlay", DEFAULT_DEADZONE, [
+		_key(KEY_F3), _joy_button(JOY_BUTTON_BACK),
+	])
+	var err: Error = ProjectSettings.save()
+	print("Input map saved: ", error_string(err))
+	quit(0 if err == OK else 1)
+
+
+func _set_action(action: StringName, deadzone: float, events: Array[InputEvent]) -> void:
+	ProjectSettings.set_setting("input/%s" % action, {"deadzone": deadzone, "events": events})
+
+
+## Physical keycodes so WASD stays in the same place on AZERTY and other layouts.
+func _key(physical: Key) -> InputEventKey:
+	var event := InputEventKey.new()
+	event.physical_keycode = physical
+	return event
+
+
+func _joy_button(button: JoyButton) -> InputEventJoypadButton:
+	var event := InputEventJoypadButton.new()
+	event.device = -1
+	event.button_index = button
+	return event
+
+
+func _joy_axis(axis: JoyAxis, value: float) -> InputEventJoypadMotion:
+	var event := InputEventJoypadMotion.new()
+	event.device = -1
+	event.axis = axis
+	event.axis_value = value
+	return event

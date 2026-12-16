@@ -1,0 +1,107 @@
+# Data schemas
+
+Status: **proposal, none of this is implemented yet.** Field lists are a starting
+point for review, not a game design. Stat names, slots and numbers are placeholders
+until the design docs define them. No narrative content is implied.
+
+## Format
+
+Authored content is stored as Godot custom Resources (`extends Resource` with a
+`class_name`), saved as text `.tres` files under `res://data/<type>/` (ADR 0003).
+
+Why: typed fields with editor validation and inspector editing, references between
+assets by file (a dialogue line can point at a speaker Resource), diffable text files,
+no parser to maintain. If writers later need a spreadsheet or script-like workflow, an
+importer can generate these Resources; the runtime still only sees Resources.
+
+Common rules for every schema:
+
+- `id: StringName`, snake_case, unique per type, stable once referenced.
+- Player-facing text is in fields named `display_name`, `description` or `text`,
+  separate from ids, so it can be moved to translation tables later.
+- References to other content use typed Resource fields
+  (`speaker: CharacterData`), not id strings, unless the reference must be stored in
+  a save file, in which case it's the id.
+- Resources are read-only at runtime. Mutable state (current HP, inventory counts,
+  flags) lives in runtime objects or `GameState`, never written back into a `.tres`.
+
+## Proposed types
+
+### StatBlock (embedded in other Resources)
+
+| Field | Type | Notes |
+|---|---|---|
+| `max_hp` | `int` | |
+| `attack` | `int` | names and set of stats TBD by design |
+| `defense` | `int` | |
+| `speed` | `int` | likely drives turn order |
+
+Derived stats are computed by static functions (`Stats.total(base, equipment)`) so
+they can be unit tested without scenes.
+
+### CharacterData — `data/characters/`
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | `StringName` | |
+| `display_name` | `String` | |
+| `base_stats` | `StatBlock` | |
+| `growth_per_level` | `StatBlock` | simple linear growth to start |
+| `portrait` | `Texture2D` | optional, for dialogue |
+| `overworld_sprites` | `SpriteFrames` | optional |
+
+### EquipmentData — `data/equipment/`
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | `StringName` | |
+| `display_name` | `String` | |
+| `description` | `String` | |
+| `slot` | `enum Slot` | slot list TBD by design |
+| `stat_modifiers` | `Dictionary[StringName, int]` | keys are StatBlock field names; validated by a test |
+| `price` | `int` | |
+| `icon` | `Texture2D` | |
+| `equippable_by` | `Array[CharacterData]` | empty = anyone |
+
+### EncounterData — `data/encounters/`
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | `StringName` | |
+| `enemies` | `Array[CharacterData]` | enemies reuse CharacterData |
+| `can_flee` | `bool` | |
+| `rewards` | `Array[EquipmentData]` + `int` money/xp | shape TBD |
+
+### DialogueData — `data/dialogue/`
+
+Tooling is an open decision (ADR 0003). If we build our own, the minimum is:
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | `StringName` | |
+| `lines` | `Array[DialogueLine]` | first line is the entry point |
+
+`DialogueLine`: `id: StringName`, `speaker: CharacterData`, `text: String`,
+`next: StringName` (empty = end), `choices: Array[DialogueChoice]`,
+`sets_flags: Array[StringName]`.
+
+`DialogueChoice`: `text: String`, `next: StringName`,
+`requires_flags: Array[StringName]`.
+
+### SubstoryData — `data/substories/`
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | `StringName` | |
+| `display_name` | `String` | |
+| `start_requires_flags` | `Array[StringName]` | when it becomes available |
+| `stages` | `Array[StringName]` | ordered stage ids; current stage stored in GameState |
+| `completion_flag` | `StringName` | |
+
+## Story flags
+
+- Stored in `GameState` (future autoload) as `Dictionary[StringName, Variant]`
+  (mostly `bool`, sometimes `int`).
+- Naming: `<scope>_<subject>_<state>`, for example `main_<chapter>_<event>` or
+  `sub_<substory_id>_<stage>`. The narrative docs decide the actual flags.
+- A test will scan `data/` and fail on any flag that is read but never set.

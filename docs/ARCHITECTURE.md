@@ -1,0 +1,127 @@
+# Architecture
+
+Status: proposal for Milestone 0.1. Only the parts marked **built** exist in code.
+Everything else is a boundary we intend to respect when we build it, not a commitment
+to a design. Decisions with lasting consequences are recorded in [`adr/`](adr/).
+
+## Goals
+
+1. Ship a small playable vertical slice on one street in Whitestone.
+2. Keep each system small, testable on its own, and replaceable.
+3. Let designers and writers add content (equipment, dialogue, encounters) as data,
+   without touching code.
+4. Add abstractions only when a second real use appears.
+
+## Shape of the game
+
+```
+                ┌──────────────────────────────┐
+                │ Game (autoloads, added later) │  save data, flags, scene changes
+                └──────────────┬───────────────┘
+                               │
+     ┌─────────────────────────┼──────────────────────────┐
+     │                         │                          │
+ Exploration (built: 0.1)   Combat (later)          UI (later)
+ level scenes, Player,      own scene, entered      dialogue box, menus,
+ GameCamera, props,         from exploration,       HUD; reads state,
+ interactables (later)      returns a result        never owns it
+     │                         │                          │
+     └──────────── Data (Resources in res://data) ────────┘
+          characters, stats, equipment, dialogue, substories
+```
+
+Rules that keep these pieces independent:
+
+- **Scenes own behaviour, Resources own data.** A `.tscn` plus its script is a unit of
+  behaviour. Tunable numbers and authored content live in `.tres` Resources
+  (see [DATA_SCHEMAS.md](DATA_SCHEMAS.md)).
+- **Call down, signal up.** A parent may call methods on its children. A child never
+  reaches up the tree (`get_parent()`, absolute paths); it emits a signal or exposes a
+  property, and the parent wires it. The level wires `GameCamera.target` to the
+  `Player`; the player does not know a camera exists.
+- **No global state until it is needed.** There are no autoloads in 0.1. The first
+  likely autoload is a `GameState` for story flags and save data, added with the
+  first system that needs to persist something (ADR 0006).
+- **Exploration and combat are separate scenes.** Combat will be entered and exited
+  through a narrow interface (an encounter Resource in, a result out), so it can be
+  developed and tested in its own test scene.
+
+## What is built (Milestone 0.1, task 1)
+
+| Piece | Path | Responsibility |
+|---|---|---|
+| `Direction8` | `src/core/direction_8.gd` | Pure static helpers: snap a vector to 8 directions, index and name them. |
+| `Player` | `src/actors/player/` | `CharacterBody2D`. Reads `move_*` actions, snaps to 8 directions, moves at constant speed with collision, keeps `facing`. |
+| `GameCamera` | `src/camera/` | `Camera2D` that follows any `Node2D` target on the physics tick. Level sets limits. |
+| `PlaceholderBlock` | `src/world/props/` | `@tool` coloured solid rectangle with a configurable footprint, standing in for buildings, cars and props. |
+| `DebugOverlay` | `src/debug/` | F3 / gamepad Back toggles a readout of facing, speed, position and last input device. |
+| `TestStreet` | `src/levels/test_street/` | Placeholder level wiring the pieces together. Main scene. |
+| Test runner | `tests/` | Headless runner and unit/integration tests, no addon. |
+| Input map | `tools/setup_input_map.gd` | Generates the input actions in `project.godot`. |
+
+### Level scene layout
+
+Every level follows this tree, so systems added later know where things go:
+
+```
+TestStreet (Node2D)               level root; owns wiring, no gameplay logic
+├── Ground (Node2D, z_index -10)  floor visuals; later a TileMapLayer
+├── Bounds (StaticBody2D)         invisible world edges
+├── World (Node2D, y_sort)        everything that stands up and y-sorts
+│   ├── BuildingN1 … (PlaceholderBlock)
+│   └── Player
+├── GameCamera                    target = World/Player, limit_* = level size
+└── DebugOverlay (CanvasLayer)    development only
+```
+
+Anything that stands up has its origin at its feet or base, so `y_sort_enabled` on
+`World` draws it in the right order.
+
+### Movement model
+
+- Input comes from `Input.get_vector()` over four actions, so keyboard, d-pad and the
+  left stick all feed the same path, with per-action deadzones (0.25 for the stick).
+- The vector is snapped to the nearest of 8 directions, then multiplied by
+  `move_speed` (80 px/s = 5 tiles/s). Diagonals are unit length, so speed is the same
+  on every heading.
+- Analog input past the deadzone moves at full speed. This matches a d-pad and suits
+  a 16-bit feel; walk/run can be added later as a separate action.
+- `CharacterBody2D` uses floating motion mode (no floor or gravity) and
+  `move_and_slide()`, so the player slides along walls when moving diagonally.
+- The collision shape is a 5 px circle at the feet, so the player rounds corners
+  instead of snagging and can stand in front of a building's facade.
+
+### Rendering and camera
+
+- Base resolution 320×180, scaled by whole numbers to the window (1280×720 by
+  default), nearest-neighbour filtering, transforms snapped to pixels (ADR 0004).
+- 2D physics interpolation is on. The camera moves on the physics tick with the
+  player, and the engine interpolates both, so the picture stays smooth on 120 Hz+
+  displays.
+- Camera smoothing is on (speed 8). Camera2D `limit_*` clamps the view to the level.
+
+## Planned boundaries (not built)
+
+These are listed so 0.1 tasks don't paint us into a corner. Each gets its own design
+note when it's picked up.
+
+- **Interaction**: an `Interactable` Area2D on layer 4; the player casts a short probe
+  in its `facing` direction and calls `interact()` on what it finds.
+- **Dialogue**: a runner that plays a dialogue Resource and emits signals the UI
+  listens to. Branch conditions read story flags. Tool choice (custom vs. an addon)
+  is an open question, see ADR 0003.
+- **Combat**: separate scene, entered with an encounter Resource; returns win, lose
+  or flee plus rewards.
+- **Progression and equipment**: stats and items as Resources; derived stats computed
+  by plain functions, so they are unit-testable without scenes.
+- **Substories**: a substory is data (id, trigger conditions, stages, flags it sets),
+  driven by the same flag store as the main story.
+- **Saving**: a single `GameState` autoload serialises flags, party and inventory.
+
+## Testing approach
+
+- Pure logic (direction snapping, later damage formulas and stat math) gets unit tests.
+- Scenes get integration tests that instance the real scene, press real input actions
+  with `Input.action_press()` and step real physics frames.
+- Every level gets a smoke test that it loads and is wired correctly.
+- The runner is a ~60-line `SceneTree` script; see ADR 0005 for why no addon.

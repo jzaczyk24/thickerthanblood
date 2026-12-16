@@ -1,0 +1,229 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="2_camera"]
+[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="3_block"]
+[ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="4_overlay"]
+
+[sub_resource type="WorldBoundaryShape2D" id="Boundary_0"]
+normal = Vector2(0, 1)
+distance = 0.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Boundary_1"]
+normal = Vector2(0, -1)
+distance = -352.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Boundary_2"]
+normal = Vector2(1, 0)
+distance = 0.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Boundary_3"]
+normal = Vector2(-1, 0)
+distance = -960.0
+
+[node name="TestStreet" type="Node2D"]
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -10
+
+[node name="NorthLots" type="ColorRect" parent="Ground"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 960.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.3, 0.42, 0.28, 1)
+
+[node name="NorthSidewalk" type="ColorRect" parent="Ground"]
+offset_left = 0.0
+offset_top = 96.0
+offset_right = 960.0
+offset_bottom = 128.0
+mouse_filter = 2
+color = Color(0.62, 0.62, 0.6, 1)
+
+[node name="Street" type="ColorRect" parent="Ground"]
+offset_left = 0.0
+offset_top = 128.0
+offset_right = 960.0
+offset_bottom = 224.0
+mouse_filter = 2
+color = Color(0.22, 0.22, 0.25, 1)
+
+[node name="CenterLine" type="ColorRect" parent="Ground"]
+offset_left = 0.0
+offset_top = 175.0
+offset_right = 960.0
+offset_bottom = 177.0
+mouse_filter = 2
+color = Color(0.85, 0.75, 0.2, 1)
+
+[node name="SouthSidewalk" type="ColorRect" parent="Ground"]
+offset_left = 0.0
+offset_top = 224.0
+offset_right = 960.0
+offset_bottom = 256.0
+mouse_filter = 2
+color = Color(0.62, 0.62, 0.6, 1)
+
+[node name="SouthLots" type="ColorRect" parent="Ground"]
+offset_left = 0.0
+offset_top = 256.0
+offset_right = 960.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.3, 0.42, 0.28, 1)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("Boundary_0")
+
+[node name="Edge1" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("Boundary_1")
+
+[node name="Edge2" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("Boundary_2")
+
+[node name="Edge3" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("Boundary_3")
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BuildingN1" parent="World" instance=ExtResource("3_block")]
+position = Vector2(64, 96)
+size = Vector2(96, 72)
+color = Color(0.55, 0.45, 0.4, 1)
+
+[node name="BuildingN2" parent="World" instance=ExtResource("3_block")]
+position = Vector2(200, 96)
+size = Vector2(112, 80)
+color = Color(0.6, 0.55, 0.45, 1)
+
+[node name="BuildingN3" parent="World" instance=ExtResource("3_block")]
+position = Vector2(344, 96)
+size = Vector2(96, 64)
+color = Color(0.5, 0.5, 0.58, 1)
+
+[node name="BuildingN4" parent="World" instance=ExtResource("3_block")]
+position = Vector2(480, 96)
+size = Vector2(128, 80)
+color = Color(0.55, 0.45, 0.4, 1)
+
+[node name="BuildingN5" parent="World" instance=ExtResource("3_block")]
+position = Vector2(640, 96)
+size = Vector2(96, 72)
+color = Color(0.6, 0.55, 0.45, 1)
+
+[node name="BuildingN6" parent="World" instance=ExtResource("3_block")]
+position = Vector2(784, 96)
+size = Vector2(112, 80)
+color = Color(0.5, 0.5, 0.58, 1)
+
+[node name="BuildingN7" parent="World" instance=ExtResource("3_block")]
+position = Vector2(912, 96)
+size = Vector2(80, 72)
+color = Color(0.55, 0.45, 0.4, 1)
+
+[node name="BuildingS1" parent="World" instance=ExtResource("3_block")]
+position = Vector2(80, 352)
+size = Vector2(112, 80)
+color = Color(0.6, 0.55, 0.45, 1)
+
+[node name="BuildingS2" parent="World" instance=ExtResource("3_block")]
+position = Vector2(224, 352)
+size = Vector2(96, 72)
+color = Color(0.5, 0.5, 0.58, 1)
+
+[node name="BuildingS3" parent="World" instance=ExtResource("3_block")]
+position = Vector2(360, 352)
+size = Vector2(128, 80)
+color = Color(0.55, 0.45, 0.4, 1)
+
+[node name="BuildingS4" parent="World" instance=ExtResource("3_block")]
+position = Vector2(512, 352)
+size = Vector2(96, 64)
+color = Color(0.6, 0.55, 0.45, 1)
+
+[node name="BuildingS5" parent="World" instance=ExtResource("3_block")]
+position = Vector2(656, 352)
+size = Vector2(112, 80)
+color = Color(0.5, 0.5, 0.58, 1)
+
+[node name="BuildingS6" parent="World" instance=ExtResource("3_block")]
+position = Vector2(800, 352)
+size = Vector2(96, 72)
+color = Color(0.55, 0.45, 0.4, 1)
+
+[node name="BuildingS7" parent="World" instance=ExtResource("3_block")]
+position = Vector2(912, 352)
+size = Vector2(64, 80)
+color = Color(0.6, 0.55, 0.45, 1)
+
+[node name="Pole1" parent="World" instance=ExtResource("3_block")]
+position = Vector2(128, 126)
+size = Vector2(3, 28)
+color = Color(0.35, 0.35, 0.38, 1)
+footprint_height = 3.0
+
+[node name="Pole2" parent="World" instance=ExtResource("3_block")]
+position = Vector2(368, 126)
+size = Vector2(3, 28)
+color = Color(0.35, 0.35, 0.38, 1)
+footprint_height = 3.0
+
+[node name="Pole3" parent="World" instance=ExtResource("3_block")]
+position = Vector2(608, 126)
+size = Vector2(3, 28)
+color = Color(0.35, 0.35, 0.38, 1)
+footprint_height = 3.0
+
+[node name="Pole4" parent="World" instance=ExtResource("3_block")]
+position = Vector2(848, 126)
+size = Vector2(3, 28)
+color = Color(0.35, 0.35, 0.38, 1)
+footprint_height = 3.0
+
+[node name="SmallProp1" parent="World" instance=ExtResource("3_block")]
+position = Vector2(268, 112)
+size = Vector2(6, 9)
+color = Color(0.75, 0.2, 0.2, 1)
+
+[node name="SmallProp2" parent="World" instance=ExtResource("3_block")]
+position = Vector2(560, 240)
+size = Vector2(6, 9)
+color = Color(0.75, 0.2, 0.2, 1)
+
+[node name="SmallProp3" parent="World" instance=ExtResource("3_block")]
+position = Vector2(740, 112)
+size = Vector2(6, 9)
+color = Color(0.75, 0.2, 0.2, 1)
+
+[node name="ParkedCar1" parent="World" instance=ExtResource("3_block")]
+position = Vector2(420, 150)
+size = Vector2(40, 20)
+color = Color(0.25, 0.4, 0.65, 1)
+footprint_height = 14.0
+
+[node name="ParkedCar2" parent="World" instance=ExtResource("3_block")]
+position = Vector2(690, 222)
+size = Vector2(40, 20)
+color = Color(0.6, 0.6, 0.62, 1)
+footprint_height = 14.0
+
+[node name="Player" parent="World" instance=ExtResource("1_player")]
+unique_name_in_owner = true
+position = Vector2(160, 116)
+
+[node name="GameCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("2_camera")]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+limit_right = 960
+limit_bottom = 352
+target = NodePath("../World/Player")
+
+[node name="DebugOverlay" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4_overlay")]
+player = NodePath("../World/Player")
