@@ -64,7 +64,7 @@ flags, location, reset).
 
 Manual checklist (a few minutes):
 
-1. Walk all 8 directions with the keyboard. The overlay speed reads 80 on every heading,
+1. Walk all 8 directions with the keyboard. The overlay speed reads 160 on every heading,
    including diagonals.
 2. Walk into a building and a parked car; you stop at the base of each. Walk diagonally
    into a wall; you slide along it.
@@ -92,7 +92,7 @@ section of `project.godot`.
   props and street. The street is a generic layout, not a representation of any real
   Whitestone block, and contains no story content.
 - **Placeholder character.** `assets/placeholder/characters/player_sheet.png` is drawn
-  by `tools/make_placeholder_character.gd`: 16×24 px frames, one row per direction,
+  by `tools/make_placeholder_character.gd`: 32×48 px frames (drawn at 16×24, upscaled 2×), one row per direction,
   an idle pose and a 4-frame walk at 8 fps. Swap in real art by replacing the sheet
   (same layout) or the SpriteFrames.
 - **Placeholder tileset.** `assets/placeholder/tiles/street_tiles.png` is drawn by
@@ -100,7 +100,7 @@ section of `project.godot`.
   and one door tile. Doors are decoration until task 6.
 - **Analog stick is digital in feel.** Past the deadzone it always walks at full speed in
   one of 8 directions. No walk/run. Intentional (ADR 0007), easy to revisit.
-- **Pixel snapping on diagonals.** Diagonal speed is about 56.6 px/s per axis, so
+- **Pixel snapping on diagonals.** Diagonal speed is about 113 px/s per axis, so
   movement may step unevenly by a pixel at times. Needs a look on real hardware with
   real sprites.
 - **Gamepad tested only through simulated input.** Tests press the same actions a pad
@@ -110,6 +110,5 @@ section of `project.godot`.
   refresh rate monitor.
 - **`PlaceholderBlock` makes a new collision shape per instance** at load time. Fine for a
   test street, not meant for final levels.
-- **Debug overlay text is tiny** at 320×180 (8 px default font). It's a dev tool.
 - **No pause, menus, audio, saving, interaction, NPCs, dialogue, combat or inventory**
   yet. They follow in the task order in `docs/MILESTONE_0_1.md`.

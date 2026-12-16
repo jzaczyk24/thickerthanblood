@@ -69,19 +69,19 @@ func test_facing_is_kept_after_release() -> void:
 
 
 func test_wall_blocks_movement() -> void:
-	_add_wall(Rect2(40, -50, 16, 100))
+	_add_wall(Rect2(80, -100, 32, 200))
 	Input.action_press(&"move_right")
 	await physics_frames(90)
 	var x: float = player.global_position.x
-	assert_true(x > 20.0, "player moved toward wall (x=%f)" % x)
-	# Feet circle radius 5: the centre must stop at or before the wall's left face.
-	assert_true(x <= 40.0 - 5.0 + 0.5, "player passed into wall (x=%f)" % x)
+	assert_true(x > 40.0, "player moved toward wall (x=%f)" % x)
+	# Feet circle radius 10: the centre must stop at or before the wall's left face.
+	assert_true(x <= 80.0 - 10.0 + 0.5, "player passed into wall (x=%f)" % x)
 
 
 func test_slides_along_wall_on_diagonal() -> void:
-	_add_wall(Rect2(20, -200, 16, 400))
+	_add_wall(Rect2(40, -400, 32, 800))
 	Input.action_press(&"move_right")
 	Input.action_press(&"move_down")
 	await physics_frames(60)
-	assert_true(player.global_position.x <= 15.5, "blocked on x")
-	assert_true(player.global_position.y > 30.0, "kept sliding on y (y=%f)" % player.global_position.y)
+	assert_true(player.global_position.x <= 30.5, "blocked on x")
+	assert_true(player.global_position.y > 60.0, "kept sliding on y (y=%f)" % player.global_position.y)

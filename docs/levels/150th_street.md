@@ -11,7 +11,7 @@ blocks, plus the parkway interchange at the southern edge.
 - Everything is traced from **OpenStreetMap** (© OpenStreetMap contributors, ODbL),
   fetched 2026-12-16: real building footprints, roads by class, sidewalks, crossings,
   parking lots and aisles, trees and scrub, walls and fences, and street furniture.
-- **1 tile = 2 m**, uniform. The level is 64 × 164 tiles (1024 × 2624 px).
+- **1 tile = 2 m**, uniform. The level is 64 × 164 tiles (2048 × 5248 px).
 - **North is up.** The real street grid runs about 16° east of north. The map is rotated
   so 150th Street is vertical, which keeps footprints on the tile grid.
 - Pipeline, all re-runnable:

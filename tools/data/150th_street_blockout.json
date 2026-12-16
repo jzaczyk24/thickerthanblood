@@ -7,8 +7,8 @@
 "street_centre_x": 32,
 "metres_per_tile": 2.0,
 "player_spawn": [
-  456,
-  252
+  912,
+  504
 ],
 "ground": [
   "...........................RaaalaaaLs...........................",
@@ -3976,12 +3976,12 @@
   [54, 163, 7, 5]
 ],
 "props": [
-  {"kind": "bus_stop", "x": 584, "y": 796},
-  {"kind": "bike_rack", "x": 24, "y": 956},
-  {"kind": "bike_rack", "x": 248, "y": 956},
-  {"kind": "bus_stop", "x": 456, "y": 1260},
-  {"kind": "bus_stop", "x": 168, "y": 2028},
-  {"kind": "bus_stop", "x": 584, "y": 2028}
+  {"kind": "bus_stop", "x": 1168, "y": 1592},
+  {"kind": "bike_rack", "x": 48, "y": 1912},
+  {"kind": "bike_rack", "x": 496, "y": 1912},
+  {"kind": "bus_stop", "x": 912, "y": 2520},
+  {"kind": "bus_stop", "x": 336, "y": 4056},
+  {"kind": "bus_stop", "x": 1168, "y": 4056}
 ],
 "labels": [
   {"x": 42.9, "y": 15.8, "kind": "place_of_worship", "name": "Blessed Presbyterian Church"},

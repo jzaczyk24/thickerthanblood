@@ -8,7 +8,7 @@ record; supersede it with a new one and update its status line.
 | [0001](0001-engine-language-renderer.md) | Godot 4.8, typed GDScript, Compatibility renderer | Accepted |
 | [0002](0002-feature-folders-and-level-layout.md) | Feature-based folders and a fixed level scene layout | Accepted |
 | [0003](0003-content-as-resources.md) | Authored content as custom Resources; dialogue tooling open | Proposed |
-| [0004](0004-pixel-rendering-and-camera.md) | 320×180 integer scaling, physics interpolation, camera on physics tick | Accepted |
+| [0004](0004-pixel-rendering-and-camera.md) | 640×360 integer scaling, physics interpolation, camera on physics tick | Accepted |
 | [0005](0005-built-in-test-runner.md) | Small built-in test runner instead of a test addon | Accepted |
 | [0006](0006-no-autoloads-yet.md) | No autoloads until a system needs one; call down, signal up | Accepted |
 | [0007](0007-eight-direction-movement.md) | Snapped 8-direction movement at constant speed | Accepted |

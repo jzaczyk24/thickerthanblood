@@ -98,7 +98,8 @@ Future actions follow the same `verb_object` pattern: `cancel`, `menu_open`.
 
 ## Pixels and units
 
-- 1 tile = 16 px. Base resolution 320×180 (20×11.25 tiles on screen).
+- 1 tile = 32 px; characters are 32×48. Base resolution 640×360 (20×11.25 tiles on
+  screen). Placeholder art is drawn on a 16 px grid and upscaled 2× (ADR 0004).
 - Speeds in px/s, durations in seconds, angles in radians in code.
 
 ## IDs for data

@@ -50,25 +50,25 @@ func test_every_building_tile_is_solid() -> void:
 
 func test_building_blocks_player() -> void:
 	# Sidewalk below the second north building (columns 9-15, bottom edge y = 96).
-	await _place_player(Vector2(200, 130))
+	await _place_player(Vector2(400, 260))
 	Input.action_press(&"move_up")
 	await physics_frames(60)
 	var y: float = player.global_position.y
-	# Feet circle: centre 4 px above origin, radius 5, so origin stops at 96 + 9.
-	assert_almost_eq(y, 105.0, 1.0, "stopped at building base")
+	# Feet circle: centre 8 px above origin, radius 10, so origin stops at 192 + 18.
+	assert_almost_eq(y, 210.0, 1.0, "stopped at building base")
 
 
 func test_player_crosses_street_freely() -> void:
 	# Column x = 100 has nothing on the road between the two sidewalks.
-	await _place_player(Vector2(100, 116))
+	await _place_player(Vector2(200, 232))
 	Input.action_press(&"move_down")
 	await physics_frames(100)
-	assert_true(player.global_position.y > 240.0, "reached south sidewalk (y=%f)" % player.global_position.y)
+	assert_true(player.global_position.y > 480.0, "reached south sidewalk (y=%f)" % player.global_position.y)
 
 
 func test_gap_between_buildings_is_walkable() -> void:
 	# Columns 7-8 (x 112-144) are a gap between the first two north buildings.
-	await _place_player(Vector2(128, 116))
+	await _place_player(Vector2(256, 232))
 	Input.action_press(&"move_up")
 	await physics_frames(60)
-	assert_true(player.global_position.y < 60.0, "walked into the gap (y=%f)" % player.global_position.y)
+	assert_true(player.global_position.y < 120.0, "walked into the gap (y=%f)" % player.global_position.y)

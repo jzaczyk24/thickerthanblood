@@ -96,6 +96,10 @@ To make "recover HP" visible before any fight, the loop starts the player below 
 health (a test setup, not a story choice). Eating the slice happens from a minimal
 "use item" prompt until the pause menu (task 13) exists.
 
+Resolution changed to 640×360 with 32 px tiles and 32×48 characters (James,
+2026-12-16; ADR 0004), done before more placeholder art is made. Dynamic lighting,
+weather and illustrated dialogue portraits are later work, after the loop.
+
 After the loop: the bodega and clothing shop (rest of 6 and 14), equipment (12),
 pause menu (13), quests and the substory (18, 19), saving (20), title screen (21),
 builds (22) and polish (23).
