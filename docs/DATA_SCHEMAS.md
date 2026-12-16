@@ -102,14 +102,19 @@ they can be unit tested without scenes.
 
 Damage: `attack * power / 100 - defense / 2`, at least 1, then ±10% variance.
 
-### EncounterData — `data/encounters/`
+### EncounterData — `data/encounters/` (built, task 17)
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | `StringName` | |
+| `id` | `StringName` | also names the won flag `encounter_<id>_won` |
 | `enemies` | `Array[CharacterData]` | enemies reuse CharacterData |
-| `can_flee` | `bool` | |
-| `rewards` | `Array[EquipmentData]` + `int` money/xp | shape TBD |
+| `reward_money` | `int` | cents, paid on the first win only |
+| `reward_items` | `Array[ItemData]` | given on the first win only |
+| `requires_flag` | `StringName` | the map trigger appears only once this flag is set |
+
+Fleeing isn't in 0.1. Placed on a map with an `EncounterTrigger` (a visible placeholder
+enemy you walk into). After a win the player returns to where the fight started; after a
+loss, game over and then the title (James, 2026-12-16).
 
 ### Dialogue — `data/dialogue/*.txt`
 

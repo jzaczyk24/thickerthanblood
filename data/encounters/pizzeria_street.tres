@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="1_encounter"]
+[ext_resource type="Resource" path="res://data/enemies/placeholder_enemy.tres" id="2_enemy"]
+[ext_resource type="Resource" path="res://data/items/spark_cola.tres" id="3_cola"]
+
+[resource]
+script = ExtResource("1_encounter")
+id = &"pizzeria_street"
+enemies = Array[Resource]([ExtResource("2_enemy")])
+reward_money = 500
+reward_items = Array[Resource]([ExtResource("3_cola")])
+requires_flag = &"sub_pizzeria_met"

@@ -13,7 +13,14 @@ extends Node2D
 
 
 func _ready() -> void:
-	if GameState.level_path == scene_file_path and not GameState.spawn.is_empty():
+	if GameState.level_path == scene_file_path and GameState.has_return_point:
+		# Back from a fight: stand where it started.
+		GameState.has_return_point = false
+		player.global_position = GameState.return_position
+		player.facing = GameState.return_facing
+		player.reset_physics_interpolation()
+		camera.snap_to_target()
+	elif GameState.level_path == scene_file_path and not GameState.spawn.is_empty():
 		var spawn: SpawnPoint = find_spawn(GameState.spawn)
 		if spawn != null:
 			place_player(spawn)
