@@ -63,7 +63,47 @@ automated suite passes headless with each task's tests included.
 - Content tasks marked **needs James** wait for his writing; the machinery before them
   does not.
 
-## Tasks
+## Order of work: the pizzeria loop first (James, 2026-12-16)
+
+Before the map grows, one fully interactive block has to work end to end:
+
+1. Enter a pizzeria.
+2. Talk to the guy behind the counter.
+3. Buy a slice.
+4. Recover HP.
+5. Walk back outside.
+6. Trigger a street encounter.
+
+Task numbers below stay as they are (the acceptance criteria refer to them), but the
+work runs in this order, still one task per branch and pull request:
+
+| Step | Task | Loop step it unlocks |
+|---|---|---|
+| a | 4 Interaction | all |
+| b | 5 `GameState` (money, flags, location) | 3, 5 |
+| c | 6 Doors and the **pizzeria interior only** (bodega and clothing shop come later) | 1, 5 |
+| d | 7 Dialogue runner, in the format James picks | 2 |
+| e | 8 Dialogue box UI | 2 |
+| f | 9 NPC actor: the counter guy, with clearly marked placeholder lines | 2 |
+| g | 10 Stats and `CharacterState` (HP, stamina) | 4 |
+| h | 11 Items and inventory: a slice of pizza | 3, 4 |
+| i | 14 Shop, **pizzeria only**: buy a slice from the counter guy | 3 |
+| j | 15 Combat rules | 6 |
+| k | 16 Combat scene | 6 |
+| l | 17 Encounter flow: a street encounter outside the pizzeria, returning to the same spot | 6 |
+
+To make "recover HP" visible before any fight, the loop starts the player below full
+health (a test setup, not a story choice). Eating the slice happens from a minimal
+"use item" prompt until the pause menu (task 13) exists.
+
+After the loop: the bodega and clothing shop (rest of 6 and 14), equipment (12),
+pause menu (13), quests and the substory (18, 19), saving (20), title screen (21),
+builds (22) and polish (23).
+
+Placeholders until James decides: which storefront on 150th Street is the pizzeria
+(the generator picks a food-and-drink building near 14th Avenue), all dialogue lines,
+the slice's price and healing, and the street encounter's enemy.
+
 
 ### Exploration foundation
 
