@@ -7,6 +7,7 @@ extends RefCounted
 
 const DOOR_SCRIPT: String = "res://src/world/door.gd"
 const SPAWN_SCRIPT: String = "res://src/world/spawn_point.gd"
+const ENCOUNTER_SCRIPT: String = "res://src/world/encounter_trigger.gd"
 
 
 static func own(root: Node, parent: Node, child: Node) -> void:
@@ -30,6 +31,24 @@ static func add_door(root: Node, parent: Node, door_name: String, rect: Rect2, t
 	shape.shape = box
 	own(root, door, shape)
 	return door
+
+
+## A walk-in EncounterTrigger at [param at] with a [param size] touch area.
+static func add_encounter(root: Node, parent: Node, trigger_name: String, at: Vector2, encounter_path: String, size: Vector2 = Vector2(28, 28)) -> Area2D:
+	var trigger := Area2D.new()
+	trigger.set_script(load(ENCOUNTER_SCRIPT))
+	trigger.name = trigger_name
+	trigger.position = at
+	trigger.set(&"encounter", load(encounter_path))
+	own(root, parent, trigger)
+	var shape := CollisionShape2D.new()
+	shape.name = "Shape"
+	var box := RectangleShape2D.new()
+	box.size = size
+	shape.shape = box
+	shape.position = Vector2(0, -8)
+	own(root, trigger, shape)
+	return trigger
 
 
 static func add_spawn(root: Node, parent: Node, id: StringName, at: Vector2, facing: Vector2) -> Marker2D:

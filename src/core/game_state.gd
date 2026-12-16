@@ -16,6 +16,12 @@ const PLAYER_DATA: CharacterData = preload("res://data/characters/player.tres")
 ## (docs/MILESTONE_0_1.md). Placeholder, not a story choice.
 const STARTING_HEALTH: int = 60
 
+const GAME_OVER_SCENE: String = "res://src/ui/game_over.tscn"
+const TITLE_SCENE: String = "res://src/ui/title_screen.tscn"
+const COMBAT_SCENE: String = "res://src/combat/combat_scene.tscn"
+## Where a new game starts.
+const FIRST_LEVEL: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
+
 ## Placeholder starting money for the vertical slice, in cents.
 const STARTING_MONEY: int = 2000
 
@@ -26,6 +32,14 @@ var player: CharacterState = _new_player()
 var inventory: Inventory = Inventory.new()
 var level_path: String = ""
 var spawn: StringName = &""
+## The fight in progress, between [method start_encounter] and
+## [method finish_encounter]; null otherwise.
+var encounter: EncounterData
+## Where the player stood when the fight started, to come back to after a
+## win. Only used when [member has_return_point] is true.
+var return_position: Vector2 = Vector2.ZERO
+var return_facing: Vector2 = Vector2.DOWN
+var has_return_point: bool = false
 
 var _flags: Dictionary[StringName, Variant] = {}
 
@@ -38,6 +52,8 @@ func reset() -> void:
 	_flags.clear()
 	level_path = ""
 	spawn = &""
+	encounter = null
+	has_return_point = false
 	money_changed.emit(money)
 
 
@@ -94,6 +110,33 @@ func set_location(new_level_path: String, new_spawn: StringName) -> void:
 	level_path = new_level_path
 	spawn = new_spawn
 	location_changed.emit(level_path, spawn)
+
+
+## Remembers the fight and where the player is standing in the current
+## level. The caller then changes to the combat scene.
+func start_encounter(fight: EncounterData, at: Vector2, facing: Vector2) -> void:
+	encounter = fight
+	return_position = at
+	return_facing = facing
+	has_return_point = true
+
+
+## Applies the result of the fight in progress: on the first win, the
+## rewards and the won flag. Returns the scene to go to next: back to the
+## level after a win, the game over screen after a loss.
+func finish_encounter(won: bool) -> String:
+	var fight: EncounterData = encounter
+	encounter = null
+	if not won:
+		has_return_point = false
+		return GAME_OVER_SCENE
+	if fight != null and not is_flag_set(fight.get_won_flag()):
+		if fight.reward_money > 0:
+			add_money(fight.reward_money)
+		for item: ItemData in fight.reward_items:
+			inventory.add(item)
+		set_flag(fight.get_won_flag())
+	return level_path
 
 
 static func _new_player() -> CharacterState:

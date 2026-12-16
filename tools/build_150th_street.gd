@@ -36,6 +36,10 @@ const INTERACT_MARGIN: float = 8.0
 const PIZZERIA_DOOR_CELL: Vector2i = Vector2i(4, 58)
 const PIZZERIA_LEVEL: String = "res://src/levels/pizzeria/pizzeria.tscn"
 const FOOD_DOOR_ATLAS: Vector2i = Vector2i(3, 6)
+const PIZZERIA_ENCOUNTER: String = "res://data/encounters/pizzeria_street.tres"
+## The street fight waits on the sidewalk, east of the pizzeria door, from
+## the spawn point outside the door (task 17).
+const ENCOUNTER_OFFSET: Vector2 = Vector2(96, 0)
 
 const PROPS: Dictionary[String, Array] = {
 	"bus_stop": [Vector2(8, 48), 8.0, Color(0.2, 0.45, 0.8)],
@@ -134,7 +138,9 @@ func _add_pizzeria_door(root: Node, world: Node, solids: TileMapLayer) -> void:
 	var trigger := Rect2(cell.x * TILE + 4.0, wall_bottom, TILE - 8.0, 12.0)
 	Parts.add_door(root, world, "PizzeriaDoor", trigger, PIZZERIA_LEVEL, &"entrance")
 	# Feet circle top (origin - 18) clears the trigger's bottom edge.
-	Parts.add_spawn(root, world, &"pizzeria_front", Vector2(cell.x * TILE + TILE / 2.0, wall_bottom + 32.0), Vector2.DOWN)
+	var front := Vector2(cell.x * TILE + TILE / 2.0, wall_bottom + 32.0)
+	Parts.add_spawn(root, world, &"pizzeria_front", front, Vector2.DOWN)
+	Parts.add_encounter(root, world, "PizzeriaStreetFight", front + ENCOUNTER_OFFSET, PIZZERIA_ENCOUNTER)
 
 
 ## An Interactable covering the prop's solid footprint plus a margin.

@@ -3,9 +3,11 @@ extends Control
 ## The battle screen: placeholder combatants, health and stamina bars, a
 ## command menu and action feedback, driving a [Battle].
 ##
-## Call [method setup] before adding it to the tree; run on its own it
-## fights the placeholder enemy with GameState's player and items. Emits
-## [signal finished] once the result has been shown and confirmed.
+## Call [method setup] before adding it to the tree. Otherwise it fights
+## GameState's encounter in progress and then changes scene to wherever
+## [method GameStateNode.finish_encounter] says; with no encounter it fights
+## the placeholder enemy. Emits [signal finished] once the result has been
+## shown and confirmed.
 
 signal finished(outcome: Battle.Outcome)
 
@@ -60,7 +62,11 @@ func setup(enemies: Array[CharacterData], player_state: CharacterState,
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	if _enemy_data.is_empty():
+	if _enemy_data.is_empty() and GameState.encounter != null:
+		# Started from the map: go back there (or to game over) afterwards.
+		setup(GameState.encounter.enemies, GameState.player, GameState.inventory)
+		finished.connect(_leave)
+	elif _enemy_data.is_empty():
 		setup([DEFAULT_ENEMY] as Array[CharacterData], GameState.player, GameState.inventory)
 	var states: Array[CharacterState] = []
 	for data: CharacterData in _enemy_data:
@@ -121,6 +127,11 @@ func confirm() -> void:
 		return
 	_finished = true
 	finished.emit(battle.outcome)
+
+
+func _leave(outcome: Battle.Outcome) -> void:
+	var next: String = GameState.finish_encounter(outcome == Battle.Outcome.VICTORY)
+	get_tree().change_scene_to_file.call_deferred(next)
 
 
 func _pick(index: int) -> void:
