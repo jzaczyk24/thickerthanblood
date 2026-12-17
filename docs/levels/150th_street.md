@@ -50,6 +50,28 @@ grey for small outbuildings such as garages.
   (`PIZZERIA_OSM_ID`, `PIZZERIA_DOOR_CELL`, `NEW_GAME_SPAWN`). The blockout now records
   each building's cell bounds.
 
+## Art pass: Freddy's corner (first trial)
+
+Brief: [whitestone_art_brief.md](whitestone_art_brief.md). Only Freddy's corner has real
+art; the rest of the street is still placeholder until James has walked the block.
+
+- **Source:** `src/levels/whitestone_150th_st/freddys_corner.tscn`, authored separately
+  and instanced into `World` by `tools/build_150th_street.gd` (`FREDDYS_CORNER`), so
+  re-running the street builder never overwrites it. `tools/build_freddys_corner.gd`
+  seeded it; once it is edited in the editor, stop re-running that.
+- **Freddy's:** `shops/freddys_east.png` as a `StreetProp`, top left (672, 1536), base on
+  the footprint's top line (y 1664) so actors on the sidewalk always draw in front.
+- **Placeholder art hidden, collision kept:** `World/Buildings` is a `CoveredTileLayer`;
+  Freddy's cells (x 21-26, y 52-58) stop drawing but keep their tiles and collision. The
+  two southeast footprint cells (25, 58) and (26, 58) were never solid; the art leaves them
+  as paved sidewalk.
+- **Paving:** `street.tres` on `Paving` (z -9) and `SurfaceMarks` (z -8, mat, leaves) over
+  the sidewalk x 27 and kerb strip x 28 from row 44 to 14th Avenue. The kerb strip is
+  visual widening only; physics is unchanged.
+- **Props:** `StreetProp` (origin at the ground point, optional small solid footprint):
+  the 150 St lamp at the corner and a hydrant north of the spawn, both on the kerb edge
+  outside the one-tile lane. The sedan, maple and other props are left out of this pass.
+
 ## Reference labels (debug only)
 
 What OSM lists on the stretch **today** is shown as small labels in the level. They are
