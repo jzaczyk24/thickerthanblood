@@ -27,6 +27,12 @@ const SOURCE: int = 0
 const FREDDYS_CELLS := Rect2i(21, 52, 6, 7)
 const FREDDYS_CORNER_AREA := Rect2i(19, 43, 11, 18)
 
+## The bodega (the 7-Eleven's spot) opens north onto its parking lot: an
+## awning along that edge and a mat at the door (cell 12, 80).
+const BODEGA_AWNING := Rect2i(9, 80, 6, 1)
+const BODEGA_MAT := Vector2i(12, 79)
+const MAT := Vector2i(2, 5)
+
 const ROAD_CODES: String = "alhvz"
 ## Codes actors walk along: no tree canopy may hang over these.
 const PATH_CODES: String = "alhvzpcsRLBT"
@@ -138,6 +144,9 @@ func _paint_ground(paving: TileMapLayer, marks: TileMapLayer) -> void:
 			if c in "RLBTs":
 				atlas = _corner_or(atlas, x, y)
 			paving.set_cell(cell, SOURCE, atlas)
+			if cell == BODEGA_MAT:
+				marks.set_cell(cell, SOURCE, MAT)
+				continue
 			# The odd maple leaf on the sidewalk (swept this morning, mostly).
 			if c in "sRLBT" and (x * 13 + y * 29) % 37 == 0:
 				marks.set_cell(cell, SOURCE, LEAVES[(x + y) % LEAVES.size()])
@@ -213,6 +222,14 @@ func _paint_structures(structures: TileMapLayer, facades: Node2D) -> void:
 			window.centered = false
 			window.position = Vector2(cell.x * TILE + (TILE - window.texture.get_width()) / 2.0, (cell.y + 1) * TILE - 4 - SASH_SIZE.y)
 			_own(facades.get_parent(), facades, window)
+	var front := Sprite2D.new()
+	front.name = "BodegaAwning"
+	front.texture = awning
+	front.centered = false
+	front.region_enabled = true
+	front.region_rect = Rect2(0, 0, BODEGA_AWNING.size.x * TILE, awning.get_height())
+	front.position = Vector2(BODEGA_AWNING.position * TILE) + Vector2(0, -20)
+	_own(facades.get_parent(), facades, front)
 	for start: Vector2i in awning_runs:
 		var width: int = awning_runs[start] * TILE
 		var texture: Texture2D = awning

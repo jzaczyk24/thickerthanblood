@@ -88,6 +88,15 @@ Brief: [whitestone_art_brief.md](whitestone_art_brief.md).
   the 150 St lamp at the corner and a hydrant north of the spawn, both on the kerb edge
   outside the one-tile lane. The sedan, maple and other props are left out of this pass.
 
+- **Bodega = the 7-Eleven's spot** (James, 2026-12-17): OSM way 284640853, 149-48 14th
+  Avenue. Like the real store its door faces the parking lot off 14th Avenue, so it is on
+  the north wall at cell (12, 80): walk down into it from the lot. A striped awning and a
+  mat mark the entrance. Inside: `src/levels/bodega/bodega.tscn` (`tools/build_bodega.gd`),
+  a clerk with PLACEHOLDER lines (`data/dialogue/bodega_counter.txt`) selling
+  `data/shops/bodega.tres`. The in-game name is a placeholder; no real brand appears.
+- **Clothing and gear shop = the Jumbo 99 Cent spot** at 12th Road (James, 2026-12-17).
+  Not built yet: it needs equipment (task 12).
+
 ## Reference labels (debug only)
 
 What OSM lists on the stretch **today** is shown as small labels in the level. They are
