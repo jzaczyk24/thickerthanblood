@@ -94,8 +94,12 @@ Brief: [whitestone_art_brief.md](whitestone_art_brief.md).
   mat mark the entrance. Inside: `src/levels/bodega/bodega.tscn` (`tools/build_bodega.gd`),
   a clerk with PLACEHOLDER lines (`data/dialogue/bodega_counter.txt`) selling
   `data/shops/bodega.tres`. The in-game name is a placeholder; no real brand appears.
-- **Clothing and gear shop = the Jumbo 99 Cent spot** at 12th Road (James, 2026-12-17).
-  Not built yet: it needs equipment (task 12).
+- **Clothing and gear shop = the Jumbo 99 Cent spot** at 12th Road (James, 2026-12-17):
+  OSM way 284640355, 12-42 150th Street. Door on the east wall at cell (26, 16), facing
+  150th Street like Freddy's (walk into the wall from the sidewalk); a turned awning and a
+  mat mark it. Inside: `src/levels/clothing_shop/clothing_shop.tscn`
+  (`tools/build_clothing_shop.gd`), a clerk with PLACEHOLDER lines selling
+  `data/shops/clothing_shop.tres` (placeholder gear in `data/equipment/`).
 
 ## Reference labels (debug only)
 

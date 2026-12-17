@@ -1,0 +1,150 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/levels/level.gd" id="1_1jpxv"]
+[ext_resource type="TileSet" path="res://assets/placeholder/tiles/street_tiles.tres" id="2_a2vog"]
+[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="3_3cyop"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="4_nvi76"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="5_ipinf"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="6_hy85q"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="7_ga8ua"]
+[ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_b413b"]
+[ext_resource type="Resource" path="res://data/shops/clothing_shop.tres" id="9_5ipyd"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_qpuur"]
+[ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_tjlrn"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="12_u2g0t"]
+[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="13_j3l2l"]
+[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="14_bvc1v"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8ngim"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dru6d"]
+distance = -384.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l8h2l"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xj232"]
+normal = Vector2(-1, 0)
+distance = -512.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fse76"]
+size = Vector2(64, 12)
+
+[node name="ClothingShop" type="Node2D" unique_id=95754204]
+script = ExtResource("1_1jpxv")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1550532424]
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAgAAAABAAAAAAAAAAgAAAACAAAAAAAAAAgAAAADAAAAAAAAAAgAAAAEAAAAAAAAAAgAAAAFAAAAAAAAAAgAAAAGAAAAAAAAAAgAAAAHAAAAAAAAAAgAAAAIAAAAAAAAAAgAAAAJAAAAAAAAAAgAAAAKAAAAAAAAAAgAAAALAAAAAAAAAAgAAAAMAAAAAAAAAAgAAAANAAAAAAAAAAgAAAAOAAAAAAAAAAgAAAAPAAAAAAAAAAgAAAAAAAEAAAAAAAgAAAABAAEAAAAAAAgAAAACAAEAAAAAAAgAAAADAAEAAAAAAAgAAAAEAAEAAAAAAAgAAAAFAAEAAAAAAAgAAAAGAAEAAAAAAAgAAAAHAAEAAAAAAAgAAAAIAAEAAAAAAAgAAAAJAAEAAAAAAAgAAAAKAAEAAAAAAAgAAAALAAEAAAAAAAgAAAAMAAEAAAAAAAgAAAANAAEAAAAAAAgAAAAOAAEAAAAAAAgAAAAPAAEAAAAAAAgAAAAAAAIAAAAAAAgAAAABAAIAAAAAAAgAAAACAAIAAAAAAAgAAAADAAIAAAAAAAgAAAAEAAIAAAAAAAgAAAAFAAIAAAAAAAgAAAAGAAIAAAAAAAgAAAAHAAIAAAAAAAgAAAAIAAIAAAAAAAgAAAAJAAIAAAAAAAgAAAAKAAIAAAAAAAgAAAALAAIAAAAAAAgAAAAMAAIAAAAAAAgAAAANAAIAAAAAAAgAAAAOAAIAAAAAAAgAAAAPAAIAAAAAAAgAAAAAAAMAAAAAAAgAAAABAAMAAAAAAAgAAAACAAMAAAAAAAgAAAADAAMAAAAAAAgAAAAEAAMAAAAAAAgAAAAFAAMAAAAAAAgAAAAGAAMAAAAAAAgAAAAHAAMAAAAAAAgAAAAIAAMAAAAAAAgAAAAJAAMAAAAAAAgAAAAKAAMAAAAAAAgAAAALAAMAAAAAAAgAAAAMAAMAAAAAAAgAAAANAAMAAAAAAAgAAAAOAAMAAAAAAAgAAAAPAAMAAAAAAAgAAAAAAAQAAAAAAAgAAAABAAQAAAAAAAgAAAACAAQAAAAAAAgAAAADAAQAAAAAAAgAAAAEAAQAAAAAAAgAAAAFAAQAAAAAAAgAAAAGAAQAAAAAAAgAAAAHAAQAAAAAAAgAAAAIAAQAAAAAAAgAAAAJAAQAAAAAAAgAAAAKAAQAAAAAAAgAAAALAAQAAAAAAAgAAAAMAAQAAAAAAAgAAAANAAQAAAAAAAgAAAAOAAQAAAAAAAgAAAAPAAQAAAAAAAgAAAAAAAUAAAAAAAgAAAABAAUAAAAAAAgAAAACAAUAAAAAAAgAAAADAAUAAAAAAAgAAAAEAAUAAAAAAAgAAAAFAAUAAAAAAAgAAAAGAAUAAAAAAAgAAAAHAAUAAAAAAAgAAAAIAAUAAAAAAAgAAAAJAAUAAAAAAAgAAAAKAAUAAAAAAAgAAAALAAUAAAAAAAgAAAAMAAUAAAAAAAgAAAANAAUAAAAAAAgAAAAOAAUAAAAAAAgAAAAPAAUAAAAAAAgAAAAAAAYAAAAAAAgAAAABAAYAAAAAAAgAAAACAAYAAAAAAAgAAAADAAYAAAAAAAgAAAAEAAYAAAAAAAgAAAAFAAYAAAAAAAgAAAAGAAYAAAAAAAgAAAAHAAYAAAAAAAgAAAAIAAYAAAAAAAgAAAAJAAYAAAAAAAgAAAAKAAYAAAAAAAgAAAALAAYAAAAAAAgAAAAMAAYAAAAAAAgAAAANAAYAAAAAAAgAAAAOAAYAAAAAAAgAAAAPAAYAAAAAAAgAAAAAAAcAAAAAAAgAAAABAAcAAAAAAAgAAAACAAcAAAAAAAgAAAADAAcAAAAAAAgAAAAEAAcAAAAAAAgAAAAFAAcAAAAAAAgAAAAGAAcAAAAAAAgAAAAHAAcAAAAAAAgAAAAIAAcAAAAAAAgAAAAJAAcAAAAAAAgAAAAKAAcAAAAAAAgAAAALAAcAAAAAAAgAAAAMAAcAAAAAAAgAAAANAAcAAAAAAAgAAAAOAAcAAAAAAAgAAAAPAAcAAAAAAAgAAAAAAAgAAAAAAAgAAAABAAgAAAAAAAgAAAACAAgAAAAAAAgAAAADAAgAAAAAAAgAAAAEAAgAAAAAAAgAAAAFAAgAAAAAAAgAAAAGAAgAAAAAAAgAAAAHAAgAAAAAAAgAAAAIAAgAAAAAAAgAAAAJAAgAAAAAAAgAAAAKAAgAAAAAAAgAAAALAAgAAAAAAAgAAAAMAAgAAAAAAAgAAAANAAgAAAAAAAgAAAAOAAgAAAAAAAgAAAAPAAgAAAAAAAgAAAAAAAkAAAAAAAgAAAABAAkAAAAAAAgAAAACAAkAAAAAAAgAAAADAAkAAAAAAAgAAAAEAAkAAAAAAAgAAAAFAAkAAAAAAAgAAAAGAAkAAAAAAAgAAAAHAAkAAAAAAAgAAAAIAAkAAAAAAAgAAAAJAAkAAAAAAAgAAAAKAAkAAAAAAAgAAAALAAkAAAAAAAgAAAAMAAkAAAAAAAgAAAANAAkAAAAAAAgAAAAOAAkAAAAAAAgAAAAPAAkAAAAAAAgAAAAAAAoAAAAAAAgAAAABAAoAAAAAAAgAAAACAAoAAAAAAAgAAAADAAoAAAAAAAgAAAAEAAoAAAAAAAgAAAAFAAoAAAAAAAgAAAAGAAoAAAAAAAgAAAAHAAoAAAAAAAgAAAAIAAoAAAAAAAgAAAAJAAoAAAAAAAgAAAAKAAoAAAAAAAgAAAALAAoAAAAAAAgAAAAMAAoAAAAAAAgAAAANAAoAAAAAAAgAAAAOAAoAAAAAAAgAAAAPAAoAAAAAAAgAAAAAAAsAAAAAAAgAAAABAAsAAAAAAAgAAAACAAsAAAAAAAgAAAADAAsAAAAAAAgAAAAEAAsAAAAAAAgAAAAFAAsAAAAAAAgAAAAGAAsAAAAAAAgAAAAHAAsAAAAAAAgAAAAIAAsAAAAAAAgAAAAJAAsAAAAAAAgAAAAKAAsAAAAAAAgAAAALAAsAAAAAAAgAAAAMAAsAAAAAAAgAAAANAAsAAAAAAAgAAAAOAAsAAAAAAAgAAAAPAAsAAAAAAAgAAAA=")
+tile_set = ExtResource("2_a2vog")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=256059093]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=535050212]
+shape = SubResource("WorldBoundaryShape2D_8ngim")
+
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=572932677]
+shape = SubResource("WorldBoundaryShape2D_dru6d")
+
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1322678301]
+shape = SubResource("WorldBoundaryShape2D_l8h2l")
+
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=431895159]
+shape = SubResource("WorldBoundaryShape2D_xj232")
+
+[node name="World" type="Node2D" parent="." unique_id=1845871227]
+y_sort_enabled = true
+
+[node name="Buildings" type="TileMapLayer" parent="World" unique_id=1078191704]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAMAAAAAAABAAYAAAANAAAAAAABAAYAAAAOAAAAAAABAAYAAAAPAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAMAAEAAAABAAYAAAANAAEAAAABAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAMAAIAAAABAAYAAAANAAIAAAABAAYAAAAOAAIAAAACAAYAAAAPAAIAAAABAAYAAAAAAAMAAAAAAAYAAAAPAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAAPAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAAPAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAAPAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAAPAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAAPAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAAPAAkAAAAAAAYAAAAAAAoAAAAAAAYAAAAPAAoAAAAAAAYAAAAAAAsAAAAAAAYAAAABAAsAAAAAAAYAAAACAAsAAAAAAAYAAAADAAsAAAAAAAYAAAAEAAsAAAAAAAYAAAAFAAsAAAAAAAYAAAAGAAsAAAAAAAYAAAAJAAsAAAAAAAYAAAAKAAsAAAAAAAYAAAALAAsAAAAAAAYAAAAMAAsAAAAAAAYAAAANAAsAAAAAAAYAAAAOAAsAAAAAAAYAAAAPAAsAAAAAAAYAAAA=")
+tile_set = ExtResource("2_a2vog")
+
+[node name="Counter" parent="World" unique_id=178900524 instance=ExtResource("3_3cyop")]
+position = Vector2(112, 224)
+size = Vector2(160, 32)
+footprint_height = 24.0
+color = Color(0.55, 0.35, 0.2, 1)
+
+[node name="Mirror" parent="World" unique_id=711797395 instance=ExtResource("3_3cyop")]
+position = Vector2(416, 120)
+size = Vector2(64, 24)
+footprint_height = 24.0
+color = Color(0.75, 0.85, 0.9, 1)
+
+[node name="Rack1" parent="World" unique_id=779037553 instance=ExtResource("3_3cyop")]
+position = Vector2(368, 192)
+size = Vector2(128, 16)
+footprint_height = 16.0
+color = Color(0.45, 0.5, 0.6, 1)
+
+[node name="Rack2" parent="World" unique_id=1152409707 instance=ExtResource("3_3cyop")]
+position = Vector2(368, 272)
+size = Vector2(128, 16)
+footprint_height = 16.0
+color = Color(0.45, 0.5, 0.6, 1)
+
+[node name="ExitDoor" type="Area2D" parent="World" unique_id=2028944390]
+position = Vector2(256, 378)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("4_nvi76")
+target_level = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
+target_spawn = &"clothing_shop_front"
+
+[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=878109567]
+shape = SubResource("RectangleShape2D_fse76")
+
+[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=1908789121]
+position = Vector2(256, 352)
+script = ExtResource("5_ipinf")
+id = &"entrance"
+facing = Vector2(0, -1)
+
+[node name="Player" parent="World" unique_id=1648385241 instance=ExtResource("6_hy85q")]
+unique_name_in_owner = true
+position = Vector2(256, 352)
+
+[node name="Alex" parent="World" unique_id=935758048 node_paths=PackedStringArray("leader") instance=ExtResource("7_ga8ua")]
+position = Vector2(256, 312)
+leader = NodePath("../Player")
+
+[node name="Clerk" parent="World" unique_id=883466416 node_paths=PackedStringArray("dialogue_box", "shop_menu") instance=ExtResource("8_b413b")]
+position = Vector2(112, 184)
+dialogue_path = "res://data/dialogue/clothing_shop_counter.txt"
+dialogue_box = NodePath("../../DialogueBox")
+shop = ExtResource("9_5ipyd")
+shop_menu = NodePath("../../ShopMenu")
+talk_reach = 32.0
+
+[node name="GameCamera" parent="." unique_id=522540356 node_paths=PackedStringArray("target") instance=ExtResource("10_qpuur")]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+limit_right = 512
+limit_bottom = 384
+target = NodePath("../World/Player")
+
+[node name="DebugOverlay" parent="." unique_id=1269553765 node_paths=PackedStringArray("player") instance=ExtResource("11_tjlrn")]
+player = NodePath("../World/Player")
+
+[node name="DialogueBox" parent="." unique_id=490229779 node_paths=PackedStringArray("player") instance=ExtResource("12_u2g0t")]
+unique_name_in_owner = true
+player = NodePath("../World/Player")
+
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=6883600 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+layer = 60
+visible = false
+script = ExtResource("13_j3l2l")
+player = NodePath("../World/Player")
+
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1775416596 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+layer = 60
+visible = false
+script = ExtResource("14_bvc1v")
+player = NodePath("../World/Player")

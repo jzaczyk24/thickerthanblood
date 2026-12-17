@@ -48,6 +48,11 @@ const PIZZERIA_ENCOUNTER: String = "res://data/encounters/pizzeria_street.tres"
 ## walk down into it from the lot.
 const BODEGA_DOOR_CELL: Vector2i = Vector2i(12, 80)
 const BODEGA_LEVEL: String = "res://src/levels/bodega/bodega.tscn"
+## The clothing and gear shop is the Jumbo 99 Cent spot at 12th Road (James,
+## 2026-12-17): 12-42 150th Street in OSM (way 284640355, cells x 13-26,
+## y 14-22). Its door is on the east wall facing 150th Street, like Freddy's.
+const CLOTHING_SHOP_DOOR_CELL: Vector2i = Vector2i(26, 16)
+const CLOTHING_SHOP_LEVEL: String = "res://src/levels/clothing_shop/clothing_shop.tscn"
 ## The street fight waits on the sidewalk south of Freddy's door, between it
 ## and 14th Avenue (task 17), offset from the spawn point outside the door.
 const ENCOUNTER_OFFSET: Vector2 = Vector2(0, 64)
@@ -129,6 +134,7 @@ func _initialize() -> void:
 
 	_add_pizzeria_door(root, world, solids)
 	_add_bodega_door(root, world)
+	_add_east_door(root, world, CLOTHING_SHOP_DOOR_CELL, "ClothingShopDoor", CLOTHING_SHOP_LEVEL, &"clothing_shop_front")
 
 	var player: Node2D = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	player.name = "Player"
@@ -169,13 +175,22 @@ func _initialize() -> void:
 func _add_pizzeria_door(root: Node, world: Node, solids: TileMapLayer) -> void:
 	var cell: Vector2i = PIZZERIA_DOOR_CELL
 	solids.set_cell(cell, SOURCE, FOOD_DOOR_ATLAS)
+	var front: Vector2 = _add_east_door(root, world, cell, "PizzeriaDoor", PIZZERIA_LEVEL, &"pizzeria_front")
+	Parts.add_encounter(root, world, "PizzeriaStreetFight", front + ENCOUNTER_OFFSET, PIZZERIA_ENCOUNTER)
+
+
+## Walk-in door on the east wall of [param cell], facing the 150th Street
+## sidewalk: a thin trigger against the wall (walk into the wall to enter, so
+## walking up the sidewalk doesn't), and the spawn for coming back out just
+## south of it. Returns the spawn position.
+func _add_east_door(root: Node, world: Node, cell: Vector2i, door_name: String, level: String, spawn_id: StringName) -> Vector2:
 	var wall_east: float = (cell.x + 1) * TILE
 	var trigger := Rect2(wall_east, cell.y * TILE + 4.0, 4.0, TILE - 8.0)
-	Parts.add_door(root, world, "PizzeriaDoor", trigger, PIZZERIA_LEVEL, &"entrance")
+	Parts.add_door(root, world, door_name, trigger, level, &"entrance")
 	# Feet circle top (origin - 18) clears the trigger's bottom edge.
 	var front := Vector2(wall_east + TILE / 2.0, (cell.y + 1) * TILE + 16.0)
-	Parts.add_spawn(root, world, &"pizzeria_front", front, Vector2.DOWN)
-	Parts.add_encounter(root, world, "PizzeriaStreetFight", front + ENCOUNTER_OFFSET, PIZZERIA_ENCOUNTER)
+	Parts.add_spawn(root, world, spawn_id, front, Vector2.DOWN)
+	return front
 
 
 ## Thin walk-in trigger on top of the bodega's north wall, and the spawn for

@@ -27,11 +27,21 @@ const SOURCE: int = 0
 const FREDDYS_CELLS := Rect2i(21, 52, 6, 7)
 const FREDDYS_CORNER_AREA := Rect2i(19, 43, 11, 18)
 
-## The bodega (the 7-Eleven's spot) opens north onto its parking lot: an
-## awning along that edge and a mat at the door (cell 12, 80).
-const BODEGA_AWNING := Rect2i(9, 80, 6, 1)
-const BODEGA_MAT := Vector2i(12, 79)
+## Shops whose doors aren't on a south front get an awning along the wall
+## with the door and a mat outside it: name, first wall cell, length in
+## tiles, outward side.
+## - The bodega (the 7-Eleven's spot) opens north onto its parking lot, door
+##   at cell (12, 80).
+## - The clothing and gear shop (the Jumbo 99 Cent spot) opens east onto
+##   150th Street, door at cell (26, 16).
+const SIDE_AWNINGS: Array[Array] = [
+	["BodegaAwning", Vector2i(9, 80), 6, Vector2i.UP],
+	["ClothingShopAwning", Vector2i(26, 15), 4, Vector2i.RIGHT],
+]
+const DOOR_MATS: Array[Vector2i] = [Vector2i(12, 79), Vector2i(27, 16)]
 const MAT := Vector2i(2, 5)
+## How far an awning hangs out past the wall.
+const AWNING_OVERHANG: int = 20
 
 const ROAD_CODES: String = "alhvz"
 ## Codes actors walk along: no tree canopy may hang over these.
@@ -144,7 +154,7 @@ func _paint_ground(paving: TileMapLayer, marks: TileMapLayer) -> void:
 			if c in "RLBTs":
 				atlas = _corner_or(atlas, x, y)
 			paving.set_cell(cell, SOURCE, atlas)
-			if cell == BODEGA_MAT:
+			if cell in DOOR_MATS:
 				marks.set_cell(cell, SOURCE, MAT)
 				continue
 			# The odd maple leaf on the sidewalk (swept this morning, mostly).
@@ -222,14 +232,23 @@ func _paint_structures(structures: TileMapLayer, facades: Node2D) -> void:
 			window.centered = false
 			window.position = Vector2(cell.x * TILE + (TILE - window.texture.get_width()) / 2.0, (cell.y + 1) * TILE - 4 - SASH_SIZE.y)
 			_own(facades.get_parent(), facades, window)
-	var front := Sprite2D.new()
-	front.name = "BodegaAwning"
-	front.texture = awning
-	front.centered = false
-	front.region_enabled = true
-	front.region_rect = Rect2(0, 0, BODEGA_AWNING.size.x * TILE, awning.get_height())
-	front.position = Vector2(BODEGA_AWNING.position * TILE) + Vector2(0, -20)
-	_own(facades.get_parent(), facades, front)
+	for spec: Array in SIDE_AWNINGS:
+		var first: Vector2i = spec[1]
+		var length: int = spec[2]
+		var side: Vector2i = spec[3]
+		var front := Sprite2D.new()
+		front.name = spec[0]
+		front.texture = awning
+		front.centered = false
+		front.region_enabled = true
+		front.region_rect = Rect2(0, 0, length * TILE, awning.get_height())
+		if side == Vector2i.UP:
+			front.position = Vector2(first * TILE) + Vector2(0, -AWNING_OVERHANG)
+		else:
+			# Turned to run down an east wall, stripes across the sidewalk.
+			front.rotation = PI / 2.0
+			front.position = Vector2((first.x + 1) * TILE + AWNING_OVERHANG, first.y * TILE)
+		_own(facades.get_parent(), facades, front)
 	for start: Vector2i in awning_runs:
 		var width: int = awning_runs[start] * TILE
 		var texture: Texture2D = awning

@@ -26,8 +26,8 @@ func test_stats_without_gear_are_the_base_stats() -> void:
 	var stats: StatBlock = state.get_stats()
 	assert_eq(stats.attack, PLAYER_DATA.base_stats.attack)
 	assert_eq(stats.defense, PLAYER_DATA.base_stats.defense)
-	for slot: int in EquipmentData.Slot.values():
-		assert_eq(state.get_equipped(slot), null, "slot %d empty" % slot)
+	for value: int in EquipmentData.Slot.values():
+		assert_eq(state.get_equipped(value as EquipmentData.Slot), null, "slot %d empty" % value)
 
 
 func test_each_slot_adds_its_modifiers() -> void:

@@ -16,7 +16,11 @@ func open(shop: ShopData) -> void:
 func _refresh() -> void:
 	var options := PackedStringArray()
 	for item: ItemData in _shop.stock:
-		options.append("%s   %s" % [item.display_name, ShopData.format_money(_shop.price_of(item))])
+		var line: String = "%s   %s" % [item.display_name, ShopData.format_money(_shop.price_of(item))]
+		if item is EquipmentData:
+			var gear: EquipmentData = item
+			line += "   %s, %s" % [EquipmentData.slot_name(gear.slot), gear.describe_modifiers()]
+		options.append(line)
 	options.append("Leave")
 	show_list(_shop.display_name, options, "Money %s" % ShopData.format_money(GameState.money))
 
