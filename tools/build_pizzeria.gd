@@ -87,6 +87,7 @@ func _initialize() -> void:
 	player.position = spawn_at
 	Parts.own(root, world, player)
 	player.unique_name_in_owner = true
+	Parts.add_follower(root, world, player)
 
 	var camera: GameCamera = (load("res://src/camera/game_camera.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	Parts.own(root, root, camera)

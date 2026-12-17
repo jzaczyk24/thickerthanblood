@@ -51,6 +51,16 @@ static func add_encounter(root: Node, parent: Node, trigger_name: String, at: Ve
 	return trigger
 
 
+## Alex, walking behind [param leader] (James, 2026-12-17).
+static func add_follower(root: Node, parent: Node, leader: Node2D) -> Node2D:
+	var follower: Node2D = (load("res://src/actors/follower/follower.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	follower.name = "Alex"
+	follower.position = leader.position + Vector2(0, -40)
+	own(root, parent, follower)
+	follower.set(&"leader", leader)
+	return follower
+
+
 static func add_spawn(root: Node, parent: Node, id: StringName, at: Vector2, facing: Vector2) -> Marker2D:
 	var spawn := Marker2D.new()
 	spawn.set_script(load(SPAWN_SCRIPT))
