@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_shop"]
+[ext_resource type="Resource" path="res://data/equipment/track_jacket.tres" id="2_track_jacket"]
+[ext_resource type="Resource" path="res://data/equipment/leather_jacket.tres" id="3_leather_jacket"]
+[ext_resource type="Resource" path="res://data/equipment/aluminum_bat.tres" id="4_aluminum_bat"]
+[ext_resource type="Resource" path="res://data/equipment/lucky_chain.tres" id="5_lucky_chain"]
+
+[resource]
+script = ExtResource("1_shop")
+id = &"clothing_shop"
+display_name = "PLACEHOLDER clothing and gear"
+stock = Array[Resource]([ExtResource("2_track_jacket"), ExtResource("3_leather_jacket"), ExtResource("4_aluminum_bat"), ExtResource("5_lucky_chain")])

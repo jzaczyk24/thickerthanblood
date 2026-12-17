@@ -138,7 +138,7 @@ the slice's price and healing, and the street encounter's enemy.
 | 11 | Items and inventory: `ItemData` (consumables restoring health and/or stamina), `Inventory` with stack counts | 10 | Unit tests: add, remove, use, can't use at full health, can't go below zero. | **Done, in review** |
 | 12 | Equipment: `EquipmentData` with clothing, weapon and accessory slots and stat modifiers; equip and unequip on `CharacterState` | 10, 11 | Unit tests for totals with and without gear; a test validates every `.tres` in `data/`. | **Done, in review** (`EquipmentData` extends `ItemData`, so shops and the bag carry it; `Inventory.equip` swaps through the bag) |
 | 13 | Pause menu: status (health, stamina, stats, money), inventory with item use, equipment screen | 8, 11, 12 | Test: using a consumable from the menu restores stats. Manual: navigate with keyboard and gamepad. | |
-| 14 | Shops: `ShopData` (stock and prices), shop UI; three shops with placeholder stock: the bodega and pizzeria (food and drink) and a clothing and gear shop (equipment) | 6, 9, 11, 13 | Tests: buying deducts money and adds the item; can't buy without enough money. | **Pizzeria done, in review** (plus a minimal item menu to eat; bodega and clothing shop later) |
+| 14 | Shops: `ShopData` (stock and prices), shop UI; three shops with placeholder stock: the bodega and pizzeria (food and drink) and a clothing and gear shop (equipment) | 6, 9, 11, 13 | Tests: buying deducts money and adds the item; can't buy without enough money. | **Done, in review** (pizzeria, bodega at the 7-Eleven's spot, clothing and gear shop at the Jumbo 99 Cent spot; the item menu also equips gear and shows stats) |
 
 ### Combat
 

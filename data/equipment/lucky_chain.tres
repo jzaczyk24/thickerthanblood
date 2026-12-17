@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="1_gear"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_stats"]
+
+[sub_resource type="Resource" id="Resource_mods"]
+script = ExtResource("2_stats")
+speed = 2
+max_stamina = 5
+
+[resource]
+script = ExtResource("1_gear")
+id = &"lucky_chain"
+display_name = "Lucky chain"
+description = "PLACEHOLDER description."
+price = 600
+usable_in_combat = false
+slot = 2
+modifiers = SubResource("Resource_mods")
