@@ -67,6 +67,8 @@ func _pickup() -> void:
 	await _ettore.walk_to(Vector2(222, 214), 40.0)
 	await wait(0.4)
 	# They lift it between them and take it out the door to the trunk.
+	pose(_ettore, &"carry", cart.global_position.x < _ettore.global_position.x, true)
+	pose(_baker, &"carry", cart.global_position.x < _baker.global_position.x, true)
 	var lift: Tween = create_tween()
 	lift.tween_property(cart, ^"global_position", Vector2(200, 194), 0.8)
 	await lift.finished
@@ -75,6 +77,8 @@ func _pickup() -> void:
 	_ettore.walk_to(Vector2(150, 190), 30.0)
 	_baker.walk_to(Vector2(186, 200), 60.0)
 	await out.finished
+	unpose(_baker)
+	unpose(_ettore)
 	cart.visible = false
 	_ettore.set_present(false)
 	PlaceholderSfx.play(self, &"bump", -10.0)

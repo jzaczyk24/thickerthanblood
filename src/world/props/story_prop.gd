@@ -15,6 +15,15 @@ signal used(by: Node2D)
 @export var interactive: bool = false
 ## Size of the interact area, centred on the block's base.
 @export var reach: Vector2 = Vector2(40.0, 40.0)
+## Real art for the prop. When set it is drawn at [member art_rect] and the
+## placeholder block and its label are hidden; collision and reach stay.
+@export var art: Texture2D
+## Where [member art] is drawn, relative to the block's origin (its base).
+@export var art_rect: Rect2 = Rect2()
+## Tint for [member art] (glass in front of it, say).
+@export var art_modulate: Color = Color.WHITE
+
+var art_sprite: Sprite2D
 
 var interactable: Interactable
 var _label: Label
@@ -45,6 +54,18 @@ func _ready() -> void:
 	_label.position = Vector2(-_label.size.x / 2.0, -size.y - 12.0)
 	add_child(_label)
 	set_label(label_text)
+	if art != null:
+		($Visual as CanvasItem).visible = false
+		_label.visible = false
+		art_sprite = Sprite2D.new()
+		art_sprite.name = "Art"
+		art_sprite.texture = art
+		art_sprite.centered = false
+		art_sprite.position = art_rect.position
+		art_sprite.scale = art_rect.size / art.get_size() if art_rect.has_area() else Vector2.ONE
+		art_sprite.modulate = art_modulate
+		add_child(art_sprite)
+		move_child(art_sprite, 0)
 
 
 func set_label(text: String) -> void:

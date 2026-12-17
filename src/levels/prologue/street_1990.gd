@@ -1,6 +1,7 @@
 extends PrologueScene
 ## Prologue 2 and 3 / One flight, Three fifty-eight. 150th Street, 1990.
-## No street art for 1990 yet: blocked out with labelled placeholders.
+## James's Before Eleven street is painted over an invisible blockout that
+## keeps the collision, zones and hotspots.
 ##
 ## Meet Alex, find Lou with the hand truck under his refrigerator, push it
 ## through his door (the climb is in lou_landing), take the empty cart to
@@ -42,6 +43,8 @@ func _begin() -> void:
 	_stereo.set_present(not GameState.is_flag_set(&"pro_stereo_loaded"))
 	_stereo.set_interactive(GameState.is_flag_set(&"pro_cart_at_seller"))
 	_cart_in_window.set_present(get_cart_place() == "bakery")
+	# The 3:58 clock belongs to the seller's beat.
+	_clock.set_present(GameState.is_flag_set(&"pro_fridge_done"))
 	_place_cart()
 	if GameState.is_flag_set(&"pro_fridge_done"):
 		_lou.global_position = Vector2(440, 250)

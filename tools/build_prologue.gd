@@ -11,7 +11,12 @@ extends SceneTree
 
 const Parts := preload("res://tools/level_parts.gd")
 const DIR: String = "res://src/levels/prologue/"
-const CAST: String = "res://assets/placeholder/characters/prologue/"
+## James's Before Eleven cast (tools/bake_before_eleven.gd).
+const CAST: String = "res://assets/characters/prologue/"
+## Before Eleven art rendered at its destination size (same tool).
+const DERIVED: String = "res://assets/environment/prologue/derived/"
+const PACK: String = "res://assets/environment/prologue/before_eleven/"
+const CLEAR: Color = Color(0, 0, 0, 0)
 const STORY_PROP: String = "res://src/world/props/story_prop.gd"
 const STORY_ZONE: String = "res://src/world/story_zone.gd"
 const HAND_TRUCK: String = "res://src/world/props/hand_truck.gd"
@@ -59,9 +64,9 @@ func _morales_house() -> bool:
 	_backdrop("kitchens", 0)
 	_solid(Rect2(0, 0, 640, 234))                 # back wall, counters, garage door
 	_solid(Rect2(468, 196, 172, 164))             # table and red chairs
-	_prop("Board", Rect2(112, 246, 150, 8), Color(0.82, 0.68, 0.44), "BOARD", true, true, Vector2(170, 44))
-	_prop("Chair1", Rect2(150, 300, 22, 16), WOOD, "CHAIR", true)
-	_prop("Chair2", Rect2(262, 300, 22, 16), WOOD, "CHAIR", true)
+	_art(_prop("Board", Rect2(112, 246, 150, 8), Color(0.82, 0.68, 0.44), "BOARD", true, true, Vector2(170, 44)), PACK + "props/board.png")
+	_art(_prop("Chair1", Rect2(150, 300, 22, 16), WOOD, "CHAIR", true), DERIVED + "props/chair.png")
+	_art(_prop("Chair2", Rect2(262, 300, 22, 16), WOOD, "CHAIR", true), DERIVED + "props/chair.png")
 	_spot("Shoes", Vector2(567, 250), Vector2(260, 100))
 	_npc("Dad", Vector2(89, 240), "dad", Direction8.EAST)
 	_npc("Mom", Vector2(443, 296), "mom", Direction8.EAST)
@@ -73,39 +78,48 @@ func _morales_house() -> bool:
 	return _save("morales_house")
 
 
-# --- 2 and 3 / 150th Street, 1990 (no art yet: blocked out) -------------------------------
+# --- 2 and 3 / 150th Street, 1990 ----------------------------------------------------------
 
+# James's street (before_eleven/README.md): one painted strip, 1600 x 480, with
+# the blockout kept underneath as invisible collision, zones and hotspots.
 func _street() -> bool:
 	_begin("Street1990", "street_1990", Vector2(1600, 480), "prologue_2_one_flight", true, Vector2(168, 252))
-	_floor(Rect2(0, 0, 1600, 224), Color(0.42, 0.4, 0.38))
-	_floor(Rect2(0, 224, 1600, 80), Color(0.72, 0.72, 0.7))          # sidewalk
-	_floor(Rect2(0, 302, 1600, 4), Color(0.55, 0.55, 0.55))          # curb
-	_floor(Rect2(0, 306, 1600, 174), Color(0.3, 0.3, 0.33))          # 150th Street
-	_prop("MoralesHouse", Rect2(40, 40, 248, 184), Color(0.66, 0.5, 0.42), "MORALES HOUSE", true)
-	_prop("MoralesDoor", Rect2(148, 212, 40, 12), Color(0.45, 0.25, 0.15), "", false)
-	_prop("LouBuilding", Rect2(336, 40, 304, 184), Color(0.6, 0.55, 0.5), "LOU'S BUILDING", true)
-	_prop("LouDoor", Rect2(456, 208, 48, 16), Color(0.45, 0.3, 0.2), "", false)
-	_floor(Rect2(448, 224, 64, 14), Color(0.62, 0.6, 0.58))          # stoop
+	var art := Sprite2D.new()
+	art.name = "StreetArt"
+	art.texture = load(DERIVED + "street_1990.png")
+	art.centered = false
+	Parts.own(_root, _ground, art)
+	_prop("MoralesHouse", Rect2(40, 40, 248, 184), CLEAR, "", true)
+	_prop("LouBuilding", Rect2(336, 40, 304, 184), CLEAR, "", true)
 	_zone("LouDoorZone", Rect2(452, 224, 56, 30))
-	_prop("BakeryBuilding", Rect2(696, 40, 272, 176), Color(0.7, 0.56, 0.42), "BAKERY", true)
-	_prop("GlassWest", Rect2(704, 208, 96, 16), GLASS, "", true)
-	_prop("GlassEast", Rect2(864, 208, 96, 16), GLASS, "", true)
-	_prop("BakeryDoor", Rect2(808, 208, 48, 16), Color(0.2, 0.35, 0.25), "", true)
-	_prop("Awning", Rect2(700, 226, 264, 8), Color(0.2, 0.45, 0.3), "", false)
-	_prop("CartInWindow", Rect2(744, 196, 20, 12), Color(0.35, 0.35, 0.38), "HAND TRUCK (THROUGH THE GLASS)", false)
+	_prop("BakeryBuilding", Rect2(696, 40, 272, 176), CLEAR, "", true)
+	_prop("GlassWest", Rect2(704, 208, 96, 16), CLEAR, "", true)
+	_prop("GlassEast", Rect2(864, 208, 96, 16), CLEAR, "", true)
+	_prop("BakeryDoor", Rect2(808, 208, 48, 16), CLEAR, "", true)
+	# The cart left inside, smaller and dimmed behind the window glass.
+	var window: Node2D = _prop("CartInWindow", Rect2(744, 196, 20, 12), CLEAR, "", false)
+	var turns := AtlasTexture.new()
+	turns.atlas = load(PACK + "props/cart_turns.png")
+	turns.region = Rect2(48, 0, 48, 80)
+	window.set(&"art", turns)
+	window.set(&"art_rect", Rect2(-14, -47, 28, 47))
+	window.set(&"art_modulate", Color(0.78, 0.74, 0.66, 0.8))
+	window.z_index = -1
 	_zone("BakeryDoorZone", Rect2(808, 224, 48, 30))
-	_prop("SellerBuilding", Rect2(1200, 40, 240, 184), Color(0.55, 0.58, 0.62), "SELLER'S BUILDING", true)
-	_floor(Rect2(1280, 200, 64, 24), Color(0.62, 0.6, 0.58))
-	_prop("Clock", Rect2(1384, 150, 32, 20), Color(0.95, 0.93, 0.85), "3:58", false)
-	_prop("Stereo", Rect2(1356, 236, 36, 22), Color(0.18, 0.17, 0.16), "STEREO", true, true, Vector2(56, 56))
-	_prop("SellerSpot", Rect2(1240, 240, 56, 36), Color(0.66, 0.66, 0.64), "SELLER'S STOOP", false, true, Vector2(72, 72))
+	_prop("SellerBuilding", Rect2(1200, 40, 240, 184), CLEAR, "", true)
+	_art(_prop("Clock", Rect2(1384, 150, 32, 20), CLEAR, "", false), PACK + "props/clock.png")
+	_art(_prop("Stereo", Rect2(1356, 236, 36, 22), CLEAR, "", true, true, Vector2(56, 56)), DERIVED + "props/stereo.png")
+	_prop("SellerSpot", Rect2(1240, 240, 56, 36), CLEAR, "", false, true, Vector2(72, 72))
 	_npc("Seller", Vector2(1312, 222), "seller", Direction8.SOUTH)
-	_prop("Car", Rect2(760, 320, 140, 40), Color(0.2, 0.22, 0.3), "ETTORE'S CAR", true)
-	_prop("Trunk", Rect2(734, 320, 26, 40), Color(0.16, 0.18, 0.26), "TRUNK", true, true, Vector2(60, 100))
-	_prop("CarDoor", Rect2(800, 306, 48, 12), Color(0.24, 0.26, 0.36), "PASSENGER DOOR", false, true, Vector2(56, 40))
-	_npc("Ettore", Vector2(922, 344), "ettore", Direction8.WEST)
+	# The sedan spans the old trunk and car blocks, from (734, 301).
+	var car: Node2D = _prop("Car", Rect2(760, 320, 140, 40), CLEAR, "", true)
+	_art(car, DERIVED + "props/car.png", Rect2(734, 301, 166, 60))
+	_prop("Trunk", Rect2(734, 320, 26, 40), CLEAR, "", true, true, Vector2(60, 100))
+	_prop("CarDoor", Rect2(800, 306, 48, 12), CLEAR, "", false, true, Vector2(56, 40))
+	_npc("Ettore", Vector2(922, 344), "ettore_1990", Direction8.WEST)
 	_zone("CarZone", Rect2(744, 262, 170, 42))
-	_npc("Lou", Vector2(480, 238), "lou", Direction8.SOUTH)
+	# Beside the refrigerator, not behind it: he speaks first.
+	_npc("Lou", Vector2(442, 246), "lou", Direction8.SOUTH)
 	_cart(Vector2(480, 268), 1)
 	_spawn(&"morales_front", Vector2(168, 252), Vector2.DOWN)
 	_spawn(&"lou_stoop", Vector2(476, 302), Vector2.UP)
@@ -139,7 +153,7 @@ func _bakery() -> bool:
 	_solid(Rect2(312, 120, 328, 134))             # the display case and counter
 	_spot("CounterSpot", Vector2(245, 202), Vector2(80, 60))
 	_npc("Baker", Vector2(558, 140), "baker", Direction8.SOUTH)
-	_npc("Ettore", Vector2(166, 196), "ettore", Direction8.SOUTH)
+	_npc("Ettore", Vector2(166, 196), "ettore_1990", Direction8.SOUTH)
 	_cart(Vector2(245, 202), 0)
 	_zone("DoorZone", Rect2(136, 184, 60, 40))
 	_spawn(&"entry", Vector2(166, 266), Vector2.DOWN)
@@ -156,20 +170,20 @@ func _malba_house() -> bool:
 	_solid(Rect2(0, 276, 126, 84))                # breakfast table and chairs
 	_overlay("WindowDim", Rect2(240, 52, 156, 70), Color(0.03, 0.04, 0.16, 0.7))
 	_overlay("WornPaint", Rect2(126, 58, 38, 36), Color(1, 0.97, 0.9, 0.3))
-	_prop("Keys", Rect2(140, 76, 10, 9), Color(0.9, 0.78, 0.3), "", false)
+	_art(_prop("Keys", Rect2(140, 76, 10, 9), Color(0.9, 0.78, 0.3), "", false), DERIVED + "props/keys.png")
 	_prop("Cord", Rect2(150, 252, 4, 46), Color(0.96, 0.92, 0.8), "", false).z_index = -1
 	_spot("KeyHook", Vector2(145, 220), Vector2(40, 80))
 	_spot("WallPhone", Vector2(145, 220), Vector2(40, 80))
 	_spot("BySink", Vector2(319, 230), Vector2(80, 60))
 	_spot("Cabinet", Vector2(422, 230), Vector2(80, 60))
-	_prop("Groceries", Rect2(196, 238, 26, 14), Color(0.75, 0.6, 0.4), "GROCERIES", false)
-	_prop("Plates", Rect2(300, 238, 22, 8), Color(0.95, 0.95, 0.95), "", false)
-	_prop("Towel", Rect2(286, 252, 16, 8), Color(0.85, 0.3, 0.3), "TOWEL", false, true, Vector2(40, 48))
+	_art(_prop("Groceries", Rect2(196, 238, 26, 14), Color(0.75, 0.6, 0.4), "GROCERIES", false), DERIVED + "props/groceries.png")
+	_art(_prop("Plates", Rect2(300, 238, 22, 8), Color(0.95, 0.95, 0.95), "", false), DERIVED + "props/plates.png")
+	_art(_prop("Towel", Rect2(286, 252, 16, 8), Color(0.85, 0.3, 0.3), "TOWEL", false, true, Vector2(40, 48)), DERIVED + "props/towel.png")
 	_zone("StairsZone", Rect2(588, 228, 52, 30))
 	_zone("MirrorZone", Rect2(490, 248, 70, 40))
 	_zone("NextRoomZone", Rect2(622, 268, 18, 92))
 	_zone("BackDoorZone", Rect2(96, 248, 44, 10))   # foot of the garden door, right edge
-	_npc("Ettore", Vector2(118, 262), "ettore", Direction8.EAST)
+	_npc("Ettore", Vector2(118, 262), "ettore_1990", Direction8.EAST)
 	_npc("Alex", Vector2(566, 262), "", Direction8.NORTH)
 	_spawn(&"kitchen", Vector2(200, 309), Vector2.UP)
 	_spawn(&"back_step", Vector2(134, 270), Vector2.RIGHT)
@@ -193,10 +207,10 @@ func _alex_room() -> bool:
 	_spot("CassetteCase", Vector2(200, 215), Vector2(60, 60))
 	_spot("Dresser", Vector2(447, 215), Vector2(90, 60))
 	_spot("Bed", Vector2(500, 262), Vector2(60, 60))
-	_prop("Laundry", Rect2(540, 226, 40, 14), Color(0.95, 0.95, 0.9), "LAUNDRY", false)
+	_art(_prop("Laundry", Rect2(540, 226, 40, 14), Color(0.95, 0.95, 0.9), "LAUNDRY", false), DERIVED + "props/laundry.png")
 	_prop("TopDrawer", Rect2(420, 132, 58, 16), Color(0.3, 0.2, 0.12), "TOP DRAWER (EMPTY)", false)
 	_npc("Alex", Vector2(300, 262), "alex_1990", Direction8.SOUTH)
-	_npc("Ettore", Vector2(300, 372), "ettore", Direction8.NORTH)
+	_npc("Ettore", Vector2(300, 372), "ettore_1990", Direction8.NORTH)
 	_zone("DresserZone", Rect2(380, 214, 140, 80))
 	_spawn(&"door", Vector2(299, 311), Vector2.UP)
 	return _save("alex_room")
@@ -214,9 +228,9 @@ func _sergio_room() -> bool:
 	_spot("Tape", Vector2(389, 200), Vector2(60, 220))
 	_overlay("ShelfPatch", Rect2(54, 32, 76, 26), Color(0.33, 0.24, 0.16, 0.0))
 	_overlay("DeskPatch", Rect2(378, 160, 24, 10), Color(0.62, 0.42, 0.24, 0.0))
-	_prop("Bag", Rect2(452, 318, 36, 18), Color(0.3, 0.36, 0.25), "BAG", false, true, Vector2(56, 56))
+	_art(_prop("Bag", Rect2(452, 318, 36, 18), Color(0.3, 0.36, 0.25), "BAG", false, true, Vector2(56, 56)), DERIVED + "props/bag.png")
 	_prop("EttoreInCar", Rect2(366, 98, 14, 12), Color(0.26, 0.27, 0.3), "ETTORE (BEHIND THE WHEEL)", false)
-	_npc("Ettore", Vector2(395, 372), "ettore", Direction8.NORTH)
+	_npc("Ettore", Vector2(395, 372), "ettore_1990", Direction8.NORTH)
 	_spawn(&"door", Vector2(395, 336), Vector2.UP)
 	return _save("sergio_room")
 
@@ -339,6 +353,16 @@ func _prop(prop_name: String, rect: Rect2, color: Color, label: String, solid: b
 	Parts.own(_root, _world, block)
 	block.unique_name_in_owner = true
 	return block
+
+
+## Gives [param prop] its art, drawn at [param rect] in scene space, or by
+## default at the texture's own size standing on the prop's base.
+func _art(prop: Node2D, texture_path: String, rect: Rect2 = Rect2()) -> void:
+	var texture: Texture2D = load(texture_path)
+	var size: Vector2 = texture.get_size() if not rect.has_area() else rect.size
+	var at: Vector2 = Vector2(-size.x / 2.0, -size.y) if not rect.has_area() else rect.position - prop.position
+	prop.set(&"art", texture)
+	prop.set(&"art_rect", Rect2(at, size))
 
 
 func _zone(zone_name: String, rect: Rect2) -> void:

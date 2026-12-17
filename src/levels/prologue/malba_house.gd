@@ -207,6 +207,11 @@ func _bag() -> void:
 
 func _twelve_years_later() -> void:
 	MusicManager.stop(0.0)
+	# Ettore has his own 2002 art.
+	var ettore_2002: SpriteFrames = load(CAST_DIR + "ettore_2002_frames.tres")
+	_ettore.frames = ettore_2002
+	(_ettore.get_node(^"%Sprite") as AnimatedSprite2D).sprite_frames = ettore_2002
+	(_ettore.get_node(^"%Sprite") as AnimatedSprite2D).play()
 	_keys.set_present(false)
 	_hook.set_interactive(true)
 	_alex.frames = load(ADULT_ALEX)

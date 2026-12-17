@@ -13,7 +13,8 @@ extends Level
 ## the evening, the next morning and in 2002.
 const STAGE_FLAG: StringName = &"pro_stage"
 const PROLOGUE_DIR: String = "res://src/levels/prologue/"
-const CAST_DIR: String = "res://assets/placeholder/characters/prologue/"
+## James's Before Eleven cast (tools/bake_before_eleven.gd).
+const CAST_DIR: String = "res://assets/characters/prologue/"
 ## James's Before Eleven portraits (PR 33) and the adult brothers (PR 13).
 const PORTRAITS: String = "res://assets/portraits/prologue/128/"
 const BROTHERS: String = "res://assets/portraits/brothers/128/"
@@ -39,12 +40,17 @@ const BAKERY: String = PROLOGUE_DIR + "bakery.tscn"
 ## (Sergio has the handles), "lou_stoop", "seller", "bakery".
 const CART_FLAG: StringName = &"pro_cart_at"
 const CARGO_FLAG: StringName = &"pro_cart_cargo"
+## James's cutouts for what [method carry] shows, by its text.
+const CARRIED_ART: Dictionary[String, String] = {
+	"BAG": "res://assets/environment/prologue/derived/props/bag.png",
+	"GOOD PLATES": "res://assets/environment/prologue/derived/props/plates.png",
+}
 ## Where New Game starts.
 const START: String = MORALES_HOUSE
 
 ## The main dialogue file for this place.
 @export_file("*.txt") var dialogue_path: String = ""
-## 1990: Sergio and Alex use the sixteen-year-old stand-ins.
+## 1990: Sergio and Alex use their sixteen-year-old sheets.
 @export var teen_cast: bool = true
 
 ## Alex walking behind Sergio, if this place has him.
@@ -164,8 +170,9 @@ func go_to(level: String, spawn: StringName, stage: StringName, fade_seconds: fl
 	get_tree().change_scene_to_file.call_deferred(level)
 
 
-## Shows what Sergio is carrying (a bag, a stack of plates) over his head,
-## standing in for a carry pose. Empty text clears it.
+## Shows what Sergio is carrying (a bag, a stack of plates) over his head:
+## James's cutout where there is one, else a labelled box. Empty text
+## clears it.
 func carry(text: String) -> void:
 	var old: Node = player.get_node_or_null(^"Carried")
 	if old != null:
@@ -174,12 +181,19 @@ func carry(text: String) -> void:
 		return
 	var marker := Node2D.new()
 	marker.name = "Carried"
-	marker.position = Vector2(0, -70 if not teen_cast else -56)
-	var box := ColorRect.new()
-	box.color = Color(0.9, 0.88, 0.8)
-	box.position = Vector2(-9, -6)
-	box.size = Vector2(18, 8)
-	marker.add_child(box)
+	marker.position = Vector2(0, -70)
+	var art_path: String = CARRIED_ART.get(text, "")
+	if art_path.is_empty():
+		var box := ColorRect.new()
+		box.color = Color(0.9, 0.88, 0.8)
+		box.position = Vector2(-9, -6)
+		box.size = Vector2(18, 8)
+		marker.add_child(box)
+	else:
+		var item := Sprite2D.new()
+		item.texture = load(art_path)
+		item.offset = Vector2(0, -item.texture.get_height() / 2.0 + 2.0)
+		marker.add_child(item)
 	var label := Label.new()
 	label.text = text
 	label.add_theme_font_size_override(&"font_size", 8)
@@ -188,6 +202,7 @@ func carry(text: String) -> void:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size = Vector2(96, 12)
 	label.position = Vector2(-48, -18)
+	label.visible = art_path.is_empty()
 	marker.add_child(label)
 	player.add_child(marker)
 
@@ -205,6 +220,22 @@ func set_cart_place(place: String, cargo: int = -1) -> void:
 	GameState.set_flag(CART_FLAG, place)
 	if cargo >= 0:
 		GameState.set_flag(CARGO_FLAG, cargo)
+
+
+## Holds one of James's action poses on [param actor] (the player or an
+## NPC): push, carry, seated, reach_high, hold_wire, cradle, reach_back.
+## They are drawn facing east; [param west] mirrors them. A walk ends the
+## pose unless [param kept_walking]. Actors without the pose keep standing.
+func pose(actor: Node2D, pose_name: StringName, west: bool = false, kept_walking: bool = false) -> void:
+	var sprite: DirectionalSprite = actor.get_node_or_null(^"%Sprite") as DirectionalSprite
+	if sprite != null:
+		sprite.set_pose(pose_name, west, true, kept_walking)
+
+
+func unpose(actor: Node2D) -> void:
+	var sprite: DirectionalSprite = actor.get_node_or_null(^"%Sprite") as DirectionalSprite
+	if sprite != null:
+		sprite.clear_pose()
 
 
 ## Takes Alex off the leader, to stage him by hand.

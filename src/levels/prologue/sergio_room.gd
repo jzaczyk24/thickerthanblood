@@ -55,8 +55,10 @@ func _open_closet() -> void:
 			_ettore.set_present(true)
 			await _ettore.walk_to(Vector2(150, 330), 60.0)
 			_ettore.face(Direction8.NORTH)
+			pose(_ettore, &"reach_high", true)
 			await wait(0.6)
 			_ettore.face(Direction8.to_index(player.global_position - _ettore.global_position))
+			pose(_ettore, &"carry", player.global_position.x < _ettore.global_position.x)
 			_shelf_patch.color.a = 1.0
 			_bag.global_position = _ettore.global_position + Vector2(20, 8)
 			_bag.set_label("BAG (ETTORE HOLDS IT OPEN)")
