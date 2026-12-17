@@ -60,8 +60,8 @@ func _initialize() -> void:
 	root.name = "FreddysCorner"
 	root.y_sort_enabled = true
 
-	var paving := _layer(root, "Paving", tile_set, -9)
-	var marks := _layer(root, "SurfaceMarks", tile_set, -8)
+	var paving := _layer(root, "Paving", tile_set, -7)
+	var marks := _layer(root, "SurfaceMarks", tile_set, -6)
 	for y: int in range(FIRST_ROW, AVENUE_ROW):
 		paving.set_cell(Vector2i(SIDEWALK_X, y), SOURCE, _slab(SIDEWALK_X, y))
 		var kerb := Vector2i(KERB_X, y)
