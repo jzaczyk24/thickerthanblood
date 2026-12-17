@@ -3,7 +3,7 @@ extends TestCase
 
 const STREET: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
 const PIZZERIA: String = "res://src/levels/pizzeria/pizzeria.tscn"
-const LEVELS: Array[String] = [STREET, PIZZERIA]
+const LEVELS: Array[String] = [STREET, PIZZERIA, "res://src/levels/bodega/bodega.tscn"]
 
 
 func after_each() -> void:

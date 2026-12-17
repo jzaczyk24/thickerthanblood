@@ -42,6 +42,12 @@ const NEW_GAME_SPAWN: Vector2 = Vector2(27 * 32 + 16, 51 * 32 + 16)
 const PIZZERIA_LEVEL: String = "res://src/levels/pizzeria/pizzeria.tscn"
 const FOOD_DOOR_ATLAS: Vector2i = Vector2i(3, 6)
 const PIZZERIA_ENCOUNTER: String = "res://data/encounters/pizzeria_street.tres"
+## The bodega is the 7-Eleven's spot (James, 2026-12-17): 149-48 14th Avenue
+## in OSM (way 284640853, cells x 7-17, y 80-86). Like the real store, its
+## door faces the parking lot off 14th Avenue, so it is on the north wall:
+## walk down into it from the lot.
+const BODEGA_DOOR_CELL: Vector2i = Vector2i(12, 80)
+const BODEGA_LEVEL: String = "res://src/levels/bodega/bodega.tscn"
 ## The street fight waits on the sidewalk south of Freddy's door, between it
 ## and 14th Avenue (task 17), offset from the spawn point outside the door.
 const ENCOUNTER_OFFSET: Vector2 = Vector2(0, 64)
@@ -122,6 +128,7 @@ func _initialize() -> void:
 			_add_interactable(root, block, spec[0].x, spec[1])
 
 	_add_pizzeria_door(root, world, solids)
+	_add_bodega_door(root, world)
 
 	var player: Node2D = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	player.name = "Player"
@@ -169,6 +176,17 @@ func _add_pizzeria_door(root: Node, world: Node, solids: TileMapLayer) -> void:
 	var front := Vector2(wall_east + TILE / 2.0, (cell.y + 1) * TILE + 16.0)
 	Parts.add_spawn(root, world, &"pizzeria_front", front, Vector2.DOWN)
 	Parts.add_encounter(root, world, "PizzeriaStreetFight", front + ENCOUNTER_OFFSET, PIZZERIA_ENCOUNTER)
+
+
+## Thin walk-in trigger on top of the bodega's north wall, and the spawn for
+## coming back out, a step north of it in the parking lot.
+func _add_bodega_door(root: Node, world: Node) -> void:
+	var cell: Vector2i = BODEGA_DOOR_CELL
+	var wall_top: float = cell.y * TILE
+	var trigger := Rect2(cell.x * TILE + 4.0, wall_top - 4.0, TILE - 8.0, 4.0)
+	Parts.add_door(root, world, "BodegaDoor", trigger, BODEGA_LEVEL, &"entrance")
+	# Feet circle bottom (origin + 2) stays clear of the trigger's top edge.
+	Parts.add_spawn(root, world, &"bodega_front", Vector2(cell.x * TILE + TILE / 2.0, wall_top - 20.0), Vector2.UP)
 
 
 ## Cells of the building with OSM id [param osm_id], from its bounds.

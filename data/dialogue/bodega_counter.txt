@@ -1,0 +1,20 @@
+# The clerk behind the bodega counter.
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+# Format guide: docs/DIALOGUE_FORMAT.md
+
+== start
+CLERK: PLACEHOLDER greeting.
+-> menu
+
+== menu
+CLERK: PLACEHOLDER asks what you want.
+* PLACEHOLDER: buy something. -> buy
+* PLACEHOLDER: never mind. -> goodbye
+
+== buy
+~ do open_shop
+-> END
+
+== goodbye
+CLERK: PLACEHOLDER goodbye.
+-> END
