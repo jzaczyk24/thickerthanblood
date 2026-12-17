@@ -1,11 +1,44 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.8 · James Zaczyk**  
+**Story bible · Draft 0.9 · James Zaczyk**  
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
 >
 > James Zaczyk, story notes
+
+## Creative north star · Extraordinary circumstances. Ordinary humanity.
+
+**Established creative direction.** Thicker Than Blood is a story about people who could exist, living in places that do exist, experiencing consequences that cannot simply be undone.
+
+Its world may be heightened through humor, combat and role-playing mechanics, but its characters must remain emotionally authentic. No character is defined exclusively by their occupation, allegiance or narrative function.
+
+Scale is never a substitute for intimacy. Spectacle is never a substitute for consequence. The player should remember the people long after they have forgotten the mechanics.
+
+### Believability over realism
+
+- Mechanical absurdity is welcome. Pizza can restore HP, Alex can call for backup, and Turbolixr can have ridiculous effects. Human motivations and relationships must remain credible.
+- Characters have lives, obligations, preferences, contradictions and relationships independent of Sergio. Give them reasons to exist outside the plot.
+- Ettore can be a loving father and a morally compromised criminal. Neither truth cancels the other. Alex's experience as his biological son is distinct from Sergio's. Friends may reject the business; the EMT has professional and moral boundaries.
+- Volkov is a person, not merely a boss encounter. His ordinary habits and professional identity should make his eventual loss of composure meaningful.
+
+### A neighborhood, not a playground
+
+Favor density of relationships and recognizable places over geographical scale. Recurring shopkeepers, familiar streets, changing businesses and neighborhood-specific music and architecture should create emotional familiarity. Returning to Whitestone after a difficult chapter should feel like coming home without requiring a cutscene to explain it.
+
+### Consequences and quiet moments
+
+Sergio's parents were ordinary people, not secret players in a conspiracy. Their deaths matter because their lives mattered, not because they were strategically important. Violence has lasting human consequences; the story must not confuse a criminal's capacity for affection with moral absolution.
+
+Earn the major emotional moments through mundane ones. Ettore buying Sergio expensive headphones because he cannot stand hearing his music is a model for this approach: irritation, accommodation and affection expressed through an ordinary act rather than a speech.
+
+### Creative review gate
+
+For every major character, ask: **If we removed organized crime from the story entirely, would this person still be interesting enough to write about?**
+
+For every proposed expansion, ask whether it deepens the player's relationship with a person or place, or merely makes the game bigger. For every major emotional beat, ask whether earlier ordinary interactions have earned it.
+
+These principles govern writing, quest design, environmental art, combat presentation and scope decisions. Specific illustrative scenes remain pitches unless separately established as canon.
 
 ## The story so far
 
