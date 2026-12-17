@@ -1,42 +1,68 @@
 class_name TitleScreen
 extends Control
-## Placeholder title screen, the first scene: New Game or Quit. Defeat comes
-## back here (James, 2026-12-16). Continue joins with saving (task 21).
 
-const OPTIONS: PackedStringArray = ["New Game", "Quit"]
-const CURSOR: String = "> "
-
+const ART := preload("res://assets/title/gantry.png")
+const TITLE := preload("res://assets/title/cinzel_title.png")
+const OPTIONS: PackedStringArray = ["NEW GAME", "QUIT"]
+const PAPER := Color("#ffebcc")
+const OXBLOOD := Color("#a51c30")
+const GOLD := Color("#ffb36b")
 var _selected: int = 0
-var _rows: Array[Label] = []
 var _guard := PressGuard.new()
+var _time: float = 0.0
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var background := ColorRect.new()
-	background.color = Color(0.06, 0.06, 0.1)
-	background.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(background)
-	var box := VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_CENTER)
-	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	box.grow_vertical = Control.GROW_DIRECTION_BOTH
-	box.add_theme_constant_override(&"separation", 6)
-	add_child(box)
-	box.add_child(_label("Thicker Than Blood", 28, Color(1, 0.88, 0.45)))
-	box.add_child(_label("PLACEHOLDER title screen", 12, Color(0.7, 0.7, 0.8)))
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 24)
-	box.add_child(gap)
-	for option: String in OPTIONS:
-		var row := _label("", 14, Color.WHITE)
-		_rows.append(row)
-		box.add_child(row)
-	_select(0)
 	_guard.arm(&"interact")
-	# Temporary title theme (MusicConfig.title_cue). New Game keeps it playing
-	# and brings it up to full volume when the street asks for the same cue.
+	# Across the River, through the music system (MusicConfig.title_cue), so
+	# New Game crossfades into the street and a Return to Title cue finishes
+	# before it starts.
 	MusicManager.play_title()
+	modulate.a = 0.0
+	create_tween().tween_property(self, "modulate:a", 1.0, 0.55)
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	queue_redraw()
+
+
+func _draw() -> void:
+	draw_texture_rect(ART, Rect2(Vector2.ZERO, size), false)
+	# Small glints confined to the three columns of reflected light.
+	for i: int in 54:
+		var x: int = [250, 316, 607][i % 3]
+		var y := 186 + (i * 17) % 58
+		var alpha := maxf(0.0, sin(_time * 2.5 + i * 9.1)) ** 5
+		draw_rect(Rect2(x + (i * 13) % 25 - 12, y, 2 + i % 6, 1),
+				Color(1, 0.82, 0.53, alpha * 0.7))
+	var font := get_theme_default_font()
+	draw_string(font, Vector2(43, 46), "Q U E E N S ,   N Y     /     2 0 0 2", 0, -1, 10, GOLD)
+	# Cinzel ExtraBold at 2x keeps the lettering and rules aligned at 1280x720.
+	draw_texture_rect(TITLE, Rect2(34, 62, 260, 148), false)
+	for i: int in OPTIONS.size():
+		var y := 256 + i * 26
+		var active := i == _selected
+		if active:
+			var p := Vector2(45 + roundf(sin(_time * 4)), y - 5)
+			draw_colored_polygon(PackedVector2Array([p + Vector2(0,-5),
+					p + Vector2(7,0), p + Vector2(0,5)]), OXBLOOD)
+		draw_string(font, Vector2(62, y), OPTIONS[i], 0, -1, 14,
+				PAPER if active else Color("#afaec3"))
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouse:
+		for i: int in OPTIONS.size():
+			if Rect2(39, 238 + 26 * i, 112, 25).has_point(event.position):
+				if event is InputEventMouseMotion:
+					_select(i)
+				elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+					choose(i)
+
+
+func _select(index: int) -> void:
+	_selected = index
 
 
 func _physics_process(_delta: float) -> void:
@@ -60,18 +86,3 @@ func choose(index: int) -> void:
 			get_tree().change_scene_to_file.call_deferred(GameState.FIRST_LEVEL)
 		1:
 			get_tree().quit()
-
-
-func _select(index: int) -> void:
-	_selected = index
-	for i: int in _rows.size():
-		_rows[i].text = (CURSOR if i == _selected else "  ") + OPTIONS[i]
-
-
-func _label(text: String, font_size: int, color: Color) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override(&"font_size", font_size)
-	label.add_theme_color_override(&"font_color", color)
-	return label

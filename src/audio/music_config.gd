@@ -6,11 +6,11 @@ extends Resource
 ## music on [Level] and [EncounterData]; this is for everything else.
 
 @export_group("Roles")
-## Temporary title theme until a dedicated one exists (James, 2026-12-17:
-## a subdued 150th Street).
-@export var title_cue: StringName = &"150th_street"
-## How much quieter the title plays than gameplay, in dB.
-@export var title_volume_db: float = -9.0
+## Title theme: Across the River at Gantry Plaza (James's title screen,
+## 2026-12-17).
+@export var title_cue: StringName = &"across_the_river"
+## How much quieter the title plays than gameplay, in dB (James's -7).
+@export var title_volume_db: float = -7.0
 ## Regular fights, unless the encounter names its own.
 @export var battle_cue: StringName = &"on_sight"
 ## For boss encounters to name; not chosen automatically.
@@ -22,7 +22,8 @@ extends Resource
 @export_group("Fades (seconds)")
 ## Ordinary music changes, such as walking into a place with other music.
 @export var crossfade: float = 1.0
-## Title music fading in, and up to full volume when a game starts.
+## Title music fading in, and a cue coming up to full volume when it's
+## asked for again louder.
 @export var title_fade: float = 1.5
 ## Exploration out, battle in: quick.
 @export var battle_fade: float = 0.3

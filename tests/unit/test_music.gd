@@ -89,7 +89,7 @@ func test_config_roles_name_real_cues() -> void:
 	for role: StringName in [config.title_cue, config.battle_cue, config.boss_cue,
 			config.game_over_cue, config.continue_cue, config.return_to_title_cue]:
 		assert_true(music.manifest.has_cue(role), "config names unknown cue %s" % role)
-	assert_eq(music.manifest.get_cue(config.title_cue).id, 1, "title uses 150th Street for now")
+	assert_eq(music.manifest.get_cue(config.title_cue).id, 10, "title plays Across the River")
 	assert_true(config.title_volume_db < 0.0, "title plays quieter")
 	assert_eq(music.manifest.get_cue(config.battle_cue).id, 8)
 
@@ -236,14 +236,24 @@ func test_stop_pause_and_resume() -> void:
 	assert_eq(music.get_busy_channel_count(), 0, "faded out")
 
 
-func test_title_then_game_raises_volume_without_restarting() -> void:
+func test_title_then_game_crossfades_into_the_street() -> void:
 	music.play_title()
 	music.advance(5.0)
-	assert_eq(music.get_current_key(), music.config.title_cue)
+	assert_eq(music.get_current_key(), &"across_the_river")
 	assert_almost_eq(music.get_current_gain(), db_to_linear(music.config.title_volume_db), 0.01, "subdued")
 	music.play_area(&"150th_street")
-	music.advance(5.0)
+	assert_eq(music.get_busy_channel_count(), 2, "crossfade, not a cut")
+	music.advance(music.config.crossfade + 0.05)
+	assert_eq(music.get_current_key(), &"150th_street")
+	assert_eq(music.get_busy_channel_count(), 1)
 	assert_almost_eq(music.get_current_gain(), 1.0, 0.001, "full volume in the game")
+
+
+func test_same_cue_asked_louder_ramps_without_restarting() -> void:
+	music.play(&"150th_street", 0.0, -9.0)
+	music.play_area(&"150th_street")
+	music.advance(5.0)
+	assert_almost_eq(music.get_current_gain(), 1.0, 0.001)
 	assert_eq(_count(_started, &"150th_street"), 1, "same performance carries on")
 
 

@@ -16,7 +16,7 @@ case with underscores. The manager also accepts the cue number or the exact titl
 
 | # | Key | Used for |
 |---|---|---|
-| 01 | `150th_street` | Whitestone exploration; title (subdued, for now) |
+| 01 | `150th_street` | Whitestone exploration |
 | 02 | `cash_only` | Flushing exploration |
 | 03 | `last_stop_on_the_n` | Astoria exploration |
 | 04 | `sutphin` | Jamaica exploration |
@@ -25,7 +25,7 @@ case with underscores. The manager also accepts the cue number or the exact titl
 | 07 | `roosevelt_after_five` | Jackson Heights exploration |
 | 08 | `on_sight` | Regular combat (default battle cue) |
 | 09 | `you_got_a_problem` | Boss combat |
-| 10 | `across_the_river` | Gantry Plaza confrontation before the final battle |
+| 10 | `across_the_river` | Gantry Plaza confrontation before the final battle; title screen (-7 dB) |
 | 11 | `thicker_than_blood_i_just_business` | Final boss, phase one |
 | 12 | `thicker_than_blood_ii_collateral_damage` | Final boss, phase two |
 | 13 | `thicker_than_blood_iii_his_fathers_son` | Final boss, phase three |
@@ -34,9 +34,9 @@ case with underscores. The manager also accepts the cue number or the exact titl
 | 16 | `return_to_title` | Return to Title confirmation |
 
 Game-wide roles (title, regular battle, boss, Game Over, the two confirmations) and all
-fade times are in `data/music/music_config.tres` (`MusicConfig`). To give the title its
-own composition later, add the cue to the manifest and change `title_cue` and
-`title_volume_db` there; no code changes.
+fade times are in `data/music/music_config.tres` (`MusicConfig`). The title
+plays Across the River at -7 dB; to change it, set `title_cue` and `title_volume_db` there
+(add a new composition to the manifest first). No code changes.
 
 ## Giving a new area music
 
