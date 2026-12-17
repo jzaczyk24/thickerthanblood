@@ -1,16 +1,29 @@
+![Thicker Than Blood | Sergio and Alex at Gantry Plaza, looking across the East River at Manhattan](docs/images/gantry_title.png)
+
 # Thicker Than Blood
 
-Single-player, 16-bit-inspired narrative JRPG set in Queens, New York, in 2002.
-Godot 4.8, typed GDScript. Current target: **Milestone 0.1**, a vertical slice on one
-street in Whitestone. Tasks 1 (player controller), 2 (tile-based street) and 3 (8-direction walk animation)
-are built, plus the real 150th Street (12th Road to the Cross Island Parkway) traced
-from OpenStreetMap footprints, lots, trees and street furniture, with placeholder art. Press F3 to
-show what OSM lists there today as reference labels; see [the level notes](docs/levels/150th_street.md).
+**Queens, New York · 2002**
 
-![150th Street at the player's start](docs/images/150th_street_spawn.png)
+When Sergio Morales was sixteen, his parents went out to dinner and never came home.
+He spent that night at his best friend Alex DiStefano’s house in Malba.
+Twelve years later, his keys still hang by the back door.
+
+Now somebody wants the Long Island City waterfront. Alex is the Don’s son.
+Sergio is the man the Don sends to negotiate. At home, they’re brothers.
+
+*Thicker Than Blood* is a single-player, 16-bit-inspired crime JRPG with turn-based combat,
+timed inputs and a slice from Freddy’s when you’re running low on health.
+
+## Playable build
+
+The current Godot 4.8 build starts in Whitestone. Walk down 150th Street, talk to the
+regulars and stop at Freddy’s for a slice. Street art is still in progress.
+The [level notes](docs/levels/150th_street.md) cover the OpenStreetMap reference data
+and the F3 overlay.
 
 ## Docs
 
+- [Story bible](docs/STORY_BIBLE.md) (full story spoilers)
 - [Writing dialogue](docs/DIALOGUE_FORMAT.md): the plain-text format for conversations
 - [Architecture](docs/ARCHITECTURE.md): system boundaries, what's built, what's planned
 - [Music](docs/MUSIC.md): the soundtrack, and how to give areas and fights their music
