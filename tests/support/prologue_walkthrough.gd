@@ -140,11 +140,11 @@ func talk(choices: Array = []) -> void:
 		var speaker: Label = box.get_node(^"%Speaker")
 		var text: Label = box.get_node(^"%Text")
 		var line: String = (speaker.text + ": " if speaker.visible and not speaker.text.is_empty() else "") + text.text
-		if box.is_revealing():
-			await press(&"interact")
 		if line != last:
 			transcript.append(line)
 			last = line
+		# One press per look: a "reveal" press can land after the reveal
+		# finished on its own and advance instead, so look again after each.
 		await press(&"interact")
 	await frames(2)
 

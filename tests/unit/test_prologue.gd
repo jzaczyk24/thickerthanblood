@@ -95,7 +95,8 @@ func test_full_prologue_come_up_take_tape_stay_at_sink() -> void:
 	var lines: PackedStringArray = walk.get(&"transcript")
 	assert_true(lines.has("Alex: Look me in the eye before you say it."), "lines play as written")
 	assert_true(lines.has("Ettore: Yes."))
-	assert_true(lines.has("…"), "the empty beat on the phone")
+	var at: int = lines.find("Dad: Where is it?")
+	assert_true(at != -1 and at + 1 < lines.size() and lines[at + 1] == "…", "the empty beat on the phone (%s)" % ", ".join(lines.slice(maxi(at, 0), at + 3)))
 
 
 func test_full_prologue_wait_in_car_socks_first_leave_tape_follow_alex() -> void:
