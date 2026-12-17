@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.8 · James Zaczyk**  
+**Story bible · Draft 0.9 · James Zaczyk**\
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -9,16 +9,16 @@ Queens, New York · 2002 · Full story spoilers
 
 ## The story so far
 
-At about sixteen, a Latino kid from Whitestone loses both parents because they sat one table over from the intended target of a restaurant hit. He wasn’t at the restaurant that night. His best friend’s father, a Mafia Don, takes him in. Over the next few years the best friends become brothers. By the time somebody makes a play for the Long Island City waterfront, the kid has grown into the man the Don sends when he needs somebody who can talk a room down and handle himself if he can’t.
+In 1990, sixteen-year-old Sergio Morales loses both parents because they sat one table over from the intended target of a restaurant hit. He wasn’t at the restaurant that night. His best friend’s father, a Mafia Don, takes him in. Over the next few years the best friends become brothers. By the time somebody makes a play for the Long Island City waterfront, the kid has grown into the man the Don sends when he needs somebody who can talk a room down and handle himself if he can’t.
 
 Halfway through the game, the same Russian crew that killed his parents kills the Don.
 
-For the man on the other side of the waterfront deal, it’s business. He holds on to that distinction almost to the end. The last fight takes place at Gantry Plaza State Park, on the very waterfront they’ve been fighting over.
+Viktor Volkov, the man across the table in 2002, personally shot and killed both of Sergio’s parents in 1990. To him, both jobs were business. He holds on to that distinction almost to the end. The last fight takes place at Gantry Plaza State Park, on the very waterfront they’ve been fighting over.
 
 ## Established direction
 
 - **The game opens in the past.** Play as the protagonist at about sixteen in the time leading up to his parents’ murders. His best friend’s father takes him in informally. The main story picks up in 2002.
-- **The brothers are both in their late twenties in 2002.** Exact ages and birth order are open.
+- **The brothers are both in their late twenties in 2002.** Both were sixteen in the prologue. Birth order is open.
 - **The adviser is a Latino New Yorker from Whitestone.** His family’s country of origin stays deliberately ambiguous.
 - **He wasn’t there.** He remembers his parents. Anything he knows about what happened inside the restaurant came from someone else.
 - **The first loss was incidental.** His parents were bystanders. A reveal that either parent was secretly the target would undo the premise.
@@ -100,11 +100,65 @@ Give each a separate relationship with the boy and a plan for the week after the
 
 Save one memory for late in the game that has nothing to do with how they died.
 
-### The man across the table · Principal antagonist
+### Viktor Andreyevich Volkov · Виктор Андреевич Волков
 
-He can describe exactly what the waterfront will be worth in ten years. He genuinely thinks a settlement can end the dispute because that’s what settlements have always done for him. Give him at least one agreement he honors even when it costs him money. The player should understand why the brother would take his word.
+**Principal antagonist.** Volkov’s Brighton Beach crew is the Russian mob presence the brothers keep running into throughout the game. In 1990 he’s the man the crew hires to solve a problem. In 2002 he runs it. At thirty-two he did for them what Sergio now does for the DiStefanos.
 
-His connection to the old hit needs a decision. The cruelest version is that he remembers the intended target perfectly. He has to be told there was another table.
+#### How he got here
+
+| Year | Viktor’s life |
+| --- | --- |
+| 1958 | Born in Leningrad. His father served. His grandfather fought in the Great Patriotic War. He grows up wanting to wear the uniform. |
+| 1975–79 | Military academy. Commissioned as a lieutenant, assigned to GRU Spetsnaz. |
+| Late 1979–84 | Multiple tours in Afghanistan. Men he knows die taking ground that somebody in an office needs to see change color on a map. |
+| 1984–87 | The KGB recruits him after Afghanistan. He studies English and trains for foreign service. He thinks getting closer to the people making decisions might give him a say. Getting to know them finishes off his faith in the system. |
+| 1987–89 | Posted to New York under diplomatic cover at the Soviet mission to the UN. He makes contacts in Brighton Beach in 1988. By 1989 he’s quietly taking paid work for himself while he’s still on Moscow’s payroll. |
+| 1990 | At thirty-two, he personally carries out the restaurant hit. The next morning he goes to work at the mission. |
+| 1991–2001 | By the time the Soviet Union dissolves, he’s already chosen his employer. He builds influence through freight, shipping, construction and commercial property. |
+| 2002 | Forty-four. He brings the organization into Queens with a play for the Long Island City waterfront. |
+
+#### The professional
+
+His men get paid on time. Their families get looked after if they die. He promotes the person who can do the job. A needless death means somebody planned badly. Tell him you made a mistake and he wants to know what happened. Lie to him about it and you’ll find out what makes him angry. Even then he takes you aside and keeps his voice down.
+
+Give him one costly promise he keeps where the player can see it. **Scene pitch.** A printer in the warehouse can’t move two old Heidelberg presses. Volkov agrees to cover the move. Later, visit the new shop and find both presses running. Alex has good reason to take him at his word when he offers peace.
+
+**Appearance.** Six foot two, about 220 pounds, a thick neck and a crooked nose. Close-cropped fair hair in 1990, steel gray by 2002. Charcoal suit, white shirt, restrained tie. A black W140 Mercedes S600. The one thing he’s kept from Afghanistan is a battered Vostok Amphibia on a replacement leather strap. Let Sergio notice it early. Alex has already given him shit about his own watch.
+
+**Ettore.** Volkov addresses him as Don DiStefano. The rituals matter to Ettore, which is reason enough to observe them. In private, he calls him Ettore.
+
+**ETTORE**\
+You know what your problem is, Viktor? You don’t believe in anything.
+
+**VOLKOV**\
+I did once.
+
+**ETTORE**\
+And?
+
+**VOLKOV**\
+They changed the flag.
+
+**Sergio.** Volkov recognizes the outsider who made himself indispensable. He respects Sergio enough to make a very specific mistake about him.
+
+**VOLKOV**\
+Your brother will make an excellent Don.
+
+**SERGIO**\
+You sound surprised.
+
+**VOLKOV**\
+No. I am surprised that you are content to let him.
+
+Let that sit until Gantry Plaza. Volkov can imagine wanting Alex’s chair. He can’t imagine how badly Sergio wants Alex to get home.
+
+#### The other table · Writer knowledge
+
+Volkov fired the shots that killed both of Sergio’s parents. His intended target was at the next table. He remembers the room, the target and Sergio’s father trying to shield his wife. He never learned their names that night. He remembers what was on the plate.
+
+The client paid. Volkov reviewed what went wrong and changed how he worked. In his mind that settled his responsibility. That same evening Ettore sat down on the edge of Alex’s bed.
+
+Keep the restaurant offscreen. Hold the shooter’s identity until after the player has had time to grieve Ettore. The crew is responsible for Ettore’s death. Who ordered each killing and who killed Ettore remain open.
 
 ## The party in combat
 
@@ -129,7 +183,7 @@ His connection to the old hit needs a decision. The cruelest version is that he 
 
 ## What everyone wants in Long Island City
 
-**Proposed deal.** A group of small businesses leases a waterfront warehouse. The family controls the remaining years on the lease and has promised the tenants time to relocate. A developer will pay handsomely for early possession of the entire building. The rival crew has already promised it can deliver the building empty.
+**Proposed deal.** A group of small businesses leases a waterfront warehouse. The family controls the remaining years on the lease and has promised the tenants time to relocate. A developer will pay handsomely for early possession of the entire building. Volkov’s crew has already promised it can deliver the building empty.
 
 The Don wants replacement space secured before anybody signs. His son sees enough money in the offer to move every business twice over. The adviser knows one tenant who can’t afford to close for even a week. All three can be right about the numbers.
 
@@ -143,7 +197,7 @@ This gives the player a concrete job early on. Find out what it would take to mo
 | I · Whitestone and Malba | Settle a neighborhood dispute with your brother. Get home in time for dinner. | Establish who gets to interrupt the Don and get away with it. |
 | II · The offer | Visit the tenants, chase down relocation promises and bring the family a deal that might work. | The Don backs the adviser over his son. The son has a good reason to be pissed. |
 | III · Halfway | Lose the Don just as an agreement looks possible. Take the first call meant for him. | Both boys reach for the phone. Only one gets to answer as the boss. |
-| IV · The chair | Confirm the connection to the restaurant hit. Negotiate a truce for your brother while deciding what to tell him about the past. | The adviser starts withholding information. His brother recognizes it because they used to do it to their father together. |
+| IV · The chair | Learn that Volkov himself pulled the trigger. Negotiate a truce for your brother while deciding what to tell him about the past. | The adviser starts withholding information. His brother recognizes it because they used to do it to their father together. |
 | V · Gantry Plaza | Return to the waterfront for the final confrontation. | Decide whether the brothers can still ask something of each other without making it an order. |
 
 **Timing to protect.** The Don’s death and the discovery of the old connection can land separately. Give the player time to grieve him before the first loss comes roaring back.
@@ -226,7 +280,7 @@ Teach the player the walk from the warehouse to the water in daylight. At the la
 
 Keep the camera low enough on the approach that the river and the Manhattan skyline arrive together. In 2002 the Twin Towers are gone and One World Trade Center has yet to rise. Give the player a moment to take that in. Neither brother needs to say it.
 
-Let the industrial beat give way to trip-hop in the vein of Massive Attack and Thievery Corporation. Save **His Father’s Son** for the moment the negotiation ends and the final fight begins.
+Let the industrial beat give way to trip-hop in the vein of Massive Attack and Thievery Corporation. Play **Across the River** through the negotiation. The fight opens with **Just Business**. Save **His Father’s Son** for phase three.
 
 **Period direction.** Keep the camera with the people who live here. A radio gets turned down halfway through a news item. A guy gives directions using a business that closed two years ago. Somebody corrects him and then gives the exact same directions. Check period storefronts, transit, sightlines and the accessible 2002 park footprint before mapping scenes.
 
@@ -236,7 +290,7 @@ Let the industrial beat give way to trip-hop in the vein of Massive Attack and T
 
 ### Playable prologue · Whitestone to Malba, 1990
 
-**Working dates.** Sixteen in 1990 puts him at twenty-eight at the same time of year in 2002. The exact year, the errand and the person who breaks the news are pitches.
+**Autumn 1990.** Both boys are sixteen. Twelve years later they’re twenty-eight. Keep Volkov out of the playable prologue. The player learns what happened when Sergio does.
 
 **Saturday afternoon.** You and your best friend need to get a secondhand stereo home before the guy selling it leaves for work. Your father said you could borrow the hand truck. Your mother reminds you that he lent it to somebody three weeks ago.
 
@@ -306,27 +360,58 @@ If the player stays, the Don hands him another plate. Let them work in comfortab
 
 ### Finale · Gantry Plaza State Park
 
-The antagonist comes prepared to settle. He’s gone back through his records. He can finally name the intended target and walk the adviser through the seating chart. He thinks this will help.
+Volkov arrives prepared to settle. He can tell Sergio where everyone sat from memory. He thinks it will help.
 
-**ANTAGONIST**  
+**VOLKOV**\
 Your father had nothing to do with it.
 
-**ADVISER**  
+**SERGIO**\
 I know.
 
-**ANTAGONIST**  
+**VOLKOV**\
 Then you understand.
 
-**ADVISER**  
+**SERGIO**\
 What was he eating?
 
-**ANTAGONIST**  
+**VOLKOV**\
 What?
 
-**ADVISER**  
-I wasn’t there. You got the guy’s name, you got where everybody was sitting. I figured maybe you had that, too.
+**SERGIO**\
+My father. What was he eating?
 
-Give the man a moment to actually try. Stay on him long enough for the player to see him realize what kind of answer he brought.
+*Hold on Volkov. Let him actually think about it. Use the last portrait on the two-era sheet.*
+
+**VOLKOV**\
+Veal. I believe it was veal.
+
+**SERGIO**\
+Yeah. He liked veal.
+
+Stay with Sergio. For twelve years he’s had a last phone call about a hand truck. Now the man who killed his father has given him one more thing to remember.
+
+Volkov takes off his jacket, folds it, slips the Vostok into the inside pocket and rolls up his sleeves.
+
+#### Thicker Than Blood · Final battle
+
+Read both battle sheets left to right, then down. The numbers below are portrait positions. The files use zero-based indices. Keep Sergio on the left and Volkov on the right.
+
+| Beat | Movement | Sergio | Volkov |
+| --- | --- | --- | --- |
+| 1 | I · Just Business | Tears in his eyes, yelling at the man who killed his parents. | Watches him. Measures the distance. |
+| 2 | I | Teeth clenched. He wants to hurt him. | A small, confident smile. |
+| 3 | I | His voice catches. Grief breaks through. | The smile goes. Sergio’s still standing. |
+| 4 | II · Collateral Damage | Alex calls “Sergio.” Sergio looks back. | The tie comes loose. Teeth show. |
+| 5 | II | Eyes closed for one breath. His shoulders drop. | Disbelief. For the first time he has no idea what Sergio will do. |
+| 6 | III · His Father’s Son | A small smile meant for Alex alone. | Snarling, he tries to draw Sergio back into the fight on his terms. |
+| 7 | III | Eyes back on Volkov. Still, alert, listening. | He shouts in Russian. The first time in the entire game he raises his voice. |
+| 8 | III | Chin up. Breathing evenly. He knows what he has to do. | Bent forward, gasping, desperate and still dangerous. |
+
+**The turn.** Give Alex one word, his brother’s name. Leave space for the breath. Cut to Alex before the smile so there’s no mistaking who it’s for. Sergio came here furious about the family he lost. He finishes the fight to protect the family that chose him. He’s his father’s son twice over.
+
+**Combat direction.** Volkov starts by reading the party and countering. In the second movement he breaks their rhythm with throws and disabling strikes. By the third he’s committing to attacks he would have waited out ten minutes ago. Let the player feel the opening by staying patient. Leave Volkov’s fate open.
+
+[Portrait sheets and frame guide](../assets/portraits/gantry/README.md)
 
 *Ending still open.* Let the fight resolve the waterfront conflict. Give the brothers the last scene. One possible ending brings them back to the kitchen, where the new Don starts washing and the adviser picks up a towel.
 
