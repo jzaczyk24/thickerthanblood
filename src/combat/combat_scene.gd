@@ -15,6 +15,8 @@ enum Mode { WAITING, COMMAND, TARGET, ITEM, ENDED }
 
 const DEFAULT_ENEMY: CharacterData = preload("res://data/enemies/placeholder_enemy.tres")
 const FRAMES: SpriteFrames = preload("res://assets/placeholder/characters/player_frames.tres")
+## Sergio, the player (James, 2026-12-17). 48x64 frames.
+const PLAYER_FRAMES: SpriteFrames = preload("res://assets/characters/sergio/sergio_frames.tres")
 const SPRITE_SCRIPT: GDScript = preload("res://src/actors/directional_sprite.gd")
 const FONT_SIZE: int = 12
 const CURSOR: String = "> "
@@ -338,7 +340,7 @@ func _build() -> void:
 		bar.position = at + Vector2(-32, 22)
 		add_child(bar)
 		_enemy_bars[enemy] = bar
-	_sprites[battle.player] = _sprite(Vector2(470, 190), Direction8.WEST, Color.WHITE)
+	_sprites[battle.player] = _sprite(Vector2(470, 190), Direction8.WEST, Color.WHITE, PLAYER_FRAMES, 64)
 
 	var bottom := _panel(Vector2(8, 256), Vector2(624, 96))
 	add_child(bottom)
@@ -377,12 +379,12 @@ func _build() -> void:
 	_refresh()
 
 
-func _sprite(at: Vector2, facing: int, tint: Color) -> Node2D:
+func _sprite(at: Vector2, facing: int, tint: Color, frames: SpriteFrames = FRAMES, height: int = 48) -> Node2D:
 	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = FRAMES
+	sprite.sprite_frames = frames
 	sprite.set_script(SPRITE_SCRIPT)
 	sprite.position = at
-	sprite.offset = Vector2(0, -24)
+	sprite.offset = Vector2(0, -height / 2.0)
 	sprite.modulate = tint
 	add_child(sprite)
 	sprite.call(&"show_state", facing, false)

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/actors/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://src/actors/directional_sprite.gd" id="2_sprite"]
-[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/player_frames.tres" id="3_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/sergio/sergio_frames.tres" id="3_frames"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
 radius = 10.0
@@ -17,7 +17,7 @@ script = ExtResource("1_player")
 unique_name_in_owner = true
 sprite_frames = ExtResource("3_frames")
 animation = &"idle_s"
-offset = Vector2(0, -24)
+offset = Vector2(0, -32)
 script = ExtResource("2_sprite")
 
 [node name="Collision" type="CollisionShape2D" parent="."]

@@ -111,6 +111,7 @@ func _initialize() -> void:
 	player.position = NEW_GAME_SPAWN
 	_own(root, world, player)
 	player.unique_name_in_owner = true
+	Parts.add_follower(root, world, player)
 
 	_add_labels(root, data["labels"])
 

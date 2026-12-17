@@ -2,7 +2,7 @@ extends TestCase
 ## Task 3: eight-direction walk and idle animations.
 
 const PlayerScene: PackedScene = preload("res://src/actors/player/player.tscn")
-const FRAMES: SpriteFrames = preload("res://assets/placeholder/characters/player_frames.tres")
+const FRAMES: SpriteFrames = preload("res://assets/characters/sergio/sergio_frames.tres")
 
 ## Input actions to hold for each Direction8 index.
 const ACTIONS: Array[Array] = [
