@@ -36,8 +36,10 @@ func test_freddys_tiles_are_hidden_but_still_solid() -> void:
 			assert_true(buildings.is_covered(cell), "%s art hidden" % cell)
 			assert_true(buildings.get_cell_tile_data(cell).get_collision_polygons_count(0) > 0, "%s still solid" % cell)
 	assert_true(buildings.get_cell_source_id(DOOR_CELL) != -1, "door cell kept")
-	assert_true(not buildings.is_covered(Vector2i(20, 55)), "neighbour west not hidden")
-	assert_true(not buildings.is_covered(Vector2i(24, 51)), "neighbour north not hidden")
+	var structures: TileMapLayer = level.get_node("World/StreetArt/Structures")
+	assert_true(structures.get_cell_source_id(Vector2i(20, 55)) != -1, "neighbour west has its own art")
+	assert_true(structures.get_cell_source_id(Vector2i(24, 51)) != -1, "neighbour north has its own art")
+	assert_eq(structures.get_cell_source_id(Vector2i(24, 55)), -1, "no generated art under Freddy's")
 
 
 func test_paving_and_marks_draw_below_actors() -> void:

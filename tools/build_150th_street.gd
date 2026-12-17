@@ -50,6 +50,10 @@ const ENCOUNTER_OFFSET: Vector2 = Vector2(0, 64)
 ## overwrites it. Its building art covers Freddy's placeholder tiles, whose
 ## drawing is turned off; their collision stays.
 const FREDDYS_CORNER: String = "res://src/levels/whitestone_150th_st/freddys_corner.tscn"
+## The rest of the street's art, generated from the blockout by
+## tools/build_street_art.gd. It covers every placeholder tile; Freddy's
+## corner draws above it.
+const STREET_ART: String = "res://src/levels/whitestone_150th_st/street_art.tscn"
 const COVERED_LAYER_SCRIPT: String = "res://src/world/covered_tile_layer.gd"
 
 const PROPS: Dictionary[String, Array] = {
@@ -94,8 +98,10 @@ func _initialize() -> void:
 			atlas.y = FOOD_PALETTE_ROW
 		solids.set_cell(cell, SOURCE, atlas)
 	solids.set_script(load(COVERED_LAYER_SCRIPT))
-	var covered: Array[Rect2i] = [pizzeria]
+	var covered: Array[Rect2i] = [Rect2i(Vector2i.ZERO, size)]
 	solids.set(&"covered_rects", covered)
+	var art: Node2D = (load(STREET_ART) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	_own(root, world, art)
 	var corner: Node2D = (load(FREDDYS_CORNER) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_own(root, world, corner)
 

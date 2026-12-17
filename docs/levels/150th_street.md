@@ -50,10 +50,26 @@ grey for small outbuildings such as garages.
   (`PIZZERIA_OSM_ID`, `PIZZERIA_DOOR_CELL`, `NEW_GAME_SPAWN`). The blockout now records
   each building's cell bounds.
 
+## Art: the whole street
+
+James approved Freddy's corner (2026-12-17, "looks good. build the rest"). The rest of
+the street is generated from the blockout with the same art pack:
+
+- `tools/build_street_art.gd` writes `src/levels/whitestone_150th_st/street_art.tscn`
+  (derived; re-run it, don't hand-edit). The street builder instances it into `World`
+  and hides every placeholder tile in `World/Buildings` (collision kept).
+- Ground: slabs, kerbs (rounded at corners), roads, centre lines, crosswalks, parking,
+  grass, and a few leaves. Solids: brick walls with sash windows on homes, glass and a
+  striped awning on street-facing shops (the red awning carries Freddy's name, so it is
+  not reused), coping and roofs; hedge for the parkway woods, coping for railings.
+- Props: a 150 St lamp at each corner where a crosswalk meets 150th Street, hydrants on
+  two-tile-wide kerb runs only, and maples on grass well away from any path. Bus stops
+  and bike racks are still placeholders (no art yet).
+- Hand-authored scenes such as `freddys_corner.tscn` draw above the generated art.
+
 ## Art pass: Freddy's corner (first trial)
 
-Brief: [whitestone_art_brief.md](whitestone_art_brief.md). Only Freddy's corner has real
-art; the rest of the street is still placeholder until James has walked the block.
+Brief: [whitestone_art_brief.md](whitestone_art_brief.md).
 
 - **Source:** `src/levels/whitestone_150th_st/freddys_corner.tscn`, authored separately
   and instanced into `World` by `tools/build_150th_street.gd` (`FREDDYS_CORNER`), so
