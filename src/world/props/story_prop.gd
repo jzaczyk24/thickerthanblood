@@ -56,7 +56,7 @@ func set_label(text: String) -> void:
 ## Turns the interaction on or off without removing it.
 func set_interactive(value: bool) -> void:
 	if interactable != null:
-		interactable.enabled = value
+		_enable(value)
 
 
 func is_interactive() -> bool:
@@ -69,4 +69,10 @@ func set_present(value: bool) -> void:
 	var collision: CollisionShape2D = $Collision
 	collision.set_deferred(&"disabled", not (value and solid))
 	if interactable != null:
-		interactable.enabled = value and interactive
+		_enable(value and interactive)
+
+
+## Off also takes it off the interact layer, so it can't hide what's behind it.
+func _enable(value: bool) -> void:
+	interactable.enabled = value
+	interactable.collision_layer = Interactable.LAYER_BIT if value else 0

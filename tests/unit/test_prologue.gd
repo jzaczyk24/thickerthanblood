@@ -181,9 +181,9 @@ func test_the_landing_recovers_from_any_approach() -> void:
 		# Back down a bit, then on up: no second "Hold it.", and the climb finishes.
 		await walk.call(&"hold", &"move_down", func() -> bool: return level.dialogue_box.is_open(), 20)
 		assert_true(not level.dialogue_box.is_open(), "no second Hold it.")
-		Input.action_press(&"move_left")
-		await walk.call(&"hold", &"move_up", func() -> bool: return GameState.is_flag_set(&"pro_fridge_done"), 600)
-		Input.action_release(&"move_left")
+		await walk.call(&"hold", &"move_left", func() -> bool: return GameState.is_flag_set(&"pro_fridge_done"), 400)
+		if not GameState.is_flag_set(&"pro_fridge_done"):
+			await walk.call(&"hold", &"move_up", func() -> bool: return GameState.is_flag_set(&"pro_fridge_done"), 300)
 		assert_true(GameState.is_flag_set(&"pro_fridge_done"), "the fridge got upstairs (at %s)" % level.player.global_position)
 		_check(walk)
 		await physics_frames(5)

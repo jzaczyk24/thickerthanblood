@@ -54,7 +54,12 @@ func _hold_it() -> void:
 
 ## Up the next flight: cut to the empty cart rattling back down.
 func _upstairs() -> void:
-	if not _alex_carrying or not GameState.is_flag_set(&"pro_landing_done") or GameState.is_flag_set(&"pro_fridge_done"):
+	if not GameState.is_flag_set(&"pro_landing_done"):
+		# Got round the landing some other way: he still calls it here.
+		await _hold_it()
+		if not _top_zone.has_player():
+			return
+	if not _alex_carrying or GameState.is_flag_set(&"pro_fridge_done"):
 		return
 	GameState.set_flag(&"pro_fridge_done")
 	_alex_carrying = false

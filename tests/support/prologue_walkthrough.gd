@@ -139,7 +139,7 @@ func talk(choices: Array = []) -> void:
 			continue
 		var speaker: Label = box.get_node(^"%Speaker")
 		var text: Label = box.get_node(^"%Text")
-		var line: String = (speaker.text + ": " if speaker.visible else "") + text.text
+		var line: String = (speaker.text + ": " if speaker.visible and not speaker.text.is_empty() else "") + text.text
 		if box.is_revealing():
 			await press(&"interact")
 		if line != last:
@@ -204,15 +204,14 @@ func flag(name: StringName) -> bool:
 # --- The whole route ------------------------------------------------------------------
 
 func run(options: Dictionary = {}) -> void:
-	await garage(options)
-	await street(options)
-	await kitchen_evening()
-	await left_channel(options)
-	await morning(options)
-	await packing(options)
-	await bakery_stop()
-	await drawer()
-	await twelve_years_later(options)
+	var steps: Array[Callable] = [
+		garage.bind(options), street.bind(options), kitchen_evening, left_channel.bind(options),
+		morning.bind(options), packing.bind(options), bakery_stop, drawer, twelve_years_later.bind(options),
+	]
+	for step: Callable in steps:
+		await step.call()
+		if not failures.is_empty():
+			return
 
 
 func garage(options: Dictionary) -> void:
@@ -302,7 +301,7 @@ func street(options: Dictionary) -> void:
 		fail("the cart isn't against the bakery window")
 	on_beat.call("3_cart_at_the_window")
 	await place(Vector2(166, 250), Vector2.UP)
-	await hold(&"move_up", func() -> bool: return tree.current_scene.scene_file_path == P.STREET, 120)
+	await hold(&"move_up", func() -> bool: return tree.current_scene != null and tree.current_scene.scene_file_path == P.STREET, 120)
 	if not await reach(P.STREET):
 		return
 	await settle()

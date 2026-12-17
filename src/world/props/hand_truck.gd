@@ -25,7 +25,7 @@ const PUSH_SPEED: float = 110.0
 	set(value):
 		grabbable = value
 		if _interactable != null:
-			_interactable.enabled = value and pusher == null
+			_set_interactable(value and pusher == null)
 
 var pusher: Player
 var _interactable: Interactable
@@ -44,7 +44,7 @@ func _ready() -> void:
 	shape.position = Vector2(0, -10)
 	_interactable.add_child(shape)
 	add_child(_interactable)
-	_interactable.enabled = grabbable
+	_set_interactable(grabbable)
 	_interactable.interacted.connect(_on_interacted)
 	_label = Label.new()
 	_label.add_theme_font_size_override(&"font_size", 8)
@@ -73,7 +73,7 @@ func grab(player: Player) -> void:
 	if pusher != null:
 		return
 	pusher = player
-	_interactable.enabled = false
+	_set_interactable(false)
 	_cart_shape = CollisionShape2D.new()
 	_cart_shape.name = "CartShape"
 	var circle := CircleShape2D.new()
@@ -98,7 +98,7 @@ func release(at: Vector2) -> void:
 	pusher = null
 	global_position = at
 	reset_physics_interpolation()
-	_interactable.enabled = grabbable
+	_set_interactable(grabbable)
 	released.emit()
 
 
@@ -127,3 +127,10 @@ func _draw() -> void:
 			draw_rect(Rect2(-10, -18, 20, 15), Color(0.2, 0.18, 0.16))
 			draw_rect(Rect2(-9, -30, 18, 12), Color(0.15, 0.15, 0.17))
 			draw_rect(Rect2(-7, -40, 14, 10), Color(0.25, 0.22, 0.2))
+
+
+## Off also takes it off the interact layer, so a cart in Sergio's hands
+## doesn't stand between him and what he's facing.
+func _set_interactable(value: bool) -> void:
+	_interactable.enabled = value
+	_interactable.collision_layer = Interactable.LAYER_BIT if value else 0

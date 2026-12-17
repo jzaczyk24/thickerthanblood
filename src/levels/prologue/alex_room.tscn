@@ -34,26 +34,26 @@ distance = -640.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bsm5g"]
 size = Vector2(140, 80)
 
-[node name="AlexRoom" type="Node2D" unique_id=747713683]
+[node name="AlexRoom" type="Node2D" unique_id=1639971911]
 script = ExtResource("1_urg4b")
 dialogue_path = "res://data/dialogue/prologue_5_left_channel.txt"
 
-[node name="Ground" type="Node2D" parent="." unique_id=226738333]
+[node name="Ground" type="Node2D" parent="." unique_id=31570933]
 z_index = -10
 
-[node name="Floor0" type="ColorRect" parent="Ground" unique_id=1036302706]
+[node name="Floor0" type="ColorRect" parent="Ground" unique_id=1050640613]
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.08, 0.08, 0.09, 1)
 
-[node name="Backdrop" type="Sprite2D" parent="Ground" unique_id=1222118673]
+[node name="Backdrop" type="Sprite2D" parent="Ground" unique_id=2048202344]
 texture_filter = 2
 scale = Vector2(0.54145515, 0.5413534)
 texture = SubResource("AtlasTexture_6odj6")
 centered = false
 
-[node name="WindowDim" type="ColorRect" parent="Ground" unique_id=1932412585]
+[node name="WindowDim" type="ColorRect" parent="Ground" unique_id=1109953784]
 unique_name_in_owner = true
 offset_left = 256.0
 offset_top = 14.0
@@ -62,49 +62,49 @@ offset_bottom = 138.0
 mouse_filter = 2
 color = Color(0.02, 0.03, 0.12, 0)
 
-[node name="Bounds" type="StaticBody2D" parent="." unique_id=1023811609]
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1856157914]
 collision_mask = 0
 
-[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=904541477]
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=213125190]
 shape = SubResource("WorldBoundaryShape2D_f13h7")
 
-[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=1104563404]
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=2040326480]
 shape = SubResource("WorldBoundaryShape2D_4gtrr")
 
-[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1786355019]
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=974606385]
 shape = SubResource("WorldBoundaryShape2D_ilwhs")
 
-[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=958779750]
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=1398574909]
 shape = SubResource("WorldBoundaryShape2D_nq61k")
 
-[node name="World" type="Node2D" parent="." unique_id=170957544]
+[node name="World" type="Node2D" parent="." unique_id=1541403555]
 y_sort_enabled = true
 
-[node name="Player" parent="World" unique_id=1753849549 instance=ExtResource("3_5bjjp")]
+[node name="Player" parent="World" unique_id=1976653381 instance=ExtResource("3_5bjjp")]
 unique_name_in_owner = true
 position = Vector2(299, 311)
 
-[node name="Solid1" parent="World" unique_id=370265557 instance=ExtResource("4_ajvrk")]
+[node name="Solid1" parent="World" unique_id=311553515 instance=ExtResource("4_ajvrk")]
 position = Vector2(320, 214)
 size = Vector2(640, 214)
 color = Color(0, 0, 0, 0)
 
-[node name="Solid2" parent="World" unique_id=524616121 instance=ExtResource("4_ajvrk")]
+[node name="Solid2" parent="World" unique_id=319506223 instance=ExtResource("4_ajvrk")]
 position = Vector2(40, 262)
 size = Vector2(60, 50)
 color = Color(0, 0, 0, 0)
 
-[node name="Solid3" parent="World" unique_id=430139832 instance=ExtResource("4_ajvrk")]
+[node name="Solid3" parent="World" unique_id=135214277 instance=ExtResource("4_ajvrk")]
 position = Vector2(573, 306)
 size = Vector2(134, 198)
 color = Color(0, 0, 0, 0)
 
-[node name="Solid4" parent="World" unique_id=57367699 instance=ExtResource("4_ajvrk")]
+[node name="Solid4" parent="World" unique_id=1801063657 instance=ExtResource("4_ajvrk")]
 position = Vector2(606, 326)
 size = Vector2(68, 46)
 color = Color(0, 0, 0, 0)
 
-[node name="Wire" parent="World" unique_id=1848699793 instance=ExtResource("4_ajvrk")]
+[node name="Wire" parent="World" unique_id=876532839 instance=ExtResource("4_ajvrk")]
 unique_name_in_owner = true
 position = Vector2(50, 240)
 script = ExtResource("5_u8fa0")
@@ -115,7 +115,7 @@ reach = Vector2(90, 60)
 size = Vector2(2, 2)
 color = Color(0, 0, 0, 0)
 
-[node name="Stereo" parent="World" unique_id=1158100973 instance=ExtResource("4_ajvrk")]
+[node name="Stereo" parent="World" unique_id=261019814 instance=ExtResource("4_ajvrk")]
 unique_name_in_owner = true
 position = Vector2(130, 215)
 script = ExtResource("5_u8fa0")
@@ -126,7 +126,7 @@ reach = Vector2(70, 60)
 size = Vector2(2, 2)
 color = Color(0, 0, 0, 0)
 
-[node name="Crate" parent="World" unique_id=1339508152 instance=ExtResource("4_ajvrk")]
+[node name="Crate" parent="World" unique_id=2094189937 instance=ExtResource("4_ajvrk")]
 unique_name_in_owner = true
 position = Vector2(40, 236)
 script = ExtResource("5_u8fa0")
@@ -137,7 +137,7 @@ reach = Vector2(80, 80)
 size = Vector2(2, 2)
 color = Color(0, 0, 0, 0)
 
-[node name="CassetteCase" parent="World" unique_id=733597313 instance=ExtResource("4_ajvrk")]
+[node name="CassetteCase" parent="World" unique_id=1985670161 instance=ExtResource("4_ajvrk")]
 unique_name_in_owner = true
 position = Vector2(200, 215)
 script = ExtResource("5_u8fa0")
@@ -148,7 +148,7 @@ reach = Vector2(60, 60)
 size = Vector2(2, 2)
 color = Color(0, 0, 0, 0)
 
-[node name="Dresser" parent="World" unique_id=1993438734 instance=ExtResource("4_ajvrk")]
+[node name="Dresser" parent="World" unique_id=950116630 instance=ExtResource("4_ajvrk")]
 unique_name_in_owner = true
 position = Vector2(447, 215)
 script = ExtResource("5_u8fa0")
@@ -159,7 +159,7 @@ reach = Vector2(90, 60)
 size = Vector2(2, 2)
 color = Color(0, 0, 0, 0)
 
-[node name="Bed" parent="World" unique_id=1460914860 instance=ExtResource("4_ajvrk")]
+[node name="Bed" parent="World" unique_id=1786732204 instance=ExtResource("4_ajvrk")]
 unique_name_in_owner = true
 position = Vector2(500, 262)
 script = ExtResource("5_u8fa0")
@@ -170,7 +170,7 @@ reach = Vector2(60, 60)
 size = Vector2(2, 2)
 color = Color(0, 0, 0, 0)
 
-[node name="Laundry" parent="World" unique_id=1940793571 instance=ExtResource("4_ajvrk")]
+[node name="Laundry" parent="World" unique_id=1137452237 instance=ExtResource("4_ajvrk")]
 unique_name_in_owner = true
 position = Vector2(560, 240)
 script = ExtResource("5_u8fa0")
@@ -181,7 +181,7 @@ reach = Vector2(40, 40)
 size = Vector2(40, 14)
 color = Color(0.95, 0.95, 0.9, 1)
 
-[node name="TopDrawer" parent="World" unique_id=1082062118 instance=ExtResource("4_ajvrk")]
+[node name="TopDrawer" parent="World" unique_id=742807684 instance=ExtResource("4_ajvrk")]
 unique_name_in_owner = true
 position = Vector2(449, 148)
 script = ExtResource("5_u8fa0")
@@ -192,26 +192,26 @@ reach = Vector2(40, 40)
 size = Vector2(58, 16)
 color = Color(0.3, 0.2, 0.12, 1)
 
-[node name="Alex" parent="World" unique_id=433981375 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("6_6l2m3")]
+[node name="Alex" parent="World" unique_id=815759976 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("6_6l2m3")]
 unique_name_in_owner = true
 position = Vector2(300, 262)
 dialogue_box = NodePath("../../DialogueBox")
 frames = ExtResource("7_t4gqw")
 
-[node name="Ettore" parent="World" unique_id=2060252770 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("6_6l2m3")]
+[node name="Ettore" parent="World" unique_id=483194977 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("6_6l2m3")]
 unique_name_in_owner = true
 position = Vector2(300, 372)
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 6
 frames = ExtResource("8_4mmcn")
 
-[node name="Spawn_door" type="Marker2D" parent="World" unique_id=638449597]
+[node name="Spawn_door" type="Marker2D" parent="World" unique_id=219675197]
 position = Vector2(299, 311)
 script = ExtResource("9_bokdm")
 id = &"door"
 facing = Vector2(0, -1)
 
-[node name="GameCamera" parent="." unique_id=1841966452 node_paths=PackedStringArray("target") instance=ExtResource("10_hxwy1")]
+[node name="GameCamera" parent="." unique_id=131596169 node_paths=PackedStringArray("target") instance=ExtResource("10_hxwy1")]
 unique_name_in_owner = true
 limit_left = 0
 limit_top = 0
@@ -219,14 +219,14 @@ limit_right = 640
 limit_bottom = 360
 target = NodePath("../World/Player")
 
-[node name="DebugOverlay" parent="." unique_id=66584862 node_paths=PackedStringArray("player") instance=ExtResource("11_fbhbv")]
+[node name="DebugOverlay" parent="." unique_id=1834257086 node_paths=PackedStringArray("player") instance=ExtResource("11_fbhbv")]
 player = NodePath("../World/Player")
 
-[node name="DialogueBox" parent="." unique_id=1752999218 node_paths=PackedStringArray("player") instance=ExtResource("12_a6gmm")]
+[node name="DialogueBox" parent="." unique_id=865936627 node_paths=PackedStringArray("player") instance=ExtResource("12_a6gmm")]
 unique_name_in_owner = true
 player = NodePath("../World/Player")
 
-[node name="DresserZone" type="Area2D" parent="." unique_id=644034738]
+[node name="DresserZone" type="Area2D" parent="." unique_id=1933479979]
 unique_name_in_owner = true
 position = Vector2(450, 254)
 collision_layer = 0
@@ -234,5 +234,5 @@ collision_mask = 2
 monitorable = false
 script = ExtResource("13_62ql8")
 
-[node name="Shape" type="CollisionShape2D" parent="DresserZone" unique_id=36659138]
+[node name="Shape" type="CollisionShape2D" parent="DresserZone" unique_id=640251858]
 shape = SubResource("RectangleShape2D_bsm5g")

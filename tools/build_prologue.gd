@@ -101,7 +101,7 @@ func _street() -> bool:
 	_prop("SellerSpot", Rect2(1240, 240, 56, 36), Color(0.66, 0.66, 0.64), "SELLER'S STOOP", false, true, Vector2(72, 72))
 	_npc("Seller", Vector2(1312, 222), "seller", Direction8.SOUTH)
 	_prop("Car", Rect2(760, 320, 140, 40), Color(0.2, 0.22, 0.3), "ETTORE'S CAR", true)
-	_prop("Trunk", Rect2(734, 320, 26, 40), Color(0.16, 0.18, 0.26), "TRUNK", true, true, Vector2(48, 60))
+	_prop("Trunk", Rect2(734, 320, 26, 40), Color(0.16, 0.18, 0.26), "TRUNK", true, true, Vector2(60, 100))
 	_prop("CarDoor", Rect2(800, 306, 48, 12), Color(0.24, 0.26, 0.36), "PASSENGER DOOR", false, true, Vector2(56, 40))
 	_npc("Ettore", Vector2(922, 344), "ettore", Direction8.WEST)
 	_zone("CarZone", Rect2(744, 262, 170, 42))
@@ -120,9 +120,9 @@ func _lou_landing() -> bool:
 	_backdrop("whitestone", 1)
 	_solid(Rect2(0, 0, 640, 184))                 # wall, apartment door, window
 	_solid(Rect2(0, 184, 40, 176))                # left wall
-	_solid(Rect2(150, 100, 44, 116))              # banister of the next flight
+	_solid(Rect2(150, 100, 44, 96))               # banister of the next flight
 	_solid(Rect2(486, 196, 154, 164))             # banister around the stairwell
-	_zone("LandingZone", Rect2(270, 240, 90, 66))
+	_zone("LandingZone", Rect2(160, 184, 326, 100))   # the whole landing in front of the door
 	_zone("TopZone", Rect2(44, 190, 110, 70))
 	_cart(Vector2(450, 318), 1)
 	_spawn(&"stairs", Vector2(450, 340), Vector2.UP)
@@ -132,7 +132,7 @@ func _lou_landing() -> bool:
 # --- 3 / The bakery ------------------------------------------------------------------------------
 
 func _bakery() -> bool:
-	_begin("Bakery", "bakery", ROOM, "prologue_3_three_fifty_eight", true, Vector2(166, 205))
+	_begin("Bakery", "bakery", ROOM, "prologue_3_three_fifty_eight", true, Vector2(166, 266))
 	_backdrop("whitestone", 0)
 	_solid(Rect2(0, 0, 640, 184))                 # storefront, door, shelves
 	_solid(Rect2(0, 150, 62, 160))                # side table
@@ -142,7 +142,7 @@ func _bakery() -> bool:
 	_npc("Ettore", Vector2(166, 196), "ettore", Direction8.SOUTH)
 	_cart(Vector2(245, 202), 0)
 	_zone("DoorZone", Rect2(136, 184, 60, 40))
-	_spawn(&"entry", Vector2(166, 252), Vector2.DOWN)
+	_spawn(&"entry", Vector2(166, 266), Vector2.DOWN)
 	return _save("bakery")
 
 
