@@ -20,6 +20,8 @@ signal talked
 @export_range(0.0, 128.0, 1.0, "suffix:px") var talk_reach: float = 0.0
 ## Facing when the level loads, as a [Direction8] index.
 @export_range(0, 7) var start_facing: int = Direction8.SOUTH
+## Replaces the placeholder look (prologue stand-ins). 32x48 frames.
+@export var frames: SpriteFrames
 
 var facing: int = Direction8.SOUTH
 var _shop_requested: bool = false
@@ -30,6 +32,10 @@ var _shop_requested: bool = false
 
 
 func _ready() -> void:
+	if frames != null:
+		_sprite.sprite_frames = frames
+		_sprite.modulate = Color.WHITE
+		_sprite.offset = Vector2(0, -frames.get_frame_texture(&"idle_s", 0).get_height() / 2.0)
 	face(start_facing)
 	if talk_reach > 0.0:
 		var base: RectangleShape2D = _talk_shape.shape
@@ -47,6 +53,11 @@ func face(direction: int) -> void:
 
 ## Turns toward [param target] and starts this NPC's conversation.
 func talk_to(target: Node2D) -> void:
+	if dialogue_path.is_empty():
+		# A story scene's director decides what talking to them does.
+		face(Direction8.to_index(target.global_position - global_position))
+		talked.emit()
+		return
 	if dialogue_box == null or dialogue_box.is_open():
 		return
 	var dialogue: DialogueScript = DialogueScript.load_file(dialogue_path)
@@ -59,6 +70,40 @@ func talk_to(target: Node2D) -> void:
 	dialogue_box.closed.connect(_on_dialogue_closed, CONNECT_ONE_SHOT)
 	talked.emit()
 	dialogue_box.play(dialogue, dialogue_section)
+
+
+## Walks to [param point] at [param speed] px/s with the walk cycle, facing
+## the way they go, and returns when they arrive. Ignores collision: for
+## staged moves in story scenes.
+func walk_to(point: Vector2, speed: float = 70.0) -> void:
+	var step: Vector2 = point - global_position
+	if step.length() < 0.5:
+		return
+	facing = Direction8.to_index(step)
+	_sprite.show_state(facing, true)
+	# Staged walks pass by (and around) the player: no collision on the way,
+	# or the player would be shoved along by a body that never stops.
+	var layer: int = collision_layer
+	collision_layer = 0
+	var tween: Tween = create_tween()
+	tween.tween_property(self, ^"global_position", point, step.length() / speed)
+	await tween.finished
+	if visible:
+		collision_layer = layer
+	_sprite.show_state(facing, false)
+
+
+## Shows or hides them, with their collision and their talk area.
+func set_present(value: bool) -> void:
+	visible = value
+	collision_layer = 4 if value else 0
+	_interactable.enabled = value
+
+
+## Plays the walk cycle in place while facing [param direction] (backing up).
+func show_walking(direction: int, walking: bool) -> void:
+	facing = direction
+	_sprite.show_state(direction, walking)
 
 
 func _on_dialogue_event(event_name: StringName) -> void:

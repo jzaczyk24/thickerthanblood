@@ -17,6 +17,12 @@ const CURSOR: String = "> "
 @export var player: Player
 ## Letters revealed per second. 0 shows each line at once.
 @export var reveal_speed: float = 60.0
+## Speaker (lower case, as written in the script) to the start of their
+## portrait files, such as [code]"dad": "res://assets/portraits/prologue/128/dad_1990_"[/code].
+## A line written [code]Dad (tease): ...[/code] shows that prefix plus
+## [code]tease.png[/code]; with no mood, [code]neutral.png[/code]. Speakers
+## not listed get no portrait. Set by the scene (story scenes pick the year).
+@export var portraits: Dictionary[String, String] = {}
 
 var _runner: DialogueRunner
 var _options: PackedStringArray = []
@@ -29,6 +35,11 @@ var _guard := PressGuard.new()
 @onready var _speaker: Label = %Speaker
 @onready var _text: Label = %Text
 @onready var _choices: VBoxContainer = %Choices
+@onready var _portrait: TextureRect = %Portrait
+
+## Portrait ids that face left in their art, from the prologue's index.json:
+## flipped so every speaker faces the text.
+static var _left_facing: Dictionary[String, bool] = {}
 
 
 func _ready() -> void:
@@ -103,8 +114,60 @@ func _confirm() -> void:
 		_runner.advance()
 
 
+## Splits [code]Dad (tease)[/code] into the shown name and the mood.
+static func split_speaker(speaker: String) -> PackedStringArray:
+	var open: int = speaker.find("(")
+	if open == -1 or not speaker.strip_edges().ends_with(")"):
+		return PackedStringArray([speaker.strip_edges(), ""])
+	var mood: String = speaker.substr(open + 1).strip_edges().trim_suffix(")").strip_edges()
+	return PackedStringArray([speaker.substr(0, open).strip_edges(), mood])
+
+
+## The portrait for [param speaker] with [param mood], or null.
+func find_portrait(speaker: String, mood: String) -> Texture2D:
+	var prefix: String = portraits.get(speaker.to_lower(), "")
+	if prefix.is_empty():
+		return null
+	for candidate: String in [mood, "neutral"]:
+		if candidate.is_empty():
+			continue
+		var path: String = prefix + candidate.to_lower() + ".png"
+		if ResourceLoader.exists(path):
+			return load(path)
+	return null
+
+
+func get_portrait() -> Texture2D:
+	return _portrait.texture if _portrait.visible else null
+
+
+func _show_portrait(speaker: String, mood: String) -> void:
+	var texture: Texture2D = find_portrait(speaker, mood)
+	_portrait.visible = texture != null
+	_portrait.texture = texture
+	if texture != null:
+		_portrait.flip_h = _faces_left(texture.resource_path.get_file().get_basename())
+
+
+static func _faces_left(id: String) -> bool:
+	if _left_facing.is_empty():
+		_left_facing[""] = false
+		var file: FileAccess = FileAccess.open("res://assets/portraits/prologue/index.json", FileAccess.READ)
+		if file != null:
+			var index: Variant = JSON.parse_string(file.get_as_text())
+			if index is Dictionary:
+				for key: String in (index as Dictionary):
+					var entry: Variant = (index as Dictionary)[key]
+					if entry is Dictionary and (entry as Dictionary).get("facing", "") == "left":
+						_left_facing[key] = true
+	return _left_facing.get(id, false)
+
+
 func _on_line(speaker: String, text: String) -> void:
 	_clear_choices()
+	var parts: PackedStringArray = split_speaker(speaker)
+	speaker = parts[0]
+	_show_portrait(speaker, parts[1])
 	_speaker.text = speaker
 	_speaker.visible = not speaker.is_empty()
 	_text.text = text
@@ -138,6 +201,7 @@ func _clear_choices() -> void:
 
 func _on_finished() -> void:
 	_clear_choices()
+	_portrait.visible = false
 	visible = false
 	closed.emit()
 	# Give controls back a tick later, so the interact press that closed the

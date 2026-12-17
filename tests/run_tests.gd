@@ -2,6 +2,7 @@ extends SceneTree
 ## Minimal headless test runner, so the project needs no test addon.
 ##
 ##   godot --headless --path . -s res://tests/run_tests.gd
+##   godot --headless --path . -s res://tests/run_tests.gd -- prologue   (one file)
 ##
 ## Runs every tests/unit/test_*.gd. Exits with code 1 if any test fails.
 
@@ -17,14 +18,18 @@ func _run_all() -> void:
 	var failed: int = 0
 	var files: PackedStringArray = DirAccess.get_files_at(TEST_DIR)
 	files.sort()
+	# Optional: only files whose name contains this, e.g. `-- prologue`.
+	var only: String = OS.get_cmdline_user_args()[0] if not OS.get_cmdline_user_args().is_empty() else ""
+	# And a second one for test names, e.g. `-- prologue come_up`.
+	var only_test: String = OS.get_cmdline_user_args()[1] if OS.get_cmdline_user_args().size() > 1 else ""
 	for file: String in files:
-		if not (file.begins_with("test_") and file.ends_with(".gd")):
+		if not (file.begins_with("test_") and file.ends_with(".gd")) or (not only.is_empty() and not only in file):
 			continue
 		var script: GDScript = load(TEST_DIR + file)
 		print("\n", file)
 		for method: Dictionary in script.get_script_method_list():
 			var method_name: String = method["name"]
-			if not method_name.begins_with("test_"):
+			if not method_name.begins_with("test_") or (not only_test.is_empty() and not only_test in method_name):
 				continue
 			var case: TestCase = script.new()
 			case.tree = self

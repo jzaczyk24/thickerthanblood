@@ -19,8 +19,11 @@ const STARTING_HEALTH: int = 60
 const GAME_OVER_SCENE: String = "res://src/ui/game_over.tscn"
 const TITLE_SCENE: String = "res://src/ui/title_screen.tscn"
 const COMBAT_SCENE: String = "res://src/combat/combat_scene.tscn"
-## Where a new game starts.
+## The 2002 walkaround: where the prologue's last door leads, and the
+## developer shortcut's destination.
 const FIRST_LEVEL: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
+## Where New Game starts: the 1990 prologue, in the Morales kitchen.
+const NEW_GAME_LEVEL: String = "res://src/levels/prologue/morales_house.tscn"
 
 ## Placeholder starting money for the vertical slice, in cents.
 const STARTING_MONEY: int = 2000

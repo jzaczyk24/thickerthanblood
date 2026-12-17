@@ -40,6 +40,7 @@ COUNTER GUY: Take it easy.
 |---|---|
 | `== name` | Starts a section. One word. Every file needs `== start`, where the conversation begins. |
 | `SPEAKER: text` | A line of dialogue. Everything before the first colon is the name shown. |
+| `SPEAKER (mood): text` | Same line, with a portrait mood, e.g. `Alex (worried): Hold it.` The box shows `SPEAKER` and that character's portrait for the mood (falls back to neutral). Only the prologue scenes map speakers to portraits so far (`PORTRAITS_1990` / `PORTRAITS_2002` in `src/levels/prologue/prologue_scene.gd`). |
 | `Just text` | A line with no speaker (narration). |
 | `* Choice text -> section` | A choice. Lines of choices in a row form one menu. |
 | `-> section` | Jump to another section. |

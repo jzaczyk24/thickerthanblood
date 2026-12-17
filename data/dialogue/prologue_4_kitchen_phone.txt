@@ -1,0 +1,31 @@
+# Prologue 4 / The kitchen phone. Malba, evening, 1990.
+
+== start
+Mom (dinner): Morales residence.
+Sergio (neutral): Ma, it’s me. We got it hooked up.
+Mom (dinner): Does it work?
+Sergio (smirk): We’re about to find out.
+Mom (dinner): Call me tomorrow and play me something. Hang on, your father wants you.
+
+# The receiver bumps against something. From a little farther away:
+== farther_away
+“I’ve been standing here in my coat for ten minutes.”
+
+== dad
+Dad (dinner): You get the hand truck back?
+Sergio (neutral): Yeah.
+Dad (dinner): Where is it?
+
+# An empty beat the player advances. No flashback to the bakery.
+== beat
+…
+
+== tomorrow
+Sergio (neutral): I’ll bring it back tomorrow.
+Dad (dinner): All right. Have a good time.
+
+# After he hangs up. Alex calls from upstairs.
+== upstairs
+Alex (laugh): I get first tape!
+Sergio (laugh): You got the front seat!
+Alex (smirk): You gotta get up early!

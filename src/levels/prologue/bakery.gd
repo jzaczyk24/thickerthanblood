@@ -1,0 +1,84 @@
+extends PrologueScene
+## The bakery (James's background). Saturday: in with the empty cart for
+## the baker's line, then later the cart goes against the shop window
+## (placed by the player) and stays till tomorrow. Sunday
+## ([code]pickup[/code]): Ettore and the baker take it out to the trunk.
+## Sergio stays in the car. No dialogue.
+
+const ONE_FLIGHT: String = "res://data/dialogue/prologue_2_one_flight.txt"
+## Against the shop window, where Sergio can still get out.
+const WINDOW_SPOT: Vector2 = Vector2(245, 202)
+
+@onready var _baker: Npc = %Baker
+@onready var _ettore: Npc = %Ettore
+@onready var _spot: StoryProp = %CounterSpot
+@onready var _door: StoryZone = %DoorZone
+
+
+func _begin() -> void:
+	_ettore.set_present(false)
+	if get_stage() == &"pickup":
+		await _pickup()
+		return
+	if not cart.is_pushed():
+		if get_cart_place() == "bakery":
+			cart.global_position = WINDOW_SPOT
+			cart.grabbable = false
+		else:
+			cart.visible = false
+			cart.grabbable = false
+	_spot.used.connect(func(_by: Node2D) -> void: _leave_the_cart())
+	_door.entered.connect(func(_p: Player) -> void: go_to(STREET, &"bakery_front", &"street", 0.4))
+	await fade_in(0.4)
+	unlock()
+	# Optional: in with the empty cart before the stereo.
+	if (cart.is_pushed() and cart.cargo == HandTruck.Cargo.EMPTY
+			and not GameState.is_flag_set(&"pro_stereo_loaded") and not GameState.is_flag_set(&"pro_baker_joke")):
+		GameState.set_flag(&"pro_baker_joke")
+		await say(&"baker", ONE_FLIGHT)
+
+
+## Wheeled in by the player and set down against the window.
+func _leave_the_cart() -> void:
+	if not cart.is_pushed() or not GameState.is_flag_set(&"pro_speakers_in_car") or get_cart_place() == "bakery":
+		return
+	cart.release(WINDOW_SPOT)
+	cart.grabbable = false
+	set_cart_place("bakery", HandTruck.Cargo.EMPTY)
+	GameState.set_flag(&"pro_cart_at_bakery")
+	await say(&"counter")
+
+
+func _pickup() -> void:
+	cart.global_position = WINDOW_SPOT
+	cart.cargo = HandTruck.Cargo.EMPTY
+	cart.grabbable = false
+	player.visible = false
+	if alex != null:
+		hold_alex()
+		alex.visible = false
+	MusicManager.stop(0.0)
+	await fade_in(1.0)
+	_ettore.set_present(true)
+	await wait(0.6)
+	await _ettore.walk_to(Vector2(200, 230), 60.0)
+	_baker.walk_to(Vector2(290, 230), 60.0)
+	await wait(1.2)
+	await _ettore.walk_to(Vector2(222, 214), 40.0)
+	await wait(0.4)
+	# They lift it between them and take it out the door to the trunk.
+	var lift: Tween = create_tween()
+	lift.tween_property(cart, ^"global_position", Vector2(200, 194), 0.8)
+	await lift.finished
+	var out: Tween = create_tween().set_parallel()
+	out.tween_property(cart, ^"global_position", Vector2(166, 186), 1.2)
+	_ettore.walk_to(Vector2(150, 190), 30.0)
+	_baker.walk_to(Vector2(186, 200), 60.0)
+	await out.finished
+	cart.visible = false
+	_ettore.set_present(false)
+	PlaceholderSfx.play(self, &"bump", -10.0)
+	await wait(0.8)
+	await _baker.walk_to(Vector2(400, 270), 50.0)
+	await wait(1.0)
+	await go_to(MALBA_HOUSE, &"back_step", &"bag", 1.0)

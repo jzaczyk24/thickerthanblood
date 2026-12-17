@@ -1,0 +1,39 @@
+# Prologue 6 / The ride. Malba kitchen, the next morning, 1990.
+
+== start
+Ettore (neutral): How long you been down here?
+Sergio (numb): I need to go home for clothes.
+
+# Ettore takes his keys off the hook.
+== keys
+Ettore (neutral): You want me to come up with you or wait in the car?
+* Come up with me. -> come_up
+* Wait in the car. -> wait_in_car
+
+== come_up
+~ set pro_ride_come_up
+-> END
+
+== wait_in_car
+~ set pro_ride_wait
+Ettore (neutral): Okay. I’m right outside.
+
+# Come up with me: at the closet.
+== bags
+Ettore (neutral): Where do you keep the bags?
+Sergio (downcast): Top shelf.
+
+# The blank tape labeled in Dad's handwriting.
+== good_tape
+Sergio (downcast): That’s my good tape.
+
+# In the car, still parked.
+== car
+Sergio (question): What time is it?
+Ettore (neutral): Quarter after eight.
+Sergio (question): Can we stop at the bakery?
+Ettore (neutral): Sure.
+
+# Back in Malba. Alex has cleared a drawer.
+== top_one
+Alex (reassure): Top one’s yours.

@@ -1,0 +1,36 @@
+# Prologue 1 / The garage. Morales kitchen, Whitestone, Saturday, autumn 1990.
+# Lines are James's playable script, word for word. Staging lives in the
+# level script; each section is one beat it plays.
+
+== start
+Dad (neutral): Get that end, would you?
+
+== hand_truck
+Sergio (neutral): Can I take the hand truck? The guy with the stereo leaves for work at four.
+Dad (neutral): You get him down to sixty?
+Sergio (neutral): Fifty. Left speaker’s dead.
+Dad (neutral): And what do you know that he doesn’t?
+Sergio (smirk): I’ll let you know at four.
+Dad (neutral): Go ahead. It’s in the garage.
+
+== mom_hand_truck
+Mom (neutral): You looking for the hand truck?
+Sergio (neutral): Yeah.
+Mom (neutral): Lou’s got it. Three weeks now.
+Dad (tease): That’s why I haven’t tripped over it.
+Mom (neutral): Try the bakery. And call when you get to Alex’s.
+
+# Optional. Look at the shoes.
+== shoes
+Sergio (smirk): You’re driving in those?
+Mom (neutral): I brought flats.
+Sergio (neutral): Good.
+Mom (tease): Big talk from a kid who parallel parked on somebody’s lawn.
+Sergio (smirk): I had two wheels in the street.
+Mom (laugh): Sunday morning. We’ll go again.
+
+# Optional. Talk to Dad again.
+== dad_again
+Dad (neutral): Monday after school, you and me. We’re putting up those shelves.
+Sergio (smirk): Am I getting paid?
+Dad (tease): Absolutely. You’ll have a shelf.

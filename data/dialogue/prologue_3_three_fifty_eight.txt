@@ -1,0 +1,16 @@
+# Prologue 3 / Three fifty-eight. 150th Street, 1990.
+
+== start
+Seller (question): I told you about the speaker, right?
+Alex (smirk): He’s heartbroken about it.
+
+# The player tries the trunk.
+== trunk
+Ettore (tease): You can get that in there if one of you walks.
+Alex (smirk): Sergio knows the way.
+
+# The cart goes behind the bakery counter.
+== counter
+Sergio (neutral): Can I leave this behind the counter till tomorrow?
+Baker (amused): Before eleven. After eleven I’ll have six hundred loaves on it.
+Sergio (neutral): I’ll be here.

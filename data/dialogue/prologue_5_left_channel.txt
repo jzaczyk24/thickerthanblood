@@ -1,0 +1,47 @@
+# Prologue 5 / Left channel. Alex's room, Malba, 1990.
+
+# The loose wire behind the left speaker.
+== start
+Sergio (focus): Hold this.
+Alex (neutral): Like that?
+Sergio (smirk): Perfect. Stay like that for the rest of your life.
+
+# The milk crate of tapes. The labels are the choices.
+== crate
+* ALEX / SIDE A -> side_a
+* DO NOT TAPE OVER / SIDE B -> side_b
+
+== side_a
+~ do tape_side_a
+
+== side_b
+~ do tape_side_b
+
+# After the volume goes up and Alex lets go.
+== fifty_bucks
+Alex (laugh): Fifty bucks.
+Sergio (laugh): Fifty bucks.
+
+# Optional. The cassette case.
+== case
+Sergio (smirk): You taped over your mother’s aerobics?
+Alex (smirk): She got to side two before she noticed.
+
+== turn_down
+Ettore (neutral): Alex. Turn that down for me.
+
+== sit_by_me
+Ettore (neutral): Sergio, come sit by me.
+
+== news
+Ettore (news): There was a shooting at the restaurant tonight.
+Sergio (question): Which restaurant?
+Ettore (news): The one your folks went to.
+Ettore (news): Your mom and dad were killed, Sergio. I’m so sorry.
+Sergio (stunned): Both of them?
+Ettore (sorrow): Yes.
+
+# Alex pulls the folded clothes onto his lap.
+== stay_up
+Alex (pleading): Pop, can you stay up here?
+Ettore (sorrow): Yeah. Move over.

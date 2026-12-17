@@ -1,0 +1,26 @@
+# Prologue 7 / Twelve years later. Malba, 2002.
+
+# Optional. Check your watch at the hall mirror.
+== start
+Alex (smirk): You know you can buy a watch that isn’t a toy, right?
+Sergio (smirk): Yeah, but I can use this when I can’t bring brass knuckles.
+
+# Sergio picks up the good plates. Alex answers the phone in the next room.
+== phone
+Alex (neutral): Yeah, of course. My father’ll take care of it. Hang on.
+Ettore (wry): What’s he volunteering me for now?
+Sergio (smirk): You want the version he’s gonna tell you or you want me to go find out?
+Ettore (wry): Put those down first.
+
+# Follow Alex: he's covering the mouthpiece.
+== busy
+Alex (neutral): You busy?
+
+# Sergio looks down at the stack of plates he just put down.
+== apparently
+Sergio (smirk): Apparently.
+
+# The end of the prologue.
+== chapter
+Chapter One
+The Good Plates
