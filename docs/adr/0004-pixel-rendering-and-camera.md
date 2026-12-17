@@ -51,3 +51,12 @@ Planned, not built yet:
 - **Dynamic lighting, weather effects and high-resolution illustrated dialogue
   portraits** are later work, after the pizzeria loop. The goal they serve: someone from
   Whitestone recognises the place from a screenshot.
+
+## Update 2026-12-17: character sprites are 48×64 (James)
+After the brothers scale review (`src/review/brothers_scale_review.tscn`, PR 22), James
+chose **48×64** frames for Sergio and Alex over 32×48: at 32×48 faces, ties and
+watches broke into noise. Sprites anchor bottom centre, offset (0, −32), with the
+origin at ground level. Tiles stay 32 px, and collision (feet radius 10), the interact
+ray and world scale are unchanged. The next art pass draws 8 directions and walk
+cycles at 48×64, keeping DirectionalSprite's `idle_<dir>` / `walk_<dir>` names and
+step continuity. Placeholder NPCs stay 32×48 until they get real art.
