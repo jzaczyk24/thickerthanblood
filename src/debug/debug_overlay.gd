@@ -4,11 +4,16 @@ extends CanvasLayer
 ## and which input device was used last. Toggle with F3 or the gamepad Back
 ## button; the toggle also shows or hides every node in the "debug_only"
 ## group (such as map reference labels). Development aid only.
+##
+## In debug builds F4 opens the [SoundtrackPanel] for auditioning music. It
+## isn't created at all in release builds.
 
 @export var player: Player
 
 var _last_device: String = "none"
 var _last_interaction: String = "none"
+## Null in release builds.
+var soundtrack_panel: CanvasLayer
 
 @onready var _label: Label = %Label
 
@@ -16,6 +21,11 @@ var _last_interaction: String = "none"
 func _ready() -> void:
 	if is_instance_valid(player):
 		player.interacted.connect(_on_player_interacted)
+	if OS.is_debug_build():
+		# Loaded by path so release builds never touch the panel's code.
+		soundtrack_panel = (load("res://src/debug/soundtrack_panel.gd") as GDScript).new() as CanvasLayer
+		soundtrack_panel.name = "SoundtrackPanel"
+		add_child(soundtrack_panel)
 	# Deferred so nodes later in the scene have joined the group.
 	_sync_debug_nodes.call_deferred()
 
@@ -23,6 +33,10 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"debug_toggle_overlay"):
 		toggle()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed(&"debug_toggle_music") and soundtrack_panel != null:
+		soundtrack_panel.visible = not soundtrack_panel.visible
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey:
@@ -58,6 +72,8 @@ func _process(_delta: float) -> void:
 		GameState.player.stamina, GameState.player.get_max_stamina(),
 		GameState.money / 100, GameState.money % 100,
 	]
+	if soundtrack_panel != null:
+		_label.text += "\nF4 soundtrack"
 
 
 func _on_player_interacted(target: Interactable) -> void:

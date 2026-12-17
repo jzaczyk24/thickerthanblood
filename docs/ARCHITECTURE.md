@@ -39,9 +39,10 @@ Rules that keep these pieces independent:
   reaches up the tree (`get_parent()`, absolute paths); it emits a signal or exposes a
   property, and the parent wires it. The level wires `GameCamera.target` to the
   `Player`; the player does not know a camera exists.
-- **One piece of global state.** `GameState` (task 5) is the only autoload: money,
-  story flags and the player's location. Everything else is wired by parents
-  (ADR 0006). Scenes read and write `GameState`; it never reaches into scenes.
+- **Two autoloads.** `GameState` (task 5) holds money, story flags and the player's
+  location. `MusicManager` plays the soundtrack across scene changes (ADR 0009).
+  Everything else is wired by parents (ADR 0006). Scenes call into the autoloads; the
+  autoloads never reach into scenes.
 - **Exploration and combat are separate scenes.** Combat will be entered and exited
   through a narrow interface (an encounter Resource in, a result out), so it can be
   developed and tested in its own test scene.
@@ -51,7 +52,9 @@ Rules that keep these pieces independent:
 | Piece | Path | Responsibility |
 |---|---|---|
 | `GameState` | `src/core/game_state.gd` | Autoload (class `GameStateNode`). Money in whole cents (`add_money`, `spend_money` refuses if short, `can_afford`), story flags (`set_flag`, `get_flag`, `is_flag_set`, `clear_flag`), location (`set_location(level_path, spawn)`), `reset()` for a new game. Emits `money_changed`, `flag_changed`, `location_changed`. Placeholder starting money: $20.00. |
-| `Level` | `src/levels/level.gd` | Root script of playable levels. On load, if `GameState` says the player arrived through a door, moves `%Player` to that `SpawnPoint` (position and facing) and snaps `%GameCamera`. Otherwise records the level as the current location. |
+| `MusicManager` | `src/audio/music_manager.gd` | Autoload (class `MusicManagerNode`, ADR 0009). Plays the soundtrack on the `Music` bus with two crossfading players; music persists across scenes and a cue that's playing is never restarted. Reads `assets/music/cues.json` through `MusicManifest` / `MusicCue`; roles and fades in `MusicConfig` (`data/music/music_config.tres`). Play, stop, pause, resume, crossfade, one-shots, confirmation cues that carry over scene changes, nested overrides that restore the previous cue from its position, battle enter/leave (victory restores, defeat goes straight to Game Over, the final battle can end in silence), beat/bar/phrase-aligned transitions for the final boss suite, saved volume and mute. How to assign music: [MUSIC.md](MUSIC.md). |
+| `SoundtrackPanel` | `src/debug/soundtrack_panel.gd` | Debug builds only: F4 in a level opens a mouse-driven audition panel (all 16 cues, transport, position/bar/beat, BPM, loop, volume, combat and final boss rehearsals). Created by `DebugOverlay`. |
+| `Level` | `src/levels/level.gd` | Root script of playable levels. On load, if `GameState` says the player arrived through a door, moves `%Player` to that `SpawnPoint` (position and facing) and snaps `%GameCamera`. Otherwise records the level as the current location. Asks `MusicManager` for its `music_cue` (empty keeps what's playing, as interiors do). |
 | `Door` | `src/world/door.gd` | Walk-in `Area2D` (mask: player), FFVI-style, no button. Sets `GameState` location to `target_level` / `target_spawn` and changes scene. Fires once. |
 | `SpawnPoint` | `src/world/spawn_point.gd` | `Marker2D` with an `id` unique in its level and an arrival `facing`. Kept outside door shapes so arrivals don't bounce back. |
 | `Pizzeria` | `src/levels/pizzeria/` | Placeholder one-room interior (counter, two tables, doorway back to 150th Street), built by `tools/build_pizzeria.gd`. |

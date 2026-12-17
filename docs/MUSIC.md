@@ -1,0 +1,114 @@
+# Music
+
+The soundtrack (16 cues, composed and rendered by James) lives in `assets/music/`.
+`assets/music/cues.json` is the authoritative list: title, BPM, bars, loop flag and the
+OGG render for every cue. The game plays the OGG renders; the MIDI files and the
+listening MP3s sit in folders with a `.gdignore`, so Godot never imports or exports them.
+Don't edit the renders, their `.import` files or the manifest to fix game behaviour.
+
+Playback goes through one autoload, `MusicManager` (`src/audio/music_manager.gd`). Game
+code asks for music by intent; nothing else loads audio or knows a file path.
+
+## Naming cues
+
+Code and data name a cue by its **key**: the OGG file name without the number, in lower
+case with underscores. The manager also accepts the cue number or the exact title.
+
+| # | Key | Used for |
+|---|---|---|
+| 01 | `150th_street` | Whitestone exploration |
+| 02 | `cash_only` | Flushing exploration |
+| 03 | `last_stop_on_the_n` | Astoria exploration |
+| 04 | `sutphin` | Jamaica exploration |
+| 05 | `eminent_domain` | Long Island City exploration |
+| 06 | `under_my_roof` | Malba, the DiStefano residence |
+| 07 | `roosevelt_after_five` | Jackson Heights exploration |
+| 08 | `on_sight` | Regular combat (default battle cue) |
+| 09 | `you_got_a_problem` | Boss combat |
+| 10 | `across_the_river` | Gantry Plaza confrontation before the final battle; title screen (-7 dB) |
+| 11 | `thicker_than_blood_i_just_business` | Final boss, phase one |
+| 12 | `thicker_than_blood_ii_collateral_damage` | Final boss, phase two |
+| 13 | `thicker_than_blood_iii_his_fathers_son` | Final boss, phase three |
+| 14 | `shouldve_been_home_by_now` | Game Over (plays once, then silence) |
+| 15 | `continue` | Continue confirmation |
+| 16 | `return_to_title` | Return to Title confirmation |
+
+Game-wide roles (title, regular battle, boss, Game Over, the two confirmations) and all
+fade times are in `data/music/music_config.tres` (`MusicConfig`). The title
+plays Across the River at -7 dB; to change it, set `title_cue` and `title_volume_db` there
+(add a new composition to the manifest first). No code changes.
+
+## Giving a new area music
+
+Set `music_cue` on the level's root node (the `Level` script) to the cue's key. Whitestone
+does this in `tools/build_150th_street.gd` (and so in `whitestone_150th_st.tscn`).
+
+- **Empty** `music_cue` means "keep what's playing". Interiors leave it empty, so the
+  street's music carries on through the bodega, Freddy's and the clothing shop.
+- An interior **with** a cue (say a home using `under_my_roof`) crossfades to it; walking
+  back out crossfades back, and the street continues from where it was.
+- Moving between levels or spawn points that share a cue never restarts it.
+
+## Giving an encounter music
+
+On an `EncounterData` resource (`data/encounters/*.tres`):
+
+- `music_cue`: empty for the regular battle cue; a boss names `you_got_a_problem`, the
+  final battle `thicker_than_blood_i_just_business`.
+- `restore_music_after`: on (default) brings exploration back after a win, from where it
+  was when the fight began. Off ends the fight in silence and restores nothing (the
+  final battle).
+
+A loss always goes straight to the Game Over cue; exploration music is never heard between
+the fight and the Game Over screen.
+
+## Calling the manager from story or combat code
+
+```gdscript
+MusicManager.play(&"across_the_river")        # crossfade; no-op if already playing
+MusicManager.stop()                           # fade to silence
+MusicManager.push_override(&"under_my_roof")  # temporary music; saves what was playing
+MusicManager.pop_override()                   # ... and brings it back from where it was
+MusicManager.play_one_shot(&"continue")       # once, then silence
+MusicManager.play_confirmation(&"continue")   # once; the next scene's music waits for it
+MusicManager.pause() / MusicManager.resume()
+MusicManager.set_music_volume(0.8) / MusicManager.set_muted(true)   # saved to user://settings.cfg
+```
+
+### The final boss suite
+
+The three movements of *Thicker Than Blood* each loop on their own. Nothing moves the
+music on by time: the fight or the story asks for the next phase.
+
+```gdscript
+# The encounter's music_cue starts movement I; then, when the story says so:
+MusicManager.queue_transition(&"thicker_than_blood_ii_collateral_damage")
+MusicManager.queue_transition(&"thicker_than_blood_iii_his_fathers_son")
+# The battle ends: restore_music_after = false on the encounter gives silence,
+# or call MusicManager.end_battle(true, false) directly.
+```
+
+`queue_transition` switches on the next phrase boundary of the movement that's playing.
+Phrases are counted at the suite's slowest tempo (`suite_phrase_bars = 4` at 86 BPM), so
+the switch lands on a four-bar line in I and III and an eight-bar line in II (172 BPM,
+double time), as the score's notes ask. `Align.BAR`, `Align.BEAT` and `Align.NOW` are there
+for other uses. A later request replaces a queued one; asking for what's already playing
+cancels it.
+
+## Auditioning (debug builds only)
+
+Press **F4** in any level to open the soundtrack panel (F3's debug overlay hosts it).
+It lists all 16 cues, has play, pause, resume and stop, shows the current cue, position,
+bar and beat, BPM and loop status, the saved volume and mute, and rehearses exploration to
+combat, victory, defeat, the Continue and Return to Title cues and the three final boss
+movements with phrase-aligned changes. Release exports never create it.
+
+## Tests
+
+`tests/unit/test_music.gd` covers the manifest, all 16 resources, the playback rules and
+the game wiring. `tests/smoke/music_smoke.gd` plays through the slice with audio on and
+records the mixed output:
+
+```sh
+xvfb-run godot --path . -s res://tests/smoke/music_smoke.gd -- /tmp/music_smoke
+```

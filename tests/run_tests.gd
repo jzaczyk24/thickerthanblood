@@ -45,6 +45,12 @@ func _run_all() -> void:
 				for message: String in failures:
 					print("       ", message)
 	print("\n%d passed, %d failed" % [passed, failed])
+	# Stop the music autoload and give the audio thread a moment to let go
+	# of its streams, so quitting doesn't report them as leaked.
+	var music: Node = root.get_node_or_null(^"MusicManager")
+	if music != null:
+		music.call(&"stop", 0.0)
+		await create_timer(0.2).timeout
 	quit(1 if failed > 0 else 0)
 
 

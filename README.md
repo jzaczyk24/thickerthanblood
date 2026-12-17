@@ -13,6 +13,7 @@ show what OSM lists there today as reference labels; see [the level notes](docs/
 
 - [Writing dialogue](docs/DIALOGUE_FORMAT.md): the plain-text format for conversations
 - [Architecture](docs/ARCHITECTURE.md): system boundaries, what's built, what's planned
+- [Music](docs/MUSIC.md): the soundtrack, and how to give areas and fights their music
 - [Conventions](docs/CONVENTIONS.md): naming, folders, scenes, physics layers, input
 - [Data schemas](docs/DATA_SCHEMAS.md): proposed Resource types for content
 - [Milestone 0.1 tasks](docs/MILESTONE_0_1.md): small, testable tasks and their status
@@ -39,6 +40,7 @@ From a terminal: `godot --path .` runs the game directly.
 | Items (eat food) | Tab or Escape | Start |
 | Back / close a menu | Escape or Backspace | B / Circle |
 | Toggle debug overlay | F3 | Back / Select / View |
+| Soundtrack audition panel (debug builds) | F4 | |
 
 The debug overlay (top-left) shows facing, speed, position, the last input device used,
 how many gamepads are connected, the last thing you interacted with, and the player's
@@ -53,7 +55,7 @@ godot --headless --path . --import          # first time only, builds the class 
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Expected output ends with `131 passed, 0 failed` and exit code 0. A failure prints the
+Expected output ends with `250 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal

@@ -58,6 +58,7 @@ size = Vector2(4, 24)
 
 [node name="Whitestone150thSt" type="Node2D" unique_id=1879001141]
 script = ExtResource("1_0gcrl")
+music_cue = &"150th_street"
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=167349510]
 z_index = -10

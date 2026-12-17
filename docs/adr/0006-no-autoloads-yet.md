@@ -18,6 +18,9 @@ has `class_name GameStateNode` (an autoload can't share its name with a class), 
 create a fresh instance instead of touching the global one. It holds money, story flags
 and location; inventory, party and quest progress join it in later tasks.
 
+Update 2026-12-17: a second autoload, `MusicManager`, plays the soundtrack across scene
+changes. See ADR 0009.
+
 ## Consequences
 - Every scene built so far runs on its own (F6) and in tests.
 - Some wiring lives in level scenes. That's intended: the level is where pieces meet.

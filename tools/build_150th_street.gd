@@ -86,6 +86,8 @@ func _initialize() -> void:
 	var root := Node2D.new()
 	root.set_script(load("res://src/levels/level.gd"))
 	root.name = "Whitestone150thSt"
+	# Whitestone's exploration theme (docs/MUSIC.md).
+	root.set(&"music_cue", &"150th_street")
 	var ground: TileMapLayer = _add_layer(root, root, "Ground", tile_set)
 	ground.z_index = -10
 	_add_bounds(root, size)

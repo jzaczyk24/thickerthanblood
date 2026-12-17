@@ -1,7 +1,10 @@
 class_name GameOverScreen
 extends Control
 ## Shown after losing a fight; a press goes back to the title (James,
-## 2026-12-16). Placeholder look.
+## 2026-12-16). Placeholder look. Plays the Game Over cue once (it is usually
+## already playing, started as the fight ended), then silence. Going back to
+## the title plays the Return to Title cue, which carries over the scene
+## change.
 
 var _guard := PressGuard.new()
 
@@ -22,6 +25,7 @@ func _ready() -> void:
 	box.add_child(_label("Press E / Space / A to return to the title", 12, Color(0.8, 0.8, 0.85)))
 	# The press that closed the fight's result mustn't skip this screen.
 	_guard.arm(&"interact")
+	MusicManager.play_game_over()
 
 
 func _physics_process(_delta: float) -> void:
@@ -30,6 +34,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func to_title() -> void:
+	MusicManager.play_confirmation(MusicManager.config.return_to_title_cue)
 	get_tree().change_scene_to_file.call_deferred(GameState.TITLE_SCENE)
 
 

@@ -3,7 +3,6 @@ extends Control
 
 const ART := preload("res://assets/title/gantry.png")
 const TITLE := preload("res://assets/title/cinzel_title.png")
-const THEME := preload("res://music/OGG/10-Across-the-River.ogg")
 const OPTIONS: PackedStringArray = ["NEW GAME", "QUIT"]
 const PAPER := Color("#ffebcc")
 const OXBLOOD := Color("#a51c30")
@@ -15,13 +14,10 @@ var _time: float = 0.0
 
 func _ready() -> void:
 	_guard.arm(&"interact")
-	var player := AudioStreamPlayer.new()
-	var cue := THEME.duplicate() as AudioStreamOggVorbis
-	cue.loop = true
-	player.stream = cue
-	player.volume_db = -7.0
-	add_child(player)
-	player.play()
+	# Across the River, through the music system (MusicConfig.title_cue), so
+	# New Game crossfades into the street and a Return to Title cue finishes
+	# before it starts.
+	MusicManager.play_title()
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.55)
 

@@ -38,6 +38,9 @@ func _initialize() -> void:
 	_set_action(&"debug_toggle_overlay", DEFAULT_DEADZONE, [
 		_key(KEY_F3), _joy_button(JOY_BUTTON_BACK),
 	])
+	_set_action(&"debug_toggle_music", DEFAULT_DEADZONE, [
+		_key(KEY_F4),
+	])
 	var err: Error = ProjectSettings.save()
 	print("Input map saved: ", error_string(err))
 	quit(0 if err == OK else 1)
