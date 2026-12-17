@@ -168,11 +168,11 @@ func _malba_house() -> bool:
 	_zone("StairsZone", Rect2(588, 228, 52, 30))
 	_zone("MirrorZone", Rect2(490, 248, 70, 40))
 	_zone("NextRoomZone", Rect2(622, 268, 18, 92))
-	_zone("BackDoorZone", Rect2(44, 248, 76, 10))
-	_npc("Ettore", Vector2(84, 262), "ettore", Direction8.EAST)
+	_zone("BackDoorZone", Rect2(96, 248, 44, 10))   # foot of the garden door, right edge
+	_npc("Ettore", Vector2(118, 262), "ettore", Direction8.EAST)
 	_npc("Alex", Vector2(566, 262), "", Direction8.NORTH)
 	_spawn(&"kitchen", Vector2(200, 309), Vector2.UP)
-	_spawn(&"back_step", Vector2(84, 272), Vector2.RIGHT)
+	_spawn(&"back_step", Vector2(134, 270), Vector2.RIGHT)
 	_spawn(&"stairs", Vector2(600, 272), Vector2.LEFT)
 	return _save("malba_house")
 
@@ -256,6 +256,8 @@ func _begin(root_name: String, scene_name: String, size: Vector2, dialogue: Stri
 	var overlay: CanvasLayer = (load("res://src/debug/debug_overlay.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	Parts.own(_root, _root, overlay)
 	overlay.set(&"player", _player)
+	# Hidden until F3: the prologue has no HP or money to show, and it covers the art.
+	overlay.visible = false
 	_box = Parts.add_dialogue_box(_root, _player)
 
 

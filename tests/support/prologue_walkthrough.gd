@@ -382,7 +382,11 @@ func left_channel(options: Dictionary) -> void:
 	if await until_talking(30.0):
 		on_beat.call("5_ettore_in_doorway")
 		await talk()
-	await frames(30)
+	for i: int in 300:
+		if flag(&"pro_turned_down"):
+			break
+		await tree.physics_frame
+	await frames(4)
 	if MusicManager.is_playing() or not flag(&"pro_turned_down"):
 		fail("the music kept playing after Alex turned it down")
 	await settle(60.0)
@@ -505,4 +509,4 @@ func twelve_years_later(options: Dictionary) -> void:
 	await tree.create_timer(1.5).timeout
 	on_beat.call("7_chapter_card")
 	await settle()
-	await place(Vector2(84, 262), Vector2.UP)
+	await place(Vector2(118, 264), Vector2.UP)

@@ -81,9 +81,15 @@ func walk_to(point: Vector2, speed: float = 70.0) -> void:
 		return
 	facing = Direction8.to_index(step)
 	_sprite.show_state(facing, true)
+	# Staged walks pass by (and around) the player: no collision on the way,
+	# or the player would be shoved along by a body that never stops.
+	var layer: int = collision_layer
+	collision_layer = 0
 	var tween: Tween = create_tween()
 	tween.tween_property(self, ^"global_position", point, step.length() / speed)
 	await tween.finished
+	if visible:
+		collision_layer = layer
 	_sprite.show_state(facing, false)
 
 

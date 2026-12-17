@@ -331,7 +331,7 @@ func _alex_crosses_the_kitchen() -> void:
 	await _alex.walk_to(Vector2(420, 300), 70.0)
 	await _alex.walk_to(Vector2(CORD_X + 20, 266), 70.0)
 	await _step_over_cord(_alex, Vector2(CORD_X - 16, 266))
-	await _alex.walk_to(Vector2(90, 262), 70.0)
+	await _alex.walk_to(Vector2(112, 262), 70.0)
 
 
 func _follow_alex() -> void:
