@@ -23,8 +23,8 @@ show what OSM lists there today as reference labels; see [the level notes](docs/
 1. Install [Godot 4.8 stable](https://godotengine.org/download) (standard build, not .NET).
 2. In the Project Manager choose **Import**, pick this folder's `project.godot`, then
    **Import & Edit**. The first open imports assets and takes a few seconds.
-3. Press **F5** (Run Project). The main scene is
-   `src/levels/whitestone_150th_st/whitestone_150th_st.tscn`. The simpler
+3. Press **F5** (Run Project). The title screen opens at Gantry Plaza.
+   Choose **New Game** to start on 150th Street in Whitestone. The simpler
    `src/levels/test_street/test_street.tscn` stays as a controller test bed (open it and
    press F6).
 
