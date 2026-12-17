@@ -49,6 +49,27 @@ func use(item: ItemData, target: CharacterState) -> bool:
 	return true
 
 
+## Puts on a carried [param item]: it leaves the bag and whatever was in its
+## slot goes back in. Returns false if it isn't carried.
+func equip(item: EquipmentData, target: CharacterState) -> bool:
+	if not remove(item):
+		return false
+	var previous: EquipmentData = target.equip(item)
+	if previous != null:
+		add(previous)
+	return true
+
+
+## Takes off what's in [param slot] and puts it in the bag. Returns false if
+## nothing was worn there.
+func unequip(slot: EquipmentData.Slot, target: CharacterState) -> bool:
+	var previous: EquipmentData = target.unequip(slot)
+	if previous == null:
+		return false
+	add(previous)
+	return true
+
+
 ## Carried items in the order they were first picked up.
 func get_items() -> Array[ItemData]:
 	var list: Array[ItemData] = []

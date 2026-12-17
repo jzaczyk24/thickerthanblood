@@ -6,10 +6,14 @@ extends RefCounted
 signal health_changed(current: int, maximum: int)
 signal stamina_changed(current: int, maximum: int)
 signal defeated
+## Something was put on or taken off.
+signal equipment_changed
 
 var data: CharacterData
 var health: int
 var stamina: int
+## EquipmentData.Slot -> what's worn there.
+var _equipped: Dictionary[int, EquipmentData] = {}
 
 
 ## Starts at full health and stamina.
@@ -19,9 +23,46 @@ func _init(character: CharacterData) -> void:
 	stamina = get_max_stamina()
 
 
-## Final stats. Equipment modifiers join here in task 12.
+## Final stats: base stats plus everything equipped.
 func get_stats() -> StatBlock:
-	return data.base_stats
+	var total: StatBlock = data.base_stats
+	for item: EquipmentData in _equipped.values():
+		total = StatBlock.sum(total, item.modifiers)
+	return total
+
+
+## What's worn in [param slot], or null.
+func get_equipped(slot: EquipmentData.Slot) -> EquipmentData:
+	return _equipped.get(slot, null)
+
+
+## Puts [param item] on in its slot. Returns what was there before, or null.
+func equip(item: EquipmentData) -> EquipmentData:
+	var previous: EquipmentData = get_equipped(item.slot)
+	_equipped[item.slot] = item
+	_after_equipment_change()
+	return previous
+
+
+## Takes off whatever is in [param slot]. Returns it, or null if empty.
+func unequip(slot: EquipmentData.Slot) -> EquipmentData:
+	var previous: EquipmentData = get_equipped(slot)
+	if previous == null:
+		return null
+	_equipped.erase(slot)
+	_after_equipment_change()
+	return previous
+
+
+## Health and stamina never sit above a maximum that just went down.
+func _after_equipment_change() -> void:
+	if health > get_max_health():
+		health = get_max_health()
+	if stamina > get_max_stamina():
+		stamina = get_max_stamina()
+	health_changed.emit(health, get_max_health())
+	stamina_changed.emit(stamina, get_max_stamina())
+	equipment_changed.emit()
 
 
 func get_max_health() -> int:
