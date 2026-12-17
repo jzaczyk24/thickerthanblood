@@ -2,6 +2,7 @@ extends SceneTree
 ## Minimal headless test runner, so the project needs no test addon.
 ##
 ##   godot --headless --path . -s res://tests/run_tests.gd
+##   godot --headless --path . -s res://tests/run_tests.gd -- prologue   (one file)
 ##
 ## Runs every tests/unit/test_*.gd. Exits with code 1 if any test fails.
 
@@ -17,8 +18,10 @@ func _run_all() -> void:
 	var failed: int = 0
 	var files: PackedStringArray = DirAccess.get_files_at(TEST_DIR)
 	files.sort()
+	# Optional: only files whose name contains this, e.g. `-- prologue`.
+	var only: String = OS.get_cmdline_user_args()[0] if not OS.get_cmdline_user_args().is_empty() else ""
 	for file: String in files:
-		if not (file.begins_with("test_") and file.ends_with(".gd")):
+		if not (file.begins_with("test_") and file.ends_with(".gd")) or not only in file:
 			continue
 		var script: GDScript = load(TEST_DIR + file)
 		print("\n", file)

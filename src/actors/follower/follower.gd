@@ -64,6 +64,13 @@ func snap_behind_leader() -> void:
 
 
 
+## Turns to face [param direction] (a vector) while standing, for staging
+## while the follower has no leader.
+func face(direction: Vector2, walking: bool = false) -> void:
+	_facing = direction.normalized()
+	_sprite.show_state(_facing_index(), walking)
+
+
 func get_facing() -> Vector2:
 	return _facing
 

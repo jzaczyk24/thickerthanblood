@@ -126,13 +126,13 @@ func test_loss_shows_game_over_then_title() -> void:
 	assert_true(await _await_scene(GameState.TITLE_SCENE) != null, "title screen")
 
 
-func test_title_new_game_starts_fresh_on_the_street() -> void:
+func test_title_new_game_starts_fresh_in_the_prologue() -> void:
 	GameState.add_money(999)
 	GameState.set_flag(&"old_flag")
 	tree.change_scene_to_file(GameState.TITLE_SCENE)
 	var title: TitleScreen = await _await_scene(GameState.TITLE_SCENE) as TitleScreen
 	title.choose(0)
-	assert_true(await _await_scene(GameState.FIRST_LEVEL) != null, "on the street")
+	assert_true(await _await_scene(GameState.NEW_GAME_LEVEL) != null, "in the 1990 prologue")
 	assert_eq(GameState.money, GameState.STARTING_MONEY, "reset")
 	assert_true(not GameState.is_flag_set(&"old_flag"))
 

@@ -1,0 +1,29 @@
+# Prologue 2 / One flight. 150th Street, 1990.
+
+== start
+Alex (neutral): Where’s the hand truck?
+Sergio (neutral): I know where it is.
+Alex (smirk): That wasn’t the question.
+
+== lou
+Lou (hopeful): Tell your old man I’ll bring it right back. Soon as I get this upstairs.
+Sergio (neutral): Who’s helping you?
+
+# Alex turns toward Sergio before Lou gets a word out.
+== lou_alex
+Alex (exasperated): Look me in the eye before you say it.
+Sergio (neutral): We got you, Lou.
+
+# On the landing.
+== landing
+Alex (worried): Hold it.
+
+# The empty cart rattles back down.
+== back_down
+Alex (exasperated): You said one flight.
+Lou (sheepish): It’s one flight. There’s a landing.
+Alex (exasperated): There’s a whole other family on that landing.
+
+# Optional. Go into the bakery with the empty cart.
+== baker
+Baker (deadpan): If that’s Lou’s refrigerator coming back down, I’m locking the door.

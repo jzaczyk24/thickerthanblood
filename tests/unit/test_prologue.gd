@@ -1,0 +1,228 @@
+extends TestCase
+## The 1990 prologue, played from New Game to the 2002 walkaround through
+## real input, scenes and dialogue (tests/support/prologue_walkthrough.gd).
+
+const Walkthrough := preload("res://tests/support/prologue_walkthrough.gd")
+const P := preload("res://src/levels/prologue/prologue_scene.gd")
+const FILES: Array[String] = [
+	"res://data/dialogue/prologue_1_garage.txt", "res://data/dialogue/prologue_2_one_flight.txt",
+	"res://data/dialogue/prologue_3_three_fifty_eight.txt", "res://data/dialogue/prologue_4_kitchen_phone.txt",
+	"res://data/dialogue/prologue_5_left_channel.txt", "res://data/dialogue/prologue_6_the_ride.txt",
+	"res://data/dialogue/prologue_7_twelve_years.txt",
+]
+const SCENES: Array[String] = [P.MORALES_HOUSE, P.STREET, P.LOU_LANDING, P.BAKERY, P.MALBA_HOUSE, P.ALEX_ROOM, P.SERGIO_ROOM]
+
+
+func before_each() -> void:
+	GameState.reset()
+	Engine.time_scale = 4.0
+
+
+func after_each() -> void:
+	Engine.time_scale = 1.0
+	for action: StringName in InputMap.get_actions():
+		Input.action_release(action)
+	if tree.current_scene != null:
+		tree.current_scene.free()
+		tree.current_scene = null
+	MusicManager.stop(0.0)
+	GameState.reset()
+
+
+func _new_game() -> void:
+	tree.change_scene_to_file(GameState.TITLE_SCENE)
+	for i: int in 30:
+		await tree.process_frame
+		if tree.current_scene is TitleScreen:
+			break
+	(tree.current_scene as TitleScreen).choose(0)
+
+
+func _check(walk: RefCounted) -> void:
+	for message: String in walk.get(&"failures"):
+		fail(message)
+
+
+func _go(path: String, stage: StringName, spawn: StringName = &"") -> void:
+	GameState.set_flag(P.STAGE_FLAG, String(stage))
+	GameState.set_location(path, spawn)
+	tree.change_scene_to_file(path)
+
+
+func test_every_prologue_file_parses_and_every_section_played_exists() -> void:
+	for path: String in FILES:
+		var script: DialogueScript = DialogueScript.load_file(path)
+		assert_true(script.is_valid(), "%s: %s" % [path, "\n".join(script.errors)])
+	var played: Dictionary[String, Array] = {
+		FILES[0]: [&"start", &"hand_truck", &"mom_hand_truck", &"shoes", &"dad_again"],
+		FILES[1]: [&"start", &"lou", &"lou_alex", &"landing", &"back_down", &"baker"],
+		FILES[2]: [&"start", &"trunk", &"counter"],
+		FILES[3]: [&"start", &"farther_away", &"dad", &"beat", &"tomorrow", &"upstairs"],
+		FILES[4]: [&"start", &"crate", &"fifty_bucks", &"case", &"turn_down", &"sit_by_me", &"news", &"stay_up"],
+		FILES[5]: [&"start", &"keys", &"bags", &"good_tape", &"car", &"top_one"],
+		FILES[6]: [&"start", &"phone", &"busy", &"apparently", &"chapter"],
+	}
+	for path: String in played:
+		var script: DialogueScript = DialogueScript.load_file(path)
+		for section: StringName in played[path]:
+			assert_true(script.sections.has(section), "%s has %s" % [path, section])
+
+
+func test_every_prologue_portrait_exists() -> void:
+	for path: String in FILES:
+		var year: Dictionary[String, String] = P.PORTRAITS_2002 if path.ends_with("twelve_years.txt") else P.PORTRAITS_1990
+		var script: DialogueScript = DialogueScript.load_file(path)
+		for section: StringName in script.sections:
+			for step: Dictionary in script.sections[section]:
+				if step.get("kind") != DialogueScript.Kind.LINE or str(step["speaker"]).is_empty():
+					continue
+				var parts: PackedStringArray = DialogueBox.split_speaker(step["speaker"])
+				var prefix: String = year.get(parts[0].to_lower(), "")
+				assert_true(not prefix.is_empty(), "%s:%d %s has portraits" % [path, step["line"], parts[0]])
+				assert_true(ResourceLoader.exists(prefix + parts[1] + ".png"), "%s:%d %s%s.png" % [path, step["line"], prefix, parts[1]])
+
+
+func test_full_prologue_come_up_take_tape_stay_at_sink() -> void:
+	await _new_game()
+	var walk: RefCounted = Walkthrough.new(tree)
+	await walk.call(&"run", {"ride": "come_up", "take_tape": true, "exit": "stay"})
+	_check(walk)
+	assert_true(GameState.is_flag_set(&"pro_ride_come_up"))
+	assert_true(GameState.is_flag_set(&"pro_good_tape_taken"), "the good tape went in the bag")
+	assert_eq(GameState.get_flag(&"pro_kitchen_choice"), "stay")
+	assert_true(GameState.is_flag_set(&"pro_complete"))
+	assert_true(await _await_scene(GameState.FIRST_LEVEL) != null, "out the back door onto 150th Street, 2002")
+	var lines: PackedStringArray = walk.get(&"transcript")
+	assert_true(lines.has("Alex: Look me in the eye before you say it."), "lines play as written")
+	assert_true(lines.has("Ettore: Yes."))
+	assert_true(lines.has("…"), "the empty beat on the phone")
+
+
+func test_full_prologue_wait_in_car_socks_first_leave_tape_follow_alex() -> void:
+	await _new_game()
+	var walk: RefCounted = Walkthrough.new(tree)
+	await walk.call(&"run", {"ride": "wait", "socks_first": true, "take_tape": false, "exit": "follow",
+			"watch": false, "shoes": false, "dad_again": false, "baker": false, "tapes": [1, 0, 1, 1]})
+	_check(walk)
+	assert_true(GameState.is_flag_set(&"pro_ride_wait"))
+	assert_true(not GameState.is_flag_set(&"pro_good_tape_taken"), "the good tape stayed on the desk")
+	assert_eq(GameState.get_flag(&"pro_kitchen_choice"), "follow")
+	assert_true(await _await_scene(GameState.FIRST_LEVEL) != null, "on 150th Street, 2002")
+	var lines: PackedStringArray = walk.get(&"transcript")
+	assert_true(lines.has("Ettore: Okay. I’m right outside."))
+	assert_true(lines.has("Sergio: Apparently."))
+
+
+func test_new_game_clears_every_prologue_choice() -> void:
+	for flag: StringName in [&"pro_ride_wait", &"pro_good_tape_taken", &"pro_kitchen_choice", &"pro_stage", &"pro_complete"]:
+		GameState.set_flag(flag)
+	await _new_game()
+	assert_true(await _await_scene(P.MORALES_HOUSE) != null, "the Morales kitchen")
+	for flag: StringName in GameState.get_flags():
+		assert_true(not String(flag).begins_with("pro_"), "%s cleared" % flag)
+
+
+func test_held_interact_never_skips_a_line_or_picks_a_choice() -> void:
+	_go(P.ALEX_ROOM, &"evening", &"door")
+	var level: PrologueScene = await _await_scene(P.ALEX_ROOM)
+	var walk: RefCounted = Walkthrough.new(tree)
+	await walk.call(&"settle")
+	Input.action_press(&"interact")
+	await physics_frames(2)
+	level.say(&"start")
+	await physics_frames(90)
+	var text: Label = level.dialogue_box.get_node(^"%Text")
+	assert_eq(text.text, "Hold this.", "still on the first line")
+	Input.action_release(&"interact")
+	await walk.call(&"talk")
+	await walk.call(&"settle")
+	Input.action_press(&"interact")
+	await physics_frames(2)
+	level.say(&"crate")
+	await physics_frames(90)
+	assert_true(level.dialogue_box.is_choosing(), "the tape menu is still open")
+	assert_eq(MusicManager.get_current_key(), &"", "no tape picked")
+	Input.action_release(&"interact")
+
+
+func test_the_landing_recovers_from_any_approach() -> void:
+	# Straight up, up-left diagonal, and from the far side with a stick held sideways.
+	var approaches: Array = [
+		[Vector2(450, 340), [&"move_up"], &"move_right"],
+		[Vector2(450, 340), [&"move_up", &"move_left"], &"move_left"],
+		[Vector2(380, 330), [&"move_up", &"move_right"], &"move_down"],
+	]
+	for approach: Array in approaches:
+		GameState.reset()
+		GameState.set_flag(P.CART_FLAG, "pushed")
+		GameState.set_flag(P.CARGO_FLAG, HandTruck.Cargo.FRIDGE)
+		_go(P.LOU_LANDING, &"carry", &"stairs")
+		var level: PrologueScene = await _await_scene(P.LOU_LANDING)
+		assert_true(level != null, "landing loaded")
+		var walk: RefCounted = Walkthrough.new(tree)
+		await walk.call(&"settle")
+		await walk.call(&"place", approach[0], Vector2.UP)
+		for action: StringName in approach[1]:
+			Input.action_press(action)
+		for i: int in 600:
+			await tree.physics_frame
+			if level.dialogue_box.is_open():
+				break
+		for action: StringName in approach[1]:
+			Input.action_release(action)
+		assert_true(GameState.is_flag_set(&"pro_landing_done"), "reached the landing via %s (at %s)" % [approach[1], level.player.global_position])
+		# Answer "Hold it." with a stick still held: nothing moves until it's let go.
+		Input.action_press(approach[2])
+		await walk.call(&"talk")
+		await physics_frames(30)
+		assert_true(not level.player.controls_enabled, "held still while the stick is held")
+		Input.action_release(approach[2])
+		await walk.call(&"settle")
+		# Back down a bit, then on up: no second "Hold it.", and the climb finishes.
+		await walk.call(&"hold", &"move_down", func() -> bool: return level.dialogue_box.is_open(), 20)
+		assert_true(not level.dialogue_box.is_open(), "no second Hold it.")
+		Input.action_press(&"move_left")
+		await walk.call(&"hold", &"move_up", func() -> bool: return GameState.is_flag_set(&"pro_fridge_done"), 600)
+		Input.action_release(&"move_left")
+		assert_true(GameState.is_flag_set(&"pro_fridge_done"), "the fridge got upstairs (at %s)" % level.player.global_position)
+		_check(walk)
+		await physics_frames(5)
+		if tree.current_scene != null:
+			tree.current_scene.free()
+			tree.current_scene = null
+		await physics_frames(2)
+
+
+func test_both_kitchens_share_one_camera() -> void:
+	_go(P.MALBA_HOUSE, &"evening", &"kitchen")
+	var evening: PrologueScene = await _await_scene(P.MALBA_HOUSE)
+	await physics_frames(10)
+	var then: Vector2 = evening.camera.get_screen_center_position()
+	var hook: Vector2 = (evening.get_node(^"%KeyHook") as Node2D).global_position
+	tree.current_scene.free()
+	tree.current_scene = null
+	_go(P.MALBA_HOUSE, &"2002", &"back_step")
+	var later: PrologueScene = await _await_scene(P.MALBA_HOUSE)
+	await physics_frames(10)
+	assert_vec_almost_eq(later.camera.get_screen_center_position(), then, 0.5, "same framing")
+	assert_vec_almost_eq((later.get_node(^"%KeyHook") as Node2D).global_position, hook, 0.01, "same hook")
+	assert_true(not later.teen_cast, "adults in 2002")
+
+
+func test_1990_has_no_money_shops_combat_or_items() -> void:
+	for path: String in SCENES:
+		var scene: Node = (load(path) as PackedScene).instantiate()
+		for node: Node in scene.find_children("*", "", true, false):
+			assert_true(not (node is EncounterTrigger or node is ShopMenu or node is ItemMenu or node is Door),
+					"%s has %s" % [path, node.name])
+		scene.free()
+
+
+func _await_scene(path: String) -> Node:
+	for i: int in 120:
+		if tree.current_scene != null and tree.current_scene.scene_file_path == path and tree.current_scene.is_node_ready():
+			await physics_frames(2)
+			return tree.current_scene
+		await tree.process_frame
+	fail("never reached %s" % path)
+	return null

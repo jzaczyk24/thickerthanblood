@@ -31,6 +31,10 @@ var controls_enabled: bool:
 		else:
 			_locks[&"manual"] = true
 
+## Set by story scenes while they move the player themselves, so the walk
+## cycle plays during a staged move.
+var scripted_moving: bool = false
+
 var _locks: Dictionary[StringName, bool] = {}
 
 @onready var _sprite: DirectionalSprite = %Sprite
@@ -49,7 +53,7 @@ func _physics_process(_delta: float) -> void:
 		facing = direction
 	move_and_slide()
 	# Walking into a wall still animates the walk, as in classic JRPGs.
-	_sprite.show_state(get_facing_index(), direction != Vector2.ZERO)
+	_sprite.show_state(get_facing_index(), direction != Vector2.ZERO or scripted_moving)
 	if controls_enabled and Input.is_action_just_pressed(&"interact"):
 		try_interact()
 
