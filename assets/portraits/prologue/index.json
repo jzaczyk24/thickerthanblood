@@ -1,0 +1,230 @@
+{
+  "sergio_1990_neutral": {
+    "sheet": "saturday",
+    "frame": 0,
+    "columns": 4,
+    "facing": "right"
+  },
+  "sergio_1990_smirk": {
+    "sheet": "saturday",
+    "frame": 1,
+    "columns": 4,
+    "facing": "right"
+  },
+  "sergio_1990_laugh": {
+    "sheet": "saturday",
+    "frame": 2,
+    "columns": 4,
+    "facing": "right"
+  },
+  "sergio_1990_stunned": {
+    "sheet": "saturday",
+    "frame": 3,
+    "columns": 4,
+    "facing": "right"
+  },
+  "alex_1990_neutral": {
+    "sheet": "saturday",
+    "frame": 4,
+    "columns": 4,
+    "facing": "left"
+  },
+  "alex_1990_smirk": {
+    "sheet": "saturday",
+    "frame": 5,
+    "columns": 4,
+    "facing": "left"
+  },
+  "alex_1990_laugh": {
+    "sheet": "saturday",
+    "frame": 6,
+    "columns": 4,
+    "facing": "left"
+  },
+  "alex_1990_worried": {
+    "sheet": "saturday",
+    "frame": 7,
+    "columns": 4,
+    "facing": "left"
+  },
+  "sergio_1990_focus": {
+    "sheet": "after",
+    "frame": 0,
+    "columns": 4,
+    "facing": "right"
+  },
+  "sergio_1990_question": {
+    "sheet": "after",
+    "frame": 1,
+    "columns": 4,
+    "facing": "right"
+  },
+  "sergio_1990_downcast": {
+    "sheet": "after",
+    "frame": 2,
+    "columns": 4,
+    "facing": "right"
+  },
+  "sergio_1990_numb": {
+    "sheet": "after",
+    "frame": 3,
+    "columns": 4,
+    "facing": "right"
+  },
+  "alex_1990_exasperated": {
+    "sheet": "after",
+    "frame": 4,
+    "columns": 4,
+    "facing": "left"
+  },
+  "alex_1990_pleading": {
+    "sheet": "after",
+    "frame": 5,
+    "columns": 4,
+    "facing": "left"
+  },
+  "alex_1990_downcast": {
+    "sheet": "after",
+    "frame": 6,
+    "columns": 4,
+    "facing": "left"
+  },
+  "alex_1990_reassure": {
+    "sheet": "after",
+    "frame": 7,
+    "columns": 4,
+    "facing": "left"
+  },
+  "ettore_1990_neutral": {
+    "sheet": "ettore",
+    "frame": 0,
+    "columns": 4,
+    "facing": "right"
+  },
+  "ettore_1990_tease": {
+    "sheet": "ettore",
+    "frame": 1,
+    "columns": 4,
+    "facing": "right"
+  },
+  "ettore_1990_news": {
+    "sheet": "ettore",
+    "frame": 2,
+    "columns": 4,
+    "facing": "right"
+  },
+  "ettore_1990_sorrow": {
+    "sheet": "ettore",
+    "frame": 3,
+    "columns": 4,
+    "facing": "right"
+  },
+  "ettore_2002_neutral": {
+    "sheet": "ettore",
+    "frame": 4,
+    "columns": 4,
+    "facing": "left"
+  },
+  "ettore_2002_wry": {
+    "sheet": "ettore",
+    "frame": 5,
+    "columns": 4,
+    "facing": "left"
+  },
+  "ettore_2002_serious": {
+    "sheet": "ettore",
+    "frame": 6,
+    "columns": 4,
+    "facing": "left"
+  },
+  "ettore_2002_warm": {
+    "sheet": "ettore",
+    "frame": 7,
+    "columns": 4,
+    "facing": "left"
+  },
+  "mom_1990_neutral": {
+    "sheet": "morales",
+    "frame": 0,
+    "columns": 4,
+    "facing": "right"
+  },
+  "mom_1990_tease": {
+    "sheet": "morales",
+    "frame": 1,
+    "columns": 4,
+    "facing": "right"
+  },
+  "mom_1990_laugh": {
+    "sheet": "morales",
+    "frame": 2,
+    "columns": 4,
+    "facing": "right"
+  },
+  "mom_1990_dinner": {
+    "sheet": "morales",
+    "frame": 3,
+    "columns": 4,
+    "facing": "right"
+  },
+  "dad_1990_neutral": {
+    "sheet": "morales",
+    "frame": 4,
+    "columns": 4,
+    "facing": "left"
+  },
+  "dad_1990_tease": {
+    "sheet": "morales",
+    "frame": 5,
+    "columns": 4,
+    "facing": "left"
+  },
+  "dad_1990_laugh": {
+    "sheet": "morales",
+    "frame": 6,
+    "columns": 4,
+    "facing": "left"
+  },
+  "dad_1990_dinner": {
+    "sheet": "morales",
+    "frame": 7,
+    "columns": 4,
+    "facing": "left"
+  },
+  "lou_1990_hopeful": {
+    "sheet": "neighbors",
+    "frame": 0,
+    "columns": 3,
+    "facing": "left"
+  },
+  "baker_1990_deadpan": {
+    "sheet": "neighbors",
+    "frame": 1,
+    "columns": 3,
+    "facing": "left"
+  },
+  "seller_1990_neutral": {
+    "sheet": "neighbors",
+    "frame": 2,
+    "columns": 3,
+    "facing": "left"
+  },
+  "lou_1990_sheepish": {
+    "sheet": "neighbors",
+    "frame": 3,
+    "columns": 3,
+    "facing": "left"
+  },
+  "baker_1990_amused": {
+    "sheet": "neighbors",
+    "frame": 4,
+    "columns": 3,
+    "facing": "left"
+  },
+  "seller_1990_question": {
+    "sheet": "neighbors",
+    "frame": 5,
+    "columns": 3,
+    "facing": "left"
+  }
+}
