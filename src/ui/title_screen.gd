@@ -34,6 +34,9 @@ func _ready() -> void:
 		box.add_child(row)
 	_select(0)
 	_guard.arm(&"interact")
+	# Temporary title theme (MusicConfig.title_cue). New Game keeps it playing
+	# and brings it up to full volume when the street asks for the same cue.
+	MusicManager.play_title()
 
 
 func _physics_process(_delta: float) -> void:

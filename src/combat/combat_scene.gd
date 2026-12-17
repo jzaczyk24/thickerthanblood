@@ -68,6 +68,7 @@ func _ready() -> void:
 		# Started from the map: go back there (or to game over) afterwards.
 		setup(GameState.encounter.enemies, GameState.player, GameState.inventory)
 		finished.connect(_leave)
+		MusicManager.enter_battle(GameState.encounter.music_cue)
 	elif _enemy_data.is_empty():
 		setup([DEFAULT_ENEMY] as Array[CharacterData], GameState.player, GameState.inventory)
 	var states: Array[CharacterState] = []
@@ -132,7 +133,12 @@ func confirm() -> void:
 
 
 func _leave(outcome: Battle.Outcome) -> void:
-	var next: String = GameState.finish_encounter(outcome == Battle.Outcome.VICTORY)
+	var won: bool = outcome == Battle.Outcome.VICTORY
+	var restore: bool = GameState.encounter == null or GameState.encounter.restore_music_after
+	# Before the scene changes, so a loss goes straight to the Game Over cue
+	# and exploration music is never heard in between.
+	MusicManager.end_battle(won, restore)
+	var next: String = GameState.finish_encounter(won)
 	get_tree().change_scene_to_file.call_deferred(next)
 
 

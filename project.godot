@@ -18,6 +18,7 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 [autoload]
 
 GameState="*res://src/core/game_state.gd"
+MusicManager="*res://src/audio/music_manager.gd"
 
 [debug]
 
@@ -431,6 +432,27 @@ menu_open={
 "button_index": 6,
 "pressure": 0.0,
 "pressed": false,
+"script": null
+)])
+}
+debug_toggle_music={
+"deadzone": 0.5,
+"events": Array[InputEvent]([Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 16,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194335,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
 "script": null
 )])
 }

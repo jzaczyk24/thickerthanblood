@@ -2,7 +2,15 @@ class_name Level
 extends Node2D
 ## Root script for playable levels. On load, if [code]GameState[/code] says
 ## the player arrived here through a door, moves the player to that
-## [SpawnPoint] and snaps the camera to them.
+## [SpawnPoint] and snaps the camera to them. Asks the [code]MusicManager[/code]
+## for the level's music, which carries on (never restarts) if it's already
+## playing, as it does through doors between a street and its shops.
+
+## The area's music: a key from assets/music/cues.json such as
+## [code]&"150th_street"[/code]. Empty keeps whatever is playing, which is what
+## interiors want. Give an interior a cue of its own to override the street's;
+## the street picks up where it left off on the way back out. See docs/MUSIC.md.
+@export var music_cue: StringName = &""
 
 @onready var player: Player = %Player
 @onready var camera: GameCamera = %GameCamera
@@ -28,6 +36,7 @@ func _ready() -> void:
 			push_warning("%s has no spawn point %s" % [scene_file_path, GameState.spawn])
 	elif not scene_file_path.is_empty():
 		GameState.set_location(scene_file_path, &"")
+	MusicManager.play_area(music_cue)
 
 
 func find_spawn(id: StringName) -> SpawnPoint:

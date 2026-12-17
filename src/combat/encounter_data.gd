@@ -12,6 +12,15 @@ extends Resource
 ## The trigger only appears once this story flag is set; empty for always.
 @export var requires_flag: StringName = &""
 
+@export_group("Music")
+## What plays during the fight: a key from assets/music/cues.json. Empty for
+## the regular battle cue (MusicConfig.battle_cue); bosses name theirs,
+## such as [code]&"you_got_a_problem"[/code].
+@export var music_cue: StringName = &""
+## After a win, bring back the exploration music from where it was. Off for
+## fights that end in silence, such as the final battle.
+@export var restore_music_after: bool = true
+
 
 ## Story flag set when it's won, so it isn't fought or paid twice.
 func get_won_flag() -> StringName:
