@@ -1,0 +1,337 @@
+# Thicker Than Blood
+
+**Story bible · Draft 0.8 · James Zaczyk**  
+Queens, New York · 2002 · Full story spoilers
+
+> “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
+>
+> James Zaczyk, story notes
+
+## The story so far
+
+At about sixteen, a Latino kid from Whitestone loses both parents because they sat one table over from the intended target of a restaurant hit. He wasn’t at the restaurant that night. His best friend’s father, a Mafia Don, takes him in. Over the next few years the best friends become brothers. By the time somebody makes a play for the Long Island City waterfront, the kid has grown into the man the Don sends when he needs somebody who can talk a room down and handle himself if he can’t.
+
+Halfway through the game, the same Russian crew that killed his parents kills the Don.
+
+For the man on the other side of the waterfront deal, it’s business. He holds on to that distinction almost to the end. The last fight takes place at Gantry Plaza State Park, on the very waterfront they’ve been fighting over.
+
+## Established direction
+
+- **The game opens in the past.** Play as the protagonist at about sixteen in the time leading up to his parents’ murders. His best friend’s father takes him in informally. The main story picks up in 2002.
+- **The brothers are both in their late twenties in 2002.** Exact ages and birth order are open.
+- **The adviser is a Latino New Yorker from Whitestone.** His family’s country of origin stays deliberately ambiguous.
+- **He wasn’t there.** He remembers his parents. Anything he knows about what happened inside the restaurant came from someone else.
+- **The first loss was incidental.** His parents were bystanders. A reveal that either parent was secretly the target would undo the premise.
+- **The friendship came first.** The two were best friends before the Don took him in.
+- **He makes the case for joining the business himself.** “I can move in spaces nobody else in the family can.” The Don accepts his argument and lets him in. He’s unhappy about it. The timing of that conversation is open.
+- **The brothers have distinct silhouettes in 2002.** The Don’s son wears a suit. The adviser is most comfortable in cargo pants, a hoodie and Nike Air Force 1s. Those are his own clothes, the same things he’d wear on a day off.
+- **The lead is an adviser who can fight.** He can speak for the family. His formal title and when he gets it are open.
+- **The Don dies at the midpoint.** The same organization is responsible for both losses. Whether the same individual ordered both events is open.
+- **Queens in 2002 is the point of view.** New York still has its soul. It’s trying to figure out what that soul is. The Twin Towers are gone. One World Trade Center has yet to rise.
+- **The game is a 16-bit-style crime JRPG.** Three-quarter overhead exploration, turn-based fights with timed inputs, and food and drink that restore health. Restaurants, bodegas and carts all matter. Clothing bonuses and equipment remain open.
+
+The adviser is Sergio Morales. His brother is Allesandro “Alex” DiStefano. Their father is Ettore DiStefano. The playable boundaries in “Queens on foot” are established. Scene ideas and traversal times remain pitches.
+
+## The brothers
+
+### The adviser · Player character
+
+He’s good at figuring out what somebody can afford to give up. He can get a guy to take half of what he came for and walk out convinced he won. His blind spot is that he’s spent years doing the same math on his own place in the family.
+
+He keeps making himself useful to a man who already considers him a son. When the Don dies, he loses the one person who could have told him to knock it off and made him believe it.
+
+**Voice.** Precise when he’s working. Funny when he’s cornered. When he’s really hurt, he starts taking care of logistics. At the funeral home he knows how many cars they need and has no idea where he’s supposed to sit.
+
+### The first favor · Scene pitch from the missing years
+
+A man the Don’s been trying to reach for a week called the house this morning and asked for the kid. They used to work Saturdays together. The man knows exactly whose house he called. He also knows which of the people living there once covered six Saturdays in a row so he could spend them with his daughter.
+
+**ADVISER**  
+I can move in spaces nobody else in the family can.
+
+**DON**  
+What’d he want?
+
+**ADVISER**  
+Somebody to sit down with him. Hear his side of it.
+
+**DON**  
+And if you hear it and you think he’s right?
+
+**ADVISER**  
+Then you’re gonna hear his side of it, too.
+
+The Don takes a minute.
+
+**DON**  
+All right. Go see him.
+
+**ADVISER**  
+What’s the matter?
+
+**DON**  
+I liked that you had people who’d call here for you.
+
+**ADVISER**  
+They still do.
+
+**DON**  
+Yeah. Today they do.
+
+The Don sees the price of saying yes. Every time the kid walks into an old friend’s place from here on out, that friend has to wonder who sent him. Give the player the first hint of it in 2002. A guy who used to wave him straight through to the back looks up and asks, “You here for lunch or you here for work?”
+
+### His brother · The Don’s biological son
+
+He’s the only person in the organization who remembers what his brother was like when both his parents were alive. Give him a memory the player can’t get from a photograph. He knows which parent cheated at cards.
+
+**Proposed succession.** He takes his father’s chair. His first priority is keeping everyone who worked for the old man alive through the week. That may require sitting down with the people who killed him. He needs his brother to tell him whether the deal is any good. He’s terrified his brother will say yes and then go settle things alone.
+
+**Voice.** He asks blunt questions in private. In public he’s started borrowing his father’s expressions. His brother notices the first time he gets one wrong.
+
+### The Don · Their father
+
+Give him a pleasure, a petty grievance and a standing commitment to each son before the midpoint. Let him be wrong about something small for three chapters. The player should know precisely what kind of pain in the ass they’re going to miss.
+
+His most consequential mistake might be assuming the boys know what he meant when he called them both his sons. He never had to explain what that meant for the business. They do.
+
+### The parents · Two lives before the restaurant
+
+Give each a separate relationship with the boy and a plan for the week after the hit. Let the brothers disagree over an ordinary memory. One remembers his mother as a terrible driver. The other remembers she was the only adult who’d drive them anywhere.
+
+Save one memory for late in the game that has nothing to do with how they died.
+
+### The man across the table · Principal antagonist
+
+He can describe exactly what the waterfront will be worth in ten years. He genuinely thinks a settlement can end the dispute because that’s what settlements have always done for him. Give him at least one agreement he honors even when it costs him money. The player should understand why the brother would take his word.
+
+His connection to the old hit needs a decision. The cruelest version is that he remembers the intended target perfectly. He has to be told there was another table.
+
+## The party in combat
+
+| Character | Role | How they play |
+| --- | --- | --- |
+| The adviser | Fully customizable protagonist | The player builds him to fill any role and can mix skills across roles. |
+| The Don’s son | Summoner | **Call for Backup** lets him pick a contact who comes through for the crew. |
+| The hustler | Glass cannon | Exceptional speed and heavy damage. Low HP and vitality make getting caught expensive. |
+| The EMT | Medic | Restores HP and gives allies temporary status buffs. |
+
+### Can the adviser learn everything?
+
+**Open proposal.** Finish every side story and he can do everything. Let the player earn it one relationship at a time. The EMT teaches him to patch somebody up. The hustler teaches him how to get the jump on somebody. Eventually people who used to ask for his brother will take his call directly.
+
+**Balance idea to test.** Give him the whole list and one turn to spend. If the hustler’s about to go down, the adviser can patch him up or finish the fight. Bring the EMT and he can count on somebody else to keep the hustler standing while he takes his shot.
+
+### Who picks up?
+
+**Scene pitch.** Early on, the son opens every call with “It’s me. My father needs a favor.” After the funeral, give the player the same list of names. The first time he calls, he gets as far as “It’s me.”
+
+“Yeah, kid. Where are you?”
+
+## What everyone wants in Long Island City
+
+**Proposed deal.** A group of small businesses leases a waterfront warehouse. The family controls the remaining years on the lease and has promised the tenants time to relocate. A developer will pay handsomely for early possession of the entire building. The rival crew has already promised it can deliver the building empty.
+
+The Don wants replacement space secured before anybody signs. His son sees enough money in the offer to move every business twice over. The adviser knows one tenant who can’t afford to close for even a week. All three can be right about the numbers.
+
+This gives the player a concrete job early on. Find out what it would take to move the tenants. After the murder, the player knows exactly whose livelihoods the brothers are bargaining with. Keep the property fictional and separate from the public park.
+
+## Story progression
+
+| Movement | What the player does | What changes at home |
+| --- | --- | --- |
+| Prologue · Whitestone and Malba | Spend time with both parents and your best friend before the murders. | The house you’ve been visiting for years becomes home. |
+| I · Whitestone and Malba | Settle a neighborhood dispute with your brother. Get home in time for dinner. | Establish who gets to interrupt the Don and get away with it. |
+| II · The offer | Visit the tenants, chase down relocation promises and bring the family a deal that might work. | The Don backs the adviser over his son. The son has a good reason to be pissed. |
+| III · Halfway | Lose the Don just as an agreement looks possible. Take the first call meant for him. | Both boys reach for the phone. Only one gets to answer as the boss. |
+| IV · The chair | Confirm the connection to the restaurant hit. Negotiate a truce for your brother while deciding what to tell him about the past. | The adviser starts withholding information. His brother recognizes it because they used to do it to their father together. |
+| V · Gantry Plaza | Return to the waterfront for the final confrontation. | Decide whether the brothers can still ask something of each other without making it an order. |
+
+**Timing to protect.** The Don’s death and the discovery of the old connection can land separately. Give the player time to grieve him before the first loss comes roaring back.
+
+## Queens on foot
+
+**Established map.** Seven playable areas. Keep the order of the streets and the turns people use to give directions. Shorten the walk between them where it helps. The brothers start out in northeastern Queens with a whole neighborhood looking out for them. At the western edge of the borough, they have to decide what all of it was worth.
+
+| Area | West to east | North to south | Target walk across |
+| --- | --- | --- | --- |
+| Malba | DiStefano estate only | Waterfront to front gate | 20 sec |
+| Whitestone | 149th St to Clintonville St | 12th Ave to Cross Island Pkwy | 60 to 90 sec |
+| Flushing | College Point Blvd to Union St | Northern Blvd to the Main St and Kissena Blvd junction | 2 to 3 min |
+| Jackson Heights | 74th St to 82nd St | 37th Ave to Roosevelt Ave | Open |
+| Astoria | 29th St to Steinway St | 30th Ave to Broadway | 2 min |
+| Jamaica | Van Wyck Expy to Merrick Blvd | Hillside Ave to Archer Ave | 2 to 3 min |
+| Long Island City | East River to 11th St | 11th St Basin to the LIE and Midtown Tunnel approach | 2 min |
+
+Walk times are first-pass playtest targets for uninterrupted travel on foot. Keep Gantry Plaza inside LIC. Brighton Beach, Brooklyn remains an optional trip only if someone there can tell a part of the old story nobody back home could know.
+
+### Malba · Family
+
+The only part of Malba we see is Ettore DiStefano’s house and grounds. Wrought iron at the gate, immaculate lawn, water behind the house. Piano and strings with barely any percussion. You can hear Sergio’s stereo from the other end of the hall. There’s a reason Ettore buys him such good headphones.
+
+Keep the kitchen accessible after the funeral. For the first time, the boys have to decide who sits where.
+
+### Whitestone · Home
+
+Classic boom bap. Clean sidewalks, detached houses, Italian storefronts and autumn leaves caught against the curb. Keep the grime out of Whitestone. On 150th Street the player should eventually know every shopkeeper. Every shopkeeper already knows Sergio and Alex.
+
+**Scene pitch.** Give the brothers two ways to get back to Malba after settling the dispute. Even if they take the shortcut, Ettore’s already heard about it. He wants to know why they didn’t stop for bread.
+
+### Flushing · Opportunity
+
+**One word. Kamurocho.**
+
+Flushing is the place you can spend an entire evening getting across. The direct walk takes three minutes. By the third visit you can give somebody directions from the train to the restaurant, and you’re still wondering what’s upstairs over the travel agency.
+
+Pack Main Street and Roosevelt Avenue with pedestrians, deliveries, multilingual signs stacked three floors high and grime worked into the pavement. Give the music the hard, gritty attack of “Kick in the Door.” Let the sound change halfway down a basement staircase so the player hears the room before seeing it.
+
+**Build one block deep first.** Try a shopping arcade with entrances on two streets. A narrow stair leads down to a restaurant. Upstairs, a pool hall overlooks the intersection. From its window you can see the sign you used to find the front door. On the first trip the arcade is a shortcut. On the second, a clerk waves you over. On the third, you’re coming here on purpose.
+
+**Reason to return.** The restaurant owner knew Sergio’s parents. He and the brothers have a standing argument over who gets to pick up the check. One night the player gets there early enough to pay. The owner puts the money back in the takeout bag.
+
+**Playtest.** Send someone back across a familiar block with no new objective marker. Where do they stop, and why?
+
+### Jackson Heights · A different way in
+
+Eight blocks along the avenues. Under the Roosevelt Avenue tracks, a passing train cuts a conversation in half. By 37th Avenue the same two people can talk quietly enough that Alex has to lean in. Leave the score open until we’ve walked the route with the scene.
+
+A tenant’s daughter has found a possible replacement space. She needs somebody to come see why her father won’t take it. Let Sergio do what he told Ettore he could do. He can get into rooms nobody else in the family can.
+
+**Scene pitch.** Alex brings the floor plan. The dimensions work. Sergio asks the father to walk him through a normal delivery. The father takes him around back and points up a flight of stairs. Now they have something useful to take back to the negotiating table.
+
+### Astoria · Friendship
+
+The social center of the game. Jazz rap in the vein of A Tribe Called Quest. Alex has friends here who knew him in high school. Give the player an evening to watch him be somebody’s idiot friend again.
+
+| Street | What draws the player there |
+| --- | --- |
+| 30th Avenue | Greek cafés, bakeries and sidewalk tables. The regulars can see who’s coming half a block away. |
+| 31st Street | Steel columns, deep shadows, pigeon shit and the rattle of the elevated train. Concentrate the grime and street encounters here. |
+| 31st Avenue | Warm brick, apartment stoops and small shops. Give Alex’s friends a place to hang around between stories. |
+| Broadway | Bars, diners, pool halls and late-night food. Let a game of pool turn into breakfast. |
+| Steinway Street | Sneakers, jewelry, electronics and records. Come for equipment and leave with a record you’ve been hunting for. |
+
+### Jamaica · Survival
+
+Compress the approach from the Van Wyck most aggressively. Save the space for the central shopping streets, buses pulling in, vendors working the curb and crowds spilling around them. Give the drums the blunt force of Dizzee Rascal’s “Fix Up, Look Sharp,” with room to experiment with drill rhythms in the score.
+
+**Scene pitch.** A vendor asks the brothers to watch his table for five minutes. His regulars know the prices. Alex doesn’t. By the time the guy gets back, one of the customers is running the table.
+
+### Long Island City · Power
+
+Pre-gentrification LIC. Let whole stretches go by without a pedestrian. Chain-link fences, scarred loading docks, trucks idling, a freight train somewhere behind the warehouses. At two in the morning there’s a light in one upstairs window. Industrial hip-hop with the anger of Immortal Technique.
+
+Teach the player the walk from the warehouse to the water in daylight. At the last turn the buildings fall away and the player can see exactly why everybody wants this land. Walk the same route again at the end.
+
+### Gantry Plaza · Reckoning
+
+Keep the camera low enough on the approach that the river and the Manhattan skyline arrive together. In 2002 the Twin Towers are gone and One World Trade Center has yet to rise. Give the player a moment to take that in. Neither brother needs to say it.
+
+Let the industrial beat give way to trip-hop in the vein of Massive Attack and Thievery Corporation. Save **His Father’s Son** for the moment the negotiation ends and the final fight begins.
+
+**Period direction.** Keep the camera with the people who live here. A radio gets turned down halfway through a news item. A guy gives directions using a business that closed two years ago. Somebody corrects him and then gives the exact same directions. Check period storefronts, transit, sightlines and the accessible 2002 park footprint before mapping scenes.
+
+**Food as continuity.** A bodega order restores the same health every time. The first time the brothers come in together, the guy behind the counter bags their sandwiches separately. He’s learned what happens when the wrong one gets hot peppers. Much later, come in alone and he’ll ask if the other one’s coming by.
+
+## Scenes to try
+
+### Playable prologue · Whitestone to Malba, 1990
+
+**Working dates.** Sixteen in 1990 puts him at twenty-eight at the same time of year in 2002. The exact year, the errand and the person who breaks the news are pitches.
+
+**Saturday afternoon.** You and your best friend need to get a secondhand stereo home before the guy selling it leaves for work. Your father said you could borrow the hand truck. Your mother reminds you that he lent it to somebody three weeks ago.
+
+Go find it. The guy who borrowed it has a refrigerator sitting on it and nobody to help him get it upstairs. Your friend looks at you. He knows exactly what you’re about to volunteer him for.
+
+Let the player learn the block this way. By the time the stereo’s hooked up at your friend’s house in Malba, you’ve met the neighbors, talked your way into a favor and spent most of the afternoon doing somebody else one. Your friend calls dibs on the first tape.
+
+**That evening.** Call home from the kitchen. Your parents are on their way out to dinner. Your father wants to know if you got the hand truck back.
+
+**SON**  
+Yeah.
+
+**FATHER**  
+Where is it?
+
+A beat. The player knows exactly where they left it.
+
+**SON**  
+I’ll bring it back tomorrow.
+
+**FATHER**  
+All right. Have a good time.
+
+Stay with the boys. Let the player try the stereo, pick a tape, turn it up. Keep the restaurant offscreen. Later the Don comes upstairs and asks his son to turn it down. His son does. The Don sits on the edge of the bed and tells them what happened.
+
+**The first morning.** The kid’s already got his jacket on when the Don comes downstairs. He wants to go home for clothes. The Don gets his keys.
+
+**DON**  
+You want me to come up with you or wait in the car?
+
+Give the player that choice. Either way, the Don drives him home and brings him back. At sixteen he can pack his own bag. He still needs somebody to drive him.
+
+**Twelve years later.** First playable moment in 2002. Walk into the same kitchen through the back door, hang your keys on the hook and pick up the plates.
+
+**First look at the brothers.** On the way through the kitchen, pass your brother in the hall mirror. He’s straightening his tie. You stop beside him, lift one foot and wipe a mark off the toe of your Air Force 1 with your thumb. He’s still working on the tie when you finish.
+
+**Optional banter · Hall mirror.** Check the time while your brother’s still fussing with his tie. He catches sight of your watch in the mirror.
+
+**BROTHER**  
+You know you can buy a watch that isn't a toy right?
+
+**ADVISER**  
+Yeah but I can use this when I can't bring brass knuckles
+
+He keeps straightening his tie. You catch him trying not to smile.
+
+For the overhead sprites, give the suit a clean shoulder line and a narrow strip of shirt down the front. Give the adviser a bunched hood, wide cargo pockets and bright white sneakers. Put them side by side and check that you can tell them apart from behind.
+
+### Chapter one · The good plates, Malba
+
+Start in control of the adviser, carrying a stack of plates across the Don’s kitchen. The brother is on the phone in the next room, promising somebody his father will take care of it. The Don is at the sink.
+
+**DON**  
+What’s he volunteering me for now?
+
+**ADVISER**  
+You want the version he’s gonna tell you or you want me to go find out?
+
+**DON**  
+Put those down first. Your mother’ll kill me.
+
+The adviser puts the plates down. In the next room his brother is still talking. The player can go listen or stay and help dry.
+
+If the player stays, the Don hands him another plate. Let them work in comfortable silence. The player remembers the last time they used the phone in this kitchen. Let “your mother” pass without comment.
+
+*Continuity choice.* This version introduces a living maternal figure in the Don’s household. Decide who she is and what the adviser calls her before keeping the line.
+
+### Finale · Gantry Plaza State Park
+
+The antagonist comes prepared to settle. He’s gone back through his records. He can finally name the intended target and walk the adviser through the seating chart. He thinks this will help.
+
+**ANTAGONIST**  
+Your father had nothing to do with it.
+
+**ADVISER**  
+I know.
+
+**ANTAGONIST**  
+Then you understand.
+
+**ADVISER**  
+What was he eating?
+
+**ANTAGONIST**  
+What?
+
+**ADVISER**  
+I wasn’t there. You got the guy’s name, you got where everybody was sitting. I figured maybe you had that, too.
+
+Give the man a moment to actually try. Stay on him long enough for the player to see him realize what kind of answer he brought.
+
+*Ending still open.* Let the fight resolve the waterfront conflict. Give the brothers the last scene. One possible ending brings them back to the kitchen, where the new Don starts washing and the adviser picks up a towel.
+
+## Decisions for the next pass
+
+1. **What does the brother do when he gets the chair?** My pick is to have him ask for peace. It gives the adviser a job he’s uniquely qualified to do and every personal reason to hate.
+2. **What does he bring back from his parents’ place?** Pick one ordinary thing the player can find in the Don’s house twelve years later.
+3. **Who raised them alongside the Don?** Decide who else lives in the house and what each boy calls them. Then write dinner.
