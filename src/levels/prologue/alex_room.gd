@@ -69,6 +69,7 @@ func _hold_this() -> void:
 	lock()
 	await _alex.walk_to(Vector2(84, 228), 60.0)
 	_alex.face(Direction8.NORTH)
+	pose(_alex, &"hold_wire", true)
 	_wire.set_interactive(false)
 	unlock()
 
@@ -110,6 +111,7 @@ func _turn_it_up() -> void:
 	lock()
 	await _alex.walk_to(Vector2(520, 300), 60.0)
 	_alex.face(Direction8.SOUTH)
+	pose(_alex, &"seated")
 	unlock()
 
 
@@ -129,6 +131,7 @@ func _sit_down() -> void:
 	GameState.set_flag(&"pro_sat_down")
 	lock()
 	await walk_player_to(Vector2(488, 304), 70.0, Vector2.DOWN)
+	pose(player, &"seated")
 	await wait(1.5)
 	await fade_out(1.4)
 	await wait(1.0)
@@ -157,10 +160,12 @@ func _sit_down() -> void:
 	await _ettore.walk_to(Vector2(440, 330), 50.0)
 	await _ettore.walk_to(Vector2(522, 264), 50.0)
 	_ettore.face(Direction8.SOUTH)
+	pose(_ettore, &"seated")
 	await wait(0.8)
 	await say(&"sit_by_me")
 	lock()
 	await walk_player_to(Vector2(552, 270), 50.0, Vector2.LEFT)
+	pose(player, &"seated")
 	await wait(0.6)
 	await say(&"news")
 	lock()

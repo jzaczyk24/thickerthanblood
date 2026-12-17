@@ -62,6 +62,9 @@ func _carry_board() -> void:
 	_board.set_interactive(false)
 	await walk_player_to(_board.global_position + Vector2(92, 8), 90.0, Vector2.LEFT)
 	_dad.face(Direction8.EAST)
+	# Each takes an end.
+	pose(player, &"carry", true, true)
+	pose(_dad, &"carry", false, true)
 	# Three steps back, together.
 	for step: int in 3:
 		var tween: Tween = create_tween().set_parallel()
@@ -79,6 +82,8 @@ func _carry_board() -> void:
 	var drop: Tween = create_tween()
 	drop.tween_property(_board, ^"global_position", Vector2(217, 304), 0.7)
 	await drop.finished
+	unpose(player)
+	unpose(_dad)
 	await _dad.walk_to(Vector2(120, 322), 60.0)
 	_dad.face(Direction8.EAST)
 	GameState.set_flag(&"pro_board_carried")

@@ -8,6 +8,12 @@ extends AnimatedSprite2D
 
 var _direction: int = Direction8.SOUTH
 var _moving: bool = false
+## A held pose (pose_<name> in the frames, drawn facing east) that replaces
+## idle and walk until cleared. Empty when none.
+var _pose: StringName = &""
+var _pose_west: bool = false
+var _pose_playing: bool = true
+var _pose_kept_walking: bool = false
 
 
 func _ready() -> void:
@@ -16,7 +22,11 @@ func _ready() -> void:
 
 ## Sets the facing (a Direction8 index) and whether the actor is walking.
 ## Switching direction mid-walk keeps the cycle's frame so steps don't restart.
+## A walk clears a held pose unless it was set to be kept while walking.
 func show_state(direction: int, moving: bool) -> void:
+	if moving and not _pose.is_empty() and not _pose_kept_walking:
+		_pose = &""
+		_direction = -1
 	if direction == _direction and moving == _moving and is_playing():
 		return
 	_direction = direction
@@ -24,11 +34,52 @@ func show_state(direction: int, moving: bool) -> void:
 	_apply()
 
 
+## Holds [param pose] (an animation named pose_<pose>) instead of idle and
+## walk, mirrored when [param west]. [param playing] false holds its first
+## frame. The next walk clears it unless [param kept_walking]. Returns false,
+## changing nothing, if the frames have no such pose.
+func set_pose(pose: StringName, west: bool = false, playing: bool = true, kept_walking: bool = false) -> bool:
+	var next := StringName("pose_" + pose)
+	if sprite_frames == null or not sprite_frames.has_animation(next):
+		return false
+	_pose_kept_walking = kept_walking
+	if next == _pose and west == _pose_west and playing == _pose_playing:
+		return true
+	_pose = next
+	_pose_west = west
+	_pose_playing = playing
+	_apply()
+	return true
+
+
+## Back to idle and walk.
+func clear_pose() -> void:
+	if _pose.is_empty():
+		return
+	_pose = &""
+	_apply()
+
+
+func get_pose() -> StringName:
+	return StringName(String(_pose).trim_prefix("pose_"))
+
+
 static func animation_name(direction: int, moving: bool) -> StringName:
 	return StringName(("walk_" if moving else "idle_") + Direction8.name_of(direction).to_lower())
 
 
 func _apply() -> void:
+	if not _pose.is_empty() and sprite_frames != null and sprite_frames.has_animation(_pose):
+		flip_h = _pose_west
+		if animation != _pose:
+			play(_pose)
+		if _pose_playing:
+			play(_pose)
+		else:
+			pause()
+			frame = 0
+		return
+	flip_h = false
 	var next: StringName = animation_name(_direction, _moving)
 	if sprite_frames == null or not sprite_frames.has_animation(next):
 		push_warning("%s: missing animation %s" % [name, next])

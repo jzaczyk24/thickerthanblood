@@ -12,7 +12,7 @@ favor is added anywhere.
 | Beat | Scene | Director |
 |---|---|---|
 | 1 The garage | `morales_house.tscn` (Morales kitchen, garage through the door) | `morales_house.gd` |
-| 2 One flight | `street_1990.tscn` (blockout), `lou_landing.tscn` | `street_1990.gd`, `lou_landing.gd` |
+| 2 One flight | `street_1990.tscn` (James's street over an invisible blockout), `lou_landing.tscn` | `street_1990.gd`, `lou_landing.gd` |
 | 3 Three fifty-eight | `street_1990.tscn`, `bakery.tscn` | `street_1990.gd`, `bakery.gd` |
 | 4 The kitchen phone | `malba_house.tscn` (stage `evening`) | `malba_house.gd` |
 | 5 Left channel | `alex_room.tscn` | `alex_room.gd` |
@@ -23,6 +23,15 @@ favor is added anywhere.
   `godot --headless --path . --import` and
   `godot --headless --path . -s res://tools/build_prologue.gd`. Coordinates
   follow `assets/environment/prologue/README.md`.
+- James's Before Eleven pack (`assets/environment/prologue/before_eleven/`,
+  README there) is not loaded directly. `tools/bake_before_eleven.gd` renders
+  the street layers and object cutouts once at their destination size into
+  `assets/environment/prologue/derived/`, and writes one SpriteFrames per
+  cast sheet into `assets/characters/prologue/` (idle/walk in eight
+  directions, plus `pose_push`, `pose_carry`, `pose_seated`,
+  `pose_reach_high`, `pose_hold_wire`, `pose_cradle`, `pose_reach_back`).
+  After new art: run it, `--import`, run it with `-- --frames`, then
+  `build_prologue.gd`. Never edit the derived files.
 - Every director extends `PrologueScene` (`src/levels/prologue/prologue_scene.gd`).
 - Story state is `pro_*` flags; `GameState.reset()` (New Game) clears all of
   them. `pro_stage` says which beat a reused room plays. The hand truck's
@@ -49,15 +58,31 @@ favor is added anywhere.
 
 ## Temporary staging (my choices, for James to review)
 
-- **Stand-in sprites.** Teen Sergio and Alex, Dad, Mom, Ettore, Lou, the
-  baker and the seller are the placeholder walker recoloured
-  (`tools/make_prologue_cast.gd`), 32x48. Adult Alex in 2002 uses his real
-  48x64 frames. No adult portraits or the suit in 1990.
-- **Props are labelled blocks** (board, shoes, keys, phone, tapes, bag,
-  plates, towel, laundry, hand truck states). Carried things show as a
-  small label over Sergio's head.
-- **1990 street** has no art: a labelled blockout (Lou's stoop, the seller's
-  stoop with the stereo and a "3:58" clock, the bakery front, Ettore's car).
+- **Cast** is James's Before Eleven sheets, 48x64. Teen Sergio and Alex in
+  1990, adult Sergio and Alex in 2002; Ettore switches to his 2002 sheet in
+  the 2002 kitchen.
+- **Action poses** are held, east-facing and mirrored for west
+  (`PrologueScene.pose()` / `unpose()`): Sergio leans into the handles
+  whenever the hand truck is side on (stride animates while moving, holds
+  when still; north/south pushes keep the walk); Sergio and Dad carry the
+  board; Alex holds the wire (mirrored toward the crate) and sits on the
+  bed; Sergio and Ettore sit on the bed; Ettore reaches for the top shelf
+  then holds the bag open; Ettore and the baker carry the hand truck out.
+  `cradle` and `reach_back` aren't used yet: the moments they would suit
+  (laundry onto Alex's lap while seated, the drawer) happen sitting or in a
+  single beat, so I left them for James to place.
+- **Props** with art in the pack draw it (board, chairs, keys, groceries,
+  plates, towel, laundry, bag, stereo, sedan, clock, the hand truck's
+  twelve turns) and drop their labels; collision and reach are unchanged.
+  Labels stay where there is no art yet (top drawer, Ettore behind the
+  wheel through Sergio's window, closet and drawer hints). Carried bag and
+  plates show their cutout over Sergio's head; socks are still a label.
+- **1990 street** is one painted 1600x480 strip. Lou now starts beside the
+  refrigerator (442, 246) so it doesn't cover him while he speaks. The 3:58
+  clock shows only from the seller's beat on (after the fridge is up). The
+  cart left in the bakery shows small and dimmed through the west window.
+  "Speakers in the back seat" has no art, so the sedan looks the same
+  before and after loading.
 - **Backgrounds** are James's 1182x665 halves scaled to 640x360 with linear
   filtering, so they read softer than the pixel-art street.
 - **Lou's landing**: the "Hold it." trigger covers the whole landing in
@@ -82,33 +107,16 @@ favor is added anywhere.
 
 ## Missing art
 
-Sizes are native pixels at 640x360. Characters anchor bottom centre (feet),
-offset (0, -32) as in ADR 0004.
+James's Before Eleven pack (commit 25eff7d) covered the cast, the 1990
+street and most props. Still missing, all outside that pack by its README:
 
-| What | Size | Facings | Animations / states | Notes |
-|---|---|---|---|---|
-| Sergio, 16 (1990) | 48x64 | 8 | idle, walk; push hand truck; carry (bag, board end, plates); sit on bed edge; reach up (shelf, drawer) | Same frame names as `assets/characters/sergio` |
-| Alex, 16 (1990) | 48x64 | 8 | idle, walk; walk backward carrying; hold wire; sit on bed; carry laundry; open drawer | |
-| Dad (1990) | 48x64 | 8 | idle, walk; carry board end; phone at dinner (offscreen voice ok) | |
-| Mom (1990) | 48x64 | S, SW, W | idle, phone (offscreen voice ok) | |
-| Ettore (1990) | 48x64 | 8 | idle, walk; seated on bed left edge; carry bag; lift cart with baker; take keys from hook | |
-| Ettore (2002) | 48x64 | 8 | idle, walk; at sink with towel; hold plates | |
-| Lou | 48x64 | S, E, W | idle, walk | |
-| Baker | 48x64 | S, W | idle at register; walk; lift cart | |
-| Stereo seller | 48x64 | S | idle on stoop | |
-| Hand truck | 32x48 | 4 (N/E/S/W) | empty, with refrigerator, with stereo | Anchor at the wheels |
-| Board | 150x12 | side | on floor, on chairs | |
-| Shoes, keys + hook, wall phone + receiver, cord | small | front | keys on hook / gone; receiver up / down | Phone and hook share (145, 220) |
-| Tapes | 12x8 | front | crate of tapes, "ALEX / SIDE A", "DO NOT TAPE OVER / SIDE B", the good tape | |
-| Speakers / stereo | 36x22 | front | on stoop, on cart, in back seat | |
-| Duffel bag | 36x18 | front | on floor, carried | Plus empty shelf patch in Sergio's room |
-| Empty desk patch | match tape area | front | | Sergio's room, when the tape is taken |
-| Laundry bundle | 20x10 | front | on bed, in Alex's lap | |
-| Plates, towel | 24x8 | front | stack, two dried | 2002 kitchen |
-| Empty top drawer | per README (449, 141) | front | | Alex's room, return home |
-| Ettore's car | ~140x40 | side | parked, with speakers in back | Street and through Sergio's window |
-| 1990 150th Street | tileset like the 2002 street | | | Lou's stoop, seller's stoop, bakery front, clock reading 3:58 |
-| Window dimming (evening) | 640x360 overlay | | | Currently a flat dark overlay |
-| Wear around the 2002 hooks | patch | | | Currently a flat overlay |
-| Sound effects | | | horn, door/phone click, receiver bump, dial tone, keys, cart rattle on stairs, zip, phone ring | |
-| Backgrounds at native 640x360 | 640x360 | | | Optional: the current 1182x665 halves are scaled down |
+| What | Notes |
+|---|---|
+| Speakers in the sedan's back seat | the car looks the same loaded and empty |
+| Bare-surface patches | empty top shelf (Sergio's closet), empty desk where the good tape was, empty top drawer (Alex's room); flat overlays or labels now |
+| Socks | carried as a label |
+| Lighting | evening window dimming, wear around the 2002 hooks; flat overlays now |
+| Dialogue-specific animation | Alex walking backward with the fridge, phone at dinner, keys off the hook |
+| Ettore behind the wheel | seen through Sergio's window; a label now |
+| Sound effects | horn, door/phone click, receiver bump, dial tone, keys, cart rattle on stairs, zip, phone ring; synthesized placeholders now |
+| Backgrounds at native 640x360 | optional: the 1182x665 halves are scaled down |

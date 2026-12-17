@@ -14,12 +14,22 @@ enum Cargo { EMPTY, FRIDGE, STEREO }
 const PUSH_DISTANCE: float = 22.0
 ## The player walks slower with the handles in their hands.
 const PUSH_SPEED: float = 110.0
+## James's Before Eleven turns: 48 x 80 cells, wheels at (24, 80). Columns
+## east, south, west, north; rows empty, refrigerator, stereo.
+const TURNS: Texture2D = preload("res://assets/environment/prologue/before_eleven/props/cart_turns.png")
+const CELL: Vector2 = Vector2(48, 80)
+enum View { EAST, SOUTH, WEST, NORTH }
 
 @export var cargo: Cargo = Cargo.EMPTY:
 	set(value):
 		cargo = value
-		queue_redraw()
-		_update_label()
+		_update_art()
+## Which way the cart is turned while it stands; pushing turns it with the
+## player.
+@export var view: View = View.SOUTH:
+	set(value):
+		view = value
+		_update_art()
 ## Off while the story doesn't want the player to take it.
 @export var grabbable: bool = true:
 	set(value):
@@ -31,7 +41,7 @@ var pusher: Player
 var _interactable: Interactable
 var _cart_shape: CollisionShape2D
 var _saved_speed: float = 0.0
-var _label: Label
+var _art: Sprite2D
 
 
 func _ready() -> void:
@@ -46,15 +56,15 @@ func _ready() -> void:
 	add_child(_interactable)
 	_set_interactable(grabbable)
 	_interactable.interacted.connect(_on_interacted)
-	_label = Label.new()
-	_label.add_theme_font_size_override(&"font_size", 8)
-	_label.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0.9))
-	_label.add_theme_constant_override(&"outline_size", 3)
-	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label.size = Vector2(96, 12)
-	_label.position = Vector2(-48, -64)
-	add_child(_label)
-	_update_label()
+	_art = Sprite2D.new()
+	_art.name = "Art"
+	var atlas := AtlasTexture.new()
+	atlas.atlas = TURNS
+	_art.texture = atlas
+	_art.centered = false
+	_art.position = Vector2(-CELL.x / 2.0, -CELL.y)
+	add_child(_art)
+	_update_art()
 
 
 func _physics_process(_delta: float) -> void:
@@ -62,6 +72,22 @@ func _physics_process(_delta: float) -> void:
 		return
 	global_position = pusher.global_position + pusher.facing * PUSH_DISTANCE
 	_cart_shape.position = Vector2(0, -8) + pusher.facing * PUSH_DISTANCE
+	view = view_for(pusher.facing)
+	# Side on, Sergio leans into the handles (James's push strides).
+	var sprite: DirectionalSprite = pusher.get_node_or_null(^"%Sprite") as DirectionalSprite
+	if sprite != null:
+		if view == View.EAST or view == View.WEST:
+			sprite.set_pose(&"push", view == View.WEST, pusher.velocity != Vector2.ZERO or pusher.scripted_moving, true)
+		else:
+			sprite.clear_pose()
+
+
+## The turn that shows the cart going [param direction]: side on unless it
+## points mostly up or down.
+static func view_for(direction: Vector2) -> View:
+	if absf(direction.x) >= absf(direction.y) - 0.01:
+		return View.WEST if direction.x < 0.0 else View.EAST
+	return View.NORTH if direction.y < 0.0 else View.SOUTH
 
 
 func is_pushed() -> bool:
@@ -93,6 +119,9 @@ func release(at: Vector2) -> void:
 		global_position = at
 		return
 	pusher.move_speed = _saved_speed
+	var sprite: DirectionalSprite = pusher.get_node_or_null(^"%Sprite") as DirectionalSprite
+	if sprite != null:
+		sprite.clear_pose()
 	_cart_shape.queue_free()
 	_cart_shape = null
 	pusher = null
@@ -107,26 +136,9 @@ func _on_interacted(by: Node2D) -> void:
 		grab(by as Player)
 
 
-func _update_label() -> void:
-	if _label != null:
-		_label.text = "HAND TRUCK" + ["", " + FRIDGE", " + STEREO"][cargo]
-
-
-func _draw() -> void:
-	# Two handles, a nose plate and wheels.
-	draw_rect(Rect2(-9, -30, 2, 28), Color(0.35, 0.35, 0.38))
-	draw_rect(Rect2(7, -30, 2, 28), Color(0.35, 0.35, 0.38))
-	draw_rect(Rect2(-10, -3, 20, 3), Color(0.25, 0.25, 0.28))
-	draw_circle(Vector2(-8, -1), 3, Color(0.1, 0.1, 0.1))
-	draw_circle(Vector2(8, -1), 3, Color(0.1, 0.1, 0.1))
-	match cargo:
-		Cargo.FRIDGE:
-			draw_rect(Rect2(-11, -50, 22, 47), Color(0.93, 0.93, 0.9))
-			draw_rect(Rect2(-11, -34, 22, 1), Color(0.6, 0.6, 0.6))
-		Cargo.STEREO:
-			draw_rect(Rect2(-10, -18, 20, 15), Color(0.2, 0.18, 0.16))
-			draw_rect(Rect2(-9, -30, 18, 12), Color(0.15, 0.15, 0.17))
-			draw_rect(Rect2(-7, -40, 14, 10), Color(0.25, 0.22, 0.2))
+func _update_art() -> void:
+	if _art != null:
+		(_art.texture as AtlasTexture).region = Rect2(Vector2(view, cargo) * CELL, CELL)
 
 
 ## Off also takes it off the interact layer, so a cart in Sergio's hands
