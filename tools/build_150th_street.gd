@@ -45,6 +45,12 @@ const PIZZERIA_ENCOUNTER: String = "res://data/encounters/pizzeria_street.tres"
 ## The street fight waits on the sidewalk south of Freddy's door, between it
 ## and 14th Avenue (task 17), offset from the spawn point outside the door.
 const ENCOUNTER_OFFSET: Vector2 = Vector2(0, 64)
+## Hand-placed art for Freddy's corner (first art pass). Authored separately
+## (seeded by tools/build_freddys_corner.gd) so re-running this builder never
+## overwrites it. Its building art covers Freddy's placeholder tiles, whose
+## drawing is turned off; their collision stays.
+const FREDDYS_CORNER: String = "res://src/levels/whitestone_150th_st/freddys_corner.tscn"
+const COVERED_LAYER_SCRIPT: String = "res://src/world/covered_tile_layer.gd"
 
 const PROPS: Dictionary[String, Array] = {
 	"bus_stop": [Vector2(8, 48), 8.0, Color(0.2, 0.45, 0.8)],
@@ -87,6 +93,11 @@ func _initialize() -> void:
 		if pizzeria.has_point(cell):
 			atlas.y = FOOD_PALETTE_ROW
 		solids.set_cell(cell, SOURCE, atlas)
+	solids.set_script(load(COVERED_LAYER_SCRIPT))
+	var covered: Array[Rect2i] = [pizzeria]
+	solids.set(&"covered_rects", covered)
+	var corner: Node2D = (load(FREDDYS_CORNER) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	_own(root, world, corner)
 
 	var block_scene: PackedScene = load("res://src/world/props/placeholder_block.tscn")
 	var counts: Dictionary[String, int] = {}
