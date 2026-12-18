@@ -1,9 +1,12 @@
 # Music
 
-The soundtrack (16 cues, composed and rendered by James) lives in `assets/music/`.
-`assets/music/cues.json` is the authoritative list: title, BPM, bars, loop flag and the
-OGG render for every cue. The game plays the OGG renders; the MIDI files and the
-listening MP3s sit in folders with a `.gdignore`, so Godot never imports or exports them.
+The game plays James's V3 soundtrack (17 cues, composed and rendered by James), in
+`assets/music/v3/`. `assets/music/v3/cues.json` is the authoritative list: title, BPM,
+bars, beats per bar, loop flag and the OGG render for every cue. The game plays the OGG
+renders; the MIDI files, the original breaks and the listening MP3s sit in folders with a
+`.gdignore`, so Godot never imports or exports them. The pre-V3 renders in
+`assets/music/OGG/` are kept but ignored the same way (and `assets/music/cues.json` is no
+longer read).
 Don't edit the renders, their `.import` files or the manifest to fix game behaviour.
 
 Playback goes through one autoload, `MusicManager` (`src/audio/music_manager.gd`). Game
@@ -25,17 +28,19 @@ case with underscores. The manager also accepts the cue number or the exact titl
 | 07 | `roosevelt_after_five` | Jackson Heights exploration |
 | 08 | `on_sight` | Regular combat (default battle cue) |
 | 09 | `you_got_a_problem` | Boss combat |
-| 10 | `across_the_river` | Gantry Plaza confrontation before the final battle; title screen (-7 dB) |
-| 11 | `thicker_than_blood_i_just_business` | Final boss, phase one |
+| 10 | `across_the_river` | Gantry Plaza confrontation before the final battle |
+| 11 | `thicker_than_blood_i_just_business` | Final boss, phase one (plays once, then II) |
 | 12 | `thicker_than_blood_ii_collateral_damage` | Final boss, phase two |
-| 13 | `thicker_than_blood_iii_his_fathers_son` | Final boss, phase three |
+| 13 | `thicker_than_blood_iii_his_fathers_son` | Final boss, phase three, in 3/4 (plays once, resolves) |
 | 14 | `shouldve_been_home_by_now` | Game Over (plays once, then silence) |
 | 15 | `continue` | Continue confirmation |
 | 16 | `return_to_title` | Return to Title confirmation |
+| 17 | `before_eleven` | Title screen (-7 dB) |
 
 Game-wide roles (title, regular battle, boss, Game Over, the two confirmations) and all
 fade times are in `data/music/music_config.tres` (`MusicConfig`). The title
-plays Across the River at -7 dB; to change it, set `title_cue` and `title_volume_db` there
+plays Before Eleven at -7 dB, and New Game fades it out over 1.5 s as the 1990 prologue
+opens; to change it, set `title_cue` and `title_volume_db` there
 (add a new composition to the manifest first). No code changes.
 
 ## Giving a new area music
@@ -77,8 +82,11 @@ MusicManager.set_music_volume(0.8) / MusicManager.set_muted(true)   # saved to u
 
 ### The final boss suite
 
-The three movements of *Thicker Than Blood* each loop on their own. Nothing moves the
-music on by time: the fight or the story asks for the next phase.
+Movement I plays once and leads straight into II when it ends; II loops until the fight or
+the story asks for III; III (in 3/4) plays once and resolves into silence. A transition
+queued during I replaces the automatic lead-in. The holds the score's notes describe for
+variable battle length (before the last four bars of I, before bar 25 of III) aren't in
+the renders, so they aren't implemented.
 
 ```gdscript
 # The encounter's music_cue starts movement I; then, when the story says so:
@@ -90,7 +98,7 @@ MusicManager.queue_transition(&"thicker_than_blood_iii_his_fathers_son")
 
 `queue_transition` switches on the next phrase boundary of the movement that's playing.
 Phrases are counted at the suite's slowest tempo (`suite_phrase_bars = 4` at 86 BPM), so
-the switch lands on a four-bar line in I and III and an eight-bar line in II (172 BPM,
+the switch lands on a four-bar line in I and III (four bars of 3/4 in III) and an eight-bar line in II (172 BPM,
 double time), as the score's notes ask. `Align.BAR`, `Align.BEAT` and `Align.NOW` are there
 for other uses. A later request replaces a queued one; asking for what's already playing
 cancels it.
@@ -98,14 +106,14 @@ cancels it.
 ## Auditioning (debug builds only)
 
 Press **F4** in any level to open the soundtrack panel (F3's debug overlay hosts it).
-It lists all 16 cues, has play, pause, resume and stop, shows the current cue, position,
+It lists all 17 cues, has play, pause, resume and stop, shows the current cue, position,
 bar and beat, BPM and loop status, the saved volume and mute, and rehearses exploration to
 combat, victory, defeat, the Continue and Return to Title cues and the three final boss
 movements with phrase-aligned changes. Release exports never create it.
 
 ## Tests
 
-`tests/unit/test_music.gd` covers the manifest, all 16 resources, the playback rules and
+`tests/unit/test_music.gd` covers the manifest, all 17 resources, the playback rules and
 the game wiring. `tests/smoke/music_smoke.gd` plays through the slice with audio on and
 records the mixed output:
 

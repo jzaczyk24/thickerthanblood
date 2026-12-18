@@ -1,5 +1,5 @@
 extends TestCase
-## Music: the manifest and all 16 cues, the MusicManager's playback rules
+## Music: the V3 manifest and all 17 cues, the MusicManager's playback rules
 ## (duplicates, crossfades and their interruption, overrides, one-shots,
 ## aligned final boss phases, settings) and the audition panel.
 ##
@@ -10,8 +10,11 @@ extends TestCase
 const STREET: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
 const SETTINGS: String = "user://test_music_settings.cfg"
 const SUITE: String = "Thicker Than Blood"
-const LOOPING: Array[int] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+const LOOPING: Array[int] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 17]
+## Suite movements that play once: I leads into II, III resolves.
 const ONE_SHOTS: Array[int] = [14, 15, 16]
+const ONCE: Array[int] = [11, 13]
+const V3: String = "res://assets/music/v3"
 const TITLES: Dictionary[int, String] = {
 	1: "150th Street", 2: "Cash Only", 3: "Last Stop on the N", 4: "Sutphin",
 	5: "Eminent Domain", 6: "Under My Roof", 7: "Roosevelt After Five", 8: "On Sight",
@@ -20,6 +23,7 @@ const TITLES: Dictionary[int, String] = {
 	12: "Thicker Than Blood · II. Collateral Damage",
 	13: "Thicker Than Blood · III. His Father's Son",
 	14: "Should've Been Home by Now", 15: "Continue", 16: "Return to Title",
+	17: "Before Eleven",
 }
 
 var music: MusicManagerNode
@@ -54,10 +58,11 @@ func _count(list: Array[StringName], key: StringName) -> int:
 
 # ---- manifest ------------------------------------------------------------------
 
-func test_manifest_loads_all_16_cues() -> void:
+func test_manifest_loads_all_17_cues() -> void:
 	var manifest: MusicManifest = MusicManifest.load_from()
 	assert_eq(manifest.get_errors(), PackedStringArray(), "manifest errors")
-	assert_eq(manifest.size(), 16, "cue count")
+	assert_eq(manifest.size(), 17, "cue count")
+	assert_true(manifest.get_errors().is_empty(), str(manifest.get_errors()))
 	for id: int in TITLES:
 		var cue: MusicCue = manifest.get_cue(id)
 		assert_true(cue != null, "cue %d" % id)
@@ -65,7 +70,7 @@ func test_manifest_loads_all_16_cues() -> void:
 			continue
 		assert_eq(cue.title, TITLES[id], "title of %d" % id)
 		assert_eq(cue.loop, id in LOOPING, "loop flag of %d" % id)
-		assert_true(cue.path.begins_with("res://assets/music/OGG/") and cue.path.ends_with(".ogg"), "OGG render for %d" % id)
+		assert_true(cue.path.begins_with(V3 + "/OGG/") and cue.path.ends_with(".ogg"), "OGG render for %d" % id)
 
 
 func test_cues_resolve_by_key_number_and_title() -> void:
@@ -80,6 +85,7 @@ func test_cues_resolve_by_key_number_and_title() -> void:
 	assert_eq(manifest.get_cue(&"shouldve_been_home_by_now").id, 14)
 	assert_eq(manifest.get_cue(&"continue").id, 15)
 	assert_eq(manifest.get_cue(&"return_to_title").id, 16)
+	assert_eq(manifest.get_cue(&"before_eleven").id, 17)
 	assert_eq(manifest.get_cue(&"thicker_than_blood_ii_collateral_damage").id, 12)
 	assert_eq(MusicCue.key_from_path("res://x/09-You-Got-a-Problem.ogg"), &"you_got_a_problem")
 
@@ -89,12 +95,12 @@ func test_config_roles_name_real_cues() -> void:
 	for role: StringName in [config.title_cue, config.battle_cue, config.boss_cue,
 			config.game_over_cue, config.continue_cue, config.return_to_title_cue]:
 		assert_true(music.manifest.has_cue(role), "config names unknown cue %s" % role)
-	assert_eq(music.manifest.get_cue(config.title_cue).id, 10, "title plays Across the River")
+	assert_eq(music.manifest.get_cue(config.title_cue).id, 17, "title plays Before Eleven")
 	assert_true(config.title_volume_db < 0.0, "title plays quieter")
 	assert_eq(music.manifest.get_cue(config.battle_cue).id, 8)
 
 
-func test_all_16_audio_resources_load_with_their_import_settings() -> void:
+func test_all_17_audio_resources_load_with_their_import_settings() -> void:
 	for cue: MusicCue in music.manifest.get_cues():
 		var stream: AudioStreamOggVorbis = load(cue.path) as AudioStreamOggVorbis
 		assert_true(stream != null, "%s loads as Ogg Vorbis" % cue.path)
@@ -102,17 +108,23 @@ func test_all_16_audio_resources_load_with_their_import_settings() -> void:
 			continue
 		assert_eq(stream.loop, cue.loop, "import loop flag of %d" % cue.id)
 		assert_almost_eq(stream.bpm, cue.bpm, 0.01, "import BPM of %d" % cue.id)
-		assert_eq(stream.bar_beats, MusicCue.BEATS_PER_BAR, "bar beats of %d" % cue.id)
+		assert_eq(stream.bar_beats, cue.beats_per_bar, "bar beats of %d" % cue.id)
+		assert_eq(stream.beat_count, cue.bars * cue.beats_per_bar, "beat count of %d" % cue.id)
+		assert_eq(stream.loop_offset, 0.0, "loop offset of %d" % cue.id)
 		assert_almost_eq(stream.get_length(), cue.get_length(), 0.05, "length of %d" % cue.id)
 		assert_almost_eq(cue.bars * cue.get_bar_seconds(), cue.get_length(), 0.05, "bars fill cue %d" % cue.id)
 
 
 func test_midi_and_listening_files_stay_out_of_the_game() -> void:
-	assert_true(FileAccess.file_exists("res://assets/music/MIDI/.gdignore"), "MIDI ignored")
-	assert_true(FileAccess.file_exists("res://assets/music/listening/.gdignore"), "listening ignored")
-	assert_true(not ResourceLoader.exists("res://assets/music/listening/Thicker-Than-Blood.mp3"), "MP3 not imported")
-	assert_true(not FileAccess.file_exists("res://assets/music/listening/Thicker-Than-Blood.mp3.import"))
-	assert_true(not FileAccess.file_exists("res://assets/music/MIDI/01-150th-Street.mid.import"))
+	for folder: String in ["MIDI", "Breaks", "listening"]:
+		assert_true(FileAccess.file_exists(V3.path_join(folder).path_join(".gdignore")), "%s ignored" % folder)
+	assert_true(not ResourceLoader.exists(V3 + "/listening/02-150th-Street.mp3"), "MP3 not imported")
+	assert_true(not FileAccess.file_exists(V3 + "/listening/02-150th-Street.mp3.import"))
+	assert_true(not FileAccess.file_exists(V3 + "/MIDI/01-150th-Street.mid.import"))
+	assert_true(not ResourceLoader.exists(V3 + "/Breaks/01-record.wav"), "source recordings not imported")
+	# The earlier renders stay in the repo but out of the game.
+	assert_true(FileAccess.file_exists("res://assets/music/OGG/.gdignore"), "pre-V3 renders ignored")
+	assert_true(not ResourceLoader.exists("res://assets/music/OGG/01-150th-Street.ogg"))
 
 
 func test_suite_movements_in_order() -> void:
@@ -121,11 +133,15 @@ func test_suite_movements_in_order() -> void:
 	assert_eq(movements.map(func(c: MusicCue) -> int: return c.id), [11, 12, 13])
 	assert_eq(movements.map(func(c: MusicCue) -> float: return c.bpm), [86.0, 172.0, 86.0])
 	assert_eq(music.manifest.get_suite_base_bpm(SUITE), 86.0)
+	assert_eq(movements.map(func(c: MusicCue) -> int: return c.beats_per_bar), [4, 4, 3], "III is in 3/4")
+	assert_eq(music.manifest.get_next_movement(movements[0]), movements[1])
+	assert_eq(music.manifest.get_next_movement(movements[2]), null)
+	assert_eq(music.manifest.get_next_movement(music.manifest.get_cue(1)), null, "outside a suite")
 
 
 func test_invalid_manifests_report_errors_and_keep_good_cues() -> void:
 	var broken := MusicManifest.new()
-	broken.parse("{not json", "res://assets/music")
+	broken.parse("{not json", V3)
 	assert_eq(broken.size(), 0)
 	assert_true(broken.get_errors().size() == 1 and not broken.is_valid(), "bad JSON reported")
 
@@ -140,7 +156,7 @@ func test_invalid_manifests_report_errors_and_keep_good_cues() -> void:
 		{"id": 1, "title": "Same number", "bpm": 90, "bars": 1, "loop": true, "frames": 1, "rate": 44100, "ogg": "OGG/08-On-Sight.ogg"},
 		{"id": 4, "title": "Zero tempo", "bpm": 0, "bars": 1, "loop": true, "frames": 1, "rate": 44100, "ogg": "OGG/04-Sutphin.ogg"},
 		"not a cue",
-	]), "res://assets/music")
+	]), V3)
 	assert_eq(mixed.size(), 1, "only the good cue")
 	assert_eq(mixed.get_errors().size(), 5, "every bad entry reported: %s" % str(mixed.get_errors()))
 	assert_true(mixed.has_cue(&"150th_street"))
@@ -239,7 +255,7 @@ func test_stop_pause_and_resume() -> void:
 func test_title_then_game_crossfades_into_the_street() -> void:
 	music.play_title()
 	music.advance(5.0)
-	assert_eq(music.get_current_key(), &"across_the_river")
+	assert_eq(music.get_current_key(), &"before_eleven")
 	assert_almost_eq(music.get_current_gain(), db_to_linear(music.config.title_volume_db), 0.01, "subdued")
 	music.play_area(&"150th_street")
 	assert_eq(music.get_busy_channel_count(), 2, "crossfade, not a cut")
@@ -376,11 +392,28 @@ func test_phrase_lengths_follow_the_double_time() -> void:
 	assert_eq(music.get_phrase_bars(music.manifest.get_cue(1)), 4, "outside a suite")
 
 
-func test_movements_loop_until_asked_to_change() -> void:
-	music.enter_battle(11)
-	music.advance(200.0)
-	assert_eq(music.get_current_key(), &"thicker_than_blood_i_just_business", "no timer moves it on")
-	assert_true(music.get_current_cue().loop)
+func test_movement_i_builds_into_ii_which_loops() -> void:
+	var movements: Array[MusicCue] = music.manifest.get_suite(SUITE)
+	music.enter_battle(movements[0])
+	assert_true(not movements[0].loop, "I plays once")
+	music.advance(movements[0].get_length() - 0.1)
+	assert_eq(music.get_current_cue(), movements[0], "I to the end")
+	music.advance(0.2)
+	assert_eq(music.get_current_cue(), movements[1], "straight into II")
+	assert_eq(_fired, [movements[1].key] as Array[StringName])
+	assert_almost_eq(music.get_current_gain(), 1.0, 0.001, "no fade in")
+	music.advance(300.0)
+	assert_eq(music.get_current_cue(), movements[1], "II loops until asked to change")
+
+
+func test_movement_iii_resolves_into_silence() -> void:
+	var movements: Array[MusicCue] = music.manifest.get_suite(SUITE)
+	music.play(&"150th_street", 0.0)
+	music.enter_battle(movements[2])
+	music.advance(movements[2].get_length() + 0.1)
+	assert_eq(music.get_current_cue(), null, "III plays once and ends")
+	assert_eq(music.get_busy_channel_count(), 0)
+	assert_eq(_count(_started, &"150th_street"), 1, "nothing comes back by itself")
 
 
 func test_final_boss_phases_switch_on_phrase_boundaries() -> void:

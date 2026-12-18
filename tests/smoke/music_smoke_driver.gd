@@ -39,8 +39,8 @@ func _run() -> void:
 	await _sample(4.0)
 	await _shot("1_title")
 
-	_note("== new game")
-	(get_tree().current_scene as TitleScreen).choose(0)
+	_note("== dev: 2002 street")
+	(get_tree().current_scene as TitleScreen).choose(2)  # DEV: 2002 STREET (New Game opens the 1990 prologue now)
 	await _wait_scene(STREET)
 	await _sample(4.0)
 	await _shot("2_street")

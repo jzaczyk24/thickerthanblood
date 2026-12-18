@@ -6,10 +6,11 @@ extends Resource
 ## music on [Level] and [EncounterData]; this is for everything else.
 
 @export_group("Roles")
-## Title theme: Across the River at Gantry Plaza (James's title screen,
-## 2026-12-17).
-@export var title_cue: StringName = &"across_the_river"
-## How much quieter the title plays than gameplay, in dB (James's -7).
+## Title theme: Before Eleven, cue 17 of James's V3 soundtrack, written for
+## the title screen. (Across the River played here before V3.)
+@export var title_cue: StringName = &"before_eleven"
+## How much quieter the title plays than gameplay, in dB (James's -7, set
+## for the title screen when it played Across the River).
 @export var title_volume_db: float = -7.0
 ## Regular fights, unless the encounter names its own.
 @export var battle_cue: StringName = &"on_sight"
