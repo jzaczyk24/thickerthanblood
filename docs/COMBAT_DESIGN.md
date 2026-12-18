@@ -69,6 +69,63 @@ Use existing health, stamina, attack, defense and speed as HP, SP, STR, VIT and 
 
 Clothes, shoes and accessories modify these baselines. Show a queue preview when changing speed gear. Leave room for a defensive Dee build or an aggressive Tina. All four can land the winning hit.
 
+## Equipment
+
+The full game gives each character seven slots. There is no shield slot. The prototype currently supports one clothing piece, one weapon and one accessory. When expanding existing saves, put jackets in Top and the equipped accessory in Accessory 1. Preserve the weapon and leave the new slots empty.
+
+| Slot | Examples | What to compare |
+| --- | --- | --- |
+| Headgear | Fitteds, beanies, caps, motorcycle helmets | VIT and status resistance |
+| Top | Tees, hoodies, shirts, leather jackets, suit jackets | VIT and damage reduction |
+| Bottom | Jeans, cargos, dress pants, track pants | VIT and SPD |
+| Footwear | Shoes, boots, sneakers | SPD and evasion |
+| Accessory 1 | Watches, chains, rings, sunglasses | Passive abilities |
+| Accessory 2 | Same pool as the first slot | A second passive and how it interacts with the first |
+| Weapon | Separate from clothing and accessories | Leave empty to fight unarmed |
+
+A hoodie and a jacket compete for one slot. Each piece works independently. No required sets, durability or randomized stat rolls. A $150 leather jacket can protect you better than a $5,000 suit. Once acquired, a look stays available as a cosmetic override. Only equipped gear supplies stats and abilities. Show both the worn item and the appearance in the menu.
+
+### Ettore’s Watch
+
+*An understated gold automatic. The crystal is scratched. It still keeps perfect time.*
+
+Give the brothers **one** watch after Ettore’s death. Put it in shared inventory. Only Sergio or Alex can wear it. Either can hand it to the other between fights. It takes one accessory slot and cannot be sold, discarded or duplicated. Leave the first choice to the player.
+
+- **+10% to all base stats.** Apply once to base maximum HP, maximum SP, STR, VIT, SPD, TEC and LCK before other equipment and buffs. Equipping it grants no free healing or SP.
+- **Automatic interception.** When another living party member drops from at least 25% HP to below 25%, the wearer steps in for the next interceptable single-target attack against that ally. Show the wearer’s portrait beside the protected ally. At Gantry, leave Volkov’s target visible so the player can see who he picked and which son will take the hit.
+- **Timing to playtest.** Mark the ally after fatal protection and before Stabilize. If Tina patches them up, the promise still stands. Allow one pending interception per ally. Remaining at low HP cannot renew it. Clear it on either participant’s knockout or at battle end.
+- Resolve deliberate cover such as I Got You first. If it takes the hit, leave the watch ready. Otherwise consume the mark once for the entire incoming action, even on a dodge. Never redirect twice. Group damage and damage over time bypass cover without spending it.
+
+**Gantry example.** Alex wears it. Dee drops to 22%. Tina spends a charge on Stabilize. Volkov marks Dee for Neutralize. Alex will take it, so Sergio can spend his turn covering Tina. Give the watch to Sergio instead and he can protect Dee while Alex spends both accessory slots on his contacts.
+
+Keep Made in Queens available regardless of equipment. The player should never have to take his father’s watch off Alex to use Sergio’s ultimate.
+
+### Accessory prototypes
+
+Treat the numbers as first playtest values. Show the affected actions in the comparison panel, especially when only one character can use a benefit.
+
+| Item | Passive |
+| --- | --- |
+| Digital Shock Watch | +15% unarmed damage. |
+| Swiss Automatic | +20% to damage and recovery from Alex’s calls. Fixed outcomes such as removing a foe stay fixed. |
+| Gold Cuban Link | Enemies are more likely to target the wearer when choosing their next target. |
+| Mirrored Aviators | Immunity to Blind. |
+| EMS Trauma Shears | Healing items used by the wearer restore 50% more HP. |
+| Lucky MetroCard | 10% chance of a bonus action after a normal action. Cannot chain. |
+| Diamond Studs | +10 percentage points to critical chance. |
+| Rosary | Survive a fatal blow at 1 HP once per battle. Resolve before Tina spends charges on Emergency Response. |
+| Two-Way Pager | Backup arrives one turn sooner. Instant calls stay instant. |
+| Knicks Championship Ring (1973) | Immunity to Despair. *You’ve suffered enough.* |
+
+### Sample loadouts
+
+| Build | Headgear | Top | Bottom | Footwear | Accessories |
+| --- | --- | --- | --- | --- | --- |
+| Sergio · Street Brawler | Black fitted | Heavyweight hoodie | Cargo pants | White Uptowns | Digital Shock Watch and Gold Cuban Link |
+| Alex · The Underboss | Empty | Italian suit jacket | Tailored trousers | Italian loafers | Swiss Automatic and Two-Way Pager |
+| Dee · Glass Cannon | Durag | Throwback jersey | Baggy denim | Basketball sneakers | Diamond Studs and Lucky MetroCard |
+| Tina · Combat Medic | EMS cap | EMS duty jacket | Tactical trousers | Duty boots | EMS Trauma Shears and Rosary |
+
 ## Sergio Morales
 
 **Adaptability.** One free style change before committing an action. Preview freely, commit once. Each style has a progression tree. Most players can specialize in one during the story. Side stories let completionists master all four.
@@ -380,6 +437,10 @@ Mix single-target pressure with area attacks. Use a visible two-person warning w
 Use Across the River before combat. Follow [the music guide](MUSIC.md) for cue IDs and quantized transitions. The current guide describes I advancing automatically and III resolving once. For this fight, provide a repeatable musical passage for a long first or third bar. Reserve the ending cadence for victory. If the party bursts through early, transition at the next suitable musical boundary without delaying input. Let defeat and retry cancel any queued movement. Test long stalls, skips and short phases. Keep the eight portrait beats in the bible in order.
 
 ## Playtest checklist
+
+- [ ] Transfer Ettore’s Watch between brothers, save and reload. Verify one copy, one stat bonus and no free HP or SP. Check both brothers against Neutralize.
+- [ ] Test exactly 25%, a drop below it, Stabilize, manual cover, a group hit and a multi-hit attack. Confirm one automatic interception per mark and no repeated cover while low.
+- [ ] Preview a footwear swap in the queue. Change only its appearance and verify unchanged stats and turn order.
 
 - [ ] Beat all three bars using only main-story rewards and ordinary gear. Repeat at the same level with all six bonds and developed contacts. Compare viable responses, item use and recovery turns. Verify identical boss parameters.
 - [ ] Replay an encounter with the same random seed and committed actions. Vary cursor hovers and unseen inventory. Enemy decisions must match.
