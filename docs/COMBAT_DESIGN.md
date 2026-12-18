@@ -1,12 +1,38 @@
 # Thicker Than Blood | Combat design
 
-**Draft 0.1 · Queens, 2002 · Full story spoilers**
+**Draft 0.2 · Queens, 2002 · Full story spoilers**
 
 [Story bible](STORY_BIBLE.md) · [Data schemas](DATA_SCHEMAS.md) · [Music](MUSIC.md) · [Gantry Plaza](#gantry-plaza)
 
 Four people, four different questions every turn. Sergio decides who needs him. Alex decides whose favor is worth calling in. Darius decides whether to risk one more hit. Tina decides how much trouble she can afford to let happen.
 
 This is a design target. SP costs, percentages, timing and meter rules below are first-pass playtest values. Keep them in data. The player should be able to finish the story without clearing every neighborhood.
+
+## One difficulty
+
+> For a game about what family means, you better fucking know your found family
+
+James Zaczyk, creative direction
+
+Every player faces the same encounter rules. No difficulty selector, hidden adjustment after a loss, or scaling enemy HP to match the party. A boss earns its reputation through the decisions it makes. Give it enough health to show its tactics. If a player builds Darius well enough to finish the fight in three turns, let the fight end in three turns.
+
+A player who follows the main story and understands the crew can beat Volkov. That should be a hard fight. Someone who spent evenings in Astoria, ate with the crew and helped people across Queens should have more ways to win. Keep the tools for answering every mandatory threat on the main path. Optional relationships reward the time spent together.
+
+### What the player learns over dinner
+
+| Time spent | What changes in battle |
+| --- | --- |
+| Darius | He opens up wholesale connections and better equipment. Practice together reveals when to protect Heat and when to cash it out. His pair attacks give him safer openings. |
+| Tina | She becomes more efficient at healing. Relationship milestones improve interventions and defensive coverage. Teach players to reserve charges before a crisis. |
+| Alex | More people answer the phone. Existing contacts get stronger. Leadership upgrades give him more control over who gets to act next. |
+| Sergio | Neighborhood teachers expand his styles and give him ways to cover a missing role. Learning first aid matters when Tina is the one on the ground. |
+| All six pairs | Shared meals, favors and side stories unlock the [combination attacks](#relationships). Give the others reasons to spend time together even when Sergio is elsewhere. |
+
+**The payoff at Gantry.** Volkov marks Tina. One player burns through expensive items trying to recover after every hit. Another has Sergio step in with I Got You. Alex pulls Darius forward in the queue. Darius spends a full Heat meter while Tina still has time to patch Sergio up. Same attack, same stats, same rules. The second player saw what four people could do with the next opening.
+
+### Accessibility
+
+Offer adjustable text speed, remappable controls, animation skips, readable status descriptions and frequent safe saves, including before major fights. Pair color with icons and text for target warnings, queue changes and status effects. Give players time to inspect the forecast. Skips must preserve the decision window, announced targets and outcomes. All options are available from the start and leave combat rules unchanged.
 
 ## Turn order
 
@@ -211,6 +237,64 @@ Build all six bonds through meals, optional conversations, shared fights and sid
 | Professional | Vary repeated actions and read intent. |
 | Gunman | Change the audio immediately. Show target, impact time and a defensive answer before a high-damage shot. |
 
+## How enemies make decisions
+
+An enemy’s job determines what they can do. Experience determines how well they choose. A rookie and a veteran boxer can share a moveset while punishing very different mistakes.
+
+| Tier | Opponent | What the player sees |
+| --- | --- | --- |
+| I | Street punk | Swings at the nearest threat. Little coordination. |
+| II | Experienced thug | Guards occasionally and goes after an obviously vulnerable target. |
+| III | Enforcer | Protects a partner, interrupts a visible setup or exploits an exposed ally. |
+| IV | Capo or lieutenant | Coordinates subordinates, saves resources for openings and combines status effects. |
+| V | Professional | Recognizes repeated tactics and changes approach while the fight is underway. |
+| VI | Volkov | Reads the whole crew, then chooses counters within the current movement. Fear narrows his options in the last movement. |
+
+### What an enemy is allowed to know
+
+**Enemies cannot cheat.** Pick an action from the actor’s existing moves, resources and cooldowns. Use visible conditions, actions that have already resolved and preparations announced in the world. Never read a highlighted command, an uncommitted target, private inventory, unused abilities or future random rolls. A locked target stays locked. A player who baits a counter gets to exploit the opening.
+
+For the first prototype, keep a short history per observer for this encounter only. Count distinct actions, including who acted, who was targeted and the result. A flurry counts once. Let a recognized pattern raise the priority of an available response. Show the change in stance, a glance or a call to a teammate before it lands. Let that priority fade when the tactic stops. Never grant a new immunity, a free action or a move outside the enemy’s kit.
+
+| Observed pattern | Eligible response | Opening for the player |
+| --- | --- | --- |
+| Darius dodges three attacks | Spend a turn improving accuracy or signal an area sweep. | Strip the buff or guard the sweep. |
+| Sergio repeatedly covers Tina | Telegraph a two-target attack. | Use Scene Safe and free Sergio to attack. |
+| Alex keeps calling backup | Save an interrupt for the next visible call with a preparation window. Instant calls stay instant. | Draw out the interrupt with another setup or use a command. |
+| Tina brings allies back repeatedly | Mark her as a priority on the next decision. | Intercept or redirect the hit. |
+| The party keeps guarding | Wind up a guard break. | Use the windup to attack or delay the enemy. |
+
+### Personality and morale
+
+The following are encounter pitches. A player should be able to describe each boss after a fight even if they skipped every line of dialogue.
+
+| Boss | Tells and commitments |
+| --- | --- |
+| Former heavyweight | Waits for heavy recovery, then counters. A quick jab can draw him out. |
+| Racing crew leader | Spends resources early to own the queue. Falls behind when slowed. |
+| Old-school captain | Keeps a bodyguard close and spends turns directing the crew. Isolate him. |
+| Businessman | Offers bribes, weakens the party and pays others to take risks. Break the arrangement. |
+| Young lieutenant | Gets more aggressive with every fallen ally. Leaves longer openings as his guard drops. |
+| Volkov | Measures the group, takes away their time, then gambles on removing the medic. |
+
+Check morale after a visible turning point such as a leader going down, an ally getting flattened or Alex offering terms. Resolve once per event. A street punk may surrender. A hired gun may run when the employer falls. A loyal soldier may become enraged. A professional may cover a retreat. Volkov never surrenders.
+
+Show a wavering enemy through posture and the target panel. The Sit-Down should reveal when terms are possible before Alex spends SP. A surrendered or escaped enemy leaves the queue. Resolve the encounter when no hostiles remain. Give full encounter progression for a peaceful win so players never need to reload and beat up someone who already surrendered.
+
+### Pacing targets
+
+Time a reasonably prepared first clear with ordinary command selection. Track animation and menu time separately. These are playtest targets, never minimum durations or scripted gates.
+
+| Encounter | Target |
+| --- | --- |
+| Street fight | 20–45 seconds |
+| Elite | 1–2 minutes |
+| Mini-boss | 2–4 minutes |
+| Chapter boss | 4–7 minutes |
+| Volkov, all three movements | 10–15 minutes |
+
+If a fight runs long, look for repeated healing, dead turns, excessive defense or long animations before changing health. If a boss rarely shows its defining tactic, try moving that decision earlier. Preserve decisive wins.
+
 ## Gantry Plaza
 
 **Viktor Andreyevich Volkov · Long Island City.** Three visible health bars, three AI patterns, three movements. [Story and portrait direction](STORY_BIBLE.md#final-battle). The player wins each phase through combat. No forced defeat, timed immunity or prescribed last hitter.
@@ -220,6 +304,8 @@ Build all six bonds through meals, optional conversations, shared fights and sid
 | I · Just Business | C | S | B | S+ | Can you outdamage his recovery? |
 | II · Collateral Damage | B | B | S+ | S | Can you take back the queue? |
 | III · His Father’s Son | S+ | B | A | A | Can you keep each other alive? |
+
+**Volkov’s judgment deteriorates as his damage rises.** In I he will happily spend a turn undoing the party’s best work. In II he spends more to keep them from acting. In III he still recognizes the value of dropping Tina, but fear makes him commit to swings he would have waited out earlier. Leave the resulting openings intact even if the AI could choose a safer move.
 
 **Handoff.** Resolve the winning action once. Discard excess boss damage and cancel queued actions from the old phase. Preserve party HP, SP, KOs, charges, timers and items. Clear outgoing boss-only patterns, particularly regeneration and queued bonus actions. Give the party a visible decision before the next phase’s first dangerous sequence. Never advance a phase because a track ended.
 
@@ -294,6 +380,13 @@ Mix single-target pressure with area attacks. Use a visible two-person warning w
 Use Across the River before combat. Follow [the music guide](MUSIC.md) for cue IDs and quantized transitions. The current guide describes I advancing automatically and III resolving once. For this fight, provide a repeatable musical passage for a long first or third bar. Reserve the ending cadence for victory. If the party bursts through early, transition at the next suitable musical boundary without delaying input. Let defeat and retry cancel any queued movement. Test long stalls, skips and short phases. Keep the eight portrait beats in the bible in order.
 
 ## Playtest checklist
+
+- [ ] Beat all three bars using only main-story rewards and ordinary gear. Repeat at the same level with all six bonds and developed contacts. Compare viable responses, item use and recovery turns. Verify identical boss parameters.
+- [ ] Replay an encounter with the same random seed and committed actions. Vary cursor hovers and unseen inventory. Enemy decisions must match.
+- [ ] Trigger each observed pattern, bait its response, change tactics and see the priority fade. Confirm that retries clear the history and preserve encounter tuning.
+- [ ] Test surrender, flight, rage, organized retreat and a negotiated victory. Remove departing actors from the forecast. Verify Volkov refuses terms.
+- [ ] Check timing by encounter type. Keep a legitimate three-turn boss win as a regression case.
+- [ ] Verify warnings without color, remapped controls, adjustable text and skipped animations. Confirm the same action windows and a working pre-boss save.
 
 - [ ] Preview and actual order agree through ties, a quick attack, a heavy strike, a speed theft, a revive and an advance. No infinite bonus turns.
 - [ ] Verify Guard, damage over time, a multi-hit and an interception against every Heat tier. Confirm the scuff critical and meter reset.
