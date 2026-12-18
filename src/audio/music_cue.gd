@@ -1,13 +1,13 @@
 class_name MusicCue
 extends RefCounted
-## One soundtrack cue, read from [code]assets/music/cues.json[/code] by
+## One soundtrack cue, read from [code]assets/music/v3/cues.json[/code] by
 ## [MusicManifest]. Read-only metadata; the audio itself is loaded on demand
 ## from [member path] by the [code]MusicManager[/code].
 
-## Every cue is in 4/4 (the imports use bar_beats=4).
-const BEATS_PER_BAR: int = 4
+## Beats per bar when the manifest doesn't say.
+const DEFAULT_BEATS_PER_BAR: int = 4
 
-## Cue number in the soundtrack, 1 to 16.
+## Cue number in the soundtrack, 1 to 17.
 var id: int = 0
 ## Stable name used in code and data, made from the OGG file name without its
 ## number: [code]01-150th-Street.ogg[/code] is [code]&"150th_street"[/code].
@@ -17,6 +17,9 @@ var title: String = ""
 var scene: String = ""
 var bpm: float = 0.0
 var bars: int = 0
+## Beats per bar: 4 for every cue but movement III of the suite, which is in
+## 3/4. The imports' bar_beats match it.
+var beats_per_bar: int = DEFAULT_BEATS_PER_BAR
 ## Loops forever when true; plays once and ends in silence when false.
 var loop: bool = false
 ## Length in sample frames at [member rate].
@@ -41,7 +44,7 @@ func get_beat_seconds() -> float:
 
 
 func get_bar_seconds() -> float:
-	return get_beat_seconds() * BEATS_PER_BAR
+	return get_beat_seconds() * beats_per_bar
 
 
 func is_in_suite() -> bool:

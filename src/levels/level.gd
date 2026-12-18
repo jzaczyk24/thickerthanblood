@@ -6,7 +6,7 @@ extends Node2D
 ## for the level's music, which carries on (never restarts) if it's already
 ## playing, as it does through doors between a street and its shops.
 
-## The area's music: a key from assets/music/cues.json such as
+## The area's music: a key from assets/music/v3/cues.json such as
 ## [code]&"150th_street"[/code]. Empty keeps whatever is playing, which is what
 ## interiors want. Give an interior a cue of its own to override the street's;
 ## the street picks up where it left off on the way back out. See docs/MUSIC.md.

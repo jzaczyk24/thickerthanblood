@@ -154,7 +154,7 @@ func _build() -> void:
 			suite_row.append(_button("> " + movement.movement, func() -> void: music.queue_transition(movement)))
 	suite_row.append(_button("Win (silence)", func() -> void: music.end_battle(true, false)))
 	right.add_child(_row(suite_row))
-	right.add_child(_label("I starts the fight. > II and > III switch on the next\nphrase: 4 bars at 86 BPM, 8 bars at 172 BPM.", Color(0.7, 0.7, 0.8)))
+	right.add_child(_label("I starts the fight and leads into II when it ends. > II and\n> III switch on the next phrase: 4 bars at 86 BPM, 8 at 172.", Color(0.7, 0.7, 0.8)))
 
 
 func _on_track(cue: MusicCue) -> void:

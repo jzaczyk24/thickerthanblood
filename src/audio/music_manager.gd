@@ -3,7 +3,7 @@ extends Node
 ## Plays the soundtrack. Registered as the [code]MusicManager[/code] autoload
 ## (ADR 0009), so music keeps playing across scene changes.
 ##
-## Cues come from [MusicManifest] ([code]assets/music/cues.json[/code]) and are
+## Cues come from [MusicManifest] ([code]assets/music/v3/cues.json[/code]) and are
 ## named by key, number or title. Game code asks for music by intent and never
 ## touches audio paths:
 ## [codeblock]
@@ -561,6 +561,8 @@ func advance(delta: float) -> void:
 			_release(channel)
 		elif channel.one_shot and channel.elapsed >= channel.cue.get_length():
 			_finish_one_shot(channel)
+		elif not channel.cue.loop and channel.elapsed >= channel.cue.get_length():
+			_finish_once(channel)
 	if _pending != null:
 		_pending.remaining -= delta
 		if _pending.remaining <= 0.0:
@@ -694,7 +696,25 @@ func _on_player_finished(channel: Channel) -> void:
 	if channel.one_shot:
 		_finish_one_shot(channel)
 	elif channel.cue != null and not channel.cue.loop:
-		_release(channel)
+		_finish_once(channel)
+
+
+## A cue that plays once (not a one-shot) reached its end. A suite movement
+## that doesn't loop leads straight into the next one, unless a transition is
+## already queued: I. Just Business builds into II. Collateral Damage, which
+## loops. The last movement (III. His Father's Son) resolves into silence.
+func _finish_once(channel: Channel) -> void:
+	var cue: MusicCue = channel.cue
+	if cue == null:
+		return
+	var was_current: bool = _current == cue and _channels[_active] == channel
+	_release(channel)
+	if not was_current or _pending != null:
+		return
+	var next: MusicCue = manifest.get_next_movement(cue)
+	if next != null:
+		_switch(next, 0.0, _current_volume_db, 0.0, 0.0)
+		transition_fired.emit(next.key)
 
 
 func _fire_pending() -> void:

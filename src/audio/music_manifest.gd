@@ -1,14 +1,14 @@
 class_name MusicManifest
 extends RefCounted
 ## The soundtrack's cue list, read from the authoritative manifest
-## [code]assets/music/cues.json[/code]. Paths in the manifest are relative to
+## [code]assets/music/v3/cues.json[/code] (James's V3 soundtrack). Paths in the manifest are relative to
 ## its folder. Entries that are malformed or point at a missing render are
 ## left out and reported in [method get_errors]; the rest still load.
 ##
 ## A cue can be looked up by its key ([code]&"on_sight"[/code]), its number
 ## ([code]8[/code]) or its exact title.
 
-const DEFAULT_PATH: String = "res://assets/music/cues.json"
+const DEFAULT_PATH: String = "res://assets/music/v3/cues.json"
 const REQUIRED: PackedStringArray = ["id", "title", "bpm", "bars", "loop", "frames", "rate", "ogg"]
 
 var source_path: String = ""
@@ -95,6 +95,15 @@ func get_suite(suite_name: String) -> Array[MusicCue]:
 	return movements
 
 
+## The movement after [param cue] in its suite, or null (last, or no suite).
+func get_next_movement(cue: MusicCue) -> MusicCue:
+	if cue == null or not cue.is_in_suite():
+		return null
+	var movements: Array[MusicCue] = get_suite(cue.suite)
+	var index: int = movements.find(cue)
+	return movements[index + 1] if index != -1 and index + 1 < movements.size() else null
+
+
 ## The slowest tempo in a cue's suite; phrase lengths are counted at it, so
 ## a double-time movement gets twice as many bars per phrase.
 func get_suite_base_bpm(suite_name: String) -> float:
@@ -121,6 +130,7 @@ func _add_entry(entry: Variant, index: int, base_dir: String) -> void:
 	cue.bpm = float(data["bpm"])
 	cue.bars = int(data["bars"])
 	cue.loop = bool(data["loop"])
+	cue.beats_per_bar = int(data.get("beats_per_bar", MusicCue.DEFAULT_BEATS_PER_BAR))
 	cue.frames = int(data["frames"])
 	cue.rate = int(data["rate"])
 	cue.path = base_dir.path_join(str(data["ogg"]))
@@ -128,8 +138,8 @@ func _add_entry(entry: Variant, index: int, base_dir: String) -> void:
 	cue.movement = str(data.get("movement", ""))
 	cue.movement_title = str(data.get("movement_title", ""))
 	cue.key = MusicCue.key_from_path(cue.path)
-	if cue.bpm <= 0.0 or cue.bars <= 0 or cue.frames <= 0 or cue.rate <= 0:
-		_errors.append("cue %d (%s): bpm, bars, frames and rate must be positive" % [cue.id, cue.title])
+	if cue.bpm <= 0.0 or cue.bars <= 0 or cue.frames <= 0 or cue.rate <= 0 or cue.beats_per_bar <= 0:
+		_errors.append("cue %d (%s): bpm, bars, beats_per_bar, frames and rate must be positive" % [cue.id, cue.title])
 		return
 	if not ResourceLoader.exists(cue.path):
 		_errors.append("cue %d (%s): no imported audio at %s" % [cue.id, cue.title, cue.path])

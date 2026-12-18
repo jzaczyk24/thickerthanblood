@@ -13,7 +13,7 @@ extends Resource
 @export var requires_flag: StringName = &""
 
 @export_group("Music")
-## What plays during the fight: a key from assets/music/cues.json. Empty for
+## What plays during the fight: a key from assets/music/v3/cues.json. Empty for
 ## the regular battle cue (MusicConfig.battle_cue); bosses name theirs,
 ## such as [code]&"you_got_a_problem"[/code].
 @export var music_cue: StringName = &""
