@@ -1,13 +1,15 @@
 class_name Battle
 extends RefCounted
-## Turn-based combat rules, with no UI: one player against one or more
-## enemies. The combat scene (task 16) drives it and shows what happened.
+## Turn-based combat rules, with no UI: a party of up to four against one or
+## more enemies. The combat scene drives it and shows what happened.
 ##
-## Each round, everyone still standing acts once, fastest first (ties: the
-## player, then enemies in listed order). On the player's turn call
-## [method attack], [method use_special] or [method use_item]; on an
-## enemy's turn call [method run_enemy_turn]. A refused action returns null
-## and doesn't use up the turn.
+## Turns come from a [TurnTimeline] (ADR 0010): faster fighters act more
+## often, so an enemy can act twice in a row. Ties go to the longest wait,
+## then the party in order, then enemies in listed order. On a party
+## member's turn call [method attack], [method use_special] or
+## [method use_item] (they act for whoever's turn it is); on an enemy's turn
+## call [method run_enemy_turn]. A refused action returns null and doesn't
+## use up the turn. The fight is lost when the whole party is down.
 
 signal turn_started(actor: Combatant)
 signal action_resolved(action: BattleAction)
@@ -17,23 +19,38 @@ enum Outcome { ONGOING, VICTORY, DEFEAT }
 
 ## Damage varies by up to this percentage either way.
 const DAMAGE_VARIANCE_PERCENT: int = 10
+## Active party slots (docs/COMBAT_DESIGN.md: Sergio, Alex, Dee, Tina).
+const MAX_PARTY: int = 4
 
+## Active party, in slot order. party[0] is the lead (Sergio).
+var party: Array[Combatant] = []
+## The lead, party[0]; kept for code written when the party was one person.
 var player: Combatant
 var enemies: Array[Combatant] = []
 var inventory: Inventory
 var outcome: Outcome = Outcome.ONGOING
-var round_number: int = 0
+## Turns started so far, anyone's.
+var turn_count: int = 0
+var timeline: TurnTimeline
 
 var _rng: RandomNumberGenerator
-var _queue: Array[Combatant] = []
 var _current: Combatant
 
 
-## [param rng] makes fights repeatable in tests; omit it for a random one.
+## [param player_state] leads; [param allies] fill the other party slots, up
+## to [constant MAX_PARTY] in all. [param rng] makes fights repeatable in
+## tests; omit it for a random one.
 func _init(player_state: CharacterState, enemy_states: Array[CharacterState],
-		items: Inventory, rng: RandomNumberGenerator = null) -> void:
+		items: Inventory, rng: RandomNumberGenerator = null,
+		allies: Array[CharacterState] = []) -> void:
 	assert(not enemy_states.is_empty(), "a battle needs an enemy")
+	assert(allies.size() < MAX_PARTY, "at most %d in the party" % MAX_PARTY)
 	player = Combatant.new(player_state, Combatant.Side.PLAYER)
+	party.append(player)
+	for ally_state: CharacterState in allies:
+		party.append(Combatant.new(ally_state, Combatant.Side.PLAYER))
+	timeline = TurnTimeline.new(func(actor: Object) -> float:
+		return float((actor as Combatant).get_speed()))
 	for enemy_state: CharacterState in enemy_states:
 		enemies.append(Combatant.new(enemy_state, Combatant.Side.ENEMY))
 	inventory = items
@@ -42,8 +59,11 @@ func _init(player_state: CharacterState, enemy_states: Array[CharacterState],
 		_rng.randomize()
 
 
-## Begins the first round. Ends at once if a side is already out.
+## Begins the fight. Ends at once if a side is already out.
 func start() -> void:
+	for fighter: Combatant in _everyone():
+		if not fighter.is_out():
+			timeline.add(fighter)
 	if _check_end():
 		return
 	_next_turn()
@@ -57,58 +77,55 @@ func is_over() -> bool:
 	return outcome != Outcome.ONGOING
 
 
+## True on any party member's turn.
 func is_player_turn() -> bool:
-	return not is_over() and _current == player
+	return not is_over() and _current != null and _current.side == Combatant.Side.PLAYER
 
 
 func get_living_enemies() -> Array[Combatant]:
 	return enemies.filter(func(enemy: Combatant) -> bool: return not enemy.is_out())
 
 
-## The order everyone acts in this round, fastest first.
-func get_turn_order() -> Array[Combatant]:
-	var everyone: Array[Combatant] = [player]
-	everyone.append_array(enemies)
-	var standing: Array[Combatant] = everyone.filter(
-			func(c: Combatant) -> bool: return not c.is_out())
-	# sort_custom isn't stable, so break speed ties by list position.
-	var position: Dictionary[Combatant, int] = {}
-	for i: int in everyone.size():
-		position[everyone[i]] = i
-	standing.sort_custom(func(a: Combatant, b: Combatant) -> bool:
-		if a.get_speed() != b.get_speed():
-			return a.get_speed() > b.get_speed()
-		return position[a] < position[b])
-	return standing
+func get_living_party() -> Array[Combatant]:
+	return party.filter(func(member: Combatant) -> bool: return not member.is_out())
 
 
-## Player's basic attack on [param target].
+## The next [constant TurnTimeline.FORECAST_LENGTH] actions, soonest first,
+## with repeats: whoever is acting now, then who follows.
+func get_turn_order(count: int = TurnTimeline.FORECAST_LENGTH) -> Array[Combatant]:
+	var order: Array[Combatant] = []
+	order.assign(timeline.forecast(count))
+	return order
+
+
+## Basic attack on [param target] by whoever's turn it is.
 func attack(target: Combatant) -> BattleAction:
 	if not is_player_turn() or not _is_valid_enemy(target):
 		return null
-	return _resolve(_strike(player, target, null))
+	return _resolve(_strike(_current, target, null))
 
 
-## Player's special ability on [param target], if there's enough stamina.
+## Special ability on [param target], if there's enough stamina.
 func use_special(target: Combatant) -> BattleAction:
-	if not is_player_turn() or not _is_valid_enemy(target) or not player.can_use_special():
+	if not is_player_turn() or not _is_valid_enemy(target) or not _current.can_use_special():
 		return null
-	return _resolve(_strike(player, target, player.get_special()))
+	return _resolve(_strike(_current, target, _current.get_special()))
 
 
-## Player eats or drinks [param item]: only if carried, allowed in combat
-## and it would help, so a turn isn't wasted on food at full health.
+## Whoever's turn it is eats or drinks [param item]: only if carried, allowed
+## in combat and it would help, so a turn isn't wasted on food at full health.
 func use_item(item: ItemData) -> BattleAction:
 	if not is_player_turn() or not item.usable_in_combat:
 		return null
-	var health_before: int = player.state.health
-	var stamina_before: int = player.state.stamina
-	if not inventory.use(item, player.state):
+	var user: Combatant = _current
+	var health_before: int = user.state.health
+	var stamina_before: int = user.state.stamina
+	if not inventory.use(item, user.state):
 		return null
-	var action := BattleAction.new(BattleAction.Kind.ITEM, player, player)
+	var action := BattleAction.new(BattleAction.Kind.ITEM, user, user)
 	action.item = item
-	action.amount = player.state.health - health_before
-	action.stamina_amount = player.state.stamina - stamina_before
+	action.amount = user.state.health - health_before
+	action.stamina_amount = user.state.stamina - stamina_before
 	return _resolve(action)
 
 
@@ -121,7 +138,12 @@ func run_enemy_turn() -> BattleAction:
 	var special: AbilityData = null
 	if enemy.can_use_special() and _rng.randf() < enemy.state.data.special_chance:
 		special = enemy.get_special()
-	return _resolve(_strike(enemy, player, special))
+	var targets: Array[Combatant] = get_living_party()
+	# Only roll for a target when there's a choice, so one-person fights keep
+	# the same random sequence as before the party existed.
+	var target: Combatant = targets[0] if targets.size() == 1 \
+			else targets[_rng.randi_range(0, targets.size() - 1)]
+	return _resolve(_strike(enemy, target, special))
 
 
 ## Damage [param by] would do to [param on] before variance.
@@ -146,6 +168,12 @@ func _strike(by: Combatant, on: Combatant, ability: AbilityData) -> BattleAction
 
 
 func _resolve(action: BattleAction) -> BattleAction:
+	timeline.finish_turn(action.actor, TurnTimeline.STANDARD)
+	for fighter: Combatant in _everyone():
+		if fighter.is_out():
+			# At zero HP, out of the queue until revived.
+			timeline.remove(fighter)
+	_current = null
 	action_resolved.emit(action)
 	if not _check_end():
 		_next_turn()
@@ -153,27 +181,28 @@ func _resolve(action: BattleAction) -> BattleAction:
 
 
 func _next_turn() -> void:
-	while true:
-		if _queue.is_empty():
-			round_number += 1
-			_queue = get_turn_order()
-		_current = _queue.pop_front()
-		if not _current.is_out():
-			break
+	_current = timeline.next() as Combatant
+	turn_count += 1
 	turn_started.emit(_current)
 
 
 func _check_end() -> bool:
-	if player.is_out():
+	if get_living_party().is_empty():
 		outcome = Outcome.DEFEAT
 	elif get_living_enemies().is_empty():
 		outcome = Outcome.VICTORY
 	else:
 		return false
 	_current = null
-	_queue.clear()
 	ended.emit(outcome)
 	return true
+
+
+func _everyone() -> Array[Combatant]:
+	var everyone: Array[Combatant] = []
+	everyone.append_array(party)
+	everyone.append_array(enemies)
+	return everyone
 
 
 func _is_valid_enemy(target: Combatant) -> bool:

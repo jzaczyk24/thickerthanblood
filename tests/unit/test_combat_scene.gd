@@ -162,3 +162,18 @@ func test_turbolixr_in_combat_shows_the_cost() -> void:
 	combat.choose(0)
 	assert_eq(player.health, 85)
 	assert_true(combat.get_message().contains("SP +40, HP -15"), combat.get_message())
+
+
+func test_turn_order_strip_shows_eight_upcoming_actions() -> void:
+	var player_data := _character(50, 10, 10, 20)
+	player_data.display_name = "Sergio"
+	var enemy := _character(50, 0, 1, 10)
+	enemy.display_name = "Thug"
+	var combat := _scene(CharacterState.new(player_data), [enemy] as Array[CharacterData])
+	assert_true(await _wait_for(combat, CombatScene.Mode.COMMAND))
+	var names: PackedStringArray = combat.get_turn_order_names()
+	assert_eq(names.size(), 8)
+	assert_eq(names[0], "Sergio", "whoever is acting first")
+	assert_eq(" ".join(names), " ".join(PackedStringArray(combat.battle.get_turn_order().map(
+			func(c: Combatant) -> String: return c.get_display_name()))), "matches the forecast")
+	assert_true(names.count("Sergio") > names.count("Thug"), "twice the speed, more slots")

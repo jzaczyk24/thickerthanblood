@@ -23,6 +23,11 @@ const CURSOR: String = "> "
 const ENEMY_TINT := Color(1, 0.55, 0.55)
 const HEALTH_COLOR := Color(0.35, 0.85, 0.4)
 const STAMINA_COLOR := Color(0.35, 0.65, 1)
+## Turn order strip along the top: one slot per upcoming action.
+const QUEUE_SLOT := Vector2(72, 18)
+const QUEUE_GAP: int = 4
+const PARTY_QUEUE_COLOR := Color(1, 0.88, 0.45)
+const ENEMY_QUEUE_COLOR := Color(1, 0.65, 0.65)
 
 ## Seconds each action's message stays up before the next turn. Tests set 0.
 @export var turn_delay: float = 0.9
@@ -51,6 +56,7 @@ var _player_sp: ProgressBar
 var _player_numbers: Label
 var _sprites: Dictionary[Combatant, Node2D] = {}
 var _enemy_bars: Dictionary[Combatant, ProgressBar] = {}
+var _queue_slots: Array[Label] = []
 
 
 ## Who to fight, with whose health and items. [param rng] makes it repeatable.
@@ -122,6 +128,15 @@ func get_message() -> String:
 func choose(index: int) -> void:
 	if mode in [Mode.COMMAND, Mode.TARGET, Mode.ITEM] and index >= 0 and index < _options.size():
 		_pick(index)
+
+
+## Who the turn order strip shows, soonest first (whoever is acting first).
+func get_turn_order_names() -> PackedStringArray:
+	var names: PackedStringArray = []
+	for slot: Label in _queue_slots:
+		if slot.get_parent().visible:
+			names.append(slot.text)
+	return names
 
 
 ## Leaves the result screen.
@@ -229,6 +244,7 @@ func _select(index: int) -> void:
 
 func _on_turn_started(actor: Combatant) -> void:
 	_hide_menu()
+	_refresh_queue()
 	# Let the last action's message be read before the next turn.
 	if _just_acted or actor != battle.player:
 		_just_acted = false
@@ -264,6 +280,7 @@ func _on_action(action: BattleAction) -> void:
 
 func _on_ended(outcome: Battle.Outcome) -> void:
 	_hide_menu()
+	_refresh_queue()
 	await _pause()
 	if not is_inside_tree():
 		return
@@ -298,6 +315,26 @@ func _refresh() -> void:
 	for enemy: Combatant in battle.enemies:
 		if enemy.is_out():
 			_sprites[enemy].modulate.a = 0.35
+
+
+## Redraws the strip from the battle's forecast: party gold, enemies red,
+## the one acting now framed.
+func _refresh_queue() -> void:
+	var order: Array[Combatant] = []
+	if not battle.is_over():
+		order = battle.get_turn_order(_queue_slots.size())
+	for i: int in _queue_slots.size():
+		var slot: Label = _queue_slots[i]
+		var panel: PanelContainer = slot.get_parent() as PanelContainer
+		panel.visible = i < order.size()
+		if not panel.visible:
+			continue
+		var who: Combatant = order[i]
+		slot.text = who.get_display_name()
+		slot.add_theme_color_override(&"font_color",
+				PARTY_QUEUE_COLOR if who.side == Combatant.Side.PLAYER else ENEMY_QUEUE_COLOR)
+		var style: StyleBoxFlat = panel.get_theme_stylebox(&"panel") as StyleBoxFlat
+		style.border_color = Color.WHITE if i == 0 else Color(0.45, 0.45, 0.55)
 
 
 func _flash(target: Combatant, hurt: bool) -> void:
@@ -347,6 +384,24 @@ func _build() -> void:
 		add_child(bar)
 		_enemy_bars[enemy] = bar
 	_sprites[battle.player] = _sprite(Vector2(470, 190), Direction8.WEST, Color.WHITE, PLAYER_FRAMES, 64)
+
+	var first_x: float = (640 - TurnTimeline.FORECAST_LENGTH * (QUEUE_SLOT.x + QUEUE_GAP) + QUEUE_GAP) / 2.0
+	for i: int in TurnTimeline.FORECAST_LENGTH:
+		var panel := _panel(Vector2(first_x + i * (QUEUE_SLOT.x + QUEUE_GAP), 6), QUEUE_SLOT)
+		var style: StyleBoxFlat = panel.get_theme_stylebox(&"panel") as StyleBoxFlat
+		style.set_border_width_all(1)
+		style.set_content_margin_all(2)
+		panel.custom_minimum_size = QUEUE_SLOT
+		panel.visible = false
+		add_child(panel)
+		var slot := _label(Color.WHITE)
+		slot.add_theme_font_size_override(&"font_size", 9)
+		slot.clip_text = true
+		slot.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		slot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		slot.custom_minimum_size = QUEUE_SLOT - Vector2(4, 4)
+		panel.add_child(slot)
+		_queue_slots.append(slot)
 
 	var bottom := _panel(Vector2(8, 256), Vector2(624, 96))
 	add_child(bottom)
