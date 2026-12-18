@@ -31,3 +31,9 @@ Godot imports 01 through 13 as full-length loops and 14 through 16 as one-shots.
 Cue 11 brings the metallic pulse of LIC to the waterfront. Cue 12 doubles the drum tempo while holding the piano motif at its original pace relative to 11. For a beat-aligned transition, switch on a four-bar boundary in 11 or an eight-bar boundary in 12. Cue 13 opens with the Whitestone hook, drops the drums in bars 13 to 16 and brings the strings, horn and beat together at bar 17. At the end of combat, cut to the waterfront ambience.
 
 The album plays each cue once. The three finale movements run together. Both menu choices follow Game Over for auditioning.
+
+## V3 soundtrack
+
+[17 individual MP3s](v3/listening/) · [V3 source recordings, MIDI and game renders](v3/README.md)
+
+V3 is staged separately from the active game soundtrack. Album track 01 is cue 17, Before Eleven. Tracks 02 through 17 correspond to cues 01 through 16.
