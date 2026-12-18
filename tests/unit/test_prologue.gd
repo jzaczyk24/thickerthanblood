@@ -79,8 +79,7 @@ func test_every_prologue_portrait_exists() -> void:
 				var parts: PackedStringArray = DialogueBox.split_speaker(step["speaker"])
 				var prefix: String = year.get(parts[0].to_lower(), "")
 				assert_true(not prefix.is_empty(), "%s:%d %s has portraits" % [path, step["line"], parts[0]])
-				var ext: String = ".tres" if parts[0].to_lower() == "dee" else ".png"
-				assert_true(ResourceLoader.exists(prefix + parts[1] + ext), "%s:%d %s%s" % [path, step["line"], prefix, parts[1]])
+				assert_true(ResourceLoader.exists(prefix + parts[1] + ".png"), "%s:%d %s%s.png" % [path, step["line"], prefix, parts[1]])
 
 
 func test_full_prologue_come_up_take_tape_stay_at_sink() -> void:

@@ -1,0 +1,98 @@
+{
+  "dee_1990_neutral": {
+    "sheet": "dee",
+    "frame": 0,
+    "columns": 4,
+    "facing": "right"
+  },
+  "dee_1990_smirk": {
+    "sheet": "dee",
+    "frame": 1,
+    "columns": 4,
+    "facing": "right"
+  },
+  "dee_1990_question": {
+    "sheet": "dee",
+    "frame": 2,
+    "columns": 4,
+    "facing": "right"
+  },
+  "dee_1990_worried": {
+    "sheet": "dee",
+    "frame": 3,
+    "columns": 4,
+    "facing": "right"
+  },
+  "dee_2002_neutral": {
+    "sheet": "dee",
+    "frame": 4,
+    "columns": 4,
+    "facing": "right"
+  },
+  "dee_2002_grin": {
+    "sheet": "dee",
+    "frame": 5,
+    "columns": 4,
+    "facing": "right"
+  },
+  "dee_2002_disbelief": {
+    "sheet": "dee",
+    "frame": 6,
+    "columns": 4,
+    "facing": "right"
+  },
+  "dee_2002_angry": {
+    "sheet": "dee",
+    "frame": 7,
+    "columns": 4,
+    "facing": "right"
+  },
+  "tina_civilian_neutral": {
+    "sheet": "tina",
+    "frame": 0,
+    "columns": 4,
+    "facing": "right"
+  },
+  "tina_civilian_smirk": {
+    "sheet": "tina",
+    "frame": 1,
+    "columns": 4,
+    "facing": "right"
+  },
+  "tina_civilian_laugh": {
+    "sheet": "tina",
+    "frame": 2,
+    "columns": 4,
+    "facing": "right"
+  },
+  "tina_civilian_sad": {
+    "sheet": "tina",
+    "frame": 3,
+    "columns": 4,
+    "facing": "right"
+  },
+  "tina_ems_focused": {
+    "sheet": "tina",
+    "frame": 4,
+    "columns": 4,
+    "facing": "right"
+  },
+  "tina_ems_command": {
+    "sheet": "tina",
+    "frame": 5,
+    "columns": 4,
+    "facing": "right"
+  },
+  "tina_ems_reassuring": {
+    "sheet": "tina",
+    "frame": 6,
+    "columns": 4,
+    "facing": "right"
+  },
+  "tina_ems_exhausted": {
+    "sheet": "tina",
+    "frame": 7,
+    "columns": 4,
+    "facing": "right"
+  }
+}

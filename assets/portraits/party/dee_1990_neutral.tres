@@ -1,8 +1,0 @@
-[gd_resource type="AtlasTexture" load_steps=2 format=3]
-
-[ext_resource type="Texture2D" path="res://assets/portraits/party/dee.png" id="1_dee"]
-
-[resource]
-atlas = ExtResource("1_dee")
-region = Rect2(0, 0, 443, 443)
-filter_clip = true

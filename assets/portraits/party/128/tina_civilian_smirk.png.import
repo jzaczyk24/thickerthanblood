@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bu2wh1jlbybov"
-path="res://.godot/imported/dee.png-c9049669b53f154c2ba515f11ce18fb6.ctex"
+uid="uid://5244l8v2rwu8"
+path="res://.godot/imported/tina_civilian_smirk.png-99a6c3d4f1c715f412fbcac5ebc464e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/portraits/party/dee.png"
-dest_files=["res://.godot/imported/dee.png-c9049669b53f154c2ba515f11ce18fb6.ctex"]
+source_file="res://assets/portraits/party/128/tina_civilian_smirk.png"
+dest_files=["res://.godot/imported/tina_civilian_smirk.png-99a6c3d4f1c715f412fbcac5ebc464e5.ctex"]
 
 [params]
 

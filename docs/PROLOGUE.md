@@ -9,7 +9,7 @@ favor is added anywhere.
 
 [Playable script](TTB-Playable-Prologue.md)
 
-At 3:58, fourteen-year-old Dee sells Sergio the stereo for $50 at his aunt’s house. Keep the Seller node and cart flags. The street sprite is a stand-in. Dialogue uses the 1990 row of Dee’s portrait sheet.
+At 3:58, fourteen-year-old Dee sells Sergio the stereo for $50 at his aunt’s house. Keep the Seller node and cart flags. The street sprite is a stand-in. Dialogue uses the 1990 row of Dee’s portrait sheet, baked to `assets/portraits/party/128/dee_1990_*.png` by `tools/bake_party_portraits.gd`.
 
 ## Where things are
 
