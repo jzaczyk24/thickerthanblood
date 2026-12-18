@@ -7,6 +7,10 @@ Street walkaround. All lines come from James's script, verbatim, in
 so the portrait matches the acting cue). Nothing about the caller or the
 favor is added anywhere.
 
+[Playable script](TTB-Playable-Prologue.md)
+
+At 3:58, fourteen-year-old Dee sells Sergio the stereo for $50 at his aunt’s house. Keep the Seller node and cart flags. The street sprite is a stand-in. Dialogue uses the 1990 row of Dee’s portrait sheet.
+
 ## Where things are
 
 | Beat | Scene | Director |
@@ -79,7 +83,7 @@ favor is added anywhere.
   plates show their cutout over Sergio's head; socks are still a label.
 - **1990 street** is one painted 1600x480 strip. Lou now starts beside the
   refrigerator (442, 246) so it doesn't cover him while he speaks. The 3:58
-  clock shows only from the seller's beat on (after the fridge is up). The
+  clock shows only from Dee’s beat on (after the fridge is up). The
   cart left in the bakery shows small and dimmed through the west window.
   "Speakers in the back seat" has no art, so the sedan looks the same
   before and after loading.

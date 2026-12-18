@@ -79,7 +79,8 @@ func test_every_prologue_portrait_exists() -> void:
 				var parts: PackedStringArray = DialogueBox.split_speaker(step["speaker"])
 				var prefix: String = year.get(parts[0].to_lower(), "")
 				assert_true(not prefix.is_empty(), "%s:%d %s has portraits" % [path, step["line"], parts[0]])
-				assert_true(ResourceLoader.exists(prefix + parts[1] + ".png"), "%s:%d %s%s.png" % [path, step["line"], prefix, parts[1]])
+				var ext: String = ".tres" if parts[0].to_lower() == "dee" else ".png"
+				assert_true(ResourceLoader.exists(prefix + parts[1] + ext), "%s:%d %s%s" % [path, step["line"], prefix, parts[1]])
 
 
 func test_full_prologue_come_up_take_tape_stay_at_sink() -> void:
@@ -95,6 +96,8 @@ func test_full_prologue_come_up_take_tape_stay_at_sink() -> void:
 	var lines: PackedStringArray = walk.get(&"transcript")
 	assert_true(lines.has("Alex: Look me in the eye before you say it."), "lines play as written")
 	assert_true(lines.has("Ettore: Yes."))
+	assert_true(lines.count("Dee: You got the fifty?") == 1)
+	assert_true(lines.has("Dee: I told you about the speaker, right?"))
 	var at: int = lines.find("Dad: Where is it?")
 	assert_true(at != -1 and at + 1 < lines.size() and lines[at + 1] == "…", "the empty beat on the phone (%s)" % ", ".join(lines.slice(maxi(at, 0), at + 3)))
 
