@@ -127,6 +127,22 @@ Give him a pleasure, a petty grievance and a standing commitment to each son bef
 
 His most consequential mistake might be assuming the boys know what he meant when he called them both his sons. He never had to explain what that meant for the business. They do.
 
+#### What Ettore leaves behind
+
+Among Ettore’s personal effects are an ivory-handled .45 and an understated gold automatic with a scratched crystal. The watch still keeps perfect time.
+
+**His gun** is an expensive, beautifully crafted instrument of violence. It does exactly what any other handgun in Queens does. Picking it up counts toward completion. The player can leave it in the case for the rest of the game.
+
+**His watch** gives one of his sons the ability to protect the people he loves. When a friend is hurt, the son wearing it steps in front of the next blow. There’s only one watch. The player decides which brother wears it.
+
+The gun represents what Ettore did for a living.
+
+The watch represents who he was as a father.
+
+Let the player discover that distinction the first time one of the boys steps in. Nobody needs to say it out loud.
+
+[Combat rules for the watch](COMBAT_DESIGN.md#ettores-watch) · [The Gentleman’s .45](COMBAT_DESIGN.md#handgun-collection)
+
 ### The parents · Two lives before the restaurant
 
 Give each a separate relationship with the boy and a plan for the week after the hit. Let the brothers disagree over an ordinary memory. One remembers his mother as a terrible driver. The other remembers she was the only adult who’d drive them anywhere.

@@ -1,6 +1,6 @@
 # Thicker Than Blood | Combat design
 
-**Draft 0.2 · Queens, 2002 · Full story spoilers**
+**Draft 0.3 · Queens, 2002 · Full story spoilers**
 
 [Story bible](STORY_BIBLE.md) · [Data schemas](DATA_SCHEMAS.md) · [Music](MUSIC.md) · [Gantry Plaza](#gantry-plaza)
 
@@ -71,7 +71,7 @@ Clothes, shoes and accessories modify these baselines. Show a queue preview when
 
 ## Equipment
 
-The full game gives each character seven slots. There is no shield slot. The prototype currently supports one clothing piece, one weapon and one accessory. When expanding existing saves, put jackets in Top and the equipped accessory in Accessory 1. Preserve the weapon and leave the new slots empty.
+The full game gives each character seven regular slots and a separate optional holster. There is no shield slot. The prototype currently supports one clothing piece, one weapon and one accessory. When expanding existing saves, put jackets in Top and the equipped accessory in Accessory 1. Preserve the weapon and leave the new slots empty.
 
 | Slot | Examples | What to compare |
 | --- | --- | --- |
@@ -81,7 +81,8 @@ The full game gives each character seven slots. There is no shield slot. The pro
 | Footwear | Shoes, boots, sneakers | SPD and evasion |
 | Accessory 1 | Watches, chains, rings, sunglasses | Passive abilities |
 | Accessory 2 | Same pool as the first slot | A second passive and how it interacts with the first |
-| Weapon | Separate from clothing and accessories | Leave empty to fight unarmed |
+| Weapon | Melee weapon | Leave empty to fight unarmed |
+| Holster | One handgun or a Taser | Independent of the melee slot |
 
 A hoodie and a jacket compete for one slot. Each piece works independently. No required sets, durability or randomized stat rolls. A $150 leather jacket can protect you better than a $5,000 suit. Once acquired, a look stays available as a cosmetic override. Only equipped gear supplies stats and abilities. Show both the worn item and the appearance in the menu.
 
@@ -125,6 +126,154 @@ Treat the numbers as first playtest values. Show the affected actions in the com
 | Alex · The Underboss | Empty | Italian suit jacket | Tailored trousers | Italian loafers | Swiss Automatic and Two-Way Pager |
 | Dee · Glass Cannon | Durag | Throwback jersey | Baggy denim | Basketball sneakers | Diamond Studs and Lucky MetroCard |
 | Tina · Combat Medic | EMS cap | EMS duty jacket | Tactical trousers | Duty boots | EMS Trauma Shears and Rosary |
+
+## Grail items
+
+These are optional reward pitches. Keep the story clearable without them. See [Ettore’s Watch](#ettores-watch) for the shared heirloom and [the handgun collection](#handgun-collection) for his .45.
+
+### Personal pieces
+
+| Piece | Where it comes from | Effect |
+| --- | --- | --- |
+| Morales Family Rosary | Sergio revisits the apartment. He remembers his mother’s hands on the worn beads. | Sergio survives a fatal hit at 1 HP once per battle and recovers all SP. Shares the ordinary Rosary’s save. |
+| Ettore’s Signet Ring | Alex settles his father’s outstanding obligations around Queens. The initials inside are almost illegible. | Alex starts at full Influence and has better odds when terms are possible. |
+| Dee’s First Chain | Dee’s relationship arc. It’s gold plated. He’s had the money to replace it for years. | Dee keeps half his Heat on a clean hit, rounded down. Spending Heat still empties the meter. |
+| Tina’s First Responder Badge | Tina’s relationship arc. She remembers every name from that shift. | Tina’s first Emergency Response each battle costs no charges, even if she starts the emergency at zero. |
+
+### Around Queens
+
+| Neighborhood | Find | Effect |
+| --- | --- | --- |
+| Whitestone | Whitestone Athletic Club Jacket | Counter after successfully covering an ally. |
+| Flushing | King of Main Street | Recover SP when stripping an enemy buff. |
+| Jackson Heights | Last Train Home | Advance the wearer’s turn when a teammate falls. |
+| Astoria | The Golden Gloves | Unarmed attacks ignore 30% of defense. Equip as an accessory. |
+| Jamaica | Jamaica Avenue Exclusive | Dee earns one additional Heat on a critical, capped at five. |
+| LIC | Local 79 Work Boots | Resist all knockback, stagger and turn delay. |
+
+### Collectibles
+
+Use fictional designs that belong in 2002. Treat later sneaker references as inspiration only. Keep reward values open for testing.
+
+| Find | Effect |
+| --- | --- |
+| Deadstock ’85s | Guarantee a critical on the opening strike. |
+| Paris Low | Improve rare drop odds. |
+| Pigeon Grey Runners | Increase evasion while outnumbered. |
+| Six-Inch Construction Boots | Increase kick damage and stagger. |
+| Snow Beach Pullover | Prevent fear and intimidation. |
+| Purple Tape Edition | Deal extra damage to an isolated enemy. |
+| The 41 | Build accuracy and critical chance on consecutive turns. |
+| Queens 1683 | Increase relationship experience. |
+| 1986 Championship Ring | *It gets by Buckner.* Once per battle, an enemy left alive below 5% HP after the wearer’s attack fumbles the recovery and loses the remaining HP in that bar. Respect phase boundaries. |
+
+## Melee weapons
+
+Leave the weapon slot empty for a full unarmed build through Gantry. Test Sergio against Volkov in a hoodie, cargos, white Uptowns and a Digital Shock Watch. The holster can stay empty all game.
+
+| Family | Strength | Tradeoff |
+| --- | --- | --- |
+| Unarmed | Fast recovery, counters and combos | Lower damage per hit |
+| Fist weapons | Criticals and armor penetration | Fewer defensive options |
+| Blunt | Stagger and guard breaks | Long recovery |
+| Blades | Bleeding and sustained damage | Poor against armor |
+| Improvised | Unusual effects tied to specific moves | Situational |
+
+Sergio can learn every family. Alex favors blunt weapons and handguns. Dee favors unarmed, fist weapons and blades. Tina can use batons, defensive melee gear and suitable improvised items. She refuses lethal blades and firearms.
+
+## Firearms and escalation
+
+**“DELETE THIS ONE GUY NOW”** is the temptation. Before confirming Fire, show the target, the next eight actions and every known opponent who will get a free draw. Keep concealed weapons hidden until revealed. The player knows what firing permits, even when they don’t know who’s carrying.
+
+### One shared encounter state
+
+| State | How it starts | What changes |
+| --- | --- | --- |
+| Unarmed | No handgun has been drawn. | Either side can spend a full turn drawing first. |
+| Threatened | The first handgun clears its holster. | Roll morale once against the opposing side. Every further manual draw still costs a turn. Anyone can choose to holster without firing. |
+| Shots Fired | The first shot leaves the barrel, even on a miss. | Resolve the shot. All surviving, conscious combatants on both sides with a holstered handgun draw for free. Preserve queue positions. |
+
+Draw and Fire are separate actions. A free draw gives no attack, ammunition, reload or extra turn. Never return a disarmed weapon, ready a Taser or force anyone to shoot. The first discharge grants the free draws once. Later holstering, disarms, knockouts, reinforcements and all three Gantry movements leave the encounter state intact. Track the weapon in each person’s hand separately.
+
+**The first draw.** Cut the music briefly. Let the sound carry, show who drew, mark the threat in the queue and show the result over the affected side. Flip one fair coin for the entire encounter, whoever starts it. No individual rolls, second roll for the other side or reroll after holstering. Ordinary morale checks still apply to later, distinct events.
+
+| Outcome | Party draws first | Enemy draws first |
+| --- | --- | --- |
+| Panic · 50% | Enemy morale plummets. Apply personality rules for hesitation, surrender or flight. | Party accuracy drops, recovery slows and intimidation lands more easily. Keep every command and turn. |
+| Resolve · 50% | Restore enemy morale to maximum, even if they were about to break. | Clear negative morale effects and increase resistance to intimidation. |
+
+Volkov ignores morale effects. Drawing against him still spends the encounter’s roll. Test faster recovery from Panic through relationships without changing the odds. If everyone surrenders, settle the fight immediately with full progression.
+
+**The first shot.** A clean hit should take an ordinary opponent out of the fight, seriously hurt an elite and deal heavy damage to a boss within the current bar. Preserve cover, fatal protection and phase boundaries. Award no bonus XP or loot for shooting. Shift to a more frantic percussion arrangement of the current battle theme, keeping its melody and key.
+
+**A fair response.** After any enemy readies a handgun, guarantee at least one actionable party decision before that enemy can fire. This includes free draws. Several enemies readied together can share the same response window. Keep their turns in place. If an enemy acts too soon, Fire remains unavailable and they must choose another legal move. A skipped turn never counts as a decision. Preview the potential return fire before the player commits.
+
+### Who draws first
+
+| Opponent | What prompts a draw |
+| --- | --- |
+| Street punk | Starts losing and panics. |
+| Experienced thug | Gets badly hurt or outnumbered. |
+| Enforcer | An ally needs protection or a dangerous opponent is exposed. |
+| Professional hitman | Sees a vulnerable target and a favorable queue. |
+| Volkov | Sees a decisive advantage. He can leave his gun holstered even when threatened. |
+
+Sergio can disarm, intercept or incapacitate. Alex can intimidate, call backup or move an ally up the queue. Dee can finish the threat. Tina can make the shooter drop the weapon. Drawing in response costs a turn while the other side is ready to fire.
+
+**Flushing playtest.** Five opponents, one bat, two concealed handguns. Sergio draws. Two unarmed opponents flee. Tina has 30% HP. Play out holstering and facing three, dropping the bat carrier and facing two ready guns, or picking off a suspected shooter and leaving the bat in play. Repeat with the enemy drawing first and with Resolve.
+
+**Gantry staging.** If Volkov draws first in III, let the sound and the queue tell the player. No cutscene or QTE. If Sergio draws first, try one quiet line from Volkov. “Are you going to use it?” Never force an answer or a shot.
+
+### Handgun collection
+
+Handguns only. Every model reads the same combat data for damage, accuracy, action costs, ammunition capacity and reload timing. Use a shared abstract capacity for the first playtest. Ammunition is scarce, expensive and persistent between encounters. Reloading costs a full turn. No attachments, upgrade trees, rarity bonuses or unique combat effects. Differentiate the pieces through names, descriptions, sprites, animations and sound. Keep every draw equally readable.
+
+| In-game name | Visual reference | Acquisition pitch |
+| --- | --- | --- |
+| Service Nine | Glock 17 | Standard acquisition |
+| Metropolitan | Beretta 92FS | Story progression |
+| Detective Special | Snub-nosed revolver | Side story |
+| Government .45 | M1911 | Optional purchase |
+| West German | SIG P226 | Late-game side story |
+| Brighton | Makarov PM | Russian mob storyline |
+| The Gentleman’s .45 | Ivory-gripped 1911 | Ettore’s personal effects |
+
+**The Gentleman’s .45.** *Ivory grips. Blued steel. His initials engraved beneath the slide. You’ve seen it exactly twice in your life.*
+
+One copy, unsellable. Collecting it grants completion credit. No need to equip or fire it. It performs exactly like the Service Nine. See [what Ettore leaves behind](STORY_BIBLE.md#what-ettore-leaves-behind).
+
+### Tina’s Taser
+
+*“I spend twelve hours a day keeping people alive. I’m not spending my nights undoing that.”*
+
+Tina carries a Taser in the holster. Drawing costs a turn. A ranged discharge spends one cartridge and reloading takes a turn. Damage is minimal. Drawing or using it never changes escalation, spends the morale flip or grants free draws. If an enemy fires first, Tina keeps her current equipment state. Sergio can learn basic Taser use through Tina’s relationship arc, choosing it instead of a handgun. Tina alone gets the advanced techniques.
+
+| Move | Effect |
+| --- | --- |
+| Ride the Lightning | Basic ranged incapacitation for three target turns against ordinary enemies. |
+| Drop It | Interrupt a visible weapon preparation or disarm a readied shooter before they fire. |
+| Contact Stun | Stun at close range without spending a cartridge. |
+| Stay Down | Extend an existing incapacitation by one target turn. |
+
+Against bosses, replace prolonged incapacitation with an interrupt and turn delay. Respect stun immunity. If Tina stops the first shooter after the draw, the encounter remains Threatened. She can still prevent the first shot.
+
+### Optional party dialogue
+
+When Alex offers Tina a handgun, give her the last word on what she carries.
+
+> **Alex:** I’d feel better if you carried something.<br>
+> **Tina:** I do.<br>
+> **Alex:** Something that works.<br>
+> **Tina:** You wanna find out?<br>
+> **Alex:** ...<br>
+> **Sergio:** I’d let that one go, Al.
+
+Pick one available voice per beat. Leave room for the weapon sound.
+
+| Beat | Alex | Dee | Tina |
+| --- | --- | --- | --- |
+| Sergio draws | You sure about this? | Oh, we doin’ THAT now? | Sergio. Think. |
+| Sergio fires | Everybody get down! | FUCK! | Who’s hit?! |
 
 ## Sergio Morales
 
@@ -437,6 +586,12 @@ Mix single-target pressure with area attacks. Use a visible two-person warning w
 Use Across the River before combat. Follow [the music guide](MUSIC.md) for cue IDs and quantized transitions. The current guide describes I advancing automatically and III resolving once. For this fight, provide a repeatable musical passage for a long first or third bar. Reserve the ending cadence for victory. If the party bursts through early, transition at the next suitable musical boundary without delaying input. Let defeat and retry cancel any queued movement. Test long stalls, skips and short phases. Keep the eight portrait beats in the bible in order.
 
 ## Playtest checklist
+
+- [ ] Force both morale outcomes with each side drawing first. Holster, disarm, redraw and change Gantry phases. Count exactly one escalation roll.
+- [ ] Fire first from either side, hit and miss. Verify one wave of free draws, unchanged queue positions, no automatic shots and a real response window even against repeated enemy turns.
+- [ ] Stop a shooter with Tina. Confirm the Taser alone leaves Unarmed intact and a disarm after a handgun draw leaves Threatened intact. Test cartridge use, boss delay and stun immunity.
+- [ ] Compare every handgun with identical stats and random seed. Verify matching outcomes, ammo persistence and a full-turn reload. Collect Ettore’s .45 without equipping it and check completion credit.
+- [ ] Clear Gantry unarmed with an empty holster. Repeat with The Gentleman’s .45 equipped and confirm no passive benefit.
 
 - [ ] Transfer Ettore’s Watch between brothers, save and reload. Verify one copy, one stat bonus and no free HP or SP. Check both brothers against Neutralize.
 - [ ] Test exactly 25%, a drop below it, Stabilize, manual cover, a group hit and a multi-hit attack. Confirm one automatic interception per mark and no repeated cover while low.
