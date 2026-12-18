@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.10 · James Zaczyk**
+**Story bible · Draft 0.11 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -277,6 +277,8 @@ Dee and Tina have spent half the night giving each other shit. It’s three in t
 
 ## The party in combat
 
+[Combat design, movesets and encounter rules](COMBAT_DESIGN.md)
+
 | Character | Role | How they play |
 | --- | --- | --- |
 | The adviser | Fully customizable protagonist | The player builds him to fill any role and can mix skills across roles. |
@@ -284,7 +286,7 @@ Dee and Tina have spent half the night giving each other shit. It’s three in t
 | Dee | Glass cannon | Exceptional speed and heavy damage. Low HP and vitality make getting caught expensive. |
 | Tina | Medic | Restores HP and gives allies temporary status buffs. |
 
-**Skills to try.** Dee opens with Limited Release for heavy first-turn damage. Double or Nothing stakes his next turn on a second hit. His contacts unlock wholesale gear. Tina’s Triage prioritizes the most injured ally, Stay With Me revives a fallen teammate and Scene Safe raises party defense. She can cover Dee when he takes a chance.
+**Skills to try.** Dee opens with Limited Release for heavy first-turn damage. Double or Nothing stakes his next turn on a second hit. His contacts unlock wholesale gear. Tina’s Triage lets her set standing orders between turns, Stay With Me revives a fallen teammate and Scene Safe raises party defense. She can cover Dee when he takes a chance.
 
 ### Can the adviser learn everything?
 
@@ -509,6 +511,8 @@ Stay with Sergio. For twelve years he’s had a last phone call about a hand tru
 
 Volkov takes off his jacket, folds it, slips the Vostok into the inside pocket and rolls up his sleeves.
 
+<a id="final-battle"></a>
+
 #### Thicker Than Blood · Final battle
 
 Read both battle sheets left to right, then down. The numbers below are portrait positions. The files use zero-based indices. Keep Sergio on the left and Volkov on the right.
@@ -526,9 +530,19 @@ Read both battle sheets left to right, then down. The numbers below are portrait
 
 **The turn.** Give Alex one word, his brother’s name. Leave space for the breath. Cut to Alex before the smile so there’s no mistaking who it’s for. Sergio came here furious about the family he lost. He finishes the fight to protect the family that chose him. He’s his father’s son twice over.
 
-**Combat direction.** Volkov starts by reading the party and countering. In the second movement he breaks their rhythm with throws and disabling strikes. By the third he’s committing to attacks he would have waited out ten minutes ago. Let the player feel the opening by staying patient. Leave Volkov’s fate open.
+[Portrait sheets and frame guide](https://github.com/jzaczyk24/thickerthanblood/blob/art/volkov-gantry/assets/portraits/gantry/README.md)
 
-[Portrait sheets and frame guide](../assets/portraits/gantry/README.md)
+**Three health bars.** Each movement begins when the party breaks the previous bar. Keep the player in control of who acts and who lands the last hit. See [Gantry Plaza combat design](COMBAT_DESIGN.md#gantry-plaza) for the AI, counters and score transitions.
+
+**I · Just Business.** Volkov makes them watch him undo their work. He buffs his defense, cuts their damage and heals aggressively. A crew that came too early can stay on its feet all night and never get past him. Give the player time to spot the interval between heals. Darius can tear through it, Alex can call someone who hits hard enough, or Sergio can put everything he learned in Queens to work. When they break through, Volkov checks the blood on his hand, wipes it off and straightens his jacket.
+
+**II · Collateral Damage.** He takes the time away. Status effects stay in play and his speed jumps. Leave the penalties alone and he acts three or four times in a row. Steal his advantage, slow him down or move a friend up in the queue and the rhythm changes. Alex calls Sergio’s name. Sergio takes that breath. Volkov watches Tina get somebody back on their feet. At the end of the movement his eyes stay on her.
+
+**III · His Father’s Son.** He’s scared. In his head he’s back in Afghanistan, reaching for things he hoped he’d never have to do again. Stay on the waterfront. No flashback or explanation. He quits healing and alternates devastating individual strikes with attacks that can put the whole crew down. He still knows exactly how to take this group apart. Tina first. Without her, Darius is vulnerable. Then Alex. Leave Sergio for last. If Tina gets back up, he notices.
+
+Sergio’s hands settle. The player has had **I Got You** for hours. Now Volkov picks Tina, and the player can step in front of her. In 1990 Sergio was nowhere near the restaurant. This time he’s here. Let the player make that choice.
+
+**The last hit.** Anyone can end it, even Tina alone on a counter. Leave the result on screen. Sergio gets his moment afterward regardless of whose turn it was. Leave Volkov’s fate open.
 
 *Ending still open.* Let the fight resolve the waterfront conflict. Give the brothers the last scene. One possible ending brings them back to the kitchen, where the new Don starts washing and the adviser picks up a towel.
 

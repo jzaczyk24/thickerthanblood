@@ -1,0 +1,306 @@
+# Thicker Than Blood | Combat design
+
+**Draft 0.1 · Queens, 2002 · Full story spoilers**
+
+[Story bible](STORY_BIBLE.md) · [Data schemas](DATA_SCHEMAS.md) · [Music](MUSIC.md) · [Gantry Plaza](#gantry-plaza)
+
+Four people, four different questions every turn. Sergio decides who needs him. Alex decides whose favor is worth calling in. Darius decides whether to risk one more hit. Tina decides how much trouble she can afford to let happen.
+
+This is a design target. SP costs, percentages, timing and meter rules below are first-pass playtest values. Keep them in data. The player should be able to finish the story without clearing every neighborhood.
+
+## Turn order
+
+Show the next eight actions, including repeated portraits. Preview the revised queue when the player highlights a move or target. Give delayed turns a ghost of their original position. Show the source and remaining duration of each status on inspection. Pause the clock during command selection, dialogue and animations.
+
+| Command | Decision |
+| --- | --- |
+| Attack | Hit one target and recover 5 SP on contact. |
+| Skills | Spend SP. Preview damage range, recovery and status chances. |
+| Signature | Change style, call a contact, inspect Heat or set medical orders. |
+| Guard | Halve incoming damage until the next turn and restore 10 SP. |
+| Item | Spend a turn and an item. Food restores HP, drinks restore SP. Preview both effects of Turbolixr. |
+| Ultimate | Spend the character’s full meter. Show the missing condition when unavailable. |
+| Escape | Leave eligible encounters. At Gantry offer a separate return to the pre-fight save. |
+
+**Scheduling prototype.** Each actor starts with 100 work remaining. Advance time until the next actor reaches zero, subtracting elapsed time × effective SPD from everyone. Resolve ties by longest wait, then stable encounter order. Refill the actor with 70 work for quick actions, 100 for standard, 140 for heavy. Recalculate from remaining work when speed changes. A speed buff changes the forecast immediately. It never erases progress already made.
+
+- Advance or delay shifts remaining work by 35, clamped to 0–160. An immediate turn brings a normal turn forward. It cannot duplicate it. Bonus actions cannot grant another bonus action.
+- Unless specified, effects last two turns of the affected actor, ticking at the end of their turns. Matching effects refresh. Opposing speed effects offset each other. A cleanse removes harmful effects, a dispel removes benefits. A stun loses one action, followed by one action of stun immunity.
+- A broken guard exposes the target to the next hit. Stagger delays the target once and opens a finisher window until its next action. Bosses can be delayed, exposed and slowed. Replace instant kills and forced removal with heavy damage against bosses.
+- Resolve protection, hit or dodge, damage, fatal protection, then medical reactions. Trigger each reaction once per incoming action. A multi-hit animation grants one base meter gain. No recursive counters.
+- At zero HP, drop out of the queue until revived. Defeat follows when nobody is standing after reactions. A revived ally rejoins with 100 work. Victory cancels pending enemy actions.
+
+### Attributes and equipment
+
+Use existing health, stamina, attack, defense and speed as HP, SP, STR, VIT and SPD. TEC governs accuracy, healing and status application. LCK governs criticals, evasion and secondary effects. Start with the [existing damage rule](DATA_SCHEMAS.md) applied once per move per target, then divide the result across cosmetic hits. A dozen animation frames should never pay defense twelve times.
+
+| Starting aptitude | HP | SP | STR | VIT | SPD | TEC | LCK |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Sergio | A | B | A | A | B | B | B |
+| Alex | A | A | B | B | C | B | B |
+| Darius | D | C | A | D | S | A | S |
+| Tina | B | S | C | B | B | S | C |
+
+Clothes, shoes and accessories modify these baselines. Show a queue preview when changing speed gear. Leave room for a defensive Dee build or an aggressive Tina. All four can land the winning hit.
+
+## Sergio Morales
+
+**Adaptability.** One free style change before committing an action. Preview freely, commit once. Each style has a progression tree. Most players can specialize in one during the story. Side stories let completionists master all four.
+
+| Style | Advantage | Tradeoff |
+| --- | --- | --- |
+| Brawler | STR and stagger | Longer recovery |
+| Boxer | Speed, evasion and counters | Limited crowd control |
+| Enforcer | VIT, threat and interception | Slower turns |
+| Operator | TEC, item potency and status damage | Less direct damage |
+
+| Skill | SP | Effect |
+| --- | ---: | --- |
+| One-Two | 4 | Quick two-hit attack. |
+| Bell Ringer | 8 | Heavy strike with a stun chance. |
+| Queens Handshake | 10 | Grab and headbutt that bypass part of defense. |
+| Mind Your Business | 8 | Draw attention for two enemy actions. |
+| Take It Outside | 12 | Isolate an eligible foe for a duel. Against bosses, draw the next eligible single hit. |
+| Read the Room | 6 | Reveal weaknesses and enemy intent. |
+| I Got You | 10 | Intercept the next single-target attack on a chosen ally before Sergio acts again. |
+| Enough | 18 | Heavy damage to all enemies. |
+| Handle It | 20 | Guaranteed critical on a staggered target. |
+| Say Goodnight | 28 | Massive single-target damage with heavy recovery. |
+
+**Teachers.** Alex teaches a basic favor, Dee theft and counters, Tina emergency first aid. A retired Astoria boxer teaches advanced counters, a Flushing bouncer crowd control, a Whitestone mechanic improvised weapons and a Jackson Heights restaurant owner better use of food. Sergio can collect the full conventional toolkit. He still has one turn, and the others retain their exclusive meters, reactions and ultimates.
+
+**Made in Queens.** Fill four marks through exploiting a weakness, intercepting an attack or landing a skill in a different style from the previous action. Maximum one mark per action. Sergio adjusts his watch. A base strike finds the weakest resistance. Each completed neighborhood tree adds a hit and a backdrop, in order from Whitestone through Flushing, Jamaica, Jackson Heights, Astoria and LIC. Finish with the watch, paying off Alex’s brass-knuckles joke. Usable with zero trees completed.
+
+## Alessandro “Alex” DiStefano
+
+**Connections · Call for Backup.** Equip six contacts before battle. Relationship quests improve effects and unlock more names. Start at 2 of 6 Influence. Gain one for a successful command, assist or negotiation and two for the first successful buff theft. One award per action. Calls cost 1–3 Influence and trigger individual cooldowns of 2–4 Alex turns. Show cost, effect, cooldown and availability in the phonebook. Maintain at least one accessible early call.
+
+Before the funeral, Alex opens with “It’s me. My father needs a favor.” Keep the same phonebook afterward. The first time he gets as far as “It’s me,” the answer comes back. “Yeah, kid. Where are you?”
+
+| Skill | SP | Effect |
+| --- | ---: | --- |
+| Straighten the Tie | 4 | Clear one personal debuff. |
+| Family Business | 8 | Raise an ally’s STR. |
+| Watch Your Tone | 8 | Reduce enemy STR. |
+| Make Yourself Useful | 12 | Advance an ally. |
+| Hostile Takeover | 14 | Transfer one selected enemy buff to Alex for its remaining duration. |
+| Non-Negotiable | 16 | Heavy guard break. |
+| Cease and Desist | 18 | Temporarily seal eligible specials. Preview exceptions. |
+| Consider This a Warning | 20 | Damage and intimidate all enemies. |
+| Executive Decision | 24 | Pull another ally’s next turn to the front. |
+| The Sit-Down | 30 | Seek a peaceful resolution in eligible encounters. Show eligibility before spending. |
+
+| Contact | Call | Effect |
+| --- | --- | --- |
+| DiStefano Construction | Site Clearance | Heavy area damage. |
+| Tow truck operator | Alternate Side Parking | Remove one ordinary foe. |
+| Astoria diner owner | On the House | Party HP and SP recovery. |
+| Flushing electronics dealer | Technical Difficulties | Disable equipment and eligible specials. |
+| Whitestone sanitation crew | Bulk Pickup | Area damage and knockdown. |
+| Retired boxer | Still Got It | Extreme single-target damage. |
+| Local DJ | Sound Check | Party speed and critical boost. |
+| Personal injury attorney | Pending Litigation | Delay enemy turns. |
+| Motorcycle club | Sunday Ride | Multiple quick strikes. |
+| Social club regulars | A Friendly Conversation | Damage, intimidation and defense reduction. |
+
+**Everybody Eats.** At six Influence, Alex says “Yeah. Everybody.” Spend the meter. Run the equipped roster in sequence, including cooling contacts. Combine their contributions into one area attack, party heal and stat boost, scaled by relationship progress. Clear cooldowns. No Influence from this action. End on a convoy blocking both ends of the street. Allow repeat animation skips.
+
+## Darius “Dee” Campbell
+
+**Heat Check.** A clean hit against Dee resets Heat. Guarded damage removes one level. Damage over time leaves it alone. A successful attack, dodge or counter adds one, a critical adds one extra, capped at five. Resolve per action. Intercepting a hit protects his streak. Each level adds to previous bonuses.
+
+| Heat | Effect | Sprite direction |
+| ---: | --- | --- |
+| 0 | Baseline | Bouncing on his toes |
+| 1 | +10% SPD | Shoulders loosen |
+| 2 | +15 percentage points to critical chance | Crooked grin |
+| 3 | Extra basic attack hit | Crossover step |
+| 4 | +25 points to evasion and counter chance | Ducks and slips in rhythm |
+| 5 | Damage bonus and ultimate available | Practically dancing |
+
+Mix blacktop crossovers, breaking and short street-fighting combinations. Sell changes of direction with held anticipation frames, afterimages and hard stops. He can spend a quiet hour discussing invoices with Alex. The first fight should surprise the player.
+
+| Skill | SP | Effect |
+| --- | ---: | --- |
+| Ankle Breaker | 4 | Quick crossover and sweep, lowers SPD. |
+| Five Finger Discount | 6 | Strike and steal once per target. |
+| Limited Release | 8 | Exceptional damage on his opening turn. |
+| Check Your Pockets | 8 | Fast multi-hit flurry. |
+| Windmill | 12 | Area sweep with knockdown chance. |
+| Catch a Brick | 10 | Ranged blunt damage. Nobody saw where he got it. |
+| Deadstock | 14 | Heavy kick with increased critical chance. |
+| You Missed | 12 | Dodge and counter the next eligible attack. |
+| Double or Nothing | 16 | Even odds of a bonus action or losing the next turn. |
+| No Refunds | 20 | Finish a weakened regular enemy. Heavy damage against bosses. |
+| Final Sale | 24 | Cash out current Heat for guaranteed multi-hit damage. |
+| Run It Back | 28 | Repeat the last ordinary damaging skill at increased power. Exclude self, finishers and bonus turns. |
+
+**Passives.** First Come, First Served improves opening initiative. Friends and Family lowers participating vendors’ prices. Sold Out improves rare drops. Fresh Out the Box boosts speed in premium sneakers.
+
+**Everything Must Go.** At five Heat, spend the streak. Music cuts. Dee hands Sergio his chain. “Hold this.” If Sergio is down, Dee pockets it himself. The beat drops. Draw choreography from unlocked moves while keeping total power stable. Concentrate on the selected enemy and spread spare hits among other foes. A lone boss takes the entire sequence. Dee straightens his jersey, sees the scuff and looks down.
+
+> Oh, you motherfucker.
+
+One more hit. Always a critical. Return to zero Heat.
+
+## Christina “Tina” Markou
+
+**Triage.** Three intervention charges, separate from SP and her ultimate. Start full. Set standing orders and priority on Tina’s turn for free. Regain one after a normal action plus one for preventing damage or cleansing a status. Reactions cannot recharge themselves. Show reserved charges so a minor injury needn’t spend the last chance to save somebody. No interventions while incapacitated.
+
+| Order | Trigger | Cost | Response |
+| --- | --- | ---: | --- |
+| Stabilize | Living ally drops below 25% HP | 1 | Heal the most injured eligible ally by HP percentage. |
+| Clear Head | Stun or confusion | 1 | Remove it before the lost action. |
+| Keep Moving | Speed penalty applied | 1 | Clear the penalty and redraw the queue. |
+| Emergency Response | Otherwise fatal hit | 3 | Leave one ally at 1 HP. Resolve before other orders. |
+
+| Skill | SP | Effect |
+| --- | ---: | --- |
+| First Aid | 6 | Restore one ally’s HP. |
+| Walk It Off | 8 | Clear one ally’s harmful statuses. |
+| Second Wind | 10 | Heal over time. |
+| Eyes on Me | 8 | Improve accuracy. |
+| Scene Safe | 14 | Raise party defense. |
+| Take Five | 12 | Restore another ally’s SP. |
+| Knock It Off | 8 | Physical counter with stun chance. |
+| Stay With Me | 20 | Revive one ally. |
+| I’ve Seen Worse | 16 | Prevent fear and intimidation. |
+| On Your Feet | 20 | Heal and advance one living ally. |
+| All Clear | 24 | Cleanse the entire party. |
+| Mass Casualty | 30 | Group heal scaled to missing HP. |
+
+**Passives.** Professional Courtesy improves healing items. Situational Awareness reduces ambushes. Long Shift improves SP efficiency over long fights. Do No Harm makes her finishing hits nonlethal.
+
+**Golden Hour.** Fill five marks from actual healing, cleanses, successful interventions and prevented damage. One mark per resolved action, no gain from overhealing. Music gives way to a heartbeat. Color drains. Tina looks around.
+
+> Everybody look at me. We’re going home.
+
+Restore color, revive everyone, refill party HP, clear debuffs and replenish all interventions. Each ally can survive one fatal hit until their next action. Spend the meter. Zero damage.
+
+## Relationships
+
+Build all six bonds through meals, optional conversations, shared fights and side stories. For the prototype, a duo spends the initiator’s turn and delays the partner by 35 work. Both must be standing and able to act. Once per pair per encounter. Show both costs in the preview.
+
+| Pair | Move | Payoff |
+| --- | --- | --- |
+| Sergio and Alex | Since ’90 | Synchronized physical combination. |
+| Sergio and Dee | Loose Wire | Improvised strike, stun and heavy stagger. |
+| Sergio and Tina | Got Your Back | Intercept, counter and heal. |
+| Alex and Dee | Supply and Demand | Summoned attack with extra damage and loot. |
+| Alex and Tina | Old Friends | Party recovery and initiative advance. |
+| Dee and Tina | Frequent Flyer | A reckless combo covered by Tina’s protection. |
+
+> **Tina**  I’m not taking you to the hospital again.
+>
+> **Dee**  You say that every time.
+>
+> **Tina**  AND YET.
+
+**Thicker Than Blood.** Complete all six arcs. All four must be conscious with ultimates ready. Consume all four meters on one command. Alex calls backup, Tina prepares the crew, Dee opens, Sergio finishes. Layer all four musical motifs. Overwhelming damage and party recovery. Optional completionist reward. Respect phase boundaries and restore the current score afterward.
+
+## Teach the counters before Gantry
+
+| Opponent | Lesson |
+| --- | --- |
+| Street tough | Basic attack, guard and recovery. |
+| Boxer | Break a predictable pattern before the counter. |
+| Heavy | Stagger and defense bypass. |
+| Hustler | Recover stolen items and repair turn order. |
+| Enforcer | Remove protection before attacking the priority target. |
+| Shot caller | Strip buffs and interrupt reinforcements. |
+| Professional | Vary repeated actions and read intent. |
+| Gunman | Change the audio immediately. Show target, impact time and a defensive answer before a high-damage shot. |
+
+## Gantry Plaza
+
+**Viktor Andreyevich Volkov · Long Island City.** Three visible health bars, three AI patterns, three movements. [Story and portrait direction](STORY_BIBLE.md#final-battle). The player wins each phase through combat. No forced defeat, timed immunity or prescribed last hitter.
+
+| Movement | ATK | DEF | SPD | TEC | Test |
+| --- | --- | --- | --- | --- | --- |
+| I · Just Business | C | S | B | S+ | Can you outdamage his recovery? |
+| II · Collateral Damage | B | B | S+ | S | Can you take back the queue? |
+| III · His Father’s Son | S+ | B | A | A | Can you keep each other alive? |
+
+**Handoff.** Resolve the winning action once. Discard excess boss damage and cancel queued actions from the old phase. Preserve party HP, SP, KOs, charges, timers and items. Clear outgoing boss-only patterns, particularly regeneration and queued bonus actions. Give the party a visible decision before the next phase’s first dangerous sequence. Never advance a phase because a track ended.
+
+### I · Just Business
+
+Volkov expects the four to exhaust themselves. He spends his best turns maintaining advantages. The underleveled party survives and sees its damage erased. During this phase his damage cannot reduce a party member below 1 HP. Do not add an enrage timer.
+
+| Move | Behavior |
+| --- | --- |
+| Professional Courtesy | Cleanse his negative effects. |
+| Contingency Plan | Restore 15% of the current bar. |
+| Defensive Posture | Raise defense for three personal turns. |
+| Assessment | Reduce party critical rate. |
+| Divide and Conquer | Lower attack on the two biggest recent damage dealers. |
+| Suppression | Drain SP, leaving Attack and Guard available. |
+| Dismissal | Moderate single-target hit. |
+| Calculated Risk | Counter the next physical attack. Display the stance. |
+| Second Opinion | Visible, stealable regeneration. |
+
+**First tuning pass.** Show Contingency Plan one action ahead. He attempts it every third personal action while injured. Between heals, prioritize missing defense, then regeneration, then suppression of the strongest threat. Let regeneration tick for 2% at the end of each of his turns while active. Avoid back-to-back dispels. Every buff costs him an action.
+
+**Worked example.** With a 10,000 HP bar and three active regeneration ticks, he can recover 2,100 per cycle. A party dealing 1,800 sees him climb back to full. At 2,700 it gains 600. Stealing regeneration or breaking his defense improves that margin immediately. A concentrated burst can finish him before the heal.
+
+**Routes.** Protect Darius until Everything Must Go lands. Set up Alex’s high-level boxer or construction call. Build late-game Sergio for coverage and stagger. Let Tina remove damage penalties and feed SP. Each primary route should clear independently with competent support. No mandatory summon or postgame grind.
+
+After two cycles with no net progress, show damage dealt against HP recovered, plus options to adjust the loadout, retry or return to Queens. Keep the pre-fight save. Do not trap the player in a technically unwinnable loop.
+
+### II · Collateral Damage
+
+The moment the party proves it can hurt him, Volkov takes away time. **Three or four consecutive actions** are the punishment for ignoring speed and status. A player who manages both can break the chain.
+
+| Move | Behavior |
+| --- | --- |
+| Initiative | Large, stealable speed increase. |
+| Interruption | Push one ally back in the queue. |
+| Disorientation | Lower accuracy and SPD. |
+| Follow Through | Immediate bonus strike against a debuffed target. |
+| Isolation | Temporarily disable duo attacks. |
+| Pressure | Reduce stamina recovery. |
+| No Time | Cancel a visibly prepared action. Skip when none exists. |
+| Exploit | Increase damage per active harmful status on the target. |
+| Field Dressing | One small heal per phase. |
+
+**Sequence.** Show Initiative and its projected queue before it lands. If unopposed, prioritize Disorientation, then Interruption on the next party actor, then Exploit or Follow Through. Re-evaluate at each action. On a clean target the bonus strike fails. Cap uninterrupted actions at four including bonuses. Bring the nearest living party member forward at the cap and expire any outstanding bonus. Never cancel the only remaining response window.
+
+**Answers.** Alex can steal Initiative or advance an ally. Ankle Breaker actually slows Volkov. Tina can reserve Keep Moving, cleanse with Walk It Off or advance a teammate with On Your Feet. Boxer Sergio can contest the queue. Hard stun resistance must never invalidate speed control. Preview all changes before commitment.
+
+### III · His Father’s Son
+
+No healing, buff maintenance or status rotation. The first time he looks at Tina, mark her portrait and show the upcoming hit. Even at his most frightened he understands who keeps the others upright.
+
+| Move | Behavior |
+| --- | --- |
+| Neutralize | Massive, interceptable single-target hit. |
+| Follow-Up | Punish a critically wounded survivor on a later action. |
+| Crossfire | Heavy damage to two marked targets. |
+| Kill Zone | Heavy party-wide damage. |
+| Breakthrough | Ignore part of defense. Guard still matters. |
+| Last Resort | Devastating party attack with a full visible preparation window. |
+| Survival Instinct | Passive increase to damage as HP falls. Never restores HP. |
+
+**Target selection.** Start with weights of 8 for Tina, 4 for Darius, 2 for Alex and 1 for Sergio. Remove fallen targets. Increase the weight of an exposed ally he can finish. With Tina down, prioritize Darius. Reconsider Tina as soon as she returns. Lock a displayed target until impact. A valid interception must work. Never silently switch to the newly revived medic mid-swing.
+
+Mix single-target pressure with area attacks. Use a visible two-person warning when the party relies on interception. Show every affected portrait for a group hit. Allow at least one party decision after marking a lethal attack. Leave recovery after Last Resort. Keep the danger high without consecutive unavoidable party wipes.
+
+**His Father’s Son.** Sergio automatically gains fear and intimidation immunity, increased accuracy, stronger interception and SP recovery on a committed style change, once per normal turn. His shoulders settle. His hands lower. I Got You can save Tina, who can then save Darius. Guard and Scene Safe remain essential when the whole party is targeted.
+
+**Victory.** Any party member can finish any bar. If Tina is the last person standing, Knock It Off can end the fight. Never reset Volkov to 1 HP to give Sergio a scripted hit. Resolve the encounter separately from Volkov’s ultimate fate.
+
+### Score and staging
+
+Use Across the River before combat. Follow [the music guide](MUSIC.md) for cue IDs and quantized transitions. The current guide describes I advancing automatically and III resolving once. For this fight, provide a repeatable musical passage for a long first or third bar. Reserve the ending cadence for victory. If the party bursts through early, transition at the next suitable musical boundary without delaying input. Let defeat and retry cancel any queued movement. Test long stalls, skips and short phases. Keep the eight portrait beats in the bible in order.
+
+## Playtest checklist
+
+- [ ] Preview and actual order agree through ties, a quick attack, a heavy strike, a speed theft, a revive and an advance. No infinite bonus turns.
+- [ ] Verify Guard, damage over time, a multi-hit and an interception against every Heat tier. Confirm the scuff critical and meter reset.
+- [ ] Test simultaneous fatal and minor injuries with three charges, two charges and incapacitated Tina. No free recursive healing.
+- [ ] Run each individual ultimate, each duo and the four-person finish. Confirm costs once, including when animations are skipped.
+- [ ] Clear I separately with Darius, Alex and Sergio. Stall an underleveled party for ten cycles without a KO. Confirm the explanation and safe exit.
+- [ ] Record II untreated and with each counter. See three to four consecutive actions untreated, never five. Verify the preview changes when a penalty is removed.
+- [ ] In III, intercept for Tina, let her fall, revive her, observe the next target and defend a party telegraph. Win once with each possible final hitter.
+- [ ] Cross every bar with a multi-hit attack, a counter and a team ultimate. Verify one transition, correct portraits and music, and no stale queued attacks.
+- [ ] Record phase duration, net damage per healing cycle, longest enemy streak, KOs by character, unused skills and player understanding after each loss.
