@@ -51,6 +51,17 @@ static func set_fathers_hands(on: bool) -> bool:
 
 
 ## Sergio's basic Taser use (Tina's relationship arc).
+## Meets every unlock condition of the His Father's Hands memory except the
+## visit itself: Sergio's personal story done, all six neighborhood trees.
+static func ready_fathers_hands_memory() -> bool:
+	if not allowed():
+		return false
+	GameState.set_flag(FathersHandsMemory.STORY_FLAG)
+	for tree: TrainingData in Progression.get_training():
+		GameState.progression.add_training(tree.id, tree.steps)
+	return true
+
+
 static func set_taser_trained(on: bool) -> bool:
 	if not allowed():
 		return false

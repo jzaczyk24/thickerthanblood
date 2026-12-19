@@ -7,7 +7,8 @@ extends RefCounted
 const RATE: int = 22050
 
 ## Every sound this class can make.
-const KINDS: Array[StringName] = [&"horn", &"click", &"bump", &"dial_tone", &"keys", &"rattle", &"zip", &"ring"]
+const KINDS: Array[StringName] = [&"horn", &"click", &"bump", &"dial_tone", &"keys", &"rattle", &"zip", &"ring",
+		&"tap", &"engine", &"puck"]
 
 
 ## Plays [param kind] under [param parent]. Looping sounds (the dial tone)
@@ -54,6 +55,14 @@ static func make(kind: StringName) -> AudioStreamWAV:
 			for i: int in 2:
 				_tone(samples, [440.0, 480.0], 0.4, 0.25, true)
 				_silence(samples, 0.2)
+		&"tap":
+			# A palm caught: a short slap.
+			_noise(samples, 0.025, 0.7, 120.0)
+		&"engine":
+			# A car crawling past.
+			_tone(samples, [55.0, 82.0], 2.4, 0.3, true, 0.4)
+		&"puck":
+			_tone(samples, [900.0], 0.04, 0.4, false, 60.0)
 		_:
 			push_error("no placeholder sound %s" % kind)
 	var data := PackedByteArray()

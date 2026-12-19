@@ -1,0 +1,11 @@
+# Prologue 2 / One flight: "Car!" on the walk to the bakery.
+# The shouts are James's, word for word (QUEENS_DEEP_CUTS.md, Whitestone;
+# TTB-Playable-Prologue.md, beat 2). The kids have no portraits.
+
+# A kid yells.
+== start
+Kid: CAR!
+
+# When the car clears.
+== game_on
+Kid: GAME ON!

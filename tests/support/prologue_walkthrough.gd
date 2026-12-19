@@ -7,7 +7,9 @@ extends RefCounted
 ##
 ## Options for [method run]: ride ("come_up" or "wait"), socks_first (bool),
 ## take_tape (bool), exit ("stay" or "follow"), watch (bool), tapes (Array of
-## 0/1 picks from the crate), shoes (bool), baker (bool).
+## 0/1 picks from the crate), shoes (bool), baker (bool), lesson (bool: the
+## boxing lesson by the stove; dad_again needs it), hockey_goal (bool: score
+## to end the shift, else wait for the car).
 
 const P := preload("res://src/levels/prologue/prologue_scene.gd")
 
@@ -231,9 +233,11 @@ func garage(options: Dictionary) -> void:
 	if not flag(&"pro_hand_truck_asked"):
 		fail("never asked for the hand truck")
 	on_beat.call("1_board_on_chairs")
-	if options.get("dad_again", true):
-		await use_npc(node("Dad"), Vector2.UP)
-		await settle()
+	if options.get("lesson", true):
+		await lesson()
+		if options.get("dad_again", true):
+			await use_npc(node("Dad"), Vector2.LEFT)
+			await settle()
 	await place(Vector2(90, 256), Vector2.UP)
 	if not flag(&"pro_garage_checked"):
 		fail("garage not checked")
@@ -245,6 +249,83 @@ func garage(options: Dictionary) -> void:
 	await place(Vector2(300, 352), Vector2.DOWN)
 
 
+## Dad's palms by the stove: left, left, right. The first right sails past;
+## the second lands.
+func lesson() -> void:
+	await use_npc(node("Dad"), Vector2.UP)
+	var lvl: PrologueScene = level()
+	for attempt: int in 2:
+		if not await _until(func() -> bool: return lvl.get(&"drill") != null and int(lvl.get(&"lesson_tries")) == attempt + 1, 20.0):
+			fail("the palms never came up (try %d)" % (attempt + 1))
+			return
+		await frames(20)
+		for action: StringName in [&"move_left", &"move_left", &"move_right"]:
+			await press(action)
+			await frames(26)
+		if attempt == 0:
+			on_beat.call("1_sailing_past")
+	await until_free()
+	if not flag(&"pro_lesson_done"):
+		fail("the right never landed")
+	on_beat.call("1_coffee_ready")
+
+
+func _until(done: Callable, max_seconds: float) -> bool:
+	var start: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+		if done.call():
+			return true
+		await tree.physics_frame
+	return false
+
+
+## "Car!": take a shift, CAR!, both posts to the curb, GAME ON!, the net
+## back, the sticks handed off.
+func street_hockey(options: Dictionary) -> void:
+	await place(Vector2(305, 280), Vector2.RIGHT)
+	var lvl: PrologueScene = level()
+	if not await _until(func() -> bool: return int(lvl.get(&"hockey")) == 1, 10.0):
+		fail("never took a shift")
+		return
+	await frames(10)
+	on_beat.call("2_street_hockey")
+	if options.get("hockey_goal", true):
+		var puck: Node2D = node("Puck")
+		for shot: int in 4:
+			if lvl.get(&"goals") > 0:
+				break
+			await place(puck.global_position + Vector2(0, -12), Vector2.DOWN)
+			await frames(60)
+	if not await until_talking(20.0):
+		return
+	transcript.append("(CAR)")
+	await settle()
+	on_beat.call("2_car")
+	if options.get("stop_at_car", false):
+		return
+	var post: Node2D = node("PostWest")
+	await use_prop(post as StoryProp, Vector2.UP)
+	if not await _until(func() -> bool: return int(lvl.get(&"hockey")) == 3, 10.0):
+		fail("couldn't take the post")
+		return
+	await hold(&"move_up", func() -> bool: return int(lvl.get(&"hockey")) != 3, 600)
+	on_beat.call("2_goal_at_the_curb")
+	if not await until_talking(15.0):
+		return
+	await settle()
+	post = node("PostEast")
+	await use_prop(post as StoryProp, Vector2.UP)
+	if not await _until(func() -> bool: return int(lvl.get(&"hockey")) == 3, 10.0):
+		fail("couldn't take the post to put the net back")
+		return
+	await hold(&"move_down", func() -> bool: return flag(&"pro_goal_back"), 600)
+	await until_free()
+	await use_npc(node("StickKid"), Vector2.DOWN)
+	await frames(4)
+	if not flag(&"pro_hockey_done"):
+		fail("the sticks were never handed off")
+
+
 func street(options: Dictionary) -> void:
 	if not await reach(P.STREET):
 		return
@@ -252,6 +333,9 @@ func street(options: Dictionary) -> void:
 	await settle()
 	if MusicManager.get_current_key() != &"150th_street":
 		fail("150th Street isn't playing when Alex falls in (%s)" % MusicManager.get_current_key())
+	await street_hockey(options)
+	if not failures.is_empty():
+		return
 	await use_npc(node("Lou"), Vector2.DOWN)
 	await settle()
 	var cart: HandTruck = node("HandTruck")

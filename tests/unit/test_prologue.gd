@@ -10,7 +10,8 @@ const FILES: Array[String] = [
 	"res://data/dialogue/prologue_5_left_channel.txt", "res://data/dialogue/prologue_6_the_ride.txt",
 	"res://data/dialogue/prologue_7_twelve_years.txt",
 ]
-const SCENES: Array[String] = [P.MORALES_HOUSE, P.STREET, P.LOU_LANDING, P.BAKERY, P.MALBA_HOUSE, P.ALEX_ROOM, P.SERGIO_ROOM]
+const SCENES: Array[String] = [P.MORALES_HOUSE, P.STREET, P.LOU_LANDING, P.BAKERY, P.MALBA_HOUSE, P.ALEX_ROOM, P.SERGIO_ROOM,
+	FathersHandsMemory.SCENE]
 
 
 func before_each() -> void:
@@ -94,6 +95,12 @@ func test_full_prologue_come_up_take_tape_stay_at_sink() -> void:
 	assert_true(await _await_scene(GameState.FIRST_LEVEL) != null, "out the back door onto 150th Street, 2002")
 	var lines: PackedStringArray = walk.get(&"transcript")
 	assert_true(lines.has("Alex: Look me in the eye before you say it."), "lines play as written")
+	assert_true(lines.has("Kid: CAR!") and lines.has("Kid: GAME ON!"), "street hockey on the way")
+	assert_true(lines.find("Kid: GAME ON!") < lines.find("Lou: Tell your old man I’ll bring it right back. Soon as I get this upstairs."),
+			"the game comes before Lou")
+	assert_eq(PrologueMemory.recall(PrologueMemory.LESSON), 2, "the boxing lesson")
+	assert_eq(PrologueMemory.recall(PrologueMemory.HAND_TRUCK), "ettore_trunk")
+	assert_eq(PrologueMemory.recall(PrologueMemory.GOOD_TAPE), "taken")
 	assert_true(lines.has("Ettore: Yes."))
 	assert_true(lines.count("Dee: You got the fifty?") == 1)
 	assert_true(lines.has("Dee: I told you about the speaker, right?"))
@@ -105,7 +112,8 @@ func test_full_prologue_wait_in_car_socks_first_leave_tape_follow_alex() -> void
 	await _new_game()
 	var walk: RefCounted = Walkthrough.new(tree)
 	await walk.call(&"run", {"ride": "wait", "socks_first": true, "take_tape": false, "exit": "follow",
-			"watch": false, "shoes": false, "dad_again": false, "baker": false, "tapes": [1, 0, 1, 1]})
+			"watch": false, "shoes": false, "dad_again": false, "baker": false, "tapes": [1, 0, 1, 1],
+			"lesson": false, "hockey_goal": false})
 	_check(walk)
 	assert_true(GameState.is_flag_set(&"pro_ride_wait"))
 	assert_true(not GameState.is_flag_set(&"pro_good_tape_taken"), "the good tape stayed on the desk")
@@ -114,6 +122,8 @@ func test_full_prologue_wait_in_car_socks_first_leave_tape_follow_alex() -> void
 	var lines: PackedStringArray = walk.get(&"transcript")
 	assert_true(lines.has("Ettore: Okay. I’m right outside."))
 	assert_true(lines.has("Sergio: Apparently."))
+	assert_eq(PrologueMemory.recall(PrologueMemory.LESSON), 0, "lesson skipped")
+	assert_true(PrologueMemory.recall(PrologueMemory.STREET_HOCKEY, false), "the shift ends with the car either way")
 
 
 func test_new_game_clears_every_prologue_choice() -> void:

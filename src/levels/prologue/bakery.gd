@@ -45,6 +45,7 @@ func _leave_the_cart() -> void:
 	cart.release(WINDOW_SPOT)
 	cart.grabbable = false
 	set_cart_place("bakery", HandTruck.Cargo.EMPTY)
+	PrologueMemory.record(PrologueMemory.HAND_TRUCK, "bakery")
 	GameState.set_flag(&"pro_cart_at_bakery")
 	await say(&"counter")
 
@@ -81,6 +82,7 @@ func _pickup() -> void:
 	unpose(_ettore)
 	cart.visible = false
 	_ettore.set_present(false)
+	PrologueMemory.record(PrologueMemory.HAND_TRUCK, "ettore_trunk")
 	PlaceholderSfx.play(self, &"bump", -10.0)
 	await wait(0.8)
 	await _baker.walk_to(Vector2(400, 270), 50.0)

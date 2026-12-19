@@ -1,0 +1,11 @@
+# His Father's Hands. Whitestone, years before the stereo, remembered in 2002.
+# Lines are James's (STORY_BIBLE.md, "His Father's Hands"), word for word.
+# Staging lives in src/levels/prologue/fathers_hands_memory.gd. The moods
+# only pick portraits.
+
+== start
+Father (neutral): You know what these are for?
+Sergio (laugh): Fighting.
+Father (tease): Sometimes. What else?
+Sergio (neutral): I don’t know.
+Father (neutral): Helping somebody back up.

@@ -22,6 +22,96 @@ At 3:58, fourteen-year-old Dee sells Sergio the stereo for $50 at his aunt’s h
 | 5 Left channel | `alex_room.tscn` | `alex_room.gd` |
 | 6 The ride | `malba_house.tscn` (`morning`), `sergio_room.tscn`, street (`bakery_stop`), bakery (`pickup`), Malba (`bag`), Alex's room (`bag`) | as above |
 | 7 Twelve years later | `malba_house.tscn` (stage `2002`) | `malba_house.gd` |
+| Late game: His Father's Hands | `fathers_hands_memory.tscn` (Morales kitchen, 2002) | `fathers_hands_memory.gd` |
+
+## Added from the latest story bible and deep cuts (2026-12-19)
+
+- **The boxing lesson** (STORY_BIBLE.md, "His Father's Hands"). After Sergio
+  asks for the hand truck, talking to Dad sends him to the stove to wait for
+  the coffee with his palms up. The prompts over his palms read L L R
+  (move left twice, move right once; `PalmDrill`). The first right sails
+  past: Dad moves the palm and Sergio overshoots. Mom then walks to the
+  silverware drawer between them, and they step apart until she's done.
+  The second try lands, Dad turns to Sergio, and the coffee is ready. It's
+  wordless and optional (talking to Dad again after it plays the shelves
+  line). Wrong directions only flash the prompt. `pro_lesson_done`.
+- **Gloria Pizza plate** on the counter and the **JHS 194 gym shirt**
+  (MORALES on the tag) over a chair. Both are labelled stand-ins until
+  there's art. There's no inspection text, because the script gives none.
+- **Street hockey** ("Car!", QUEENS_DEEP_CUTS.md). After Alex falls in,
+  walking east from the house (`HockeyZone`) starts the boys' shift, and
+  the camera holds the reference shot with the bakery door in view. Walking
+  into the ball hits it. After the first goal, or 14 seconds, a car waits
+  at the west edge and a kid yells "CAR!". Take a post (either one) and
+  Alex walks to the other. Up/down then moves the goal, both posts, Sergio
+  and Alex together, and only while both hold on. Once the goal is at the
+  curb, the car crawls past and "GAME ON!". Drag the net back, then hand
+  the sticks off by talking to the kid on the curb. Lou's beat waits for
+  this (`pro_hockey_done`). The shouts are in
+  `data/dialogue/prologue_2_street_hockey.txt`. The kids are default
+  placeholder sprites, and the passing car is the sedan cutout tinted blue.
+- **What the prologue remembers** (`PrologueMemory`,
+  `src/levels/prologue/prologue_memory.gd`). Later content reads these
+  `mem_*` flags instead of the `pro_*` staging flags. New Game clears them.
+
+| Key | Values |
+|---|---|
+| `mem_hand_truck` | `lou`, `bakery`, `ettore_trunk` (lifted into Ettore's trunk Sunday morning) |
+| `mem_stereo` | `alex_room` once fixed and playing (never sold: `data/keepsakes/secondhand_stereo.tres`) |
+| `mem_last_tape` | the cue of the last tape played in 1990 |
+| `mem_good_tape` | `taken` / `left` |
+| `mem_gloria_plate`, `mem_gym_shirt` | seen; the shirt is `morales_kitchen` (2002: the hall closet) |
+| `mem_moms_shoes` | looked at |
+| `mem_boxing_lesson_tries` | 0 if skipped, else tries (2) |
+| `mem_street_hockey` | took the shift |
+| `mem_ride` | `come_up` / `wait` |
+
+## 2002 street hockey callback: the reference
+
+`data/prologue/street_hockey_framing.tres` (`StreetHockeyFraming`) is the
+1990 shot, measured from one point on the curb line (`curb_anchor`, (600, 300)
+in `street_1990.tscn`). The 1990 scene is laid out from it and holds its
+camera on it, so the same numbers give the same shot on any curb:
+
+- camera centre = anchor + (0, 0), 640x360 view, no zoom, north up
+- goal in play at anchor + (0, 118), at the curb at anchor + (0, 20); posts
+  22 px either side
+- car lane base line at anchor.y + 104; it waits at anchor.x - 420 and
+  leaves past anchor.x + 760 (west to east)
+- stick kid on the curb at anchor + (-150, -4), goalie at anchor + (0, 126)
+- landmark in frame: the bakery door at anchor + (232, -76)
+
+For 2002, put the anchor on the matching curb of the 2002 street and use
+`camera_center(anchor)`, `goal_play(anchor)` and the rest. Then, per the
+deep cuts: the brothers are in the car, Alex waits for a kid to get his
+stick clear, and "GAME ON!" comes through the open window as they pull away
+(no flashback, achievement or prompt). The 2002 street is a different map
+at a different scale, so the matching curb is James's call.
+
+## His Father's Hands (late game)
+
+`FathersHandsMemory` (`src/levels/prologue/fathers_hands_memory.gd`) is a
+self-contained scene that can be tested on its own.
+
+- Unlock (`why_locked()`): Sergio's personal story finished (flag
+  `completed_sergio_personal_story`, for that story's last beat to set) and
+  every neighborhood discipline mastered (all six training trees,
+  `Progression.neighborhoods_completed()`). Then the revisit:
+  `FathersHandsMemory.visit(tree)` from whatever leads to the apartment.
+  Before that, the kitchen is just a kitchen.
+- In the 2002 kitchen (same camera as 1990), standing where his father
+  stood by the stove starts it. The afternoon from years before the stereo
+  plays the bible's exchange word for word
+  (`data/dialogue/memory_his_fathers_hands.txt`). Father holds out a hand,
+  the player takes it (interact), and halfway up he pulls Sergio down into
+  the chair. Back in the kitchen the player catches R R and the left palm
+  moves out of reach (L). He smiles.
+- It sets `memory_fathers_hands_seen` and
+  `GameStateNode.FATHERS_HANDS_FLAG`. The next look at Sergio's empty
+  weapon slot shows "He taught you more than you realized." once.
+- Developer shortcut: **DEV: HIS FATHER'S HANDS** on the debug title meets
+  the conditions and goes there (`DevUnlocks.ready_fathers_hands_memory()`).
+- Not placed yet: no door to the Morales apartment exists on the 2002 map.
 
 - Scenes are generated: edit `tools/build_prologue.gd`, then run
   `godot --headless --path . --import` and
@@ -124,3 +214,8 @@ street and most props. Still missing, all outside that pack by its README:
 | Ettore behind the wheel | seen through Sergio's window; a label now |
 | Sound effects | horn, door/phone click, receiver bump, dial tone, keys, cart rattle on stairs, zip, phone ring; synthesized placeholders now |
 | Backgrounds at native 640x360 | optional: the 1182x665 halves are scaled down |
+| Coffee pot, Gloria Pizza plate, JHS 194 gym shirt | labelled blocks on the Morales counter and chair |
+| Boxing lesson | Dad's palms-up pose uses `reach_high`; Sergio's taps are a nudge; a jab pose would help |
+| Street hockey | kids (stick holder, goalie), sticks, ball, goal, a passing car (the sedan tinted now), paired lift/drag of the goal |
+| Morales kitchen, 2002 | the memory reuses the 1990 painting, so Mom's shoes are still on the table; needs an emptier 2002 variant from the same camera |
+| His Father's Hands memory | the living room and armchair (a tinted kitchen and a labelled block now), Sergio younger than 16 (the 1990 sheet stands in), father holding out a hand (`reach_back` now) |

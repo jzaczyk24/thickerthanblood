@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/prologue/fathers_hands_memory.gd" id="1_i3ilt"]
+[ext_resource type="Texture2D" path="res://assets/environment/prologue/kitchens.png" id="2_h3eye"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_mvtta"]
+[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="4_vworv"]
+[ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="5_r30u2"]
+[ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="6_d61h8"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/prologue/dad_frames.tres" id="7_b04gi"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/prologue/sergio_1990_frames.tres" id="8_u0ptf"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="9_e6jah"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_upmfj"]
+[ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_6u44f"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="12_7g2io"]
+[ext_resource type="Script" path="res://src/world/story_zone.gd" id="13_4x7au"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3caf2"]
+atlas = ExtResource("2_h3eye")
+region = Rect2(0, 0, 1182, 665)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t3spt"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xi7xr"]
+distance = -360.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8jegr"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_43r7n"]
+normal = Vector2(-1, 0)
+distance = -640.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44xei"]
+size = Vector2(32, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8rmq"]
+size = Vector2(260, 10)
+
+[node name="FathersHandsMemory" type="Node2D" unique_id=801626943]
+script = ExtResource("1_i3ilt")
+dialogue_path = "res://data/dialogue/memory_his_fathers_hands.txt"
+teen_cast = false
+
+[node name="Ground" type="Node2D" parent="." unique_id=665635708]
+z_index = -10
+
+[node name="Floor0" type="ColorRect" parent="Ground" unique_id=711259822]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.09, 1)
+
+[node name="Backdrop" type="Sprite2D" parent="Ground" unique_id=1207270555]
+texture_filter = 2
+scale = Vector2(0.54145515, 0.5413534)
+texture = SubResource("AtlasTexture_3caf2")
+centered = false
+
+[node name="MemoryTint" type="ColorRect" parent="Ground" unique_id=953261650]
+unique_name_in_owner = true
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.58, 0.38, 0.16, 0.5)
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1900615592]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1304257637]
+shape = SubResource("WorldBoundaryShape2D_t3spt")
+
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=1601335872]
+shape = SubResource("WorldBoundaryShape2D_xi7xr")
+
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1180560705]
+shape = SubResource("WorldBoundaryShape2D_8jegr")
+
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=1227745861]
+shape = SubResource("WorldBoundaryShape2D_43r7n")
+
+[node name="World" type="Node2D" parent="." unique_id=855324687]
+y_sort_enabled = true
+
+[node name="Player" parent="World" unique_id=2131333779 instance=ExtResource("3_mvtta")]
+unique_name_in_owner = true
+position = Vector2(290, 315)
+
+[node name="Solid1" parent="World" unique_id=1978518749 instance=ExtResource("4_vworv")]
+position = Vector2(320, 234)
+size = Vector2(640, 234)
+color = Color(0, 0, 0, 0)
+
+[node name="Solid2" parent="World" unique_id=1154853330 instance=ExtResource("4_vworv")]
+position = Vector2(554, 360)
+size = Vector2(172, 164)
+color = Color(0, 0, 0, 0)
+
+[node name="Armchair" parent="World" unique_id=1081095844 instance=ExtResource("4_vworv")]
+unique_name_in_owner = true
+position = Vector2(302, 296)
+script = ExtResource("5_r30u2")
+label_text = "ARMCHAIR (LIVING ROOM STAND-IN)"
+solid = false
+interactive = false
+reach = Vector2(40, 40)
+art = null
+art_rect = Rect2(0, 0, 0, 0)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(64, 24)
+color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="Father" parent="World" unique_id=1864974617 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("6_d61h8")]
+unique_name_in_owner = true
+position = Vector2(296, 300)
+dialogue_box = NodePath("../../DialogueBox")
+frames = ExtResource("7_b04gi")
+
+[node name="YoungSergio" parent="World" unique_id=1938943353 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("6_d61h8")]
+unique_name_in_owner = true
+position = Vector2(330, 326)
+dialogue_box = NodePath("../../DialogueBox")
+start_facing = 4
+frames = ExtResource("8_u0ptf")
+
+[node name="Spawn_home" type="Marker2D" parent="World" unique_id=1511750097]
+position = Vector2(290, 315)
+script = ExtResource("9_e6jah")
+id = &"home"
+facing = Vector2(0, -1)
+
+[node name="GameCamera" parent="." unique_id=1920653838 node_paths=PackedStringArray("target") instance=ExtResource("10_upmfj")]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 360
+target = NodePath("../World/Player")
+
+[node name="DebugOverlay" parent="." unique_id=1369276806 node_paths=PackedStringArray("player") instance=ExtResource("11_6u44f")]
+visible = false
+player = NodePath("../World/Player")
+
+[node name="DialogueBox" parent="." unique_id=569908016 node_paths=PackedStringArray("player") instance=ExtResource("12_7g2io")]
+unique_name_in_owner = true
+player = NodePath("../World/Player")
+
+[node name="FatherSpot" type="Area2D" parent="." unique_id=45442558]
+unique_name_in_owner = true
+position = Vector2(432, 262)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("13_4x7au")
+
+[node name="Shape" type="CollisionShape2D" parent="FatherSpot" unique_id=2062479958]
+shape = SubResource("RectangleShape2D_44xei")
+
+[node name="ExitZone" type="Area2D" parent="." unique_id=658421193]
+unique_name_in_owner = true
+position = Vector2(310, 355)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("13_4x7au")
+
+[node name="Shape" type="CollisionShape2D" parent="ExitZone" unique_id=1835190454]
+shape = SubResource("RectangleShape2D_h8rmq")

@@ -167,6 +167,21 @@ func _show_slot() -> void:
 	_rows.append("back")
 	show_list(EquipmentData.slot_name(slot), options, "")
 	_select(0)
+	if slot == EquipmentData.Slot.WEAPON:
+		_maybe_reveal_hands(m)
+
+
+## The first look at Sergio's empty weapon slot after the memory
+## (STORY_BIBLE.md, "His Father's Hands"), verbatim.
+const HANDS_REVEAL_FLAG: StringName = &"seen_fathers_hands_slot"
+const HANDS_REVEAL: String = "He taught you more than you realized."
+
+
+func _maybe_reveal_hands(m: CharacterState) -> void:
+	if m.data.id != &"player" or not m.has_fathers_hands() or GameState.is_flag_set(HANDS_REVEAL_FLAG):
+		return
+	GameState.set_flag(HANDS_REVEAL_FLAG)
+	set_message(HANDS_REVEAL)
 
 
 ## LOOK mode: looks the party has acquired for [member slot].
@@ -239,6 +254,7 @@ func _update_footer() -> void:
 						EquipmentComparison.make(m, m.default_slot(gear), gear, get_party()).describe()]
 			elif row is int and row == EquipmentData.Slot.WEAPON:
 				text = weapon_text(m, m.get_weapon())
+				_maybe_reveal_hands(m)
 		Mode.SLOT:
 			if row is EquipmentData or (row == null and index == 0 and m.get_equipped(slot) != null):
 				var gear: EquipmentData = row as EquipmentData
