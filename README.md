@@ -14,6 +14,16 @@ Sergio is the man the Don sends to negotiate. At home, they’re brothers.
 *Thicker Than Blood* is a single-player, 16-bit-inspired crime JRPG with turn-based combat,
 timed inputs and a slice from Freddy’s when you’re running low on health.
 
+## Queens, 3 a.m.
+
+![Dee, Tina, Sergio and Alex sharing fries and coffee in a Queens diner](docs/images/party/diner.png)
+
+> **Dee** “Yo, serious question. When this is over, are we still gonna hang out?”
+>
+> **Alex** “You asking us to be your friends?”
+
+[Dee in Jamaica](docs/images/party/dee_jamaica.png) · [Tina in Astoria](docs/images/party/tina_astoria.png)
+
 ## Playable build
 
 The current Godot 4.8 build starts in Whitestone. Walk down 150th Street, talk to the
