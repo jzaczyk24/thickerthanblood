@@ -11,3 +11,15 @@ extends Resource
 ## Enemies only: chance, 0 to 1, of using [member special] on a turn when
 ## there's enough stamina for it.
 @export_range(0.0, 1.0) var special_chance: float = 0.0
+## Combat skills to choose from (shared-rule moves; character kits come
+## later). Empty means just [member special].
+@export var skills: Array[AbilityData] = []
+
+@export_group("Look")
+## Small portrait for the turn order and party panel (64x64 set). Enemies
+## without one show their initial.
+@export var portrait: Texture2D
+## Battle sprite; empty uses the placeholder figure.
+@export var battle_frames: SpriteFrames
+## Battle sprite frame height, for placing it on the ground line.
+@export var battle_sprite_height: int = 48

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_dmesq"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_c8uxi"]
+[ext_resource type="Resource" path="res://data/statuses/dev/hasted.tres" id="3_u8qb2"]
+
+[resource]
+script = ExtResource("1_dmesq")
+id = &"dev_haste"
+display_name = "PLACEHOLDER Haste"
+description = "PLACEHOLDER: shared-rule test move, not a character kit."
+stamina_cost = 8
+target = 2
+power_percent = 0
+statuses = Array[ExtResource("2_c8uxi")]([ExtResource("3_u8qb2")])

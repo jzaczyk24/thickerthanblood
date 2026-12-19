@@ -106,4 +106,4 @@ func test_buy_better_clothing_put_it_on_and_see_the_stats() -> void:
 	assert_eq(GameState.player.get_equipped(EquipmentData.Slot.CLOTHING), JACKET, "wearing it")
 	assert_eq(GameState.player.get_stats().defense, defense_before + JACKET.modifiers.defense, "defense up")
 	assert_true(level.item_menu.get_options().has("Clothing: Leather jacket"), "menu shows it worn")
-	assert_true(level.item_menu._footer.text.contains("DEF %d" % (defense_before + JACKET.modifiers.defense)), "menu shows the new stats")
+	assert_true(level.item_menu._footer.text.contains("VIT %d" % (defense_before + JACKET.modifiers.defense)), "menu shows the new stats")

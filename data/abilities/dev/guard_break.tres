@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_82lkm"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_tdepl"]
+
+[resource]
+script = ExtResource("1_82lkm")
+id = &"dev_guard_break"
+display_name = "PLACEHOLDER Guard Break"
+description = "PLACEHOLDER: shared-rule test move, not a character kit."
+stamina_cost = 8
+power_percent = 100
+guard_break = true

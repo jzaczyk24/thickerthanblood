@@ -97,7 +97,7 @@ func test_shops_sell_equipment_like_items() -> void:
 
 
 func test_describe_modifiers() -> void:
-	assert_eq(_gear(EquipmentData.Slot.WEAPON, 3, -1).describe_modifiers(), "ATK +3, DEF -1")
+	assert_eq(_gear(EquipmentData.Slot.WEAPON, 3, -1).describe_modifiers(), "STR +3, VIT -1")
 	assert_eq(EquipmentData.slot_name(EquipmentData.Slot.ACCESSORY), "Accessory")
 
 

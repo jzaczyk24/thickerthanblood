@@ -140,7 +140,7 @@ func test_every_item_resource_is_valid() -> void:
 		assert_true(not String(item.id).is_empty(), "%s has an id" % file)
 		assert_true(not ids.has(item.id), "%s id is unique" % file)
 		ids.append(item.id)
-		assert_true(item.restore_health > 0 or item.restore_stamina > 0, "%s restores something" % file)
+		assert_true(item.restore_health > 0 or item.restore_stamina > 0 or item.revive_health > 0, "%s restores something" % file)
 		assert_true(item.price >= 0, "%s price" % file)
 	assert_true(ids.has(&"pizza_slice"), "the slice exists")
 

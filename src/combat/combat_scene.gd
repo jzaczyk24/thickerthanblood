@@ -1,33 +1,43 @@
 class_name CombatScene
 extends Control
-## The battle screen: placeholder combatants, health and stamina bars, a
-## command menu and action feedback, driving a [Battle].
+## The battle screen: up to four party members against any number of
+## enemies, the next eight actions along the top with portraits, a command
+## menu that previews the turn order as you highlight moves and targets, and
+## action feedback, driving a [Battle]. Placeholder art and layout.
 ##
-## Call [method setup] before adding it to the tree. Otherwise it fights
-## GameState's encounter in progress and then changes scene to wherever
-## [method GameStateNode.finish_encounter] says; with no encounter it fights
-## the placeholder enemy. Emits [signal finished] once the result has been
-## shown and confirmed.
+## Call [method setup] (and optionally [method setup_party]) before adding
+## it to the tree. Otherwise it fights GameState's encounter in progress and
+## then changes scene to wherever [method GameStateNode.finish_encounter]
+## says; with no encounter it fights the placeholder enemy. Emits
+## [signal finished] once the result has been shown and confirmed.
 
 signal finished(outcome: Battle.Outcome)
 
-enum Mode { WAITING, COMMAND, TARGET, ITEM, ENDED }
+enum Mode { WAITING, COMMAND, SKILL, TARGET, ITEM, ENDED }
 
 const DEFAULT_ENEMY: CharacterData = preload("res://data/enemies/placeholder_enemy.tres")
 const FRAMES: SpriteFrames = preload("res://assets/placeholder/characters/player_frames.tres")
-## Sergio, the player (James, 2026-12-17). 48x64 frames.
-const PLAYER_FRAMES: SpriteFrames = preload("res://assets/characters/sergio/sergio_frames.tres")
 const SPRITE_SCRIPT: GDScript = preload("res://src/actors/directional_sprite.gd")
 const FONT_SIZE: int = 12
+const SMALL_FONT: int = 9
 const CURSOR: String = "> "
 const ENEMY_TINT := Color(1, 0.55, 0.55)
 const HEALTH_COLOR := Color(0.35, 0.85, 0.4)
 const STAMINA_COLOR := Color(0.35, 0.65, 1)
-## Turn order strip along the top: one slot per upcoming action.
-const QUEUE_SLOT := Vector2(72, 18)
+const PARTY_COLOR := Color(1, 0.88, 0.45)
+const ENEMY_COLOR := Color(1, 0.65, 0.65)
+const DIM := Color(0.55, 0.55, 0.62)
+const PREVIEW_BORDER := Color(1, 0.8, 0.2)
+## Shared commands (docs/COMBAT_DESIGN.md, "Turn order"), in menu order.
+const COMMANDS: PackedStringArray = ["Attack", "Skills", "Guard", "Item", "Signature", "Ultimate", "Escape"]
+## Rows the command, skill, item and target menus show at once.
+const MENU_ROWS: int = 4
+## Turn order strip: one slot per upcoming action.
+const QUEUE_SLOT := Vector2(44, 44)
 const QUEUE_GAP: int = 4
-const PARTY_QUEUE_COLOR := Color(1, 0.88, 0.45)
-const ENEMY_QUEUE_COLOR := Color(1, 0.65, 0.65)
+const PORTRAIT_SIZE := Vector2(32, 32)
+## Where party members stand, by slot; enemies stack on the left.
+const PARTY_SPOTS: Array[Vector2] = [Vector2(470, 150), Vector2(530, 182), Vector2(458, 214), Vector2(518, 246)]
 
 ## Seconds each action's message stays up before the next turn. Tests set 0.
 @export var turn_delay: float = 0.9
@@ -37,26 +47,35 @@ var mode: Mode = Mode.WAITING
 
 var _enemy_data: Array[CharacterData] = []
 var _player_state: CharacterState
+var _allies: Array[CharacterState] = []
+var _can_escape: bool = false
 var _inventory: Inventory
 var _rng: RandomNumberGenerator
 var _options: PackedStringArray = []
+var _enabled: Array[bool] = []
 var _selected: int = 0
 var _items: Array[ItemData] = []
+var _skills: Array[AbilityData] = []
+var _targets: Array[Combatant] = []
 var _guard := PressGuard.new()
 var _finished: bool = false
 var _just_acted: bool = false
-## The command waiting for a target: &"attack" or &"special".
+## What's waiting for a target: &"attack", &"skill" or &"item".
 var _pending: StringName = &""
+var _pending_skill: AbilityData
+var _pending_item: ItemData
+## The turn order the strip shows: the forecast, or a preview while choosing.
+var _shown_order: Array[Combatant] = []
 
 var _message: Label
 var _menu: VBoxContainer
 var _menu_title: Label
-var _player_hp: ProgressBar
-var _player_sp: ProgressBar
-var _player_numbers: Label
+var _menu_box: VBoxContainer
+var _cursor: Polygon2D
 var _sprites: Dictionary[Combatant, Node2D] = {}
 var _enemy_bars: Dictionary[Combatant, ProgressBar] = {}
-var _queue_slots: Array[Label] = []
+var _party_rows: Dictionary[Combatant, Dictionary] = {}
+var _queue_panels: Array[PanelContainer] = []
 
 
 ## Who to fight, with whose health and items. [param rng] makes it repeatable.
@@ -66,6 +85,12 @@ func setup(enemies: Array[CharacterData], player_state: CharacterState,
 	_player_state = player_state
 	_inventory = inventory
 	_rng = rng
+
+
+## The rest of the party (up to three) and whether Escape is allowed.
+func setup_party(allies: Array[CharacterState], can_escape: bool = false) -> void:
+	_allies = allies
+	_can_escape = can_escape
 
 
 func _ready() -> void:
@@ -80,7 +105,8 @@ func _ready() -> void:
 	var states: Array[CharacterState] = []
 	for data: CharacterData in _enemy_data:
 		states.append(CharacterState.new(data))
-	battle = Battle.new(_player_state, states, _inventory, _rng)
+	battle = Battle.new(_player_state, states, _inventory, _rng, _allies)
+	battle.can_escape = _can_escape
 	_build()
 	battle.action_resolved.connect(_on_action)
 	battle.ended.connect(_on_ended)
@@ -103,7 +129,7 @@ func _physics_process(_delta: float) -> void:
 		Mode.ENDED:
 			if pick:
 				confirm()
-		Mode.COMMAND, Mode.TARGET, Mode.ITEM:
+		Mode.COMMAND, Mode.SKILL, Mode.TARGET, Mode.ITEM:
 			if Input.is_action_just_pressed(&"move_down"):
 				_select(wrapi(_selected + 1, 0, _options.size()))
 			elif Input.is_action_just_pressed(&"move_up"):
@@ -111,10 +137,10 @@ func _physics_process(_delta: float) -> void:
 			if pick:
 				_pick(_selected)
 			elif back and mode != Mode.COMMAND:
-				_show_commands()
+				_back()
 
 
-## Command menu choices, in order.
+## Menu choices showing now, in order.
 func get_options() -> PackedStringArray:
 	return _options
 
@@ -126,17 +152,30 @@ func get_message() -> String:
 ## Picks option [param index] in whatever menu is showing, as if chosen with
 ## the cursor.
 func choose(index: int) -> void:
-	if mode in [Mode.COMMAND, Mode.TARGET, Mode.ITEM] and index >= 0 and index < _options.size():
+	if mode in [Mode.COMMAND, Mode.SKILL, Mode.TARGET, Mode.ITEM] and index >= 0 and index < _options.size():
+		_select(index)
 		_pick(index)
+
+
+## Moves the cursor to [param index] without choosing, as hovering does: the
+## turn order previews it.
+func highlight(index: int) -> void:
+	if index >= 0 and index < _options.size():
+		_select(index)
 
 
 ## Who the turn order strip shows, soonest first (whoever is acting first).
 func get_turn_order_names() -> PackedStringArray:
 	var names: PackedStringArray = []
-	for slot: Label in _queue_slots:
-		if slot.get_parent().visible:
-			names.append(slot.text)
+	for who: Combatant in _shown_order:
+		names.append(who.get_display_name())
 	return names
+
+
+## True while the strip shows a highlighted move's preview rather than the
+## plain forecast.
+func is_previewing() -> bool:
+	return _shown_order != battle.get_turn_order() if battle != null and not battle.is_over() else false
 
 
 ## Leaves the result screen.
@@ -152,59 +191,123 @@ func _leave(outcome: Battle.Outcome) -> void:
 	var restore: bool = GameState.encounter == null or GameState.encounter.restore_music_after
 	# Before the scene changes, so a loss goes straight to the Game Over cue
 	# and exploration music is never heard in between.
-	MusicManager.end_battle(won, restore)
-	var next: String = GameState.finish_encounter(won)
+	MusicManager.end_battle(won or outcome == Battle.Outcome.ESCAPED, restore)
+	var next: String = GameState.finish_encounter(won) if outcome != Battle.Outcome.ESCAPED \
+			else GameState.leave_encounter()
 	get_tree().change_scene_to_file.call_deferred(next)
 
 
+# ---- menus ----------------------------------------------------------------
+
+func _actor() -> Combatant:
+	return battle.get_current_actor()
+
+
 func _pick(index: int) -> void:
+	if index < _enabled.size() and not _enabled[index]:
+		_show_message(_why_disabled(index))
+		return
 	match mode:
 		Mode.COMMAND:
 			match index:
 				0:
-					_choose_target(&"attack")
+					_choose_target(&"attack", battle.get_living_enemies())
 				1:
-					if battle.player.can_use_special():
-						_choose_target(&"special")
-					else:
-						_show_message("Not enough SP.")
+					_show_skills()
 				2:
+					battle.guard()
+				3:
 					_show_items()
+				6:
+					battle.escape()
+		Mode.SKILL:
+			if index >= _skills.size():
+				return
+			var skill: AbilityData = _skills[index]
+			var why: String = battle.why_not(skill)
+			if why != "":
+				_show_message(why)
+				return
+			_pending_skill = skill
+			if skill.is_single_target():
+				_choose_target(&"skill", battle.get_targets(skill))
+			else:
+				battle.use_skill(skill)
 		Mode.TARGET:
-			var targets: Array[Combatant] = battle.get_living_enemies()
-			_act(_pending, targets[index])
+			_act(_targets[index])
 		Mode.ITEM:
 			if index >= _items.size():
 				return
 			var item: ItemData = _items[index]
-			if battle.use_item(item) == null:
+			_pending_item = item
+			var targets: Array[Combatant] = battle.get_item_targets(item).filter(
+					func(c: Combatant) -> bool: return item.would_help(c.state))
+			if targets.is_empty():
 				_show_message("Not needed right now.")
+			elif targets.size() == 1 and targets[0] == _actor():
+				_act(targets[0], &"item")
+			else:
+				_choose_target(&"item", targets)
 
 
-func _choose_target(command: StringName) -> void:
+func _why_disabled(index: int) -> String:
+	if mode != Mode.COMMAND:
+		return "Not now."
+	match index:
+		4:
+			return "No signature move yet: character kits come later."
+		5:
+			return "No ultimate yet: meters come with the character kits."
+		6:
+			return "Can't escape this fight."
+	return "Not now."
+
+
+func _choose_target(command: StringName, targets: Array[Combatant]) -> void:
 	_pending = command
-	var targets: Array[Combatant] = battle.get_living_enemies()
 	if targets.size() == 1:
-		_act(command, targets[0])
+		_act(targets[0])
 		return
+	_targets = targets
 	var names := PackedStringArray()
 	for target: Combatant in targets:
-		names.append(target.get_display_name())
+		names.append(_target_label(target))
 	_show_menu(Mode.TARGET, "Target", names)
 
 
-func _act(command: StringName, target: Combatant) -> void:
-	if command == &"special":
-		battle.use_special(target)
+func _act(target: Combatant, command: StringName = &"") -> void:
+	match command if command != &"" else _pending:
+		&"skill":
+			battle.use_skill(_pending_skill, target)
+		&"item":
+			if battle.use_item(_pending_item, target) == null:
+				_show_message("Not needed right now.")
+		_:
+			battle.attack(target)
+
+
+func _back() -> void:
+	if mode == Mode.TARGET and _pending == &"skill":
+		_show_skills()
+	elif mode == Mode.TARGET and _pending == &"item":
+		_show_items()
 	else:
-		battle.attack(target)
+		_show_commands()
 
 
 func _show_commands() -> void:
-	var special: AbilityData = battle.player.get_special()
-	var special_name: String = "%s (%d SP)" % [special.display_name, special.stamina_cost] \
-			if special != null else "Special"
-	_show_menu(Mode.COMMAND, "Command", PackedStringArray(["Attack", special_name, "Items"]))
+	var enabled: Array[bool] = [true, not _actor().get_skills().is_empty(), true, true, false, false, battle.can_escape]
+	_show_menu(Mode.COMMAND, _actor().get_display_name(), COMMANDS, enabled)
+
+
+func _show_skills() -> void:
+	_skills = _actor().get_skills()
+	var names := PackedStringArray()
+	var enabled: Array[bool] = []
+	for skill: AbilityData in _skills:
+		names.append("%s  %d SP  %s" % [skill.display_name, skill.stamina_cost, AbilityData.weight_name(skill.weight)[0]])
+		enabled.append(true)
+	_show_menu(Mode.SKILL, "Skills", names, enabled)
 
 
 func _show_items() -> void:
@@ -217,41 +320,116 @@ func _show_items() -> void:
 	_show_menu(Mode.ITEM, "Items", names)
 
 
-func _show_menu(menu_mode: Mode, title: String, options: PackedStringArray) -> void:
+func _show_menu(menu_mode: Mode, title: String, options: PackedStringArray, enabled: Array[bool] = []) -> void:
 	mode = menu_mode
 	_menu_title.text = title
 	_options = options
-	for child: Node in _menu.get_children():
-		child.free()
-	for option: String in options:
-		_menu.add_child(_label(Color.WHITE))
+	_enabled = enabled
 	_select(0)
-	_menu.get_parent().visible = true
+	_menu_box.visible = true
 	_guard.arm(&"interact")
 	_guard.arm(&"cancel")
 
 
 func _hide_menu() -> void:
 	mode = Mode.WAITING
-	_menu.get_parent().visible = false
+	_menu_box.visible = false
+	_cursor.visible = false
 
 
 func _select(index: int) -> void:
 	_selected = index
-	for i: int in _menu.get_child_count():
-		(_menu.get_child(i) as Label).text = (CURSOR if i == _selected else "  ") + _options[i]
+	for child: Node in _menu.get_children():
+		child.free()
+	var first: int = clampi(_selected - MENU_ROWS + 1, 0, maxi(_options.size() - MENU_ROWS, 0))
+	for i: int in range(first, mini(first + MENU_ROWS, _options.size())):
+		var row := _label(Color.WHITE if i >= _enabled.size() or _enabled[i] else DIM)
+		row.text = (CURSOR if i == _selected else "  ") + _options[i]
+		row.clip_text = true
+		row.custom_minimum_size = Vector2(230, 0)
+		_menu.add_child(row)
+	_preview()
 
+
+## Shows what the highlighted option would do to the turn order, and who a
+## highlighted target is.
+func _preview() -> void:
+	_cursor.visible = false
+	if not battle.is_player_turn():
+		_show_order(battle.get_turn_order(), false)
+		return
+	var order: Array[Combatant] = battle.get_turn_order()
+	match mode:
+		Mode.COMMAND:
+			if _selected in [0, 2, 3]:
+				order = battle.preview_turn_order(TurnTimeline.STANDARD)
+		Mode.SKILL:
+			if _selected < _skills.size():
+				var skill: AbilityData = _skills[_selected]
+				var targets: Array[Combatant] = battle.get_targets(skill)
+				order = battle.preview_turn_order(skill.get_recovery(), skill,
+						targets[0] if skill.is_single_target() and not targets.is_empty() else null)
+				_show_message("%s: %s" % [skill.display_name, skill.description])
+		Mode.TARGET:
+			if _selected < _targets.size():
+				var target: Combatant = _targets[_selected]
+				if _pending == &"skill":
+					order = battle.preview_turn_order(_pending_skill.get_recovery(), _pending_skill, target)
+				else:
+					order = battle.preview_turn_order(TurnTimeline.STANDARD, null, null)
+					if _pending == &"item" and target.is_out():
+						order = _revive_preview(target)
+				_inspect(target)
+				_point_at(target)
+		Mode.ITEM:
+			order = battle.preview_turn_order(TurnTimeline.STANDARD)
+	_show_order(order, order != battle.get_turn_order())
+
+
+func _revive_preview(target: Combatant) -> Array[Combatant]:
+	var revive := AbilityData.new()
+	revive.target = AbilityData.Target.FALLEN_ALLY
+	revive.power_percent = 0
+	revive.revive_percent = 1
+	return battle.preview_turn_order(TurnTimeline.STANDARD, revive, target)
+
+
+## The inspection line: health and every status with source and turns left.
+func _inspect(target: Combatant) -> void:
+	var parts := PackedStringArray()
+	parts.append("%s  HP %d/%d" % [target.get_display_name(), target.state.health, target.state.get_max_health()])
+	for effect: StatusEffect in target.statuses:
+		parts.append(effect.describe())
+	if target.guarding:
+		parts.append("Guarding")
+	if target.exposed:
+		parts.append("Exposed")
+	if target.staggered:
+		parts.append("Staggered")
+	if target.covering != null:
+		parts.append("Covering %s" % target.covering.get_display_name())
+	_show_message(". ".join(parts) + ".")
+
+
+func _target_label(target: Combatant) -> String:
+	if target.is_out():
+		return "%s (down)" % target.get_display_name()
+	return "%s  %d/%d" % [target.get_display_name(), target.state.health, target.state.get_max_health()]
+
+
+# ---- battle events --------------------------------------------------------
 
 func _on_turn_started(actor: Combatant) -> void:
 	_hide_menu()
-	_refresh_queue()
+	_refresh()
+	_show_order(battle.get_turn_order(), false)
 	# Let the last action's message be read before the next turn.
-	if _just_acted or actor != battle.player:
+	if _just_acted or not actor.is_party():
 		_just_acted = false
 		await _pause()
 	if not is_inside_tree() or battle.get_current_actor() != actor:
 		return
-	if actor == battle.player:
+	if actor.is_party():
 		_show_commands()
 	else:
 		battle.run_enemy_turn()
@@ -259,35 +437,105 @@ func _on_turn_started(actor: Combatant) -> void:
 
 func _on_action(action: BattleAction) -> void:
 	_hide_menu()
+	_show_message(describe(action))
+	_refresh()
+	for hit: BattleAction.Hit in action.hits:
+		var healing: bool = hit.healed > 0 or hit.stamina > 0 or hit.revived
+		if hit.missed:
+			_popup(hit.target, "Miss", Color.WHITE)
+		elif hit.damage > 0:
+			_flash(hit.target, true)
+			_popup(hit.target, ("%d!" if hit.critical else "%d") % hit.damage, Color.WHITE)
+		elif healing:
+			_flash(hit.target, false)
+			_popup(hit.target, "+%d" % (hit.healed if hit.healed > 0 else hit.stamina), Color(0.5, 1, 0.5))
+	_just_acted = true
+
+
+## One line for the message box.
+static func describe(action: BattleAction) -> String:
 	var who: String = action.actor.get_display_name()
-	var whom: String = action.target.get_display_name()
+	var text: String = ""
 	match action.kind:
 		BattleAction.Kind.ATTACK:
-			_show_message("%s attacks. %s takes %d damage." % [who, whom, action.amount])
+			text = "%s attacks. %s" % [who, _describe_hits(action)]
 		BattleAction.Kind.SPECIAL:
-			_show_message("%s uses %s. %s takes %d damage." % [who, action.ability.display_name, whom, action.amount])
+			text = "%s uses %s. %s" % [who, action.ability.display_name, _describe_hits(action)]
 		BattleAction.Kind.ITEM:
 			var verb: String = "drinks" if action.item.is_drink else "eats"
-			_show_message("%s %s %s. %s." % [who, verb, action.item.display_name,
-					ItemData.describe_restored(action.amount, action.stamina_amount)])
-	_refresh()
-	_flash(action.target, action.kind != BattleAction.Kind.ITEM)
-	var shown: int = action.amount if action.amount > 0 or action.kind != BattleAction.Kind.ITEM \
-			else action.stamina_amount
-	_popup(action.target, shown, action.kind == BattleAction.Kind.ITEM)
-	_just_acted = true
+			var hit: BattleAction.Hit = action.hits[0]
+			if hit.revived:
+				text = "%s uses %s. %s is back up with %d HP." % [who, action.item.display_name, hit.target.get_display_name(), hit.target.state.health]
+			elif hit.target != action.actor:
+				text = "%s gives %s %s. %s." % [who, hit.target.get_display_name(), action.item.display_name,
+						ItemData.describe_restored(action.amount, action.stamina_amount)]
+			else:
+				text = "%s %s %s. %s." % [who, verb, action.item.display_name,
+						ItemData.describe_restored(action.amount, action.stamina_amount)]
+		BattleAction.Kind.GUARD:
+			text = "%s guards." % who
+		BattleAction.Kind.ESCAPE:
+			text = "%s gets everyone out." % who
+		BattleAction.Kind.STUNNED:
+			text = "%s is stunned and loses the turn." % who
+	if action.tick_damage > 0:
+		text += " %s loses %d HP." % [who, action.tick_damage]
+	for down: Combatant in action.knocked_out:
+		text += " %s is down." % down.get_display_name()
+	return text.strip_edges()
+
+
+static func _describe_hits(action: BattleAction) -> String:
+	var parts := PackedStringArray()
+	for hit: BattleAction.Hit in action.hits:
+		var who_name: String = hit.target.get_display_name()
+		var bits := PackedStringArray()
+		if hit.intercepted_for != null:
+			bits.append("%s steps in front of %s." % [who_name, hit.intercepted_for.get_display_name()])
+		if hit.missed:
+			bits.append("%s dodges." % who_name)
+		elif hit.damage > 0:
+			bits.append("%s takes %d damage%s." % [who_name, hit.damage, " (critical)" if hit.critical else ""])
+		if hit.revived:
+			bits.append("%s is back up." % who_name)
+		elif hit.healed > 0:
+			bits.append("%s recovers %d HP." % [who_name, hit.healed])
+		if hit.stamina > 0:
+			bits.append("%s recovers %d SP." % [who_name, hit.stamina])
+		if hit.guard_broken:
+			bits.append("Guard broken.")
+		if hit.staggered:
+			bits.append("%s staggers." % who_name)
+		for status: StatusData in hit.statuses_added:
+			bits.append("%s: %s." % [who_name, status.display_name])
+		if hit.statuses_removed > 0:
+			bits.append("%d effect%s removed." % [hit.statuses_removed, "" if hit.statuses_removed == 1 else "s"])
+		if hit.work_shift < 0.0:
+			bits.append("%s moves up." % who_name)
+		elif hit.work_shift > 0.0 and not hit.staggered:
+			bits.append("%s is pushed back." % who_name)
+		if hit.intercepted_for == null and bits.is_empty() and action.ability != null and action.ability.intercept:
+			bits.append("%s is covering %s." % [action.actor.get_display_name(), who_name])
+		parts.append(" ".join(bits))
+	return " ".join(parts)
 
 
 func _on_ended(outcome: Battle.Outcome) -> void:
 	_hide_menu()
-	_refresh_queue()
+	_show_order([] as Array[Combatant], false)
 	await _pause()
 	if not is_inside_tree():
 		return
 	for enemy: Combatant in battle.enemies:
 		if enemy.is_out():
 			_sprites[enemy].visible = false
-	_show_message("Victory!" if outcome == Battle.Outcome.VICTORY else "Defeated...")
+	match outcome:
+		Battle.Outcome.VICTORY:
+			_show_message("Victory!")
+		Battle.Outcome.ESCAPED:
+			_show_message("Got away.")
+		_:
+			_show_message("Defeated...")
 	mode = Mode.ENDED
 	_guard.arm(&"interact")
 
@@ -304,37 +552,69 @@ func _show_message(text: String) -> void:
 
 
 func _refresh() -> void:
-	var p: CharacterState = battle.player.state
-	_player_hp.max_value = p.get_max_health()
-	_player_hp.value = p.health
-	_player_sp.max_value = p.get_max_stamina()
-	_player_sp.value = p.stamina
-	_player_numbers.text = "HP %d/%d   SP %d/%d" % [p.health, p.get_max_health(), p.stamina, p.get_max_stamina()]
+	for member: Combatant in battle.party:
+		var row: Dictionary = _party_rows[member]
+		var s: CharacterState = member.state
+		(row["hp"] as ProgressBar).max_value = s.get_max_health()
+		(row["hp"] as ProgressBar).value = s.health
+		(row["sp"] as ProgressBar).max_value = s.get_max_stamina()
+		(row["sp"] as ProgressBar).value = s.stamina
+		var tags := PackedStringArray()
+		for effect: StatusEffect in member.statuses:
+			tags.append(effect.data.display_name.trim_prefix("PLACEHOLDER ").left(4))
+		if member.guarding:
+			tags.append("Grd")
+		(row["numbers"] as Label).text = "HP %d/%d  SP %d/%d  %s" % [s.health, s.get_max_health(),
+				s.stamina, s.get_max_stamina(), " ".join(tags)]
+		(row["name"] as Label).add_theme_color_override(&"font_color",
+				DIM if member.is_out() else (Color.WHITE if member == _actor() else PARTY_COLOR))
+		_sprites[member].modulate.a = 0.35 if member.is_out() else 1.0
 	for enemy: Combatant in battle.enemies:
 		_enemy_bars[enemy].value = enemy.state.health
-	for enemy: Combatant in battle.enemies:
-		if enemy.is_out():
-			_sprites[enemy].modulate.a = 0.35
+		_sprites[enemy].modulate.a = 0.35 if enemy.is_out() else 1.0
 
 
-## Redraws the strip from the battle's forecast: party gold, enemies red,
-## the one acting now framed.
-func _refresh_queue() -> void:
-	var order: Array[Combatant] = []
-	if not battle.is_over():
-		order = battle.get_turn_order(_queue_slots.size())
-	for i: int in _queue_slots.size():
-		var slot: Label = _queue_slots[i]
-		var panel: PanelContainer = slot.get_parent() as PanelContainer
+## Redraws the strip: party portraits, enemy initials, the one acting now
+## framed white; a preview frames changed slots gold.
+func _show_order(order: Array[Combatant], previewing: bool) -> void:
+	_shown_order = order
+	var base: Array[Combatant] = battle.get_turn_order() if previewing else order
+	for i: int in _queue_panels.size():
+		var panel: PanelContainer = _queue_panels[i]
 		panel.visible = i < order.size()
 		if not panel.visible:
 			continue
 		var who: Combatant = order[i]
-		slot.text = who.get_display_name()
-		slot.add_theme_color_override(&"font_color",
-				PARTY_QUEUE_COLOR if who.side == Combatant.Side.PLAYER else ENEMY_QUEUE_COLOR)
+		var face: TextureRect = panel.get_node(^"Face") as TextureRect
+		var initial: Label = panel.get_node(^"Initial") as Label
+		var portrait: Texture2D = who.state.data.portrait
+		face.texture = portrait
+		face.visible = portrait != null
+		initial.visible = portrait == null
+		initial.text = _initials(who)
+		initial.add_theme_color_override(&"font_color", PARTY_COLOR if who.is_party() else ENEMY_COLOR)
 		var style: StyleBoxFlat = panel.get_theme_stylebox(&"panel") as StyleBoxFlat
-		style.border_color = Color.WHITE if i == 0 else Color(0.45, 0.45, 0.55)
+		var changed: bool = previewing and (i >= base.size() or base[i] != who)
+		style.border_color = PREVIEW_BORDER if changed else (Color.WHITE if i == 0 else Color(0.45, 0.45, 0.55))
+		style.bg_color = Color(0.25, 0.12, 0.12, 0.95) if not who.is_party() else Color(0.09, 0.11, 0.32, 0.95)
+
+
+func _initials(who: Combatant) -> String:
+	var short: String = who.get_display_name().trim_prefix("PLACEHOLDER ").strip_edges()
+	var text: String = short.left(3).capitalize()
+	var same: int = battle.enemies.filter(func(e: Combatant) -> bool: return e.get_display_name() == who.get_display_name()).size()
+	if not who.is_party() and same > 1:
+		text = short.left(2).capitalize() + char(65 + who.slot)
+	return text
+
+
+func _point_at(target: Combatant) -> void:
+	_cursor.visible = true
+	_cursor.position = _sprites[target].position + Vector2(0, -_sprite_height(target) - 6)
+
+
+func _sprite_height(c: Combatant) -> int:
+	return c.state.data.battle_sprite_height if c.state.data.battle_frames != null else 48
 
 
 func _flash(target: Combatant, hurt: bool) -> void:
@@ -345,10 +625,10 @@ func _flash(target: Combatant, hurt: bool) -> void:
 	tween.tween_property(sprite, ^"modulate", base, 0.2)
 
 
-func _popup(target: Combatant, amount: int, healing: bool) -> void:
-	var label := _label(Color(0.5, 1, 0.5) if healing else Color.WHITE)
-	label.text = ("+%d" if healing else "%d") % amount
-	label.position = _sprites[target].position + Vector2(-8, -64)
+func _popup(target: Combatant, text: String, color: Color) -> void:
+	var label := _label(color)
+	label.text = text
+	label.position = _sprites[target].position + Vector2(-8, -_sprite_height(target) - 16)
 	add_child(label)
 	var tween: Tween = create_tween()
 	tween.tween_property(label, ^"position:y", label.position.y - 16, 0.6)
@@ -365,87 +645,119 @@ func _build() -> void:
 	add_child(background)
 	var ground := ColorRect.new()
 	ground.color = Color(0.25, 0.25, 0.28)
-	ground.position = Vector2(0, 150)
-	ground.size = Vector2(640, 106)
+	ground.position = Vector2(0, 120)
+	ground.size = Vector2(640, 140)
 	add_child(ground)
 
 	var count: int = battle.enemies.size()
+	var rows: int = ceili(count / 2.0)
 	for i: int in count:
 		var enemy: Combatant = battle.enemies[i]
-		var at := Vector2(160 - 20 * i, 140 + 70 * i - 35 * (count - 1))
-		_sprites[enemy] = _sprite(at, Direction8.EAST, ENEMY_TINT)
-		var name_label := _label(Color(1, 0.8, 0.8))
-		name_label.text = enemy.get_display_name()
-		name_label.position = at + Vector2(-40, 6)
+		# Two columns, front (right) column first, rows centred on the ground.
+		var at := Vector2(210 - 90 * (i % 2), 196 + 46 * (i / 2) - 23 * (rows - 1))
+		_sprites[enemy] = _sprite(at, Direction8.EAST, ENEMY_TINT, enemy.state.data.battle_frames, enemy.state.data.battle_sprite_height)
+		var name_label := _label(ENEMY_COLOR)
+		name_label.add_theme_font_size_override(&"font_size", SMALL_FONT)
+		name_label.text = _initials(enemy) if count > 1 else enemy.get_display_name()
+		name_label.position = at + Vector2(-58 if count > 1 else -40, -34 if count > 1 else 4)
 		add_child(name_label)
-		var bar := _bar(HEALTH_COLOR, Vector2(64, 4))
+		var bar := _bar(HEALTH_COLOR, Vector2(30, 3))
 		bar.max_value = enemy.state.get_max_health()
-		bar.position = at + Vector2(-32, 22)
+		bar.position = at + Vector2(-58, -20) if count > 1 else at + Vector2(-20, 20)
 		add_child(bar)
 		_enemy_bars[enemy] = bar
-	_sprites[battle.player] = _sprite(Vector2(470, 190), Direction8.WEST, Color.WHITE, PLAYER_FRAMES, 64)
+	for member: Combatant in battle.party:
+		var tint: Color = Color.WHITE if member.state.data.battle_frames != null else Color(0.7, 0.9, 1)
+		_sprites[member] = _sprite(PARTY_SPOTS[member.slot], Direction8.WEST, tint,
+				member.state.data.battle_frames, member.state.data.battle_sprite_height)
 
-	var first_x: float = (640 - TurnTimeline.FORECAST_LENGTH * (QUEUE_SLOT.x + QUEUE_GAP) + QUEUE_GAP) / 2.0
+	var strip_width: float = TurnTimeline.FORECAST_LENGTH * (QUEUE_SLOT.x + QUEUE_GAP) - QUEUE_GAP
 	for i: int in TurnTimeline.FORECAST_LENGTH:
-		var panel := _panel(Vector2(first_x + i * (QUEUE_SLOT.x + QUEUE_GAP), 6), QUEUE_SLOT)
+		var panel := _panel(Vector2((640 - strip_width) / 2.0 + i * (QUEUE_SLOT.x + QUEUE_GAP), 4), QUEUE_SLOT)
 		var style: StyleBoxFlat = panel.get_theme_stylebox(&"panel") as StyleBoxFlat
-		style.set_border_width_all(1)
-		style.set_content_margin_all(2)
+		style.set_border_width_all(2 if i == 0 else 1)
+		style.set_content_margin_all(4)
 		panel.custom_minimum_size = QUEUE_SLOT
 		panel.visible = false
 		add_child(panel)
-		var slot := _label(Color.WHITE)
-		slot.add_theme_font_size_override(&"font_size", 9)
-		slot.clip_text = true
-		slot.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		slot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		slot.custom_minimum_size = QUEUE_SLOT - Vector2(4, 4)
-		panel.add_child(slot)
-		_queue_slots.append(slot)
+		var face := TextureRect.new()
+		face.name = "Face"
+		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		face.custom_minimum_size = PORTRAIT_SIZE
+		face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		panel.add_child(face)
+		var initial := _label(Color.WHITE)
+		initial.name = "Initial"
+		initial.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		initial.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		panel.add_child(initial)
+		_queue_panels.append(panel)
 
-	var bottom := _panel(Vector2(8, 256), Vector2(624, 96))
-	add_child(bottom)
-	var columns := HBoxContainer.new()
-	columns.add_theme_constant_override(&"separation", 16)
-	bottom.add_child(columns)
-	var left := VBoxContainer.new()
-	left.add_theme_constant_override(&"separation", 3)
-	left.custom_minimum_size = Vector2(380, 0)
-	columns.add_child(left)
 	_message = _label(Color(0.75, 0.9, 1))
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_message.custom_minimum_size = Vector2(380, 32)
-	left.add_child(_message)
-	var status := HBoxContainer.new()
-	status.add_theme_constant_override(&"separation", 12)
-	left.add_child(status)
-	var player_name := _label(Color(1, 0.88, 0.45))
-	player_name.text = battle.player.get_display_name()
-	status.add_child(player_name)
-	_player_numbers = _label(Color.WHITE)
-	status.add_child(_player_numbers)
-	_player_hp = _bar(HEALTH_COLOR, Vector2(160, 5))
-	left.add_child(_player_hp)
-	_player_sp = _bar(STAMINA_COLOR, Vector2(160, 5))
-	left.add_child(_player_sp)
+	_message.position = Vector2(12, 54)
+	_message.size = Vector2(616, 30)
+	_message.add_theme_font_size_override(&"font_size", 10)
+	add_child(_message)
 
-	var menu_box := VBoxContainer.new()
-	menu_box.visible = false
-	columns.add_child(menu_box)
-	_menu_title = _label(Color(1, 0.88, 0.45))
-	menu_box.add_child(_menu_title)
+	_cursor = Polygon2D.new()
+	_cursor.polygon = PackedVector2Array([Vector2(-5, -6), Vector2(5, -6), Vector2(0, 0)])
+	_cursor.color = PREVIEW_BORDER
+	_cursor.visible = false
+	add_child(_cursor)
+
+	var bottom := _panel(Vector2(8, 264), Vector2(624, 90))
+	add_child(bottom)
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override(&"separation", 12)
+	bottom.add_child(columns)
+	var left := VBoxContainer.new()
+	left.add_theme_constant_override(&"separation", 1)
+	left.custom_minimum_size = Vector2(350, 0)
+	columns.add_child(left)
+	for member: Combatant in battle.party:
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override(&"separation", 6)
+		left.add_child(line)
+		var name_label := _label(PARTY_COLOR)
+		name_label.text = member.get_display_name()
+		name_label.custom_minimum_size = Vector2(72, 0)
+		name_label.clip_text = true
+		line.add_child(name_label)
+		var bars := VBoxContainer.new()
+		bars.add_theme_constant_override(&"separation", 1)
+		bars.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(bars)
+		var hp := _bar(HEALTH_COLOR, Vector2(60, 4))
+		bars.add_child(hp)
+		var sp := _bar(STAMINA_COLOR, Vector2(60, 3))
+		bars.add_child(sp)
+		var numbers := _label(Color.WHITE)
+		numbers.add_theme_font_size_override(&"font_size", 10)
+		line.add_child(numbers)
+		_party_rows[member] = {"name": name_label, "hp": hp, "sp": sp, "numbers": numbers}
+
+	_menu_box = VBoxContainer.new()
+	_menu_box.add_theme_constant_override(&"separation", 0)
+	_menu_box.visible = false
+	columns.add_child(_menu_box)
+	_menu_title = _label(PARTY_COLOR)
+	_menu_title.add_theme_font_size_override(&"font_size", 10)
+	_menu_box.add_child(_menu_title)
 	_menu = VBoxContainer.new()
-	_menu.add_theme_constant_override(&"separation", 0)
-	menu_box.add_child(_menu)
+	_menu.add_theme_constant_override(&"separation", -2)
+	_menu_box.add_child(_menu)
 	_refresh()
 
 
-func _sprite(at: Vector2, facing: int, tint: Color, frames: SpriteFrames = FRAMES, height: int = 48) -> Node2D:
+func _sprite(at: Vector2, facing: int, tint: Color, frames: SpriteFrames = null, height: int = 48) -> Node2D:
 	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = frames
+	sprite.sprite_frames = frames if frames != null else FRAMES
 	sprite.set_script(SPRITE_SCRIPT)
 	sprite.position = at
-	sprite.offset = Vector2(0, -height / 2.0)
+	var h: int = height if frames != null else 48
+	sprite.offset = Vector2(0, -h / 2.0)
 	sprite.modulate = tint
 	add_child(sprite)
 	sprite.call(&"show_state", facing, false)
@@ -461,7 +773,7 @@ func _panel(at: Vector2, panel_size: Vector2) -> PanelContainer:
 	style.set_border_width_all(2)
 	style.border_color = Color(0.92, 0.92, 0.96)
 	style.set_corner_radius_all(3)
-	style.set_content_margin_all(8)
+	style.set_content_margin_all(6)
 	panel.add_theme_stylebox_override(&"panel", style)
 	return panel
 

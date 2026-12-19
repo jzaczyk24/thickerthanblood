@@ -37,8 +37,8 @@ func open() -> void:
 		var worn: EquipmentData = p.get_equipped(slot)
 		options.append("%s: %s" % [EquipmentData.slot_name(slot), worn.display_name if worn else "-"])
 	var stats: StatBlock = p.get_stats()
-	show_list("Items", options, "HP %d/%d   SP %d/%d\nATK %d   DEF %d   SPD %d" % [p.health, p.get_max_health(),
-			p.stamina, p.get_max_stamina(), stats.attack, stats.defense, stats.speed])
+	show_list("Items", options, "HP %d/%d   SP %d/%d\nSTR %d  VIT %d  SPD %d  TEC %d  LCK %d" % [p.health, p.get_max_health(),
+			p.stamina, p.get_max_stamina(), stats.attack, stats.defense, stats.speed, stats.technique, stats.luck])
 
 
 ## Index of the first slot row, after the items (or "(nothing)").

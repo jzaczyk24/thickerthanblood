@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_dor16"]
+[ext_resource type="Texture2D" path="res://assets/portraits/party/64/dee_2002_neutral.png" id="2_qpmtl"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_a5lww"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_1wive"]
+
+[sub_resource type="Resource" id="Resource_8xhve"]
+script = ExtResource("1_dor16")
+max_health = 65
+max_stamina = 24
+attack = 12
+defense = 4
+speed = 14
+technique = 12
+luck = 14
+
+[resource]
+script = ExtResource("3_a5lww")
+id = &"dee"
+display_name = "Dee"
+base_stats = SubResource("Resource_8xhve")
+portrait = ExtResource("2_qpmtl")

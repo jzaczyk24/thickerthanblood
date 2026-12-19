@@ -26,12 +26,11 @@ static func slot_name(which: Slot) -> String:
 	return String(Slot.keys()[which]).capitalize()
 
 
-## What it adds, such as "ATK +3, DEF +2", for menus.
+## What it adds, such as "STR +3, VIT +2", for menus.
 func describe_modifiers() -> String:
 	var parts := PackedStringArray()
-	for pair: Array in [["HP", modifiers.max_health], ["SP", modifiers.max_stamina],
-			["ATK", modifiers.attack], ["DEF", modifiers.defense], ["SPD", modifiers.speed]]:
-		var amount: int = pair[1]
+	for pair: Array in StatBlock.LABELS:
+		var amount: int = modifiers.get(pair[1])
 		if amount != 0:
 			parts.append("%s %+d" % [pair[0], amount])
 	return ", ".join(parts)

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_k0xic"]
+[ext_resource type="Texture2D" path="res://assets/portraits/party/64/tina_ems_focused.png" id="2_g68hn"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_8oaox"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_cqh1g"]
+
+[sub_resource type="Resource" id="Resource_8eolj"]
+script = ExtResource("1_k0xic")
+max_health = 90
+max_stamina = 45
+attack = 8
+defense = 7
+speed = 10
+technique = 14
+luck = 8
+
+[resource]
+script = ExtResource("3_8oaox")
+id = &"tina"
+display_name = "Tina"
+base_stats = SubResource("Resource_8eolj")
+portrait = ExtResource("2_g68hn")

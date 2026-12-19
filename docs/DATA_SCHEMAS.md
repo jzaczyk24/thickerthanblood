@@ -31,11 +31,13 @@ Common rules for every schema:
 
 | Field | Type | Notes |
 |---|---|---|
-| `max_health` | `int` | |
-| `max_stamina` | `int` | spent by special abilities; restored by food and drink |
-| `attack` | `int` | further stats TBD by design |
-| `defense` | `int` | |
-| `speed` | `int` | likely drives turn order |
+| `max_health` | `int` | HP |
+| `max_stamina` | `int` | SP: spent by skills; restored by drinks, Attack (+5) and Guard (+10) |
+| `attack` | `int` | STR |
+| `defense` | `int` | VIT |
+| `speed` | `int` | SPD: drives the turn queue (ADR 0010) |
+| `technique` | `int` | TEC: accuracy, healing, status application (0.2) |
+| `luck` | `int` | LCK: criticals, evasion, secondary effects (0.2) |
 
 Derived stats are computed by static functions (`Stats.total(base, equipment)`) so
 they can be unit tested without scenes.
@@ -99,8 +101,19 @@ they can be unit tested without scenes.
 | `description` | `String` | |
 | `stamina_cost` | `int` | |
 | `power_percent` | `int` | damage as a percentage of a basic attack |
+| `target`, `weight` | enums | who it's aimed at; quick/standard/heavy recovery (70/100/140) |
+| damage, support, queue, status groups | | see `src/combat/ability_data.gd` and ADR 0011 |
 
-Damage: `attack * power / 100 - defense / 2`, at least 1, then ±10% variance.
+Damage: `attack * power / 100 - defense / 2`, at least 1, then ±10% variance,
+once per move per target (cosmetic hits split it). Then critical ×1.5, exposed
+×1.5, staggered ×1.25, guarding ×0.5. Hit chance `100 + TEC/2 - target LCK`
+(50–100); critical chance `LCK/2 + bonus` (max 50).
+
+### StatusData — `data/statuses/` (built, 0.2)
+
+Buffs, debuffs and conditions: percent modifiers per stat, `stun`,
+`tick_percent` (damage over time, negative heals), `harmful`, `duration` in the
+affected fighter's own turns.
 
 ### EncounterData — `data/encounters/` (built, task 17)
 

@@ -142,6 +142,13 @@ func finish_encounter(won: bool) -> String:
 	return level_path
 
 
+## Ends the fight in progress without a result (the party got away): no
+## reward, no won flag. Returns the scene to go back to.
+func leave_encounter() -> String:
+	encounter = null
+	return level_path
+
+
 static func _new_player() -> CharacterState:
 	var state := CharacterState.new(PLAYER_DATA)
 	state.take_damage(state.get_max_health() - STARTING_HEALTH)

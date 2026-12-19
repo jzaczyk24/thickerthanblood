@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_elni8"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_by8tj"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_2km7j"]
+[ext_resource type="Resource" path="res://data/abilities/dev/haste.tres" id="4_dhl64"]
+[ext_resource type="Resource" path="res://data/abilities/dev/slow.tres" id="5_rxe27"]
+[ext_resource type="Resource" path="res://data/abilities/dev/stun.tres" id="6_t8ih2"]
+
+[sub_resource type="Resource" id="Resource_3b8eo"]
+script = ExtResource("1_elni8")
+max_health = 80
+max_stamina = 40
+attack = 10
+defense = 6
+speed = 10
+technique = 12
+luck = 8
+
+[resource]
+script = ExtResource("2_by8tj")
+id = &"dev_shot_caller"
+display_name = "PLACEHOLDER shot caller"
+base_stats = SubResource("Resource_3b8eo")
+special = ExtResource("4_dhl64")
+special_chance = 0.6
+skills = Array[ExtResource("3_2km7j")]([ExtResource("4_dhl64"), ExtResource("5_rxe27"), ExtResource("6_t8ih2")])

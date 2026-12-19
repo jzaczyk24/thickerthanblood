@@ -141,46 +141,86 @@ func shift(actor: Object, amount: float) -> void:
 ## actor taking its turn now comes first. [param recovery] is what the
 ## current actor's action will cost (preview a quick move as 70); everyone's
 ## later turns are assumed standard. [param costs] overrides that per actor:
-## Object -> float.
+## Object -> float. [param changes] previews what a highlighted move would
+## do: Object -> {"shift": float, "speed_percent": int, "join": bool,
+## "leave": bool} (join = revived with [constant START_WORK]).
+## [param speed_at], if given, is [code]func(actor, turns_done) -> float[/code]:
+## the actor's SPD after it has taken that many more turns, so statuses that
+## run out partway through are forecast correctly. The current actor's turn
+## counts as done.
 func forecast(count: int = FORECAST_LENGTH, recovery: float = STANDARD,
-		costs: Dictionary = {}) -> Array[Object]:
+		costs: Dictionary = {}, changes: Dictionary = {}, speed_at: Callable = Callable()) -> Array[Object]:
 	var upcoming: Array[Object] = []
 	var entries: Dictionary[Object, Entry] = {}
 	for actor: Object in _entries:
 		entries[actor] = _entries[actor].copy()
+	var speeds: Dictionary[Object, float] = {}
 	var clock: float = _clock
+	for actor: Object in changes:
+		var change: Dictionary = changes[actor]
+		if change.get("leave", false):
+			entries.erase(actor)
+			continue
+		if change.get("join", false) and not entries.has(actor):
+			var joined := Entry.new()
+			joined.since = clock
+			joined.order = _next_order
+			entries[actor] = joined
+		if entries.has(actor) and actor != _current:
+			entries[actor].work = clampf(entries[actor].work + float(change.get("shift", 0.0)), MIN_WORK, MAX_WORK)
+		var percent: int = change.get("speed_percent", 0)
+		if percent != 0:
+			speeds[actor] = _speed(actor) * (100.0 + percent) / 100.0
+	var done: Dictionary[Object, int] = {}
+	var base_speeds: Dictionary[Object, float] = speeds.duplicate()
+	var refresh := func() -> void:
+		if not speed_at.is_valid():
+			return
+		for actor: Object in entries:
+			var spd: float = float(speed_at.call(actor, done.get(actor, 0)))
+			if base_speeds.has(actor):
+				# A previewed change scales whatever the schedule says.
+				spd *= base_speeds[actor] / _speed(actor)
+			speeds[actor] = spd
 	if _current != null and entries.has(_current):
 		upcoming.append(_current)
 		entries[_current].work = recovery
 		entries[_current].since = clock
+		done[_current] = 1
+	refresh.call()
 	while upcoming.size() < count:
-		var picked: Object = _pick(entries, clock)
+		var picked: Object = _pick(entries, clock, speeds)
 		if picked == null:
 			break
-		var elapsed: float = _time_to_ready(entries[picked], picked)
-		_advance(entries, elapsed)
+		var elapsed: float = entries[picked].work / _speed(picked, speeds)
+		_advance(entries, elapsed, speeds)
 		clock += elapsed
 		upcoming.append(picked)
 		entries[picked].work = costs.get(picked, STANDARD)
 		entries[picked].since = clock
+		done[picked] = done.get(picked, 0) + 1
+		refresh.call()
 	return upcoming
 
 
-func _speed(actor: Object) -> float:
+func _speed(actor: Object, overrides: Dictionary[Object, float] = {}) -> float:
+	if overrides.has(actor):
+		return maxf(overrides[actor], 1.0)
 	return maxf(float(speed_of.call(actor)), 1.0)
 
 
-func _time_to_ready(entry: Entry, actor: Object) -> float:
-	return entry.work / _speed(actor)
+func _time_to_ready(entry: Entry, actor: Object, overrides: Dictionary[Object, float] = {}) -> float:
+	return entry.work / _speed(actor, overrides)
 
 
 ## Soonest to reach zero; ties go to the longest wait, then encounter order.
-func _pick(entries: Dictionary[Object, Entry], clock: float) -> Object:
+func _pick(entries: Dictionary[Object, Entry], clock: float,
+		overrides: Dictionary[Object, float] = {}) -> Object:
 	var best: Object = null
 	var best_time: float = INF
 	for actor: Object in entries:
 		var entry: Entry = entries[actor]
-		var time: float = _time_to_ready(entry, actor)
+		var time: float = _time_to_ready(entry, actor, overrides)
 		if best == null or time < best_time - EPSILON:
 			best = actor
 			best_time = time
@@ -194,8 +234,9 @@ func _pick(entries: Dictionary[Object, Entry], clock: float) -> Object:
 	return best
 
 
-func _advance(entries: Dictionary[Object, Entry], elapsed: float) -> void:
+func _advance(entries: Dictionary[Object, Entry], elapsed: float,
+		overrides: Dictionary[Object, float] = {}) -> void:
 	if elapsed <= 0.0:
 		return
 	for actor: Object in entries:
-		entries[actor].work = maxf(entries[actor].work - elapsed * _speed(actor), 0.0)
+		entries[actor].work = maxf(entries[actor].work - elapsed * _speed(actor, overrides), 0.0)

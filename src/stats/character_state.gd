@@ -110,6 +110,17 @@ func heal(amount: int) -> int:
 	return health - before
 
 
+## Brings a knocked-out character back with [param amount] health (at
+## least 1, at most max). Does nothing to someone standing. Returns the
+## health they came back with.
+func revive(amount: int) -> int:
+	if not is_defeated():
+		return 0
+	health = clampi(amount, 1, get_max_health())
+	health_changed.emit(health, get_max_health())
+	return health
+
+
 func can_spend_stamina(amount: int) -> bool:
 	return amount <= stamina
 

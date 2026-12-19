@@ -1,8 +1,10 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/stats/character_data.gd" id="1_data"]
 [ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_stats"]
 [ext_resource type="Resource" path="res://data/abilities/player_special.tres" id="3_special"]
+[ext_resource type="Texture2D" path="res://assets/portraits/brothers/64/adviser_neutral.png" id="4_portrait"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/sergio/sergio_frames.tres" id="5_frames"]
 
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("2_stats")
@@ -11,10 +13,15 @@ max_stamina = 30
 attack = 12
 defense = 8
 speed = 10
+technique = 10
+luck = 10
 
 [resource]
 script = ExtResource("1_data")
 id = &"player"
-display_name = "PLACEHOLDER"
+display_name = "Sergio"
 base_stats = SubResource("Resource_stats")
 special = ExtResource("3_special")
+portrait = ExtResource("4_portrait")
+battle_frames = ExtResource("5_frames")
+battle_sprite_height = 64

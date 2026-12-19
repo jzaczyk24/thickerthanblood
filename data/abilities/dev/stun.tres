@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_sbsey"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_ovckc"]
+[ext_resource type="Resource" path="res://data/statuses/dev/stunned.tres" id="3_67w7i"]
+
+[resource]
+script = ExtResource("1_sbsey")
+id = &"dev_stun"
+display_name = "PLACEHOLDER Stun"
+description = "PLACEHOLDER: shared-rule test move, not a character kit."
+stamina_cost = 8
+power_percent = 60
+statuses = Array[ExtResource("2_ovckc")]([ExtResource("3_67w7i")])
+status_chance = 50
