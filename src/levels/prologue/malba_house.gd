@@ -362,6 +362,7 @@ func _follow_alex() -> void:
 ## leads into the 2002 walkaround after a location cut.
 func _end_prologue() -> void:
 	GameState.set_flag(&"pro_complete")
+	PrologueMemory.capture()
 	await fade_out(1.2)
 	var card := VBoxContainer.new()
 	card.name = "ChapterCard"

@@ -1,8 +1,22 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="CharacterData" format=3]
 
 [ext_resource type="Script" path="res://src/stats/character_data.gd" id="1_data"]
 [ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_stats"]
 [ext_resource type="Resource" path="res://data/abilities/player_special.tres" id="3_special"]
+[ext_resource type="Resource" path="res://data/kits/sergio.tres" id="3_svojf"]
+[ext_resource type="Texture2D" path="res://assets/portraits/brothers/64/adviser_neutral.png" id="4_portrait"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/sergio/sergio_frames.tres" id="5_frames"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="6_xqvhc"]
+[ext_resource type="Resource" path="res://data/abilities/sergio/one_two.tres" id="7_8rxj5"]
+[ext_resource type="Resource" path="res://data/abilities/sergio/bell_ringer.tres" id="8_wpf0b"]
+[ext_resource type="Resource" path="res://data/abilities/sergio/queens_handshake.tres" id="9_j5kby"]
+[ext_resource type="Resource" path="res://data/abilities/sergio/mind_your_business.tres" id="10_rxe7i"]
+[ext_resource type="Resource" path="res://data/abilities/sergio/take_it_outside.tres" id="11_bq26v"]
+[ext_resource type="Resource" path="res://data/abilities/sergio/read_the_room.tres" id="12_ptbxf"]
+[ext_resource type="Resource" path="res://data/abilities/sergio/i_got_you.tres" id="13_gu8xt"]
+[ext_resource type="Resource" path="res://data/abilities/sergio/enough.tres" id="14_7vi1o"]
+[ext_resource type="Resource" path="res://data/abilities/sergio/handle_it.tres" id="15_3qn0n"]
+[ext_resource type="Resource" path="res://data/abilities/sergio/say_goodnight.tres" id="16_7b8bb"]
 
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("2_stats")
@@ -11,10 +25,17 @@ max_stamina = 30
 attack = 12
 defense = 8
 speed = 10
+technique = 10
+luck = 10
 
 [resource]
 script = ExtResource("1_data")
 id = &"player"
-display_name = "PLACEHOLDER"
+display_name = "Sergio"
 base_stats = SubResource("Resource_stats")
 special = ExtResource("3_special")
+skills = Array[ExtResource("6_xqvhc")]([ExtResource("7_8rxj5"), ExtResource("8_wpf0b"), ExtResource("9_j5kby"), ExtResource("10_rxe7i"), ExtResource("11_bq26v"), ExtResource("12_ptbxf"), ExtResource("13_gu8xt"), ExtResource("14_7vi1o"), ExtResource("15_3qn0n"), ExtResource("16_7b8bb")])
+kit = ExtResource("3_svojf")
+portrait = ExtResource("4_portrait")
+battle_frames = ExtResource("5_frames")
+battle_sprite_height = 64

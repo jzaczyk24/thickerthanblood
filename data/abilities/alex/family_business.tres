@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_bi4sm"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_fuqos"]
+[ext_resource type="Resource" path="res://data/statuses/kits/family_business.tres" id="3_4vn1r"]
+
+[resource]
+script = ExtResource("1_bi4sm")
+id = &"alex_family_business"
+display_name = "Family Business"
+description = "Raise an ally's STR."
+stamina_cost = 8
+target = 2
+tags = Array[StringName]([&"command", &"assist"])
+power_percent = 0
+statuses = Array[ExtResource("2_fuqos")]([ExtResource("3_4vn1r")])

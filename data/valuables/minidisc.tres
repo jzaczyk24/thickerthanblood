@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_q60hf"]
+
+[resource]
+script = ExtResource("1_q60hf")
+base_usd = 85
+rarity = &"uncommon"
+id = &"minidisc"
+display_name = "MiniDisc Player"
+description = "The future of portable music. According to Sony."
+price = 8500
+usable_in_combat = false

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FirearmRules" format=3]
+
+[ext_resource type="Resource" path="res://data/statuses/weapons/gun_panic.tres" id="1_oyvcc"]
+[ext_resource type="Resource" path="res://data/statuses/weapons/gun_resolve.tres" id="2_rquqc"]
+[ext_resource type="Resource" path="res://data/statuses/weapons/gun_rattled.tres" id="3_r8th1"]
+[ext_resource type="Resource" path="res://data/statuses/weapons/gun_steeled.tres" id="4_2clob"]
+[ext_resource type="Script" path="res://src/combat/firearm_rules.gd" id="5_kk5g0"]
+
+[resource]
+script = ExtResource("5_kk5g0")
+party_panic = ExtResource("3_r8th1")
+party_resolve = ExtResource("4_2clob")
+enemy_panic = ExtResource("1_oyvcc")
+enemy_resolve = ExtResource("2_rquqc")

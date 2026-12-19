@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_8k2ak"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_ws87g"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_fvv83"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="4_y340x"]
+[ext_resource type="Resource" path="res://data/abilities/dev/bleed.tres" id="5_f0k5u"]
+[ext_resource type="Resource" path="res://data/items/chips.tres" id="6_egffx"]
+
+[sub_resource type="Resource" id="Resource_suuhi"]
+script = ExtResource("1_8k2ak")
+max_health = 55
+max_stamina = 20
+attack = 8
+defense = 3
+speed = 22
+technique = 10
+luck = 10
+
+[resource]
+script = ExtResource("2_ws87g")
+id = &"dev_quick"
+display_name = "PLACEHOLDER quick"
+base_stats = SubResource("Resource_suuhi")
+special = ExtResource("4_y340x")
+special_chance = 0.3
+skills = Array[ExtResource("3_fvv83")]([ExtResource("4_y340x"), ExtResource("5_f0k5u")])
+weaknesses = Array[StringName]([&"sweep"])
+steal_item = ExtResource("6_egffx")

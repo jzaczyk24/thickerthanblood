@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_3up6t"]
+
+[resource]
+script = ExtResource("1_3up6t")
+id = &"heavily_intimidated"
+display_name = "Heavily intimidated"
+description = "PLACEHOLDER: shaken badly. Weaker and slower."
+duration = 3
+strength_percent = -20
+speed_percent = -10
+tags = Array[StringName]([&"intimidation"])

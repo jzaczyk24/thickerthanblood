@@ -133,6 +133,17 @@ var _held: Request
 var _holding: bool = false
 var _paused: bool = false
 var _ready_done: bool = false
+## A repeatable passage (ADR 0021): while [member _loop_cue] plays, reaching
+## the end of bar [member _loop_to] goes back to the start of bar
+## [member _loop_from] (bars counted from 1).
+var _loop_cue: MusicCue
+var _loop_from: int = 0
+var _loop_to: int = 0
+## A jump to bar [member _jump_bar] of [member _jump_cue] at the music
+## position [member _jump_at] (the next bar line when it was asked for).
+var _jump_cue: MusicCue
+var _jump_bar: int = 0
+var _jump_at: float = 0.0
 
 
 func _init(manifest_path: String = MusicManifest.DEFAULT_PATH) -> void:
@@ -563,10 +574,93 @@ func advance(delta: float) -> void:
 			_finish_one_shot(channel)
 		elif not channel.cue.loop and channel.elapsed >= channel.cue.get_length():
 			_finish_once(channel)
+	_advance_sections()
 	if _pending != null:
 		_pending.remaining -= delta
 		if _pending.remaining <= 0.0:
 			_fire_pending()
+
+
+# ---- sections (the final battle's holds) -------------------------------------
+
+## Repeats bars [param from_bar] to [param to_bar] (counted from 1) of the
+## cue playing now while it plays: the holds the score's notes ask for in a
+## long movement. Cleared by [method clear_section_loop], a jump, or another
+## cue starting.
+func set_section_loop(from_bar: int, to_bar: int) -> void:
+	if _current == null or from_bar < 1 or to_bar < from_bar:
+		clear_section_loop()
+		return
+	_loop_cue = _current
+	_loop_from = from_bar
+	_loop_to = to_bar
+
+
+func clear_section_loop() -> void:
+	_loop_cue = null
+	_loop_from = 0
+	_loop_to = 0
+
+
+func has_section_loop() -> bool:
+	return _loop_cue != null and _loop_cue == _current
+
+
+## Moves the cue playing now to the start of bar [param bar] (from 1) at its
+## next bar line, and lets it play on from there (the lead into the next
+## movement, or the ending cadence). Clears any section loop.
+func jump_to_bar(bar: int) -> void:
+	clear_section_loop()
+	if _current == null:
+		return
+	var unit: float = _current.get_bar_seconds()
+	var now: float = get_music_time()
+	if unit <= 0.0 or now >= (bar - 1) * unit - BOUNDARY_EPSILON:
+		return
+	_jump_cue = _current
+	_jump_bar = bar
+	_jump_at = ceilf(now / unit - BOUNDARY_EPSILON) * unit
+
+
+func has_pending_jump() -> bool:
+	return _jump_cue != null and _jump_cue == _current
+
+
+func cancel_jump() -> void:
+	_jump_cue = null
+	_jump_bar = 0
+
+
+## The bar playing now, counted from 1 (0 in silence).
+func get_bar() -> int:
+	if _current == null or _current.get_bar_seconds() <= 0.0:
+		return 0
+	return floori(get_music_time() / _current.get_bar_seconds() + BOUNDARY_EPSILON) + 1
+
+
+## Seconds into the current cue by the music clock (time played since it
+## started, kept by the manager, so it also runs where audio is silent).
+func get_music_time() -> float:
+	var channel: Channel = _current_channel()
+	if channel == null:
+		return 0.0
+	var length: float = channel.cue.get_length()
+	return fposmod(channel.elapsed, length) if channel.cue.loop and length > 0.0 else channel.elapsed
+
+
+func _advance_sections() -> void:
+	if _current == null:
+		return
+	var unit: float = _current.get_bar_seconds()
+	if unit <= 0.0:
+		return
+	if has_pending_jump() and get_music_time() >= _jump_at - BOUNDARY_EPSILON:
+		var to: float = (_jump_bar - 1) * unit
+		cancel_jump()
+		seek(to)
+		return
+	if has_section_loop() and get_music_time() >= _loop_to * unit - BOUNDARY_EPSILON:
+		seek(get_music_time() - (_loop_to - _loop_from + 1) * unit)
 
 
 # ---- internals ---------------------------------------------------------------

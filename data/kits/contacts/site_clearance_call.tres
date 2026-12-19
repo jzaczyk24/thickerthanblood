@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_a5p7y"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_b6tdq"]
+
+[resource]
+script = ExtResource("1_a5p7y")
+id = &"call_site_clearance"
+display_name = "Site Clearance"
+description = "Heavy area damage."
+target = 1
+tags = Array[StringName]([&"call", &"blunt"])
+power_percent = 170

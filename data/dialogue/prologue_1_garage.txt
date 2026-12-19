@@ -6,7 +6,7 @@
 Dad (neutral): Get that end, would you?
 
 == hand_truck
-Sergio (neutral): Can I take the hand truck? The guy with the stereo leaves for work at four.
+Sergio (neutral): Can I take the hand truck? The kid with the stereo’s gotta be out of his aunt’s house by four.
 Dad (neutral): You get him down to sixty?
 Sergio (neutral): Fifty. Left speaker’s dead.
 Dad (neutral): And what do you know that he doesn’t?

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_lkq0x"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_vsktx"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_cfg5o"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_3g6t7"]
+
+[sub_resource type="Resource" id="Resource_eprg1"]
+script = ExtResource("2_vsktx")
+
+[sub_resource type="Resource" id="Resource_l4vyq"]
+script = ExtResource("3_cfg5o")
+effect = &"threat"
+display_name = "Gold Cuban Link"
+description = "Enemies are more likely to target the wearer when choosing their next target."
+amount = 2
+affects = "Enemy targeting"
+
+[resource]
+script = ExtResource("4_3g6t7")
+kind = 4
+modifiers = SubResource("Resource_eprg1")
+passives = Array[ExtResource("3_cfg5o")]([SubResource("Resource_l4vyq")])
+id = &"gold_cuban_link"
+display_name = "Gold Cuban Link"
+description = "PLACEHOLDER description."
+price = 120000
+usable_in_combat = false

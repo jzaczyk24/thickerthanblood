@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_lrtfn"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_wq43u"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_wviah"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_vvjds"]
+
+[sub_resource type="Resource" id="Resource_vm0ld"]
+script = ExtResource("2_wq43u")
+
+[sub_resource type="Resource" id="Resource_0ajho"]
+script = ExtResource("3_wviah")
+effect = &"survive_fatal"
+display_name = "Morales Family Rosary"
+description = "Sergio survives a fatal hit at 1 HP once per battle and recovers all SP. Shares the ordinary Rosary's save."
+amount = 1
+group = &"rosary"
+
+[resource]
+script = ExtResource("4_vvjds")
+kind = 4
+modifiers = SubResource("Resource_vm0ld")
+passives = Array[ExtResource("3_wviah")]([SubResource("Resource_0ajho")])
+allowed_characters = Array[StringName]([&"player"])
+unique = true
+sellable = false
+discardable = false
+id = &"morales_family_rosary"
+display_name = "Morales Family Rosary"
+description = "PLACEHOLDER description."
+usable_in_combat = false

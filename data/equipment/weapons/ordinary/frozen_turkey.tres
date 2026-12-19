@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_prua5"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_ifjqb"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_ci5ww"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_v4nay"]
+
+[sub_resource type="Resource" id="Resource_kwglw"]
+script = ExtResource("2_ifjqb")
+attack = 5
+
+[sub_resource type="Resource" id="Resource_uya5b"]
+script = ExtResource("3_ci5ww")
+effect = &"stagger_points"
+display_name = "Frozen Turkey"
+description = "+30 stagger chance."
+amount = 30
+affects = "Stagger"
+
+[resource]
+script = ExtResource("4_v4nay")
+kind = 5
+family = 6
+modifiers = SubResource("Resource_kwglw")
+passives = Array[ExtResource("3_ci5ww")]([SubResource("Resource_uya5b")])
+basic_power_percent = 110
+basic_recovery = 140.0
+id = &"frozen_turkey"
+display_name = "Frozen Turkey"
+description = "PLACEHOLDER description."
+price = 2000
+usable_in_combat = false

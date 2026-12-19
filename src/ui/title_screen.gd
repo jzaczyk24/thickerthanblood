@@ -5,7 +5,10 @@ const ART := preload("res://assets/title/gantry.png")
 const TITLE := preload("res://assets/title/cinzel_title.png")
 ## Debug builds add developer shortcuts past the prologue (see [method choose]).
 const OPTIONS: PackedStringArray = ["NEW GAME", "QUIT"]
-const DEV_OPTIONS: PackedStringArray = ["DEV: 2002 STREET", "DEV: 2002 KITCHEN"]
+const DEV_OPTIONS: PackedStringArray = ["DEV: 2002 STREET", "DEV: 2002 KITCHEN", "DEV: COMBAT LAB",
+		"DEV: HIS FATHER'S HANDS", "DEV: GANTRY PLAZA"]
+const COMBAT_LAB: String = "res://src/debug/combat_lab.tscn"
+const GANTRY_LAB: String = "res://src/debug/gantry_lab.tscn"
 const PAPER := Color("#ffebcc")
 const OXBLOOD := Color("#a51c30")
 const GOLD := Color("#ffb36b")
@@ -84,7 +87,9 @@ func get_selected() -> int:
 
 
 ## 0 starts a new game (the 1990 prologue), 1 quits. In debug builds, 2
-## skips to the 2002 walkaround on 150th Street and 3 to the 2002 kitchen.
+## skips to the 2002 walkaround on 150th Street, 3 to the 2002 kitchen and
+## 4 to the combat lab, 5 to the His Father's Hands memory and 6 to the
+## Gantry Plaza lab (phase selector and presets).
 func choose(index: int) -> void:
 	match index:
 		0:
@@ -100,3 +105,14 @@ func choose(index: int) -> void:
 			GameState.set_flag(PrologueScene.STAGE_FLAG, "2002")
 			GameState.set_location(PrologueScene.MALBA_HOUSE, &"back_step")
 			get_tree().change_scene_to_file.call_deferred(PrologueScene.MALBA_HOUSE)
+		4:
+			if OS.is_debug_build():
+				get_tree().change_scene_to_file.call_deferred(COMBAT_LAB)
+		5:
+			if OS.is_debug_build():
+				GameState.reset()
+				DevUnlocks.ready_fathers_hands_memory()
+				FathersHandsMemory.visit(get_tree())
+		6:
+			if OS.is_debug_build():
+				get_tree().change_scene_to_file.call_deferred(GANTRY_LAB)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_oe7xh"]
+
+[resource]
+script = ExtResource("1_oe7xh")
+id = &"confused"
+display_name = "Confused"
+description = "PLACEHOLDER: rattled. Worse accuracy and luck (no confusion behavior yet)."
+technique_percent = -25
+luck_percent = -25
+tags = Array[StringName]([&"confusion"])

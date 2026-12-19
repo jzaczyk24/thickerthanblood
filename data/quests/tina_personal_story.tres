@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_3ye1p"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/personal/night_shift.tres" id="2_pcypi"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_uji70"]
+
+[resource]
+script = ExtResource("3_uji70")
+id = &"tina_personal_story"
+title = "PLACEHOLDER title: Tina's personal story"
+neighborhood = "EMS station"
+giver = "PLACEHOLDER Tina's partner"
+objectives = Array[String](["PLACEHOLDER objective: Tina's personal story."])
+reward_items = Array[ExtResource("1_3ye1p")]([ExtResource("2_pcypi")])
+set_flags = Array[StringName]([&"completed_tina_personal_story"])

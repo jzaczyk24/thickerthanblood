@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GantryPreset" format=3]
+
+[ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_wcfo2"]
+[ext_resource type="Script" path="res://src/combat/boss/gantry_preset.gd" id="2_bceid"]
+
+[resource]
+script = ExtResource("2_bceid")
+id = &"underleveled"
+display_name = "Underleveled stall"
+description = "Two members at 60% stats, nothing worn. Should survive I indefinitely and see the stall report."
+members = Array[StringName]([&"player", &"tina"])
+stat_percent = 60

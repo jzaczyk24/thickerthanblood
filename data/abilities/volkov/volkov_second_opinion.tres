@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_15bv1"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_e5o3g"]
+[ext_resource type="Resource" path="res://data/statuses/gantry/volkov_second_opinion.tres" id="3_xwwbc"]
+
+[resource]
+script = ExtResource("1_15bv1")
+id = &"volkov_second_opinion"
+display_name = "Second Opinion"
+description = "Visible, stealable regeneration."
+target = 4
+power_percent = 0
+statuses = Array[ExtResource("2_e5o3g")]([ExtResource("3_xwwbc")])

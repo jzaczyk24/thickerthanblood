@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="BondData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/reward_data.gd" id="1_6ijqq"]
+[ext_resource type="Resource" path="res://data/abilities/duos/got_your_back.tres" id="2_e7dkw"]
+[ext_resource type="Resource" path="res://data/abilities/tina/first_aid.tres" id="3_svdex"]
+[ext_resource type="Resource" path="res://data/equipment/heirlooms/tinas_first_responder_badge.tres" id="4_4p0kw"]
+[ext_resource type="Script" path="res://src/progression/bond_data.gd" id="5_23xkg"]
+
+[sub_resource type="Resource" id="Resource_iukkt"]
+script = ExtResource("1_6ijqq")
+id = &"st_stabilize"
+title = "Medical training: Stabilize heals +10%"
+description = "PLACEHOLDER."
+kind = &"kit"
+character = &"tina"
+field = &"stabilize_heal_percent"
+amount = 10
+
+[sub_resource type="Resource" id="Resource_lkq2t"]
+script = ExtResource("1_6ijqq")
+id = &"st_duo"
+title = "Pair attack: Got Your Back"
+description = "PLACEHOLDER."
+rank = 2
+kind = &"duo"
+ability = ExtResource("2_e7dkw")
+
+[sub_resource type="Resource" id="Resource_13qne"]
+script = ExtResource("1_6ijqq")
+id = &"st_teach_first_aid"
+title = "Sergio learns emergency first aid (First Aid)"
+description = "PLACEHOLDER."
+rank = 2
+kind = &"teach"
+character = &"player"
+ability = ExtResource("3_svdex")
+
+[sub_resource type="Resource" id="Resource_6h2sd"]
+script = ExtResource("1_6ijqq")
+id = &"st_charge"
+title = "Defensive coverage: +1 intervention charge"
+description = "PLACEHOLDER."
+rank = 3
+kind = &"kit"
+character = &"tina"
+field = &"max_charges"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_w88c4"]
+script = ExtResource("1_6ijqq")
+id = &"st_charge_start"
+title = "Starts the fight with the extra charge"
+description = "PLACEHOLDER."
+rank = 3
+kind = &"kit"
+character = &"tina"
+field = &"start_charges"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_v17iu"]
+script = ExtResource("1_6ijqq")
+id = &"st_taser"
+title = "Sergio learns basic Taser use"
+description = "PLACEHOLDER."
+rank = 3
+kind = &"flag"
+character = &"player"
+field = &"learned_taser_basics"
+
+[sub_resource type="Resource" id="Resource_p5fvv"]
+script = ExtResource("1_6ijqq")
+id = &"st_items"
+title = "Professional Courtesy: healing items +15%"
+description = "PLACEHOLDER."
+rank = 4
+kind = &"kit"
+character = &"tina"
+field = &"item_bonus_percent"
+amount = 15
+
+[sub_resource type="Resource" id="Resource_oxyy2"]
+script = ExtResource("1_6ijqq")
+id = &"st_badge"
+title = "Tina’s First Responder Badge"
+description = "PLACEHOLDER."
+rank = 4
+kind = &"item"
+character = &"tina"
+item = ExtResource("4_4p0kw")
+
+[resource]
+script = ExtResource("5_23xkg")
+id = &"sergio_tina"
+display_name = "Sergio & Tina"
+first = &"player"
+second = &"tina"
+rewards = Array[ExtResource("1_6ijqq")]([SubResource("Resource_iukkt"), SubResource("Resource_lkq2t"), SubResource("Resource_13qne"), SubResource("Resource_6h2sd"), SubResource("Resource_w88c4"), SubResource("Resource_v17iu"), SubResource("Resource_p5fvv"), SubResource("Resource_oxyy2")])

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_8c0wd"]
+
+[resource]
+script = ExtResource("1_8c0wd")
+id = &"ai_enraged"
+display_name = "Enraged"
+description = "PLACEHOLDER: hits harder, guards worse."
+harmful = false
+duration = 9
+strength_percent = 20
+vitality_percent = -15

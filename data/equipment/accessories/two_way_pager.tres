@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_642mh"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_os4f0"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_2mfbx"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_hclte"]
+
+[sub_resource type="Resource" id="Resource_7ujb1"]
+script = ExtResource("2_os4f0")
+
+[sub_resource type="Resource" id="Resource_neew0"]
+script = ExtResource("3_2mfbx")
+effect = &"call_delay"
+display_name = "Two-Way Pager"
+description = "Backup arrives one turn sooner. Instant calls stay instant."
+amount = 1
+benefits = Array[StringName]([&"alex"])
+affects = "Alex's delayed calls"
+dormant_reason = "Every call in the phonebook is instant, and instant calls stay instant."
+
+[resource]
+script = ExtResource("4_hclte")
+kind = 4
+modifiers = SubResource("Resource_7ujb1")
+passives = Array[ExtResource("3_2mfbx")]([SubResource("Resource_neew0")])
+id = &"two_way_pager"
+display_name = "Two-Way Pager"
+description = "PLACEHOLDER description."
+price = 9000
+usable_in_combat = false

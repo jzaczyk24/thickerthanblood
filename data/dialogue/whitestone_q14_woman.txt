@@ -1,0 +1,36 @@
+# The older woman at the 150th Street Q14 stop (docs/QUEENS_DEEP_CUTS.md, "The Q14").
+# Ambient regular: no quest marker, no log entry.
+# Verbatim from the doc: "Ten minutes." and "So another twenty." Every line
+# marked PLACEHOLDER is a stand-in for James to replace.
+
+== start
+[if amb_q14_met] -> again
+WOMAN: PLACEHOLDER: she asks how long Sergio's been waiting.
+SERGIO: Ten minutes.
+WOMAN: So another twenty.
+~ set amb_q14_met
+-> END
+
+== again
+~ do q14_complain
+[if amb_q14_line = 1] WOMAN: PLACEHOLDER complaint about the bus to Flushing (1 of 3).
+[if amb_q14_line = 2] WOMAN: PLACEHOLDER complaint about the bus to Flushing (2 of 3).
+[if amb_q14_line = 3] WOMAN: PLACEHOLDER complaint about the bus to Flushing (3 of 3).
+-> END
+
+# She pulls up alongside him in her car and offers him a lift (the doc's
+# "one Saturday"; see Q14Stop).
+== lift
+WOMAN: PLACEHOLDER: she pulls up alongside Sergio and offers him a lift.
+* PLACEHOLDER: get in. -> take
+* PLACEHOLDER: wait for the bus. -> wait
+
+== take
+WOMAN: PLACEHOLDER: off to Flushing (not on the map yet).
+~ do q14_lift_taken
+-> END
+
+== wait
+WOMAN: PLACEHOLDER: suit yourself.
+~ do q14_lift_declined
+-> END

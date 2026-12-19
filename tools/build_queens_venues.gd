@@ -1,0 +1,144 @@
+extends "res://tools/build_whitestone.gd"
+## Writes the stand-in interiors for the optional fights, the teachers and
+## the personal weapon stories (ADR 0020, docs/CHALLENGES.md): the brothers'
+## car reaches them from 14th Avenue (WhitestoneStreet.VENUES) and each door
+## comes back to 14th Avenue west, by the car. PLACEHOLDER rooms until the
+## real neighborhoods are built; every figure is a PLACEHOLDER stand-in.
+##
+## Runs after tools/build_whitestone.gd (it reuses its room helpers):
+##   godot --headless --path . -s res://tools/build_queens_venues.gd
+
+const VENUES: String = "res://src/levels/queens/"
+const STOREFRONT_SCRIPT: String = "res://src/levels/queens/jamaica_storefront.gd"
+const HAUL_SCRIPT: String = "res://src/world/neighborhood/box_haul.gd"
+const RING: Color = Color(0.7, 0.2, 0.2)
+const MAT: Color = Color(0.25, 0.3, 0.55)
+const BOX: Color = Color(0.62, 0.48, 0.3)
+
+
+func _initialize() -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(VENUES))
+	_astoria_gym()
+	_underground_venue()
+	_flushing_club()
+	_jackson_heights_restaurant()
+	_jamaica_storefront()
+	_lic_warehouse()
+	_ems_station()
+	quit(0 if _ok else 1)
+
+
+func _venue(root_name: String, size: Vector2i, music: StringName, script_path: String = ROOM_SCRIPT) -> void:
+	_room(root_name, size, WEST, &"car_west", script_path)
+	_root.set(&"music_cue", music)
+
+
+## Astoria: the retired boxer, his sparring partner (the mastery bout) and
+## the exhibition (COMBAT_DESIGN.md, "The Golden Gloves").
+func _astoria_gym() -> void:
+	var size := Vector2i(16, 12)
+	_venue("AstoriaGym", size, &"last_stop_on_the_n")
+	_block("Ring", Vector2(10 * TILE, 6.5 * TILE), Vector2(7 * TILE, 4 * TILE), 12.0, RING)
+	_block("HeavyBag", Vector2(3 * TILE, 5 * TILE), Vector2(18, 18), 40.0, Color(0.3, 0.2, 0.15))
+	_block("SpeedBag", Vector2(5 * TILE, 4 * TILE), Vector2(14, 14), 30.0, Color(0.5, 0.15, 0.15))
+	_npc("Boxer", Vector2(6 * TILE, 7 * TILE), D + "queens_boxer.txt", 0, "PLACEHOLDER retired Astoria boxer")
+	_npc("SparringPartner", Vector2(10 * TILE, 6 * TILE), "", 0, "PLACEHOLDER sparring partner")
+	_save(VENUES + "astoria_gym.tscn")
+
+
+## Somewhere in Queens: the underground wrestling card (Fold the World).
+func _underground_venue() -> void:
+	var size := Vector2i(16, 12)
+	_venue("UndergroundVenue", size, &"")
+	_block("Ring", Vector2(8 * TILE, 5.5 * TILE), Vector2(8 * TILE, 4 * TILE), 12.0, MAT)
+	for i: int in 4:
+		_block("FoldingChairs%d" % (i + 1), Vector2((3 + i * 3.3) * TILE, 9 * TILE), Vector2(2 * TILE, 16), 16.0, STEEL)
+	_npc("Promoter", Vector2(3 * TILE, 7.5 * TILE), D + "queens_promoter.txt", 0, "PLACEHOLDER promoter")
+	_npc("Champion", Vector2(12 * TILE, 4 * TILE), "", 0, "PLACEHOLDER underground champion")
+	_save(VENUES + "underground_venue.tscn")
+
+
+## Flushing: the bouncer (crowd control).
+func _flushing_club() -> void:
+	var size := Vector2i(14, 10)
+	_venue("FlushingClub", size, &"cash_only")
+	_block("Bar", Vector2(9 * TILE, 4 * TILE), Vector2(7 * TILE, 28), 26.0, WOOD)
+	_block("DanceFloor", Vector2(5 * TILE, 6 * TILE), Vector2(5 * TILE, 3 * TILE), 2.0, Color(0.35, 0.2, 0.45))
+	_npc("Bouncer", Vector2(3 * TILE, 7 * TILE), D + "queens_bouncer.txt", 0, "PLACEHOLDER Flushing bouncer")
+	_save(VENUES + "flushing_club.tscn")
+
+
+## Jackson Heights: the restaurant owner (better use of food).
+func _jackson_heights_restaurant() -> void:
+	var size := Vector2i(14, 10)
+	_venue("JacksonHeightsRestaurant", size, &"roosevelt_after_five")
+	for i: int in 3:
+		_block("Table%d" % (i + 1), Vector2((3 + i * 4) * TILE, 6 * TILE), Vector2(2 * TILE, 36), 28.0, FABRIC)
+	_block("Counter", Vector2(10 * TILE, 4 * TILE), Vector2(5 * TILE, 28), 26.0, WOOD)
+	_npc("Owner", Vector2(10 * TILE, 3 * TILE + 24), D + "queens_restaurant_owner.txt", 0, "PLACEHOLDER Jackson Heights restaurant owner", 32.0)
+	_save(VENUES + "jackson_heights_restaurant.tscn")
+
+
+## Jamaica: Dee's storefront (Paid in Full) and the Jamaica teacher.
+func _jamaica_storefront() -> void:
+	var size := Vector2i(16, 12)
+	_venue("JamaicaStorefront", size, &"sutphin", STOREFRONT_SCRIPT)
+	_block("EmptyShelves", Vector2(4 * TILE, 3 * TILE + 24), Vector2(5 * TILE, 20), 30.0, Color(0.45, 0.45, 0.5))
+	var dee: Node2D = _npc("Dee", Vector2(6 * TILE, 5 * TILE), D + "queens_dee_storefront.txt", 0, "PLACEHOLDER Dee (stand-in figure)")
+	_marker(dee, &"paid_in_full", [0, 5])
+	var tenant: Node2D = _npc("NextTenant", Vector2(8 * TILE, 5 * TILE), "", 0, "PLACEHOLDER next tenant")
+	var gate := Node.new()
+	gate.set_script(load(GATE_SCRIPT))
+	gate.name = "FlagGate"
+	gate.set(&"show_if", &"quest_paid_in_full")
+	gate.set(&"show_if_value", "5")
+	Parts.own(_root, tenant, gate)
+	_npc("Teacher", Vector2(13 * TILE, 4 * TILE), D + "queens_jamaica_teacher.txt", 0, "PLACEHOLDER Jamaica teacher")
+	# The morning after: four boxes on the floor and Dee's truck out front.
+	var haul := Node2D.new()
+	haul.set_script(load(HAUL_SCRIPT))
+	haul.name = "BoxHaul"
+	haul.y_sort_enabled = true
+	Parts.own(_root, _world, haul)
+	var world: Node2D = _world
+	_world = haul
+	for i: int in 4:
+		_prop("Box%d" % (i + 1), Rect2(Vector2((2 + i * 1.5) * TILE, 8 * TILE), Vector2(24, 20)), BOX, "box", true, true)
+	_prop("Truck", Rect2(Vector2(11 * TILE, 8 * TILE), Vector2(3 * TILE, 40)), Color(0.85, 0.85, 0.85), "Dee's truck", true, true)
+	_world = world
+	_save(VENUES + "jamaica_storefront.tscn")
+
+
+## Long Island City: the warehouse tenants (The Walking Stick), Dee's stock
+## (Paid in Full) and the LIC teacher.
+func _lic_warehouse() -> void:
+	var size := Vector2i(18, 12)
+	_venue("LicWarehouse", size, &"eminent_domain")
+	_prop("RelocationPlan", Rect2(Vector2(8 * TILE, 2 * TILE + 8), Vector2(3 * TILE, 20)), Color(0.9, 0.9, 0.8), "relocation plan", false)
+	var tenant: Node2D = _npc("OlderTenant", Vector2(9 * TILE, 5 * TILE), D + "queens_lic_tenant.txt", 0, "PLACEHOLDER older tenant")
+	_marker(tenant, &"the_walking_stick", [0, 3])
+	for n: int in range(1, 4):
+		_npc("TenantMove%d" % n, Vector2((2 + n * 3) * TILE, 8 * TILE), D + "queens_lic_tenant_move_%d.txt" % n, 0,
+				"PLACEHOLDER tenant moving out %d" % n)
+	_loot("DeesStock", Vector2(15 * TILE, 4 * TILE), &"dees_stock_pickup", "Dee's stock",
+			["res://data/items/quest/dees_stock.tres"])
+	var stock: Node = _world.get_node(^"DeesStock")
+	var gate := Node.new()
+	gate.set_script(load(GATE_SCRIPT))
+	gate.name = "FlagGate"
+	gate.set(&"show_if", &"quest_paid_in_full")
+	gate.set(&"show_if_value", "2")
+	Parts.own(_root, stock, gate)
+	_npc("Teacher", Vector2(15 * TILE, 8 * TILE), D + "queens_lic_teacher.txt", 0, "PLACEHOLDER LIC teacher")
+	_save(VENUES + "lic_warehouse.tscn")
+
+
+## Tina's EMS station (Night Shift).
+func _ems_station() -> void:
+	var size := Vector2i(12, 10)
+	_venue("EmsStation", size, &"")
+	_block("Ambulance", Vector2(8 * TILE, 5 * TILE), Vector2(4 * TILE, 2 * TILE), 40.0, Color(0.92, 0.92, 0.92))
+	_block("Lockers", Vector2(2.5 * TILE, 3 * TILE + 24), Vector2(3 * TILE, 20), 40.0, STEEL)
+	var partner: Node2D = _npc("Partner", Vector2(4 * TILE, 6 * TILE), D + "queens_ems_partner.txt", 0, "PLACEHOLDER Tina's partner")
+	_marker(partner, &"tina_personal_story", [0])
+	_save(VENUES + "ems_station.tscn")

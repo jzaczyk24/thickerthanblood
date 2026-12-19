@@ -1,8 +1,13 @@
 # Prologue 3 / Three fifty-eight. 150th Street, 1990.
 
 == start
-Seller (question): I told you about the speaker, right?
+Dee (neutral): You got the fifty?
+Sergio (smirk): You got the stereo?
+Dee (question): I told you about the speaker, right?
 Alex (smirk): He’s heartbroken about it.
+Dee (smirk): You want the tapes too?
+Sergio (neutral): How much?
+Dee (worried): Free. My aunt wants this shit out of her house.
 
 # The player tries the trunk.
 == trunk

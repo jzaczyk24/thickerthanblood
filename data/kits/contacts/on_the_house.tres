@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ContactData" format=3]
+
+[ext_resource type="Resource" path="res://data/kits/contacts/on_the_house_call.tres" id="1_0wce3"]
+[ext_resource type="Script" path="res://src/combat/kits/contact_data.gd" id="2_8pbc6"]
+
+[resource]
+script = ExtResource("2_8pbc6")
+id = &"on_the_house"
+contact_name = "Astoria diner owner"
+ability = ExtResource("1_0wce3")
+influence_cost = 2
+cooldown = 3

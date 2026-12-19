@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_sqwbp"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_scvh2"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_p1krw"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_axy11"]
+
+[sub_resource type="Resource" id="Resource_7g8m3"]
+script = ExtResource("2_scvh2")
+attack = 4
+
+[sub_resource type="Resource" id="Resource_u23pn"]
+script = ExtResource("3_p1krw")
+effect = &"area_damage"
+display_name = "Snow Shovel"
+description = "Sweeps (area moves) deal 20% more damage."
+amount = 20
+affects = "Area moves"
+
+[resource]
+script = ExtResource("4_axy11")
+kind = 5
+family = 6
+modifiers = SubResource("Resource_7g8m3")
+passives = Array[ExtResource("3_p1krw")]([SubResource("Resource_u23pn")])
+basic_recovery = 120.0
+id = &"snow_shovel"
+display_name = "Snow Shovel"
+description = "PLACEHOLDER description."
+price = 1500
+usable_in_combat = false

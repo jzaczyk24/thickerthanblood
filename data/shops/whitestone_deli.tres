@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_smm8n"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_5m0cf"]
+[ext_resource type="Resource" path="res://data/items/blue_paper_coffee.tres" id="3_j147w"]
+[ext_resource type="Resource" path="res://data/items/sandwich.tres" id="4_3f13d"]
+[ext_resource type="Resource" path="res://data/items/spark_cola.tres" id="5_ct068"]
+[ext_resource type="Resource" path="res://data/items/diet_spark.tres" id="6_w61lr"]
+[ext_resource type="Resource" path="res://data/items/chillsteep_lemon.tres" id="7_atsty"]
+
+[resource]
+script = ExtResource("1_smm8n")
+id = &"whitestone_deli"
+display_name = "PLACEHOLDER salumeria"
+stock = Array[ExtResource("2_5m0cf")]([ExtResource("3_j147w"), ExtResource("4_3f13d"), ExtResource("5_ct068"), ExtResource("6_w61lr"), ExtResource("7_atsty")])

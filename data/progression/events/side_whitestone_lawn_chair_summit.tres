@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ProgressionEventData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_rk2mf"]
+[ext_resource type="Script" path="res://src/progression/progression_event_data.gd" id="2_lqfo8"]
+
+[resource]
+script = ExtResource("2_lqfo8")
+id = &"side_whitestone_lawn_chair_summit"
+display_name = "PLACEHOLDER side story (the lawn chair summit)"
+bond_points = Dictionary[StringName, int]({
+&"sergio_alex": 20
+})

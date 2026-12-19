@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_8qg2l"]
+
+[resource]
+script = ExtResource("1_8qg2l")
+id = &"his_fathers_son"
+display_name = "His Father's Son"
+description = "His shoulders settle. His hands lower. Immune to fear and intimidation, more accurate, takes less when he steps in, and SP back for a committed style change once a turn."
+harmful = false
+duration = 1
+accuracy_points = 15
+tags = Array[StringName]([&"composure"])
+immune_tags = Array[StringName]([&"fear", &"intimidation"])
+permanent = true

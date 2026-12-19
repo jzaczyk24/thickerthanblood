@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_51qx6"]
+
+[resource]
+script = ExtResource("1_51qx6")
+base_usd = 5
+id = &"disposable_camera"
+display_name = "Disposable Camera"
+price = 500
+usable_in_combat = false

@@ -9,6 +9,9 @@ extends Resource
 @export_multiline var description: String = ""
 @export var restore_health: int = 0
 @export var restore_stamina: int = 0
+## Brings a knocked-out ally back with this much health (0: can't revive).
+## A revive item only works on the fallen.
+@export var revive_health: int = 0
 ## Health it takes away when used, after restoring: energy drinks
 ## (James, 2026-12-16). Never drops the user below 1 HP.
 @export var cost_health: int = 0
@@ -18,12 +21,19 @@ extends Resource
 ## Drinks say "drank" rather than "ate" in menus and combat.
 @export var is_drink: bool = false
 @export var icon: Texture2D
+## Kept for good: never sold or thrown away (Sergio's secondhand stereo).
+@export var keepsake: bool = false
+## Needed by a story: never sold or thrown away while carried.
+@export var quest_item: bool = false
+## Shown instead of using it, which never happens (The Good Towels: "Those
+## are for company."). Empty: the item is used as normal.
+@export var refuse_use_line: String = ""
 
 
 ## True if using it on [param target] would do anything.
 func would_help(target: CharacterState) -> bool:
-	if target.is_defeated():
-		return false
+	if target.is_defeated() or revive_health > 0:
+		return target.is_defeated() and revive_health > 0
 	return (restore_health > 0 and not target.is_full_health()) \
 		or (restore_stamina > 0 and not target.is_full_stamina())
 
@@ -51,6 +61,9 @@ static func describe_restored(health: int, stamina: int) -> String:
 func use_on(target: CharacterState) -> bool:
 	if not would_help(target):
 		return false
+	if target.is_defeated():
+		target.revive(revive_health)
+		return true
 	if restore_health > 0:
 		target.heal(restore_health)
 	if restore_stamina > 0:

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_njltk"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_x81cu"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_2mshi"]
+[ext_resource type="Resource" path="res://data/abilities/dev/flash.tres" id="4_3bb4k"]
+[ext_resource type="Resource" path="res://data/abilities/dev/bad_news.tres" id="5_vuqs7"]
+[ext_resource type="Resource" path="res://data/abilities/dev/stare_down.tres" id="6_326j2"]
+[ext_resource type="Resource" path="res://data/abilities/dev/delay.tres" id="7_f1q8a"]
+[ext_resource type="Resource" path="res://data/items/chips.tres" id="8_qvelx"]
+
+[sub_resource type="Resource" id="Resource_dertg"]
+script = ExtResource("1_njltk")
+max_health = 60
+max_stamina = 40
+attack = 9
+defense = 4
+speed = 12
+technique = 10
+luck = 8
+
+[resource]
+script = ExtResource("2_x81cu")
+id = &"dev_heckler"
+display_name = "PLACEHOLDER heckler"
+base_stats = SubResource("Resource_dertg")
+special = ExtResource("4_3bb4k")
+special_chance = 0.7
+skills = Array[ExtResource("3_2mshi")]([ExtResource("4_3bb4k"), ExtResource("5_vuqs7"), ExtResource("6_326j2"), ExtResource("7_f1q8a")])
+weaknesses = Array[StringName]([&"strike"])
+steal_item = ExtResource("8_qvelx")

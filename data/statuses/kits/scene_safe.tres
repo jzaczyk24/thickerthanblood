@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_gmyxt"]
+
+[resource]
+script = ExtResource("1_gmyxt")
+id = &"scene_safe"
+display_name = "Scene Safe"
+harmful = false
+duration = 3
+vitality_percent = 40
+tags = Array[StringName]([&"prevent"])

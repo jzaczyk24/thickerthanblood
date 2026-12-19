@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ProgressionEventData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/progression_event_data.gd" id="1_c2jvb"]
+
+[resource]
+script = ExtResource("1_c2jvb")
+id = &"crew_dinner"
+display_name = "PLACEHOLDER whole crew dinner"
+repeatable = true
+bond_points = Dictionary[StringName, int]({
+&"alex_dee": 5,
+&"alex_tina": 5,
+&"dee_tina": 5,
+&"sergio_alex": 5,
+&"sergio_dee": 5,
+&"sergio_tina": 5
+})

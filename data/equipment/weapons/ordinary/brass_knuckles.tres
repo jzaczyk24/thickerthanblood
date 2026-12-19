@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_b7d62"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_psmwa"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_2be0b"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_cks1a"]
+
+[sub_resource type="Resource" id="Resource_0n1px"]
+script = ExtResource("2_psmwa")
+attack = 3
+
+[resource]
+script = ExtResource("4_cks1a")
+kind = 5
+family = 1
+modifiers = SubResource("Resource_0n1px")
+defense_bypass_percent = 25
+id = &"brass_knuckles"
+display_name = "Brass Knuckles"
+description = "PLACEHOLDER description."
+price = 3500
+usable_in_combat = false

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_1simu"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_y852o"]
+[ext_resource type="Resource" path="res://data/statuses/kits/intimidated.tres" id="3_a7v2p"]
+
+[resource]
+script = ExtResource("1_1simu")
+id = &"alex_consider_this_a_warning"
+display_name = "Consider This a Warning"
+description = "Damage and intimidate all enemies."
+stamina_cost = 20
+target = 1
+tags = Array[StringName]([&"strike", &"command"])
+power_percent = 110
+statuses = Array[ExtResource("2_y852o")]([ExtResource("3_a7v2p")])
+status_chance = 75

@@ -1,0 +1,18 @@
+# The electronics counter on 14th Avenue (shop template: data/shops/templates/electronics.tres).
+# Pricing a used console is a step of the communion money side quest.
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+
+== start
+COUNTER: PLACEHOLDER greeting.
+* PLACEHOLDER: buy or sell. -> shop
+* [if quest_communion_money = 2] PLACEHOLDER: what's a used console go for? -> price
+* PLACEHOLDER: never mind. -> END
+
+== shop
+~ do open_shop
+-> END
+
+== price
+COUNTER: PLACEHOLDER: the price of a used console.
+~ set quest_communion_money = 3
+-> END

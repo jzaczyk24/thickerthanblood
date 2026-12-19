@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_xcbhd"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_g43f2"]
+
+[resource]
+script = ExtResource("1_xcbhd")
+id = &"dev_cleanse"
+display_name = "PLACEHOLDER Cleanse"
+description = "PLACEHOLDER: shared-rule test move, not a character kit."
+stamina_cost = 8
+target = 2
+weight = 0
+power_percent = 0
+cleanse = true

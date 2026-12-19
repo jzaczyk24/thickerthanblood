@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="1_gybeh"]
+[ext_resource type="Resource" path="res://data/enemies/challenges/wrestling_champion.tres" id="2_7kl8i"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="3_u76cm"]
+[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="4_krulj"]
+
+[resource]
+script = ExtResource("4_krulj")
+id = &"challenge_wrestling_championship"
+enemies = Array[ExtResource("1_gybeh")]([ExtResource("2_7kl8i")])
+friendly = true
+solo = true

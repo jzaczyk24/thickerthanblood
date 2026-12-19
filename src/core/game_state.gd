@@ -25,6 +25,19 @@ const FIRST_LEVEL: String = "res://src/levels/whitestone_150th_st/whitestone_150
 ## Where New Game starts: the 1990 prologue, in the Morales kitchen.
 const NEW_GAME_LEVEL: String = "res://src/levels/prologue/morales_house.tscn"
 
+## Persistent weapon progress (ADR 0014): His Father's Hands, earned at the
+## end of Sergio's personal story, and one mastery flag per melee family
+## ("weapon_mastery_" + the family's lower-case enum name). Set by story
+## content or by the developer unlocks (src/debug/dev_unlocks.gd).
+const FATHERS_HANDS_FLAG: StringName = &"unlocked_his_fathers_hands"
+const MASTERY_PREFIX: String = "weapon_mastery_"
+## Sergio learned basic Taser use (Tina's relationship arc, ADR 0015).
+const TASER_FLAG: StringName = &"learned_taser_basics"
+## Families Sergio can learn.
+const MASTERABLE: Array[EquipmentData.Family] = [EquipmentData.Family.UNARMED, EquipmentData.Family.FIST,
+		EquipmentData.Family.ONE_HANDED_BLUNT, EquipmentData.Family.TWO_HANDED_BLUNT, EquipmentData.Family.BLADE,
+		EquipmentData.Family.DEFENSIVE, EquipmentData.Family.IMPROVISED]
+
 ## Placeholder starting money for the vertical slice, in cents.
 const STARTING_MONEY: int = 2000
 
@@ -32,7 +45,11 @@ var money: int = STARTING_MONEY:
 	set(value):
 		money = maxi(value, 0)
 var player: CharacterState = _new_player()
+## The party's shared bag ([member party]'s inventory).
 var inventory: Inventory = Inventory.new()
+## Sergio (party[0], [member player]) and whoever has joined, sharing
+## [member inventory] and the wardrobe of looks.
+var party: Party = _new_party(player, inventory)
 var level_path: String = ""
 var spawn: StringName = &""
 ## The fight in progress, between [method start_encounter] and
@@ -43,15 +60,66 @@ var encounter: EncounterData
 var return_position: Vector2 = Vector2.ZERO
 var return_facing: Vector2 = Vector2.DOWN
 var has_return_point: bool = false
+## Tallies from the last fight (items used, counters landed, turns), for
+## challenge rules. Set by the combat scene before finish_encounter.
+var last_battle: Dictionary = {}
 
 var _flags: Dictionary[StringName, Variant] = {}
+## Relationship arcs and Sergio's training (ADR 0017), kept in the flags
+## above. Story content advances it with progression events.
+var progression: Progression
+
+
+func _init() -> void:
+	_watch_party()
+	progression = Progression.new(get_flag, func(flag: StringName, value: Variant) -> void:
+		if value == null:
+			clear_flag(flag)
+		else:
+			set_flag(flag, value))
+	progression.grant_item = func(item: ItemData) -> void: party.acquire(item)
+
+
+## A loot source (a container, a truck box, a prize) already emptied.
+## Recorded as the flag "looted_" + id, so it stays empty across area
+## transitions, saves and reloads.
+func is_looted(source_id: StringName) -> bool:
+	return is_flag_set(StringName("looted_" + String(source_id)))
+
+
+## Hands over [param items] (with [param counts], default one each) from
+## [param source_id] exactly once: the flag is set before anything is
+## given. Returns lines saying what was found, or nothing if it was already
+## taken.
+func award_loot(source_id: StringName, items: Array[ItemData], counts: Array[int] = []) -> PackedStringArray:
+	var notes := PackedStringArray()
+	if source_id == &"" or is_looted(source_id):
+		return notes
+	set_flag(StringName("looted_" + String(source_id)))
+	for i: int in items.size():
+		var count: int = counts[i] if i < counts.size() else 1
+		for n: int in count:
+			party.acquire(items[i])
+		notes.append("Found %s%s." % [items[i].display_name, (" x%d" % count) if count > 1 else ""])
+	return notes
+
+
+## Fires a reusable progression event (a meal, favor, side story, lesson).
+## Returns what changed.
+func progression_event(event_id: StringName) -> PackedStringArray:
+	return progression.trigger(event_id)
 
 
 ## Back to a new game: starting money, no flags, no location.
 func reset() -> void:
+	Challenges.pending = PackedStringArray()
+	Challenges.requested = &""
+	last_battle = {}
 	money = STARTING_MONEY
 	player = _new_player()
 	inventory.clear()
+	party = _new_party(player, inventory)
+	_watch_party()
 	_flags.clear()
 	level_path = ""
 	spawn = &""
@@ -95,12 +163,52 @@ func set_flag(flag: StringName, value: Variant = true) -> void:
 	if _flags.has(flag) and _flags[flag] == value:
 		return
 	_flags[flag] = value
+	_after_flag(flag)
 	flag_changed.emit(flag, value)
 
 
 func clear_flag(flag: StringName) -> void:
 	if _flags.erase(flag):
+		_after_flag(flag)
 		flag_changed.emit(flag, null)
+
+
+## The flag that says [param family] is mastered.
+static func mastery_flag(family: EquipmentData.Family) -> StringName:
+	return StringName(MASTERY_PREFIX + String(EquipmentData.Family.keys()[family]).to_lower())
+
+
+## Copies the weapon progress flags onto Sergio: masteries and His Father's
+## Hands. Runs whenever one of those flags changes.
+func apply_weapon_progress() -> void:
+	var learned: Array[EquipmentData.Family] = []
+	for family: EquipmentData.Family in MASTERABLE:
+		if is_flag_set(mastery_flag(family)):
+			learned.append(family)
+	player.masteries = learned
+	player.fathers_hands = is_flag_set(FATHERS_HANDS_FLAG)
+	player.taser_trained = is_flag_set(TASER_FLAG)
+
+
+func _after_flag(flag: StringName) -> void:
+	if flag == FATHERS_HANDS_FLAG or flag == TASER_FLAG or String(flag).begins_with(MASTERY_PREFIX):
+		apply_weapon_progress()
+
+
+## Grail and personal weapons record that they were found
+## ([method EquipmentData.get_acquired_flag]), however they arrive: a quest
+## reward, a shop, a developer unlock.
+func _watch_party() -> void:
+	party.acquired.connect(_on_acquired)
+
+
+func _on_acquired(item: EquipmentData) -> void:
+	if item.tracks_acquisition:
+		set_flag(item.get_acquired_flag())
+	# Completion collectibles (The Gentleman's .45): credit for having it,
+	# no need to equip or fire it.
+	if item.tags.has(&"completion"):
+		set_flag(StringName("completion_" + String(item.id)))
 
 
 ## Every flag that is set, for saving and debugging. A copy.
@@ -130,6 +238,14 @@ func start_encounter(fight: EncounterData, at: Vector2, facing: Vector2) -> void
 func finish_encounter(won: bool) -> String:
 	var fight: EncounterData = encounter
 	encounter = null
+	# Optional challenges keep their own record (wins, rematches, rewards).
+	if fight != null:
+		Challenges.on_encounter_finished(fight, won, last_battle)
+	last_battle = {}
+	if not won and fight != null and fight.friendly:
+		# A bout, not the street: back on your feet where it started.
+		player.health = maxi(player.health, 1)
+		return level_path
 	if not won:
 		has_return_point = false
 		return GAME_OVER_SCENE
@@ -137,9 +253,31 @@ func finish_encounter(won: bool) -> String:
 		if fight.reward_money > 0:
 			add_money(fight.reward_money)
 		for item: ItemData in fight.reward_items:
-			inventory.add(item)
+			party.acquire(item)
+		# Enemy drops: once per encounter, inside the won-flag guard.
+		for foe: CharacterData in fight.enemies:
+			for item: ItemData in foe.drops:
+				party.acquire(item)
 		set_flag(fight.get_won_flag())
+	# Shared fights build every bond present.
+	var ids: Array[StringName] = []
+	for member: CharacterState in party.members:
+		ids.append(member.data.id)
+	progression.on_shared_fight(ids)
 	return level_path
+
+
+## Ends the fight in progress without a result (the party got away): no
+## reward, no won flag. Returns the scene to go back to.
+func leave_encounter() -> String:
+	encounter = null
+	return level_path
+
+
+static func _new_party(lead: CharacterState, bag: Inventory) -> Party:
+	var group := Party.new(bag)
+	group.add_member(lead)
+	return group
 
 
 static func _new_player() -> CharacterState:

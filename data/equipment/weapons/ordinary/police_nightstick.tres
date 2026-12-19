@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_3al1f"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_k3rbl"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_gkqco"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_fljfo"]
+
+[sub_resource type="Resource" id="Resource_ml4r6"]
+script = ExtResource("2_k3rbl")
+attack = 4
+
+[sub_resource type="Resource" id="Resource_6bguk"]
+script = ExtResource("3_gkqco")
+effect = &"disarm"
+display_name = "Police Nightstick"
+description = "Hits can disarm (35%)."
+amount = 35
+affects = "Disarms"
+
+[resource]
+script = ExtResource("4_fljfo")
+kind = 5
+family = 2
+modifiers = SubResource("Resource_ml4r6")
+passives = Array[ExtResource("3_gkqco")]([SubResource("Resource_6bguk")])
+id = &"police_nightstick"
+display_name = "Police Nightstick"
+description = "PLACEHOLDER description."
+price = 3000
+usable_in_combat = false

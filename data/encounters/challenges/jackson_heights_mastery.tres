@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="1_vovkq"]
+[ext_resource type="Resource" path="res://data/enemies/challenges/mastery_jackson_heights.tres" id="2_7p2v4"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="3_5a5kf"]
+[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="4_fpfch"]
+
+[resource]
+script = ExtResource("4_fpfch")
+id = &"challenge_jackson_heights_mastery"
+enemies = Array[ExtResource("1_vovkq")]([ExtResource("2_7p2v4")])
+friendly = true
+solo = true

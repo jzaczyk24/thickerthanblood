@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_0y53f"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_1y7iq"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_ch6mx"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_bwleb"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="5_pkuyj"]
+
+[sub_resource type="Resource" id="Resource_h5ovg"]
+script = ExtResource("1_0y53f")
+max_health = 40
+max_stamina = 15
+attack = 9
+defense = 4
+speed = 11
+technique = 6
+luck = 6
+
+[resource]
+script = ExtResource("3_ch6mx")
+id = &"mastery_flushing_3"
+display_name = "PLACEHOLDER rowdy club crowd 3"
+base_stats = SubResource("Resource_h5ovg")
+special = ExtResource("5_pkuyj")
+skills = Array[ExtResource("4_bwleb")]([ExtResource("5_pkuyj")])
+intelligence_tier = 2
+archetype = &"street_punk"

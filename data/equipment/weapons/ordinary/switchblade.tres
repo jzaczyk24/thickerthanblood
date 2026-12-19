@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_1v3u5"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_epf70"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_iiat4"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_s5qlj"]
+
+[sub_resource type="Resource" id="Resource_qsiad"]
+script = ExtResource("2_epf70")
+attack = 3
+
+[sub_resource type="Resource" id="Resource_cdefo"]
+script = ExtResource("3_iiat4")
+effect = &"crit_points"
+display_name = "Switchblade"
+description = "+15 critical chance."
+amount = 15
+affects = "Criticals"
+
+[resource]
+script = ExtResource("4_s5qlj")
+kind = 5
+family = 4
+modifiers = SubResource("Resource_qsiad")
+passives = Array[ExtResource("3_iiat4")]([SubResource("Resource_cdefo")])
+id = &"switchblade"
+display_name = "Switchblade"
+description = "PLACEHOLDER description."
+price = 2500
+usable_in_combat = false

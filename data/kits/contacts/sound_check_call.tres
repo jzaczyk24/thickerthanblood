@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_rg0sv"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_nsy8q"]
+[ext_resource type="Resource" path="res://data/statuses/kits/sound_check.tres" id="3_fyxqt"]
+
+[resource]
+script = ExtResource("1_rg0sv")
+id = &"call_sound_check"
+display_name = "Sound Check"
+description = "Party speed and critical boost."
+target = 5
+power_percent = 0
+statuses = Array[ExtResource("2_nsy8q")]([ExtResource("3_fyxqt")])

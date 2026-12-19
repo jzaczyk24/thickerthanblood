@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LoadoutData" format=3]
+
+[ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_te200"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="2_v8f4s"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/ems_cap.tres" id="3_cdtrx"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/ems_duty_jacket.tres" id="4_ur5il"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/tactical_trousers.tres" id="5_8tqw1"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/duty_boots.tres" id="6_r88ev"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/ems_trauma_shears.tres" id="7_dkbmr"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/rosary.tres" id="8_nj1pv"]
+
+[resource]
+script = ExtResource("1_te200")
+id = &"tina_combat_medic"
+display_name = "Tina · Combat Medic"
+character = &"tina"
+slots = Dictionary[int, ExtResource("2_v8f4s")]({
+0: ExtResource("3_cdtrx"),
+1: ExtResource("4_ur5il"),
+2: ExtResource("5_8tqw1"),
+3: ExtResource("6_r88ev"),
+4: ExtResource("7_dkbmr"),
+5: ExtResource("8_nj1pv")
+})

@@ -25,6 +25,11 @@ signal talked
 
 var facing: int = Direction8.SOUTH
 var _shop_requested: bool = false
+## What neighborhood events handed over or took during the conversation,
+## said as narration once it ends.
+var _notes := PackedStringArray()
+## The last notes said (for tests).
+var last_notes := PackedStringArray()
 
 @onready var _sprite: DirectionalSprite = %Sprite
 @onready var _interactable: Interactable = %Interactable
@@ -109,6 +114,8 @@ func show_walking(direction: int, walking: bool) -> void:
 func _on_dialogue_event(event_name: StringName) -> void:
 	if event_name == &"open_shop":
 		_shop_requested = true
+	else:
+		_notes.append_array(WorldEvents.handle(event_name))
 
 
 func _on_dialogue_closed() -> void:
@@ -116,6 +123,21 @@ func _on_dialogue_closed() -> void:
 	if _shop_requested and shop != null and shop_menu != null:
 		shop_menu.open(shop)
 	_shop_requested = false
+	# ~ do challenge_<id>: the bout starts once the talking is done.
+	if Challenges.requested != &"" and is_inside_tree():
+		var scene: Node = get_tree().current_scene
+		var player: Node2D = scene.get_node_or_null(^"%Player") as Node2D if scene != null else null
+		if Challenges.begin_requested(get_tree(), player):
+			_notes = PackedStringArray()
+	last_notes = _notes
+	_notes = PackedStringArray()
+	if not last_notes.is_empty():
+		_say.call_deferred(last_notes)
+
+
+func _say(notes: PackedStringArray) -> void:
+	if dialogue_box != null and not dialogue_box.is_open():
+		dialogue_box.play(DialogueScript.parse("== start\n" + "\n".join(notes).replace(":", " ·") + "\n"))
 
 
 func _on_interacted(by: Node2D) -> void:

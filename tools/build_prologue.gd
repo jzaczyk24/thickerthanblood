@@ -20,6 +20,8 @@ const CLEAR: Color = Color(0, 0, 0, 0)
 const STORY_PROP: String = "res://src/world/props/story_prop.gd"
 const STORY_ZONE: String = "res://src/world/story_zone.gd"
 const HAND_TRUCK: String = "res://src/world/props/hand_truck.gd"
+## The street hockey reference shared with the 2002 callback.
+const FRAMING: String = "res://data/prologue/street_hockey_framing.tres"
 
 const WALL: Color = Color(0.36, 0.33, 0.32)
 const GLASS: Color = Color(0.6, 0.8, 0.9, 0.35)
@@ -48,6 +50,7 @@ func _initialize() -> void:
 	ok = _malba_house() and ok
 	ok = _alex_room() and ok
 	ok = _sergio_room() and ok
+	ok = _fathers_hands_memory() and ok
 	quit(0 if ok else 1)
 
 
@@ -68,6 +71,10 @@ func _morales_house() -> bool:
 	_art(_prop("Chair1", Rect2(150, 300, 22, 16), WOOD, "CHAIR", true), DERIVED + "props/chair.png")
 	_art(_prop("Chair2", Rect2(262, 300, 22, 16), WOOD, "CHAIR", true), DERIVED + "props/chair.png")
 	_spot("Shoes", Vector2(567, 250), Vector2(260, 100))
+	# Labelled stand-ins until there's art (docs/PROLOGUE.md, missing art).
+	_prop("Coffee", Rect2(512, 132, 18, 12), Color(0.45, 0.3, 0.2), "COFFEE", false)
+	_prop("GloriaPlate", Rect2(408, 140, 20, 5), Color(0.97, 0.94, 0.86), "GLORIA PIZZA PLATE", false)
+	_prop("GymShirt", Rect2(554, 186, 22, 18), Color(0.55, 0.6, 0.66), "JHS 194 GYM SHIRT (MORALES)", false)
 	_npc("Dad", Vector2(89, 240), "dad", Direction8.EAST)
 	_npc("Mom", Vector2(443, 296), "mom", Direction8.EAST)
 	_zone("YardZone", Rect2(30, 234, 250, 50))
@@ -121,10 +128,42 @@ func _street() -> bool:
 	# Beside the refrigerator, not behind it: he speaks first.
 	_npc("Lou", Vector2(442, 246), "lou", Direction8.SOUTH)
 	_cart(Vector2(480, 268), 1)
+	_street_hockey()
 	_spawn(&"morales_front", Vector2(168, 252), Vector2.DOWN)
 	_spawn(&"lou_stoop", Vector2(476, 302), Vector2.UP)
 	_spawn(&"bakery_front", Vector2(832, 282), Vector2.DOWN)
 	return _save("street_1990")
+
+
+## "Car!" (QUEENS_DEEP_CUTS.md): the street hockey game on the way to the
+## bakery, laid out from the shared framing reference, which this also writes.
+func _street_hockey() -> void:
+	var framing := StreetHockeyFraming.new()
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(FRAMING.get_base_dir()))
+	ResourceSaver.save(framing, FRAMING)
+	var goal_at: Vector2 = framing.goal_play()
+	_prop("Goal", Rect2(goal_at - Vector2(framing.post_half_width, 10), Vector2(framing.post_half_width * 2.0, 10)),
+			Color(0.92, 0.92, 0.95, 0.9), "HOCKEY GOAL", false)
+	_spot("PostWest", goal_at + Vector2(-framing.post_half_width, -4), Vector2(26, 26))
+	_spot("PostEast", goal_at + Vector2(framing.post_half_width, -4), Vector2(26, 26))
+	var car: Node2D = _prop("PassingCar", Rect2(Vector2(framing.curb_anchor.x + framing.car_wait_offset_x - 70,
+			framing.curb_anchor.y + framing.car_lane_offset_y - 40), Vector2(140, 40)), CLEAR, "", false)
+	_art(car, DERIVED + "props/car.png")
+	car.set(&"art_modulate", Color(0.62, 0.74, 1.0))
+	_npc("StickKid", framing.curb_anchor + framing.stick_kid_offset, "", Direction8.SOUTH)
+	_npc("Goalie", framing.curb_anchor + framing.goalie_offset, "", Direction8.NORTH)
+	var puck := Node2D.new()
+	puck.set_script(load("res://src/world/props/hockey_puck.gd"))
+	puck.name = "Puck"
+	puck.position = goal_at + framing.faceoff_offset
+	Parts.own(_root, _world, puck)
+	puck.unique_name_in_owner = true
+	var marker := Node2D.new()
+	marker.name = "HockeyCamera"
+	marker.position = framing.camera_center()
+	Parts.own(_root, _root, marker)
+	marker.unique_name_in_owner = true
+	_zone("HockeyZone", Rect2(290, 226, 30, 244))
 
 
 # --- 2 / Lou's landing ----------------------------------------------------------------------
@@ -233,6 +272,26 @@ func _sergio_room() -> bool:
 	_npc("Ettore", Vector2(395, 372), "ettore_1990", Direction8.NORTH)
 	_spawn(&"door", Vector2(395, 336), Vector2.UP)
 	return _save("sergio_room")
+
+
+# --- His Father's Hands (2002): the Morales kitchen again ------------------------------
+
+func _fathers_hands_memory() -> bool:
+	_begin("FathersHandsMemory", "fathers_hands_memory", ROOM, "memory_his_fathers_hands", false, Vector2(290, 315))
+	_root.set(&"teen_cast", false)
+	_backdrop("kitchens", 0)
+	_solid(Rect2(0, 0, 640, 234))                 # back wall, counters, garage door
+	_solid(Rect2(468, 196, 172, 164))             # table and red chairs
+	# The memory: a warm tint over the kitchen and a labelled armchair until
+	# there's living room art (docs/PROLOGUE.md, missing art).
+	_overlay("MemoryTint", Rect2(0, 0, 640, 360), Color(0.58, 0.38, 0.16, 0.5))
+	_prop("Armchair", Rect2(270, 272, 64, 24), Color(0.45, 0.22, 0.2), "ARMCHAIR (LIVING ROOM STAND-IN)", false)
+	_npc("Father", Vector2(296, 300), "dad", Direction8.SOUTH)
+	_npc("YoungSergio", Vector2(330, 326), "sergio_1990", Direction8.WEST)
+	_zone("FatherSpot", Rect2(416, 248, 32, 28))
+	_zone("ExitZone", Rect2(180, 350, 260, 10))
+	_spawn(&"home", Vector2(290, 315), Vector2.UP)
+	return _save("fathers_hands_memory")
 
 
 # --- Helpers ---------------------------------------------------------------------

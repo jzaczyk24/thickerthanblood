@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_isve1"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_0afe7"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_tv3oe"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_1hqn6"]
+
+[sub_resource type="Resource" id="Resource_grrb7"]
+script = ExtResource("2_0afe7")
+attack = 4
+
+[sub_resource type="Resource" id="Resource_wjnlm"]
+script = ExtResource("3_tv3oe")
+effect = &"vs_incapacitated"
+display_name = "Folding Chair"
+description = "30% more damage against stunned foes."
+amount = 30
+affects = "Stunned foes"
+
+[resource]
+script = ExtResource("4_1hqn6")
+kind = 5
+family = 6
+modifiers = SubResource("Resource_grrb7")
+passives = Array[ExtResource("3_tv3oe")]([SubResource("Resource_wjnlm")])
+id = &"folding_chair"
+display_name = "Folding Chair"
+description = "PLACEHOLDER description."
+price = 1500
+usable_in_combat = false

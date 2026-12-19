@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_oxbxx"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_jx2a8"]
+
+[resource]
+script = ExtResource("1_oxbxx")
+id = &"alex_the_sit_down"
+display_name = "The Sit-Down"
+description = "Seek a peaceful resolution in eligible encounters. Show eligibility before spending."
+stamina_cost = 30
+target = 1
+tags = Array[StringName]([&"negotiation"])
+effect = &"sit_down"
+power_percent = 0

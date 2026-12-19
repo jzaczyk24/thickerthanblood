@@ -11,6 +11,19 @@ extends Resource
 @export var reward_items: Array[ItemData] = []
 ## The trigger only appears once this story flag is set; empty for always.
 @export var requires_flag: StringName = &""
+## Alex's The Sit-Down can end it peacefully (bosses still refuse).
+@export var terms_possible: bool = false
+## A bout, not a street fight (optional challenges): losing sends the
+## player back to where it started with 1 HP instead of game over.
+@export var friendly: bool = false
+## No backup: only Sergio fights, even when others are in the party.
+@export var solo: bool = false
+## The Item command is unavailable for the whole fight.
+@export var no_items: bool = false
+
+## Leans the escalation roll toward or away from a shootout, in percent,
+## for every armed enemy here (a tense standoff +, a schoolyard scrap -).
+@export_range(-100, 100) var escalation: int = 0
 
 @export_group("Music")
 ## What plays during the fight: a key from assets/music/v3/cues.json. Empty for

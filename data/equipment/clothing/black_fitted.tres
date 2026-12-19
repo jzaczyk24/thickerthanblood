@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_6ynjw"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_7agrb"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_vn57a"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_8jmhb"]
+
+[sub_resource type="Resource" id="Resource_vwe2p"]
+script = ExtResource("2_7agrb")
+defense = 1
+
+[resource]
+script = ExtResource("4_8jmhb")
+kind = 0
+modifiers = SubResource("Resource_vwe2p")
+id = &"black_fitted"
+display_name = "Black fitted"
+description = "PLACEHOLDER description."
+price = 2500
+usable_in_combat = false

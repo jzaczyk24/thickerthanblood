@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_quy6a"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_wh4lf"]
+[ext_resource type="Resource" path="res://data/statuses/gantry/volkov_posture.tres" id="3_j1bs1"]
+
+[resource]
+script = ExtResource("1_quy6a")
+id = &"volkov_defensive_posture"
+display_name = "Defensive Posture"
+description = "Raises defense for three of his turns."
+target = 4
+power_percent = 0
+statuses = Array[ExtResource("2_wh4lf")]([ExtResource("3_j1bs1")])

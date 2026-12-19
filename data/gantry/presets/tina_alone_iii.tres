@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="GantryPreset" format=3]
+
+[ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_q1pfs"]
+[ext_resource type="Resource" path="res://data/loadouts/sergio_street_brawler.tres" id="2_g404j"]
+[ext_resource type="Resource" path="res://data/loadouts/alex_underboss.tres" id="3_5yet8"]
+[ext_resource type="Resource" path="res://data/loadouts/dee_glass_cannon.tres" id="4_rrqwy"]
+[ext_resource type="Resource" path="res://data/loadouts/tina_combat_medic.tres" id="5_nt541"]
+[ext_resource type="Script" path="res://src/combat/boss/gantry_preset.gd" id="6_5dyup"]
+
+[resource]
+script = ExtResource("6_5dyup")
+id = &"tina_alone_iii"
+display_name = "III, Tina last standing"
+description = "Starts in III at 10% with only Tina, to finish on a counter with Knock It Off."
+members = Array[StringName]([&"tina"])
+loadouts = Dictionary[StringName, ExtResource("1_q1pfs")]({
+&"alex": ExtResource("3_5yet8"),
+&"dee": ExtResource("4_rrqwy"),
+&"player": ExtResource("2_g404j"),
+&"tina": ExtResource("5_nt541")
+})
+bag = Dictionary[String, int]({
+"res://data/items/pizza_slice.tres": 3,
+"res://data/items/sandwich.tres": 3,
+"res://data/items/spark_cola.tres": 3,
+"res://data/items/turbolixr.tres": 1
+})
+start_phase = 2
+start_health_percent = 10

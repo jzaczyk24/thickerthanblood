@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_nwiws"]
+
+[resource]
+script = ExtResource("1_nwiws")
+id = &"volkov_second_opinion"
+display_name = "Second Opinion"
+description = "Recovers 2% of max HP at the end of each turn. Can be stolen."
+harmful = false
+duration = 3
+tick_percent = -2

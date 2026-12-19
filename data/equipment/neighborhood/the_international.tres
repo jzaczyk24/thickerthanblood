@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_jaqiw"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_j3mj4"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_rsbks"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_sbfdx"]
+
+[sub_resource type="Resource" id="Resource_hsbbn"]
+script = ExtResource("2_j3mj4")
+
+[sub_resource type="Resource" id="Resource_27yf1"]
+script = ExtResource("3_rsbks")
+effect = &"first_call_discount"
+display_name = "The International"
+description = "Alex's first successful call costs one less Influence, minimum zero."
+amount = 1
+benefits = Array[StringName]([&"alex"])
+affects = "Alex's first call"
+
+[resource]
+script = ExtResource("4_sbfdx")
+kind = 4
+modifiers = SubResource("Resource_hsbbn")
+passives = Array[ExtResource("3_rsbks")]([SubResource("Resource_27yf1")])
+id = &"the_international"
+display_name = "The International"
+description = "PLACEHOLDER description."
+price = 7000
+usable_in_combat = false

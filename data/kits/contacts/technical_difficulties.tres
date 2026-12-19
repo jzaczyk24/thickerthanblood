@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ContactData" format=3]
+
+[ext_resource type="Resource" path="res://data/kits/contacts/technical_difficulties_call.tres" id="1_62x5y"]
+[ext_resource type="Script" path="res://src/combat/kits/contact_data.gd" id="2_1kg6s"]
+
+[resource]
+script = ExtResource("2_1kg6s")
+id = &"technical_difficulties"
+contact_name = "Flushing electronics dealer"
+ability = ExtResource("1_62x5y")
+influence_cost = 2
+cooldown = 3

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_jn41p"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_qlehh"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_74a2c"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_nkey3"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="5_nc6na"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_haymaker.tres" id="6_n2s6o"]
+[ext_resource type="Resource" path="res://data/abilities/dev/stun.tres" id="7_fb47w"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_guard_break.tres" id="8_qo54a"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_sweep.tres" id="9_mkjy7"]
+
+[sub_resource type="Resource" id="Resource_wb7vs"]
+script = ExtResource("1_jn41p")
+max_health = 170
+max_stamina = 60
+attack = 15
+defense = 9
+speed = 9
+technique = 10
+luck = 7
+
+[resource]
+script = ExtResource("3_74a2c")
+id = &"wrestling_champion"
+display_name = "PLACEHOLDER underground champion"
+base_stats = SubResource("Resource_wb7vs")
+special = ExtResource("5_nc6na")
+skills = Array[ExtResource("4_nkey3")]([ExtResource("5_nc6na"), ExtResource("6_n2s6o"), ExtResource("7_fb47w"), ExtResource("8_qo54a"), ExtResource("9_mkjy7")])
+ignores_morale = true
+intelligence_tier = 5
+archetype = &"heavy"
+traits = Array[StringName]([&"never_surrenders"])

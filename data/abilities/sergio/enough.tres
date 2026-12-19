@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_sxd5o"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_pxaqc"]
+
+[resource]
+script = ExtResource("1_sxd5o")
+id = &"sergio_enough"
+display_name = "Enough"
+description = "Heavy damage to all enemies."
+stamina_cost = 18
+target = 1
+tags = Array[StringName]([&"strike"])
+power_percent = 140

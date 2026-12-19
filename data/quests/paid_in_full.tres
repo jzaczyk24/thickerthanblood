@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_gtsro"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/personal/paid_in_full.tres" id="2_wpusa"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_88f4w"]
+
+[resource]
+script = ExtResource("3_88f4w")
+id = &"paid_in_full"
+title = "Paid in Full"
+neighborhood = "Jamaica"
+giver = "Dee"
+objectives = Array[String](["PLACEHOLDER objective: secure Dee's Jamaica storefront.", "PLACEHOLDER objective: get Dee's stock out of LIC.", "PLACEHOLDER objective: come back the next morning.", "PLACEHOLDER objective: load the next tenant's boxes (4).", "PLACEHOLDER objective: settle up with the next tenant."])
+reward_items = Array[ExtResource("1_gtsro")]([ExtResource("2_wpusa")])
+set_flags = Array[StringName]([&"dee_storefront_open"])

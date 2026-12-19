@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_pufmi"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_6rpup"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_tb3cl"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_us6sx"]
+
+[sub_resource type="Resource" id="Resource_1ad0x"]
+script = ExtResource("2_6rpup")
+speed = 2
+
+[sub_resource type="Resource" id="Resource_iq7iy"]
+script = ExtResource("3_tb3cl")
+effect = &"heat_on_crit"
+display_name = "Jamaica Avenue Exclusive"
+description = "Dee earns one additional Heat on a critical, capped at five."
+amount = 1
+benefits = Array[StringName]([&"dee"])
+affects = "Heat"
+
+[resource]
+script = ExtResource("4_us6sx")
+kind = 3
+modifiers = SubResource("Resource_1ad0x")
+passives = Array[ExtResource("3_tb3cl")]([SubResource("Resource_iq7iy")])
+unique = true
+id = &"jamaica_avenue_exclusive"
+display_name = "Jamaica Avenue Exclusive"
+description = "PLACEHOLDER description."
+price = 15000
+usable_in_combat = false

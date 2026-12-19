@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ChallengeData" format=3]
+
+[ext_resource type="Resource" path="res://data/encounters/challenges/lic_mastery.tres" id="1_7735c"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_adoim"]
+[ext_resource type="Script" path="res://src/challenges/challenge_data.gd" id="3_nj4gr"]
+
+[resource]
+script = ExtResource("3_nj4gr")
+id = &"lic_mastery"
+title = "Long Island City mastery"
+kind = &"mastery"
+neighborhood = "Long Island City"
+host = "PLACEHOLDER LIC teacher"
+encounter = ExtResource("1_7735c")
+rule_text = "PLACEHOLDER rule."
+requires_lessons = Array[StringName]([&"lic"])
+training = Array[StringName]([&"lic"])
+win_lines = PackedStringArray()

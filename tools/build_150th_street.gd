@@ -65,6 +65,9 @@ const FREDDYS_CORNER: String = "res://src/levels/whitestone_150th_st/freddys_cor
 ## tools/build_street_art.gd. It covers every placeholder tile; Freddy's
 ## corner draws above it.
 const STREET_ART: String = "res://src/levels/whitestone_150th_st/street_art.tscn"
+## Whitestone beyond the street (tools/build_whitestone.gd): the Q14 stop and
+## the walk-offs onto 14th Avenue at both ends. Run that builder first.
+const WHITESTONE_LIFE: String = "res://src/levels/whitestone/150th_street_life.tscn"
 const COVERED_LAYER_SCRIPT: String = "res://src/world/covered_tile_layer.gd"
 
 const PROPS: Dictionary[String, Array] = {
@@ -117,6 +120,8 @@ func _initialize() -> void:
 	_own(root, world, art)
 	var corner: Node2D = (load(FREDDYS_CORNER) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	_own(root, world, corner)
+	var life: Node2D = (load(WHITESTONE_LIFE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	_own(root, world, life)
 
 	var block_scene: PackedScene = load("res://src/world/props/placeholder_block.tscn")
 	var counts: Dictionary[String, int] = {}

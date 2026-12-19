@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="1_t8m3p"]
+[ext_resource type="Resource" path="res://data/enemies/challenges/wrestler_3.tres" id="2_l3tf1"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="3_qq1ir"]
+[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="4_vb0jw"]
+
+[resource]
+script = ExtResource("4_vb0jw")
+id = &"challenge_wrestling_bout_3"
+enemies = Array[ExtResource("1_t8m3p")]([ExtResource("2_l3tf1")])
+friendly = true
+solo = true

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_275of"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_bi171"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/basketball_sneakers.tres" id="3_yea2h"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/white_uptowns.tres" id="4_43we4"]
+
+[resource]
+script = ExtResource("1_275of")
+id = &"sneakers"
+display_name = "PLACEHOLDER sneaker store"
+stock = Array[ExtResource("2_bi171")]([ExtResource("3_yea2h"), ExtResource("4_43we4")])
+template = &"sneakers"

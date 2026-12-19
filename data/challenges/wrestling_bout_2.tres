@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ChallengeData" format=3]
+
+[ext_resource type="Resource" path="res://data/encounters/challenges/wrestling_bout_2.tres" id="1_4kpum"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8m2ed"]
+[ext_resource type="Script" path="res://src/challenges/challenge_data.gd" id="3_umh1r"]
+
+[resource]
+script = ExtResource("3_umh1r")
+id = &"wrestling_bout_2"
+title = "Underground card · bout 2"
+neighborhood = "Queens"
+host = "PLACEHOLDER promoter"
+encounter = ExtResource("1_4kpum")
+rule_text = "One on one."
+requires_challenges = Array[StringName]([&"wrestling_bout_1"])
+reward_money = 5000
+win_lines = PackedStringArray()
+rematch = true
+rematch_money = 2000

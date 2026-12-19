@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_rd5ek"]
+
+[resource]
+script = ExtResource("1_rd5ek")
+id = &"volkov_initiative"
+display_name = "Initiative"
+description = "Speed way up. Can be stolen."
+harmful = false
+duration = 6
+speed_percent = 120

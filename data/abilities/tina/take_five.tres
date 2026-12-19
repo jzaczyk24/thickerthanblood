@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ehw8v"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_vgrj6"]
+
+[resource]
+script = ExtResource("1_ehw8v")
+id = &"tina_take_five"
+display_name = "Take Five"
+description = "Restore another ally's SP."
+stamina_cost = 12
+target = 3
+power_percent = 0
+restore_stamina = 15

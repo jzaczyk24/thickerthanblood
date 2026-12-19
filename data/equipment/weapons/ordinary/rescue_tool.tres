@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_tcvug"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_xr4eo"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_s1ogd"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_hxwv6"]
+
+[sub_resource type="Resource" id="Resource_j1lcm"]
+script = ExtResource("2_xr4eo")
+attack = 3
+
+[sub_resource type="Resource" id="Resource_dqs5r"]
+script = ExtResource("3_s1ogd")
+effect = &"guard_damage"
+display_name = "Rescue Tool"
+description = "Hits can break guard (50%)."
+amount = 50
+affects = "Guard breaks"
+
+[resource]
+script = ExtResource("4_hxwv6")
+kind = 5
+family = 5
+modifiers = SubResource("Resource_j1lcm")
+passives = Array[ExtResource("3_s1ogd")]([SubResource("Resource_dqs5r")])
+id = &"rescue_tool"
+display_name = "Rescue Tool"
+description = "PLACEHOLDER description."
+price = 3500
+usable_in_combat = false

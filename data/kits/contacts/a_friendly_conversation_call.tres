@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_fj5en"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_whqwl"]
+[ext_resource type="Resource" path="res://data/statuses/kits/leaned_on.tres" id="3_6fcty"]
+
+[resource]
+script = ExtResource("1_fj5en")
+id = &"call_a_friendly_conversation"
+display_name = "A Friendly Conversation"
+description = "Damage, intimidation and defense reduction."
+tags = Array[StringName]([&"call", &"strike"])
+power_percent = 100
+statuses = Array[ExtResource("2_whqwl")]([ExtResource("3_6fcty")])
+status_chance = 80

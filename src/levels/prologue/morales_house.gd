@@ -6,6 +6,20 @@ extends PrologueScene
 ## the open door on the left. The way out is the bottom of the room. Help Dad, ask for the hand truck, find the garage
 ## empty, hear from Mom where it went, then head out the front door to meet
 ## Alex. Shoes and a second word with Dad are optional. No music.
+##
+## After the hand truck is asked for, Dad waits by the stove for the coffee
+## with his palms up (docs/STORY_BIBLE.md, "His Father's Hands"): two quick
+## taps with the left, one with the right. The first time he moves the last
+## target and Sergio sails past; Mom needs the silverware drawer; the next
+## try lands, he grins, the coffee's ready. Optional, wordless. On the
+## counter, a Gloria Pizza plate; a JHS 194 gym shirt over a chair.
+
+## Where Dad waits for the coffee, and where Sergio squares up to him.
+const COFFEE_SPOT: Vector2 = Vector2(432, 262)
+const SQUARE_UP: Vector2 = Vector2(390, 262)
+## The silverware drawer, right between them.
+const DRAWER: Vector2 = Vector2(411, 266)
+const LESSON: Array[StringName] = [PalmDrill.LEFT, PalmDrill.LEFT, PalmDrill.RIGHT]
 
 @onready var _dad: Npc = %Dad
 @onready var _mom: Npc = %Mom
@@ -15,17 +29,33 @@ extends PrologueScene
 @onready var _garage_zone: StoryZone = %GarageZone
 @onready var _mom_zone: StoryZone = %MomZone
 @onready var _front_door_zone: StoryZone = %FrontDoorZone
+@onready var _coffee: StoryProp = %Coffee
+
+## Tries at the lesson so far (the first always goes sailing past).
+var lesson_tries: int = 0
+var drill: PalmDrill
 
 
 func _begin() -> void:
 	MusicManager.stop(1.5)
+	PrologueMemory.record(PrologueMemory.GLORIA_PLATE)
+	PrologueMemory.record(PrologueMemory.GYM_SHIRT, "morales_kitchen")
+	if GameState.is_flag_set(&"pro_lesson_done"):
+		_coffee.set_label("COFFEE (READY)")
+	if GameState.is_flag_set(&"pro_board_carried"):
+		# Back in the kitchen after the board: it's on the chairs.
+		_board.global_position = Vector2(217, 304)
+		_board.set_interactive(false)
+		_dad.global_position = Vector2(120, 322)
+		_dad.reset_physics_interpolation()
+		_dad.face(Direction8.EAST)
 	_mom_zone.enabled = false
 	_front_door_zone.enabled = false
 	_dad.talked.connect(_on_dad_talked)
 	_mom.talked.connect(_on_mom_talked)
 	_board.used.connect(func(_by: Node2D) -> void: _carry_board())
 	_shoes.used.connect(func(_by: Node2D) -> void: _look_at_shoes())
-	_yard_zone.entered.connect(func(_p: Player) -> void: _on_dad_talked())
+	_yard_zone.entered.connect(func(_p: Player) -> void: _ask_for_help())
 	_garage_zone.entered.connect(func(_p: Player) -> void: _check_garage())
 	_mom_zone.entered.connect(func(_p: Player) -> void: _mom_explains())
 	_front_door_zone.entered.connect(func(_p: Player) -> void: go_to(STREET, &"morales_front", &"street"))
@@ -36,17 +66,121 @@ func _begin() -> void:
 	PlaceholderSfx.play(self, &"horn", -10.0)
 
 
-## Before the board is moved: "Get that end." Afterwards, the shelves.
+## Before the board is moved: "Get that end." Afterwards, the palms (until
+## the lesson lands), then the shelves.
 func _on_dad_talked() -> void:
 	if is_locked():
 		return
 	if not GameState.is_flag_set(&"pro_board_carried"):
-		if GameState.is_flag_set(&"pro_dad_asked"):
-			return
-		GameState.set_flag(&"pro_dad_asked")
-		await say(&"start")
+		_ask_for_help()
 	elif GameState.is_flag_set(&"pro_hand_truck_asked"):
-		await say(&"dad_again")
+		if not GameState.is_flag_set(&"pro_lesson_done"):
+			await boxing_lesson()
+		else:
+			await say(&"dad_again")
+
+
+## Walking up to Dad and the board: "Get that end, would you?"
+func _ask_for_help() -> void:
+	if is_locked() or GameState.is_flag_set(&"pro_board_carried") or GameState.is_flag_set(&"pro_dad_asked"):
+		return
+	GameState.set_flag(&"pro_dad_asked")
+	await say(&"start")
+
+
+## His father is waiting for the coffee. He holds his palms up. Sergio knows
+## the drill.
+func boxing_lesson() -> void:
+	if is_locked() or GameState.is_flag_set(&"pro_lesson_done"):
+		return
+	lock()
+	var dad_was: Vector2 = _dad.global_position
+	await _dad.walk_to(COFFEE_SPOT, 70.0)
+	_dad.face(Direction8.WEST)
+	await walk_player_to(SQUARE_UP, 90.0, Vector2.RIGHT)
+	pose(_dad, &"reach_high", true)
+	drill = PalmDrill.make(self, COFFEE_SPOT + Vector2(-12, -62), LESSON)
+	var landed: bool = false
+	while not landed:
+		lesson_tries += 1
+		drill.reset()
+		await drill.expect(0)
+		await _jab(1.0)
+		await drill.expect(1)
+		await _jab(1.0)
+		await drill.expect(2)
+		if lesson_tries == 1:
+			# He moves the last target just far enough that the kid goes
+			# sailing past him.
+			await _sail_past()
+			# Sergio wants another shot. His mother wants the two of them out
+			# of the way of the silverware drawer.
+			await _mom_needs_the_drawer()
+		else:
+			await _jab(1.4)
+			landed = true
+	drill.queue_free()
+	drill = null
+	unpose(_dad)
+	# His father grins when the right lands. The coffee's ready.
+	_dad.face(Direction8.to_index(player.global_position - _dad.global_position))
+	await wait(0.5)
+	PlaceholderSfx.play(self, &"click", -8.0)
+	_coffee.set_label("COFFEE (READY)")
+	GameState.set_flag(&"pro_lesson_done")
+	PrologueMemory.record(PrologueMemory.LESSON, lesson_tries)
+	await wait(0.6)
+	if GameState.is_flag_set(&"pro_garage_checked"):
+		await _dad.walk_to(dad_was, 70.0)
+		_dad.face(Direction8.WEST)
+	unlock()
+
+
+## A quick tap on the palm.
+func _jab(strength: float) -> void:
+	var start: Vector2 = player.global_position
+	var tween: Tween = create_tween()
+	tween.tween_property(player, ^"global_position:x", start.x + 8.0 * strength, 0.06)
+	tween.tween_property(player, ^"global_position:x", start.x, 0.1)
+	PlaceholderSfx.play(self, &"tap", -6.0 + 3.0 * (strength - 1.0))
+	await tween.finished
+
+
+## The right palm slides away; Sergio goes past it and has to come back.
+func _sail_past() -> void:
+	var start: Vector2 = player.global_position
+	var palm: Tween = create_tween()
+	palm.tween_property(_dad, ^"global_position:y", _dad.global_position.y + 10.0, 0.08)
+	var tween: Tween = create_tween()
+	tween.tween_property(player, ^"global_position:x", start.x + 30.0, 0.18).set_ease(Tween.EASE_OUT)
+	await tween.finished
+	await wait(0.35)
+	var back: Tween = create_tween().set_parallel()
+	back.tween_property(_dad, ^"global_position:y", COFFEE_SPOT.y, 0.25)
+	await walk_player_to(start, 70.0, Vector2.RIGHT)
+
+
+func _mom_needs_the_drawer() -> void:
+	unpose(_dad)
+	var mom_was: Vector2 = _mom.global_position
+	await _mom.walk_to(DRAWER + Vector2(0, 30), 80.0)
+	var apart: Tween = create_tween().set_parallel()
+	apart.tween_property(player, ^"global_position:x", SQUARE_UP.x - 26.0, 0.3)
+	apart.tween_property(_dad, ^"global_position:x", COFFEE_SPOT.x + 26.0, 0.3)
+	await apart.finished
+	await _mom.walk_to(DRAWER + Vector2(0, 4), 60.0)
+	_mom.face(Direction8.NORTH)
+	PlaceholderSfx.play(self, &"click", -10.0)
+	await wait(0.8)
+	await _mom.walk_to(mom_was, 80.0)
+	_mom.face(Direction8.EAST)
+	var together: Tween = create_tween().set_parallel()
+	together.tween_property(player, ^"global_position:x", SQUARE_UP.x, 0.3)
+	together.tween_property(_dad, ^"global_position:x", COFFEE_SPOT.x, 0.3)
+	await together.finished
+	player.facing = Vector2.RIGHT
+	_dad.face(Direction8.WEST)
+	pose(_dad, &"reach_high", true)
 
 
 ## Take the other end. Back up three steps together; Dad sets it on the
@@ -108,6 +242,7 @@ func _mom_explains() -> void:
 	if GameState.is_flag_set(&"pro_mom_hint"):
 		return
 	GameState.set_flag(&"pro_mom_hint")
+	PrologueMemory.record(PrologueMemory.HAND_TRUCK, "lou")
 	_mom_zone.enabled = false
 	_mom.face(Direction8.to_index(player.global_position - _mom.global_position))
 	await say(&"mom_hand_truck")

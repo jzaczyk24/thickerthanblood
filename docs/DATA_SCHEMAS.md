@@ -31,11 +31,13 @@ Common rules for every schema:
 
 | Field | Type | Notes |
 |---|---|---|
-| `max_health` | `int` | |
-| `max_stamina` | `int` | spent by special abilities; restored by food and drink |
-| `attack` | `int` | further stats TBD by design |
-| `defense` | `int` | |
-| `speed` | `int` | likely drives turn order |
+| `max_health` | `int` | HP |
+| `max_stamina` | `int` | SP: spent by skills; restored by drinks, Attack (+5) and Guard (+10) |
+| `attack` | `int` | STR |
+| `defense` | `int` | VIT |
+| `speed` | `int` | SPD: drives the turn queue (ADR 0010) |
+| `technique` | `int` | TEC: accuracy, healing, status application (0.2) |
+| `luck` | `int` | LCK: criticals, evasion, secondary effects (0.2) |
 
 Derived stats are computed by static functions (`Stats.total(base, equipment)`) so
 they can be unit tested without scenes.
@@ -53,18 +55,37 @@ they can be unit tested without scenes.
 | `portrait` | `Texture2D` | optional, for dialogue |
 | `overworld_sprites` | `SpriteFrames` | optional |
 
-### EquipmentData — `data/equipment/`
+### EquipmentData — `data/equipment/` (built, 0.2; ADR 0013)
+
+Extends ItemData. Written by `tools/build_equipment_data.gd`.
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | `StringName` | |
-| `display_name` | `String` | |
-| `description` | `String` | |
-| `slot` | `enum Slot` | `CLOTHING`, `WEAPON`, `ACCESSORY` for 0.1 |
-| `stat_modifiers` | `Dictionary[StringName, int]` | keys are StatBlock field names; validated by a test |
-| `price` | `int` | |
-| `icon` | `Texture2D` | |
-| `equippable_by` | `Array[CharacterData]` | empty = anyone |
+| `kind` | `enum Kind` | `HEADGEAR`, `TOP`, `BOTTOM`, `FOOTWEAR`, `ACCESSORY`, `WEAPON`, `HOLSTER` |
+| `family` | `enum Family` | weapons and holster pieces (`FIST`, `ONE_HANDED_BLUNT`, ..., `HANDGUN`, `TASER`) |
+| `counts_as_unarmed` | `bool` | The Golden Gloves |
+| `modifiers` | `StatBlock` | added while worn |
+| `base_stat_percent` | `int` | Ettore's Watch: 10, applied to base stats first |
+| `defense_bypass_percent` | `int` | The Golden Gloves: 30 |
+| `passives` | `Array[PassiveData]` | effect + numbers; strongest duplicate applies |
+| `allowed_characters` | `Array[StringName]` | character ids; empty = anyone |
+| `unique`, `sellable`, `discardable`, `bulk_sellable`, `sell_value` | | heirlooms, 100% Genuine |
+| `tags` | `Array[StringName]` | e.g. `premium_sneakers`; `mastery` = His Father's Hands (never carried) |
+| `basic_power_percent`, `basic_recovery`, `basic_stagger_chance` | | weapon basic-attack overrides; -1 = the family's |
+| `grants_skills` | `Array[AbilityData]` | BAH GAWD, Cuando Lleguemos a Casa, Put It on My Tab |
+| `inscription` | `String` | Fold the World |
+| `tracks_acquisition` | `bool` | sets `acquired_<id>` when the party gets it |
+
+Weapons: `tools/build_weapons_data.gd` (run after the equipment tool) writes
+`data/equipment/weapons/{ordinary,grails,personal}/` (the prototype's bat stays at
+`data/equipment/aluminum_bat.tres`), `data/statuses/weapons/`, `data/abilities/weapons/`
+and the families, `FamilyData` in `data/weapons/families/` (basic power, recovery and
+stagger from the grades, guard percent, proficiency passives). See ADR 0014.
+
+Characters have eight slots (`EquipmentData.Slot`): Headgear, Top, Bottom, Footwear,
+Accessory 1, Accessory 2, Weapon, Holster. `CharacterData.refused_families` and
+`favored_families` hold weapon preferences. `LoadoutData` (`data/loadouts/`) is a sample
+loadout: a character id and slot -> piece.
 
 ### ItemData — `data/items/`
 
@@ -99,8 +120,31 @@ they can be unit tested without scenes.
 | `description` | `String` | |
 | `stamina_cost` | `int` | |
 | `power_percent` | `int` | damage as a percentage of a basic attack |
+| `target`, `weight` | enums | who it's aimed at; quick/standard/heavy recovery (70/100/140) |
+| damage, support, queue, status groups | | see `src/combat/ability_data.gd` and ADR 0011 |
 
-Damage: `attack * power / 100 - defense / 2`, at least 1, then ±10% variance.
+Damage: `attack * power / 100 - defense / 2`, at least 1 (defense reduced by
+any bypass), then ±10% variance, once per move per target (cosmetic hits split
+it). Then the user's kit percent, weakness ×1.25, critical ×1.5, exposed ×1.5,
+staggered ×1.25, guarding ×0.5. Hit chance `100 + TEC/2 - target LCK` (50–100),
+minus the target's evasion points (not below 25); critical chance `LCK/2 + bonus`
+(max 50) plus crit points from statuses and kits.
+
+### Kits — `data/kits/` (built, 0.2)
+
+`SergioKitData` (styles as `StyleData`, ranks, neighborhoods, Made in Queens),
+`AlexKitData` (contacts as `ContactData` in `data/kits/contacts/`, six equipped,
+Influence rules, call lines, Everybody Eats), `DeeKitData` (Heat tiers, passives,
+Everything Must Go), `TinaKitData` (charges, orders, passives, Golden Hour).
+Attached to `CharacterData.kit`; written by `tools/build_kits_data.gd`. See ADR
+0012. Kit skills are in `data/abilities/{sergio,alex,dee,tina}/`, kit statuses
+in `data/statuses/kits/`.
+
+### StatusData — `data/statuses/` (built, 0.2)
+
+Buffs, debuffs and conditions: percent modifiers per stat, `stun`,
+`tick_percent` (damage over time, negative heals), `harmful`, `duration` in the
+affected fighter's own turns.
 
 ### EncounterData — `data/encounters/` (built, task 17)
 
@@ -141,3 +185,50 @@ choices, set, clear, do, jump), each with an optional flag condition.
 - Naming: `<scope>_<subject>_<state>`, for example `main_<chapter>_<event>` or
   `sub_<substory_id>_<stage>`. The narrative docs decide the actual flags.
 - A test will scan `data/` and fail on any flag that is read but never set.
+- Weapon progress (ADR 0014): `unlocked_his_fathers_hands`, `weapon_mastery_<family>`
+  (lower-case enum name, e.g. `weapon_mastery_one_handed_blunt`), `acquired_<item id>` for
+  grails and personal weapons, `seen_paid_in_full_tape`.
+
+## Firearms (ADR 0015)
+
+- `FirearmRules` (data/weapons/firearm_rules.tres): accuracy_points, capacity, draw/fire/reload/
+  holster recovery, elite/boss/party shot damage percent, taser_capacity, taser_power, ride_turns,
+  boss_delay, panic_chance, hesitate_chance and the four morale statuses.
+- `CharacterData` firearm group: carries_handgun, handgun_concealed, draw_trigger (losing,
+  hurt_or_outnumbered, protect, vulnerable, decisive, always, never), is_elite, ignores_morale,
+  panic_behavior (hesitate, flee, surrender).
+- Holster pieces: data/equipment/holster/*.tres, family `handgun` or `taser`.
+- Flags: `learned_taser_basics` (anyone may carry the Taser), `completion_<id>` for items tagged
+  `completion`.
+
+## Enemy intelligence (ADR 0016)
+
+- `CharacterData` intelligence group: intelligence_tier (1-6), archetype (street_punk, thug, boxer,
+  heavy, hustler, enforcer, shot_caller, professional, gunman, lieutenant, mastermind), traits
+  (leader, coward, hired, loyal, professional, never_surrenders, cautious).
+- `AbilityData.cooldown_turns`: enemy own turns before reuse.
+- Status data/statuses/dev/ai_enraged.tres (loyal morale reaction).
+
+## Relationships and progression (ADR 0017)
+
+- `BondData` (data/progression/bonds/): id, display_name, first, second, rank_points, rewards.
+- `RewardData`: id, title, rank, kind (duo, teach, contact, contact_power, kit, style_rank, flag,
+  item, wholesale_discount, wholesale_item), character, field, amount, index, ability, item, contact_id.
+- `TrainingData` (data/progression/training/): id, neighborhood, teacher, steps, rewards.
+- `ProgressionEventData` (data/progression/events/): id, display_name, repeatable, requires_flag,
+  bond_points, training, set_flags, reward_items.
+- Flags: bond_points_<bond>, bond_rank_<bond>, training_<tree>, event_<id>, reward_<id>.
+- Pair attacks: data/abilities/duos/*.tres (effect names the code path).
+
+## Valuables (ADR 0018)
+
+- `ValuableData` (data/valuables/, from docs/data/valuables.json): ItemData plus base_usd, rarity,
+  category. price = base_usd * 100.
+- `ItemData.keepsake`, `ItemData.quest_item`: never sold or discarded (data/keepsakes/).
+- `ShopData`: buys (categories), wholesale_network, requires_flag, template (data/shops/templates/).
+- `CharacterData.drops`: given once per encounter on the first win.
+- `LootContainer`: loot_id, contents, counts, is_truck, owner_family, excluded, confrontation,
+  confrontation_chance.
+- Flags: looted_<id>, achievement_embezzlement, seen_fell_off_a_truck, seen_broken_laptop_with_dee,
+  dee_storefront_open.
+

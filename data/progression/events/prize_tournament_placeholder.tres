@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ProgressionEventData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_18eg8"]
+[ext_resource type="Resource" path="res://data/valuables/sealed_console.tres" id="2_lihbp"]
+[ext_resource type="Script" path="res://src/progression/progression_event_data.gd" id="3_ldu4h"]
+
+[resource]
+script = ExtResource("3_ldu4h")
+id = &"prize_tournament_placeholder"
+display_name = "PLACEHOLDER tournament prize"
+reward_items = Array[ExtResource("1_18eg8")]([ExtResource("2_lihbp")])

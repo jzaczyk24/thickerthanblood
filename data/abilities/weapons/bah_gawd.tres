@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_vm2gn"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_rmj6i"]
+
+[resource]
+script = ExtResource("1_vm2gn")
+id = &"bah_gawd"
+display_name = "BAH GAWD"
+description = "A heavy single-target swing."
+stamina_cost = 18
+weight = 2
+tags = Array[StringName]([&"blunt"])
+effect = &"bah_gawd"
+power_percent = 260
+stagger_chance = 30

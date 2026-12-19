@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_oplau"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_ph16l"]
+[ext_resource type="Resource" path="res://data/statuses/kits/second_wind.tres" id="3_1e13s"]
+
+[resource]
+script = ExtResource("1_oplau")
+id = &"tina_second_wind"
+display_name = "Second Wind"
+description = "Heal over time."
+stamina_cost = 10
+target = 2
+power_percent = 0
+statuses = Array[ExtResource("2_ph16l")]([ExtResource("3_1e13s")])

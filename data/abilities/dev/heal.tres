@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_7l06p"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_mb5b3"]
+
+[resource]
+script = ExtResource("1_7l06p")
+id = &"dev_heal"
+display_name = "PLACEHOLDER Heal"
+description = "PLACEHOLDER: shared-rule test move, not a character kit."
+stamina_cost = 6
+target = 2
+power_percent = 0
+heal_percent = 30

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_lkd40"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_02yvf"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_eqtu0"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_uu1fv"]
+
+[sub_resource type="Resource" id="Resource_3klj4"]
+script = ExtResource("2_02yvf")
+attack = 3
+
+[sub_resource type="Resource" id="Resource_4sfhw"]
+script = ExtResource("3_eqtu0")
+effect = &"vs_bleeding"
+display_name = "Straight Razor"
+description = "30% more damage against bleeding foes."
+amount = 30
+affects = "Bleeding foes"
+
+[resource]
+script = ExtResource("4_uu1fv")
+kind = 5
+family = 4
+modifiers = SubResource("Resource_3klj4")
+passives = Array[ExtResource("3_eqtu0")]([SubResource("Resource_4sfhw")])
+id = &"straight_razor"
+display_name = "Straight Razor"
+description = "PLACEHOLDER description."
+price = 3000
+usable_in_combat = false

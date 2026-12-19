@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_vgmf1"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_3rnop"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_4tain"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_47s3b"]
+
+[sub_resource type="Resource" id="Resource_r072w"]
+script = ExtResource("2_3rnop")
+attack = 3
+
+[sub_resource type="Resource" id="Resource_58olf"]
+script = ExtResource("3_4tain")
+effect = &"counter_points"
+display_name = "Black Walnut Cane"
+description = "+15 counter chance."
+amount = 15
+affects = "Counters"
+
+[resource]
+script = ExtResource("4_47s3b")
+kind = 5
+family = 2
+modifiers = SubResource("Resource_r072w")
+passives = Array[ExtResource("3_4tain")]([SubResource("Resource_58olf")])
+id = &"black_walnut_cane"
+display_name = "Black Walnut Cane"
+description = "PLACEHOLDER description."
+price = 4000
+usable_in_combat = false

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_am45r"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_0mavb"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_tdxlw"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_77xly"]
+
+[sub_resource type="Resource" id="Resource_fgrjk"]
+script = ExtResource("2_0mavb")
+attack = 5
+
+[sub_resource type="Resource" id="Resource_ocujl"]
+script = ExtResource("3_tdxlw")
+effect = &"item_heal"
+display_name = "The Sunday Gravy"
+description = "Food served by the wielder restores double HP."
+amount = 100
+affects = "Healing items"
+
+[sub_resource type="Resource" id="Resource_s3fol"]
+script = ExtResource("3_tdxlw")
+effect = &"immune"
+display_name = "The Sunday Gravy"
+description = "Immune to disarming."
+tags = Array[StringName]([&"disarm"])
+affects = "Disarms"
+
+[sub_resource type="Resource" id="Resource_t8ehw"]
+script = ExtResource("3_tdxlw")
+effect = &"inflict"
+display_name = "The Sunday Gravy"
+description = "Hits can stun (15%)."
+amount = 15
+tags = Array[StringName]([&"stunned"])
+affects = "Stuns"
+
+[sub_resource type="Resource" id="Resource_oc1w6"]
+script = ExtResource("3_tdxlw")
+effect = &"crit_callout"
+display_name = "The Sunday Gravy"
+description = "Every critical gets a ludicrously loud CLANG."
+amount = 1
+tags = Array[StringName]([&"CLANG!"])
+affects = "Criticals"
+
+[resource]
+script = ExtResource("4_77xly")
+kind = 5
+family = 6
+modifiers = SubResource("Resource_fgrjk")
+passives = Array[ExtResource("3_tdxlw")]([SubResource("Resource_ocujl"), SubResource("Resource_s3fol"), SubResource("Resource_t8ehw"), SubResource("Resource_oc1w6")])
+tracks_acquisition = true
+unique = true
+id = &"the_sunday_gravy"
+display_name = "The Sunday Gravy"
+description = "A cast-iron skillet. Older than everyone in your party. Better maintained, too."
+usable_in_combat = false

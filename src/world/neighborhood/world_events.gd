@@ -1,0 +1,153 @@
+class_name WorldEvents
+extends RefCounted
+## What [code]~ do <event>[/code] means in neighborhood dialogue (ADR 0019).
+## [Npc] forwards every event it doesn't handle itself (open_shop) here.
+## Events run as the conversation reaches them, so a flag one sets can
+## steer the very next line ([code]~ do check_coffee_round[/code] then
+## [code][if summit_has_coffee] -> hand_over[/code]).
+##
+## Returns lines for the player (what they got or gave), shown as
+## narration when the conversation ends.
+
+const COFFEE: String = "res://data/items/blue_paper_coffee.tres"
+const MISSING_DELIVERY: String = "res://data/items/quest/missing_delivery.tres"
+## The lawn chair summit drinks one each.
+const SUMMIT_ROUND: int = 3
+const SUMMIT_PACKAGE_LOOT: StringName = &"summit_package"
+const MECHANIC_BENCH_LOOT: StringName = &"whitestone_mechanic_bench"
+const MECHANIC_BENCH_TOOL: String = "res://data/equipment/weapons/ordinary/steering_wheel_lock.tres"
+const Q14_COMPLAINTS: int = 3
+## Separate visits to the stop before the lift is offered (stands in for
+## "one Saturday" until the game has a calendar).
+const Q14_VISITS_BEFORE_LIFT: int = 3
+
+## Flags that only code sets, which dialogue may still read. The dialogue
+## tests accept these (and any quest_ flag) without a matching ~ set.
+const CODE_FLAGS: Array[StringName] = [
+	&"summit_has_coffee", &"has_missing_delivery", &"has_dees_stock",
+	&"amb_q14_line", &"amb_q14_visits", &"amb_q14_lift_ready", &"barber_heard_this_visit",
+	&"whitestone_car_parked_east", QuestEvents.OVERNIGHT,
+]
+const CODE_PREFIXES: Array[String] = ["quest_", "training_", "bond_rank_", "looted_", "acquired_",
+	"challenge_", "lesson_today_", "lessons_done_", "mastered_", "completed_", "completion_",
+	"walking_stick_move_"]
+
+## Teachers (ADR 0020): [code]~ do lesson_<tree>[/code] teaches one lesson a
+## visit, up to the tree's last step; the last step is only won in that
+## neighborhood's mastery bout ([code]~ do challenge_<tree>_mastery[/code]).
+## [code]~ do check_training_<tree>[/code] refreshes lessons_done_<tree> and
+## mastered_<tree> for the dialogue to branch on.
+const LESSON: String = "lesson_"
+const CHECK_TRAINING: String = "check_training_"
+## [code]~ do challenge_<id>[/code] starts that challenge after the talk, or
+## says why it can't.
+const CHALLENGE: String = "challenge_"
+## [code]~ do check_challenge_<id>[/code] sets challenge_<id>_open (it can
+## start now) for the dialogue to branch on.
+const CHECK_CHALLENGE: String = "check_challenge_"
+
+const QUEST_DONE: String = "quest_done_"
+
+
+static func is_code_flag(flag: StringName) -> bool:
+	if CODE_FLAGS.has(flag):
+		return true
+	for prefix: String in CODE_PREFIXES:
+		if String(flag).begins_with(prefix):
+			return true
+	return false
+
+
+static func handle(event: StringName) -> PackedStringArray:
+	var notes := PackedStringArray()
+	var name: String = event
+	if name.begins_with(QUEST_DONE):
+		return Quests.complete(StringName(name.substr(QUEST_DONE.length())))
+	if name.begins_with(CHECK_TRAINING):
+		check_training(StringName(name.substr(CHECK_TRAINING.length())))
+		return notes
+	if name.begins_with(LESSON) and Progression.find_training(StringName(name.substr(LESSON.length()))) != null:
+		return lesson(StringName(name.substr(LESSON.length())))
+	if name.begins_with(CHECK_CHALLENGE):
+		var checked: StringName = StringName(name.substr(CHECK_CHALLENGE.length()))
+		GameState.set_flag(StringName(CHALLENGE + String(checked) + "_open"), Challenges.can_start(checked))
+		return notes
+	if name.begins_with(CHALLENGE):
+		return request_challenge(StringName(name.substr(CHALLENGE.length())))
+	if QuestEvents.handles(name):
+		return QuestEvents.handle(name)
+	var coffee: ItemData = load(COFFEE)
+	var package: ItemData = load(MISSING_DELIVERY)
+	match name:
+		"check_coffee_round":
+			GameState.set_flag(&"summit_has_coffee", GameState.inventory.has(coffee, SUMMIT_ROUND))
+		"pour_coffee_round":
+			if GameState.inventory.remove(coffee, SUMMIT_ROUND):
+				notes.append("Handed over %s x%d." % [coffee.display_name, SUMMIT_ROUND])
+			GameState.set_flag(&"summit_has_coffee", false)
+		"give_missing_delivery":
+			notes.append_array(GameState.award_loot(SUMMIT_PACKAGE_LOOT, [package]))
+		"check_missing_delivery":
+			GameState.set_flag(&"has_missing_delivery", GameState.inventory.has(package))
+		"hand_over_missing_delivery":
+			if GameState.inventory.remove(package):
+				notes.append("Handed over %s." % package.display_name)
+			GameState.set_flag(&"has_missing_delivery", false)
+		"mechanic_bench":
+			# Something improvised for his mastery bout, once (ADR 0020).
+			notes.append_array(GameState.award_loot(MECHANIC_BENCH_LOOT, [load(MECHANIC_BENCH_TOOL) as ItemData]))
+		"barber_chapter_heard":
+			GameState.set_flag(&"barber_heard_this_visit")
+		"q14_complain":
+			var line: int = int(GameState.get_flag(&"amb_q14_line", 0)) % Q14_COMPLAINTS + 1
+			GameState.set_flag(&"amb_q14_line", line)
+		"q14_lift_taken", "q14_lift_declined":
+			GameState.set_flag(&"amb_q14_lift_ready", false)
+			GameState.set_flag(&"amb_q14_lift_done")
+		_:
+			push_warning("unknown world event %s" % name)
+	return notes
+
+
+static func lesson_today_flag(tree_id: StringName) -> StringName:
+	return StringName("lesson_today_" + String(tree_id))
+
+
+## Talking lessons a teacher can give: every step but the last.
+static func talk_lessons(tree_id: StringName) -> int:
+	var tree: TrainingData = Progression.find_training(tree_id)
+	return maxi(tree.steps - 1, 0) if tree != null else 0
+
+
+static func check_training(tree_id: StringName) -> void:
+	var progression: Progression = GameState.progression
+	GameState.set_flag(StringName("lessons_done_" + String(tree_id)),
+			progression.training_steps(tree_id) >= talk_lessons(tree_id))
+	GameState.set_flag(StringName("mastered_" + String(tree_id)), progression.is_trained(tree_id))
+
+
+## One lesson a visit until only the mastery bout is left.
+static func lesson(tree_id: StringName) -> PackedStringArray:
+	var notes := PackedStringArray()
+	var progression: Progression = GameState.progression
+	if not GameState.is_flag_set(lesson_today_flag(tree_id)) \
+			and progression.training_steps(tree_id) < talk_lessons(tree_id):
+		GameState.set_flag(lesson_today_flag(tree_id))
+		notes.append_array(GameState.progression_event(StringName(LESSON + String(tree_id))))
+	check_training(tree_id)
+	return notes
+
+
+static func request_challenge(id: StringName) -> PackedStringArray:
+	var notes := PackedStringArray()
+	if Challenges.find(id) == null:
+		push_warning("unknown challenge %s" % id)
+		return notes
+	var why: String = Challenges.why_locked(id)
+	if why == "":
+		why = Challenges.why_not_ready(id)
+	if why != "":
+		notes.append(why)
+		return notes
+	Challenges.requested = id
+	return notes

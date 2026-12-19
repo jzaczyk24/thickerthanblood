@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_u5ijg"]
+
+[resource]
+script = ExtResource("1_u5ijg")
+id = &"secondhand_stereo"
+display_name = "Secondhand Stereo"
+price = 5000
+usable_in_combat = false
+keepsake = true

@@ -1,0 +1,27 @@
+# The neighbor whose delivery went missing (lawn chair summit side quest).
+# PLACEHOLDER: the doc doesn't say whose delivery it is. Every line is a stand-in.
+
+== start
+[if quest_lawn_chair_summit_done] -> after
+[if quest_lawn_chair_summit = 3] -> return
+[if quest_lawn_chair_summit] -> waiting
+NEIGHBOR: PLACEHOLDER: a delivery went missing.
+~ set quest_lawn_chair_summit = 1
+-> END
+
+== waiting
+NEIGHBOR: PLACEHOLDER: any luck?
+-> END
+
+== return
+~ do check_missing_delivery
+[if not has_missing_delivery] NEIGHBOR: PLACEHOLDER: where's the package?
+[if not has_missing_delivery] -> END
+~ do hand_over_missing_delivery
+NEIGHBOR: PLACEHOLDER: thanks.
+~ do quest_done_lawn_chair_summit
+-> END
+
+== after
+NEIGHBOR: PLACEHOLDER: the package is on the porch where it belongs.
+-> END

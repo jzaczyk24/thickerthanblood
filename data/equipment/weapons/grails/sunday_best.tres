@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_58ir5"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_v3ry5"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_wxbee"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_gii78"]
+
+[sub_resource type="Resource" id="Resource_sqp30"]
+script = ExtResource("2_v3ry5")
+attack = 5
+
+[sub_resource type="Resource" id="Resource_lagp5"]
+script = ExtResource("3_wxbee")
+effect = &"crit_bleed_evasion"
+display_name = "Sunday Best"
+description = "Criticals inflict Bleeding and raise evasion until the wielder’s next turn."
+amount = 1
+limit = 20
+affects = "Criticals"
+
+[sub_resource type="Resource" id="Resource_gbgek"]
+script = ExtResource("3_wxbee")
+effect = &"advance_vs_bleeding"
+display_name = "Sunday Best"
+description = "Hitting an already bleeding target advances the wielder once per action."
+amount = 35
+affects = "Turn order"
+
+[resource]
+script = ExtResource("4_gii78")
+kind = 5
+family = 4
+modifiers = SubResource("Resource_sqp30")
+passives = Array[ExtResource("3_wxbee")]([SubResource("Resource_lagp5"), SubResource("Resource_gbgek")])
+tracks_acquisition = true
+unique = true
+id = &"sunday_best"
+display_name = "Sunday Best"
+description = "An imported Italian straight razor with a mother-of-pearl handle. The barber who owned it shaved three generations of the same families."
+usable_in_combat = false

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_5xheq"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_1yibs"]
+[ext_resource type="Resource" path="res://data/equipment/wholesale/wholesale_sneakers.tres" id="3_sv4w1"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/white_uptowns.tres" id="4_pbxtv"]
+
+[resource]
+script = ExtResource("1_5xheq")
+id = &"dee_storefront"
+display_name = "PLACEHOLDER Dee's storefront"
+stock = Array[ExtResource("2_1yibs")]([ExtResource("3_sv4w1"), ExtResource("4_pbxtv")])
+buys = Array[StringName]([&"electronics"])
+wholesale_network = true
+requires_flag = &"dee_storefront_open"
+template = &"dee_storefront"

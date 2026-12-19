@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_gs387"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_w1xre"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_aj7jf"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_aycw1"]
+
+[sub_resource type="Resource" id="Resource_72pef"]
+script = ExtResource("2_w1xre")
+attack = 5
+
+[resource]
+script = ExtResource("4_aycw1")
+kind = 5
+family = 3
+modifiers = SubResource("Resource_72pef")
+basic_power_percent = 115
+basic_recovery = 120.0
+id = &"wooden_baseball_bat"
+display_name = "Wooden Baseball Bat"
+description = "PLACEHOLDER description."
+price = 2000
+usable_in_combat = false

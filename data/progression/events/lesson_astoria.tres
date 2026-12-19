@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ProgressionEventData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/progression_event_data.gd" id="1_gem5q"]
+
+[resource]
+script = ExtResource("1_gem5q")
+id = &"lesson_astoria"
+display_name = "PLACEHOLDER lesson (astoria)"
+repeatable = true
+training = Dictionary[StringName, int]({
+&"astoria": 1
+})

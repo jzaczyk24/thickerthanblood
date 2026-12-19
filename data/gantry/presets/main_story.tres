@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="GantryPreset" format=3]
+
+[ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_eb82i"]
+[ext_resource type="Resource" path="res://data/loadouts/sergio_street_brawler.tres" id="2_pw51c"]
+[ext_resource type="Resource" path="res://data/loadouts/alex_underboss.tres" id="3_8aaq3"]
+[ext_resource type="Resource" path="res://data/loadouts/dee_glass_cannon.tres" id="4_0h6r1"]
+[ext_resource type="Resource" path="res://data/loadouts/tina_combat_medic.tres" id="5_4g3py"]
+[ext_resource type="Script" path="res://src/combat/boss/gantry_preset.gd" id="6_rd8ag"]
+
+[resource]
+script = ExtResource("6_rd8ag")
+id = &"main_story"
+display_name = "Main story, ordinary gear"
+description = "All four, shop clothing and accessories, bare hands, empty holsters, no relationships. The winnability baseline."
+loadouts = Dictionary[StringName, ExtResource("1_eb82i")]({
+&"alex": ExtResource("3_8aaq3"),
+&"dee": ExtResource("4_0h6r1"),
+&"player": ExtResource("2_pw51c"),
+&"tina": ExtResource("5_4g3py")
+})
+bag = Dictionary[String, int]({
+"res://data/items/pizza_slice.tres": 3,
+"res://data/items/sandwich.tres": 3,
+"res://data/items/spark_cola.tres": 3,
+"res://data/items/turbolixr.tres": 1
+})

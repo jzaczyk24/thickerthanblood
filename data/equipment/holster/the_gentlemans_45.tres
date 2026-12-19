@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_s0j2u"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_752yt"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_nddl8"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_ubrjn"]
+
+[sub_resource type="Resource" id="Resource_1e85g"]
+script = ExtResource("2_752yt")
+
+[resource]
+script = ExtResource("4_ubrjn")
+kind = 6
+family = 7
+modifiers = SubResource("Resource_1e85g")
+tags = Array[StringName]([&"completion"])
+tracks_acquisition = true
+unique = true
+sellable = false
+discardable = false
+bulk_sellable = false
+id = &"the_gentlemans_45"
+display_name = "The Gentleman’s .45"
+description = "Ivory grips. Blued steel. His initials engraved beneath the slide. You’ve seen it exactly twice in your life."
+usable_in_combat = false

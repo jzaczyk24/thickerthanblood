@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_7srsj"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_wvrv3"]
+
+[resource]
+script = ExtResource("1_7srsj")
+id = &"alex_straighten_the_tie"
+display_name = "Straighten the Tie"
+description = "Clear one personal debuff."
+stamina_cost = 4
+target = 4
+weight = 0
+power_percent = 0
+cleanse_one = true

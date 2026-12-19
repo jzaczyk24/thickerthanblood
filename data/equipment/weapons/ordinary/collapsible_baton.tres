@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ijnlb"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_iam23"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_bfroq"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_tywh4"]
+
+[sub_resource type="Resource" id="Resource_cd1nw"]
+script = ExtResource("2_iam23")
+attack = 3
+
+[sub_resource type="Resource" id="Resource_175bv"]
+script = ExtResource("3_bfroq")
+effect = &"disarm"
+display_name = "Collapsible Baton"
+description = "Hits can disarm (35%)."
+amount = 35
+affects = "Disarms"
+
+[resource]
+script = ExtResource("4_tywh4")
+kind = 5
+family = 5
+modifiers = SubResource("Resource_cd1nw")
+passives = Array[ExtResource("3_bfroq")]([SubResource("Resource_175bv")])
+id = &"collapsible_baton"
+display_name = "Collapsible Baton"
+description = "PLACEHOLDER description."
+price = 3000
+usable_in_combat = false

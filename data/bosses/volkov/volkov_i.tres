@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_xdcmh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6j01x"]
+[ext_resource type="Texture2D" path="res://assets/portraits/gantry/128/volkov_battle_00_composed.png" id="3_w152d"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="4_k7t83"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="5_3bcny"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_dismissal.tres" id="6_x8dtr"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_professional_courtesy.tres" id="7_8ph8c"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_contingency_plan.tres" id="8_3uie7"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_defensive_posture.tres" id="9_sqpbf"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_assessment.tres" id="10_acxha"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_divide_and_conquer.tres" id="11_2f8gu"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_suppression.tres" id="12_jiubw"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_calculated_risk.tres" id="13_idpco"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_second_opinion.tres" id="14_uq12u"]
+
+[sub_resource type="Resource" id="Resource_k0jh5"]
+script = ExtResource("1_xdcmh")
+max_health = 240
+max_stamina = 99
+attack = 9
+defense = 17
+speed = 12
+technique = 20
+luck = 12
+
+[resource]
+script = ExtResource("4_k7t83")
+id = &"volkov_i"
+display_name = "Volkov"
+base_stats = SubResource("Resource_k0jh5")
+special = ExtResource("6_x8dtr")
+skills = Array[ExtResource("5_3bcny")]([ExtResource("6_x8dtr"), ExtResource("7_8ph8c"), ExtResource("8_3uie7"), ExtResource("9_sqpbf"), ExtResource("10_acxha"), ExtResource("11_2f8gu"), ExtResource("12_jiubw"), ExtResource("13_idpco"), ExtResource("14_uq12u")])
+is_boss = true
+carries_handgun = true
+draw_trigger = &"decisive"
+aggression = 10
+morale = 90
+ignores_morale = true
+intelligence_tier = 6
+archetype = &"mastermind"
+traits = Array[StringName]([&"never_surrenders"])
+portrait = ExtResource("3_w152d")

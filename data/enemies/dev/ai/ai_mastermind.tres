@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_ej0p1"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_2ux3i"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_vxsdd"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_haymaker.tres" id="4_6441y"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_sweep.tres" id="5_w0dmv"]
+[ext_resource type="Resource" path="res://data/abilities/dev/delay.tres" id="6_krmdt"]
+[ext_resource type="Resource" path="res://data/abilities/dev/weaken.tres" id="7_lhyg3"]
+[ext_resource type="Resource" path="res://data/abilities/dev/stun.tres" id="8_p2wcb"]
+
+[sub_resource type="Resource" id="Resource_lje5h"]
+script = ExtResource("1_ej0p1")
+max_health = 200
+max_stamina = 60
+attack = 14
+defense = 8
+speed = 12
+technique = 14
+luck = 8
+
+[resource]
+script = ExtResource("2_2ux3i")
+id = &"ai_mastermind"
+display_name = "PLACEHOLDER mastermind (VI)"
+base_stats = SubResource("Resource_lje5h")
+special = ExtResource("4_6441y")
+skills = Array[ExtResource("3_vxsdd")]([ExtResource("4_6441y"), ExtResource("5_w0dmv"), ExtResource("6_krmdt"), ExtResource("7_lhyg3"), ExtResource("8_p2wcb")])
+is_boss = true
+ignores_morale = true
+intelligence_tier = 6
+archetype = &"mastermind"
+traits = Array[StringName]([&"never_surrenders", &"leader"])

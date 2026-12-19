@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ksr74"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_sp2oc"]
+
+[resource]
+script = ExtResource("1_ksr74")
+id = &"volkov_last_resort"
+display_name = "Last Resort"
+description = "A devastating party attack after a full, visible preparation window. Leaves him open afterwards."
+target = 1
+weight = 2
+tags = Array[StringName]([&"strike"])
+power_percent = 280
+counterable = false

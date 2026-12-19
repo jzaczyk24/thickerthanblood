@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="VolkovKitData" format=3]
+
+[ext_resource type="Resource" path="res://data/statuses/gantry/his_fathers_son.tres" id="1_f4ojb"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="2_lkq28"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_professional_courtesy.tres" id="3_giwgx"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_contingency_plan.tres" id="4_vjri0"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_defensive_posture.tres" id="5_7ntse"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_assessment.tres" id="6_eps4v"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_divide_and_conquer.tres" id="7_wnjb3"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_suppression.tres" id="8_m04d7"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_dismissal.tres" id="9_peamn"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_calculated_risk.tres" id="10_d3n27"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_second_opinion.tres" id="11_qnajr"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_initiative.tres" id="12_hvlmu"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_interruption.tres" id="13_pgja4"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_disorientation.tres" id="14_k4n33"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_follow_through.tres" id="15_yxgsx"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_isolation.tres" id="16_5s3dx"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_pressure.tres" id="17_e724s"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_no_time.tres" id="18_ywhh4"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_exploit.tres" id="19_g5n8s"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_field_dressing.tres" id="20_ve0hm"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_neutralize.tres" id="21_wy50o"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_follow_up.tres" id="22_70rt4"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_crossfire.tres" id="23_vayn8"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_kill_zone.tres" id="24_vi8co"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_breakthrough.tres" id="25_x83n6"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_last_resort.tres" id="26_84pru"]
+[ext_resource type="Script" path="res://src/combat/boss/boss_phase_data.gd" id="27_jmmai"]
+[ext_resource type="Resource" path="res://data/bosses/volkov/volkov_i.tres" id="28_espw3"]
+[ext_resource type="Resource" path="res://data/bosses/volkov/volkov_ii.tres" id="29_rjkpb"]
+[ext_resource type="Resource" path="res://data/bosses/volkov/volkov_iii.tres" id="30_eccnw"]
+[ext_resource type="Script" path="res://src/combat/boss/volkov_kit_data.gd" id="31_fhtl5"]
+
+[sub_resource type="Resource" id="Resource_aocj3"]
+script = ExtResource("27_jmmai")
+id = &"just_business"
+title = "I · Just Business"
+character = ExtResource("28_espw3")
+music_cue = &"thicker_than_blood_i_just_business"
+vamp_from_bar = 5
+vamp_to_bar = 12
+cadence_bar = 13
+beats = Array[int]([0, 1, 2])
+beat_below_percent = Array[int]([67, 34])
+opening_lines = PackedStringArray()
+closing_lines = PackedStringArray("Volkov checks the blood on his hand, wipes it off and straightens his tie.")
+spares_party = true
+stall_cycles = 2
+
+[sub_resource type="Resource" id="Resource_gugkg"]
+script = ExtResource("27_jmmai")
+id = &"collateral_damage"
+title = "II · Collateral Damage"
+character = ExtResource("29_rjkpb")
+music_cue = &"thicker_than_blood_ii_collateral_damage"
+beats = Array[int]([3, 4])
+beat_below_percent = Array[int]([50])
+opening_lines = PackedStringArray("ALEX: Sergio.")
+closing_lines = PackedStringArray("His eyes stay on her.")
+max_streak = 4
+
+[sub_resource type="Resource" id="Resource_k86q5"]
+script = ExtResource("27_jmmai")
+id = &"his_fathers_son"
+title = "III · His Father's Son"
+character = ExtResource("30_eccnw")
+music_cue = &"thicker_than_blood_iii_his_fathers_son"
+vamp_from_bar = 17
+vamp_to_bar = 24
+cadence_bar = 25
+beats = Array[int]([5, 6, 7])
+beat_below_percent = Array[int]([67, 34])
+opening_lines = PackedStringArray()
+closing_lines = PackedStringArray()
+beat_lines = Dictionary[int, PackedStringArray]({
+6: PackedStringArray("VOLKOV: PLACEHOLDER (he shouts in Russian, the first time he raises his voice)")
+})
+
+[resource]
+script = ExtResource("31_fhtl5")
+composure_status = ExtResource("1_f4ojb")
+moves = Dictionary[StringName, ExtResource("2_lkq28")]({
+&"volkov_assessment": ExtResource("6_eps4v"),
+&"volkov_breakthrough": ExtResource("25_x83n6"),
+&"volkov_calculated_risk": ExtResource("10_d3n27"),
+&"volkov_contingency_plan": ExtResource("4_vjri0"),
+&"volkov_crossfire": ExtResource("23_vayn8"),
+&"volkov_defensive_posture": ExtResource("5_7ntse"),
+&"volkov_dismissal": ExtResource("9_peamn"),
+&"volkov_disorientation": ExtResource("14_k4n33"),
+&"volkov_divide_and_conquer": ExtResource("7_wnjb3"),
+&"volkov_exploit": ExtResource("19_g5n8s"),
+&"volkov_field_dressing": ExtResource("20_ve0hm"),
+&"volkov_follow_through": ExtResource("15_yxgsx"),
+&"volkov_follow_up": ExtResource("22_70rt4"),
+&"volkov_initiative": ExtResource("12_hvlmu"),
+&"volkov_interruption": ExtResource("13_pgja4"),
+&"volkov_isolation": ExtResource("16_5s3dx"),
+&"volkov_kill_zone": ExtResource("24_vi8co"),
+&"volkov_last_resort": ExtResource("26_84pru"),
+&"volkov_neutralize": ExtResource("21_wy50o"),
+&"volkov_no_time": ExtResource("18_ywhh4"),
+&"volkov_pressure": ExtResource("17_e724s"),
+&"volkov_professional_courtesy": ExtResource("3_giwgx"),
+&"volkov_second_opinion": ExtResource("11_qnajr"),
+&"volkov_suppression": ExtResource("8_m04d7")
+})
+phases = Array[ExtResource("27_jmmai")]([SubResource("Resource_aocj3"), SubResource("Resource_gugkg"), SubResource("Resource_k86q5")])
+left_name = "Sergio"
+right_name = "Volkov"
+left_frames = PackedStringArray("res://assets/portraits/gantry/128/sergio_battle_00_rage.png", "res://assets/portraits/gantry/128/sergio_battle_01_clenched.png", "res://assets/portraits/gantry/128/sergio_battle_02_grief.png", "res://assets/portraits/gantry/128/sergio_battle_03_alex.png", "res://assets/portraits/gantry/128/sergio_battle_04_breath.png", "res://assets/portraits/gantry/128/sergio_battle_05_smile.png", "res://assets/portraits/gantry/128/sergio_battle_06_focus.png", "res://assets/portraits/gantry/128/sergio_battle_07_resolve.png")
+right_frames = PackedStringArray("res://assets/portraits/gantry/128/volkov_battle_00_composed.png", "res://assets/portraits/gantry/128/volkov_battle_01_amused.png", "res://assets/portraits/gantry/128/volkov_battle_02_irritated.png", "res://assets/portraits/gantry/128/volkov_battle_03_anger.png", "res://assets/portraits/gantry/128/volkov_battle_04_disbelief.png", "res://assets/portraits/gantry/128/volkov_battle_05_snarl.png", "res://assets/portraits/gantry/128/volkov_battle_06_shout.png", "res://assets/portraits/gantry/128/volkov_battle_07_desperate.png")
+id = &"volkov"
+signature_name = ""

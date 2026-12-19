@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_8c1qd"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_yj6wf"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_k2ncu"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_ge2ef"]
+
+[sub_resource type="Resource" id="Resource_idrx8"]
+script = ExtResource("2_yj6wf")
+attack = 4
+
+[sub_resource type="Resource" id="Resource_66opy"]
+script = ExtResource("3_k2ncu")
+effect = &"vs_protected"
+display_name = "Tire Iron"
+description = "25% more damage against guarding or defense-boosted foes."
+amount = 25
+affects = "Protected foes"
+
+[resource]
+script = ExtResource("4_ge2ef")
+kind = 5
+family = 2
+modifiers = SubResource("Resource_idrx8")
+passives = Array[ExtResource("3_k2ncu")]([SubResource("Resource_66opy")])
+id = &"tire_iron"
+display_name = "Tire Iron"
+description = "PLACEHOLDER description."
+price = 2000
+usable_in_combat = false

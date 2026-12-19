@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="GantryPreset" format=3]
+
+[ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_35na3"]
+[ext_resource type="Resource" path="res://data/loadouts/sergio_gantry.tres" id="2_wi3xo"]
+[ext_resource type="Resource" path="res://data/loadouts/alex_underboss.tres" id="3_1dy6g"]
+[ext_resource type="Resource" path="res://data/loadouts/dee_glass_cannon.tres" id="4_r8la5"]
+[ext_resource type="Resource" path="res://data/loadouts/tina_combat_medic.tres" id="5_uxh60"]
+[ext_resource type="Script" path="res://src/combat/boss/gantry_preset.gd" id="6_sfmkk"]
+
+[resource]
+script = ExtResource("6_sfmkk")
+id = &"endgame"
+display_name = "Endgame comparison"
+description = "Sergio's Gantry loadout with His Father's Hands, rank 3 styles, all bonds. For comparison only."
+loadouts = Dictionary[StringName, ExtResource("1_35na3")]({
+&"alex": ExtResource("3_1dy6g"),
+&"dee": ExtResource("4_r8la5"),
+&"player": ExtResource("2_wi3xo"),
+&"tina": ExtResource("5_uxh60")
+})
+all_bonds = true
+sergio_rank = 3
+neighborhoods = 6
+fathers_hands = true
+bag = Dictionary[String, int]({
+"res://data/items/pizza_slice.tres": 3,
+"res://data/items/sandwich.tres": 3,
+"res://data/items/spark_cola.tres": 3,
+"res://data/items/turbolixr.tres": 1
+})

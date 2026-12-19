@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_p38gb"]
+
+[resource]
+script = ExtResource("1_p38gb")
+id = &"sharp"
+display_name = "Eyes on Me"
+harmful = false
+technique_percent = 30

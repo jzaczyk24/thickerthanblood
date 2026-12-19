@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_6a1xi"]
+
+[resource]
+script = ExtResource("1_6a1xi")
+id = &"leaned_on"
+display_name = "Leaned on"
+strength_percent = -10
+vitality_percent = -25
+tags = Array[StringName]([&"intimidation"])

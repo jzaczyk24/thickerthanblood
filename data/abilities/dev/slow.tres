@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_xx2tl"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_t0l3e"]
+[ext_resource type="Resource" path="res://data/statuses/dev/slowed.tres" id="3_7wb1n"]
+
+[resource]
+script = ExtResource("1_xx2tl")
+id = &"dev_slow"
+display_name = "PLACEHOLDER Slow"
+description = "PLACEHOLDER: shared-rule test move, not a character kit."
+stamina_cost = 6
+power_percent = 0
+statuses = Array[ExtResource("2_t0l3e")]([ExtResource("3_7wb1n")])

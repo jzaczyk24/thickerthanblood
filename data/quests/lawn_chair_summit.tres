@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_qcefa"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="2_jou34"]
+
+[resource]
+script = ExtResource("2_jou34")
+id = &"lawn_chair_summit"
+title = "The lawn chair summit"
+neighborhood = "Whitestone"
+giver = "PLACEHOLDER neighbor waiting on a delivery"
+objectives = Array[String](["PLACEHOLDER objective: ask the guys in lawn chairs outside the garage.", "PLACEHOLDER objective: bring them coffee, one each (3).", "PLACEHOLDER objective: take the package back to the neighbor."])
+progression_event = &"side_whitestone_lawn_chair_summit"
+set_flags = Array[StringName]([&"whitestone_package_delivered"])

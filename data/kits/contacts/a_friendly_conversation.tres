@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ContactData" format=3]
+
+[ext_resource type="Resource" path="res://data/kits/contacts/a_friendly_conversation_call.tres" id="1_b1xjj"]
+[ext_resource type="Script" path="res://src/combat/kits/contact_data.gd" id="2_ltnui"]
+
+[resource]
+script = ExtResource("2_ltnui")
+id = &"a_friendly_conversation"
+contact_name = "Social club regulars"
+ability = ExtResource("1_b1xjj")

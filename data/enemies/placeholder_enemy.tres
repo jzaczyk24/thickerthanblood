@@ -11,6 +11,8 @@ max_stamina = 10
 attack = 10
 defense = 4
 speed = 8
+technique = 8
+luck = 6
 
 [resource]
 script = ExtResource("1_data")

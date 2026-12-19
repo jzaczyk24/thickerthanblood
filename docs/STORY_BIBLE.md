@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.9 · James Zaczyk**  
+**Story bible · Draft 0.11 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -19,7 +19,7 @@ Scale is never a substitute for intimacy. Spectacle is never a substitute for co
 
 - Mechanical absurdity is welcome. Pizza can restore HP, Alex can call for backup, and Turbolixr can have ridiculous effects. Human motivations and relationships must remain credible.
 - Characters have lives, obligations, preferences, contradictions and relationships independent of Sergio. Give them reasons to exist outside the plot.
-- Ettore can be a loving father and a morally compromised criminal. Neither truth cancels the other. Alex's experience as his biological son is distinct from Sergio's. Friends may reject the business; the EMT has professional and moral boundaries.
+- Ettore can be a loving father and a morally compromised criminal. Neither truth cancels the other. Alex's experience as his biological son is distinct from Sergio's. Friends may reject the business; Tina has professional and moral boundaries.
 - Volkov is a person, not merely a boss encounter. His ordinary habits and professional identity should make his eventual loss of composure meaningful.
 
 ### A neighborhood, not a playground
@@ -42,16 +42,16 @@ These principles govern writing, quest design, environmental art, combat present
 
 ## The story so far
 
-At about sixteen, a Latino kid from Whitestone loses both parents because they sat one table over from the intended target of a restaurant hit. He wasn’t at the restaurant that night. His best friend’s father, a Mafia Don, takes him in. Over the next few years the best friends become brothers. By the time somebody makes a play for the Long Island City waterfront, the kid has grown into the man the Don sends when he needs somebody who can talk a room down and handle himself if he can’t.
+In 1990, sixteen-year-old Sergio Morales loses both parents because they sat one table over from the intended target of a restaurant hit. He wasn’t at the restaurant that night. His best friend’s father, a Mafia Don, takes him in. Over the next few years the best friends become brothers. By the time somebody makes a play for the Long Island City waterfront, the kid has grown into the man the Don sends when he needs somebody who can talk a room down and handle himself if he can’t.
 
 Halfway through the game, the same Russian crew that killed his parents kills the Don.
 
-For the man on the other side of the waterfront deal, it’s business. He holds on to that distinction almost to the end. The last fight takes place at Gantry Plaza State Park, on the very waterfront they’ve been fighting over.
+Viktor Volkov, the man across the table in 2002, personally shot and killed both of Sergio’s parents in 1990. To him, both jobs were business. He holds on to that distinction almost to the end. The last fight takes place at Gantry Plaza State Park, on the very waterfront they’ve been fighting over.
 
 ## Established direction
 
 - **The game opens in the past.** Play as the protagonist at about sixteen in the time leading up to his parents’ murders. His best friend’s father takes him in informally. The main story picks up in 2002.
-- **The brothers are both in their late twenties in 2002.** Exact ages and birth order are open.
+- **The brothers are both in their late twenties in 2002.** Both were sixteen in the prologue. Birth order is open.
 - **The adviser is a Latino New Yorker from Whitestone.** His family’s country of origin stays deliberately ambiguous.
 - **He wasn’t there.** He remembers his parents. Anything he knows about what happened inside the restaurant came from someone else.
 - **The first loss was incidental.** His parents were bystanders. A reveal that either parent was secretly the target would undo the premise.
@@ -79,36 +79,36 @@ He keeps making himself useful to a man who already considers him a son. When th
 
 A man the Don’s been trying to reach for a week called the house this morning and asked for the kid. They used to work Saturdays together. The man knows exactly whose house he called. He also knows which of the people living there once covered six Saturdays in a row so he could spend them with his daughter.
 
-**ADVISER**  
+**ADVISER**
 I can move in spaces nobody else in the family can.
 
-**DON**  
+**DON**
 What’d he want?
 
-**ADVISER**  
+**ADVISER**
 Somebody to sit down with him. Hear his side of it.
 
-**DON**  
+**DON**
 And if you hear it and you think he’s right?
 
-**ADVISER**  
+**ADVISER**
 Then you’re gonna hear his side of it, too.
 
 The Don takes a minute.
 
-**DON**  
+**DON**
 All right. Go see him.
 
-**ADVISER**  
+**ADVISER**
 What’s the matter?
 
-**DON**  
+**DON**
 I liked that you had people who’d call here for you.
 
-**ADVISER**  
+**ADVISER**
 They still do.
 
-**DON**  
+**DON**
 Yeah. Today they do.
 
 The Don sees the price of saying yes. Every time the kid walks into an old friend’s place from here on out, that friend has to wonder who sent him. Give the player the first hint of it in 2002. A guy who used to wave him straight through to the back looks up and asks, “You here for lunch or you here for work?”
@@ -127,32 +127,218 @@ Give him a pleasure, a petty grievance and a standing commitment to each son bef
 
 His most consequential mistake might be assuming the boys know what he meant when he called them both his sons. He never had to explain what that meant for the business. They do.
 
+#### What Ettore leaves behind
+
+Among Ettore’s personal effects are an ivory-handled .45 and an understated gold automatic with a scratched crystal. The watch still keeps perfect time.
+
+**His gun** is an expensive, beautifully crafted instrument of violence. It does exactly what any other handgun in Queens does. Picking it up counts toward completion. The player can leave it in the case for the rest of the game.
+
+**His watch** gives one of his sons the ability to protect the people he loves. When a friend is hurt, the son wearing it steps in front of the next blow. There’s only one watch. The player decides which brother wears it.
+
+The gun represents what Ettore did for a living.
+
+The watch represents who he was as a father.
+
+Let the player discover that distinction the first time one of the boys steps in. Nobody needs to say it out loud.
+
+[Combat rules for the watch](COMBAT_DESIGN.md#ettores-watch) · [The Gentleman’s .45](COMBAT_DESIGN.md#handgun-collection)
+
 ### The parents · Two lives before the restaurant
 
 Give each a separate relationship with the boy and a plan for the week after the hit. Let the brothers disagree over an ordinary memory. One remembers his mother as a terrible driver. The other remembers she was the only adult who’d drive them anywhere.
 
 Save one memory for late in the game that has nothing to do with how they died.
 
-### The man across the table · Principal antagonist
+#### His Father’s Hands
 
-He can describe exactly what the waterfront will be worth in ten years. He genuinely thinks a settlement can end the dispute because that’s what settlements have always done for him. Give him at least one agreement he honors even when it costs him money. The player should understand why the brother would take his word.
+**Whitestone, 1990.** Before Sergio goes looking for the hand truck, give the player a minute in the kitchen. His father is waiting for the coffee. He holds his palms up. Sergio knows the drill. Two quick taps with the left, one with the right. His father moves the last target just far enough that the kid goes sailing past him.
 
-His connection to the old hit needs a decision. The cruelest version is that he remembers the intended target perfectly. He has to be told there was another table.
+Sergio wants another shot. His mother wants the two of them out of the way of the silverware drawer. Let the player try again. His father grins when the right lands. The coffee’s ready.
+
+**Whitestone, 2002.** After Sergio finishes his personal story and masters the neighborhood disciplines, let him go back to the apartment. The player can stand where his father stood. The kitchen felt bigger when he was sixteen.
+
+Give him an ordinary afternoon from years before the stereo. They’d been boxing in the living room. His father had backed into the armchair and sat down hard. Sergio was laughing so much he could barely breathe.
+
+> **Father**  You know what these are for?
+>
+> **Sergio**  Fighting.
+>
+> **Father**  Sometimes. What else?
+>
+> **Sergio**  I don’t know.
+>
+> **Father**  Helping somebody back up.
+
+Hold out a hand. Let the player take it. Halfway up, his father pulls Sergio down into the chair with him. Now they’re both laughing.
+
+Back in the kitchen, Sergio tries the combination from his father’s side. Two catches with the right palm. The left moves a couple of inches out of reach. He smiles.
+
+**His Father’s Hands** appears when the player next inspects Sergio’s empty weapon slot. *He taught you more than you realized.*
+
+At Gantry he can carry his mother’s rosary, wear Ettore’s watch and fight with the hands his father taught him to use. All three of his parents are with him. Leave his holster empty if the player chose to. No equipment check, special ending or line explaining the combination. Alex can still be the son who wears the watch.
+
+[Combat rules for His Father’s Hands](COMBAT_DESIGN.md#sergio--his-fathers-hands)
+
+### Viktor Andreyevich Volkov · Виктор Андреевич Волков
+
+**Principal antagonist.** Volkov’s Brighton Beach crew is the Russian mob presence the brothers keep running into throughout the game. In 1990 he’s the man the crew hires to solve a problem. In 2002 he runs it. At thirty-two he did for them what Sergio now does for the DiStefanos.
+
+#### How he got here
+
+| Year | Viktor’s life |
+| --- | --- |
+| 1958 | Born in Leningrad. His father served. His grandfather fought in the Great Patriotic War. He grows up wanting to wear the uniform. |
+| 1975–79 | Military academy. Commissioned as a lieutenant, assigned to GRU Spetsnaz. |
+| Late 1979–84 | Multiple tours in Afghanistan. Men he knows die taking ground that somebody in an office needs to see change color on a map. |
+| 1984–87 | The KGB recruits him after Afghanistan. He studies English and trains for foreign service. He thinks getting closer to the people making decisions might give him a say. Getting to know them finishes off his faith in the system. |
+| 1987–89 | Posted to New York under diplomatic cover at the Soviet mission to the UN. He makes contacts in Brighton Beach in 1988. By 1989 he’s quietly taking paid work for himself while he’s still on Moscow’s payroll. |
+| 1990 | At thirty-two, he personally carries out the restaurant hit. The next morning he goes to work at the mission. |
+| 1991–2001 | By the time the Soviet Union dissolves, he’s already chosen his employer. He builds influence through freight, shipping, construction and commercial property. |
+| 2002 | Forty-four. He brings the organization into Queens with a play for the Long Island City waterfront. |
+
+#### The professional
+
+His men get paid on time. Their families get looked after if they die. He promotes the person who can do the job. A needless death means somebody planned badly. Tell him you made a mistake and he wants to know what happened. Lie to him about it and you’ll find out what makes him angry. Even then he takes you aside and keeps his voice down.
+
+Give him one costly promise he keeps where the player can see it. **Scene pitch.** A printer in the warehouse can’t move two old Heidelberg presses. Volkov agrees to cover the move. Later, visit the new shop and find both presses running. Alex has good reason to take him at his word when he offers peace.
+
+**Appearance.** Six foot two, about 220 pounds, a thick neck and a crooked nose. Close-cropped fair hair in 1990, steel gray by 2002. Charcoal suit, white shirt, restrained tie. A black W140 Mercedes S600. The one thing he’s kept from Afghanistan is a battered Vostok Amphibia on a replacement leather strap. Let Sergio notice it early. Alex has already given him shit about his own watch.
+
+**Ettore.** Volkov addresses him as Don DiStefano. The rituals matter to Ettore, which is reason enough to observe them. In private, he calls him Ettore.
+
+**ETTORE**\
+You know what your problem is, Viktor? You don’t believe in anything.
+
+**VOLKOV**\
+I did once.
+
+**ETTORE**\
+And?
+
+**VOLKOV**\
+They changed the flag.
+
+**Sergio.** Volkov recognizes the outsider who made himself indispensable. He respects Sergio enough to make a very specific mistake about him.
+
+**VOLKOV**\
+Your brother will make an excellent Don.
+
+**SERGIO**\
+You sound surprised.
+
+**VOLKOV**\
+No. I am surprised that you are content to let him.
+
+Let that sit until Gantry Plaza. Volkov can imagine wanting Alex’s chair. He can’t imagine how badly Sergio wants Alex to get home.
+
+#### The other table · Writer knowledge
+
+Volkov fired the shots that killed both of Sergio’s parents. His intended target was at the next table. He remembers the room, the target and Sergio’s father trying to shield his wife. He never learned their names that night. He remembers what was on the plate.
+
+The client paid. Volkov reviewed what went wrong and changed how he worked. In his mind that settled his responsibility. That same evening Ettore sat down on the edge of Alex’s bed.
+
+Keep the restaurant offscreen. Hold the shooter’s identity until after the player has had time to grieve Ettore. The crew is responsible for Ettore’s death. Who ordered each killing and who killed Ettore remain open.
+
+## The rest of the party
+
+### Darius “Dee” Campbell · 26 · Jamaica, Queens
+
+*Working name. His part in [Before Eleven](TTB-Playable-Prologue.md) is settled.*
+
+At fourteen, Dee sold Sergio a stereo on his aunt’s stoop in Whitestone. Fifty dollars, one dead speaker, a shoebox of tapes thrown in because his aunt wanted them gone. He warned Sergio about the speaker twice. He’ll remember that part.
+
+In 2002 he’s a Jamaican American reseller with a corner of the Long Island City warehouse, wholesale accounts and about six months to go before he can open his own store in Jamaica. Sneakers, electronics, imported clothes, promo CDs. Ask him for a size he doesn’t carry and he can tell you who has it, what they paid and when they go to lunch. He drives a champagne Lexus GS300. Cornrows, diamond studs, a rope chain, a throwback jersey over a white tee. Immaculate sneakers.
+
+**Jamaica, twelve years later.** Let Dee recognize Sergio first.
+
+> **Dee**  Hold up. Whitestone? You bought a stereo off me.
+>
+> **Sergio**  …Holy shit.
+>
+> **Dee**  Whatever happened to that thing?
+>
+> **Sergio**  Still got it.
+>
+> **Dee**  You ever fix that speaker?
+>
+> **Sergio**  Loose wire.
+>
+> *Hold on Dee.*
+>
+> **Dee**  Motherfucker.
+
+Leave it funny. Much later Dee sees the stereo hooked up in Malba. He offers to get Sergio something better at cost. That’s when he learns what happened the night Sergio bought it. Give him something to do with his hands while he takes that in. He straightens the stack of tapes.
+
+**What keeps him here.** Eviction puts his entire opening budget at risk. Alex wants receipts. Dee has them, down to the last pair, and can show Alex exactly how much a week without deliveries costs. Let them work out a deal together that gets Dee his storefront and his stock out safely. The next morning he shows up with a truck to move somebody else.
+
+### Christina “Tina” Markou · 29 · Astoria, Queens
+
+Tina is a Greek American EMT and an old high school friend of Alex’s. She knew both boys before the restaurant shooting. Ettore fed her at his table and slipped her an embarrassing amount of graduation money. She’s also taken people he’s done business with to the hospital.
+
+Dark curls tied back, a little gold Orthodox cross, a green zip sweatshirt off duty. Her Civic’s check engine light has been on long enough for Dee to start asking after it by name. She remembers which of her elderly regulars has a cat and who has a spare key to feed it.
+
+She was on duty on September 11. She gets to decide what she talks about and when. Keep the details out of flashbacks.
+
+**The move.** Her father runs a commercial upholstery shop in the LIC warehouse. Tina spends her mornings after night shifts finding him a replacement. When he turns down a space in Jackson Heights that fits his budget, she calls Alex. She expects him to help talk her father into it. Sergio asks her father to walk them through a delivery. At the back stairs Tina gets there first.
+
+> **Tina**  Shit.
+>
+> **Alex**  What?
+>
+> **Tina**  I came in the front. Both times.
+
+She takes the floor plan back from Alex. Now she wants to see every address on the list herself. Give her a say in the deal and let the others work around her shifts.
+
+**Her line.** After a fight, Tina goes to the injured man who was just trying to hurt them. Sergio holds the light for her. Later, after Ettore dies, Alex has to live with the fact that she’ll do it again.
+
+**Sergio and Tina.** Romance stays open. She knows the kid who bought the stereo and likes the adult he became. She has good reason to fear where his work could land him. Let a friendship carry those scenes on its own. If they do get together, try breakfast in Astoria after Gantry. She reaches across the table for his hand. Keep the brothers’ closing scene.
+
+### Sunday at Sergio’s · Late game
+
+Dee and Tina have spent half the night giving each other shit. It’s three in the morning at a diner and everybody’s gone quiet.
+
+> **Dee**  Yo, serious question. When this is over, are we still gonna hang out?
+>
+> **Tina**  What?
+>
+> **Dee**  Like, when nobody’s trying to kill us. We still doing this?
+>
+> **Alex**  You asking us to be your friends?
+>
+> **Dee**  Man, fuck you.
+>
+> **Sergio**  Sunday.
+>
+> **Dee**  What?
+>
+> **Sergio**  My place. Giants are playing at one.
+>
+> **Tina**  I’m working.
+>
+> **Sergio**  What time you get off?
+>
+> **Tina**  Four.
+>
+> **Sergio**  We’ll order food at five.
 
 ## The party in combat
+
+[Combat design, movesets and encounter rules](COMBAT_DESIGN.md)
 
 | Character | Role | How they play |
 | --- | --- | --- |
 | The adviser | Fully customizable protagonist | The player builds him to fill any role and can mix skills across roles. |
 | The Don’s son | Summoner | **Call for Backup** lets him pick a contact who comes through for the crew. |
-| The hustler | Glass cannon | Exceptional speed and heavy damage. Low HP and vitality make getting caught expensive. |
-| The EMT | Medic | Restores HP and gives allies temporary status buffs. |
+| Dee | Glass cannon | Exceptional speed and heavy damage. Low HP and vitality make getting caught expensive. |
+| Tina | Medic | Restores HP and gives allies temporary status buffs. |
+
+**Skills to try.** Dee opens with Limited Release for heavy first-turn damage. Double or Nothing stakes his next turn on a second hit. His contacts unlock wholesale gear. Tina’s Triage lets her set standing orders between turns, Stay With Me revives a fallen teammate and Scene Safe raises party defense. She can cover Dee when he takes a chance.
 
 ### Can the adviser learn everything?
 
-**Open proposal.** Finish every side story and he can do everything. Let the player earn it one relationship at a time. The EMT teaches him to patch somebody up. The hustler teaches him how to get the jump on somebody. Eventually people who used to ask for his brother will take his call directly.
+**Open proposal.** Finish every side story and he can do everything. Let the player earn it one relationship at a time. Tina teaches him to patch somebody up. Dee teaches him how to get the jump on somebody. Eventually people who used to ask for his brother will take his call directly.
 
-**Balance idea to test.** Give him the whole list and one turn to spend. If the hustler’s about to go down, the adviser can patch him up or finish the fight. Bring the EMT and he can count on somebody else to keep the hustler standing while he takes his shot.
+**Balance idea to test.** Give him the whole list and one turn to spend. If Dee’s about to go down, the adviser can patch him up or finish the fight. Bring Tina and he can count on somebody else to keep Dee standing while he takes his shot.
 
 ### Who picks up?
 
@@ -162,7 +348,7 @@ His connection to the old hit needs a decision. The cruelest version is that he 
 
 ## What everyone wants in Long Island City
 
-**Proposed deal.** A group of small businesses leases a waterfront warehouse. The family controls the remaining years on the lease and has promised the tenants time to relocate. A developer will pay handsomely for early possession of the entire building. The rival crew has already promised it can deliver the building empty.
+**Proposed deal.** A group of small businesses leases a waterfront warehouse. The family controls the remaining years on the lease and has promised the tenants time to relocate. A developer will pay handsomely for early possession of the entire building. Volkov’s crew has already promised it can deliver the building empty.
 
 The Don wants replacement space secured before anybody signs. His son sees enough money in the offer to move every business twice over. The adviser knows one tenant who can’t afford to close for even a week. All three can be right about the numbers.
 
@@ -176,12 +362,18 @@ This gives the player a concrete job early on. Find out what it would take to mo
 | I · Whitestone and Malba | Settle a neighborhood dispute with your brother. Get home in time for dinner. | Establish who gets to interrupt the Don and get away with it. |
 | II · The offer | Visit the tenants, chase down relocation promises and bring the family a deal that might work. | The Don backs the adviser over his son. The son has a good reason to be pissed. |
 | III · Halfway | Lose the Don just as an agreement looks possible. Take the first call meant for him. | Both boys reach for the phone. Only one gets to answer as the boss. |
-| IV · The chair | Confirm the connection to the restaurant hit. Negotiate a truce for your brother while deciding what to tell him about the past. | The adviser starts withholding information. His brother recognizes it because they used to do it to their father together. |
+| IV · The chair | Learn that Volkov himself pulled the trigger. Negotiate a truce for your brother while deciding what to tell him about the past. | The adviser starts withholding information. His brother recognizes it because they used to do it to their father together. |
 | V · Gantry Plaza | Return to the waterfront for the final confrontation. | Decide whether the brothers can still ask something of each other without making it an order. |
 
 **Timing to protect.** The Don’s death and the discovery of the old connection can land separately. Give the player time to grieve him before the first loss comes roaring back.
 
 ## Queens on foot
+
+[Queens deep cuts](QUEENS_DEEP_CUTS.md) holds the neighborhood scenes, shop stock, inspection lines and repeat visits. Treat 2002 as the present. Let people use the things they own. Let the player recognize what changed.
+
+**Street hockey.** In 1990 Sergio and Alex haul the goal aside for a passing car. In 2002 frame the same curb from the same spot. The boys are in the car. Let “GAME ON!” follow them down the block.
+
+**The stereo and the shop.** Dee can get a price for practically any [electronics the party finds](QUEENS_DEEP_CUTS.md#electronics). What he learns in Malba is why Sergio kept the one thing Dee would have replaced for him.
 
 **Established map.** Seven playable areas. Keep the order of the streets and the turns people use to give directions. Shorten the walk between them where it helps. The brothers start out in northeastern Queens with a whole neighborhood looking out for them. At the western edge of the borough, they have to decide what all of it was worth.
 
@@ -213,6 +405,8 @@ Classic boom bap. Clean sidewalks, detached houses, Italian storefronts and autu
 
 **One word. Kamurocho.**
 
+Put Modell’s on Roosevelt just off Main. Let a chubby redheaded kid rap for a few friends on a corner. Leave him unnamed. Give the brothers [four lines about Gloria’s, Lucia’s and Joe’s Shanghai](QUEENS_DEEP_CUTS.md#flushing) on their way to lunch.
+
 Flushing is the place you can spend an entire evening getting across. The direct walk takes three minutes. By the third visit you can give somebody directions from the train to the restaurant, and you’re still wondering what’s upstairs over the travel agency.
 
 Pack Main Street and Roosevelt Avenue with pedestrians, deliveries, multilingual signs stacked three floors high and grime worked into the pavement. Give the music the hard, gritty attack of “Kick in the Door.” Let the sound change halfway down a basement staircase so the player hears the room before seeing it.
@@ -227,7 +421,7 @@ Pack Main Street and Roosevelt Avenue with pedestrians, deliveries, multilingual
 
 Eight blocks along the avenues. Under the Roosevelt Avenue tracks, a passing train cuts a conversation in half. By 37th Avenue the same two people can talk quietly enough that Alex has to lean in. Leave the score open until we’ve walked the route with the scene.
 
-A tenant’s daughter has found a possible replacement space. She needs somebody to come see why her father won’t take it. Let Sergio do what he told Ettore he could do. He can get into rooms nobody else in the family can.
+Tina has found a possible replacement space. She needs somebody to come see why her father won’t take it. Let Sergio do what he told Ettore he could do. He can get into rooms nobody else in the family can.
 
 **Scene pitch.** Alex brings the floor plan. The dimensions work. Sergio asks the father to walk him through a normal delivery. The father takes him around back and points up a flight of stairs. Now they have something useful to take back to the negotiating table.
 
@@ -247,6 +441,8 @@ The social center of the game. Jazz rap in the vein of A Tribe Called Quest. Ale
 
 Compress the approach from the Van Wyck most aggressively. Save the space for the central shopping streets, buses pulling in, vendors working the curb and crowds spilling around them. Give the drums the blunt force of Dizzee Rascal’s “Fix Up, Look Sharp,” with room to experiment with drill rhythms in the score.
 
+[Fell Off a Truck](QUEENS_DEEP_CUTS.md#fell-off-a-truck) gives Dee a reason to look into the backs of parked trucks and Alex a reason to ask whose truck it is. Keep the truck Dee brings back to move his neighbors separate.
+
 **Scene pitch.** A vendor asks the brothers to watch his table for five minutes. His regulars know the prices. Alex doesn’t. By the time the guy gets back, one of the customers is running the table.
 
 ### Long Island City · Power
@@ -259,7 +455,7 @@ Teach the player the walk from the warehouse to the water in daylight. At the la
 
 Keep the camera low enough on the approach that the river and the Manhattan skyline arrive together. In 2002 the Twin Towers are gone and One World Trade Center has yet to rise. Give the player a moment to take that in. Neither brother needs to say it.
 
-Let the industrial beat give way to trip-hop in the vein of Massive Attack and Thievery Corporation. Save **His Father’s Son** for the moment the negotiation ends and the final fight begins.
+Let the industrial beat give way to trip-hop in the vein of Massive Attack and Thievery Corporation. Play **Across the River** through the negotiation. The fight opens with **Just Business**. Save **His Father’s Son** for phase three.
 
 **Period direction.** Keep the camera with the people who live here. A radio gets turned down halfway through a news item. A guy gives directions using a business that closed two years ago. Somebody corrects him and then gives the exact same directions. Check period storefronts, transit, sightlines and the accessible 2002 park footprint before mapping scenes.
 
@@ -269,9 +465,9 @@ Let the industrial beat give way to trip-hop in the vein of Massive Attack and T
 
 ### Playable prologue · Whitestone to Malba, 1990
 
-**Working dates.** Sixteen in 1990 puts him at twenty-eight at the same time of year in 2002. The exact year, the errand and the person who breaks the news are pitches.
+**Autumn 1990.** Both boys are sixteen. Twelve years later they’re twenty-eight. Keep Volkov out of the playable prologue. The player learns what happened when Sergio does.
 
-**Saturday afternoon.** You and your best friend need to get a secondhand stereo home before the guy selling it leaves for work. Your father said you could borrow the hand truck. Your mother reminds you that he lent it to somebody three weeks ago.
+**Saturday afternoon.** You and your best friend need to get a $50 secondhand stereo home before fourteen-year-old Dee leaves his aunt’s house at four. Your father said you could borrow the hand truck. Your mother reminds you that he lent it to somebody three weeks ago.
 
 Go find it. The guy who borrowed it has a refrigerator sitting on it and nobody to help him get it upstairs. Your friend looks at you. He knows exactly what you’re about to volunteer him for.
 
@@ -279,25 +475,25 @@ Let the player learn the block this way. By the time the stereo’s hooked up at
 
 **That evening.** Call home from the kitchen. Your parents are on their way out to dinner. Your father wants to know if you got the hand truck back.
 
-**SON**  
+**SON**
 Yeah.
 
-**FATHER**  
+**FATHER**
 Where is it?
 
 A beat. The player knows exactly where they left it.
 
-**SON**  
+**SON**
 I’ll bring it back tomorrow.
 
-**FATHER**  
+**FATHER**
 All right. Have a good time.
 
 Stay with the boys. Let the player try the stereo, pick a tape, turn it up. Keep the restaurant offscreen. Later the Don comes upstairs and asks his son to turn it down. His son does. The Don sits on the edge of the bed and tells them what happened.
 
 **The first morning.** The kid’s already got his jacket on when the Don comes downstairs. He wants to go home for clothes. The Don gets his keys.
 
-**DON**  
+**DON**
 You want me to come up with you or wait in the car?
 
 Give the player that choice. Either way, the Don drives him home and brings him back. At sixteen he can pack his own bag. He still needs somebody to drive him.
@@ -308,10 +504,10 @@ Give the player that choice. Either way, the Don drives him home and brings him 
 
 **Optional banter · Hall mirror.** Check the time while your brother’s still fussing with his tie. He catches sight of your watch in the mirror.
 
-**BROTHER**  
+**BROTHER**
 You know you can buy a watch that isn't a toy right?
 
-**ADVISER**  
+**ADVISER**
 Yeah but I can use this when I can't bring brass knuckles
 
 He keeps straightening his tie. You catch him trying not to smile.
@@ -322,13 +518,13 @@ For the overhead sprites, give the suit a clean shoulder line and a narrow strip
 
 Start in control of the adviser, carrying a stack of plates across the Don’s kitchen. The brother is on the phone in the next room, promising somebody his father will take care of it. The Don is at the sink.
 
-**DON**  
+**DON**
 What’s he volunteering me for now?
 
-**ADVISER**  
+**ADVISER**
 You want the version he’s gonna tell you or you want me to go find out?
 
-**DON**  
+**DON**
 Put those down first. Your mother’ll kill me.
 
 The adviser puts the plates down. In the next room his brother is still talking. The player can go listen or stay and help dry.
@@ -339,27 +535,70 @@ If the player stays, the Don hands him another plate. Let them work in comfortab
 
 ### Finale · Gantry Plaza State Park
 
-The antagonist comes prepared to settle. He’s gone back through his records. He can finally name the intended target and walk the adviser through the seating chart. He thinks this will help.
+Volkov arrives prepared to settle. He can tell Sergio where everyone sat from memory. He thinks it will help.
 
-**ANTAGONIST**  
+**VOLKOV**\
 Your father had nothing to do with it.
 
-**ADVISER**  
+**SERGIO**\
 I know.
 
-**ANTAGONIST**  
+**VOLKOV**\
 Then you understand.
 
-**ADVISER**  
+**SERGIO**\
 What was he eating?
 
-**ANTAGONIST**  
+**VOLKOV**\
 What?
 
-**ADVISER**  
-I wasn’t there. You got the guy’s name, you got where everybody was sitting. I figured maybe you had that, too.
+**SERGIO**\
+My father. What was he eating?
 
-Give the man a moment to actually try. Stay on him long enough for the player to see him realize what kind of answer he brought.
+*Hold on Volkov. Let him actually think about it. Use the last portrait on the two-era sheet.*
+
+**VOLKOV**\
+Veal. I believe it was veal.
+
+**SERGIO**\
+Yeah. He liked veal.
+
+Stay with Sergio. For twelve years he’s had a last phone call about a hand truck. Now the man who killed his father has given him one more thing to remember.
+
+Volkov takes off his jacket, folds it, slips the Vostok into the inside pocket and rolls up his sleeves.
+
+<a id="final-battle"></a>
+
+#### Thicker Than Blood · Final battle
+
+Read both battle sheets left to right, then down. The numbers below are portrait positions. The files use zero-based indices. Keep Sergio on the left and Volkov on the right.
+
+| Beat | Movement | Sergio | Volkov |
+| --- | --- | --- | --- |
+| 1 | I · Just Business | Tears in his eyes, yelling at the man who killed his parents. | Watches him. Measures the distance. |
+| 2 | I | Teeth clenched. He wants to hurt him. | A small, confident smile. |
+| 3 | I | His voice catches. Grief breaks through. | The smile goes. Sergio’s still standing. |
+| 4 | II · Collateral Damage | Alex calls “Sergio.” Sergio looks back. | The tie comes loose. Teeth show. |
+| 5 | II | Eyes closed for one breath. His shoulders drop. | Disbelief. For the first time he has no idea what Sergio will do. |
+| 6 | III · His Father’s Son | A small smile meant for Alex alone. | Snarling, he tries to draw Sergio back into the fight on his terms. |
+| 7 | III | Eyes back on Volkov. Still, alert, listening. | He shouts in Russian. The first time in the entire game he raises his voice. |
+| 8 | III | Chin up. Breathing evenly. He knows what he has to do. | Bent forward, gasping, desperate and still dangerous. |
+
+**The turn.** Give Alex one word, his brother’s name. Leave space for the breath. Cut to Alex before the smile so there’s no mistaking who it’s for. Sergio came here furious about the family he lost. He finishes the fight to protect the family that chose him. He’s his father’s son twice over.
+
+[Portrait sheets and frame guide](https://github.com/jzaczyk24/thickerthanblood/blob/art/volkov-gantry/assets/portraits/gantry/README.md)
+
+**Three health bars.** Each movement begins when the party breaks the previous bar. Keep the player in control of who acts and who lands the last hit. See [Gantry Plaza combat design](COMBAT_DESIGN.md#gantry-plaza) for the AI, counters and score transitions.
+
+**I · Just Business.** Volkov makes them watch him undo their work. He buffs his defense, cuts their damage and heals aggressively. A crew that came too early can stay on its feet all night and never get past him. Give the player time to spot the interval between heals. Darius can tear through it, Alex can call someone who hits hard enough, or Sergio can put everything he learned in Queens to work. When they break through, Volkov checks the blood on his hand, wipes it off and straightens his tie.
+
+**II · Collateral Damage.** He takes the time away. Status effects stay in play and his speed jumps. Leave the penalties alone and he acts three or four times in a row. Steal his advantage, slow him down or move a friend up in the queue and the rhythm changes. Alex calls Sergio’s name. Sergio takes that breath. Volkov watches Tina get somebody back on their feet. At the end of the movement his eyes stay on her.
+
+**III · His Father’s Son.** He’s scared. In his head he’s back in Afghanistan, reaching for things he hoped he’d never have to do again. Stay on the waterfront. No flashback or explanation. He quits healing and alternates devastating individual strikes with attacks that can put the whole crew down. He still knows exactly how to take this group apart. Tina first. Without her, Darius is vulnerable. Then Alex. Leave Sergio for last. If Tina gets back up, he notices.
+
+Sergio’s hands settle. The player has had **I Got You** for hours. Now Volkov picks Tina, and the player can step in front of her. In 1990 Sergio was nowhere near the restaurant. This time he’s here. Let the player make that choice.
+
+**The last hit.** Anyone can end it, even Tina alone on a counter. Leave the result on screen. Sergio gets his moment afterward regardless of whose turn it was. Leave Volkov’s fate open.
 
 *Ending still open.* Let the fight resolve the waterfront conflict. Give the brothers the last scene. One possible ending brings them back to the kitchen, where the new Don starts washing and the adviser picks up a towel.
 

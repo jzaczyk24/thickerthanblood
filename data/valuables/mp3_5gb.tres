@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_egogr"]
+
+[resource]
+script = ExtResource("1_egogr")
+base_usd = 400
+rarity = &"very_rare"
+id = &"mp3_5gb"
+display_name = "5GB MP3 Player"
+description = "A thousand songs in your pocket. Who the hell knows a thousand songs?"
+price = 40000
+usable_in_combat = false

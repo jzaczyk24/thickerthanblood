@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_s3ytx"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_a2th0"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_nscbb"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_r8m0c"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="5_bu8nh"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_haymaker.tres" id="6_0jew5"]
+
+[sub_resource type="Resource" id="Resource_vendf"]
+script = ExtResource("1_s3ytx")
+max_health = 90
+max_stamina = 30
+attack = 12
+defense = 7
+speed = 8
+technique = 7
+luck = 5
+
+[resource]
+script = ExtResource("3_nscbb")
+id = &"wrestler_1"
+display_name = "PLACEHOLDER wrestler (opener)"
+base_stats = SubResource("Resource_vendf")
+special = ExtResource("5_bu8nh")
+skills = Array[ExtResource("4_r8m0c")]([ExtResource("5_bu8nh"), ExtResource("6_0jew5")])
+intelligence_tier = 2
+archetype = &"heavy"

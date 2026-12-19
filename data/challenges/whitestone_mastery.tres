@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ChallengeData" format=3]
+
+[ext_resource type="Resource" path="res://data/encounters/challenges/whitestone_mastery.tres" id="1_2lp8x"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ultjo"]
+[ext_resource type="Script" path="res://src/challenges/challenge_data.gd" id="3_0kh4m"]
+
+[resource]
+script = ExtResource("3_0kh4m")
+id = &"whitestone_mastery"
+title = "Whitestone mastery"
+kind = &"mastery"
+neighborhood = "Whitestone"
+host = "PLACEHOLDER mechanic"
+encounter = ExtResource("1_2lp8x")
+required_family = 6
+rule_text = "Improvised weapons only."
+requires_lessons = Array[StringName]([&"whitestone"])
+training = Array[StringName]([&"whitestone"])
+win_lines = PackedStringArray()

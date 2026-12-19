@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_cpwyh"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_i5e0u"]
+
+[resource]
+script = ExtResource("1_cpwyh")
+id = &"volkov_follow_up"
+display_name = "Follow-Up"
+description = "Punishes a critically wounded survivor on a later action."
+tags = Array[StringName]([&"strike"])
+power_percent = 190

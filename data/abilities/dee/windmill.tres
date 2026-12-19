@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_drlqb"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_0usp2"]
+
+[resource]
+script = ExtResource("1_drlqb")
+id = &"dee_windmill"
+display_name = "Windmill"
+description = "Area sweep with knockdown chance."
+stamina_cost = 12
+target = 1
+tags = Array[StringName]([&"sweep", &"kick"])
+power_percent = 100
+stagger_chance = 35
