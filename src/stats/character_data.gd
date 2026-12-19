@@ -48,6 +48,21 @@ extends Resource
 ## How Panic shows: &"hesitate", &"flee" or &"surrender" (they leave the fight).
 @export var panic_behavior: StringName = &"hesitate"
 
+@export_group("Intelligence")
+## Experience, I-VI (docs/COMBAT_DESIGN.md, "How enemies make decisions";
+## ADR 0016). Tier I keeps the simple weighted pick at the nearest threat;
+## II and up score every legal move with what they can see.
+@export_range(1, 6) var intelligence_tier: int = 1
+## The enemy's job, which shapes what it prefers to do: &"street_punk",
+## &"thug", &"boxer", &"heavy", &"hustler", &"enforcer", &"shot_caller",
+## &"professional", &"gunman", &"lieutenant", &"mastermind".
+@export var archetype: StringName = &""
+## Personality for morale and aggression: &"leader" (others react when they
+## fall), &"coward" (may surrender), &"hired" (runs when the leader falls),
+## &"loyal" (enraged when an ally falls), &"professional" (covers a retreat),
+## &"never_surrenders", &"cautious" (guards more).
+@export var traits: Array[StringName] = []
+
 @export_group("Look")
 ## Small portrait for the turn order and party panel (64x64 set). Enemies
 ## without one show their initial.

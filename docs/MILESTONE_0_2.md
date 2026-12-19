@@ -130,3 +130,12 @@ James asked for the complete melee weapon system from COMBAT_DESIGN.md. See ADR 
   disarming, simultaneous free draws and firearm-free victory.
 - Later: Shots Fired music, dialogue beats, Panic recovery by relationship, boss phases, save
   format for loaded rounds and cartridges.
+
+## Enemy intelligence pass (James, 2026-12-19)
+
+- Tiers I-VI, archetypes, traits, telegraphs, cooldowns, patterns and morale per ADR 0016.
+- Data from `tools/build_ai_data.gd` (after build_firearms_data): PLACEHOLDER enemies for each tier
+  and encounters data/encounters/dev/ai_tier_1..6.tres. Lab: "AI test encounter" and the F6
+  enemy-mind inspector.
+- Tests: tests/unit/test_enemy_mind.gd (each tier, no-cheat, cooldowns, telegraph timing, every
+  morale reaction, every representative encounter resolving with unscaled stats).

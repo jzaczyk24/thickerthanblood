@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_qiska"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_awv5m"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_2ubdj"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="4_hhm0u"]
+
+[sub_resource type="Resource" id="Resource_m3xbf"]
+script = ExtResource("1_qiska")
+max_health = 45
+max_stamina = 10
+attack = 9
+defense = 3
+speed = 11
+technique = 6
+luck = 6
+
+[resource]
+script = ExtResource("2_awv5m")
+id = &"ai_street_punk"
+display_name = "PLACEHOLDER street punk (I)"
+base_stats = SubResource("Resource_m3xbf")
+special = ExtResource("4_hhm0u")
+special_chance = 0.3
+skills = Array[ExtResource("3_2ubdj")]([ExtResource("4_hhm0u")])
+archetype = &"street_punk"
+traits = Array[StringName]([&"coward"])

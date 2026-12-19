@@ -104,6 +104,8 @@ var _last_by_watch: bool = false
 var _acting: BattleAction
 ## Handguns, escalation and the Taser (ADR 0015).
 var firearms: Firearms
+## Enemy decisions and morale for intelligence tiers II-VI (ADR 0016).
+var mind: EnemyMind
 
 
 ## [param player_state] leads; [param allies] fill the other party slots, up
@@ -132,6 +134,7 @@ func _init(player_state: CharacterState, enemy_states: Array[CharacterState],
 func start() -> void:
 	firearms = Firearms.new(self)
 	firearms.start()
+	mind = EnemyMind.new(self)
 	for fighter: Combatant in get_everyone():
 		if not fighter.is_out():
 			timeline.add(fighter)
@@ -419,7 +422,9 @@ func why_not(ability: AbilityData) -> String:
 ## Whether The Sit-Down can work: the encounter allows terms and no boss
 ## is still standing (bosses never take terms).
 func can_negotiate() -> bool:
-	return terms_possible and not get_living_enemies().any(func(e: Combatant) -> bool: return e.is_boss())
+	var living: Array[Combatant] = get_living_enemies()
+	var wavering: bool = not living.is_empty() and living.all(func(e: Combatant) -> bool: return e.wavering)
+	return (terms_possible or wavering) and not living.any(func(e: Combatant) -> bool: return e.is_boss())
 
 
 # ---- commands -------------------------------------------------------------
@@ -636,15 +641,21 @@ func run_enemy_turn() -> BattleAction:
 	if is_over() or _current == null or _current.is_party():
 		return null
 	var enemy: Combatant = _current
+	for id_: StringName in enemy.cooldowns.keys():
+		enemy.cooldowns[id_] = maxi(enemy.cooldowns[id_] - 1, 0)
 	var gun: BattleAction = firearms.enemy_turn(enemy)
 	if gun != null:
 		return gun
+	if mind.uses_brain(enemy):
+		return mind.take_turn(enemy)
 	var chosen: Dictionary = enemy.plan if _plan_still_valid(enemy) else _plan(enemy)
 	enemy.plan = {}
 	var skill: AbilityData = chosen["ability"]
 	var target: Combatant = chosen["target"]
 	if skill == null or skill.is_offensive():
 		target = _aim(enemy, target)
+	if skill != null and skill.cooldown_turns > 0:
+		enemy.cooldowns[skill.id] = skill.cooldown_turns + 1
 	var action: BattleAction = _run_attack(enemy, target) if skill == null \
 			else _run_skill(enemy, skill, target)
 	if enemy.revealed and not enemy.is_out() and not is_over():
@@ -658,7 +669,8 @@ func _plan(enemy: Combatant) -> Dictionary:
 	var skill: AbilityData = null
 	var skills: Array[AbilityData] = []
 	if not enemy.is_sealed():
-		skills = enemy.get_skills().filter(func(a: AbilityData) -> bool: return enemy.can_afford(a))
+		skills = enemy.get_skills().filter(func(a: AbilityData) -> bool:
+				return enemy.can_afford(a) and enemy.cooldown_left(a) == 0)
 	if not skills.is_empty() and _rng.randf() < enemy.state.data.special_chance:
 		skill = skills[0] if skills.size() == 1 else skills[_rng.randi_range(0, skills.size() - 1)]
 	var target: Combatant = null
@@ -723,6 +735,50 @@ func _constrained_target(enemy: Combatant) -> Combatant:
 	return null
 
 
+## Who [param enemy] must attack, if anyone (duel, call-out, taunt).
+func constrained_target(enemy: Combatant) -> Combatant:
+	return _constrained_target(enemy)
+
+
+## Enemy intelligence: [param enemy] uses [param skill] (null: basic attack)
+## on [param target]. A duel, call-out or taunt still decides an offensive
+## move's target. Starts the move's cooldown.
+func enemy_act(enemy: Combatant, skill: AbilityData, target: Combatant, notes: PackedStringArray = []) -> BattleAction:
+	if skill == null or skill.is_offensive():
+		target = _aim(enemy, target)
+	if skill != null and skill.cooldown_turns > 0:
+		enemy.cooldowns[skill.id] = skill.cooldown_turns + 1
+	if skill == null:
+		return _run_attack(enemy, target, notes)
+	return _run_skill(enemy, skill, target, {"notes": notes})
+
+
+## Enemy intelligence: [param enemy] guards (and covers [param cover]).
+func enemy_guard(enemy: Combatant, notes: PackedStringArray = [], cover: Combatant = null) -> BattleAction:
+	enemy.guarding = true
+	var action := BattleAction.new(BattleAction.Kind.GUARD, enemy, enemy)
+	if cover != null and not cover.is_out():
+		enemy.covering = cover
+		action.target = cover
+	action.notes.append_array(notes)
+	return _finish(action, TurnTimeline.STANDARD)
+
+
+## Enemy intelligence: [param enemy] spends a quick turn announcing (or
+## holding) a telegraphed move on [param target].
+func enemy_windup(enemy: Combatant, target: Combatant, notes: PackedStringArray) -> BattleAction:
+	var action := BattleAction.new(BattleAction.Kind.WINDUP, enemy, target)
+	action.ability = enemy.commitment.get("ability") as AbilityData
+	action.notes.append_array(notes)
+	return _finish(action, TurnTimeline.QUICK)
+
+
+## Takes [param fighter] out of the fight without a knockout (surrender,
+## flight, retreat).
+func depart(fighter: Combatant) -> void:
+	_depart(fighter)
+
+
 ## The planned [param target] unless a duel, call-out or taunt overrides it.
 func _aim(enemy: Combatant, target: Combatant) -> Combatant:
 	var forced: Combatant = _constrained_target(enemy)
@@ -734,6 +790,11 @@ func _aim(enemy: Combatant, target: Combatant) -> Combatant:
 ## What [param enemy] is going to do, once revealed (Read the Room): the
 ## move's name and target, or "" if unknown.
 func describe_intent(enemy: Combatant) -> String:
+	if not enemy.commitment.is_empty():
+		var move: AbilityData = enemy.commitment["ability"]
+		var aimed: Combatant = enemy.commitment.get("target") as Combatant
+		var on: String = "everyone" if aimed == null else aimed.get_display_name()
+		return "Winding up %s on %s" % [move.display_name, on]
 	if not enemy.revealed or enemy.plan.is_empty():
 		return ""
 	var skill: AbilityData = enemy.plan["ability"]
@@ -784,8 +845,9 @@ static func crit_chance(by: Combatant, ability: AbilityData) -> int:
 
 # ---- resolution -----------------------------------------------------------
 
-func _run_attack(by: Combatant, target: Combatant) -> BattleAction:
+func _run_attack(by: Combatant, target: Combatant, notes: PackedStringArray = []) -> BattleAction:
 	var action := BattleAction.new(BattleAction.Kind.ATTACK, by, target)
+	action.notes.append_array(notes)
 	action.bonus = by.on_bonus_turn
 	var reached: Combatant = _intercept(target)
 	var basic: AbilityData = _basic_attack(by)
@@ -1386,6 +1448,8 @@ func _resolve_after(action: BattleAction) -> void:
 	for reaction: Callable in reactions:
 		reaction.call(self, action)
 	_collect_knockouts(action)
+	if mind != null:
+		mind.observe(action)
 
 
 func _end_turn(actor: Combatant, recovery: float, action: BattleAction) -> void:
@@ -1486,6 +1550,9 @@ func _end(result: Outcome) -> void:
 	outcome = result
 	_current = null
 	_watch.clear()
+	# Everyone left standing gave up or ran: a peaceful win, full progression.
+	if result == Outcome.VICTORY and enemies.all(func(e: Combatant) -> bool: return e.departed):
+		peaceful = true
 	if result == Outcome.VICTORY:
 		for member: Combatant in get_living_party():
 			var skip: PassiveData = member.passive(&"low_battery")

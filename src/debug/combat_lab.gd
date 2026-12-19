@@ -42,6 +42,11 @@ const BAG: Dictionary[String, int] = {
 	"res://data/items/handgun_rounds.tres": 12, "res://data/items/taser_cartridge.tres": 4,
 }
 const MAX_EACH: int = 3
+const AI_ENCOUNTER: String = "res://data/encounters/dev/ai_tier_%d.tres"
+const AI_NAMES: Array[String] = ["off (use the enemy counts)", "Tier I: three street punks",
+	"Tier II: two thugs and a punk", "Tier III: an enforcer and two punks",
+	"Tier IV: a lieutenant and two hired thugs", "Tier V: a professional and an enforcer",
+	"Tier VI: the mastermind and a professional"]
 const MAX_ENEMIES: int = 7
 const MORALE_NAMES: Array[String] = ["random coin", "Panic", "Resolve"]
 ## Rows shown at once; the list scrolls with the cursor.
@@ -83,6 +88,11 @@ var weapon_pick: Array[int] = [0, 0, 0, 0]
 var holster_pick: Array[int] = [0, 0, 0, 0]
 ## The first draw's coin: 0 random, 1 Panic, 2 Resolve.
 var morale_pick: int = 0
+## Enemy intelligence test encounter: 0 off (use the counts below), 1-6 the
+## representative encounter for that tier (ADR 0016).
+var ai_pick: int = 0
+## Open the enemy-mind inspector when the fight starts (F6 toggles it).
+var mind_panel: bool = true
 ## Who wears Ettore's Watch: 0 nobody, 1 Sergio, 2 Alex.
 var watch_on: int = 0
 ## The last fight's party (shared bag and equipment), for tests.
@@ -170,7 +180,9 @@ func activate(index: int) -> void:
 ## Starts the chosen fight. Returns the combat scene, or null if no enemies.
 func start_fight() -> CombatScene:
 	var foes: Array[CharacterData] = []
-	for i: int in ENEMIES.size():
+	if ai_pick > 0:
+		foes.assign((load(AI_ENCOUNTER % ai_pick) as EncounterData).enemies)
+	for i: int in (ENEMIES.size() if ai_pick == 0 else 0):
 		for n: int in (enemy_counts[i] if i < enemy_counts.size() else 0):
 			foes.append(_enemy_data[i])
 	if foes.is_empty():
@@ -213,6 +225,7 @@ func start_fight() -> CombatScene:
 	combat.setup_party(allies, allow_escape, terms_possible)
 	combat.finished.connect(_on_finished)
 	combat.forced_morale = morale_pick
+	combat.show_mind = mind_panel and OS.is_debug_build()
 	visible = false
 	get_parent().add_child(combat)
 	return combat
@@ -376,6 +389,10 @@ func _step(index: int, step: int) -> void:
 			holster_pick[i] = wrapi(holster_pick[i] + step, 0, get_holster_options(i).size() + 1)
 		"morale":
 			morale_pick = wrapi(morale_pick + step, 0, MORALE_NAMES.size())
+		"ai":
+			ai_pick = wrapi(ai_pick + step, 0, AI_NAMES.size())
+		"mind":
+			mind_panel = not mind_panel
 		"taser":
 			DevUnlocks.set_taser_trained(not GameState.player.taser_trained)
 		"weapon":
@@ -484,6 +501,8 @@ func _redraw() -> void:
 		_add("grails", 0, "Saved game: give every grail and personal weapon")
 		_add("taser", 0, "Saved game: Sergio knows the Taser: %s" % _yes(GameState.player.taser_trained))
 	_add("morale", 0, "First draw's morale coin: %s" % MORALE_NAMES[morale_pick])
+	_add("ai", 0, "AI test encounter: %s" % AI_NAMES[ai_pick])
+	_add("mind", 0, "Enemy-mind inspector open (F6): %s" % _yes(mind_panel))
 	_add("full", 0, "Meters start full (ultimates ready): %s" % _yes(meters_full))
 	_add("test_skills", 0, "Shared-rule test skills too: %s" % _yes(test_skills))
 	_add("terms", 0, "Terms possible (The Sit-Down): %s" % _yes(terms_possible))

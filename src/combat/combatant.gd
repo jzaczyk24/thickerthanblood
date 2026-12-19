@@ -82,6 +82,18 @@ var last_target: Combatant = null
 ## Shift); [member guard_contact] is the phonebook row Alex named.
 var guard_cover: bool = false
 var guard_contact: int = -1
+## Enemy intelligence (ADR 0016): ability id -> own turns left on cooldown.
+var cooldowns: Dictionary[StringName, int] = {}
+## A telegraphed move: {"ability": AbilityData, "target": Combatant or
+## null, "at": the party decision count when it was announced}. It lands
+## once the party has made another decision.
+var commitment: Dictionary = {}
+## Showing a willingness to quit (the target panel says so).
+var wavering: bool = false
+## Fallen allies this fighter has taken personally.
+var rage: int = 0
+## How it left the fight: &"surrender", &"flee", &"retreat" or &"".
+var left_how: StringName = &""
 
 
 ## [param on_side] is a [enum Side]; typed int because Godot 4.8 rejects
@@ -204,6 +216,15 @@ func cost_of(ability: AbilityData) -> int:
 
 func can_afford(ability: AbilityData) -> bool:
 	return ability != null and state.can_spend_stamina(cost_of(ability))
+
+
+## Turns before [param ability] is ready again (enemy cooldowns).
+func cooldown_left(ability: AbilityData) -> int:
+	return cooldowns.get(ability.id, 0) if ability != null else 0
+
+
+func has_trait(id: StringName) -> bool:
+	return state.data.traits.has(id)
 
 
 func is_out() -> bool:
@@ -379,6 +400,7 @@ func clear_for_knockout() -> void:
 	dread_turns = 0
 	dread_by = null
 	guard_cover = false
+	commitment = {}
 
 
 ## Carries a handgun that's still holstered and wasn't taken this fight.

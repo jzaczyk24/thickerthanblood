@@ -20,6 +20,9 @@ enum Kind {
 	## Draw, Fire, Reload, Holster, a Taser move, a panicked enemy's
 	## hesitation or flight ([member firearm] says which; ADR 0015).
 	FIREARM,
+	## An enemy announcing a dangerous move it will make next turn, or
+	## holding one until the party has answered (ADR 0016).
+	WINDUP,
 }
 
 var kind: Kind

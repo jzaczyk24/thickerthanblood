@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="1_vrp3e"]
+[ext_resource type="Resource" path="res://data/enemies/dev/ai/ai_mastermind.tres" id="2_ia8nv"]
+[ext_resource type="Resource" path="res://data/enemies/dev/ai/ai_professional.tres" id="3_w1pst"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="4_16a6k"]
+[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="5_6t34s"]
+
+[resource]
+script = ExtResource("5_6t34s")
+id = &"ai_tier_6"
+enemies = Array[ExtResource("1_vrp3e")]([ExtResource("2_ia8nv"), ExtResource("3_w1pst")])

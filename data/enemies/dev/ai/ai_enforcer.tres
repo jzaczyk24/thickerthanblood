@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_fk4ma"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_43kri"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_04fv8"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="4_esixu"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_cover.tres" id="5_ithoj"]
+[ext_resource type="Resource" path="res://data/abilities/dev/stun.tres" id="6_d53ml"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_guard_break.tres" id="7_b1jy7"]
+
+[sub_resource type="Resource" id="Resource_jdqw3"]
+script = ExtResource("1_fk4ma")
+max_health = 90
+max_stamina = 30
+attack = 11
+defense = 7
+speed = 9
+technique = 9
+luck = 6
+
+[resource]
+script = ExtResource("2_43kri")
+id = &"ai_enforcer"
+display_name = "PLACEHOLDER enforcer (III)"
+base_stats = SubResource("Resource_jdqw3")
+special = ExtResource("4_esixu")
+skills = Array[ExtResource("3_04fv8")]([ExtResource("4_esixu"), ExtResource("5_ithoj"), ExtResource("6_d53ml"), ExtResource("7_b1jy7")])
+intelligence_tier = 3
+archetype = &"enforcer"
+traits = Array[StringName]([&"loyal"])

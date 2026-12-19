@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="1_3axjd"]
+[ext_resource type="Resource" path="res://data/enemies/dev/ai/ai_street_punk.tres" id="2_p66i7"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="3_chjnk"]
+[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="4_yua31"]
+
+[resource]
+script = ExtResource("4_yua31")
+id = &"ai_tier_1"
+enemies = Array[ExtResource("1_3axjd")]([ExtResource("2_p66i7"), ExtResource("2_p66i7"), ExtResource("2_p66i7")])

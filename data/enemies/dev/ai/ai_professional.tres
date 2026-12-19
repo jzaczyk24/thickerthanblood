@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_fxvec"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_ebgh1"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_4hpyy"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="4_10pip"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_guard_break.tres" id="5_8jurk"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_sweep.tres" id="6_waf8c"]
+[ext_resource type="Resource" path="res://data/abilities/dev/delay.tres" id="7_0t38j"]
+[ext_resource type="Resource" path="res://data/abilities/dev/flash.tres" id="8_g6ebw"]
+
+[sub_resource type="Resource" id="Resource_stapb"]
+script = ExtResource("1_fxvec")
+max_health = 120
+max_stamina = 40
+attack = 13
+defense = 7
+speed = 12
+technique = 12
+luck = 8
+
+[resource]
+script = ExtResource("2_ebgh1")
+id = &"ai_professional"
+display_name = "PLACEHOLDER professional (V)"
+base_stats = SubResource("Resource_stapb")
+special = ExtResource("4_10pip")
+skills = Array[ExtResource("3_4hpyy")]([ExtResource("4_10pip"), ExtResource("5_8jurk"), ExtResource("6_waf8c"), ExtResource("7_0t38j"), ExtResource("8_g6ebw")])
+intelligence_tier = 5
+archetype = &"professional"
+traits = Array[StringName]([&"professional"])

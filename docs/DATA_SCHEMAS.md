@@ -200,3 +200,11 @@ choices, set, clear, do, jump), each with an optional flag condition.
 - Holster pieces: data/equipment/holster/*.tres, family `handgun` or `taser`.
 - Flags: `learned_taser_basics` (anyone may carry the Taser), `completion_<id>` for items tagged
   `completion`.
+
+## Enemy intelligence (ADR 0016)
+
+- `CharacterData` intelligence group: intelligence_tier (1-6), archetype (street_punk, thug, boxer,
+  heavy, hustler, enforcer, shot_caller, professional, gunman, lieutenant, mastermind), traits
+  (leader, coward, hired, loyal, professional, never_surrenders, cautious).
+- `AbilityData.cooldown_turns`: enemy own turns before reuse.
+- Status data/statuses/dev/ai_enraged.tres (loyal morale reaction).

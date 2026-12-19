@@ -64,6 +64,8 @@ enum Weight { QUICK, STANDARD, HEAVY }
 @export_range(0, 100) var execute_below_percent: int = 0
 ## Counters can answer it (false for ranged moves).
 @export var counterable: bool = true
+## Enemy moves: the user's own turns before it can be used again (0: none).
+@export var cooldown_turns: int = 0
 
 @export_group("Support")
 ## Health restored, as a percentage of the target's max HP (TEC adds to it).

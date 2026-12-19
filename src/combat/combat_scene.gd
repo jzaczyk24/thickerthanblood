@@ -122,6 +122,10 @@ var _flash_rect: ColorRect
 var _backdrop_label: Label
 ## The encounter's escalation state and warnings (ADR 0015).
 var _escalation_label: Label
+## The enemy-mind inspector (development builds).
+var show_mind: bool = false
+var _mind_panel: PanelContainer
+var _mind_label: Label
 ## Fixes the first draw's coin (the combat lab): [enum Firearms.Morale].
 var forced_morale: int = 0
 var _enemy_names: Dictionary[Combatant, Label] = {}
@@ -180,6 +184,27 @@ func _start() -> void:
 	await _pause()
 	battle.start()
 	battle.firearms.forced_morale = forced_morale as Firearms.Morale
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_F6 and OS.is_debug_build():
+		show_mind = not show_mind
+		_refresh_mind()
+
+
+## Development inspector (F6 in debug builds): each enemy's tier, job,
+## recognized patterns and the scores behind its last decision.
+func _refresh_mind() -> void:
+	if _mind_panel == null:
+		return
+	_mind_panel.visible = show_mind and battle != null and battle.mind != null
+	if not _mind_panel.visible:
+		return
+	var lines := PackedStringArray(["ENEMY MINDS (F6)"])
+	for enemy: Combatant in battle.enemies:
+		lines.append_array(battle.mind.explain(enemy))
+	_mind_label.text = "\n".join(lines)
 
 
 func _physics_process(_delta: float) -> void:
@@ -694,6 +719,12 @@ func _inspect(target: Combatant) -> void:
 		parts.append("Dread: %d turn%s" % [target.dread_turns, "" if target.dread_turns == 1 else "s"])
 	if target.tab_target != null:
 		parts.append("On the tab vs %s" % target.tab_target.get_display_name())
+	if target.wavering:
+		parts.append("Wavering (terms could work)")
+	if target.rage > 0:
+		parts.append("Angry x%d" % target.rage)
+	if not target.commitment.is_empty():
+		parts.append(battle.describe_intent(target) + " (lands after your next move)")
 	if target.revealed:
 		var weak: PackedStringArray = []
 		for tag: StringName in target.state.data.weaknesses:
@@ -942,6 +973,8 @@ static func describe(action: BattleAction) -> String:
 			text = "%s gets everyone out." % who
 		BattleAction.Kind.STUNNED:
 			text = "%s is stunned and loses the turn." % who
+		BattleAction.Kind.WINDUP:
+			text = ""
 		BattleAction.Kind.FIREARM:
 			if action.firearm == &"fire" or action.ability != null:
 				text = "%s %s. %s" % [who, "fires" if action.firearm == &"fire" else "uses " + action.title,
@@ -1093,7 +1126,8 @@ func _refresh() -> void:
 		if _enemy_names.has(enemy):
 			var label: Label = _enemy_names[enemy]
 			var base: String = _initials(enemy) if battle.enemies.size() > 1 else enemy.get_display_name()
-			label.text = base + ("  GUN" if enemy.in_hand == &"handgun" else "")
+			label.text = base + ("  GUN" if enemy.in_hand == &"handgun" else "") \
+					+ ("  !" if not enemy.commitment.is_empty() else "") + ("  ?" if enemy.wavering else "")
 		_sprites[enemy].modulate.a = 0.35 if enemy.is_out() else 1.0
 	if _escalation_label != null and battle.firearms != null:
 		var line: String = battle.firearms.describe()
@@ -1106,6 +1140,7 @@ func _refresh() -> void:
 		_escalation_label.text = line
 		_escalation_label.add_theme_color_override(&"font_color", [Color(0.7, 0.75, 0.8), Color(1, 0.8, 0.3),
 				Color(1, 0.35, 0.3)][battle.firearms.state])
+	_refresh_mind()
 
 
 ## Redraws the strip: party portraits, enemy initials, the one acting now
@@ -1303,6 +1338,21 @@ func _build_effects() -> void:
 	_escalation_label.add_theme_font_size_override(&"font_size", SMALL_FONT)
 	_escalation_label.position = Vector2(8, 246)
 	add_child(_escalation_label)
+	_mind_panel = PanelContainer.new()
+	var shade := StyleBoxFlat.new()
+	shade.bg_color = Color(0, 0, 0, 0.82)
+	shade.set_content_margin_all(4)
+	_mind_panel.add_theme_stylebox_override(&"panel", shade)
+	_mind_panel.position = Vector2(4, 84)
+	_mind_panel.size = Vector2(632, 0)
+	_mind_panel.z_index = 50
+	_mind_panel.visible = false
+	_mind_label = _label(Color(0.75, 1, 0.8))
+	_mind_label.add_theme_font_size_override(&"font_size", 7)
+	_mind_label.custom_minimum_size = Vector2(624, 0)
+	_mind_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_mind_panel.add_child(_mind_label)
+	add_child(_mind_panel)
 	_backdrop_label = _label(Color(1, 1, 1, 0.85))
 	_backdrop_label.add_theme_font_size_override(&"font_size", 28)
 	_backdrop_label.position = Vector2(0, 96)
