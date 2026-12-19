@@ -14,6 +14,8 @@ extends Resource
 ## Alex's The Sit-Down can end it peacefully (bosses still refuse).
 @export var terms_possible: bool = false
 
+@export var backdrop: Texture2D
+
 @export_group("Music")
 ## What plays during the fight: a key from assets/music/v3/cues.json. Empty for
 ## the regular battle cue (MusicConfig.battle_cue); bosses name theirs,

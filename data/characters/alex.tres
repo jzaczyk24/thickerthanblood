@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CharacterData" format=3]
 
 [ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_piwjo"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/alex/alex_frames.tres" id="2_8yomn"]
+[ext_resource type="SpriteFrames" path="res://assets/combat/party/alex_battle.tres" id="2_8yomn"]
 [ext_resource type="Resource" path="res://data/kits/alex.tres" id="3_lmc5u"]
 [ext_resource type="Texture2D" path="res://assets/portraits/brothers/64/heir_neutral.png" id="3_m8q1p"]
 [ext_resource type="Script" path="res://src/stats/character_data.gd" id="4_11h50"]
