@@ -118,3 +118,15 @@ James asked for the complete melee weapon system from COMBAT_DESIGN.md. See ADR 
 - Tests: `test_weapons.gd`.
 - Not wired (no content yet): quest rewards, the 2002 revisit scene, the exhibition fight,
   the design's dialogue lines. Firearms and the Taser are still later.
+
+## Firearm pass (James, 2026-12-19)
+
+- Handgun escalation per COMBAT_DESIGN.md, see ADR 0015. Data from `tools/build_firearms_data.gd`
+  (run after build_weapons_data). Six PLACEHOLDER handgun models plus The Gentleman's .45.
+- Combat screen: Holster command (Draw, Fire, Reload, Holster, Taser moves), escalation line,
+  enemy GUN tags, Fire warnings. Lab: armed punk and armed thug, holster pick, forced morale,
+  "taser" saved-game row.
+- Tests: tests/unit/test_firearms.gd covers both morale outcomes, enemy-initiated escalation,
+  disarming, simultaneous free draws and firearm-free victory.
+- Later: Shots Fired music, dialogue beats, Panic recovery by relationship, boss phases, save
+  format for loaded rounds and cartridges.

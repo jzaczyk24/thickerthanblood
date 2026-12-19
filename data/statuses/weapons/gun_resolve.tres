@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_0yniu"]
+
+[resource]
+script = ExtResource("1_0yniu")
+id = &"gun_resolve"
+display_name = "Steady"
+description = "PLACEHOLDER: morale restored to maximum by the first draw."
+harmful = false
+duration = 9
+tags = Array[StringName]([&"intimidation_resistant"])
+immune_tags = Array[StringName]([&"intimidation", &"panic"])

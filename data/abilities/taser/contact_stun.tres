@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_051ed"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_ig5bd"]
+
+[resource]
+script = ExtResource("1_051ed")
+id = &"contact_stun"
+display_name = "Contact Stun"
+description = "Stun at close range without spending a cartridge."
+tags = Array[StringName]([&"taser"])
+effect = &"contact_stun"
+power_percent = 0

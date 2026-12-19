@@ -31,6 +31,8 @@ const NEW_GAME_LEVEL: String = "res://src/levels/prologue/morales_house.tscn"
 ## content or by the developer unlocks (src/debug/dev_unlocks.gd).
 const FATHERS_HANDS_FLAG: StringName = &"unlocked_his_fathers_hands"
 const MASTERY_PREFIX: String = "weapon_mastery_"
+## Sergio learned basic Taser use (Tina's relationship arc, ADR 0015).
+const TASER_FLAG: StringName = &"learned_taser_basics"
 ## Families Sergio can learn.
 const MASTERABLE: Array[EquipmentData.Family] = [EquipmentData.Family.UNARMED, EquipmentData.Family.FIST,
 		EquipmentData.Family.ONE_HANDED_BLUNT, EquipmentData.Family.TWO_HANDED_BLUNT, EquipmentData.Family.BLADE,
@@ -140,10 +142,11 @@ func apply_weapon_progress() -> void:
 			learned.append(family)
 	player.masteries = learned
 	player.fathers_hands = is_flag_set(FATHERS_HANDS_FLAG)
+	player.taser_trained = is_flag_set(TASER_FLAG)
 
 
 func _after_flag(flag: StringName) -> void:
-	if flag == FATHERS_HANDS_FLAG or String(flag).begins_with(MASTERY_PREFIX):
+	if flag == FATHERS_HANDS_FLAG or flag == TASER_FLAG or String(flag).begins_with(MASTERY_PREFIX):
 		apply_weapon_progress()
 
 
@@ -157,6 +160,10 @@ func _watch_party() -> void:
 func _on_acquired(item: EquipmentData) -> void:
 	if item.tracks_acquisition:
 		set_flag(item.get_acquired_flag())
+	# Completion collectibles (The Gentleman's .45): credit for having it,
+	# no need to equip or fire it.
+	if item.tags.has(&"completion"):
+		set_flag(StringName("completion_" + String(item.id)))
 
 
 ## Every flag that is set, for saving and debugging. A copy.

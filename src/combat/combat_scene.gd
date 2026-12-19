@@ -17,9 +17,10 @@ extends Control
 
 signal finished(outcome: Battle.Outcome)
 
-enum Mode { WAITING, COMMAND, SKILL, TARGET, ITEM, ENDED, SIGNATURE, PICK }
+enum Mode { WAITING, COMMAND, SKILL, TARGET, ITEM, ENDED, SIGNATURE, PICK, HOLSTER }
 
-const MENU_MODES: Array[Mode] = [Mode.COMMAND, Mode.SKILL, Mode.TARGET, Mode.ITEM, Mode.SIGNATURE, Mode.PICK]
+const MENU_MODES: Array[Mode] = [Mode.COMMAND, Mode.SKILL, Mode.TARGET, Mode.ITEM, Mode.SIGNATURE, Mode.PICK,
+		Mode.HOLSTER]
 ## Made in Queens backdrops, in neighborhood order (temporary colours).
 const BACKDROP_COLORS: Array[Color] = [Color(0.18, 0.3, 0.2), Color(0.32, 0.18, 0.14), Color(0.3, 0.26, 0.1),
 		Color(0.32, 0.12, 0.28), Color(0.12, 0.22, 0.34), Color(0.26, 0.26, 0.3)]
@@ -45,7 +46,8 @@ const ENEMY_COLOR := Color(1, 0.65, 0.65)
 const DIM := Color(0.55, 0.55, 0.62)
 const PREVIEW_BORDER := Color(1, 0.8, 0.2)
 ## Shared commands (docs/COMBAT_DESIGN.md, "Turn order"), in menu order.
-const COMMANDS: PackedStringArray = ["Attack", "Skills", "Guard", "Item", "Signature", "Ultimate", "Escape"]
+const COMMANDS: PackedStringArray = ["Attack", "Skills", "Guard", "Item", "Signature", "Ultimate", "Escape",
+		"Holster"]
 ## Rows the command, skill, item and target menus show at once.
 const MENU_ROWS: int = 4
 ## Turn order strip: one slot per upcoming action.
@@ -118,6 +120,14 @@ var _cut_in_text: Label
 var _drain: ColorRect
 var _flash_rect: ColorRect
 var _backdrop_label: Label
+## The encounter's escalation state and warnings (ADR 0015).
+var _escalation_label: Label
+## Fixes the first draw's coin (the combat lab): [enum Firearms.Morale].
+var forced_morale: int = 0
+var _enemy_names: Dictionary[Combatant, Label] = {}
+## The Holster menu's rows, and which one is waiting for a target.
+var _holster: Array[KitOption] = []
+var _pending_holster: StringName = &""
 var _convoy: Array[ColorRect] = []
 
 
@@ -169,6 +179,7 @@ func _ready() -> void:
 func _start() -> void:
 	await _pause()
 	battle.start()
+	battle.firearms.forced_morale = forced_morale as Firearms.Morale
 
 
 func _physics_process(_delta: float) -> void:
@@ -178,7 +189,7 @@ func _physics_process(_delta: float) -> void:
 		Mode.ENDED:
 			if pick:
 				confirm()
-		Mode.COMMAND, Mode.SKILL, Mode.TARGET, Mode.ITEM, Mode.SIGNATURE, Mode.PICK:
+		Mode.COMMAND, Mode.SKILL, Mode.TARGET, Mode.ITEM, Mode.SIGNATURE, Mode.PICK, Mode.HOLSTER:
 			if Input.is_action_just_pressed(&"move_down"):
 				_select(wrapi(_selected + 1, 0, _options.size()))
 			elif Input.is_action_just_pressed(&"move_up"):
@@ -287,6 +298,18 @@ func _pick(index: int) -> void:
 						_choose_target(&"ultimate", battle.get_ultimate_targets())
 				6:
 					battle.escape()
+				7:
+					_show_holster()
+		Mode.HOLSTER:
+			if index >= _holster.size():
+				return
+			var option: KitOption = _holster[index]
+			var id_: StringName = option.ability.effect
+			if option.target >= 0:
+				_pending_holster = id_
+				_choose_target(&"holster", battle.get_holster_targets(id_))
+			else:
+				battle.use_holster(id_)
 		Mode.SKILL:
 			if index >= _skills.size():
 				return
@@ -345,6 +368,8 @@ func _why_disabled(index: int) -> String:
 		return battle.why_not(_skills[index])
 	if mode == Mode.SIGNATURE and index < _signature.size():
 		return _signature[index].why
+	if mode == Mode.HOLSTER and index < _holster.size():
+		return _holster[index].why
 	if mode != Mode.COMMAND:
 		return "Not now."
 	match index:
@@ -354,6 +379,8 @@ func _why_disabled(index: int) -> String:
 			return battle.why_no_ultimate()
 		6:
 			return "Can't escape this fight."
+		7:
+			return "Nothing in the holster."
 	return "Not now."
 
 
@@ -384,6 +411,8 @@ func _act(target: Combatant, command: StringName = &"") -> void:
 			battle.use_signature(_pending_signature, target)
 		&"ultimate":
 			battle.use_ultimate(target)
+		&"holster":
+			battle.use_holster(_pending_holster, target)
 		&"item":
 			if battle.use_item(_pending_item, target) == null:
 				_show_message("Not needed right now.")
@@ -400,6 +429,8 @@ func _back() -> void:
 		_show_signature(_pending_signature)
 	elif mode == Mode.TARGET and _pending == &"item":
 		_show_items()
+	elif mode == Mode.TARGET and _pending == &"holster":
+		_show_holster()
 	else:
 		_show_commands()
 
@@ -411,7 +442,8 @@ func _show_commands() -> void:
 	if battle.get_ultimate_name() != "":
 		names[5] = battle.get_ultimate_name()
 	var enabled: Array[bool] = [true, not _actor().get_skills().is_empty(), true, true,
-			not battle.get_signature_options().is_empty(), battle.why_no_ultimate() == "", battle.can_escape]
+			not battle.get_signature_options().is_empty(), battle.why_no_ultimate() == "", battle.can_escape,
+			not battle.get_holster_options().is_empty()]
 	_show_menu(Mode.COMMAND, _actor().get_display_name(), names, enabled)
 
 
@@ -436,6 +468,17 @@ func _show_signature(keep: int = 0) -> void:
 	_show_menu(Mode.SIGNATURE, battle.get_signature_name(), names, enabled)
 	if keep > 0 and keep < names.size():
 		_select(keep)
+
+
+## The Holster slot: draw, fire, reload, holster, Taser moves.
+func _show_holster() -> void:
+	_holster = battle.get_holster_options()
+	var names := PackedStringArray()
+	var enabled: Array[bool] = []
+	for option: KitOption in _holster:
+		names.append(option.label)
+		enabled.append(option.enabled)
+	_show_menu(Mode.HOLSTER, "Holster", names, enabled)
 
 
 ## Which of [param target]'s buffs Hostile Takeover takes.
@@ -582,6 +625,15 @@ func _preview() -> void:
 					order = battle.preview_turn_order(option.ability.get_recovery(), option.ability,
 							targets[0] if option.ability.is_single_target() and not targets.is_empty() else null)
 				_show_message(option.detail + ("" if option.enabled else " " + option.why))
+		Mode.HOLSTER:
+			if _selected < _holster.size():
+				var option: KitOption = _holster[_selected]
+				order = battle.preview_turn_order(TurnTimeline.STANDARD)
+				var text: String = "%s: %s" % [option.label, option.detail]
+				if option.ability.effect == &"fire":
+					var foes: Array[Combatant] = battle.get_holster_targets(&"fire")
+					text = battle.firearms.fire_warning(_actor(), foes[0] if not foes.is_empty() else null)
+				_show_message(text + ("" if option.enabled else " " + option.why))
 		Mode.PICK:
 			if _selected < _pick_lines.size():
 				_show_message(_pick_lines[_selected])
@@ -596,6 +648,8 @@ func _preview() -> void:
 					order = battle.preview_turn_order(call.get_recovery(), call, target)
 				elif _pending == &"attack":
 					order = battle.preview_turn_order(battle.attack_recovery(), null, null)
+				elif _pending == &"holster":
+					order = battle.preview_turn_order(TurnTimeline.STANDARD, null, null)
 				else:
 					order = battle.preview_turn_order(TurnTimeline.STANDARD, null, null)
 					if _pending == &"item" and target.is_out():
@@ -629,6 +683,13 @@ func _inspect(target: Combatant) -> void:
 		parts.append("Staggered")
 	if target.covering != null:
 		parts.append("Covering %s" % target.covering.get_display_name())
+	if target.in_hand == &"handgun":
+		var why: String = battle.firearms.why_cannot_fire(target)
+		parts.append("Gun ready" + (" (can fire next turn)" if why == "" and not target.is_party() else ""))
+	elif target.in_hand == &"taser":
+		parts.append("Taser out")
+	if target.incapacitated_turns > 0:
+		parts.append("Down %d more turn%s" % [target.incapacitated_turns, "" if target.incapacitated_turns == 1 else "s"])
 	if target.dread_turns > 0:
 		parts.append("Dread: %d turn%s" % [target.dread_turns, "" if target.dread_turns == 1 else "s"])
 	if target.tab_target != null:
@@ -881,6 +942,10 @@ static func describe(action: BattleAction) -> String:
 			text = "%s gets everyone out." % who
 		BattleAction.Kind.STUNNED:
 			text = "%s is stunned and loses the turn." % who
+		BattleAction.Kind.FIREARM:
+			if action.firearm == &"fire" or action.ability != null:
+				text = "%s %s. %s" % [who, "fires" if action.firearm == &"fire" else "uses " + action.title,
+						_describe_hits(action)]
 	if action.bonus:
 		text = "Bonus action. " + text
 	if action.tick_damage > 0:
@@ -999,6 +1064,10 @@ func _refresh() -> void:
 			tags.append("Grd")
 		if member.tab_target != null:
 			tags.append("Tab")
+		if member.in_hand == &"handgun":
+			tags.append("GUN %d" % member.get_rounds())
+		elif member.in_hand == &"taser":
+			tags.append("TSR %d" % member.state.taser_cartridges)
 		if member.kit != null:
 			tags.insert(0, member.kit.meter_text())
 		var protector: Combatant = battle.get_watch_protector(member)
@@ -1021,7 +1090,22 @@ func _refresh() -> void:
 			_rest(member)
 	for enemy: Combatant in battle.enemies:
 		_enemy_bars[enemy].value = enemy.state.health
+		if _enemy_names.has(enemy):
+			var label: Label = _enemy_names[enemy]
+			var base: String = _initials(enemy) if battle.enemies.size() > 1 else enemy.get_display_name()
+			label.text = base + ("  GUN" if enemy.in_hand == &"handgun" else "")
 		_sprites[enemy].modulate.a = 0.35 if enemy.is_out() else 1.0
+	if _escalation_label != null and battle.firearms != null:
+		var line: String = battle.firearms.describe()
+		var names := PackedStringArray()
+		for e: Combatant in battle.firearms.ready_shooters():
+			if battle.firearms.why_cannot_fire(e) == "":
+				names.append(e.get_display_name())
+		if not names.is_empty():
+			line += "  ·  Can fire: %s" % ", ".join(names)
+		_escalation_label.text = line
+		_escalation_label.add_theme_color_override(&"font_color", [Color(0.7, 0.75, 0.8), Color(1, 0.8, 0.3),
+				Color(1, 0.35, 0.3)][battle.firearms.state])
 
 
 ## Redraws the strip: party portraits, enemy initials, the one acting now
@@ -1112,6 +1196,7 @@ func _build() -> void:
 		name_label.text = _initials(enemy) if count > 1 else enemy.get_display_name()
 		name_label.position = at + Vector2(-58 if count > 1 else -40, -34 if count > 1 else 4)
 		add_child(name_label)
+		_enemy_names[enemy] = name_label
 		var bar := _bar(HEALTH_COLOR, Vector2(30, 3))
 		bar.max_value = enemy.state.get_max_health()
 		bar.position = at + Vector2(-58, -20) if count > 1 else at + Vector2(-20, 20)
@@ -1214,6 +1299,10 @@ func _build() -> void:
 
 ## Temporary presentation pieces, hidden until an action uses them.
 func _build_effects() -> void:
+	_escalation_label = _label(Color(0.7, 0.75, 0.8))
+	_escalation_label.add_theme_font_size_override(&"font_size", SMALL_FONT)
+	_escalation_label.position = Vector2(8, 246)
+	add_child(_escalation_label)
 	_backdrop_label = _label(Color(1, 1, 1, 0.85))
 	_backdrop_label.add_theme_font_size_override(&"font_size", 28)
 	_backdrop_label.position = Vector2(0, 96)

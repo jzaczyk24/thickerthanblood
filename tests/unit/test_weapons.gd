@@ -233,7 +233,8 @@ func test_acquisition_flags_from_any_source() -> void:
 	GameState.finish_encounter(true)
 	assert_true(GameState.is_flag_set(&"acquired_the_kid"), "an encounter reward records the find")
 	assert_true(GameState.inventory.has(_item("the_kid")))
-	assert_eq(DevUnlocks.grant_all_grails(), 9, "the other six grails and three personal weapons")
+	assert_eq(DevUnlocks.grant_all_grails(), 10,
+			"the other six grails, three personal weapons and The Gentleman's .45")
 
 
 # ---- grail skills ------------------------------------------------------------

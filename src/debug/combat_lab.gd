@@ -28,7 +28,8 @@ const ENEMIES: Array[String] = [
 	"res://data/enemies/placeholder_enemy.tres", "res://data/enemies/dev/punk.tres",
 	"res://data/enemies/dev/heavy.tres", "res://data/enemies/dev/quick.tres",
 	"res://data/enemies/dev/shot_caller.tres", "res://data/enemies/dev/heckler.tres",
-	"res://data/enemies/dev/boss.tres",
+	"res://data/enemies/dev/boss.tres", "res://data/enemies/dev/armed_punk.tres",
+	"res://data/enemies/dev/armed_thug.tres",
 ]
 const WATCH: String = "res://data/equipment/heirlooms/ettores_watch.tres"
 const WATCH_WEARERS: Array[String] = ["nobody", "Sergio", "Alex"]
@@ -38,15 +39,17 @@ const SNEAKERS: String = "res://data/equipment/dev/premium_sneakers.tres"
 const BAG: Dictionary[String, int] = {
 	"res://data/items/pizza_slice.tres": 3, "res://data/items/spark_cola.tres": 3,
 	"res://data/items/turbolixr.tres": 1, "res://data/items/dev_revive.tres": 3,
+	"res://data/items/handgun_rounds.tres": 12, "res://data/items/taser_cartridge.tres": 4,
 }
 const MAX_EACH: int = 3
 const MAX_ENEMIES: int = 7
+const MORALE_NAMES: Array[String] = ["random coin", "Panic", "Resolve"]
 ## Rows shown at once; the list scrolls with the cursor.
 const VISIBLE_ROWS: int = 21
 const RELATIONSHIP_STEPS: Array[int] = [100, 125, 150]
 
 var party_on: Array[bool] = [true, true, false, false]
-var enemy_counts: Array[int] = [0, 1, 0, 0, 0, 0, 0]
+var enemy_counts: Array[int] = [0, 1, 0, 0, 0, 0, 0, 0, 0]
 var allow_escape: bool = true
 ## Each fight uses this seed, then it goes up by one.
 var fight_seed: int = 2002
@@ -75,6 +78,11 @@ var loadout_pick: Array[int] = [0, 0, 0, 0]
 var piece_pick: Array[int] = [0, 0, 0, 0]
 ## Melee weapon per party slot (0: empty slot, then [method get_weapon_options]).
 var weapon_pick: Array[int] = [0, 0, 0, 0]
+## Holster per party slot (0: empty, then [method get_holster_options]).
+## Lab fights start with a full gun and Taser.
+var holster_pick: Array[int] = [0, 0, 0, 0]
+## The first draw's coin: 0 random, 1 Panic, 2 Resolve.
+var morale_pick: int = 0
 ## Who wears Ettore's Watch: 0 nobody, 1 Sergio, 2 Alex.
 var watch_on: int = 0
 ## The last fight's party (shared bag and equipment), for tests.
@@ -163,7 +171,7 @@ func activate(index: int) -> void:
 func start_fight() -> CombatScene:
 	var foes: Array[CharacterData] = []
 	for i: int in ENEMIES.size():
-		for n: int in enemy_counts[i]:
+		for n: int in (enemy_counts[i] if i < enemy_counts.size() else 0):
 			foes.append(_enemy_data[i])
 	if foes.is_empty():
 		_note.text = "Add at least one enemy."
@@ -177,6 +185,7 @@ func start_fight() -> CombatScene:
 		if party_on[i]:
 			var state := CharacterState.new(_for_fight(_party_data[i]))
 			if i == 0:
+				state.taser_trained = GameState.player.taser_trained
 				# The saved game's weapon progress (developer unlocks).
 				state.masteries = GameState.player.masteries.duplicate()
 				state.fathers_hands = GameState.player.fathers_hands
@@ -188,9 +197,12 @@ func start_fight() -> CombatScene:
 		if not group.owns(load(WATCH)):
 			group.acquire(load(WATCH))
 		group.equip(wearer, load(WATCH), EquipmentData.Slot.ACCESSORY_1)
+	var rules: FirearmRules = FirearmRules.get_rules()
 	for state: CharacterState in members:
 		state.heal(state.get_max_health())
 		state.restore_stamina(state.get_max_stamina())
+		state.loaded_rounds = rules.capacity
+		state.taser_cartridges = rules.taser_capacity
 	last_party = group
 	var rng := RandomNumberGenerator.new()
 	rng.seed = fight_seed
@@ -200,6 +212,7 @@ func start_fight() -> CombatScene:
 	allies.assign(members.slice(1))
 	combat.setup_party(allies, allow_escape, terms_possible)
 	combat.finished.connect(_on_finished)
+	combat.forced_morale = morale_pick
 	visible = false
 	get_parent().add_child(combat)
 	return combat
@@ -223,6 +236,12 @@ func _dress(group: Party, state: CharacterState, i: int) -> void:
 	var loadouts: Array[LoadoutData] = get_loadout_options(i)
 	if loadout_pick[i] > 0 and loadout_pick[i] <= loadouts.size():
 		group.apply_loadout(state, loadouts[loadout_pick[i] - 1])
+	var holsters: Array[EquipmentData] = get_holster_options(i)
+	if holster_pick[i] > 0 and holster_pick[i] <= holsters.size():
+		var piece: EquipmentData = holsters[holster_pick[i] - 1]
+		if not group.owns(piece) or (not piece.unique and not group.inventory.has(piece)):
+			group.acquire(piece)
+		group.equip(state, piece, EquipmentData.Slot.HOLSTER)
 	var weapons: Array[EquipmentData] = get_weapon_options(i)
 	if weapon_pick[i] > 0 and weapon_pick[i] <= weapons.size():
 		var weapon: EquipmentData = weapons[weapon_pick[i] - 1]
@@ -254,6 +273,14 @@ func get_weapon_options(i: int) -> Array[EquipmentData]:
 	return EquipmentCatalog.get_all().filter(func(item: EquipmentData) -> bool:
 		return item.kind == EquipmentData.Kind.WEAPON and not item.tags.has(&"mastery") \
 				and probe.why_cannot_wear(item) == "")
+
+
+## Handguns or the Taser party slot [param i] can holster.
+func get_holster_options(i: int) -> Array[EquipmentData]:
+	var probe := CharacterState.new(_party_data[i])
+	probe.taser_trained = i == 0 and GameState.player.taser_trained
+	return EquipmentCatalog.get_all().filter(func(item: EquipmentData) -> bool:
+		return item.kind == EquipmentData.Kind.HOLSTER and probe.why_cannot_wear(item) == "")
 
 
 ## Every piece party slot [param i] could wear, except Ettore's Watch (its
@@ -345,6 +372,12 @@ func _step(index: int, step: int) -> void:
 			piece_pick[i] = wrapi(piece_pick[i] + step, 0, get_piece_options(i).size() + 1)
 		"watch":
 			watch_on = wrapi(watch_on + step, 0, WATCH_WEARERS.size())
+		"holster":
+			holster_pick[i] = wrapi(holster_pick[i] + step, 0, get_holster_options(i).size() + 1)
+		"morale":
+			morale_pick = wrapi(morale_pick + step, 0, MORALE_NAMES.size())
+		"taser":
+			DevUnlocks.set_taser_trained(not GameState.player.taser_trained)
 		"weapon":
 			weapon_pick[i] = wrapi(weapon_pick[i] + step, 0, get_weapon_options(i).size() + 1)
 		"mastery":
@@ -375,6 +408,8 @@ func _change_enemy(i: int, step: int) -> void:
 	var total: int = 0
 	for count: int in enemy_counts:
 		total += count
+	if enemy_counts.size() < ENEMIES.size():
+		enemy_counts.resize(ENEMIES.size())
 	var wanted: int = clampi(enemy_counts[i] + step, 0, MAX_EACH)
 	if wanted > enemy_counts[i] and total >= MAX_ENEMIES:
 		_note.text = "At most %d enemies." % MAX_ENEMIES
@@ -433,6 +468,9 @@ func _redraw() -> void:
 		var empty: String = "His Father’s Hands" if i == 0 and GameState.player.fathers_hands else "bare hands"
 		_add("weapon", i, "  %s weapon: %s" % [who, empty if weapon == null else "%s (%s)" % [weapon.display_name,
 				EquipmentData.family_name(weapon.family)]])
+		var holsters: Array[EquipmentData] = get_holster_options(i)
+		_add("holster", i, "  %s holster: %s" % [who, holsters[holster_pick[i] - 1].display_name
+				if holster_pick[i] > 0 and holster_pick[i] <= holsters.size() else "empty"])
 		_add("piece", i, "  %s extra piece: %s" % [who, "none" if piece == null else "%s (%s) %s" % [
 				piece.display_name, EquipmentData.kind_name(piece.kind), piece.describe_passives()]])
 	_add("watch", 0, "Ettore's Watch on: %s (Accessory 1)" % WATCH_WEARERS[watch_on])
@@ -444,6 +482,8 @@ func _redraw() -> void:
 				GameStateNode.MASTERABLE.size(), ", ".join(families)])
 		_add("hands", 0, "Saved game: His Father's Hands unlocked: %s" % _yes(GameState.player.fathers_hands))
 		_add("grails", 0, "Saved game: give every grail and personal weapon")
+		_add("taser", 0, "Saved game: Sergio knows the Taser: %s" % _yes(GameState.player.taser_trained))
+	_add("morale", 0, "First draw's morale coin: %s" % MORALE_NAMES[morale_pick])
 	_add("full", 0, "Meters start full (ultimates ready): %s" % _yes(meters_full))
 	_add("test_skills", 0, "Shared-rule test skills too: %s" % _yes(test_skills))
 	_add("terms", 0, "Terms possible (The Sit-Down): %s" % _yes(terms_possible))
@@ -452,7 +492,8 @@ func _redraw() -> void:
 		var weak: PackedStringArray = []
 		for tag: StringName in _enemy_data[i].weaknesses:
 			weak.append(String(tag))
-		_add("enemy", i, "%d x %-24s HP %d SPD %d%s%s" % [enemy_counts[i], _enemy_data[i].display_name,
+		var count: int = enemy_counts[i] if i < enemy_counts.size() else 0
+		_add("enemy", i, "%d x %-24s HP %d SPD %d%s%s" % [count, _enemy_data[i].display_name,
 				s.max_health, s.speed, (" weak: " + ",".join(weak)) if not weak.is_empty() else "",
 				" BOSS" if _enemy_data[i].is_boss else ""])
 	_add("escape", 0, "Escape allowed: %s" % _yes(allow_escape))

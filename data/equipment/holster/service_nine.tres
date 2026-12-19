@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_o6jqs"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_k3vdv"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_se0oc"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_n70oi"]
+
+[sub_resource type="Resource" id="Resource_utlj2"]
+script = ExtResource("2_k3vdv")
+
+[resource]
+script = ExtResource("4_n70oi")
+kind = 6
+family = 7
+modifiers = SubResource("Resource_utlj2")
+id = &"service_nine"
+display_name = "Service Nine"
+description = "PLACEHOLDER description."
+price = 25000
+usable_in_combat = false

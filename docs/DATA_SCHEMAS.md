@@ -188,3 +188,15 @@ choices, set, clear, do, jump), each with an optional flag condition.
 - Weapon progress (ADR 0014): `unlocked_his_fathers_hands`, `weapon_mastery_<family>`
   (lower-case enum name, e.g. `weapon_mastery_one_handed_blunt`), `acquired_<item id>` for
   grails and personal weapons, `seen_paid_in_full_tape`.
+
+## Firearms (ADR 0015)
+
+- `FirearmRules` (data/weapons/firearm_rules.tres): accuracy_points, capacity, draw/fire/reload/
+  holster recovery, elite/boss/party shot damage percent, taser_capacity, taser_power, ride_turns,
+  boss_delay, panic_chance, hesitate_chance and the four morale statuses.
+- `CharacterData` firearm group: carries_handgun, handgun_concealed, draw_trigger (losing,
+  hurt_or_outnumbered, protect, vulnerable, decisive, always, never), is_elite, ignores_morale,
+  panic_behavior (hesitate, flee, surrender).
+- Holster pieces: data/equipment/holster/*.tres, family `handgun` or `taser`.
+- Flags: `learned_taser_basics` (anyone may carry the Taser), `completion_<id>` for items tagged
+  `completion`.

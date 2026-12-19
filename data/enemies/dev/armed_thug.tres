@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_ugd7n"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_ox4g1"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_rt55w"]
+
+[sub_resource type="Resource" id="Resource_4rgn2"]
+script = ExtResource("1_ugd7n")
+max_health = 70
+max_stamina = 20
+attack = 8
+defense = 3
+speed = 7
+technique = 10
+luck = 4
+
+[resource]
+script = ExtResource("2_ox4g1")
+id = &"armed_thug"
+display_name = "PLACEHOLDER armed thug"
+base_stats = SubResource("Resource_4rgn2")
+carries_handgun = true
+draw_trigger = &"hurt_or_outnumbered"
+is_elite = true

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_vtexj"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_h0xfy"]
+
+[resource]
+script = ExtResource("1_vtexj")
+id = &"ride_the_lightning"
+display_name = "Ride the Lightning"
+description = "Basic ranged incapacitation for three target turns against ordinary enemies."
+tags = Array[StringName]([&"taser"])
+effect = &"ride_the_lightning"
+power_percent = 0

@@ -17,6 +17,9 @@ enum Kind {
 	LOST_TURN,
 	## A peaceful resolution (The Sit-Down).
 	SURRENDER,
+	## Draw, Fire, Reload, Holster, a Taser move, a panicked enemy's
+	## hesitation or flight ([member firearm] says which; ADR 0015).
+	FIREARM,
 }
 
 var kind: Kind
@@ -40,6 +43,11 @@ var tick_damage: int = 0
 var bonus: bool = false
 ## Name to show for an ultimate or a call.
 var title: String = ""
+## FIREARM actions: &"draw", &"fire", &"reload", &"holster", &"draw_taser",
+## &"reload_taser", a Taser move id, &"hesitate", &"flee", &"surrender".
+var firearm: StringName = &""
+## The first shot's free draws, both sides.
+var free_draws: Array[Combatant] = []
 ## Extra lines for the message box: meter changes, Tina's orders, Heat.
 var notes: PackedStringArray = []
 ## Portrait cut-ins to play, in order: {"speaker": String, "portrait":

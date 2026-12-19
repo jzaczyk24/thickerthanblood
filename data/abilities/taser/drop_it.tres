@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_4k48q"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_10abc"]
+
+[resource]
+script = ExtResource("1_4k48q")
+id = &"drop_it"
+display_name = "Drop It"
+description = "Interrupt a visible weapon preparation or disarm a readied shooter before they fire."
+tags = Array[StringName]([&"taser"])
+effect = &"drop_it"
+power_percent = 0

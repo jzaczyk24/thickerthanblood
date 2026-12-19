@@ -57,6 +57,20 @@ var stolen_from: bool = false
 ## [member tab_target] is a guaranteed critical; [member tab_from] is Dee.
 var tab_target: Combatant = null
 var tab_from: Combatant = null
+## Firearms (ADR 0015): what's in this fighter's hand (&"" holstered,
+## &"handgun", &"taser"), tracked separately for everyone.
+var in_hand: StringName = &""
+## Disarmed of a handgun this fight: it never comes back.
+var gun_lost: bool = false
+## An enemy handgun was readied when the party had made this many
+## decisions; it can fire only after one more ([member Battle.party_decisions]).
+var readied_at: int = -1
+## Enemies' rounds for this fight (the party's live in [member CharacterState.loaded_rounds]).
+var enemy_rounds: int = 0
+## The player has seen this enemy's handgun (drawn once).
+var gun_revealed: bool = false
+## Taser incapacitation: target turns still lost.
+var incapacitated_turns: int = 0
 ## Cuando Lleguemos a Casa: turns left (counting this fighter's own) before
 ## the Dread hit lands; 0 for none.
 var dread_turns: int = 0
@@ -270,6 +284,10 @@ func why_immune(status: StatusData) -> String:
 func add_status(status: StatusData, from: Combatant) -> bool:
 	if why_immune(status) != "":
 		return false
+	# A disarm takes a readied handgun for good (never returned).
+	if status.tags.has(&"disarm") and in_hand == &"handgun":
+		in_hand = &""
+		gun_lost = true
 	if not status.immune_tags.is_empty():
 		statuses = statuses.filter(func(e: StatusEffect) -> bool:
 				return not e.data.tags.any(func(t: StringName) -> bool: return status.immune_tags.has(t)))
@@ -343,6 +361,9 @@ func _drop_spent() -> void:
 ## Knocked out: everything that only lasts while standing goes.
 func clear_for_knockout() -> void:
 	statuses.clear()
+	in_hand = &""
+	readied_at = -1
+	incapacitated_turns = 0
 	guarding = false
 	exposed = false
 	staggered = false
@@ -358,3 +379,33 @@ func clear_for_knockout() -> void:
 	dread_turns = 0
 	dread_by = null
 	guard_cover = false
+
+
+## Carries a handgun that's still holstered and wasn't taken this fight.
+func has_holstered_handgun() -> bool:
+	if gun_lost or in_hand == &"handgun":
+		return false
+	return state.get_handgun() != null if is_party() else state.data.carries_handgun
+
+
+## Has a handgun at all this fight (holstered or drawn, not taken).
+func carries_handgun() -> bool:
+	return not gun_lost and (state.get_handgun() != null if is_party() else state.data.carries_handgun)
+
+
+## Rounds ready to fire.
+func get_rounds() -> int:
+	return state.loaded_rounds if is_party() else enemy_rounds
+
+
+func spend_round() -> void:
+	if is_party():
+		state.loaded_rounds = maxi(state.loaded_rounds - 1, 0)
+	else:
+		enemy_rounds = maxi(enemy_rounds - 1, 0)
+
+
+## Lost turns to an incapacitation (a stun or the Taser).
+func is_incapacitated() -> bool:
+	return incapacitated_turns > 0 or is_stunned()
+

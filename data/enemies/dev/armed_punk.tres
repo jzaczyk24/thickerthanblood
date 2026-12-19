@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_433gr"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_00xp6"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_i74hy"]
+
+[sub_resource type="Resource" id="Resource_pepmq"]
+script = ExtResource("1_433gr")
+max_health = 40
+max_stamina = 20
+attack = 6
+defense = 3
+speed = 9
+technique = 10
+luck = 4
+
+[resource]
+script = ExtResource("2_00xp6")
+id = &"armed_punk"
+display_name = "PLACEHOLDER armed punk"
+base_stats = SubResource("Resource_pepmq")
+carries_handgun = true
+panic_behavior = &"flee"

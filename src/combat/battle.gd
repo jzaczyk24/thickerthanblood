@@ -102,6 +102,8 @@ var victory_notes: PackedStringArray = []
 var _last_by_watch: bool = false
 ## The action being resolved (weapon effects add splash hits and callouts).
 var _acting: BattleAction
+## Handguns, escalation and the Taser (ADR 0015).
+var firearms: Firearms
 
 
 ## [param player_state] leads; [param allies] fill the other party slots, up
@@ -128,6 +130,8 @@ func _init(player_state: CharacterState, enemy_states: Array[CharacterState],
 
 ## Begins the fight. Ends at once if a side is already out.
 func start() -> void:
+	firearms = Firearms.new(self)
+	firearms.start()
 	for fighter: Combatant in get_everyone():
 		if not fighter.is_out():
 			timeline.add(fighter)
@@ -589,6 +593,30 @@ func use_item(item: ItemData, target: Combatant = null) -> BattleAction:
 
 
 ## Leaves the fight, if this encounter allows it.
+## The Holster slot's options for whoever's turn it is (handgun or Taser).
+func get_holster_options() -> Array[KitOption]:
+	if not is_player_turn():
+		return []
+	return firearms.get_options(_current)
+
+
+## Who option [param id_] can aim at.
+func get_holster_targets(id_: StringName) -> Array[Combatant]:
+	if not is_player_turn():
+		return []
+	if id_ == &"fire":
+		return _targets_for(_current, AbilityData.Target.ENEMY)
+	return firearms.taser_targets(id_)
+
+
+## Draw, Fire, Reload, Holster or a Taser move ([param id_]) for the party
+## member whose turn it is. Null if it can't be done now.
+func use_holster(id_: StringName, target: Combatant = null) -> BattleAction:
+	if not is_player_turn():
+		return null
+	return firearms.use(id_, target)
+
+
 func escape() -> BattleAction:
 	if not is_player_turn() or not can_escape:
 		return null
@@ -608,6 +636,9 @@ func run_enemy_turn() -> BattleAction:
 	if is_over() or _current == null or _current.is_party():
 		return null
 	var enemy: Combatant = _current
+	var gun: BattleAction = firearms.enemy_turn(enemy)
+	if gun != null:
+		return gun
 	var chosen: Dictionary = enemy.plan if _plan_still_valid(enemy) else _plan(enemy)
 	enemy.plan = {}
 	var skill: AbilityData = chosen["ability"]
@@ -1089,7 +1120,7 @@ func _after_hit(by: Combatant, on: Combatant, ability: AbilityData, hit: BattleA
 		hit.work_shift += STAGGER_DELAY
 	if ability.effect != &"take_it_outside":
 		for status: StatusData in ability.statuses:
-			if _rng.randi_range(1, 100) <= _status_odds(by, on, ability.status_chance) \
+			if _rng.randi_range(1, 100) <= _status_odds(by, on, ability.status_chance, status) \
 					and on.add_status(status, by):
 				hit.statuses_added.append(status)
 			else:
@@ -1298,8 +1329,16 @@ func _shift(on: Combatant, ability: AbilityData, hit: BattleAction.Hit) -> void:
 
 ## Status and stagger odds: the move's chance plus half the TEC edge over
 ## the target's LCK, plus the user's kit bonus (Operator style).
-func _status_odds(by: Combatant, on: Combatant, chance: int) -> int:
+func _status_odds(by: Combatant, on: Combatant, chance: int, status: StatusData = null) -> int:
 	var bonus: int = by.kit.status_bonus() if by.kit != null else 0
+	# The first draw's morale: Panic makes intimidation land more easily,
+	# Resolve resists it.
+	if status != null and status.tags.has(&"intimidation"):
+		for effect: StatusEffect in on.statuses:
+			if effect.data.tags.has(&"intimidation_vulnerable"):
+				bonus += 20
+			if effect.data.tags.has(&"intimidation_resistant"):
+				bonus -= 25
 	return clampi(chance + bonus + (by.get_stat(&"technique") - on.get_stat(&"luck")) / 2, 0, 100)
 
 
@@ -1316,6 +1355,7 @@ func _finish(action: BattleAction, recovery: float) -> BattleAction:
 	if actor.kit != null:
 		recovery += actor.kit.recovery_extra()
 	_end_turn(actor, recovery, action)
+	firearms.on_action(action)
 	if not actor.is_party():
 		if action.target != null and action.target.is_party():
 			actor.last_target = action.target
@@ -1402,7 +1442,15 @@ func _next_turn() -> void:
 		if _current.gear != null:
 			_current.gear.on_turn_start()
 		var lost: BattleAction
-		if _current.is_stunned():
+		if _current.incapacitated_turns > 0:
+			# The Taser: one lost turn per remaining count, then immunity.
+			var downed: Combatant = _current
+			downed.incapacitated_turns -= 1
+			if downed.incapacitated_turns == 0:
+				downed.statuses = downed.statuses.filter(func(e: StatusEffect) -> bool: return not e.data.stun)
+				downed.stun_immune = true
+			lost = BattleAction.new(BattleAction.Kind.STUNNED, downed, downed)
+		elif _current.is_stunned():
 			# A stun loses one action, then one action of immunity.
 			var stunned: Combatant = _current
 			stunned.statuses = stunned.statuses.filter(func(e: StatusEffect) -> bool: return not e.data.stun)

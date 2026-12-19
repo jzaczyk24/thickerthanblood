@@ -30,6 +30,24 @@ extends Resource
 ## Families this character favors, for menus. No rule reads it.
 @export var favored_families: Array[EquipmentData.Family] = []
 
+@export_group("Firearms")
+## Carries a handgun (enemies; the party uses the Holster slot).
+@export var carries_handgun: bool = false
+## The handgun is hidden until drawn: the player doesn't know who carries.
+@export var handgun_concealed: bool = true
+## What prompts a draw (docs/COMBAT_DESIGN.md, "Who draws first"):
+## &"losing" (street punk), &"hurt_or_outnumbered" (experienced thug),
+## &"protect" (enforcer), &"vulnerable" (professional hitman), &"decisive"
+## (Volkov), &"always", &"never".
+@export var draw_trigger: StringName = &"losing"
+## A shot seriously hurts instead of taking them out.
+@export var is_elite: bool = false
+## Morale effects never apply (Volkov). A draw against them still spends
+## the encounter's roll.
+@export var ignores_morale: bool = false
+## How Panic shows: &"hesitate", &"flee" or &"surrender" (they leave the fight).
+@export var panic_behavior: StringName = &"hesitate"
+
 @export_group("Look")
 ## Small portrait for the turn order and party panel (64x64 set). Enemies
 ## without one show their initial.

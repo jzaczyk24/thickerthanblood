@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_vbfyv"]
+
+[resource]
+script = ExtResource("1_vbfyv")
+id = &"gun_panic"
+display_name = "Panicked"
+description = "PLACEHOLDER: morale broken by the first draw."
+duration = 9
+strength_percent = -15
+speed_percent = -10
+tags = Array[StringName]([&"panic", &"intimidation"])

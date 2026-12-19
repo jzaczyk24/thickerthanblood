@@ -188,7 +188,7 @@ func _inflict(on: Combatant, id_: String, chance: int, hit: BattleAction.Hit) ->
 	var status: StatusData = load(path)
 	if hit.statuses_added.has(status):
 		return
-	if chance < 100 and not battle.roll(battle._status_odds(owner, on, chance)):
+	if chance < 100 and not battle.roll(battle._status_odds(owner, on, chance, status)):
 		return
 	if on.add_status(status, owner):
 		hit.statuses_added.append(status)

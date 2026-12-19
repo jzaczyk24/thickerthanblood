@@ -50,6 +50,17 @@ static func set_fathers_hands(on: bool) -> bool:
 	return true
 
 
+## Sergio's basic Taser use (Tina's relationship arc).
+static func set_taser_trained(on: bool) -> bool:
+	if not allowed():
+		return false
+	if on:
+		GameState.set_flag(GameStateNode.TASER_FLAG)
+	else:
+		GameState.clear_flag(GameStateNode.TASER_FLAG)
+	return true
+
+
 ## Puts the piece with [param id_] in the party's bag (once for a unique
 ## piece). Returns false if refused, unknown or already owned.
 static func grant(id_: StringName) -> bool:

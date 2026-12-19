@@ -25,6 +25,14 @@ const FATHERS_HANDS_BYPASS_CAP: int = 30
 var masteries: Array[EquipmentData.Family] = []
 ## His Father's Hands is unlocked: an empty weapon slot is that mastery.
 var fathers_hands: bool = false
+## Firearms (ADR 0015): rounds in this character's handgun and cartridges in
+## their Taser. Persistent between encounters; refilled only by reloading
+## from the party's ammunition.
+var loaded_rounds: int = 0
+var taser_cartridges: int = 0
+## Learned basic Taser use (Sergio, through Tina's relationship arc; flag
+## learned_taser_basics). Tina always can.
+var taser_trained: bool = false
 
 ## The mastery an empty weapon slot becomes once unlocked. Never carried.
 const FATHERS_HANDS_PATH: String = "res://data/equipment/weapons/personal/his_fathers_hands.tres"
@@ -273,7 +281,26 @@ func why_cannot_wear(item: EquipmentData, slot: int = -1) -> String:
 		return "Only %s can wear %s." % [_names(item.allowed_characters), item.display_name]
 	if item.family != EquipmentData.Family.NONE and data.refused_families.has(item.family):
 		return "%s won't use %s." % [data.display_name, EquipmentData.family_name(item.family).to_lower()]
+	if item.family == EquipmentData.Family.TASER and not knows_taser():
+		return "%s hasn't learned the Taser." % data.display_name
 	return ""
+
+
+## Tina carries one; Sergio can learn basic use.
+func knows_taser() -> bool:
+	return data.id == &"tina" or taser_trained
+
+
+## The handgun in the Holster slot, or null.
+func get_handgun() -> EquipmentData:
+	var piece: EquipmentData = get_equipped(EquipmentData.Slot.HOLSTER)
+	return piece if piece != null and piece.family == EquipmentData.Family.HANDGUN else null
+
+
+## The Taser in the Holster slot, or null.
+func get_taser() -> EquipmentData:
+	var piece: EquipmentData = get_equipped(EquipmentData.Slot.HOLSTER)
+	return piece if piece != null and piece.family == EquipmentData.Family.TASER else null
 
 
 static func _names(ids: Array[StringName]) -> String:
