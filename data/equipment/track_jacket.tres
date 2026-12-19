@@ -1,16 +1,17 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_dnnmb"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_kuttm"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_njxil"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_kuttm"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_njxil"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_uw8e3"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_70xb5"]
 
-[sub_resource type="Resource" id="Resource_uw8e3"]
-script = ExtResource("1_dnnmb")
+[sub_resource type="Resource" id="Resource_o3cdk"]
+script = ExtResource("2_njxil")
 defense = 2
 
 [resource]
-script = ExtResource("3_njxil")
-modifiers = SubResource("Resource_uw8e3")
+script = ExtResource("4_70xb5")
+modifiers = SubResource("Resource_o3cdk")
 id = &"track_jacket"
 display_name = "Track jacket"
 description = "PLACEHOLDER description."

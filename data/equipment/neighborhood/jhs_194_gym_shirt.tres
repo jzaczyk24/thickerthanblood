@@ -1,25 +1,26 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_hx0b2"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_6tisf"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_pigyc"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_6tisf"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_pigyc"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_i0ags"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_pv4bj"]
 
-[sub_resource type="Resource" id="Resource_i0ags"]
-script = ExtResource("1_hx0b2")
+[sub_resource type="Resource" id="Resource_67fs2"]
+script = ExtResource("2_pigyc")
 defense = 5
 speed = 5
 
-[sub_resource type="Resource" id="Resource_pv4bj"]
-script = ExtResource("2_6tisf")
+[sub_resource type="Resource" id="Resource_yqg2x"]
+script = ExtResource("3_i0ags")
 effect = &"immune"
 display_name = "JHS 194 Gym Shirt"
 description = "Resistance to intimidation."
 tags = Array[StringName]([&"intimidation"])
 
 [resource]
-script = ExtResource("3_pigyc")
-modifiers = SubResource("Resource_i0ags")
-passives = Array[ExtResource("2_6tisf")]([SubResource("Resource_pv4bj")])
+script = ExtResource("4_pv4bj")
+modifiers = SubResource("Resource_67fs2")
+passives = Array[ExtResource("3_i0ags")]([SubResource("Resource_yqg2x")])
 id = &"jhs_194_gym_shirt"
 display_name = "JHS 194 Gym Shirt"
 description = "The lettering is peeling. Your last name is still on the tag in permanent marker."

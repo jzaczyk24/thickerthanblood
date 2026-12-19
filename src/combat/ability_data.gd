@@ -125,3 +125,8 @@ static func weight_recovery(which: Weight) -> float:
 
 static func weight_name(which: Weight) -> String:
 	return ["Quick", "Standard", "Heavy"][which]
+
+
+## Cuando Lleguemos a Casa (effect dread): power of the hit that lands at the
+## end of each target's third turn.
+@export var dread_power_percent: int = 0

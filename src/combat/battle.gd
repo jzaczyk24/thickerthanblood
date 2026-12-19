@@ -49,6 +49,16 @@ const WEAKNESS_PERCENT: int = 125
 const MIN_HIT_AFTER_EVASION: int = 25
 ## What a basic attack counts as against weaknesses.
 const BASIC_TAGS: Array[StringName] = [&"strike"]
+## Weapon family -> the move tag its basic attack adds (weaknesses).
+const WEAPON_TAGS: Dictionary = {
+	EquipmentData.Family.ONE_HANDED_BLUNT: &"blunt", EquipmentData.Family.TWO_HANDED_BLUNT: &"blunt",
+	EquipmentData.Family.BLADE: &"blade", EquipmentData.Family.DEFENSIVE: &"blunt",
+	EquipmentData.Family.IMPROVISED: &"blunt",
+}
+## Advances from weapons and personal pieces: the shared 35 work.
+## Alex's DiStefano Construction call (The Shop Steward marks its target).
+const SITE_CLEARANCE: StringName = &"call_site_clearance"
+const ADVANCE_WORK: float = 35.0
 
 ## Active party, in slot order. party[0] leads (Sergio).
 var party: Array[Combatant] = []
@@ -83,10 +93,15 @@ var _countering: bool = false
 ## Ettore's Watch: protected ally -> the wearer who'll take the next
 ## interceptable single-target attack on them. One pending mark per ally.
 var _watch: Dictionary[Combatant, Combatant] = {}
+## Cuando Lleguemos a Casa: the hit lands at the end of the target's third
+## turn from now.
+const DREAD_TURNS: int = 3
 ## Shown with the result (Forty Seconds of Anti-Skip's LOW BATTERY).
 var victory_notes: PackedStringArray = []
 ## The last [method _intercept] was the watch.
 var _last_by_watch: bool = false
+## The action being resolved (weapon effects add splash hits and callouts).
+var _acting: BattleAction
 
 
 ## [param player_state] leads; [param allies] fill the other party slots, up
@@ -142,6 +157,42 @@ func get_kits() -> Array[CombatKit]:
 		if fighter.kit != null:
 			kits.append(fighter.kit)
 	return kits
+
+
+## Names of the current actor's gear and proficiency passives that apply to
+## [param ability] (null: the basic attack), for the command preview.
+func passives_for(ability: AbilityData) -> PackedStringArray:
+	var out := PackedStringArray()
+	if _current == null or _current.is_equipment_disabled():
+		return out
+	var basic: bool = ability == null
+	var damaging: bool = basic or ability.power_percent > 0
+	for passive: PassiveData in _current.state.get_passives():
+		if not passive.dormant_reason.is_empty() or out.has(passive.display_name):
+			continue
+		var applies: bool = false
+		match passive.effect:
+			&"unarmed_damage":
+				applies = damaging and _current.is_unarmed() and (basic or ability.tags.has(&"strike") or ability.tags.has(&"kick"))
+			&"call_power":
+				applies = not basic and ability.tags.has(&"call")
+			&"combo_damage":
+				applies = damaging and (basic and _current.kit != null and _current.kit.basic_attack_hits() > 1 or not basic and ability.hits > 1)
+			&"area_damage":
+				applies = not basic and damaging and not ability.is_single_target()
+			&"single_damage", &"vs_light_armor", &"vs_protected", &"vs_bleeding", &"vs_incapacitated", \
+					&"low_ally_hunter", &"never_miss", &"crit_points", &"crit_damage", &"bypass", \
+					&"streak_damage", &"str_streak", &"inflict", &"disarm", &"guard_damage", &"stagger_points", \
+					&"sp_on_contact", &"crit_ignores_guard", &"splash_on_break", &"crit_bleed_evasion", \
+					&"advance_vs_bleeding", &"threat_on_hit", &"accuracy":
+				applies = damaging and (passive.effect != &"single_damage" or basic or ability.is_single_target())
+			&"recovery_flex":
+				applies = not basic and ability.get_recovery() > TurnTimeline.STANDARD
+			&"bonus_action":
+				applies = true
+		if applies:
+			out.append(passive.display_name)
+	return out
 
 
 # ---- Ettore's Watch -------------------------------------------------------
@@ -309,6 +360,9 @@ func get_targets(ability: AbilityData) -> Array[Combatant]:
 	var targets: Array[Combatant] = _targets_for(_current, ability.target)
 	if ability.effect == &"hostile_takeover":
 		targets = targets.filter(func(c: Combatant) -> bool: return not c.get_buffs().is_empty())
+	elif ability.effect == &"put_on_my_tab":
+		# No stacking: one tab per recipient.
+		targets = targets.filter(func(c: Combatant) -> bool: return c.tab_target == null)
 	return targets
 
 
@@ -466,14 +520,33 @@ static func _is_single(kind: int) -> bool:
 
 
 ## Guard: halve incoming damage until this fighter's next turn, 10 SP back.
-func guard() -> BattleAction:
+## With The Walking Stick or Night Shift, [param cover] (another standing
+## ally) also gets the guard's protection: the guard takes their next
+## interceptable hit before the guard's next normal turn. Alex also names a
+## cooling contact ([param contact], index into the phonebook) to tick down
+## if he takes the hit.
+func guard(cover: Combatant = null, contact: int = -1) -> BattleAction:
 	if not is_player_turn():
 		return null
 	var actor: Combatant = _current
 	actor.guarding = true
 	var action := BattleAction.new(BattleAction.Kind.GUARD, actor, actor)
+	if cover != null and get_guard_cover_targets().has(cover):
+		actor.covering = cover
+		actor.guard_cover = true
+		actor.guard_contact = contact
+		action.target = cover
+		action.notes.append("%s guards %s." % [actor.get_display_name(), cover.get_display_name()])
 	action.actor_stamina = actor.state.restore_stamina(GUARD_SP)
 	return _finish(action, TurnTimeline.STANDARD)
+
+
+## Who the current actor's Guard can cover (another standing ally), or
+## nobody without a guard-cover weapon.
+func get_guard_cover_targets() -> Array[Combatant]:
+	if not is_player_turn() or _current.passive(&"guard_cover") == null:
+		return []
+	return _targets_for(_current, AbilityData.Target.OTHER_ALLY)
 
 
 ## Eats, drinks or uses [param item] on [param target] (default: whoever's
@@ -664,9 +737,10 @@ static func hit_chance(by: Combatant, on: Combatant) -> int:
 ## evasion points (Boxer style, Dee at Heat 4).
 static func hit_odds(by: Combatant, on: Combatant) -> int:
 	var evasion: int = on.get_points(&"evasion")
+	var base: int = mini(hit_chance(by, on) + by.get_points(&"accuracy"), MAX_HIT_CHANCE)
 	if evasion <= 0:
-		return hit_chance(by, on)
-	return maxi(hit_chance(by, on) - evasion, MIN_HIT_AFTER_EVASION)
+		return base
+	return maxi(base - evasion, MIN_HIT_AFTER_EVASION)
 
 
 ## Chance, 0-100, of a critical from [param by] with [param ability]:
@@ -694,21 +768,38 @@ func _run_attack(by: Combatant, target: Combatant) -> BattleAction:
 		if basic != null and not reached.is_out():
 			_after_hit(by, reached, basic, hit)
 	_maybe_counter(action, by, reached, basic, hit)
-	return _finish(action, TurnTimeline.STANDARD)
+	return _finish(action, attack_recovery(by))
 
 
 ## A kit's version of the basic attack (Dee's extra hit at Heat 3, style
 ## stagger), or null for the plain one.
 func _basic_attack(by: Combatant) -> AbilityData:
-	if by.kit == null:
+	if by.kit == null and not by.is_party():
 		return null
 	var basic := AbilityData.new()
 	basic.id = &"attack"
 	basic.display_name = "Attack"
-	basic.power_percent = 100 + by.kit.basic_attack_bonus()
-	basic.hits = by.kit.basic_attack_hits()
+	# The weapon in use sets the basic attack (docs/COMBAT_DESIGN.md, "Melee
+	# weapons"): bare hands are the UNARMED family.
+	var power: int = by.state.get_basic_power() if by.is_party() and not by.is_equipment_disabled() else 100
+	basic.power_percent = power + (by.kit.basic_attack_bonus() if by.kit != null else 0)
+	basic.hits = by.kit.basic_attack_hits() if by.kit != null else 1
+	if by.is_party() and not by.is_equipment_disabled():
+		basic.stagger_chance = by.state.get_basic_stagger()
 	basic.tags.assign(BASIC_TAGS)
+	var family_tag: StringName = WEAPON_TAGS.get(by.state.get_weapon_family() if by.is_party() else EquipmentData.Family.UNARMED, &"")
+	if family_tag != &"" and not basic.tags.has(family_tag):
+		basic.tags.append(family_tag)
 	return basic
+
+
+## Recovery of [param by]'s basic attack: the weapon's speed (quick bare
+## hands, standard nightstick, heavy sledgehammer). Enemies use standard.
+func attack_recovery(by: Combatant = null) -> float:
+	var who: Combatant = by if by != null else _current
+	if who == null or not who.is_party() or who.is_equipment_disabled():
+		return TurnTimeline.STANDARD
+	return who.state.get_basic_recovery()
 
 
 ## Runs [param ability]. [param opts]: "pick" (Hostile Takeover's buff),
@@ -734,6 +825,8 @@ func _run_skill(by: Combatant, ability: AbilityData, target: Combatant, opts: Di
 		aimed.append(by)
 	else:
 		aimed = _targets_for(by, used.target)
+	if action.kind == BattleAction.Kind.CALL and used.id == SITE_CLEARANCE:
+		_site_clearance(action, aimed)
 	for on: Combatant in aimed:
 		if on == null:
 			continue
@@ -757,13 +850,48 @@ func _run_skill(by: Combatant, ability: AbilityData, target: Combatant, opts: Di
 			if not hit.missed and not reached.is_out():
 				_after_hit(by, reached, used, hit)
 				_effect_on_foe(action, by, reached, used, hit, opts)
+			if used.effect == &"dread" and not reached.is_out():
+				_apply_dread(by, reached, used, hit)
 			if single and used.power_percent > 0:
 				_maybe_counter(action, by, reached, used, hit)
+		elif used.effect == &"put_on_my_tab":
+			_put_on_my_tab(action, by, on, opts.get("pick", 0))
 		else:
 			_support(action, by, on, used)
 	if used.effect == &"double_or_nothing":
 		_double_or_nothing(action, by)
-	return _finish(action, ability.get_recovery())
+	if used.effect == &"bah_gawd" and action.hits.any(func(h: BattleAction.Hit) -> bool: return not h.missed):
+		action.callouts.append("CRASH!")
+	var recovery: float = ability.get_recovery()
+	# One-handed blunt proficiency: flexible recovery.
+	if recovery > TurnTimeline.STANDARD and by.passive(&"recovery_flex") != null:
+		recovery = TurnTimeline.STANDARD
+	return _finish(action, recovery)
+
+
+## The Shop Steward: during Site Clearance the wearer taps the handle twice
+## and the crew hits the marked target's guard first (a guarding foe if
+## there is one, else the first). Moves the mark to the front.
+func _site_clearance(action: BattleAction, aimed: Array[Combatant]) -> void:
+	var wearer: Combatant = null
+	for member: Combatant in get_living_party():
+		if member.passive(&"site_clearance_marks") != null:
+			wearer = member
+			break
+	if wearer == null or aimed.is_empty():
+		return
+	var mark: Combatant = aimed[0]
+	for foe: Combatant in aimed:
+		if foe.guarding:
+			mark = foe
+			break
+	aimed.erase(mark)
+	aimed.push_front(mark)
+	action.notes.append("%s taps the handle twice." % wearer.get_display_name())
+	if mark.guarding:
+		mark.guarding = false
+		mark.exposed = true
+		action.notes.append("%s's guard is broken." % mark.get_display_name())
 
 
 func _first_target(by: Combatant, ability: AbilityData) -> Combatant:
@@ -799,6 +927,7 @@ func _intercept(target: Combatant, attack: bool = true) -> Combatant:
 ## "power" (override).
 func _strike(action: BattleAction, by: Combatant, on: Combatant, ability: AbilityData,
 		opts: Dictionary = {}) -> BattleAction.Hit:
+	_acting = action
 	var hit := BattleAction.Hit.new(on)
 	if opts.get("counter", false):
 		hit.by = by
@@ -810,7 +939,8 @@ func _strike(action: BattleAction, by: Combatant, on: Combatant, ability: Abilit
 			hit.missed = true
 			hit.auto_dodged = true
 			return action.add_hit(hit)
-	var never: bool = opts.get("never_miss", false) or (ability != null and ability.never_misses)
+	var never: bool = opts.get("never_miss", false) or (ability != null and ability.never_misses) \
+			or (by.gear != null and by.gear.never_misses(ability))
 	if not never:
 		var odds: int = hit_odds(by, on)
 		if odds < 100 and _rng.randi_range(1, 100) > odds:
@@ -828,6 +958,7 @@ func _strike(action: BattleAction, by: Combatant, on: Combatant, ability: Abilit
 		percent += by.kit.damage_percent(ability, opts.get("single", true))
 	if by.gear != null:
 		percent += by.gear.damage_percent(ability, opts.get("single", true))
+		percent += by.gear.strike_percent(on, ability, opts)
 	if percent != 0:
 		damage = maxi(damage * (100 + percent) / 100, 1)
 	var tags: Array[StringName] = ability.tags if ability != null and not ability.tags.is_empty() else BASIC_TAGS
@@ -835,7 +966,13 @@ func _strike(action: BattleAction, by: Combatant, on: Combatant, ability: Abilit
 		hit.weakness = true
 		damage = damage * WEAKNESS_PERCENT / 100
 	var forced: bool = opts.get("force_crit", false) or (ability != null and (ability.always_crit
-			or (ability.crit_if_staggered and on.staggered)))
+			or (ability.crit_if_staggered and on.staggered))) or (by.gear != null and by.gear.forces_crit(on, ability))
+	# Put It on My Tab: the next ordinary damaging action against the chosen
+	# target is a guaranteed critical.
+	if by.tab_target == on and on != null and not opts.get("counter", false) \
+			and action.kind in [BattleAction.Kind.ATTACK, BattleAction.Kind.SPECIAL]:
+		forced = true
+		hit.on_the_tab = true
 	if forced:
 		hit.critical = true
 	else:
@@ -843,16 +980,24 @@ func _strike(action: BattleAction, by: Combatant, on: Combatant, ability: Abilit
 		if crit > 0 and _rng.randi_range(1, 100) <= crit:
 			hit.critical = true
 	if hit.critical:
-		damage = damage * CRITICAL_PERCENT / 100
+		damage = damage * (CRITICAL_PERCENT + (by.gear.crit_damage_percent() if by.gear != null else 0)) / 100
 	if on.exposed:
 		hit.exposed_bonus = true
 		on.exposed = false
 		damage = damage * EXPOSED_PERCENT / 100
 	if on.staggered:
 		damage = damage * STAGGER_FINISH_PERCENT / 100
-	if on.guarding or (opts.get("intercepted", false) and on.kit != null and on.kit.guards_interceptions()):
+	var crit_through: bool = hit.critical and by.passive(&"crit_ignores_guard") != null
+	if not crit_through and (on.guarding or (opts.get("intercepted", false) and on.kit != null and on.kit.guards_interceptions())):
 		hit.guarded = true
-		damage = maxi(damage * GUARD_PERCENT / 100, 1)
+		# Fist weapons trade defensive options: their Guard lets more through.
+		var through: int = on.state.get_guard_percent() if on.is_party() and not on.is_equipment_disabled() else GUARD_PERCENT
+		damage = maxi(damage * through / 100, 1)
+	# Taking a hit for someone: Defensive proficiency, Night Shift.
+	if opts.get("intercepted", false):
+		var less: int = on.passive_amount(&"intercept_reduction")
+		if less > 0:
+			damage = maxi(damage * (100 - less) / 100, 1)
 	if ability != null and ability.execute_below_percent > 0 and not on.is_boss() \
 			and on.state.health * 100 <= on.state.get_max_health() * ability.execute_below_percent:
 		hit.executed = true
@@ -932,6 +1077,10 @@ func _after_hit(by: Combatant, on: Combatant, ability: AbilityData, hit: BattleA
 	var stagger: int = ability.stagger_chance
 	if by.kit != null and ability.power_percent > 0:
 		stagger += by.kit.stagger_bonus()
+	if by.gear != null and ability.power_percent > 0:
+		stagger += by.gear.stagger_bonus()
+	if on.is_boss() and by.passive(&"boss_stagger_double") != null:
+		stagger *= 2
 	if stagger > 0 and not on.staggered and not on.resists_displacement() \
 			and _rng.randi_range(1, 100) <= _status_odds(by, on, stagger):
 		on.staggered = true
@@ -948,6 +1097,8 @@ func _after_hit(by: Combatant, on: Combatant, ability: AbilityData, hit: BattleA
 	if ability.dispel:
 		hit.statuses_removed += on.clear_statuses(false)
 	_shift(on, ability, hit)
+	if by.gear != null and ability.power_percent > 0 and not hit.missed and not on.is_out():
+		by.gear.after_hit(on, ability, hit)
 
 
 ## Moves handled in code: Read the Room, Hostile Takeover, Take It Outside.
@@ -976,6 +1127,56 @@ func _effect_on_foe(action: BattleAction, by: Combatant, on: Combatant, ability:
 					on.duel_partner = by
 					by.duel_partner = on
 					hit.statuses_added.append(duel)
+
+
+## Cuando Lleguemos a Casa: Dread on [param on]. At the end of its third
+## turn from now one unavoidable hit lands. Reapplying neither stacks nor
+## postpones it.
+func _apply_dread(by: Combatant, on: Combatant, ability: AbilityData, hit: BattleAction.Hit) -> void:
+	if on.dread_turns > 0:
+		hit.resisted = true
+		return
+	on.dread_turns = DREAD_TURNS
+	on.dread_by = by
+	on.dread_power = ability.dread_power_percent
+	hit.dread = true
+
+
+## The end of [param actor]'s turn: Dread counts down, and on zero the hit
+## lands, with no dodge, counter or accuracy check.
+func _tick_dread(actor: Combatant, action: BattleAction) -> void:
+	if actor.dread_turns <= 0 or actor.is_out():
+		return
+	actor.dread_turns -= 1
+	if actor.dread_turns > 0:
+		return
+	var by: Combatant = actor.dread_by
+	var power: int = actor.dread_power
+	actor.dread_by = null
+	var hit: BattleAction.Hit = _strike(action, by, actor, null, {"never_miss": true, "power": power})
+	hit.by = by
+	hit.dread = true
+	action.notes.append("You knew this was coming.")
+
+
+## Put It on My Tab: Dee spends three Heat; [param ally] moves up and their
+## next ordinary damaging action against the chosen enemy (index
+## [param pick] into the living enemies) is a guaranteed critical.
+func _put_on_my_tab(action: BattleAction, by: Combatant, ally: Combatant, pick: int) -> void:
+	var foes: Array[Combatant] = get_living_enemies()
+	var hit := BattleAction.Hit.new(ally)
+	if foes.is_empty() or ally == by or ally.is_out() or ally.tab_target != null:
+		# No self-target, no stacking: nothing spent.
+		action.add_hit(hit)
+		return
+	var mark: Combatant = foes[clampi(pick, 0, foes.size() - 1)]
+	if by.kit != null:
+		by.kit.call(&"spend_for_tab")
+	ally.tab_target = mark
+	ally.tab_from = by
+	hit.work_shift = shift_turn(ally, -ADVANCE_WORK)
+	action.notes.append("%s's next hit on %s is on the tab." % [ally.get_display_name(), mark.get_display_name()])
+	action.add_hit(hit)
 
 
 func _steal(by: Combatant, on: Combatant, hit: BattleAction.Hit) -> void:
@@ -1116,6 +1317,8 @@ func _finish(action: BattleAction, recovery: float) -> BattleAction:
 		recovery += actor.kit.recovery_extra()
 	_end_turn(actor, recovery, action)
 	if not actor.is_party():
+		if action.target != null and action.target.is_party():
+			actor.last_target = action.target
 		for fighter: Combatant in get_everyone():
 			fighter.tick_enemy_action_statuses()
 		if action.target != null and action.target.is_party():
@@ -1155,6 +1358,12 @@ func _end_turn(actor: Combatant, recovery: float, action: BattleAction) -> void:
 		elif tick < 0:
 			actor.state.heal(-tick)
 		actor.tick_statuses()
+	_tick_dread(actor, action)
+	# Put It on My Tab expires after the recipient's next normal turn, even
+	# if they Guard.
+	if actor.tab_target != null and action.is_normal():
+		actor.tab_target = null
+		actor.tab_from = null
 	if action.kind != BattleAction.Kind.STUNNED:
 		actor.stun_immune = false
 	actor.turns_taken += 1
@@ -1180,6 +1389,8 @@ func _next_turn() -> void:
 		turn_count += 1
 		_current.guarding = false
 		_current.covering = null
+		_current.guard_cover = false
+		_current.guard_contact = -1
 		_current.staggered = false
 		_current.on_bonus_turn = _current.next_is_bonus
 		_current.next_is_bonus = false
@@ -1233,6 +1444,10 @@ func _end(result: Outcome) -> void:
 			if skip != null and roll(skip.amount):
 				victory_notes.append("%s: LOW BATTERY" % skip.display_name)
 				break
+		for kit_: CombatKit in get_kits():
+			var note: String = kit_.victory_note()
+			if not note.is_empty():
+				victory_notes.append(note)
 	ended.emit(outcome)
 
 
@@ -1243,8 +1458,11 @@ func _targets_for(by: Combatant, kind: AbilityData.Target) -> Array[Combatant]:
 	match kind:
 		AbilityData.Target.ENEMY, AbilityData.Target.ALL_ENEMIES:
 			# Take It Outside: duelists only reach each other.
-			if by.is_dueling():
+			if by.is_dueling() and by.passive(&"reach_any") == null:
 				return [by.duel_partner] as Array[Combatant]
+			# La Chancla always connects against a valid target anywhere.
+			if by.passive(&"reach_any") != null:
+				return other.filter(func(c: Combatant) -> bool: return not c.is_out())
 			return other.filter(func(c: Combatant) -> bool: return not c.is_out() and not c.is_dueling())
 		AbilityData.Target.ALLY, AbilityData.Target.ALL_ALLIES:
 			return own.filter(standing)

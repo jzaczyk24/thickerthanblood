@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_7035j"]
+[ext_resource type="Resource" path="res://data/abilities/weapons/put_it_on_my_tab.tres" id="2_3lh5t"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="3_2vdce"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="4_6v683"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="5_426ly"]
+
+[sub_resource type="Resource" id="Resource_5jcrj"]
+script = ExtResource("3_2vdce")
+attack = 4
+
+[sub_resource type="Resource" id="Resource_ef4nf"]
+script = ExtResource("4_6v683")
+effect = &"ultimate_note"
+display_name = "Paid in Full"
+description = "Before the beat drops, he tightens the tape with his teeth."
+limit = 1
+affects = "Everything Must Go"
+
+[resource]
+script = ExtResource("5_426ly")
+kind = 5
+family = 1
+counts_as_unarmed = true
+modifiers = SubResource("Resource_5jcrj")
+passives = Array[ExtResource("4_6v683")]([SubResource("Resource_ef4nf")])
+grants_skills = Array[ExtResource("1_7035j")]([ExtResource("2_3lh5t")])
+tracks_acquisition = true
+allowed_characters = Array[StringName]([&"dee"])
+unique = true
+sellable = false
+discardable = false
+bulk_sellable = false
+id = &"paid_in_full"
+display_name = "Paid in Full"
+description = "Gray work gloves. Black rubber palms. A strip of masking tape across each wrist says DEE in somebody else’s handwriting."
+usable_in_combat = false

@@ -1,16 +1,17 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_l1iuw"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_5cqcj"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_by6l7"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_5cqcj"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_by6l7"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_ulos0"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_q2i4k"]
 
-[sub_resource type="Resource" id="Resource_ulos0"]
-script = ExtResource("1_l1iuw")
+[sub_resource type="Resource" id="Resource_kvime"]
+script = ExtResource("2_by6l7")
 
 [resource]
-script = ExtResource("3_by6l7")
+script = ExtResource("4_q2i4k")
 kind = 3
-modifiers = SubResource("Resource_ulos0")
+modifiers = SubResource("Resource_kvime")
 tags = Array[StringName]([&"premium_sneakers"])
 id = &"dev_premium_sneakers"
 display_name = "PLACEHOLDER premium sneakers"

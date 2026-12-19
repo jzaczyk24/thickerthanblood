@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ravdl"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_oh27f"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_ai327"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_noahb"]
+
+[sub_resource type="Resource" id="Resource_8a4vd"]
+script = ExtResource("2_oh27f")
+attack = 5
+
+[sub_resource type="Resource" id="Resource_hj0mh"]
+script = ExtResource("3_ai327")
+effect = &"stagger_points"
+display_name = "Lead Pipe"
+description = "+25 stagger chance."
+amount = 25
+affects = "Stagger"
+
+[resource]
+script = ExtResource("4_noahb")
+kind = 5
+family = 2
+modifiers = SubResource("Resource_8a4vd")
+passives = Array[ExtResource("3_ai327")]([SubResource("Resource_hj0mh")])
+id = &"lead_pipe"
+display_name = "Lead Pipe"
+description = "PLACEHOLDER description."
+price = 2500
+usable_in_combat = false

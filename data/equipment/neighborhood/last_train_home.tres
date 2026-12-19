@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_2w5aa"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_s7co1"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_6jkw2"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_s7co1"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_6jkw2"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_enyp1"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_2xa6f"]
 
-[sub_resource type="Resource" id="Resource_enyp1"]
-script = ExtResource("1_2w5aa")
+[sub_resource type="Resource" id="Resource_0behr"]
+script = ExtResource("2_6jkw2")
 
-[sub_resource type="Resource" id="Resource_2xa6f"]
-script = ExtResource("2_s7co1")
+[sub_resource type="Resource" id="Resource_g6yxf"]
+script = ExtResource("3_enyp1")
 effect = &"advance_on_fall"
 display_name = "Last Train Home"
 description = "Advance the wearer's turn when a teammate falls."
@@ -16,10 +17,10 @@ amount = 35
 affects = "Turn order"
 
 [resource]
-script = ExtResource("3_6jkw2")
+script = ExtResource("4_2xa6f")
 kind = 4
-modifiers = SubResource("Resource_enyp1")
-passives = Array[ExtResource("2_s7co1")]([SubResource("Resource_2xa6f")])
+modifiers = SubResource("Resource_0behr")
+passives = Array[ExtResource("3_enyp1")]([SubResource("Resource_g6yxf")])
 unique = true
 id = &"last_train_home"
 display_name = "Last Train Home"

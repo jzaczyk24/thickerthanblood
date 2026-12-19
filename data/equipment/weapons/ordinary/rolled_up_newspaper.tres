@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_60rsy"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_lx6ib"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_65adk"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_6x5ph"]
+
+[sub_resource type="Resource" id="Resource_pghpv"]
+script = ExtResource("2_lx6ib")
+
+[sub_resource type="Resource" id="Resource_0fh83"]
+script = ExtResource("3_65adk")
+effect = &"inflict"
+display_name = "Rolled-Up Newspaper"
+description = "Hits can blind (25%)."
+amount = 25
+tags = Array[StringName]([&"blinded"])
+affects = "Blind"
+
+[resource]
+script = ExtResource("4_6x5ph")
+kind = 5
+family = 6
+modifiers = SubResource("Resource_pghpv")
+passives = Array[ExtResource("3_65adk")]([SubResource("Resource_0fh83")])
+basic_power_percent = 70
+basic_recovery = 70.0
+id = &"rolled_up_newspaper"
+display_name = "Rolled-Up Newspaper"
+description = "PLACEHOLDER description."
+price = 100
+usable_in_combat = false

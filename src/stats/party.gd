@@ -7,6 +7,8 @@ extends RefCounted
 ## available as a cosmetic override once acquired.
 
 signal changed
+## A piece of equipment joined the bag (GameState records grail finds).
+signal acquired(item: EquipmentData)
 
 ## Save format of [method save_equipment]. Version 1 was the three-slot
 ## prototype (one clothing piece, one weapon, one accessory).
@@ -59,11 +61,14 @@ func owns(item: EquipmentData) -> bool:
 func acquire(item: ItemData, count: int = 1) -> bool:
 	if item is EquipmentData:
 		var gear: EquipmentData = item
-		if gear.unique and owns(gear):
+		# His Father's Hands is a mastery, never carried.
+		if (gear.unique and owns(gear)) or gear.tags.has(&"mastery"):
 			return false
 		_wardrobe[gear.id] = gear
 	var ok: bool = inventory.add(item, count)
 	if ok:
+		if item is EquipmentData:
+			acquired.emit(item as EquipmentData)
 		changed.emit()
 	return ok
 

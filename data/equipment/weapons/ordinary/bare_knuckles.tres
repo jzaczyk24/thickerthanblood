@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_4agyy"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_t2jy2"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_jlvrp"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_b3m1w"]
+
+[sub_resource type="Resource" id="Resource_rfr3d"]
+script = ExtResource("2_t2jy2")
+attack = 1
+
+[sub_resource type="Resource" id="Resource_ansn8"]
+script = ExtResource("3_jlvrp")
+effect = &"sp_on_contact"
+display_name = "Bare Knuckles"
+description = "Restore 4 SP when an attack connects."
+amount = 4
+affects = "SP"
+
+[resource]
+script = ExtResource("4_b3m1w")
+kind = 5
+family = 9
+modifiers = SubResource("Resource_rfr3d")
+passives = Array[ExtResource("3_jlvrp")]([SubResource("Resource_ansn8")])
+id = &"bare_knuckles"
+display_name = "Bare Knuckles"
+description = "PLACEHOLDER description."
+usable_in_combat = false

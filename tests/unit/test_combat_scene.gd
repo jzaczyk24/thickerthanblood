@@ -183,7 +183,9 @@ func test_turn_order_strip_shows_eight_upcoming_actions() -> void:
 	var names: PackedStringArray = combat.get_turn_order_names()
 	assert_eq(names.size(), 8)
 	assert_eq(names[0], "Sergio", "whoever is acting first")
-	assert_eq(" ".join(names), " ".join(PackedStringArray(combat.battle.get_turn_order().map(
+	# The cursor starts on Attack: the strip previews a bare-handed (quick) attack.
+	assert_eq(" ".join(names), " ".join(PackedStringArray(combat.battle.preview_turn_order(
+			combat.battle.attack_recovery()).map(
 			func(c: Combatant) -> String: return c.get_display_name()))), "matches the forecast")
 	assert_true(names.count("Sergio") > names.count("Thug"), "twice the speed, more slots")
 

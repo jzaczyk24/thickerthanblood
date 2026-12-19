@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_mbtev"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_evium"]
+
+[resource]
+script = ExtResource("1_mbtev")
+id = &"cuando_lleguemos_a_casa"
+display_name = "Cuando Lleguemos a Casa"
+description = "Apply Dread to all present enemies. At the end of each target's third turn, one unavoidable hit. You knew this was coming."
+stamina_cost = 20
+target = 1
+effect = &"dread"
+power_percent = 0
+counterable = false
+dread_power_percent = 180

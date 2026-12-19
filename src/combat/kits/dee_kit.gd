@@ -8,6 +8,8 @@ extends CombatKit
 ## Someone intercepting for him protects the streak (he isn't hit).
 
 var heat: int = 0
+## Set by [method spend_for_tab]: the handoff action gains no Heat.
+var tab_spent: bool = false
 ## His last ordinary damaging skill, for Run It Back.
 var last_skill: AbilityData
 
@@ -66,7 +68,30 @@ func why_not(ability: AbilityData) -> String:
 		&"final_sale":
 			if heat < 1:
 				return "No Heat to cash out."
+		&"put_on_my_tab":
+			if heat < TAB_COST:
+				return "Needs Heat %d (%d now)." % [TAB_COST, heat]
 	return ""
+
+
+## Paid in Full's Put It on My Tab: spends exactly three Heat. Voluntary
+## spending: Dee's First Chain never refunds it.
+const TAB_COST: int = 3
+
+
+func spend_for_tab() -> void:
+	heat = maxi(heat - TAB_COST, 0)
+	tab_spent = true
+
+
+## The Heat bonuses Dee loses by spending three (shown before confirming).
+func skill_note(ability: AbilityData) -> String:
+	if ability.effect != &"put_on_my_tab" or heat < TAB_COST:
+		return ""
+	var lost := PackedStringArray()
+	for i: int in range(heat - TAB_COST, mini(heat, kit().tier_text.size())):
+		lost.append(kit().tier_text[i])
+	return "Heat %d -> %d. Loses: %s." % [heat, heat - TAB_COST, ", ".join(lost)]
 
 
 func resolve_skill(ability: AbilityData) -> AbilityData:
@@ -92,6 +117,12 @@ func on_action(action: BattleAction) -> void:
 	if action.actor == owner and action.ability != null and action.ability.effect == &"final_sale":
 		heat = 0
 		action.notes.append("Heat cashed out.")
+		return
+	if action.actor == owner and action.ability != null and action.ability.effect == &"put_on_my_tab":
+		if tab_spent:
+			action.notes.append("Heat %d." % heat)
+		tab_spent = false
+		_remember(action)
 		return
 	var clean: bool = false
 	var guarded: bool = false
@@ -190,6 +221,13 @@ func run_ultimate(target: Combatant) -> BattleAction:
 	var action := BattleAction.new(BattleAction.Kind.ULTIMATE, owner, target)
 	action.title = kit().ultimate_name
 	heat = 0
+	# Paid in Full: before the beat drops, he tightens the tape.
+	var tape: PassiveData = owner.passive(&"ultimate_note")
+	if tape != null:
+		action.notes.append(tape.description)
+		if tape.limit > 0 and not story_flag(&"seen_paid_in_full_tape"):
+			action.callouts.append(owner.get_display_name().to_upper())
+			set_story_flag(&"seen_paid_in_full_tape")
 	var holder: Combatant = null
 	for member: Combatant in battle.party:
 		if member.state.data.id == kit().chain_holder and member != owner and not member.is_out():

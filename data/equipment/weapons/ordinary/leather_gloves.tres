@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_j3ov2"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_i5yso"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_wryco"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_eph60"]
+
+[sub_resource type="Resource" id="Resource_ijbdh"]
+script = ExtResource("2_i5yso")
+attack = 2
+
+[sub_resource type="Resource" id="Resource_pghf8"]
+script = ExtResource("3_wryco")
+effect = &"counter_damage"
+display_name = "Leather Gloves"
+description = "Counters deal 40% more damage."
+amount = 40
+affects = "Counters"
+
+[resource]
+script = ExtResource("4_eph60")
+kind = 5
+family = 9
+modifiers = SubResource("Resource_ijbdh")
+passives = Array[ExtResource("3_wryco")]([SubResource("Resource_pghf8")])
+id = &"leather_gloves"
+display_name = "Leather Gloves"
+description = "PLACEHOLDER description."
+price = 2500
+usable_in_combat = false

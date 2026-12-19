@@ -1,24 +1,25 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_7ogvw"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_7a26s"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_vosxf"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_7a26s"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_vosxf"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_lbonn"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_blge8"]
 
-[sub_resource type="Resource" id="Resource_lbonn"]
-script = ExtResource("1_7ogvw")
+[sub_resource type="Resource" id="Resource_05vcf"]
+script = ExtResource("2_vosxf")
 
-[sub_resource type="Resource" id="Resource_blge8"]
-script = ExtResource("2_7a26s")
+[sub_resource type="Resource" id="Resource_221hl"]
+script = ExtResource("3_lbonn")
 effect = &"survive_fatal"
 display_name = "Rosary"
 description = "Survive a fatal blow at 1 HP once per battle. Resolve before Tina spends charges on Emergency Response."
 group = &"rosary"
 
 [resource]
-script = ExtResource("3_vosxf")
+script = ExtResource("4_blge8")
 kind = 4
-modifiers = SubResource("Resource_lbonn")
-passives = Array[ExtResource("2_7a26s")]([SubResource("Resource_blge8")])
+modifiers = SubResource("Resource_05vcf")
+passives = Array[ExtResource("3_lbonn")]([SubResource("Resource_221hl")])
 id = &"rosary"
 display_name = "Rosary"
 description = "PLACEHOLDER description."

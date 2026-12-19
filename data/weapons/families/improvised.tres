@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FamilyData" format=3]
+
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="1_j7ccd"]
+[ext_resource type="Script" path="res://src/items/family_data.gd" id="2_t1feo"]
+
+[resource]
+script = ExtResource("2_t1feo")
+family = 6
+display_name = "Improvised"
+specialty = "Item-specific tricks"
+grades = "Damage B · Speed B · Stagger C"

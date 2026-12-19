@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_otrsk"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_18nos"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_744ls"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_18nos"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_744ls"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_jk4tm"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_i0s54"]
 
-[sub_resource type="Resource" id="Resource_jk4tm"]
-script = ExtResource("1_otrsk")
+[sub_resource type="Resource" id="Resource_is6ul"]
+script = ExtResource("2_744ls")
 
-[sub_resource type="Resource" id="Resource_i0s54"]
-script = ExtResource("2_18nos")
+[sub_resource type="Resource" id="Resource_sygkq"]
+script = ExtResource("3_jk4tm")
 effect = &"sp_on_strip"
 display_name = "King of Main Street"
 description = "Recover SP when stripping an enemy buff."
@@ -16,10 +17,10 @@ amount = 5
 affects = "Hostile Takeover, dispels"
 
 [resource]
-script = ExtResource("3_744ls")
+script = ExtResource("4_i0s54")
 kind = 4
-modifiers = SubResource("Resource_jk4tm")
-passives = Array[ExtResource("2_18nos")]([SubResource("Resource_i0s54")])
+modifiers = SubResource("Resource_is6ul")
+passives = Array[ExtResource("3_jk4tm")]([SubResource("Resource_sygkq")])
 unique = true
 id = &"king_of_main_street"
 display_name = "King of Main Street"

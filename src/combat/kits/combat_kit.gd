@@ -46,6 +46,62 @@ func damage_percent(_ability: AbilityData, _single: bool) -> int:
 	return 0
 
 
+## Percent change to damage the owner deals to [param on] ([param opts] as
+## [method Battle._strike] got them: "single", "counter").
+func strike_percent(_on: Combatant, _ability: AbilityData, _opts: Dictionary) -> int:
+	return 0
+
+
+## The owner's hit on [param on] is a guaranteed critical (The Kid's fourth).
+func forces_crit(_on: Combatant, _ability: AbilityData) -> bool:
+	return false
+
+
+## The owner's attacks never miss (La Chancla).
+func never_misses(_ability: AbilityData) -> bool:
+	return false
+
+
+## Extra critical damage, in percent of the damage (Claw Hammer).
+func crit_damage_percent() -> int:
+	return 0
+
+
+## After the owner's hit landed on [param on], still standing: on-hit
+## weapon effects (disarm, bleed, guard damage, splash).
+func after_hit(_on: Combatant, _ability: AbilityData, _hit: BattleAction.Hit) -> void:
+	pass
+
+
+## A line added to the preview of [param ability] (what Put It on My Tab
+## costs in Heat bonuses).
+## A persistent story flag (GameState), looked up at run time so kits
+## compile in tools that run before autoloads exist. False without one.
+func story_flag(flag: StringName) -> bool:
+	var state: Node = _game_state()
+	return state != null and bool(state.call(&"is_flag_set", flag))
+
+
+func set_story_flag(flag: StringName) -> void:
+	var state: Node = _game_state()
+	if state != null:
+		state.call(&"set_flag", flag, true)
+
+
+static func _game_state() -> Node:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	return tree.root.get_node_or_null(^"GameState") if tree != null else null
+
+
+## A line for the victory message, or "" (His Father's Hands).
+func victory_note() -> String:
+	return ""
+
+
+func skill_note(_ability: AbilityData) -> String:
+	return ""
+
+
 ## Extra power on the owner's basic attack, in percent of a basic attack.
 func basic_attack_bonus() -> int:
 	return 0

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_q5u3i"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_ae46h"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_icqdh"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_shr85"]
+
+[sub_resource type="Resource" id="Resource_wpa16"]
+script = ExtResource("2_ae46h")
+attack = 3
+
+[sub_resource type="Resource" id="Resource_acnia"]
+script = ExtResource("3_icqdh")
+effect = &"streak_damage"
+display_name = "Golden Gloves"
+description = "Each consecutive successful attack adds 5% damage up to 15%. A miss resets the streak."
+amount = 5
+limit = 15
+affects = "Attacks"
+
+[sub_resource type="Resource" id="Resource_kowij"]
+script = ExtResource("3_icqdh")
+effect = &"counter_advance"
+display_name = "Golden Gloves"
+description = "A successful counter advances the wearer once per incoming action."
+amount = 35
+affects = "Counters"
+
+[resource]
+script = ExtResource("4_shr85")
+kind = 5
+family = 1
+counts_as_unarmed = true
+modifiers = SubResource("Resource_wpa16")
+defense_bypass_percent = 30
+passives = Array[ExtResource("3_icqdh")]([SubResource("Resource_acnia"), SubResource("Resource_kowij")])
+tracks_acquisition = true
+unique = true
+id = &"the_golden_gloves"
+display_name = "The Golden Gloves"
+description = "The leather is cracked. The stitching has been repaired three times. The man who wore them went 38–2."
+usable_in_combat = false

@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_yepnt"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_br8rg"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_n68dg"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_br8rg"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_n68dg"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_ltwym"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_hsxpc"]
 
-[sub_resource type="Resource" id="Resource_ltwym"]
-script = ExtResource("1_yepnt")
+[sub_resource type="Resource" id="Resource_rvsaa"]
+script = ExtResource("2_n68dg")
 
-[sub_resource type="Resource" id="Resource_hsxpc"]
-script = ExtResource("2_br8rg")
+[sub_resource type="Resource" id="Resource_61s6w"]
+script = ExtResource("3_ltwym")
 effect = &"unarmed_damage"
 display_name = "Shock Watch"
 description = "+15% unarmed damage."
@@ -16,10 +17,10 @@ amount = 15
 affects = "Unarmed attacks"
 
 [resource]
-script = ExtResource("3_n68dg")
+script = ExtResource("4_hsxpc")
 kind = 4
-modifiers = SubResource("Resource_ltwym")
-passives = Array[ExtResource("2_br8rg")]([SubResource("Resource_hsxpc")])
+modifiers = SubResource("Resource_rvsaa")
+passives = Array[ExtResource("3_ltwym")]([SubResource("Resource_61s6w")])
 id = &"digital_shock_watch"
 display_name = "Digital Shock Watch"
 description = "PLACEHOLDER description."

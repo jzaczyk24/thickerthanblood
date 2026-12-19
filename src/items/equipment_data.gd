@@ -13,7 +13,9 @@ enum Slot { HEADGEAR, TOP, BOTTOM, FOOTWEAR, ACCESSORY_1, ACCESSORY_2, WEAPON, H
 ## What a piece is, which decides the slots it fits.
 enum Kind { HEADGEAR, TOP, BOTTOM, FOOTWEAR, ACCESSORY, WEAPON, HOLSTER }
 ## Weapon families ("Melee weapons"); holster pieces are HANDGUN or TASER.
-enum Family { NONE, FIST, ONE_HANDED_BLUNT, TWO_HANDED_BLUNT, BLADE, DEFENSIVE, IMPROVISED, HANDGUN, TASER }
+## UNARMED is bare hands (an empty weapon slot) and wraps that count as
+## bare hands; it was added last so saved numbers keep their meaning.
+enum Family { NONE, FIST, ONE_HANDED_BLUNT, TWO_HANDED_BLUNT, BLADE, DEFENSIVE, IMPROVISED, HANDGUN, TASER, UNARMED }
 
 ## Slot numbers of the three-slot prototype, kept for migrating old loadouts
 ## ([method migrate_legacy_slot]).
@@ -36,6 +38,23 @@ const LEGACY_ACCESSORY: int = 2
 @export var passives: Array[PassiveData] = []
 ## Descriptive tags kits read, such as premium_sneakers.
 @export var tags: Array[StringName] = []
+@export_group("Weapon")
+## Basic attack power in percent; -1 uses the family's.
+@export var basic_power_percent: int = -1
+## Basic attack recovery in work; -1 uses the family's.
+@export var basic_recovery: float = -1.0
+## Basic attack stagger chance; -1 uses the family's.
+@export var basic_stagger_chance: int = -1
+## Skills that come with it while worn (BAH GAWD, Cuando Lleguemos a Casa,
+## Put It on My Tab).
+@export var grants_skills: Array[AbilityData] = []
+## Words on the piece itself, shown under the description in the inventory
+## (Fold the World's "FTW · 5/14/98").
+@export var inscription: String = ""
+## Getting it sets the persistent flag [method get_acquired_flag] (grails,
+## personal weapons).
+@export var tracks_acquisition: bool = false
+@export_group("")
 ## Only these characters can wear it (by [member CharacterData.id]); empty:
 ## anyone whose restrictions allow it.
 @export var allowed_characters: Array[StringName] = []
@@ -75,7 +94,12 @@ func get_slots() -> Array[Slot]:
 
 ## Fights unarmed: an empty weapon slot or a piece that counts as unarmed.
 func is_unarmed_weapon() -> bool:
-	return kind == Kind.WEAPON and counts_as_unarmed
+	return kind == Kind.WEAPON and (counts_as_unarmed or family == Family.UNARMED)
+
+
+## The story flag set when the party first gets it: "acquired_<id>".
+func get_acquired_flag() -> StringName:
+	return StringName("acquired_%s" % id)
 
 
 ## What a shop pays for it, or 0 if it can't be sold.

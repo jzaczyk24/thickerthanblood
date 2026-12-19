@@ -83,7 +83,12 @@ func _show_main() -> void:
 
 static func _slot_line(m: CharacterState, at: EquipmentData.Slot) -> String:
 	var worn: EquipmentData = m.get_equipped(at)
-	var line: String = "%s: %s" % [EquipmentData.slot_name(at), worn.display_name if worn else "-"]
+	var shown: String = worn.display_name if worn else "-"
+	# The empty weapon slot: bare hands, or His Father's Hands once earned.
+	if at == EquipmentData.Slot.WEAPON and worn == null:
+		var hands: EquipmentData = m.get_weapon()
+		shown = hands.display_name if hands != null else "bare hands"
+	var line: String = "%s: %s" % [EquipmentData.slot_name(at), shown]
 	if m.has_look_override(at):
 		line += "  [look: %s]" % m.get_look(at).display_name
 	return line
@@ -103,7 +108,10 @@ func _show_slot() -> void:
 	_rows.clear()
 	var options := PackedStringArray()
 	if m.get_equipped(slot) != null:
-		options.append("(take off)")
+		var bare: String = ""
+		if slot == EquipmentData.Slot.WEAPON:
+			bare = "  (His Father’s Hands)" if m.fathers_hands and m.data.id == &"player" else "  (bare hands)"
+		options.append("(take off)" + bare)
 		_rows.append(null)
 	for item: ItemData in GameState.inventory.get_items():
 		if item is EquipmentData and (item as EquipmentData).fits(slot):
@@ -171,11 +179,15 @@ func _update_footer() -> void:
 				var gear: EquipmentData = row
 				text = "%s on %s\n%s" % [gear.display_name, m.data.display_name,
 						EquipmentComparison.make(m, m.default_slot(gear), gear, get_party()).describe()]
+			elif row is int and row == EquipmentData.Slot.WEAPON:
+				text = weapon_text(m, m.get_weapon())
 		Mode.SLOT:
 			if row is EquipmentData or (row == null and index == 0 and m.get_equipped(slot) != null):
 				var gear: EquipmentData = row as EquipmentData
 				text = EquipmentComparison.make(m, slot, gear, get_party()).describe()
-				if gear != null and gear.description != "" and not gear.description.begins_with("PLACEHOLDER"):
+				if gear != null and gear.kind == EquipmentData.Kind.WEAPON:
+					text = weapon_text(m, gear, false) + "\n" + text
+				elif gear != null and gear.description != "" and not gear.description.begins_with("PLACEHOLDER"):
 					text = gear.description + "\n" + text
 		Mode.LOOK:
 			var worn: EquipmentData = m.get_equipped(slot)
@@ -272,3 +284,34 @@ func _reopen() -> void:
 	var message: String = get_message()
 	_show_main()
 	set_message(message)
+
+
+## A weapon's card: its description, the inscription, its family and basic
+## attack, and whether [param m] is proficient. [param weapon] null: bare
+## hands. [param full] adds the passives.
+static func weapon_text(m: CharacterState, weapon: EquipmentData, full: bool = true) -> String:
+	var lines := PackedStringArray()
+	var family: EquipmentData.Family = EquipmentData.Family.UNARMED
+	if weapon != null and weapon.family != EquipmentData.Family.NONE:
+		family = weapon.family
+	var rules: FamilyData = EquipmentCatalog.get_family(family)
+	if weapon == null:
+		lines.append("Bare hands.")
+	elif not weapon.description.begins_with("PLACEHOLDER"):
+		lines.append(weapon.description)
+	if weapon != null and weapon.inscription != "":
+		lines.append(weapon.inscription)
+	if rules != null:
+		var recovery: float = EquipmentComparison.recovery_with(m, EquipmentData.Slot.WEAPON, weapon) \
+				if weapon == null or m.get_equipped(EquipmentData.Slot.WEAPON) != weapon else m.get_basic_recovery()
+		lines.append("%s · %s recovery%s" % [rules.display_name, EquipmentComparison.recovery_name(recovery),
+				" · proficient" if m.is_proficient(family) else ""])
+	if full and weapon != null:
+		var said := PackedStringArray()
+		for passive: PassiveData in weapon.passives:
+			var what: String = passive.affects if passive.affects != "" else passive.display_name
+			if passive.effect != &"ultimate_note" and passive.helps(m.data) and not said.has(what):
+				said.append(what)
+		if not said.is_empty():
+			lines.append("Passives: " + ", ".join(said))
+	return "\n".join(lines)

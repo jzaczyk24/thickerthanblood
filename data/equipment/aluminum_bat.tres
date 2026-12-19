@@ -1,20 +1,30 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_sh8ql"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_2cnx7"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_rsbyg"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_2cnx7"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_rsbyg"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_8ylfn"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_rkqxg"]
 
-[sub_resource type="Resource" id="Resource_8ylfn"]
-script = ExtResource("1_sh8ql")
+[sub_resource type="Resource" id="Resource_3lnhn"]
+script = ExtResource("2_rsbyg")
 attack = 4
 
+[sub_resource type="Resource" id="Resource_orrvk"]
+script = ExtResource("3_8ylfn")
+effect = &"stagger_points"
+display_name = "Aluminum Baseball Bat"
+description = "+15 stagger chance."
+amount = 15
+affects = "Stagger"
+
 [resource]
-script = ExtResource("3_rsbyg")
+script = ExtResource("4_rkqxg")
 kind = 5
 family = 3
-modifiers = SubResource("Resource_8ylfn")
+modifiers = SubResource("Resource_3lnhn")
+passives = Array[ExtResource("3_8ylfn")]([SubResource("Resource_orrvk")])
 id = &"aluminum_bat"
-display_name = "Aluminum bat"
+display_name = "Aluminum Baseball Bat"
 description = "PLACEHOLDER description."
 price = 1200
 usable_in_combat = false

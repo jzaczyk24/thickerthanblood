@@ -1,18 +1,19 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_o6nqc"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_ero6g"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_127jr"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ero6g"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_127jr"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_qed3e"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_cje2b"]
 
-[sub_resource type="Resource" id="Resource_qed3e"]
-script = ExtResource("1_o6nqc")
+[sub_resource type="Resource" id="Resource_lkl80"]
+script = ExtResource("2_127jr")
 defense = 1
 speed = 1
 
 [resource]
-script = ExtResource("3_127jr")
+script = ExtResource("4_cje2b")
 kind = 2
-modifiers = SubResource("Resource_qed3e")
+modifiers = SubResource("Resource_lkl80")
 id = &"baggy_denim"
 display_name = "Baggy denim"
 description = "PLACEHOLDER description."

@@ -113,13 +113,14 @@ func test_much_faster_side_acts_several_times_in_a_row() -> void:
 	while battle.is_player_turn():
 		battle.attack(battle.enemies[0])
 		streak += 1
-	assert_eq(streak, 3, "SPD 30 against 9: three actions before the enemy's first")
+	# Bare hands recover quickly (70 work): four.
+	assert_eq(streak, 4, "SPD 30 against 9, quick bare-hand basics: four actions before the enemy's first")
 
 
 func test_party_of_four_takes_turns_and_loses_only_when_all_down() -> void:
 	var allies: Array[CharacterState] = [_character(1, 0, 5, 0, 9), _character(1, 0, 5, 0, 8), _character(1, 0, 5, 0, 7)]
 	var lead := _character(1, 0, 5, 0, 10)
-	var battle := Battle.new(lead, [_character(500, 0, 50, 0, 1)] as Array[CharacterState], inventory, rng, allies)
+	var battle := Battle.new(lead, [_character(5000, 0, 50, 0, 1)] as Array[CharacterState], inventory, rng, allies)
 	battle.start()
 	assert_eq(battle.party.size(), 4)
 	var acted: Array[CharacterState] = []

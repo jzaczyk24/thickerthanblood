@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="FamilyData" format=3]
+
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="1_yggwr"]
+[ext_resource type="Script" path="res://src/items/family_data.gd" id="2_dmana"]
+
+[sub_resource type="Resource" id="Resource_s552y"]
+script = ExtResource("1_yggwr")
+effect = &"disarm"
+display_name = "One-handed proficiency"
+description = "Hits can disarm (20%)."
+amount = 20
+affects = "Disarms"
+group = &"proficiency"
+
+[sub_resource type="Resource" id="Resource_mictn"]
+script = ExtResource("1_yggwr")
+effect = &"recovery_flex"
+display_name = "One-handed proficiency"
+description = "Heavy skills recover in standard time."
+amount = 1
+affects = "Recovery"
+group = &"proficiency"
+
+[resource]
+script = ExtResource("2_dmana")
+family = 2
+display_name = "One-handed blunt"
+specialty = "Disarming and flexible recovery"
+grades = "Damage A · Speed B · Stagger A"
+basic_power_percent = 115
+basic_stagger_chance = 20
+proficiency = Array[ExtResource("1_yggwr")]([SubResource("Resource_s552y"), SubResource("Resource_mictn")])

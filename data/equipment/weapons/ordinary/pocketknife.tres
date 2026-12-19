@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_eoxol"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_cwdor"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_6vnrd"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_kl202"]
+
+[sub_resource type="Resource" id="Resource_ilre8"]
+script = ExtResource("2_cwdor")
+attack = 2
+
+[resource]
+script = ExtResource("4_kl202")
+kind = 5
+family = 4
+modifiers = SubResource("Resource_ilre8")
+basic_recovery = 70.0
+id = &"pocketknife"
+display_name = "Pocketknife"
+description = "PLACEHOLDER description."
+price = 1000
+usable_in_combat = false

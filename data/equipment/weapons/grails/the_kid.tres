@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_y4l3h"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_7cay3"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_ui6fd"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_a3xjn"]
+
+[sub_resource type="Resource" id="Resource_4egrd"]
+script = ExtResource("2_7cay3")
+attack = 7
+
+[sub_resource type="Resource" id="Resource_jpfxl"]
+script = ExtResource("3_ui6fd")
+effect = &"str_streak"
+display_name = "The Kid"
+description = "+5% STR per consecutive connecting attack, up to 15%. A miss resets it."
+amount = 5
+limit = 15
+affects = "Attacks"
+
+[sub_resource type="Resource" id="Resource_3yngi"]
+script = ExtResource("3_ui6fd")
+effect = &"fourth_crit"
+display_name = "The Kid"
+description = "Every fourth consecutive connection is a guaranteed critical."
+amount = 4
+affects = "Criticals"
+
+[sub_resource type="Resource" id="Resource_8ccim"]
+script = ExtResource("3_ui6fd")
+effect = &"crit_ignores_guard"
+display_name = "The Kid"
+description = "Criticals ignore Guard."
+amount = 1
+affects = "Criticals"
+
+[sub_resource type="Resource" id="Resource_hk2rd"]
+script = ExtResource("3_ui6fd")
+effect = &"ko_callout"
+display_name = "The Kid"
+description = "A clean wooden crack on a knockout."
+amount = 1
+tags = Array[StringName]([&"CRACK!"])
+affects = "Knockouts"
+
+[resource]
+script = ExtResource("4_a3xjn")
+kind = 5
+family = 3
+modifiers = SubResource("Resource_4egrd")
+passives = Array[ExtResource("3_ui6fd")]([SubResource("Resource_jpfxl"), SubResource("Resource_3yngi"), SubResource("Resource_8ccim"), SubResource("Resource_hk2rd")])
+tracks_acquisition = true
+unique = true
+id = &"the_kid"
+display_name = "The Kid"
+description = "White ash. Black lettering. A faded number 8 on the knob. Somebody wrote “Believe” underneath the tape."
+usable_in_combat = false

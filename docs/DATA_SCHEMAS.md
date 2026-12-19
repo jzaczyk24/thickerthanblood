@@ -70,7 +70,17 @@ Extends ItemData. Written by `tools/build_equipment_data.gd`.
 | `passives` | `Array[PassiveData]` | effect + numbers; strongest duplicate applies |
 | `allowed_characters` | `Array[StringName]` | character ids; empty = anyone |
 | `unique`, `sellable`, `discardable`, `bulk_sellable`, `sell_value` | | heirlooms, 100% Genuine |
-| `tags` | `Array[StringName]` | e.g. `premium_sneakers` |
+| `tags` | `Array[StringName]` | e.g. `premium_sneakers`; `mastery` = His Father's Hands (never carried) |
+| `basic_power_percent`, `basic_recovery`, `basic_stagger_chance` | | weapon basic-attack overrides; -1 = the family's |
+| `grants_skills` | `Array[AbilityData]` | BAH GAWD, Cuando Lleguemos a Casa, Put It on My Tab |
+| `inscription` | `String` | Fold the World |
+| `tracks_acquisition` | `bool` | sets `acquired_<id>` when the party gets it |
+
+Weapons: `tools/build_weapons_data.gd` (run after the equipment tool) writes
+`data/equipment/weapons/{ordinary,grails,personal}/` (the prototype's bat stays at
+`data/equipment/aluminum_bat.tres`), `data/statuses/weapons/`, `data/abilities/weapons/`
+and the families, `FamilyData` in `data/weapons/families/` (basic power, recovery and
+stagger from the grades, guard percent, proficiency passives). See ADR 0014.
 
 Characters have eight slots (`EquipmentData.Slot`): Headgear, Top, Bottom, Footwear,
 Accessory 1, Accessory 2, Weapon, Holster. `CharacterData.refused_families` and
@@ -175,3 +185,6 @@ choices, set, clear, do, jump), each with an optional flag condition.
 - Naming: `<scope>_<subject>_<state>`, for example `main_<chapter>_<event>` or
   `sub_<substory_id>_<stage>`. The narrative docs decide the actual flags.
 - A test will scan `data/` and fail on any flag that is read but never set.
+- Weapon progress (ADR 0014): `unlocked_his_fathers_hands`, `weapon_mastery_<family>`
+  (lower-case enum name, e.g. `weapon_mastery_one_handed_blunt`), `acquired_<item id>` for
+  grails and personal weapons, `seen_paid_in_full_tape`.

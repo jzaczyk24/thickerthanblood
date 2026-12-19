@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_s0r2p"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_1wpel"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_x6ajj"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_1wpel"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_x6ajj"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_vb4rc"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_bqsd5"]
 
-[sub_resource type="Resource" id="Resource_vb4rc"]
-script = ExtResource("1_s0r2p")
+[sub_resource type="Resource" id="Resource_2vyul"]
+script = ExtResource("2_x6ajj")
 
-[sub_resource type="Resource" id="Resource_bqsd5"]
-script = ExtResource("2_1wpel")
+[sub_resource type="Resource" id="Resource_a3at1"]
+script = ExtResource("3_vb4rc")
 effect = &"item_heal"
 display_name = "Trauma Shears"
 description = "Healing items used by the wearer restore 50% more HP."
@@ -16,10 +17,10 @@ amount = 50
 affects = "Healing items the wearer uses"
 
 [resource]
-script = ExtResource("3_x6ajj")
+script = ExtResource("4_bqsd5")
 kind = 4
-modifiers = SubResource("Resource_vb4rc")
-passives = Array[ExtResource("2_1wpel")]([SubResource("Resource_bqsd5")])
+modifiers = SubResource("Resource_2vyul")
+passives = Array[ExtResource("3_vb4rc")]([SubResource("Resource_a3at1")])
 id = &"ems_trauma_shears"
 display_name = "EMS Trauma Shears"
 description = "PLACEHOLDER description."

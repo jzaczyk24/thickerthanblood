@@ -143,12 +143,14 @@ func test_made_in_queens_marks_one_per_action() -> void:
 	battle.use_skill(_skill("sergio", "one_two"), battle.enemies[0])
 	assert_eq(kit.marks, 2, "weakness and a new style in one action: still one mark")
 	assert_true(_turn_of(battle, sergio))
+	# Waiting for his turn can earn one (a counter on the weakness).
+	var before: int = kit.marks
 	battle.party[1].add_status(_status("taunting"), null)
 	battle.use_skill(_skill("sergio", "i_got_you"), battle.party[1])
-	assert_eq(kit.marks, 2, "covering alone earns nothing")
+	assert_eq(kit.marks, before, "covering alone earns nothing")
 	assert_true(battle.get_current_actor() == battle.enemies[0] or _turn_of(battle, battle.enemies[0]))
 	battle.run_enemy_turn()
-	assert_eq(kit.marks, 3, "intercepting the attack on Tina")
+	assert_eq(kit.marks, mini(before + 1, 4), "intercepting the attack on Tina")
 
 
 func test_made_in_queens_hits_per_neighborhood() -> void:

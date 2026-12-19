@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_l8xbi"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_b8brn"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_2537f"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_r6ayr"]
+
+[sub_resource type="Resource" id="Resource_mswo2"]
+script = ExtResource("2_b8brn")
+attack = 3
+
+[sub_resource type="Resource" id="Resource_iteaa"]
+script = ExtResource("3_2537f")
+effect = &"guard_cover"
+display_name = "Night Shift"
+description = "Guard can cover one chosen ally against the next interceptable hit before Tina’s next normal turn."
+amount = 1
+affects = "Guard"
+
+[sub_resource type="Resource" id="Resource_6vq3y"]
+script = ExtResource("3_2537f")
+effect = &"intercept_reduction"
+display_name = "Night Shift"
+description = "Take 25% less damage on that interception after Guard."
+amount = 25
+affects = "Interceptions"
+
+[sub_resource type="Resource" id="Resource_sp5v3"]
+script = ExtResource("3_2537f")
+effect = &"advance_on_ally_low"
+display_name = "Night Shift"
+description = "When another ally crosses below 25% HP, advance Tina once between her normal turns."
+amount = 35
+affects = "Turn order"
+
+[sub_resource type="Resource" id="Resource_woq23"]
+script = ExtResource("3_2537f")
+effect = &"incap_charge"
+display_name = "Night Shift"
+description = "A successful incapacitation restores one Triage charge up to three."
+amount = 1
+limit = 3
+benefits = Array[StringName]([&"tina"])
+affects = "Triage"
+
+[sub_resource type="Resource" id="Resource_b3m05"]
+script = ExtResource("3_2537f")
+effect = &"sp_on_disarm"
+display_name = "Night Shift"
+description = "A successful disarm restores 5 SP."
+amount = 5
+affects = "SP"
+
+[resource]
+script = ExtResource("4_r6ayr")
+kind = 5
+family = 5
+modifiers = SubResource("Resource_mswo2")
+passives = Array[ExtResource("3_2537f")]([SubResource("Resource_iteaa"), SubResource("Resource_6vq3y"), SubResource("Resource_sp5v3"), SubResource("Resource_woq23"), SubResource("Resource_b3m05")])
+tracks_acquisition = true
+allowed_characters = Array[StringName]([&"tina"])
+unique = true
+sellable = false
+discardable = false
+bulk_sellable = false
+id = &"night_shift"
+display_name = "Night Shift"
+description = "A battered six-cell flashlight. The initials of half a dozen EMTs are scratched into the casing. They used to pass it to whoever was going out next."
+usable_in_combat = false

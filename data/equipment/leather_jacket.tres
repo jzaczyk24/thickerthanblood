@@ -1,16 +1,17 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_1lpa3"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_xkbni"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_wq8n4"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_xkbni"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_wq8n4"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_p7cjq"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_g2ocj"]
 
-[sub_resource type="Resource" id="Resource_p7cjq"]
-script = ExtResource("1_1lpa3")
+[sub_resource type="Resource" id="Resource_a8d0m"]
+script = ExtResource("2_wq8n4")
 defense = 5
 
 [resource]
-script = ExtResource("3_wq8n4")
-modifiers = SubResource("Resource_p7cjq")
+script = ExtResource("4_g2ocj")
+modifiers = SubResource("Resource_a8d0m")
 id = &"leather_jacket"
 display_name = "Leather jacket"
 description = "PLACEHOLDER description."

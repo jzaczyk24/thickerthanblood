@@ -92,6 +92,29 @@ James asked for the full equipment system from COMBAT_DESIGN.md. See ADR 0013.
   immunity and Local 79 pieces.
 - Tests: `test_equipment_system.gd`.
 - Dormant (no system yet): Two-Way Pager, 100% Genuine's appraisals and bluffing,
-  Anti-Skip's interruption guard, the Signet Ring's terms odds. Firearms, weapon family
-  rules, ordinary and grail weapons, personal ultimate weapons and collectibles are later.
+  Anti-Skip's interruption guard, the Signet Ring's terms odds. Firearms and collectibles
+  are later (melee weapons: next section).
 
+## Melee weapon pass (James, 2026-12-19)
+James asked for the complete melee weapon system from COMBAT_DESIGN.md. See ADR 0014.
+
+- Seven families with basic-attack grades (bare hands quick, nightstick standard,
+  sledgehammer heavy), proficiency bonuses, Fist weapons' weaker Guard, who favors what.
+- 37 ordinary finds, each with its reason to keep it (PLACEHOLDER descriptions).
+- The eight grails with the design's descriptions verbatim: La Chancla (Cuando Lleguemos a
+  Casa: Dread countdown on every enemy, one unavoidable hit after their third turn), The
+  Golden Gloves (moved to `weapons/grails/`), The Shop Steward (Site Clearance mark), The
+  Kid, The Heavyweight, Sunday Best, The Sunday Gravy, Fold the World (BAH GAWD, 18 SP).
+- The four personal ultimate weapons: His Father's Hands (the empty weapon slot once
+  `unlocked_his_fathers_hands` is set), The Walking Stick (I'm Here), Paid in Full (Put It
+  on My Tab), Night Shift.
+- Persistent flags: masteries, His Father's Hands, `acquired_<id>`. Developer unlocks in
+  debug builds (`DevUnlocks`, lab "Saved game" rows). A weapon row per member in the lab.
+- Combat scene: Guard asks whom to cover (and which cooling contact for Alex), Put It on My
+  Tab asks for the enemy, Dread shows on targets, attack previews use the weapon's recovery,
+  previews list the passives that apply. Item menu: the empty weapon slot reads bare hands
+  or His Father's Hands, weapon cards show family, recovery and proficiency; comparisons
+  show attack recovery and the turn order with it.
+- Tests: `test_weapons.gd`.
+- Not wired (no content yet): quest rewards, the 2002 revisit scene, the exhibition fight,
+  the design's dialogue lines. Firearms and the Taser are still later.

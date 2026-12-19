@@ -16,6 +16,18 @@ var stamina: int
 var _equipped: Dictionary[int, EquipmentData] = {}
 ## EquipmentData.Slot -> cosmetic override shown instead of what's worn.
 var _looks: Dictionary[int, EquipmentData] = {}
+## His Father's Hands: inherited offense caps (docs/COMBAT_DESIGN.md).
+const FATHERS_HANDS_DAMAGE_CAP: int = 20
+const FATHERS_HANDS_BYPASS_CAP: int = 30
+## Weapon families this character has mastered (Sergio can learn every
+## family): their proficiency bonuses apply, and His Father's Hands inherits
+## them. Set from story flags by GameState (WeaponProgress).
+var masteries: Array[EquipmentData.Family] = []
+## His Father's Hands is unlocked: an empty weapon slot is that mastery.
+var fathers_hands: bool = false
+
+## The mastery an empty weapon slot becomes once unlocked. Never carried.
+const FATHERS_HANDS_PATH: String = "res://data/equipment/weapons/personal/his_fathers_hands.tres"
 
 
 ## Starts at full health and stamina.
@@ -94,20 +106,118 @@ func has_equipment_tag(tag: StringName) -> bool:
 	return _equipped.values().any(func(item: EquipmentData) -> bool: return item.tags.has(tag))
 
 
-## Fighting unarmed: nothing in the weapon slot, or a weapon that counts as
-## unarmed (The Golden Gloves).
+## Fighting unarmed: nothing in the weapon slot (His Father's Hands
+## included), or a weapon that counts as unarmed (wraps, The Golden Gloves,
+## Paid in Full).
 func is_unarmed() -> bool:
-	var weapon: EquipmentData = get_equipped(EquipmentData.Slot.WEAPON)
-	return weapon == null or weapon.counts_as_unarmed
+	var weapon: EquipmentData = get_weapon()
+	return weapon == null or weapon.is_unarmed_weapon()
 
 
-## Every passive from worn pieces that helps this character, in slot order.
+## His Father's Hands is what the empty weapon slot is right now: unlocked,
+## Sergio, nothing equipped. Equipping a weapon suspends it.
+func has_fathers_hands() -> bool:
+	if not fathers_hands or get_equipped(EquipmentData.Slot.WEAPON) != null:
+		return false
+	var hands: EquipmentData = load(FATHERS_HANDS_PATH) as EquipmentData
+	return hands != null and why_cannot_wear(hands) == ""
+
+
+## The weapon in use: what's worn, else His Father's Hands when active,
+## else null (bare hands).
+func get_weapon() -> EquipmentData:
+	var worn: EquipmentData = get_equipped(EquipmentData.Slot.WEAPON)
+	if worn != null:
+		return worn
+	return load(FATHERS_HANDS_PATH) as EquipmentData if has_fathers_hands() else null
+
+
+## The family of the weapon in use (UNARMED for bare hands).
+func get_weapon_family() -> EquipmentData.Family:
+	var weapon: EquipmentData = get_weapon()
+	if weapon == null or weapon.family == EquipmentData.Family.NONE:
+		return EquipmentData.Family.UNARMED
+	return weapon.family
+
+
+## Favors or has mastered [param family]: its proficiency bonuses apply.
+func is_proficient(family: EquipmentData.Family) -> bool:
+	return data.favored_families.has(family) or masteries.has(family)
+
+
+## Basic attack power in percent: the weapon's, else its family's.
+func get_basic_power() -> int:
+	var weapon: EquipmentData = get_weapon()
+	if weapon != null and weapon.basic_power_percent >= 0:
+		return weapon.basic_power_percent
+	var family: FamilyData = EquipmentCatalog.get_family(get_weapon_family())
+	return family.basic_power_percent if family != null else 100
+
+
+## Basic attack recovery in work: the weapon's, else its family's.
+func get_basic_recovery() -> float:
+	var weapon: EquipmentData = get_weapon()
+	if weapon != null and weapon.basic_recovery >= 0.0:
+		return weapon.basic_recovery
+	var family: FamilyData = EquipmentCatalog.get_family(get_weapon_family())
+	return family.basic_recovery if family != null else TurnTimeline.STANDARD
+
+
+## Basic attack stagger chance: the weapon's, else its family's.
+func get_basic_stagger() -> int:
+	var weapon: EquipmentData = get_weapon()
+	if weapon != null and weapon.basic_stagger_chance >= 0:
+		return weapon.basic_stagger_chance
+	var family: FamilyData = EquipmentCatalog.get_family(get_weapon_family())
+	return family.basic_stagger_chance if family != null else 0
+
+
+## Percent of damage the wielder's Guard lets through (50 unless the family
+## trades defense away).
+func get_guard_percent() -> int:
+	var family: FamilyData = EquipmentCatalog.get_family(get_weapon_family())
+	return family.guard_percent if family != null and family.guard_percent > 0 else 50
+
+
+## Skills the weapon in use brings (BAH GAWD, Cuando Lleguemos a Casa, Put
+## It on My Tab).
+func get_weapon_skills() -> Array[AbilityData]:
+	var weapon: EquipmentData = get_weapon()
+	return weapon.grants_skills if weapon != null else [] as Array[AbilityData]
+
+
+## Proficiency passives in effect: the current family's when proficient,
+## and with His Father's Hands every mastered family's (inherited; their
+## damage and defense bypass are capped, see [GearKit]).
+func get_proficiency_passives() -> Array[PassiveData]:
+	var out: Array[PassiveData] = []
+	var current: EquipmentData.Family = get_weapon_family()
+	var families: Array[EquipmentData.Family] = []
+	if is_proficient(current):
+		families.append(current)
+	if has_fathers_hands():
+		for family: EquipmentData.Family in masteries:
+			if not families.has(family):
+				families.append(family)
+	for family: EquipmentData.Family in families:
+		var rules: FamilyData = EquipmentCatalog.get_family(family)
+		if rules != null:
+			out.append_array(rules.proficiency)
+	return out
+
+
+## Every passive in effect that helps this character: worn pieces (and His
+## Father's Hands) in slot order, then proficiency bonuses.
 func get_passives() -> Array[PassiveData]:
 	var out: Array[PassiveData] = []
-	for item: EquipmentData in get_worn():
+	var pieces: Array[EquipmentData] = get_worn()
+	if has_fathers_hands():
+		pieces.append(load(FATHERS_HANDS_PATH) as EquipmentData)
+	for item: EquipmentData in pieces:
 		for passive: PassiveData in item.passives:
 			if passive.helps(data):
 				out.append(passive)
+	out.append_array(get_proficiency_passives())
 	return out
 
 
@@ -132,7 +242,7 @@ func has_passive(effect: StringName) -> bool:
 	return get_passive(effect) != null
 
 
-## Status tags worn pieces make this character immune to.
+## Status tags worn pieces (and passives) make this character immune to.
 func get_immune_tags() -> Array[StringName]:
 	var out: Array[StringName] = []
 	for passive: PassiveData in get_passives():
@@ -141,12 +251,16 @@ func get_immune_tags() -> Array[StringName]:
 	return out
 
 
-## The strongest worn defense bypass (The Golden Gloves), in percent.
+## The strongest defense bypass in effect (The Golden Gloves, Brass
+## Knuckles, Fist proficiency), in percent. His Father's Hands caps it at
+## [constant FATHERS_HANDS_BYPASS_CAP].
 func get_defense_bypass() -> int:
 	var best: int = 0
-	for item: EquipmentData in _equipped.values():
-		best = maxi(best, item.defense_bypass_percent)
-	return best
+	var weapon: EquipmentData = get_weapon()
+	if weapon != null:
+		best = weapon.defense_bypass_percent
+	best = maxi(best, get_passive_amount(&"bypass"))
+	return mini(best, FATHERS_HANDS_BYPASS_CAP) if has_fathers_hands() else best
 
 
 ## Why this character can't wear [param item] in [param slot] ("" if they

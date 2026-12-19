@@ -25,6 +25,17 @@ const FIRST_LEVEL: String = "res://src/levels/whitestone_150th_st/whitestone_150
 ## Where New Game starts: the 1990 prologue, in the Morales kitchen.
 const NEW_GAME_LEVEL: String = "res://src/levels/prologue/morales_house.tscn"
 
+## Persistent weapon progress (ADR 0014): His Father's Hands, earned at the
+## end of Sergio's personal story, and one mastery flag per melee family
+## ("weapon_mastery_" + the family's lower-case enum name). Set by story
+## content or by the developer unlocks (src/debug/dev_unlocks.gd).
+const FATHERS_HANDS_FLAG: StringName = &"unlocked_his_fathers_hands"
+const MASTERY_PREFIX: String = "weapon_mastery_"
+## Families Sergio can learn.
+const MASTERABLE: Array[EquipmentData.Family] = [EquipmentData.Family.UNARMED, EquipmentData.Family.FIST,
+		EquipmentData.Family.ONE_HANDED_BLUNT, EquipmentData.Family.TWO_HANDED_BLUNT, EquipmentData.Family.BLADE,
+		EquipmentData.Family.DEFENSIVE, EquipmentData.Family.IMPROVISED]
+
 ## Placeholder starting money for the vertical slice, in cents.
 const STARTING_MONEY: int = 2000
 
@@ -51,12 +62,17 @@ var has_return_point: bool = false
 var _flags: Dictionary[StringName, Variant] = {}
 
 
+func _init() -> void:
+	_watch_party()
+
+
 ## Back to a new game: starting money, no flags, no location.
 func reset() -> void:
 	money = STARTING_MONEY
 	player = _new_player()
 	inventory.clear()
 	party = _new_party(player, inventory)
+	_watch_party()
 	_flags.clear()
 	level_path = ""
 	spawn = &""
@@ -100,12 +116,47 @@ func set_flag(flag: StringName, value: Variant = true) -> void:
 	if _flags.has(flag) and _flags[flag] == value:
 		return
 	_flags[flag] = value
+	_after_flag(flag)
 	flag_changed.emit(flag, value)
 
 
 func clear_flag(flag: StringName) -> void:
 	if _flags.erase(flag):
+		_after_flag(flag)
 		flag_changed.emit(flag, null)
+
+
+## The flag that says [param family] is mastered.
+static func mastery_flag(family: EquipmentData.Family) -> StringName:
+	return StringName(MASTERY_PREFIX + String(EquipmentData.Family.keys()[family]).to_lower())
+
+
+## Copies the weapon progress flags onto Sergio: masteries and His Father's
+## Hands. Runs whenever one of those flags changes.
+func apply_weapon_progress() -> void:
+	var learned: Array[EquipmentData.Family] = []
+	for family: EquipmentData.Family in MASTERABLE:
+		if is_flag_set(mastery_flag(family)):
+			learned.append(family)
+	player.masteries = learned
+	player.fathers_hands = is_flag_set(FATHERS_HANDS_FLAG)
+
+
+func _after_flag(flag: StringName) -> void:
+	if flag == FATHERS_HANDS_FLAG or String(flag).begins_with(MASTERY_PREFIX):
+		apply_weapon_progress()
+
+
+## Grail and personal weapons record that they were found
+## ([method EquipmentData.get_acquired_flag]), however they arrive: a quest
+## reward, a shop, a developer unlock.
+func _watch_party() -> void:
+	party.acquired.connect(_on_acquired)
+
+
+func _on_acquired(item: EquipmentData) -> void:
+	if item.tracks_acquisition:
+		set_flag(item.get_acquired_flag())
 
 
 ## Every flag that is set, for saving and debugging. A copy.

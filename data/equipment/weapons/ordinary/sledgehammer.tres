@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_aolnd"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_dfxhq"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_gfqup"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_5nv8h"]
+
+[sub_resource type="Resource" id="Resource_bw6sf"]
+script = ExtResource("2_dfxhq")
+attack = 9
+
+[resource]
+script = ExtResource("4_5nv8h")
+kind = 5
+family = 3
+modifiers = SubResource("Resource_bw6sf")
+basic_power_percent = 150
+basic_recovery = 140.0
+id = &"sledgehammer"
+display_name = "Sledgehammer"
+description = "PLACEHOLDER description."
+price = 4000
+usable_in_combat = false

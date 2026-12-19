@@ -89,8 +89,37 @@ func on_action(action: BattleAction) -> void:
 				helped = true
 	var gain: int = kit().charges_per_action + (kit().charges_for_care if cared else 0)
 	charges = mini(charges + gain, kit().max_charges)
+	_night_shift(action)
 	if helped:
 		_mark(action)
+
+
+## Night Shift: a successful incapacitation (a stun her own action added; a
+## boss delay alone never counts) restores one Triage charge, up to three;
+## a successful disarm restores 5 SP. Once per action each; counters and
+## other reactions never get here.
+func _night_shift(action: BattleAction) -> void:
+	var incap: PassiveData = owner.passive(&"incap_charge")
+	var disarm: PassiveData = owner.passive(&"sp_on_disarm")
+	if incap == null and disarm == null:
+		return
+	var stunned: bool = false
+	var disarmed: bool = false
+	for hit: BattleAction.Hit in action.hits:
+		if hit.counter or hit.source(action) != owner or not hit.target.is_enemy_of(owner):
+			continue
+		for st: StatusData in hit.statuses_added:
+			stunned = stunned or st.stun
+			disarmed = disarmed or st.tags.has(&"disarm")
+	if stunned and incap != null:
+		var cap: int = mini(incap.limit if incap.limit > 0 else kit().max_charges, kit().max_charges)
+		if charges < cap:
+			charges = mini(charges + incap.amount, cap)
+			action.notes.append("%s: Triage %d." % [incap.display_name, charges])
+	if disarmed and disarm != null:
+		var back: int = owner.state.restore_stamina(disarm.amount)
+		if back > 0:
+			action.notes.append("%s: +%d SP." % [disarm.display_name, back])
 
 
 func react(action: BattleAction) -> void:

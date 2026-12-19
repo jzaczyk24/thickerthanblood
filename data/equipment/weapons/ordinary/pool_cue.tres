@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_5lyue"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_2gyw1"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_wfsmg"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_xin7x"]
+
+[sub_resource type="Resource" id="Resource_aq46s"]
+script = ExtResource("2_2gyw1")
+attack = 3
+
+[sub_resource type="Resource" id="Resource_8s3u1"]
+script = ExtResource("3_wfsmg")
+effect = &"accuracy"
+display_name = "Pool Cue"
+description = "+15 accuracy."
+amount = 15
+affects = "Accuracy"
+
+[sub_resource type="Resource" id="Resource_dm5kq"]
+script = ExtResource("3_wfsmg")
+effect = &"crit_points"
+display_name = "Pool Cue"
+description = "+5 critical chance."
+amount = 5
+affects = "Criticals"
+
+[resource]
+script = ExtResource("4_xin7x")
+kind = 5
+family = 6
+modifiers = SubResource("Resource_aq46s")
+passives = Array[ExtResource("3_wfsmg")]([SubResource("Resource_8s3u1"), SubResource("Resource_dm5kq")])
+id = &"pool_cue"
+display_name = "Pool Cue"
+description = "PLACEHOLDER description."
+price = 1500
+usable_in_combat = false

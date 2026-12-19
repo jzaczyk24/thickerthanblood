@@ -8,7 +8,10 @@ extends Control
 ## then fight. Every kit skill,
 ## signature option and ultimate can be reached from here; "Meters start
 ## full" makes the ultimates available on the first turn. Everyone starts
-## fresh each fight; nothing touches the saved game.
+## fresh each fight; nothing touches the saved game, except the rows
+## marked "Saved game" (developer unlocks: Sergio's weapon masteries, His
+## Father's Hands, every grail and personal weapon, see [DevUnlocks]); the
+## lab's Sergio uses those.
 ##
 ## Up and down choose a row. Interact toggles or steps the row (or starts
 ## the fight); left and right step counts and settings. Cancel goes back to
@@ -70,6 +73,8 @@ var terms_possible: bool = false
 ## [method get_piece_options]).
 var loadout_pick: Array[int] = [0, 0, 0, 0]
 var piece_pick: Array[int] = [0, 0, 0, 0]
+## Melee weapon per party slot (0: empty slot, then [method get_weapon_options]).
+var weapon_pick: Array[int] = [0, 0, 0, 0]
 ## Who wears Ettore's Watch: 0 nobody, 1 Sergio, 2 Alex.
 var watch_on: int = 0
 ## The last fight's party (shared bag and equipment), for tests.
@@ -171,6 +176,10 @@ func start_fight() -> CombatScene:
 	for i: int in PARTY.size():
 		if party_on[i]:
 			var state := CharacterState.new(_for_fight(_party_data[i]))
+			if i == 0:
+				# The saved game's weapon progress (developer unlocks).
+				state.masteries = GameState.player.masteries.duplicate()
+				state.fathers_hands = GameState.player.fathers_hands
 			group.add_member(state)
 			_dress(group, state, i)
 			members.append(state)
@@ -214,6 +223,12 @@ func _dress(group: Party, state: CharacterState, i: int) -> void:
 	var loadouts: Array[LoadoutData] = get_loadout_options(i)
 	if loadout_pick[i] > 0 and loadout_pick[i] <= loadouts.size():
 		group.apply_loadout(state, loadouts[loadout_pick[i] - 1])
+	var weapons: Array[EquipmentData] = get_weapon_options(i)
+	if weapon_pick[i] > 0 and weapon_pick[i] <= weapons.size():
+		var weapon: EquipmentData = weapons[weapon_pick[i] - 1]
+		if not group.owns(weapon) or (not weapon.unique and not group.inventory.has(weapon)):
+			group.acquire(weapon)
+		group.equip(state, weapon, EquipmentData.Slot.WEAPON)
 	var pieces: Array[EquipmentData] = get_piece_options(i)
 	if piece_pick[i] > 0 and piece_pick[i] <= pieces.size():
 		var piece: EquipmentData = pieces[piece_pick[i] - 1]
@@ -230,6 +245,15 @@ func _dress(group: Party, state: CharacterState, i: int) -> void:
 ## Sample loadouts for party slot [param i].
 func get_loadout_options(i: int) -> Array[LoadoutData]:
 	return EquipmentCatalog.get_loadouts(_party_data[i].id)
+
+
+## Melee weapons party slot [param i] can hold (His Father's Hands is the
+## empty slot, never held).
+func get_weapon_options(i: int) -> Array[EquipmentData]:
+	var probe := CharacterState.new(_party_data[i])
+	return EquipmentCatalog.get_all().filter(func(item: EquipmentData) -> bool:
+		return item.kind == EquipmentData.Kind.WEAPON and not item.tags.has(&"mastery") \
+				and probe.why_cannot_wear(item) == "")
 
 
 ## Every piece party slot [param i] could wear, except Ettore's Watch (its
@@ -321,6 +345,14 @@ func _step(index: int, step: int) -> void:
 			piece_pick[i] = wrapi(piece_pick[i] + step, 0, get_piece_options(i).size() + 1)
 		"watch":
 			watch_on = wrapi(watch_on + step, 0, WATCH_WEARERS.size())
+		"weapon":
+			weapon_pick[i] = wrapi(weapon_pick[i] + step, 0, get_weapon_options(i).size() + 1)
+		"mastery":
+			DevUnlocks.set_mastery_count(wrapi(DevUnlocks.mastery_count() + step, 0, GameStateNode.MASTERABLE.size() + 1))
+		"hands":
+			DevUnlocks.set_fathers_hands(not GameState.is_flag_set(GameStateNode.FATHERS_HANDS_FLAG))
+		"grails":
+			_note.text = "Added %d grail and personal weapons to the saved game's bag." % DevUnlocks.grant_all_grails()
 		_:
 			return
 	_redraw()
@@ -396,9 +428,22 @@ func _redraw() -> void:
 				loadouts[loadout_pick[i] - 1].display_name if loadout_pick[i] > 0 else "none"])
 		var pieces: Array[EquipmentData] = get_piece_options(i)
 		var piece: EquipmentData = pieces[piece_pick[i] - 1] if piece_pick[i] > 0 else null
+		var weapons: Array[EquipmentData] = get_weapon_options(i)
+		var weapon: EquipmentData = weapons[weapon_pick[i] - 1] if weapon_pick[i] > 0 else null
+		var empty: String = "His Father’s Hands" if i == 0 and GameState.player.fathers_hands else "bare hands"
+		_add("weapon", i, "  %s weapon: %s" % [who, empty if weapon == null else "%s (%s)" % [weapon.display_name,
+				EquipmentData.family_name(weapon.family)]])
 		_add("piece", i, "  %s extra piece: %s" % [who, "none" if piece == null else "%s (%s) %s" % [
 				piece.display_name, EquipmentData.kind_name(piece.kind), piece.describe_passives()]])
 	_add("watch", 0, "Ettore's Watch on: %s (Accessory 1)" % WATCH_WEARERS[watch_on])
+	if DevUnlocks.allowed():
+		var families := PackedStringArray()
+		for family: EquipmentData.Family in GameState.player.masteries:
+			families.append(EquipmentData.family_name(family))
+		_add("mastery", 0, "Saved game: Sergio masteries %d/%d %s" % [DevUnlocks.mastery_count(),
+				GameStateNode.MASTERABLE.size(), ", ".join(families)])
+		_add("hands", 0, "Saved game: His Father's Hands unlocked: %s" % _yes(GameState.player.fathers_hands))
+		_add("grails", 0, "Saved game: give every grail and personal weapon")
 	_add("full", 0, "Meters start full (ultimates ready): %s" % _yes(meters_full))
 	_add("test_skills", 0, "Shared-rule test skills too: %s" % _yes(test_skills))
 	_add("terms", 0, "Terms possible (The Sit-Down): %s" % _yes(terms_possible))

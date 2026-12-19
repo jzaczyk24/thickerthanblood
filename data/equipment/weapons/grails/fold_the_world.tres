@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_nrkwp"]
+[ext_resource type="Resource" path="res://data/abilities/weapons/bah_gawd.tres" id="2_q3njp"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="3_a858t"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="4_b5314"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="5_hirlo"]
+
+[sub_resource type="Resource" id="Resource_ai5px"]
+script = ExtResource("3_a858t")
+attack = 6
+
+[sub_resource type="Resource" id="Resource_gqiyw"]
+script = ExtResource("4_b5314")
+effect = &"threat_on_hit"
+display_name = "Fold the World"
+description = "Hits raise threat."
+amount = 1
+limit = 3
+affects = "Threat"
+
+[sub_resource type="Resource" id="Resource_4c7ao"]
+script = ExtResource("4_b5314")
+effect = &"vs_incapacitated"
+display_name = "Fold the World"
+description = "Bonus damage to incapacitated opponents. Against a staggered boss, spends the finisher window."
+amount = 30
+affects = "Stunned foes"
+
+[resource]
+script = ExtResource("5_hirlo")
+kind = 5
+family = 6
+modifiers = SubResource("Resource_ai5px")
+passives = Array[ExtResource("4_b5314")]([SubResource("Resource_gqiyw"), SubResource("Resource_4c7ao")])
+grants_skills = Array[ExtResource("1_nrkwp")]([ExtResource("2_q3njp")])
+inscription = "FTW · 5/14/98"
+tracks_acquisition = true
+unique = true
+id = &"fold_the_world"
+display_name = "Fold the World"
+description = "A “souvenir” from the Elks Lodge from the night Taz declared himself FTW champion."
+usable_in_combat = false

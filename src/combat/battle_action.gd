@@ -59,6 +59,10 @@ class Hit:
 	## Who struck, when not the action's actor (a counter); else null.
 	var by: Combatant
 	## Who it was aimed at, when someone stepped in; else null.
+	## A Put It on My Tab critical.
+	var on_the_tab: bool = false
+	## Dread: applied by Cuando Lleguemos a Casa, or its hit landing.
+	var dread: bool = false
 	## Ettore's Watch, not deliberate cover, put the interceptor there.
 	var by_watch: bool = false
 	## What kept them at 1 HP when it wasn't a status (the Rosary).

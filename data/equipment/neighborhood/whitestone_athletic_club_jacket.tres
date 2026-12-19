@@ -1,15 +1,16 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_blm16"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_okwfs"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_dsach"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_okwfs"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_dsach"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_m77qj"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_havco"]
 
-[sub_resource type="Resource" id="Resource_m77qj"]
-script = ExtResource("1_blm16")
+[sub_resource type="Resource" id="Resource_vfvup"]
+script = ExtResource("2_dsach")
 defense = 3
 
-[sub_resource type="Resource" id="Resource_havco"]
-script = ExtResource("2_okwfs")
+[sub_resource type="Resource" id="Resource_xf4xm"]
+script = ExtResource("3_m77qj")
 effect = &"counter_after_cover"
 display_name = "Whitestone A.C."
 description = "Counter after successfully covering an ally."
@@ -17,9 +18,9 @@ amount = 1
 affects = "Interceptions"
 
 [resource]
-script = ExtResource("3_dsach")
-modifiers = SubResource("Resource_m77qj")
-passives = Array[ExtResource("2_okwfs")]([SubResource("Resource_havco")])
+script = ExtResource("4_havco")
+modifiers = SubResource("Resource_vfvup")
+passives = Array[ExtResource("3_m77qj")]([SubResource("Resource_xf4xm")])
 unique = true
 id = &"whitestone_athletic_club_jacket"
 display_name = "Whitestone Athletic Club Jacket"

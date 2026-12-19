@@ -2,8 +2,10 @@ extends SceneTree
 ## Writes the equipment from docs/COMBAT_DESIGN.md ("Equipment", "Grail
 ## items", "Neighborhood gear"): the standard accessories, Ettore's Watch and
 ## the personal heirlooms, the neighborhood finds, the clothing the sample
-## loadouts wear, the four sample loadouts, and the prototype's four pieces
-## migrated to the new slots. Also sets each character's weapon families.
+## loadouts wear, the four sample loadouts, and the prototype's pieces
+## migrated to the new slots. Weapons (the prototype's bat and The Golden
+## Gloves included) and weapon families: tools/build_weapons_data.gd, run
+## after this.
 ##
 ##   godot --headless --path . -s res://tools/build_combat_lab_data.gd
 ##   godot --headless --path . -s res://tools/build_kits_data.gd
@@ -35,20 +37,17 @@ func _initialize() -> void:
 	_heirlooms()
 	_neighborhood()
 	_loadouts()
-	_families()
 	print("equipment data written: %d pieces" % _made.size())
 	quit()
 
 
 ## The three-slot prototype's pieces, same ids and numbers, in their new
-## slots: jackets in Top, the chain an accessory, the bat a two-handed blunt
-## weapon.
+## slots: jackets in Top, the chain an accessory. The bat is a weapon now
+## (tools/build_weapons_data.gd).
 func _prototype() -> void:
 	_piece("", "track_jacket", "Track jacket", K.TOP, PLACEHOLDER, 800, {"defense": 2})
 	_piece("", "leather_jacket", "Leather jacket", K.TOP, PLACEHOLDER, 1500, {"defense": 5})
 	_piece("", "lucky_chain", "Lucky chain", K.ACCESSORY, PLACEHOLDER, 600, {"speed": 2, "max_stamina": 5})
-	_piece("", "aluminum_bat", "Aluminum bat", K.WEAPON, PLACEHOLDER, 1200, {"attack": 4},
-			{"family": F.TWO_HANDED_BLUNT})
 
 
 ## What the sample loadouts wear ("Sample loadouts"). Headgear compares VIT,
@@ -181,15 +180,6 @@ func _neighborhood() -> void:
 	_piece(d, "last_train_home", "Last Train Home", K.ACCESSORY, PLACEHOLDER, 9000, {}, _with(grail, {"passives": [
 		_passive(&"advance_on_fall", "Last Train Home", "Advance the wearer's turn when a teammate falls.", 35,
 				{"affects": "Turn order"})]}))
-	_piece(d, "the_golden_gloves", "The Golden Gloves", K.WEAPON,
-			"The leather is cracked. The stitching has been repaired three times. The man who wore them went 38–2.",
-			0, {"attack": 3}, _with(grail, {"family": F.FIST, "unarmed": true, "bypass": 30, "passives": [
-		_passive(&"streak_damage", "Golden Gloves",
-				"Each consecutive successful attack adds 5% damage up to 15%. A miss resets the streak.", 5,
-				{"limit": 15, "affects": "Attacks"}),
-		_passive(&"counter_advance", "Golden Gloves",
-				"A successful counter advances the wearer once per incoming action.", 35,
-				{"affects": "Counters"})]}))
 	_piece(d, "jamaica_avenue_exclusive", "Jamaica Avenue Exclusive", K.FOOTWEAR, PLACEHOLDER, 15000,
 			{"speed": 2}, _with(grail, {"passives": [
 		_passive(&"heat_on_crit", "Jamaica Avenue Exclusive",
@@ -214,26 +204,6 @@ func _loadouts() -> void:
 			"basketball_sneakers", "diamond_studs", "lucky_metrocard"])
 	_loadout("tina_combat_medic", "Tina · Combat Medic", &"tina", ["ems_cap", "ems_duty_jacket",
 			"tactical_trousers", "duty_boots", "ems_trauma_shears", "rosary"])
-
-
-## "Melee weapons": who favors what; Tina refuses lethal blades and firearms.
-func _families() -> void:
-	var table: Dictionary[String, Array] = {
-		"player": [[], []],
-		"alex": [[F.ONE_HANDED_BLUNT, F.HANDGUN], []],
-		"dee": [[F.FIST, F.BLADE], []],
-		"tina": [[F.DEFENSIVE, F.ONE_HANDED_BLUNT, F.IMPROVISED, F.TASER], [F.BLADE, F.HANDGUN]],
-	}
-	for id_: String in table:
-		var path: String = PARTY + id_ + ".tres"
-		var data: CharacterData = load(path)
-		var favored: Array[EquipmentData.Family] = []
-		favored.assign(table[id_][0])
-		var refused: Array[EquipmentData.Family] = []
-		refused.assign(table[id_][1])
-		data.favored_families = favored
-		data.refused_families = refused
-		_save(data, path)
 
 
 func _loadout(id_: String, title: String, who: StringName, ids: Array) -> void:

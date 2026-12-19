@@ -6,7 +6,10 @@ extends RefCounted
 const ROOT: String = "res://data/equipment/"
 const LOADOUTS: String = "res://data/loadouts/"
 
+const FAMILIES: String = "res://data/weapons/families/"
+
 static var _by_id: Dictionary[StringName, EquipmentData] = {}
+static var _families: Dictionary[int, FamilyData] = {}
 
 
 ## Every piece, sorted by kind then name.
@@ -23,6 +26,26 @@ static func get_all() -> Array[EquipmentData]:
 static func find(id_: StringName) -> EquipmentData:
 	_load()
 	return _by_id.get(id_, null)
+
+
+## The family's rules (basic attack, proficiency), or null if not authored.
+static func get_family(family: EquipmentData.Family) -> FamilyData:
+	if _families.is_empty():
+		for path: String in _files(FAMILIES):
+			var data: FamilyData = load(path) as FamilyData
+			if data != null:
+				_families[data.family] = data
+	return _families.get(family, null)
+
+
+## Every authored family, in enum order.
+static func get_families() -> Array[FamilyData]:
+	get_family(EquipmentData.Family.UNARMED)
+	var out: Array[FamilyData] = []
+	for value: int in EquipmentData.Family.values():
+		if _families.has(value):
+			out.append(_families[value])
+	return out
 
 
 ## Sample loadouts for [param character] (every one if empty), by id.

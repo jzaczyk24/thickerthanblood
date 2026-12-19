@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_wlyxl"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_6mped"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_fo32h"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_da7f3"]
+
+[sub_resource type="Resource" id="Resource_k1tls"]
+script = ExtResource("2_6mped")
+attack = 3
+
+[sub_resource type="Resource" id="Resource_3cqph"]
+script = ExtResource("3_fo32h")
+effect = &"stagger_points"
+display_name = "Weighted Gloves"
+description = "+15 stagger chance."
+amount = 15
+affects = "Stagger"
+
+[resource]
+script = ExtResource("4_da7f3")
+kind = 5
+family = 1
+modifiers = SubResource("Resource_k1tls")
+passives = Array[ExtResource("3_fo32h")]([SubResource("Resource_3cqph")])
+id = &"weighted_gloves"
+display_name = "Weighted Gloves"
+description = "PLACEHOLDER description."
+price = 3000
+usable_in_combat = false

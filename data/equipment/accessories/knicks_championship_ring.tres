@@ -1,24 +1,25 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_0oaoq"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_shq86"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_vxih3"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_shq86"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_vxih3"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_o8brn"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_53exs"]
 
-[sub_resource type="Resource" id="Resource_o8brn"]
-script = ExtResource("1_0oaoq")
+[sub_resource type="Resource" id="Resource_llbl8"]
+script = ExtResource("2_vxih3")
 
-[sub_resource type="Resource" id="Resource_53exs"]
-script = ExtResource("2_shq86")
+[sub_resource type="Resource" id="Resource_0c742"]
+script = ExtResource("3_o8brn")
 effect = &"immune"
 display_name = "Knicks Championship Ring"
 description = "Immunity to Despair."
 tags = Array[StringName]([&"despair"])
 
 [resource]
-script = ExtResource("3_vxih3")
+script = ExtResource("4_53exs")
 kind = 4
-modifiers = SubResource("Resource_o8brn")
-passives = Array[ExtResource("2_shq86")]([SubResource("Resource_53exs")])
+modifiers = SubResource("Resource_llbl8")
+passives = Array[ExtResource("3_o8brn")]([SubResource("Resource_0c742")])
 id = &"knicks_championship_ring"
 display_name = "Knicks Championship Ring (1973)"
 description = "You’ve suffered enough."

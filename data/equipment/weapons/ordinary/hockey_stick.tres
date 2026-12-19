@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_xovhe"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_x0cvs"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_iylmj"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_k8u3o"]
+
+[sub_resource type="Resource" id="Resource_ldq5d"]
+script = ExtResource("2_x0cvs")
+attack = 5
+
+[sub_resource type="Resource" id="Resource_admw2"]
+script = ExtResource("3_iylmj")
+effect = &"area_damage"
+display_name = "Hockey Stick"
+description = "Sweeps (area moves) deal 25% more damage."
+amount = 25
+affects = "Area moves"
+
+[resource]
+script = ExtResource("4_k8u3o")
+kind = 5
+family = 3
+modifiers = SubResource("Resource_ldq5d")
+passives = Array[ExtResource("3_iylmj")]([SubResource("Resource_admw2")])
+id = &"hockey_stick"
+display_name = "Hockey Stick"
+description = "PLACEHOLDER description."
+price = 2500
+usable_in_combat = false

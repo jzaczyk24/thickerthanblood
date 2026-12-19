@@ -53,6 +53,21 @@ var next_is_bonus: bool = false
 var skip_next: bool = false
 ## Five Finger Discount already lifted this fighter's item.
 var stolen_from: bool = false
+## Put It on My Tab: this fighter's next ordinary damaging action against
+## [member tab_target] is a guaranteed critical; [member tab_from] is Dee.
+var tab_target: Combatant = null
+var tab_from: Combatant = null
+## Cuando Lleguemos a Casa: turns left (counting this fighter's own) before
+## the Dread hit lands; 0 for none.
+var dread_turns: int = 0
+var dread_by: Combatant = null
+var dread_power: int = 0
+## Who this enemy last attacked (The Shop Steward reads it).
+var last_target: Combatant = null
+## This fighter's Guard covers [member covering] (The Walking Stick, Night
+## Shift); [member guard_contact] is the phonebook row Alex named.
+var guard_cover: bool = false
+var guard_contact: int = -1
 
 
 ## [param on_side] is a [enum Side]; typed int because Godot 4.8 rejects
@@ -152,6 +167,10 @@ func get_skills() -> Array[AbilityData]:
 	skills.append_array(state.data.skills)
 	if skills.is_empty() and state.data.special != null:
 		skills.append(state.data.special)
+	if not is_equipment_disabled():
+		for extra: AbilityData in state.get_weapon_skills():
+			if not skills.has(extra):
+				skills.append(extra)
 	return skills
 
 
@@ -175,6 +194,11 @@ func can_afford(ability: AbilityData) -> bool:
 
 func is_out() -> bool:
 	return departed or state.is_defeated()
+
+
+## A harmful status that ticks damage (bleeding).
+func is_bleeding() -> bool:
+	return statuses.any(func(e: StatusEffect) -> bool: return e.data.harmful and e.data.tick_percent > 0)
 
 
 func is_stunned() -> bool:
@@ -231,10 +255,12 @@ func why_immune(status: StatusData) -> String:
 			if effect.data.immune_tags.has(tag):
 				return effect.data.display_name
 	if not is_equipment_disabled():
-		for item: EquipmentData in state.get_worn():
-			for tag: StringName in status.tags:
-				if item.get_immune_tags().has(tag):
-					return item.display_name
+		var gear_tags: Array[StringName] = state.get_immune_tags()
+		for tag: StringName in status.tags:
+			if gear_tags.has(tag):
+				for passive: PassiveData in state.get_passives():
+					if passive.effect == &"immune" and passive.tags.has(tag):
+						return passive.display_name
 	return ""
 
 
@@ -327,3 +353,8 @@ func clear_for_knockout() -> void:
 	bonus_pending = false
 	next_is_bonus = false
 	skip_next = false
+	tab_target = null
+	tab_from = null
+	dread_turns = 0
+	dread_by = null
+	guard_cover = false

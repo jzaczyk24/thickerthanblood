@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_2wmhq"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_ibrsr"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_an3sh"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_wc4th"]
+
+[sub_resource type="Resource" id="Resource_et8ml"]
+script = ExtResource("2_ibrsr")
+attack = 4
+
+[sub_resource type="Resource" id="Resource_nnyng"]
+script = ExtResource("3_an3sh")
+effect = &"inflict"
+display_name = "Boombox"
+description = "Hits can confuse (25%)."
+amount = 25
+tags = Array[StringName]([&"confused"])
+affects = "Confusion"
+
+[resource]
+script = ExtResource("4_wc4th")
+kind = 5
+family = 6
+modifiers = SubResource("Resource_et8ml")
+passives = Array[ExtResource("3_an3sh")]([SubResource("Resource_nnyng")])
+basic_recovery = 120.0
+id = &"boombox"
+display_name = "Boombox"
+description = "PLACEHOLDER description."
+price = 4000
+usable_in_combat = false

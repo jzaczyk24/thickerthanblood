@@ -1,17 +1,18 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_xksod"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_oi0f0"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_8t10b"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_oi0f0"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_8t10b"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_8613i"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_oyp0m"]
 
-[sub_resource type="Resource" id="Resource_8613i"]
-script = ExtResource("1_xksod")
+[sub_resource type="Resource" id="Resource_vy058"]
+script = ExtResource("2_8t10b")
 defense = 1
 speed = 1
 
 [resource]
-script = ExtResource("3_8t10b")
-modifiers = SubResource("Resource_8613i")
+script = ExtResource("4_oyp0m")
+modifiers = SubResource("Resource_vy058")
 id = &"throwback_jersey"
 display_name = "Throwback jersey"
 description = "PLACEHOLDER description."

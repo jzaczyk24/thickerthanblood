@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_6m8tr"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_vk4sr"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_f81sf"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_y4v0d"]
+
+[sub_resource type="Resource" id="Resource_sssls"]
+script = ExtResource("2_vk4sr")
+attack = 1
+
+[sub_resource type="Resource" id="Resource_fwn8e"]
+script = ExtResource("3_f81sf")
+effect = &"evasion_points"
+display_name = "Umbrella"
+description = "+10 evasion."
+amount = 10
+affects = "Evasion"
+
+[resource]
+script = ExtResource("4_y4v0d")
+kind = 5
+family = 6
+modifiers = SubResource("Resource_sssls")
+passives = Array[ExtResource("3_f81sf")]([SubResource("Resource_fwn8e")])
+id = &"umbrella"
+display_name = "Umbrella"
+description = "PLACEHOLDER description."
+price = 1000
+usable_in_combat = false

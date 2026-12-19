@@ -13,6 +13,11 @@ var marks: int = 0
 var changed_this_turn: bool = false
 ## Style of his previous action, or -1 before he has acted.
 var last_style: int = -1
+## His Father's Hands: the next successful interception earns a second mark
+## (reset by each normal Sergio turn).
+var double_mark_ready: bool = true
+## His Father's Hands: Made in Queens ended the fight; he offers a hand.
+var offered_hand: bool = false
 
 
 func kit() -> SergioKitData:
@@ -94,18 +99,29 @@ func on_action(action: BattleAction) -> void:
 	if action.kind == BattleAction.Kind.ULTIMATE or action.kind == BattleAction.Kind.FREE:
 		return
 	var earned: bool = false
+	var intercepted: bool = false
 	for hit: BattleAction.Hit in action.hits:
 		if hit.source(action) == owner and hit.weakness and not hit.missed:
 			earned = true
-		if hit.target == owner and hit.intercepted_for != null:
+		if hit.target == owner and hit.intercepted_for != null and not hit.missed:
 			earned = true
+			intercepted = true
 	if action.actor == owner and action.kind == BattleAction.Kind.SPECIAL and last_style >= 0 \
 			and style != last_style and action.hits.any(func(h: BattleAction.Hit) -> bool: return h.landed()):
 		earned = true
 	if action.actor == owner and action.is_normal():
 		last_style = style
-	if earned and marks < kit().marks_needed:
-		marks += 1
+		double_mark_ready = true
+	# His Father's Hands: the sole exception to one mark per action. One
+	# incoming action never awards more than two; the cap stays four.
+	var gain: int = 1
+	var double: PassiveData = owner.passive(&"interception_double_mark")
+	if intercepted and double != null and double_mark_ready:
+		gain = 2
+		double_mark_ready = false
+	var cap: int = kit().marks_needed if double == null or double.limit <= 0 else mini(double.limit, kit().marks_needed)
+	if earned and marks < cap:
+		marks = mini(marks + gain, cap)
 		action.notes.append("Made in Queens %d/%d." % [marks, kit().marks_needed])
 
 
@@ -194,5 +210,32 @@ func run_ultimate(target: Combatant) -> BattleAction:
 	var weak: bool = not target.state.data.weaknesses.is_empty()
 	battle.strike(action, owner, target, move,
 			{"single": true, "weakness": weak, "bypass": 0 if weak else kit().base_strike_bypass})
+	# His Father's Hands: the watch adjustment stays, then the little
+	# combination his father taught him.
+	var lesson: PassiveData = owner.passive(&"ultimate_note")
+	if lesson != null:
+		action.notes.append(lesson.description)
+		offered_hand = battle.get_living_enemies().is_empty()
 	action.effects.append(&"flash")
 	return battle.finish(action, TurnTimeline.STANDARD)
+
+
+## His Father's Hands: if Made in Queens ended the fight, Sergio offers a
+## hand to the nearest kneeling friend (a fallen ally first, else the most
+## hurt). No free revive.
+func victory_note() -> String:
+	if not offered_hand:
+		return ""
+	var friend: Combatant = null
+	for member: Combatant in battle.party:
+		if member == owner or member.departed:
+			continue
+		if friend == null or (member.is_out() and not friend.is_out()) \
+				or (member.is_out() == friend.is_out() and _fraction(member) < _fraction(friend)):
+			friend = member
+	return "PLACEHOLDER: %s offers %s a hand." % [owner.get_display_name(),
+			friend.get_display_name() if friend != null else "the crew"]
+
+
+func _fraction(c: Combatant) -> float:
+	return float(c.state.health) / float(maxi(c.state.get_max_health(), 1))

@@ -1,18 +1,19 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_gv8g7"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_ob83j"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_kp4ls"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ob83j"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_kp4ls"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_seo74"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_wu176"]
 
-[sub_resource type="Resource" id="Resource_seo74"]
-script = ExtResource("1_gv8g7")
+[sub_resource type="Resource" id="Resource_lv83j"]
+script = ExtResource("2_kp4ls")
 speed = 1
 luck = 1
 
 [resource]
-script = ExtResource("3_kp4ls")
+script = ExtResource("4_wu176")
 kind = 3
-modifiers = SubResource("Resource_seo74")
+modifiers = SubResource("Resource_lv83j")
 id = &"italian_loafers"
 display_name = "Italian loafers"
 description = "PLACEHOLDER description."

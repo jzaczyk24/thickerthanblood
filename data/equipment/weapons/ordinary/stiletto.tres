@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_leecd"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_ui4m0"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_jxrr2"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_v8rby"]
+
+[sub_resource type="Resource" id="Resource_tt73b"]
+script = ExtResource("2_ui4m0")
+attack = 3
+
+[resource]
+script = ExtResource("4_v8rby")
+kind = 5
+family = 4
+modifiers = SubResource("Resource_tt73b")
+defense_bypass_percent = 30
+id = &"stiletto"
+display_name = "Stiletto"
+description = "PLACEHOLDER description."
+price = 4000
+usable_in_combat = false

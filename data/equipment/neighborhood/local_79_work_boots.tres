@@ -1,15 +1,16 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_3up67"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_4oltm"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_opxpd"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_4oltm"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_opxpd"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_0k0aq"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_m6ocx"]
 
-[sub_resource type="Resource" id="Resource_0k0aq"]
-script = ExtResource("1_3up67")
+[sub_resource type="Resource" id="Resource_gnumc"]
+script = ExtResource("2_opxpd")
 defense = 2
 
-[sub_resource type="Resource" id="Resource_m6ocx"]
-script = ExtResource("2_4oltm")
+[sub_resource type="Resource" id="Resource_u2bs4"]
+script = ExtResource("3_0k0aq")
 effect = &"steady_footing"
 display_name = "Local 79"
 description = "Resist all knockback, stagger and turn delay."
@@ -17,10 +18,10 @@ amount = 1
 affects = "Stagger, delays"
 
 [resource]
-script = ExtResource("3_opxpd")
+script = ExtResource("4_m6ocx")
 kind = 3
-modifiers = SubResource("Resource_0k0aq")
-passives = Array[ExtResource("2_4oltm")]([SubResource("Resource_m6ocx")])
+modifiers = SubResource("Resource_gnumc")
+passives = Array[ExtResource("3_0k0aq")]([SubResource("Resource_u2bs4")])
 unique = true
 id = &"local_79_work_boots"
 display_name = "Local 79 Work Boots"

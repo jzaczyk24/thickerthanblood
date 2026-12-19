@@ -1,22 +1,23 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_53eou"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_6kebu"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_b021f"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_6kebu"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_b021f"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_26gkq"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_f7whe"]
 
-[sub_resource type="Resource" id="Resource_26gkq"]
-script = ExtResource("1_53eou")
+[sub_resource type="Resource" id="Resource_oogyr"]
+script = ExtResource("2_b021f")
 
-[sub_resource type="Resource" id="Resource_f7whe"]
-script = ExtResource("2_6kebu")
+[sub_resource type="Resource" id="Resource_gxgkx"]
+script = ExtResource("3_26gkq")
 effect = &"full_influence"
 display_name = "Signet Ring"
 description = "Alex starts at full Influence."
 amount = 1
 affects = "Influence"
 
-[sub_resource type="Resource" id="Resource_oogyr"]
-script = ExtResource("2_6kebu")
+[sub_resource type="Resource" id="Resource_uhjrs"]
+script = ExtResource("3_26gkq")
 effect = &"terms_odds"
 display_name = "Signet Ring"
 description = "Better odds when terms are possible."
@@ -25,10 +26,10 @@ affects = "The Sit-Down"
 dormant_reason = "The Sit-Down always works when terms are possible; there are no odds to improve yet."
 
 [resource]
-script = ExtResource("3_b021f")
+script = ExtResource("4_f7whe")
 kind = 4
-modifiers = SubResource("Resource_26gkq")
-passives = Array[ExtResource("2_6kebu")]([SubResource("Resource_f7whe"), SubResource("Resource_oogyr")])
+modifiers = SubResource("Resource_oogyr")
+passives = Array[ExtResource("3_26gkq")]([SubResource("Resource_gxgkx"), SubResource("Resource_uhjrs")])
 allowed_characters = Array[StringName]([&"alex"])
 unique = true
 sellable = false

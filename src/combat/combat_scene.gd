@@ -87,6 +87,15 @@ var _signature: Array[KitOption] = []
 var _pending_signature: int = -1
 var _pending_target: Combatant
 var _buffs: Array[StatusEffect] = []
+## What the PICK menu chooses: &"buff" (Hostile Takeover), &"tab" (Put It on
+## My Tab's enemy) or &"contact" (the cooling contact I'm Here ticks down).
+var _pick_kind: StringName = &"buff"
+## PICK rows' explanations, for the message line.
+var _pick_lines: PackedStringArray = []
+## Who the pending Guard covers (The Walking Stick, Night Shift).
+var _pending_cover: Combatant
+var _pick_targets: Array[Combatant] = []
+var _pick_values: Array[int] = []
 ## Seconds the next pause waits on top of turn_delay, for cut-ins.
 var _extra_wait: float = 0.0
 ## Every cut-in line shown this fight, for tests: "Speaker: text".
@@ -262,7 +271,11 @@ func _pick(index: int) -> void:
 				1:
 					_show_skills()
 				2:
-					battle.guard()
+					var covers: Array[Combatant] = battle.get_guard_cover_targets()
+					if covers.is_empty():
+						battle.guard()
+					else:
+						_choose_target(&"guard", ([_actor()] as Array[Combatant]) + covers)
 				3:
 					_show_items()
 				4:
@@ -305,7 +318,13 @@ func _pick(index: int) -> void:
 			else:
 				battle.use_signature(index)
 		Mode.PICK:
-			battle.use_skill(_pending_skill, _pending_target, index)
+			match _pick_kind:
+				&"contact":
+					battle.guard(_pending_cover, _pick_values[index] if index < _pick_values.size() else -1)
+				&"tab":
+					battle.use_skill(_pending_skill, _pending_target, index)
+				_:
+					battle.use_skill(_pending_skill, _pending_target, index)
 		Mode.ITEM:
 			if index >= _items.size():
 				return
@@ -355,8 +374,12 @@ func _act(target: Combatant, command: StringName = &"") -> void:
 		&"skill":
 			if _pending_skill.effect == &"hostile_takeover" and target.get_buffs().size() > 1:
 				_show_pick(target)
+			elif _pending_skill.effect == &"put_on_my_tab" and battle.get_living_enemies().size() > 1:
+				_show_tab_pick(target)
 			else:
 				battle.use_skill(_pending_skill, target)
+		&"guard":
+			_guard_with_cover(target)
 		&"signature":
 			battle.use_signature(_pending_signature, target)
 		&"ultimate":
@@ -369,7 +392,9 @@ func _act(target: Combatant, command: StringName = &"") -> void:
 
 
 func _back() -> void:
-	if (mode == Mode.TARGET and _pending == &"skill") or mode == Mode.PICK:
+	if mode == Mode.PICK and _pick_kind == &"contact":
+		_show_commands()
+	elif (mode == Mode.TARGET and _pending == &"skill") or mode == Mode.PICK:
 		_show_skills()
 	elif mode == Mode.TARGET and _pending == &"signature":
 		_show_signature(_pending_signature)
@@ -415,12 +440,52 @@ func _show_signature(keep: int = 0) -> void:
 
 ## Which of [param target]'s buffs Hostile Takeover takes.
 func _show_pick(target: Combatant) -> void:
+	_pick_kind = &"buff"
 	_pending_target = target
 	_buffs = target.get_buffs()
 	var names := PackedStringArray()
+	_pick_lines = PackedStringArray()
 	for effect: StatusEffect in _buffs:
 		names.append(effect.describe())
+		_pick_lines.append("Take %s." % effect.describe())
 	_show_menu(Mode.PICK, "Take which?", names)
+
+
+## Put It on My Tab: which enemy [param ally]'s guaranteed critical is for.
+func _show_tab_pick(ally: Combatant) -> void:
+	_pick_kind = &"tab"
+	_pending_target = ally
+	_pick_targets = battle.get_living_enemies()
+	var names := PackedStringArray()
+	_pick_lines = PackedStringArray()
+	for foe: Combatant in _pick_targets:
+		names.append(_target_label(foe))
+		_pick_lines.append("%s's next hit on %s is a guaranteed critical. %s" % [ally.get_display_name(),
+				foe.get_display_name(), _actor().kit.skill_note(_pending_skill) if _actor().kit != null else ""])
+	_show_menu(Mode.PICK, "On whose tab?", names)
+
+
+## Guard, covering [param target] (the guard himself: no cover). Alex then
+## names a cooling contact for I'm Here, if any is cooling.
+func _guard_with_cover(target: Combatant) -> void:
+	var cover: Combatant = null if target == _actor() else target
+	var alex: AlexKit = _actor().kit as AlexKit
+	if cover == null or alex == null or alex.get_cooling().is_empty():
+		battle.guard(cover)
+		return
+	_pick_kind = &"contact"
+	_pending_cover = cover
+	_pick_values = []
+	_pick_lines = PackedStringArray()
+	var names := PackedStringArray()
+	var contacts: Array[ContactData] = alex.kit().get_equipped()
+	var cooling: Dictionary[int, int] = alex.get_cooling()
+	for i: int in cooling:
+		_pick_values.append(i)
+		names.append("%s  %d -> %d" % [contacts[i].ability.display_name, cooling[i], cooling[i] - 1])
+		_pick_lines.append("If Alex takes the hit: +1 Influence and %s is ready %s." % [contacts[i].contact_name,
+				"now" if cooling[i] == 1 else "in %d turns" % (cooling[i] - 1)])
+	_show_menu(Mode.PICK, "I'm Here: tick which?", names)
 
 
 func _show_items() -> void:
@@ -474,7 +539,13 @@ func _preview() -> void:
 	var order: Array[Combatant] = battle.get_turn_order()
 	match mode:
 		Mode.COMMAND:
-			if _selected in [0, 2, 3]:
+			if _selected == 0:
+				order = battle.preview_turn_order(battle.attack_recovery())
+				var weapon: EquipmentData = _actor().state.get_weapon() if _actor().is_party() else null
+				var names: PackedStringArray = battle.passives_for(null)
+				_show_message("Attack with %s.%s" % [weapon.display_name if weapon != null else "bare hands",
+						(" Applies: " + ", ".join(names) + ".") if not names.is_empty() else ""])
+			elif _selected in [2, 3]:
 				order = battle.preview_turn_order(TurnTimeline.STANDARD)
 			elif _selected == 5 and battle.get_ultimate_name() != "":
 				var why: String = battle.why_no_ultimate()
@@ -492,6 +563,11 @@ func _preview() -> void:
 					exempt.append(who.get_display_name())
 				if not exempt.is_empty():
 					text += " Exceptions: %s." % ", ".join(exempt)
+				var names: PackedStringArray = battle.passives_for(skill)
+				if not names.is_empty():
+					text += " Applies: %s." % ", ".join(names)
+				if _actor().kit != null and _actor().kit.skill_note(skill) != "":
+					text += " " + _actor().kit.skill_note(skill)
 				var why: String = battle.why_not(skill)
 				if why != "":
 					text += " " + why
@@ -507,8 +583,8 @@ func _preview() -> void:
 							targets[0] if option.ability.is_single_target() and not targets.is_empty() else null)
 				_show_message(option.detail + ("" if option.enabled else " " + option.why))
 		Mode.PICK:
-			if _selected < _buffs.size():
-				_show_message("Take %s." % _buffs[_selected].describe())
+			if _selected < _pick_lines.size():
+				_show_message(_pick_lines[_selected])
 		Mode.TARGET:
 			if _selected < _targets.size():
 				var target: Combatant = _targets[_selected]
@@ -518,6 +594,8 @@ func _preview() -> void:
 						and _signature[_pending_signature].ability != null:
 					var call: AbilityData = _signature[_pending_signature].ability
 					order = battle.preview_turn_order(call.get_recovery(), call, target)
+				elif _pending == &"attack":
+					order = battle.preview_turn_order(battle.attack_recovery(), null, null)
 				else:
 					order = battle.preview_turn_order(TurnTimeline.STANDARD, null, null)
 					if _pending == &"item" and target.is_out():
@@ -551,6 +629,10 @@ func _inspect(target: Combatant) -> void:
 		parts.append("Staggered")
 	if target.covering != null:
 		parts.append("Covering %s" % target.covering.get_display_name())
+	if target.dread_turns > 0:
+		parts.append("Dread: %d turn%s" % [target.dread_turns, "" if target.dread_turns == 1 else "s"])
+	if target.tab_target != null:
+		parts.append("On the tab vs %s" % target.tab_target.get_display_name())
 	if target.revealed:
 		var weak: PackedStringArray = []
 		for tag: StringName in target.state.data.weaknesses:
@@ -567,7 +649,10 @@ func _inspect(target: Combatant) -> void:
 func _target_label(target: Combatant) -> String:
 	if target.is_out():
 		return "%s (down)" % target.get_display_name()
-	return "%s  %d/%d" % [target.get_display_name(), target.state.health, target.state.get_max_health()]
+	if _pending == &"guard" and mode != Mode.PICK:
+		return "%s (no cover)" % target.get_display_name() if target == _actor() else "Cover %s" % target.get_display_name()
+	return "%s  %d/%d%s" % [target.get_display_name(), target.state.health, target.state.get_max_health(),
+			"  Dread %d" % target.dread_turns if target.dread_turns > 0 else ""]
 
 
 # ---- battle events --------------------------------------------------------
@@ -912,6 +997,8 @@ func _refresh() -> void:
 			tags.append(effect.data.display_name.trim_prefix("PLACEHOLDER ").left(4))
 		if member.guarding:
 			tags.append("Grd")
+		if member.tab_target != null:
+			tags.append("Tab")
 		if member.kit != null:
 			tags.insert(0, member.kit.meter_text())
 		var protector: Combatant = battle.get_watch_protector(member)

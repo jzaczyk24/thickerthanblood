@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_pd1lg"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_eebt5"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_b4pw7"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_vf7j7"]
+
+[sub_resource type="Resource" id="Resource_v84yt"]
+script = ExtResource("2_eebt5")
+attack = 4
+
+[sub_resource type="Resource" id="Resource_an4jv"]
+script = ExtResource("3_b4pw7")
+effect = &"crit_damage"
+display_name = "Claw Hammer"
+description = "Critical hits deal 25% more damage."
+amount = 25
+affects = "Criticals"
+
+[resource]
+script = ExtResource("4_vf7j7")
+kind = 5
+family = 2
+modifiers = SubResource("Resource_v84yt")
+passives = Array[ExtResource("3_b4pw7")]([SubResource("Resource_an4jv")])
+id = &"claw_hammer"
+display_name = "Claw Hammer"
+description = "PLACEHOLDER description."
+price = 2500
+usable_in_combat = false

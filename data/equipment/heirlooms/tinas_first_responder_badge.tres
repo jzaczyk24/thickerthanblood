@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_foowd"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_vtxqx"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_tcju5"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_vtxqx"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_tcju5"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_phv2u"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_k3pcd"]
 
-[sub_resource type="Resource" id="Resource_phv2u"]
-script = ExtResource("1_foowd")
+[sub_resource type="Resource" id="Resource_c354y"]
+script = ExtResource("2_tcju5")
 
-[sub_resource type="Resource" id="Resource_k3pcd"]
-script = ExtResource("2_vtxqx")
+[sub_resource type="Resource" id="Resource_3tsem"]
+script = ExtResource("3_phv2u")
 effect = &"free_first_emergency"
 display_name = "First Responder Badge"
 description = "Tina's first Emergency Response each battle costs no charges, even if she starts the emergency at zero."
@@ -16,10 +17,10 @@ amount = 1
 affects = "Emergency Response"
 
 [resource]
-script = ExtResource("3_tcju5")
+script = ExtResource("4_k3pcd")
 kind = 4
-modifiers = SubResource("Resource_phv2u")
-passives = Array[ExtResource("2_vtxqx")]([SubResource("Resource_k3pcd")])
+modifiers = SubResource("Resource_c354y")
+passives = Array[ExtResource("3_phv2u")]([SubResource("Resource_3tsem")])
 allowed_characters = Array[StringName]([&"tina"])
 unique = true
 sellable = false

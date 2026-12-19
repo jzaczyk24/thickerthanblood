@@ -1,16 +1,17 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_550lb"]
-[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_p6yl8"]
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_oapiw"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_p6yl8"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_oapiw"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_8a31j"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_iy874"]
 
-[sub_resource type="Resource" id="Resource_8a31j"]
-script = ExtResource("1_550lb")
+[sub_resource type="Resource" id="Resource_lhsfo"]
+script = ExtResource("2_oapiw")
 defense = 3
 
 [resource]
-script = ExtResource("3_oapiw")
-modifiers = SubResource("Resource_8a31j")
+script = ExtResource("4_iy874")
+modifiers = SubResource("Resource_lhsfo")
 id = &"heavyweight_hoodie"
 display_name = "Heavyweight hoodie"
 description = "PLACEHOLDER description."

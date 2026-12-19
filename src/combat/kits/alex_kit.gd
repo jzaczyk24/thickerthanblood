@@ -47,6 +47,7 @@ func get_cooldown(contact: ContactData) -> int:
 
 
 func on_action(action: BattleAction) -> void:
+	_im_here(action)
 	if action.actor != owner or action.kind != BattleAction.Kind.SPECIAL or action.ability == null:
 		return
 	var landed: bool = action.hits.any(func(h: BattleAction.Hit) -> bool: return h.landed())
@@ -61,6 +62,44 @@ func on_action(action: BattleAction) -> void:
 	if gain > 0 and influence < kit().max_influence:
 		influence = mini(influence + gain, kit().max_influence)
 		action.notes.append("Influence %d/%d." % [influence, kit().max_influence])
+
+
+## The Walking Stick's I'm Here: if Alex took the hit he chose to cover
+## (with Guard), one Influence and the contact he named ticks down one Alex
+## turn, never below zero. A miss spends the cover and earns nothing. Never
+## for Ettore's Watch. Once per action.
+func _im_here(action: BattleAction) -> void:
+	if not owner.guard_cover:
+		return
+	for hit: BattleAction.Hit in action.hits:
+		if hit.target != owner or hit.intercepted_for == null or hit.by_watch:
+			continue
+		owner.guard_cover = false
+		if hit.missed:
+			return
+		if influence < kit().max_influence:
+			influence += 1
+		var note: String = "I'm Here: Influence %d/%d." % [influence, kit().max_influence]
+		var contacts: Array[ContactData] = kit().get_equipped()
+		var pick: int = owner.guard_contact
+		if pick >= 0 and pick < contacts.size() and get_cooldown(contacts[pick]) > 0:
+			var contact: ContactData = contacts[pick]
+			cooldowns[contact.id] = maxi(cooldowns[contact.id] - 1, 0)
+			note += " %s %s." % [contact.contact_name,
+					"ready" if cooldowns[contact.id] == 0 else "%d more" % cooldowns[contact.id]]
+		action.notes.append(note)
+		return
+
+
+## The contacts still cooling, for the guard's phonebook pick: index into
+## [method AlexKitData.get_equipped] -> turns left.
+func get_cooling() -> Dictionary[int, int]:
+	var cooling: Dictionary[int, int] = {}
+	var contacts: Array[ContactData] = kit().get_equipped()
+	for i: int in contacts.size():
+		if get_cooldown(contacts[i]) > 0:
+			cooling[i] = get_cooldown(contacts[i])
+	return cooling
 
 
 func get_signature() -> Array[KitOption]:
@@ -148,6 +187,11 @@ func run_ultimate(_target: Combatant) -> BattleAction:
 	var action := BattleAction.new(BattleAction.Kind.ULTIMATE, owner, null)
 	action.title = kit().ultimate_name
 	action.cut_ins.append(cut_in(owner.get_display_name(), kit().eats_portrait, kit().eats_line))
+	# The Walking Stick: the cane against the wall, the phone in his pocket.
+	var stick: PassiveData = owner.passive(&"ultimate_note")
+	if stick != null:
+		for line: String in stick.description.split("\n", false):
+			action.cut_ins.append(cut_in("", null, line))
 	var power: int = 0
 	var heal_percent: int = 0
 	for contact: ContactData in kit().get_equipped():
