@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ContactData" format=3]
+
+[ext_resource type="Resource" path="res://data/kits/contacts/sunday_ride_call.tres" id="1_os81o"]
+[ext_resource type="Script" path="res://src/combat/kits/contact_data.gd" id="2_84m37"]
+
+[resource]
+script = ExtResource("2_84m37")
+id = &"sunday_ride"
+contact_name = "Motorcycle club"
+ability = ExtResource("1_os81o")

@@ -36,6 +36,11 @@ func get_equipped(slot: EquipmentData.Slot) -> EquipmentData:
 	return _equipped.get(slot, null)
 
 
+## True if anything worn carries [param tag] (Dee's premium sneakers).
+func has_equipment_tag(tag: StringName) -> bool:
+	return _equipped.values().any(func(item: EquipmentData) -> bool: return item.tags.has(tag))
+
+
 ## Puts [param item] on in its slot. Returns what was there before, or null.
 func equip(item: EquipmentData) -> EquipmentData:
 	var previous: EquipmentData = get_equipped(item.slot)

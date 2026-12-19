@@ -9,11 +9,11 @@ enemy actions, turn manipulation and multi-phase bosses without a rewrite.
 |---|---|---|
 | 1 | Dynamic SPD-based turn order with eight visible upcoming actions | Done (ADR 0010) |
 | 2 | Action recovery costs and turn-order previews | Done (ADR 0011) |
-| 3 | Shared commands for all four party members | Done; Signature and Ultimate shown disabled |
+| 3 | Shared commands for all four party members | Done; Signature and Ultimate run the kits |
 | 4 | Buffs, debuffs, status effects and their durations | Done |
 | 5 | Party targeting, interception, incapacitation and revival | Done |
-| 6 | Character-specific signature mechanic support | Hooks only: `fatal_guards`, `reactions` |
-| 7 | Individual movesets and ultimates, in later passes | |
+| 6 | Character-specific signature mechanic support | Done (ADR 0012) |
+| 7 | Individual movesets and ultimates | Done: all four kits as documented (ADR 0012) |
 
 ## Step 1 notes
 - `src/combat/turn_timeline.gd`: the queue. `Battle` (party of up to four) uses it; the
@@ -35,3 +35,35 @@ development combat lab, no kits. See ADR 0011.
 - Not yet: ghosts for delayed turns, enemy observation and morale, firearms, duo
   attacks, meters, bonus actions, multi-phase bosses (the timeline's remove/add already
   covers a phase handoff).
+
+## Kits pass (James, 2026-12-19)
+James asked for all four kits exactly as documented. See ADR 0012.
+
+- **Sergio**: four styles (Brawler, Boxer, Enforcer, Operator) with ranks 1-3, one free
+  style change per turn (Adaptability), Made in Queens from four marks (weakness,
+  interception, a skill in a new style; one per action), one hit and backdrop per
+  completed neighborhood, all ten skills.
+- **Alex**: Influence 2 of 6 (+1 command/assist/negotiation, +2 first buff theft, one
+  award per action), ten contacts with six equipped, costs 1-3 and cooldowns 2-4 Alex
+  turns, the documented call lines, Everybody Eats, all ten skills including Hostile
+  Takeover (pick the buff) and The Sit-Down (needs `EncounterData.terms_possible`).
+- **Dee**: Heat 0-5 with every rule and cumulative tier, First Come First Served, Fresh
+  Out the Box, all twelve skills including Double or Nothing (bonus action or a lost turn,
+  no bonus from a bonus), Final Sale and Run It Back, Everything Must Go with the chain
+  handoff (or pocketed if Sergio is down) and the always-critical scuff.
+- **Tina**: three Triage charges, four standing orders with on/off, priority and reserve,
+  Emergency Response first during the hit, recharge rules, Long Shift, Professional
+  Courtesy, Do No Harm, all twelve skills, Golden Hour with the colour drain.
+- **Presentation (temporary)**: portrait cut-ins with the documented lines, Made in Queens
+  backdrops, Everything Must Go move callouts, flashes, the colour drain, two blocks for
+  the convoy, meters in the party panel.
+- **Lab**: kit rows for Sergio's style, rank and neighborhoods, Alex's ten contacts (six
+  at a time), the funeral flag and relationship, Dee's sneakers, Tina's reserve, "meters
+  start full", terms possible, the shared test skills, a PLACEHOLDER boss, and enemies with
+  weaknesses and items to steal.
+- **Data**: `tools/build_kits_data.gd` writes the skills, statuses, contacts and kits and
+  attaches them to the four character files. Numbers are first-pass playtest values.
+- **Tests**: `test_kits.gd`, plus the menu runs in `test_combat_lab.gd`.
+- Has data, no system to act on yet: Friends and Family (shop prices), Sold Out (drops),
+  Situational Awareness (ambushes). Teachers, duos, firearms and the Gantry phases are
+  later work.

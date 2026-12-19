@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_mfdf2"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_af2rn"]
+
+[resource]
+script = ExtResource("1_mfdf2")
+id = &"sergio_say_goodnight"
+display_name = "Say Goodnight"
+description = "Massive single-target damage with heavy recovery."
+stamina_cost = 28
+weight = 2
+tags = Array[StringName]([&"strike"])
+power_percent = 320

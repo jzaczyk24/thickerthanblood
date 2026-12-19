@@ -16,6 +16,7 @@ record; supersede it with a new one and update its status line.
 | [0009](0009-music-manager-autoload.md) | Music plays from a second autoload, driven by a JSON manifest | Accepted |
 | [0010](0010-combat-timeline.md) | Combat turns come from a work-and-speed timeline | Accepted |
 | [0011](0011-shared-combat-rules.md) | Shared combat rules live in Battle; moves are data | Accepted |
+| [0012](0012-character-kits.md) | Character kits are data plus a small per-fight object | Accepted |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.

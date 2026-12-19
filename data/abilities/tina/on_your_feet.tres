@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_vvmvh"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_44vjc"]
+
+[resource]
+script = ExtResource("1_vvmvh")
+id = &"tina_on_your_feet"
+display_name = "On Your Feet"
+description = "Heal and advance one living ally."
+stamina_cost = 20
+target = 2
+power_percent = 0
+heal_percent = 30
+shift_work = -35

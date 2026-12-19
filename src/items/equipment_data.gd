@@ -10,6 +10,8 @@ enum Slot { CLOTHING, WEAPON, ACCESSORY }
 @export var slot: Slot = Slot.CLOTHING
 ## Added to the wearer's base stats while equipped.
 @export var modifiers: StatBlock = StatBlock.new()
+## Descriptive tags kits read, such as premium_sneakers.
+@export var tags: Array[StringName] = []
 
 
 func _init() -> void:

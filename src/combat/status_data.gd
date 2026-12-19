@@ -24,7 +24,37 @@ extends Resource
 @export var technique_percent: int = 0
 @export var luck_percent: int = 0
 
+@export_group("Points")
+## Percentage points added to critical chance.
+@export var crit_points: int = 0
+## Percentage points taken off attackers' hit chance.
+@export var evasion_points: int = 0
+## Percentage points of chance to counter a single-target physical attack.
+@export var counter_points: int = 0
+## Chance, 0-100 before TEC and LCK, that a counter while this lasts puts
+## [member counter_status] on the attacker (Knock It Off's stun).
+@export var counter_stun_chance: int = 0
+@export var counter_status: StatusData
+
 @export_group("Conditions")
+## Dodge the next eligible attack outright (then the status ends).
+@export var auto_dodge: bool = false
+## Enemies aim their single-target attacks here while it lasts.
+@export var taunt: bool = false
+## Dueling: this fighter and its duel partner can only target each other.
+@export var duel: bool = false
+## Can't use skills (eligible specials sealed). Bosses are exempt.
+@export var seal: bool = false
+## Equipment gives nothing while it lasts.
+@export var disable_equipment: bool = false
+## Survive one otherwise fatal hit at 1 HP, then the status ends.
+@export var survive_fatal: bool = false
+## What kind of effect this is, such as fear or intimidation.
+@export var tags: Array[StringName] = []
+## Statuses with any of these tags bounce off while this lasts.
+@export var immune_tags: Array[StringName] = []
+## Lasts this many enemy actions instead of the fighter's turns (taunts); 0 = turns.
+@export var enemy_actions: int = 0
 ## Loses its next action, then can't be stunned for one action.
 @export var stun: bool = false
 ## Percentage of max HP lost at the end of each of the fighter's turns;

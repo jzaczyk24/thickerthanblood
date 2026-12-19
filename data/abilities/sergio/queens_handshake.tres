@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_dr3he"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_u5j7j"]
+
+[resource]
+script = ExtResource("1_dr3he")
+id = &"sergio_queens_handshake"
+display_name = "Queens Handshake"
+description = "Grab and headbutt that bypass part of defense."
+stamina_cost = 10
+tags = Array[StringName]([&"grapple"])
+defense_bypass_percent = 50

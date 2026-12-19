@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ContactData" format=3]
+
+[ext_resource type="Resource" path="res://data/kits/contacts/alternate_side_parking_call.tres" id="1_mi1ro"]
+[ext_resource type="Script" path="res://src/combat/kits/contact_data.gd" id="2_te3tb"]
+
+[resource]
+script = ExtResource("2_te3tb")
+id = &"alternate_side_parking"
+contact_name = "Tow truck operator"
+ability = ExtResource("1_mi1ro")
+influence_cost = 3
+cooldown = 4

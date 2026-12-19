@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_mkbha"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_sqxy1"]
+
+[resource]
+script = ExtResource("1_mkbha")
+id = &"sergio_i_got_you"
+display_name = "I Got You"
+description = "Intercept the next single-target attack on a chosen ally before Sergio acts again."
+stamina_cost = 10
+target = 3
+weight = 0
+power_percent = 0
+intercept = true

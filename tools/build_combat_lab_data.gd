@@ -18,9 +18,10 @@ const ITEMS: String = "res://data/items/"
 
 ## Aptitude letter -> value, per stat, anchored on Sergio's 0.1 numbers
 ## (HP 100, SP 30, STR 12, VIT 8, SPD 10): his A and B grades map to those.
+## SP C is 28 so Dee can afford Run It Back (28 SP) at full.
 const SCALE: Dictionary[String, Dictionary] = {
 	"hp": {"S": 115, "A": 100, "B": 90, "C": 80, "D": 65},
-	"sp": {"S": 45, "A": 36, "B": 30, "C": 24, "D": 18},
+	"sp": {"S": 45, "A": 36, "B": 30, "C": 28, "D": 18},
 	"str": {"S": 14, "A": 12, "B": 10, "C": 8, "D": 6},
 	"vit": {"S": 10, "A": 8, "B": 7, "C": 6, "D": 4},
 	"spd": {"S": 14, "A": 12, "B": 10, "C": 8, "D": 7},
@@ -49,6 +50,16 @@ func _initialize() -> void:
 	revive.description = "PLACEHOLDER: brings a fallen ally back with 30 HP. Combat lab only."
 	revive.revive_health = 30
 	_save(revive, ITEMS + "dev_revive.tres")
+	# Dee's Fresh Out the Box reads this tag.
+	var sneakers := EquipmentData.new()
+	sneakers.id = &"dev_premium_sneakers"
+	sneakers.display_name = "PLACEHOLDER premium sneakers"
+	sneakers.description = "PLACEHOLDER: combat lab only. Tagged premium_sneakers."
+	sneakers.slot = EquipmentData.Slot.CLOTHING
+	var tags: Array[StringName] = [&"premium_sneakers"]
+	sneakers.tags = tags
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://data/equipment/dev/"))
+	_save(sneakers, "res://data/equipment/dev/premium_sneakers.tres")
 	print("combat lab data written")
 	quit()
 
@@ -71,7 +82,9 @@ func _party() -> void:
 		"tina": ["Tina", "res://assets/portraits/party/64/tina_ems_focused.png", "", 48],
 	}
 	for id: String in looks:
-		var data := CharacterData.new()
+		# Keep the kit and skills tools/build_kits_data.gd attached.
+		var path: String = PARTY + id + ".tres"
+		var data: CharacterData = load(path) if ResourceLoader.exists(path) else CharacterData.new()
 		data.id = StringName(id)
 		data.display_name = looks[id][0]
 		data.base_stats = stats_for(id)
@@ -93,6 +106,7 @@ func _statuses() -> Dictionary:
 		["stunned", "PLACEHOLDER Stunned", true, 1, 0, 0, 0, 0, 0, true, 0],
 		["bleeding", "PLACEHOLDER Bleeding", true, 3, 0, 0, 0, 0, 0, false, 5],
 		["regen", "PLACEHOLDER Regen", false, 3, 0, 0, 0, 0, 0, false, -5],
+		["pumped", "PLACEHOLDER Pumped", false, 3, 30, 0, 0, 0, 0, false, 0],
 	]:
 		var s := StatusData.new()
 		s.id = StringName(row[0])
@@ -135,6 +149,7 @@ func _abilities(st: Dictionary) -> void:
 		["advance", "Advance", 12, T.OTHER_ALLY, W.STANDARD, 0, {"shift_work": -35}],
 		["cover", "Cover", 6, T.OTHER_ALLY, W.QUICK, 0, {"intercept": true}],
 		["weaken", "Weaken", 6, T.ENEMY, W.STANDARD, 0, {"statuses": ["weakened"]}],
+		["pump", "Pump Up", 6, T.SELF, W.STANDARD, 0, {"statuses": ["pumped"]}],
 	]:
 		var a := AbilityData.new()
 		a.id = StringName("dev_" + row[0])
@@ -158,11 +173,12 @@ func _abilities(st: Dictionary) -> void:
 
 func _enemies() -> void:
 	for row: Array in [
-		# id, name, stats [hp sp str vit spd tec lck], skills, chance
-		["punk", "PLACEHOLDER punk", [45, 10, 9, 3, 11, 6, 6], ["jab"], 0.3],
-		["heavy", "PLACEHOLDER heavy", [140, 20, 16, 9, 6, 6, 4], ["haymaker", "guard_break"], 0.35],
-		["quick", "PLACEHOLDER quick", [55, 20, 8, 3, 22, 10, 10], ["jab", "bleed"], 0.3],
-		["shot_caller", "PLACEHOLDER shot caller", [80, 40, 10, 6, 10, 12, 8], ["haste", "slow", "stun"], 0.6],
+		# id, name, stats [hp sp str vit spd tec lck], skills, chance, weak to, steal, boss
+		["punk", "PLACEHOLDER punk", [45, 10, 9, 3, 11, 6, 6], ["jab"], 0.3, [&"kick"], "candy_bar", false],
+		["heavy", "PLACEHOLDER heavy", [140, 20, 16, 9, 6, 6, 4], ["haymaker", "guard_break"], 0.35, [&"grapple"], "sandwich", false],
+		["quick", "PLACEHOLDER quick", [55, 20, 8, 3, 22, 10, 10], ["jab", "bleed"], 0.3, [&"sweep"], "chips", false],
+		["shot_caller", "PLACEHOLDER shot caller", [80, 40, 10, 6, 10, 12, 8], ["haste", "slow", "stun"], 0.6, [&"ranged"], "spark_cola", false],
+		["boss", "PLACEHOLDER boss", [420, 60, 15, 10, 11, 12, 8], ["pump", "haymaker", "stun"], 0.5, [&"blunt"], "turbolixr", true],
 	]:
 		var data := CharacterData.new()
 		data.id = StringName("dev_" + row[0])
@@ -175,6 +191,11 @@ func _enemies() -> void:
 		data.skills = skills
 		data.special = skills[0]
 		data.special_chance = row[4]
+		var weak: Array[StringName] = []
+		weak.assign(row[5])
+		data.weaknesses = weak
+		data.steal_item = load(ITEMS + row[6] + ".tres")
+		data.is_boss = row[7]
 		_save(data, ENEMIES + row[0] + ".tres")
 
 

@@ -11,6 +11,8 @@ extends Resource
 @export var reward_items: Array[ItemData] = []
 ## The trigger only appears once this story flag is set; empty for always.
 @export var requires_flag: StringName = &""
+## Alex's The Sit-Down can end it peacefully (bosses still refuse).
+@export var terms_possible: bool = false
 
 @export_group("Music")
 ## What plays during the fight: a key from assets/music/v3/cues.json. Empty for

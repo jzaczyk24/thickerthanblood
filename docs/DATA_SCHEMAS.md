@@ -104,10 +104,22 @@ they can be unit tested without scenes.
 | `target`, `weight` | enums | who it's aimed at; quick/standard/heavy recovery (70/100/140) |
 | damage, support, queue, status groups | | see `src/combat/ability_data.gd` and ADR 0011 |
 
-Damage: `attack * power / 100 - defense / 2`, at least 1, then ±10% variance,
-once per move per target (cosmetic hits split it). Then critical ×1.5, exposed
-×1.5, staggered ×1.25, guarding ×0.5. Hit chance `100 + TEC/2 - target LCK`
-(50–100); critical chance `LCK/2 + bonus` (max 50).
+Damage: `attack * power / 100 - defense / 2`, at least 1 (defense reduced by
+any bypass), then ±10% variance, once per move per target (cosmetic hits split
+it). Then the user's kit percent, weakness ×1.25, critical ×1.5, exposed ×1.5,
+staggered ×1.25, guarding ×0.5. Hit chance `100 + TEC/2 - target LCK` (50–100),
+minus the target's evasion points (not below 25); critical chance `LCK/2 + bonus`
+(max 50) plus crit points from statuses and kits.
+
+### Kits — `data/kits/` (built, 0.2)
+
+`SergioKitData` (styles as `StyleData`, ranks, neighborhoods, Made in Queens),
+`AlexKitData` (contacts as `ContactData` in `data/kits/contacts/`, six equipped,
+Influence rules, call lines, Everybody Eats), `DeeKitData` (Heat tiers, passives,
+Everything Must Go), `TinaKitData` (charges, orders, passives, Golden Hour).
+Attached to `CharacterData.kit`; written by `tools/build_kits_data.gd`. See ADR
+0012. Kit skills are in `data/abilities/{sergio,alex,dee,tina}/`, kit statuses
+in `data/statuses/kits/`.
 
 ### StatusData — `data/statuses/` (built, 0.2)
 

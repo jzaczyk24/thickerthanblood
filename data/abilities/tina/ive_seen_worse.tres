@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_jbtw8"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_gfep4"]
+[ext_resource type="Resource" path="res://data/statuses/kits/steady.tres" id="3_lq1ua"]
+
+[resource]
+script = ExtResource("1_jbtw8")
+id = &"tina_ive_seen_worse"
+display_name = "I've Seen Worse"
+description = "Prevent fear and intimidation."
+stamina_cost = 16
+target = 5
+power_percent = 0
+statuses = Array[ExtResource("2_gfep4")]([ExtResource("3_lq1ua")])

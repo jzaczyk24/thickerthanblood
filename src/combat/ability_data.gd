@@ -3,8 +3,8 @@ extends Resource
 ## A combat skill paid for with SP. Authored in data/abilities/, read-only at
 ## runtime. One resource describes any shared-rule move: damage, healing,
 ## statuses, queue shifts, stagger, guard break, interception, revival.
-## Character kits (docs/COMBAT_DESIGN.md) will be built from these fields,
-## with signature mechanics added in code where data can't express them.
+## The character kits (docs/COMBAT_DESIGN.md, src/combat/kits/) are built
+## from these fields; [member effect] names the few moves handled in code.
 
 ## Who it can be aimed at.
 enum Target {
@@ -27,6 +27,16 @@ enum Weight { QUICK, STANDARD, HEAVY }
 @export var target: Target = Target.ENEMY
 @export var weight: Weight = Weight.STANDARD
 
+## What kind of move it is, matched against weaknesses: strike, blunt,
+## grapple, kick, ranged, sweep, call. Kits also read command, assist and
+## negotiation (Alex's Influence), finisher (Run It Back skips it) and
+## prevent (Tina's Triage).
+@export var tags: Array[StringName] = []
+## Named behaviour handled in code for moves data can't express (Battle and
+## the kits look it up): run_it_back, final_sale, double_or_nothing,
+## hostile_takeover, take_it_outside, read_the_room, sit_down...
+@export var effect: StringName = &""
+
 @export_group("Damage")
 ## Damage as a percentage of a basic attack: 150 hits half again as hard.
 ## 0 for moves that don't hurt.
@@ -40,6 +50,20 @@ enum Weight { QUICK, STANDARD, HEAVY }
 ## Chance, 0-100 before TEC, to stagger the target (delay once, finisher
 ## window until its next action).
 @export_range(0, 100) var stagger_chance: int = 0
+## Ignore this percentage of the target's VIT.
+@export_range(0, 100) var defense_bypass_percent: int = 0
+## Never misses.
+@export var never_misses: bool = false
+## Always critical against a staggered target.
+@export var crit_if_staggered: bool = false
+## Always critical.
+@export var always_crit: bool = false
+## Power on the user's first turn of the fight instead of [member power_percent].
+@export var opening_power_percent: int = 0
+## Knocks out a regular (non-boss) target at or below this HP percentage.
+@export_range(0, 100) var execute_below_percent: int = 0
+## Counters can answer it (false for ranged moves).
+@export var counterable: bool = true
 
 @export_group("Support")
 ## Health restored, as a percentage of the target's max HP (TEC adds to it).
@@ -48,8 +72,16 @@ enum Weight { QUICK, STANDARD, HEAVY }
 @export var revive_percent: int = 0
 ## SP given to the target.
 @export var restore_stamina: int = 0
+## Heal this percentage of the target's missing HP (scaled by TEC).
+@export var heal_missing_percent: int = 0
 ## Remove harmful statuses from the target.
 @export var cleanse: bool = false
+## Remove just one harmful status (the newest).
+@export var cleanse_one: bool = false
+## Steal the target's item, once per target.
+@export var steal: bool = false
+## Takes a regular foe out of the fight (towed); heavy damage to bosses instead.
+@export var remove_foe: bool = false
 ## Remove beneficial statuses from the target.
 @export var dispel: bool = false
 ## The user covers the target: the next single-target attack on it before

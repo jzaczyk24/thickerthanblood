@@ -15,6 +15,16 @@ extends Resource
 ## later). Empty means just [member special].
 @export var skills: Array[AbilityData] = []
 
+## Combat kit (Sergio's styles, Alex's phonebook, Dee's Heat, Tina's Triage);
+## null for none.
+@export var kit: KitData
+## Bosses resist removal, seals and instant knockouts.
+@export var is_boss: bool = false
+## Move tags this fighter is weak to (AbilityData.tags): +25% damage.
+@export var weaknesses: Array[StringName] = []
+## What Five Finger Discount can lift, once.
+@export var steal_item: ItemData
+
 @export_group("Look")
 ## Small portrait for the turn order and party panel (64x64 set). Enemies
 ## without one show their initial.

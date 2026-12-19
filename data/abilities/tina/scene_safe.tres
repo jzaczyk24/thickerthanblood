@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_thwu5"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_yoloa"]
+[ext_resource type="Resource" path="res://data/statuses/kits/scene_safe.tres" id="3_baiks"]
+
+[resource]
+script = ExtResource("1_thwu5")
+id = &"tina_scene_safe"
+display_name = "Scene Safe"
+description = "Raise party defense."
+stamina_cost = 14
+target = 5
+power_percent = 0
+statuses = Array[ExtResource("2_yoloa")]([ExtResource("3_baiks")])

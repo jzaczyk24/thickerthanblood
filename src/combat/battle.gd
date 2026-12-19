@@ -13,8 +13,9 @@ extends RefCounted
 ## with quick, standard or heavy recovery.
 ##
 ## An incoming action resolves in the design's order: protection
-## (interception), hit or dodge, damage, fatal protection, then reactions.
-## Kits hook in through [member fatal_guards] and [member reactions].
+## (interception), hit or dodge, damage, counters, fatal protection, then
+## meters and reactions. Character kits ([CombatKit], ADR 0012) hook in at
+## each step; the Signature and Ultimate commands run them.
 
 signal turn_started(actor: Combatant)
 signal action_resolved(action: BattleAction)
@@ -42,6 +43,12 @@ const MAX_HIT_CHANCE: int = 100
 const MAX_CRIT_CHANCE: int = 50
 ## Stagger delays the target once by this much work.
 const STAGGER_DELAY: float = 35.0
+## Hitting a weakness: this percentage of the damage.
+const WEAKNESS_PERCENT: int = 125
+## Evasion can't push an attacker's hit chance below this.
+const MIN_HIT_AFTER_EVASION: int = 25
+## What a basic attack counts as against weaknesses.
+const BASIC_TAGS: Array[StringName] = [&"strike"]
 
 ## Active party, in slot order. party[0] leads (Sergio).
 var party: Array[Combatant] = []
@@ -61,9 +68,18 @@ var fatal_guards: Array[Callable] = []
 ## Reactions after an incoming action resolves, once each per action:
 ## [code]func(battle: Battle, action: BattleAction) -> void[/code].
 var reactions: Array[Callable] = []
+## The encounter allows a peaceful resolution (The Sit-Down).
+var terms_possible: bool = false
+## Won without beating everyone: they surrendered.
+var peaceful: bool = false
 
 var _rng: RandomNumberGenerator
 var _current: Combatant
+## HP of everyone when the current turn started (Stabilize looks for who
+## crossed below 25% during an action).
+var _health_at_start: Dictionary = {}
+## Resolving a counter: no counters of counters.
+var _countering: bool = false
 
 
 ## [param player_state] leads; [param allies] fill the other party slots, up
@@ -93,9 +109,35 @@ func start() -> void:
 	for fighter: Combatant in get_everyone():
 		if not fighter.is_out():
 			timeline.add(fighter)
+		var kit_data: KitData = fighter.state.data.kit
+		if kit_data != null:
+			fighter.kit = kit_data.create()
+			fighter.kit.setup(self, fighter, kit_data)
+	for kit: CombatKit in get_kits():
+		kit.on_battle_start()
 	if _check_end():
 		return
 	_next_turn()
+
+
+## Every fighter's kit, party first.
+func get_kits() -> Array[CombatKit]:
+	var kits: Array[CombatKit] = []
+	for fighter: Combatant in get_everyone():
+		if fighter.kit != null:
+			kits.append(fighter.kit)
+	return kits
+
+
+## Rolls [param percent] against the fight's RNG (kits use this, so fights
+## stay repeatable).
+func roll(percent: int) -> bool:
+	return percent >= 100 or (percent > 0 and _rng.randi_range(1, 100) <= percent)
+
+
+## HP [param fighter] had when the current turn started.
+func health_at_turn_start(fighter: Combatant) -> int:
+	return _health_at_start.get(fighter, fighter.state.health)
 
 
 func get_current_actor() -> Combatant:
@@ -160,7 +202,7 @@ func preview_turn_order(recovery: float, ability: AbilityData = null,
 				change["join"] = true
 			changes[on] = change
 			added[on] = ability.statuses.filter(
-					func(st: StatusData) -> bool: return not (st.stun and on.stun_immune))
+					func(st: StatusData) -> bool: return on.why_immune(st) == "")
 			var gone: Array = []
 			for effect: StatusEffect in on.statuses:
 				if (ability.dispel and not effect.data.harmful) or (ability.cleanse and effect.data.harmful):
@@ -179,10 +221,10 @@ func preview_turn_order(recovery: float, ability: AbilityData = null,
 ## start full, removed ones stop counting.
 func _scheduled_speed(fighter: Object, turns: int, added: Dictionary, removed: Dictionary) -> float:
 	var c: Combatant = fighter as Combatant
-	var base: int = c.state.get_stats().speed
+	var base: int = c.base_stat(&"speed")
 	var fresh: Array = added.get(c, [])
 	var gone: Array = removed.get(c, [])
-	var percent: int = 0
+	var percent: int = c.kit.stat_percent(&"speed") if c.kit != null else 0
 	for effect: StatusEffect in c.statuses:
 		if gone.has(effect.data) or fresh.has(effect.data):
 			continue
@@ -198,7 +240,27 @@ func _scheduled_speed(fighter: Object, turns: int, added: Dictionary, removed: D
 func get_targets(ability: AbilityData) -> Array[Combatant]:
 	if _current == null:
 		return []
-	return _targets_for(_current, ability.target)
+	var targets: Array[Combatant] = _targets_for(_current, ability.target)
+	if ability.effect == &"hostile_takeover":
+		targets = targets.filter(func(c: Combatant) -> bool: return not c.get_buffs().is_empty())
+	return targets
+
+
+## Targets of [param ability] its statuses wouldn't land on (bosses ignore
+## seals, immunities), for the preview: "exceptions".
+func get_exceptions(ability: AbilityData) -> Array[Combatant]:
+	var out: Array[Combatant] = []
+	if ability.statuses.is_empty():
+		return out
+	for on: Combatant in get_targets(ability):
+		if ability.statuses.any(func(st: StatusData) -> bool: return on.why_immune(st) != ""):
+			out.append(on)
+	return out
+
+
+## SP [param ability] costs whoever's turn it is.
+func cost_of(ability: AbilityData) -> int:
+	return _current.cost_of(ability) if _current != null else ability.stamina_cost
 
 
 ## Who [param item] can be used on: the fallen for a revive item, else the
@@ -213,11 +275,27 @@ func get_item_targets(item: ItemData) -> Array[Combatant]:
 func why_not(ability: AbilityData) -> String:
 	if not is_player_turn():
 		return "Not your turn."
-	if not _current.state.can_spend_stamina(ability.stamina_cost):
+	if _current.is_sealed():
+		return "Sealed: no skills right now."
+	if not _current.can_afford(ability):
 		return "Not enough SP."
+	if ability.effect == &"sit_down" and not can_negotiate():
+		return "No terms possible here."
+	if ability.effect == &"hostile_takeover" and get_targets(ability).is_empty():
+		return "Nobody has a buff to take."
+	if _current.kit != null:
+		var why: String = _current.kit.why_not(ability)
+		if why != "":
+			return why
 	if get_targets(ability).is_empty():
 		return "Nobody to use it on."
 	return ""
+
+
+## Whether The Sit-Down can work: the encounter allows terms and no boss
+## is still standing (bosses never take terms).
+func can_negotiate() -> bool:
+	return terms_possible and not get_living_enemies().any(func(e: Combatant) -> bool: return e.is_boss())
 
 
 # ---- commands -------------------------------------------------------------
@@ -238,12 +316,87 @@ func use_special(target: Combatant) -> BattleAction:
 
 
 ## Uses [param ability] on [param target] (ignored for area and self moves).
-func use_skill(ability: AbilityData, target: Combatant = null) -> BattleAction:
+## [param pick] chooses which of the target's buffs Hostile Takeover takes
+## (index into [method Combatant.get_buffs]).
+func use_skill(ability: AbilityData, target: Combatant = null, pick: int = 0) -> BattleAction:
 	if not is_player_turn() or ability == null or why_not(ability) != "":
 		return null
 	if ability.is_single_target() and not get_targets(ability).has(target):
 		return null
-	return _run_skill(_current, ability, target)
+	return _run_skill(_current, ability, target, {"pick": pick})
+
+
+# ---- kit commands -----------------------------------------------------------
+
+## The current party member's Signature menu (empty without a kit).
+func get_signature_options() -> Array[KitOption]:
+	if not is_player_turn() or _current.kit == null:
+		return []
+	return _current.kit.get_signature()
+
+
+## Name of the current actor's Signature command, or "" without a kit.
+func get_signature_name() -> String:
+	return _current.kit.data.signature_name if _current != null and _current.kit != null else ""
+
+
+## Who Signature row [param index] can be aimed at.
+func get_signature_targets(index: int) -> Array[Combatant]:
+	var options: Array[KitOption] = get_signature_options()
+	if index < 0 or index >= options.size() or options[index].target < 0:
+		return []
+	if options[index].ability != null:
+		return get_targets(options[index].ability)
+	return _targets_for(_current, options[index].target)
+
+
+## Chooses Signature row [param index]. A free choice (style change,
+## standing orders) returns a FREE action and the turn goes on; a call ends
+## the turn like a skill. Null if refused.
+func use_signature(index: int, target: Combatant = null) -> BattleAction:
+	var options: Array[KitOption] = get_signature_options()
+	if index < 0 or index >= options.size() or not options[index].enabled:
+		return null
+	var option: KitOption = options[index]
+	if option.target >= 0 and _is_single(option.target) and not get_signature_targets(index).has(target):
+		return null
+	return _current.kit.use_signature(index, target)
+
+
+## The current actor's ultimate name, or "" without a kit.
+func get_ultimate_name() -> String:
+	return _current.kit.data.ultimate_name if _current != null and _current.kit != null else ""
+
+
+## Why the current actor can't use their ultimate ("" if they can): the
+## missing condition.
+func why_no_ultimate() -> String:
+	if not is_player_turn():
+		return "Not your turn."
+	if _current.kit == null:
+		return "No ultimate."
+	return _current.kit.why_no_ultimate()
+
+
+func get_ultimate_targets() -> Array[Combatant]:
+	if _current == null or _current.kit == null or _current.kit.ultimate_target() < 0:
+		return []
+	return _targets_for(_current, _current.kit.ultimate_target() as AbilityData.Target)
+
+
+## Spends the current actor's meter on their ultimate.
+func use_ultimate(target: Combatant = null) -> BattleAction:
+	if why_no_ultimate() != "":
+		return null
+	var kind: int = _current.kit.ultimate_target()
+	if kind >= 0 and _is_single(kind) and not get_ultimate_targets().has(target):
+		return null
+	return _current.kit.run_ultimate(target)
+
+
+static func _is_single(kind: int) -> bool:
+	return kind in [AbilityData.Target.ENEMY, AbilityData.Target.ALLY,
+			AbilityData.Target.OTHER_ALLY, AbilityData.Target.FALLEN_ALLY]
 
 
 ## Guard: halve incoming damage until this fighter's next turn, 10 SP back.
@@ -275,6 +428,11 @@ func use_item(item: ItemData, target: Combatant = null) -> BattleAction:
 		return null
 	var action := BattleAction.new(BattleAction.Kind.ITEM, user, on)
 	action.item = item
+	# Better use of items: Operator style, Professional Courtesy.
+	var bonus: int = user.kit.item_bonus_percent() if user.kit != null else 0
+	if bonus > 0 and not was_out:
+		on.state.heal((on.state.health - health_before) * bonus / 100)
+		on.state.restore_stamina(maxi(on.state.stamina - stamina_before, 0) * bonus / 100)
 	var hit := BattleAction.Hit.new(on)
 	hit.healed = on.state.health - health_before
 	hit.stamina = on.state.stamina - stamina_before
@@ -299,85 +457,239 @@ func escape() -> BattleAction:
 
 ## Lets the enemy whose turn it is act. Returns null if it isn't an
 ## enemy's turn. Tier I behaviour: a random living party member, its skill
-## by chance when affordable. It reads only what has resolved, never the
-## player's highlighted command.
+## by chance when affordable. Taunts, duels and a boss drawn by Take It
+## Outside decide the target; threat (Enforcer style) weights the choice.
+## It reads only what has resolved, never the player's highlighted command.
+## Once Read the Room reveals it, it decides a move ahead and sticks to it.
 func run_enemy_turn() -> BattleAction:
 	if is_over() or _current == null or _current.is_party():
 		return null
 	var enemy: Combatant = _current
+	var chosen: Dictionary = enemy.plan if _plan_still_valid(enemy) else _plan(enemy)
+	enemy.plan = {}
+	var skill: AbilityData = chosen["ability"]
+	var target: Combatant = chosen["target"]
+	if skill == null or skill.is_offensive():
+		target = _aim(enemy, target)
+	var action: BattleAction = _run_attack(enemy, target) if skill == null \
+			else _run_skill(enemy, skill, target)
+	if enemy.revealed and not enemy.is_out() and not is_over():
+		enemy.plan = _plan(enemy)
+	return action
+
+
+## What [param enemy] will do next: {"ability": AbilityData or null (basic
+## attack), "target": Combatant}. Reads the RNG.
+func _plan(enemy: Combatant) -> Dictionary:
 	var skill: AbilityData = null
-	var skills: Array[AbilityData] = enemy.get_skills().filter(
-			func(a: AbilityData) -> bool: return enemy.can_afford(a))
+	var skills: Array[AbilityData] = []
+	if not enemy.is_sealed():
+		skills = enemy.get_skills().filter(func(a: AbilityData) -> bool: return enemy.can_afford(a))
 	if not skills.is_empty() and _rng.randf() < enemy.state.data.special_chance:
 		skill = skills[0] if skills.size() == 1 else skills[_rng.randi_range(0, skills.size() - 1)]
-	var targets: Array[Combatant] = get_living_party()
-	# Only roll for a target when there's a choice, so one-person fights keep
-	# the same random sequence as before the party existed.
-	var target: Combatant = targets[0] if targets.size() == 1 \
-			else targets[_rng.randi_range(0, targets.size() - 1)]
-	if skill == null:
-		return _run_attack(enemy, target)
-	if not skill.is_offensive():
+	var target: Combatant = null
+	if skill != null and not skill.is_offensive():
 		var own: Array[Combatant] = _targets_for(enemy, skill.target)
 		target = own[0] if not own.is_empty() else enemy
-	return _run_skill(enemy, skill, target)
+	else:
+		target = _pick_party_target(enemy)
+	return {"ability": skill, "target": target}
+
+
+func _plan_still_valid(enemy: Combatant) -> bool:
+	if enemy.plan.is_empty():
+		return false
+	var skill: AbilityData = enemy.plan["ability"]
+	var target: Combatant = enemy.plan["target"]
+	if target == null or target.is_out() or (skill != null and not enemy.can_afford(skill)):
+		return false
+	return skill == null or not enemy.is_sealed()
+
+
+## A party member for [param enemy] to attack. Only rolls when there's a
+## real choice, so one-person fights keep the same random sequence.
+func _pick_party_target(enemy: Combatant) -> Combatant:
+	var forced: Combatant = _constrained_target(enemy)
+	if forced != null:
+		return forced
+	var targets: Array[Combatant] = get_living_party().filter(
+			func(c: Combatant) -> bool: return not c.is_dueling())
+	if targets.is_empty():
+		targets = get_living_party()
+	if targets.size() == 1:
+		return targets[0]
+	var weights: Array[int] = []
+	var total: int = 0
+	for member: Combatant in targets:
+		var weight: int = maxi(member.kit.threat() if member.kit != null else 1, 1)
+		weights.append(weight)
+		total += weight
+	if total == targets.size():
+		return targets[_rng.randi_range(0, targets.size() - 1)]
+	var roll_at: int = _rng.randi_range(1, total)
+	for i: int in targets.size():
+		roll_at -= weights[i]
+		if roll_at <= 0:
+			return targets[i]
+	return targets[targets.size() - 1]
+
+
+## Who [param enemy] must attack, if anyone: its duel partner, the fighter
+## that called it out, or whoever is taunting.
+func _constrained_target(enemy: Combatant) -> Combatant:
+	if enemy.is_dueling():
+		return enemy.duel_partner
+	if enemy.forced_target != null and not enemy.forced_target.is_out():
+		return enemy.forced_target
+	for member: Combatant in get_living_party():
+		if member.is_taunting() and not member.is_dueling():
+			return member
+	return null
+
+
+## The planned [param target] unless a duel, call-out or taunt overrides it.
+func _aim(enemy: Combatant, target: Combatant) -> Combatant:
+	var forced: Combatant = _constrained_target(enemy)
+	if forced != null:
+		return forced
+	return target if target != null and not target.is_out() else _pick_party_target(enemy)
+
+
+## What [param enemy] is going to do, once revealed (Read the Room): the
+## move's name and target, or "" if unknown.
+func describe_intent(enemy: Combatant) -> String:
+	if not enemy.revealed or enemy.plan.is_empty():
+		return ""
+	var skill: AbilityData = enemy.plan["ability"]
+	var target: Combatant = _aim(enemy, enemy.plan["target"]) if skill == null or skill.is_offensive() \
+			else enemy.plan["target"]
+	var move: String = "Attack" if skill == null else skill.display_name
+	return "%s on %s" % [move, target.get_display_name() if target != null else "?"]
 
 
 ## Damage [param by] would do to [param on] before variance, criticals and
 ## guard. The design's starting rule, once per move per target.
-static func base_damage(by: Combatant, on: Combatant, ability: AbilityData) -> int:
-	var power: int = ability.power_percent if ability != null else 100
+static func base_damage(by: Combatant, on: Combatant, ability: AbilityData, power_override: int = -1,
+		bypass: int = 0) -> int:
+	var power: int = power_override if power_override >= 0 else (ability.power_percent if ability != null else 100)
 	var hit: int = by.get_stat(&"attack") * power / 100
-	return maxi(hit - on.get_stat(&"defense") / 2, 1)
+	var bypassed: int = maxi(bypass, ability.defense_bypass_percent if ability != null else 0)
+	var defense: int = on.get_stat(&"defense") * (100 - bypassed) / 100
+	return maxi(hit - defense / 2, 1)
 
 
-## Chance, 0-100, that [param by] hits [param on].
+## Chance, 0-100, that [param by] hits [param on], before evasion.
 static func hit_chance(by: Combatant, on: Combatant) -> int:
 	return clampi(100 + by.get_stat(&"technique") / 2 - on.get_stat(&"luck"), MIN_HIT_CHANCE, MAX_HIT_CHANCE)
 
 
-## Chance, 0-100, of a critical from [param by] with [param ability].
+## Chance, 0-100, that [param by] hits [param on] after [param on]'s
+## evasion points (Boxer style, Dee at Heat 4).
+static func hit_odds(by: Combatant, on: Combatant) -> int:
+	var evasion: int = on.get_points(&"evasion")
+	if evasion <= 0:
+		return hit_chance(by, on)
+	return maxi(hit_chance(by, on) - evasion, MIN_HIT_AFTER_EVASION)
+
+
+## Chance, 0-100, of a critical from [param by] with [param ability]:
+## half LCK plus the move's bonus (capped), then crit points from statuses
+## and kits (Dee's Heat) on top.
 static func crit_chance(by: Combatant, ability: AbilityData) -> int:
 	var bonus: int = ability.crit_bonus if ability != null else 0
-	return clampi(by.get_stat(&"luck") / 2 + bonus, 0, MAX_CRIT_CHANCE)
+	return clampi(clampi(by.get_stat(&"luck") / 2 + bonus, 0, MAX_CRIT_CHANCE) + by.get_points(&"crit"), 0, 100)
 
 
 # ---- resolution -----------------------------------------------------------
 
 func _run_attack(by: Combatant, target: Combatant) -> BattleAction:
 	var action := BattleAction.new(BattleAction.Kind.ATTACK, by, target)
+	action.bonus = by.on_bonus_turn
 	var reached: Combatant = _intercept(target)
-	var hit: BattleAction.Hit = _strike(action, by, reached, null)
+	var basic: AbilityData = _basic_attack(by)
+	var hit: BattleAction.Hit = _strike(action, by, reached, basic,
+			{"single": true, "intercepted": reached != target})
 	if reached != target:
 		hit.intercepted_for = target
 	if not hit.missed:
 		action.actor_stamina = by.state.restore_stamina(ATTACK_SP)
+		if basic != null and not reached.is_out():
+			_after_hit(by, reached, basic, hit)
+	_maybe_counter(action, by, reached, basic, hit)
 	return _finish(action, TurnTimeline.STANDARD)
 
 
-func _run_skill(by: Combatant, ability: AbilityData, target: Combatant) -> BattleAction:
-	by.state.spend_stamina(ability.stamina_cost)
-	var action := BattleAction.new(BattleAction.Kind.SPECIAL, by, target)
+## A kit's version of the basic attack (Dee's extra hit at Heat 3, style
+## stagger), or null for the plain one.
+func _basic_attack(by: Combatant) -> AbilityData:
+	if by.kit == null:
+		return null
+	var basic := AbilityData.new()
+	basic.id = &"attack"
+	basic.display_name = "Attack"
+	basic.power_percent = 100 + by.kit.basic_attack_bonus()
+	basic.hits = by.kit.basic_attack_hits()
+	basic.tags.assign(BASIC_TAGS)
+	return basic
+
+
+## Runs [param ability]. [param opts]: "pick" (Hostile Takeover's buff),
+## "free" (no SP: a call), "kind", "title", "cut_ins", "notes".
+func _run_skill(by: Combatant, ability: AbilityData, target: Combatant, opts: Dictionary = {}) -> BattleAction:
+	var used: AbilityData = by.kit.resolve_skill(ability) if by.kit != null else ability
+	if not opts.get("free", false):
+		by.state.spend_stamina(by.cost_of(ability))
+	var action := BattleAction.new(opts.get("kind", BattleAction.Kind.SPECIAL), by, target)
 	action.ability = ability
+	action.bonus = by.on_bonus_turn
+	action.title = opts.get("title", "")
+	action.cut_ins.assign(opts.get("cut_ins", []))
+	action.notes.append_array(opts.get("notes", PackedStringArray()))
+	if used != ability:
+		action.notes.append("(%s at %d%%)" % [used.display_name, used.power_percent])
+	if used.effect == &"sit_down":
+		return _sit_down(action)
 	var aimed: Array[Combatant] = []
-	if ability.is_single_target():
-		aimed.append(target)
-	elif ability.target == AbilityData.Target.SELF:
+	if used.is_single_target():
+		aimed.append(target if target != null else _first_target(by, used))
+	elif used.target == AbilityData.Target.SELF:
 		aimed.append(by)
 	else:
-		aimed = _targets_for(by, ability.target)
+		aimed = _targets_for(by, used.target)
 	for on: Combatant in aimed:
+		if on == null:
+			continue
 		if on.is_enemy_of(by):
-			var reached: Combatant = _intercept(on) if ability.is_single_target() else on
-			var hit: BattleAction.Hit = _strike(action, by, reached, ability) if ability.power_percent > 0 \
-					else action.add_hit(BattleAction.Hit.new(reached))
+			var single: bool = used.is_single_target()
+			var reached: Combatant = _intercept(on) if single else on
+			var hit: BattleAction.Hit
+			if used.remove_foe and not reached.is_boss():
+				hit = action.add_hit(BattleAction.Hit.new(reached))
+				_depart(reached)
+				hit.departed = true
+			elif used.power_percent > 0:
+				hit = _strike(action, by, reached, used, {"single": single, "intercepted": reached != on})
+			else:
+				hit = action.add_hit(BattleAction.Hit.new(reached))
 			if reached != on:
 				hit.intercepted_for = on
+			if not hit.missed and used.steal:
+				_steal(by, reached, hit)
 			if not hit.missed and not reached.is_out():
-				_after_hit(by, reached, ability, hit)
+				_after_hit(by, reached, used, hit)
+				_effect_on_foe(action, by, reached, used, hit, opts)
+			if single and used.power_percent > 0:
+				_maybe_counter(action, by, reached, used, hit)
 		else:
-			_support(action, by, on, ability)
+			_support(action, by, on, used)
+	if used.effect == &"double_or_nothing":
+		_double_or_nothing(action, by)
 	return _finish(action, ability.get_recovery())
+
+
+func _first_target(by: Combatant, ability: AbilityData) -> Combatant:
+	var targets: Array[Combatant] = _targets_for(by, ability.target)
+	return targets[0] if not targets.is_empty() else null
 
 
 ## Protection: someone covering [param target] takes this single-target
@@ -391,18 +703,53 @@ func _intercept(target: Combatant) -> Combatant:
 	return target
 
 
-## Hit or dodge, then damage, then fatal protection.
-func _strike(action: BattleAction, by: Combatant, on: Combatant, ability: AbilityData) -> BattleAction.Hit:
+## Hit or dodge, then damage, then fatal protection. [param opts]:
+## "single" (a single-target move: You Missed can dodge it), "intercepted"
+## (taken for someone else), "counter", "weakness" (count as hitting a
+## weakness), "bypass" (percent of VIT ignored), "never_miss", "force_crit",
+## "power" (override).
+func _strike(action: BattleAction, by: Combatant, on: Combatant, ability: AbilityData,
+		opts: Dictionary = {}) -> BattleAction.Hit:
 	var hit := BattleAction.Hit.new(on)
-	if hit_chance(by, on) < 100 and _rng.randi_range(1, 100) > hit_chance(by, on):
-		hit.missed = true
-		return action.add_hit(hit)
-	var damage: int = base_damage(by, on, ability)
+	if opts.get("counter", false):
+		hit.by = by
+		hit.counter = true
+	if opts.get("single", false) and on.is_enemy_of(by) and (ability == null or ability.counterable):
+		var dodge: StatusEffect = on.find_status(&"auto_dodge")
+		if dodge != null:
+			on.remove_status(dodge)
+			hit.missed = true
+			hit.auto_dodged = true
+			return action.add_hit(hit)
+	var never: bool = opts.get("never_miss", false) or (ability != null and ability.never_misses)
+	if not never:
+		var odds: int = hit_odds(by, on)
+		if odds < 100 and _rng.randi_range(1, 100) > odds:
+			hit.missed = true
+			return action.add_hit(hit)
+	var power: int = opts.get("power", -1)
+	if power < 0 and ability != null and ability.opening_power_percent > 0 and by.turns_taken == 0:
+		power = ability.opening_power_percent
+	var damage: int = base_damage(by, on, ability, power, opts.get("bypass", 0))
 	var spread: int = damage * DAMAGE_VARIANCE_PERCENT / 100
 	damage = maxi(damage + _rng.randi_range(-spread, spread), 1)
-	var crit: int = crit_chance(by, ability)
-	if crit > 0 and _rng.randi_range(1, 100) <= crit:
+	if by.kit != null:
+		var percent: int = by.kit.damage_percent(ability, opts.get("single", true))
+		if percent != 0:
+			damage = maxi(damage * (100 + percent) / 100, 1)
+	var tags: Array[StringName] = ability.tags if ability != null and not ability.tags.is_empty() else BASIC_TAGS
+	if opts.get("weakness", false) or on.state.data.weaknesses.any(func(t: StringName) -> bool: return tags.has(t)):
+		hit.weakness = true
+		damage = damage * WEAKNESS_PERCENT / 100
+	var forced: bool = opts.get("force_crit", false) or (ability != null and (ability.always_crit
+			or (ability.crit_if_staggered and on.staggered)))
+	if forced:
 		hit.critical = true
+	else:
+		var crit: int = crit_chance(by, ability)
+		if crit > 0 and _rng.randi_range(1, 100) <= crit:
+			hit.critical = true
+	if hit.critical:
 		damage = damage * CRITICAL_PERCENT / 100
 	if on.exposed:
 		hit.exposed_bonus = true
@@ -410,16 +757,74 @@ func _strike(action: BattleAction, by: Combatant, on: Combatant, ability: Abilit
 		damage = damage * EXPOSED_PERCENT / 100
 	if on.staggered:
 		damage = damage * STAGGER_FINISH_PERCENT / 100
-	if on.guarding:
+	if on.guarding or (opts.get("intercepted", false) and on.kit != null and on.kit.guards_interceptions()):
 		hit.guarded = true
 		damage = maxi(damage * GUARD_PERCENT / 100, 1)
-	for guard_rule: Callable in fatal_guards:
-		if damage >= on.state.health:
-			damage = guard_rule.call(hit, damage)
+	if ability != null and ability.execute_below_percent > 0 and not on.is_boss() \
+			and on.state.health * 100 <= on.state.get_max_health() * ability.execute_below_percent:
+		hit.executed = true
+		damage = on.state.health
+	damage = _fatal_protection(hit, damage)
 	hit.damage = on.state.take_damage(damage)
+	if on.is_out() and by.kit != null and by.kit.is_nonlethal():
+		hit.nonlethal = true
 	var count: int = ability.hits if ability != null else 1
 	hit.parts = _split(hit.damage, count)
 	return action.add_hit(hit)
+
+
+## Public for kits: [method _strike], then on-hit effects if the target is
+## still standing.
+func strike(action: BattleAction, by: Combatant, on: Combatant, ability: AbilityData,
+		opts: Dictionary = {}) -> BattleAction.Hit:
+	var hit: BattleAction.Hit = _strike(action, by, on, ability, opts)
+	if ability != null and not hit.missed and not on.is_out():
+		_after_hit(by, on, ability, hit)
+	return hit
+
+
+## Fatal protection, in order: a survive-fatal status (Golden Hour), then
+## kits (Emergency Response), then [member fatal_guards].
+func _fatal_protection(hit: BattleAction.Hit, damage: int) -> int:
+	var on: Combatant = hit.target
+	if damage < on.state.health:
+		return damage
+	var keep: StatusEffect = on.find_status(&"survive_fatal")
+	if keep != null:
+		on.remove_status(keep)
+		hit.survived = true
+		return on.state.health - 1
+	for kit: CombatKit in get_kits():
+		if damage >= on.state.health:
+			damage = kit.fatal_guard(hit, damage)
+	for guard_rule: Callable in fatal_guards:
+		if damage >= on.state.health:
+			damage = guard_rule.call(hit, damage)
+	return damage
+
+
+## A counter from [param on] against [param by] after a single-target
+## physical attack: guaranteed after You Missed's dodge, else on a roll of
+## [param on]'s counter points. No counters of counters.
+func _maybe_counter(action: BattleAction, by: Combatant, on: Combatant, ability: AbilityData,
+		hit: BattleAction.Hit) -> void:
+	if _countering or on.is_out() or by.is_out() or not on.is_enemy_of(by):
+		return
+	if ability != null and not ability.counterable:
+		return
+	var chance: int = 100 if hit.auto_dodged else on.get_points(&"counter")
+	if chance <= 0 or not roll(chance):
+		return
+	_countering = true
+	var basic: AbilityData = _basic_attack(on)
+	var back: BattleAction.Hit = _strike(action, on, by, basic, {"single": true, "counter": true})
+	if not back.missed and not by.is_out():
+		for effect: StatusEffect in on.statuses:
+			var st: StatusData = effect.data.counter_status
+			if st != null and roll(_status_odds(on, by, effect.data.counter_stun_chance)) and by.add_status(st, on):
+				back.statuses_added.append(st)
+				break
+	_countering = false
 
 
 ## On-hit effects against an enemy that's still standing.
@@ -428,46 +833,150 @@ func _after_hit(by: Combatant, on: Combatant, ability: AbilityData, hit: BattleA
 		on.guarding = false
 		on.exposed = true
 		hit.guard_broken = true
-	if ability.stagger_chance > 0 and not on.staggered \
-			and _rng.randi_range(1, 100) <= _status_odds(by, on, ability.stagger_chance):
+	var stagger: int = ability.stagger_chance
+	if by.kit != null and ability.power_percent > 0:
+		stagger += by.kit.stagger_bonus()
+	if stagger > 0 and not on.staggered \
+			and _rng.randi_range(1, 100) <= _status_odds(by, on, stagger):
 		on.staggered = true
 		hit.staggered = true
 		timeline.shift(on, STAGGER_DELAY)
 		hit.work_shift += STAGGER_DELAY
-	for status: StatusData in ability.statuses:
-		if _rng.randi_range(1, 100) <= _status_odds(by, on, ability.status_chance) \
-				and on.add_status(status, by):
-			hit.statuses_added.append(status)
-		else:
-			hit.resisted = true
+	if ability.effect != &"take_it_outside":
+		for status: StatusData in ability.statuses:
+			if _rng.randi_range(1, 100) <= _status_odds(by, on, ability.status_chance) \
+					and on.add_status(status, by):
+				hit.statuses_added.append(status)
+			else:
+				hit.resisted = true
 	if ability.dispel:
 		hit.statuses_removed += on.clear_statuses(false)
 	_shift(on, ability, hit)
+
+
+## Moves handled in code: Read the Room, Hostile Takeover, Take It Outside.
+func _effect_on_foe(action: BattleAction, by: Combatant, on: Combatant, ability: AbilityData,
+		hit: BattleAction.Hit, opts: Dictionary) -> void:
+	match ability.effect:
+		&"read_the_room":
+			on.revealed = true
+			if on.plan.is_empty():
+				on.plan = _plan(on)
+		&"hostile_takeover":
+			var buffs: Array[StatusEffect] = on.get_buffs()
+			if not buffs.is_empty():
+				var taken: StatusEffect = buffs[clampi(opts.get("pick", 0), 0, buffs.size() - 1)]
+				on.remove_status(taken)
+				by.take_status(taken, by)
+				hit.buff_taken = taken.data
+		&"take_it_outside":
+			if on.is_boss():
+				on.forced_target = by
+				action.notes.append("%s will take %s's next hit." % [by.get_display_name(), on.get_display_name()])
+			elif not ability.statuses.is_empty():
+				var duel: StatusData = ability.statuses[0]
+				if on.add_status(duel, by):
+					by.add_status(duel, by)
+					on.duel_partner = by
+					by.duel_partner = on
+					hit.statuses_added.append(duel)
+
+
+func _steal(by: Combatant, on: Combatant, hit: BattleAction.Hit) -> void:
+	var item: ItemData = on.state.data.steal_item
+	if item == null or on.stolen_from or not by.is_party():
+		return
+	on.stolen_from = true
+	inventory.add(item)
+	hit.stolen = item
+
+
+## Takes [param fighter] out of the fight without a knockout.
+func _depart(fighter: Combatant) -> void:
+	fighter.departed = true
+	if timeline.has(fighter):
+		timeline.remove(fighter)
+	fighter.clear_for_knockout()
+
+
+## The Sit-Down: everyone left takes the terms.
+func _sit_down(action: BattleAction) -> BattleAction:
+	for enemy: Combatant in get_living_enemies():
+		var hit := BattleAction.Hit.new(enemy)
+		hit.departed = true
+		action.add_hit(hit)
+		_depart(enemy)
+	peaceful = true
+	return _finish(action, action.ability.get_recovery())
+
+
+func _double_or_nothing(action: BattleAction, by: Combatant) -> void:
+	var chance: int = by.kit.double_chance() if by.kit != null else 50
+	if roll(chance):
+		if by.on_bonus_turn:
+			action.notes.append("Double, but a bonus action can't grant another.")
+		else:
+			by.bonus_pending = true
+			action.notes.append("Double: %s goes again." % by.get_display_name())
+	else:
+		by.skip_next = true
+		action.notes.append("Nothing: %s loses the next turn." % by.get_display_name())
 
 
 ## Healing, revival, SP, cleansing, buffs, cover and queue moves on allies.
 func _support(action: BattleAction, by: Combatant, on: Combatant, ability: AbilityData) -> void:
 	var hit := BattleAction.Hit.new(on)
 	if ability.revive_percent > 0 and on.is_out():
-		on.state.revive(on.state.get_max_health() * ability.revive_percent / 100)
+		revive(on, on.state.get_max_health() * ability.revive_percent / 100)
 		hit.revived = true
 		hit.healed = on.state.health
-		timeline.add(on, TurnTimeline.START_WORK)
-	elif ability.heal_percent > 0 and not on.is_out():
-		var amount: int = on.state.get_max_health() * ability.heal_percent / 100
-		amount = amount * (100 + by.get_stat(&"technique")) / 100
-		hit.healed = on.state.heal(amount)
+	else:
+		if ability.heal_percent > 0 and not on.is_out():
+			var amount: int = on.state.get_max_health() * ability.heal_percent / 100
+			hit.healed += on.state.heal(amount * (100 + by.get_stat(&"technique")) / 100)
+		if ability.heal_missing_percent > 0 and not on.is_out():
+			var missing: int = on.state.get_max_health() - on.state.health
+			var amount: int = missing * ability.heal_missing_percent / 100
+			hit.healed += on.state.heal(amount * (100 + by.get_stat(&"technique")) / 100)
 	if ability.restore_stamina > 0 and not on.is_out():
 		hit.stamina = on.state.restore_stamina(ability.restore_stamina)
 	if ability.cleanse:
 		hit.statuses_removed += on.clear_statuses(true)
+	elif ability.cleanse_one:
+		hit.statuses_removed += on.clear_one_harmful()
 	for status: StatusData in ability.statuses:
 		if on.add_status(status, by):
 			hit.statuses_added.append(status)
+		else:
+			hit.resisted = true
 	if ability.intercept and on != by:
 		by.covering = on
 	_shift(on, ability, hit)
 	action.add_hit(hit)
+
+
+## Public for kits: heals [param on] by [param amount]; returns what took.
+func heal(on: Combatant, amount: int) -> int:
+	return on.state.heal(maxi(amount, 0))
+
+
+## Brings a fallen party member back with [param health] HP, into the queue
+## with full work to go.
+func revive(on: Combatant, health: int) -> int:
+	if not on.state.is_defeated():
+		return 0
+	on.state.revive(health)
+	timeline.add(on, TurnTimeline.START_WORK)
+	return on.state.health
+
+
+## Public for kits: moves [param on]'s turn by [param amount] work.
+func shift_turn(on: Combatant, amount: float) -> float:
+	if not timeline.has(on):
+		return 0.0
+	var before: float = timeline.get_work(on)
+	timeline.shift(on, amount)
+	return timeline.get_work(on) - before
 
 
 func _shift(on: Combatant, ability: AbilityData, hit: BattleAction.Hit) -> void:
@@ -484,24 +993,52 @@ func _shift(on: Combatant, ability: AbilityData, hit: BattleAction.Hit) -> void:
 
 
 ## Status and stagger odds: the move's chance plus half the TEC edge over
-## the target's LCK.
+## the target's LCK, plus the user's kit bonus (Operator style).
 func _status_odds(by: Combatant, on: Combatant, chance: int) -> int:
-	return clampi(chance + (by.get_stat(&"technique") - on.get_stat(&"luck")) / 2, 0, 100)
+	var bonus: int = by.kit.status_bonus() if by.kit != null else 0
+	return clampi(chance + bonus + (by.get_stat(&"technique") - on.get_stat(&"luck")) / 2, 0, 100)
 
 
-## End of the actor's turn, then knockouts, reactions, the result and the
-## next turn.
+## Public for kits: ends the actor's turn with [param recovery] and
+## resolves everything that follows. Returns [param action].
+func finish(action: BattleAction, recovery: float = TurnTimeline.STANDARD) -> BattleAction:
+	return _finish(action, recovery)
+
+
+## End of the actor's turn, then knockouts, meters, reactions, the result
+## and the next turn (a bonus action first, if one was granted).
 func _finish(action: BattleAction, recovery: float) -> BattleAction:
 	var actor: Combatant = action.actor
+	if actor.kit != null:
+		recovery += actor.kit.recovery_extra()
 	_end_turn(actor, recovery, action)
-	_collect_knockouts(action)
-	for reaction: Callable in reactions:
-		reaction.call(self, action)
-	_collect_knockouts(action)
+	if not actor.is_party():
+		for fighter: Combatant in get_everyone():
+			fighter.tick_enemy_action_statuses()
+		if action.target != null and action.target.is_party():
+			actor.forced_target = null
+	_resolve_after(action)
+	if actor.bonus_pending and not actor.is_out() and timeline.has(actor):
+		actor.bonus_pending = false
+		actor.next_is_bonus = true
+		timeline.shift(actor, -TurnTimeline.MAX_WORK)
 	action_resolved.emit(action)
 	if not _check_end():
 		_next_turn()
 	return action
+
+
+## Knockouts, then kits' meters, then reactions (Tina's orders, the hooks in
+## [member reactions]), then knockouts again.
+func _resolve_after(action: BattleAction) -> void:
+	_collect_knockouts(action)
+	for kit: CombatKit in get_kits():
+		kit.on_action(action)
+	for kit: CombatKit in get_kits():
+		kit.react(action)
+	for reaction: Callable in reactions:
+		reaction.call(self, action)
+	_collect_knockouts(action)
 
 
 func _end_turn(actor: Combatant, recovery: float, action: BattleAction) -> void:
@@ -516,8 +1053,10 @@ func _end_turn(actor: Combatant, recovery: float, action: BattleAction) -> void:
 		actor.tick_statuses()
 	if action.kind != BattleAction.Kind.STUNNED:
 		actor.stun_immune = false
+	actor.turns_taken += 1
 	_current = null
-	timeline.finish_turn(actor, recovery)
+	if timeline.has(actor):
+		timeline.finish_turn(actor, recovery)
 
 
 func _collect_knockouts(action: BattleAction) -> void:
@@ -526,7 +1065,7 @@ func _collect_knockouts(action: BattleAction) -> void:
 			# At zero HP, out of the queue until revived.
 			timeline.remove(fighter)
 			fighter.clear_for_knockout()
-			if not action.knocked_out.has(fighter):
+			if not fighter.departed and not action.knocked_out.has(fighter):
 				action.knocked_out.append(fighter)
 
 
@@ -537,16 +1076,28 @@ func _next_turn() -> void:
 		_current.guarding = false
 		_current.covering = null
 		_current.staggered = false
-		if not _current.is_stunned():
+		_current.on_bonus_turn = _current.next_is_bonus
+		_current.next_is_bonus = false
+		_health_at_start.clear()
+		for fighter: Combatant in get_everyone():
+			_health_at_start[fighter] = fighter.state.health
+		if _current.kit != null:
+			_current.kit.on_turn_start()
+		var lost: BattleAction
+		if _current.is_stunned():
+			# A stun loses one action, then one action of immunity.
+			var stunned: Combatant = _current
+			stunned.statuses = stunned.statuses.filter(func(e: StatusEffect) -> bool: return not e.data.stun)
+			stunned.stun_immune = true
+			lost = BattleAction.new(BattleAction.Kind.STUNNED, stunned, stunned)
+		elif _current.skip_next:
+			_current.skip_next = false
+			lost = BattleAction.new(BattleAction.Kind.LOST_TURN, _current, _current)
+		else:
 			break
-		# A stun loses one action, then one action of immunity.
-		var stunned: Combatant = _current
-		stunned.statuses = stunned.statuses.filter(func(e: StatusEffect) -> bool: return not e.data.stun)
-		stunned.stun_immune = true
-		var lost := BattleAction.new(BattleAction.Kind.STUNNED, stunned, stunned)
-		turn_started.emit(stunned)
-		_end_turn(stunned, TurnTimeline.STANDARD, lost)
-		_collect_knockouts(lost)
+		turn_started.emit(lost.actor)
+		_end_turn(lost.actor, TurnTimeline.STANDARD, lost)
+		_resolve_after(lost)
 		action_resolved.emit(lost)
 		if _check_end():
 			return
@@ -577,7 +1128,10 @@ func _targets_for(by: Combatant, kind: AbilityData.Target) -> Array[Combatant]:
 	var standing := func(c: Combatant) -> bool: return not c.is_out()
 	match kind:
 		AbilityData.Target.ENEMY, AbilityData.Target.ALL_ENEMIES:
-			return other.filter(standing)
+			# Take It Outside: duelists only reach each other.
+			if by.is_dueling():
+				return [by.duel_partner] as Array[Combatant]
+			return other.filter(func(c: Combatant) -> bool: return not c.is_out() and not c.is_dueling())
 		AbilityData.Target.ALLY, AbilityData.Target.ALL_ALLIES:
 			return own.filter(standing)
 		AbilityData.Target.OTHER_ALLY:
@@ -585,8 +1139,13 @@ func _targets_for(by: Combatant, kind: AbilityData.Target) -> Array[Combatant]:
 		AbilityData.Target.SELF:
 			return [by] as Array[Combatant]
 		AbilityData.Target.FALLEN_ALLY:
-			return own.filter(func(c: Combatant) -> bool: return c.is_out())
+			return own.filter(func(c: Combatant) -> bool: return c.state.is_defeated() and not c.departed)
 	return []
+
+
+## Who [param by] could aim a [param kind] move at (kits use this).
+func targets_for(by: Combatant, kind: AbilityData.Target) -> Array[Combatant]:
+	return _targets_for(by, kind)
 
 
 func _preview_targets(ability: AbilityData, target: Combatant) -> Array[Combatant]:

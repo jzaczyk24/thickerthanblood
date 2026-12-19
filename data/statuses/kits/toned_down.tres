@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_0quaw"]
+
+[resource]
+script = ExtResource("1_0quaw")
+id = &"toned_down"
+display_name = "Watch Your Tone"
+strength_percent = -25

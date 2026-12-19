@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_6u3k4"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_u5xip"]
+[ext_resource type="Resource" path="res://data/statuses/kits/tech_trouble.tres" id="3_d8ikk"]
+
+[resource]
+script = ExtResource("1_6u3k4")
+id = &"call_technical_difficulties"
+display_name = "Technical Difficulties"
+description = "Disable equipment and eligible specials."
+power_percent = 0
+statuses = Array[ExtResource("2_u5xip")]([ExtResource("3_d8ikk")])

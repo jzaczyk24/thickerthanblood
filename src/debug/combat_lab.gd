@@ -2,12 +2,15 @@ class_name CombatLab
 extends Control
 ## Development-only combat testing scene (debug builds: title menu
 ## "DEV: COMBAT LAB"). Pick up to four party members and any mix of enemies,
-## then fight with the shared-rule PLACEHOLDER skills. Everyone starts fresh
-## each fight; nothing touches the saved game.
+## set up each character's kit (Sergio's styles and neighborhoods, Alex's
+## phonebook, Dee's sneakers, Tina's reserve), then fight. Every kit skill,
+## signature option and ultimate can be reached from here; "Meters start
+## full" makes the ultimates available on the first turn. Everyone starts
+## fresh each fight; nothing touches the saved game.
 ##
-## Up and down choose a row. Interact toggles a party member, adds an enemy
-## or runs the row's action; left and right change an enemy count. Cancel
-## goes back to the title.
+## Up and down choose a row. Interact toggles or steps the row (or starts
+## the fight); left and right step counts and settings. Cancel goes back to
+## the title.
 
 const COMBAT: PackedScene = preload("res://src/combat/combat_scene.tscn")
 const TITLE_SCENE: String = "res://src/ui/title_screen.tscn"
@@ -19,9 +22,10 @@ const PARTY: Array[String] = [
 const ENEMIES: Array[String] = [
 	"res://data/enemies/placeholder_enemy.tres", "res://data/enemies/dev/punk.tres",
 	"res://data/enemies/dev/heavy.tres", "res://data/enemies/dev/quick.tres",
-	"res://data/enemies/dev/shot_caller.tres",
+	"res://data/enemies/dev/shot_caller.tres", "res://data/enemies/dev/boss.tres",
 ]
 const SKILL_DIR: String = "res://data/abilities/dev/"
+const SNEAKERS: String = "res://data/equipment/dev/premium_sneakers.tres"
 ## What the lab's bag holds at the start of every fight: path -> count.
 const BAG: Dictionary[String, int] = {
 	"res://data/items/pizza_slice.tres": 3, "res://data/items/spark_cola.tres": 3,
@@ -29,15 +33,37 @@ const BAG: Dictionary[String, int] = {
 }
 const MAX_EACH: int = 3
 const MAX_ENEMIES: int = 6
+## Rows shown at once; the list scrolls with the cursor.
+const VISIBLE_ROWS: int = 21
+const RELATIONSHIP_STEPS: Array[int] = [100, 125, 150]
 
 var party_on: Array[bool] = [true, true, false, false]
-var enemy_counts: Array[int] = [0, 1, 0, 0, 0]
+var enemy_counts: Array[int] = [0, 1, 0, 0, 0, 0]
 var allow_escape: bool = true
 ## Each fight uses this seed, then it goes up by one.
 var fight_seed: int = 2002
 var combat: CombatScene
 
+## Kit settings.
+var sergio_style: int = 0
+var sergio_rank: int = 1
+var neighborhoods: int = 0
+## Alex's six equipped contacts, by id.
+var phonebook: Array[StringName] = []
+var after_funeral: bool = false
+var relationship: int = 100
+var dee_sneakers: bool = false
+var tina_reserve: int = 0
+## Every ultimate ready on turn one.
+var meters_full: bool = false
+## Add the PLACEHOLDER shared-rule test skills to everyone's kit skills.
+var test_skills: bool = false
+## The Sit-Down can work in this fight.
+var terms_possible: bool = false
+
 var _row: int = 0
+## One entry per row: [kind, index].
+var _keys: Array[Array] = []
 var _rows: Array[String] = []
 var _party_data: Array[CharacterData] = []
 var _enemy_data: Array[CharacterData] = []
@@ -56,6 +82,10 @@ func _ready() -> void:
 	for file: String in DirAccess.get_files_at(SKILL_DIR):
 		if file.ends_with(".tres"):
 			_skills.append(load(SKILL_DIR + file))
+	var alex_kit: AlexKitData = _party_data[1].kit as AlexKitData
+	if alex_kit != null:
+		phonebook = alex_kit.equipped.duplicate()
+		after_funeral = alex_kit.after_funeral
 	_build()
 	_guard.arm(&"interact")
 	_guard.arm(&"cancel")
@@ -72,9 +102,9 @@ func _physics_process(_delta: float) -> void:
 		_row = wrapi(_row - 1, 0, _rows.size())
 		_redraw()
 	elif Input.is_action_just_pressed(&"move_right"):
-		_change(1)
+		_step(_row, 1)
 	elif Input.is_action_just_pressed(&"move_left"):
-		_change(-1)
+		_step(_row, -1)
 	if _guard.take(&"interact"):
 		activate(_row)
 	elif _guard.take(&"cancel"):
@@ -86,27 +116,28 @@ func get_rows() -> Array[String]:
 	return _rows
 
 
+## The row index of the first row of [param kind] ("party", "enemy",
+## "contact", "start"...), or -1.
+func find_row(kind: String, index: int = 0) -> int:
+	for i: int in _keys.size():
+		if _keys[i][0] == kind and _keys[i][1] == index:
+			return i
+	return -1
+
+
 ## Runs row [param index] as if chosen.
 func activate(index: int) -> void:
 	_row = index
-	var party_rows: int = PARTY.size()
-	if index < party_rows:
-		party_on[index] = not party_on[index]
-		if not party_on.has(true):
-			party_on[index] = true
-			_note.text = "Somebody has to fight."
-	elif index < party_rows + ENEMIES.size():
-		_change(1)
+	if index < 0 or index >= _keys.size():
 		return
-	elif index == party_rows + ENEMIES.size():
-		allow_escape = not allow_escape
-	elif index == party_rows + ENEMIES.size() + 1:
-		start_fight()
-		return
-	else:
-		get_tree().change_scene_to_file.call_deferred(TITLE_SCENE)
-		return
-	_redraw()
+	match _keys[index][0]:
+		"start":
+			start_fight()
+			return
+		"back":
+			get_tree().change_scene_to_file.call_deferred(TITLE_SCENE)
+			return
+	_step(index, 1)
 
 
 ## Starts the chosen fight. Returns the combat scene, or null if no enemies.
@@ -121,7 +152,10 @@ func start_fight() -> CombatScene:
 	var members: Array[CharacterState] = []
 	for i: int in PARTY.size():
 		if party_on[i]:
-			members.append(CharacterState.new(_with_lab_skills(_party_data[i])))
+			var state := CharacterState.new(_for_fight(_party_data[i]))
+			if i == 2 and dee_sneakers:
+				state.equip(load(SNEAKERS))
+			members.append(state)
 	var bag := Inventory.new()
 	for path: String in BAG:
 		for n: int in BAG[path]:
@@ -132,7 +166,7 @@ func start_fight() -> CombatScene:
 	combat.setup(foes, members[0], bag, rng)
 	var allies: Array[CharacterState] = []
 	allies.assign(members.slice(1))
-	combat.setup_party(allies, allow_escape)
+	combat.setup_party(allies, allow_escape, terms_possible)
 	combat.finished.connect(_on_finished)
 	visible = false
 	get_parent().add_child(combat)
@@ -140,8 +174,9 @@ func start_fight() -> CombatScene:
 
 
 func _on_finished(outcome: Battle.Outcome) -> void:
-	_note.text = "Last fight (seed %d): %s in %d turns." % [fight_seed,
-			String(Battle.Outcome.keys()[outcome]).capitalize(), combat.battle.turn_count]
+	_note.text = "Last fight (seed %d): %s%s in %d turns." % [fight_seed,
+			String(Battle.Outcome.keys()[outcome]).capitalize(),
+			" (peaceful)" if combat.battle.peaceful else "", combat.battle.turn_count]
 	fight_seed += 1
 	combat.queue_free()
 	combat = null
@@ -151,17 +186,100 @@ func _on_finished(outcome: Battle.Outcome) -> void:
 	_redraw()
 
 
-## A copy of [param data] that knows every shared-rule PLACEHOLDER skill.
-func _with_lab_skills(data: CharacterData) -> CharacterData:
+## A copy of [param data] with this lab's kit settings (and the shared-rule
+## test skills, if on). The real resources are never changed.
+func _for_fight(data: CharacterData) -> CharacterData:
 	var copy: CharacterData = data.duplicate() as CharacterData
-	copy.skills = _skills.duplicate()
+	if test_skills or copy.skills.is_empty():
+		var skills: Array[AbilityData] = copy.skills.duplicate()
+		skills.append_array(_skills)
+		copy.skills = skills
+	if copy.kit == null:
+		return copy
+	copy.kit = copy.kit.duplicate() as KitData
+	if copy.kit is SergioKitData:
+		var kit: SergioKitData = copy.kit
+		kit.starting_style = sergio_style
+		var ranks: Array[int] = []
+		for i: int in kit.styles.size():
+			ranks.append(sergio_rank)
+		kit.style_ranks = ranks
+		kit.neighborhoods_completed = neighborhoods
+		kit.start_marks = kit.marks_needed if meters_full else 0
+	elif copy.kit is AlexKitData:
+		var kit: AlexKitData = copy.kit
+		kit.equipped = phonebook.duplicate()
+		kit.after_funeral = after_funeral
+		kit.relationship_percent = relationship
+		kit.start_influence = kit.max_influence if meters_full else kit.start_influence
+	elif copy.kit is DeeKitData:
+		var kit: DeeKitData = copy.kit
+		kit.start_heat = kit.max_heat if meters_full else 0
+	elif copy.kit is TinaKitData:
+		var kit: TinaKitData = copy.kit
+		kit.reserve = tina_reserve
+		kit.start_golden = kit.golden_marks if meters_full else 0
 	return copy
 
 
-func _change(step: int) -> void:
-	var i: int = _row - PARTY.size()
-	if i < 0 or i >= ENEMIES.size():
+## Changes row [param index] by [param step] (toggles ignore the sign).
+func _step(index: int, step: int) -> void:
+	if index < 0 or index >= _keys.size():
 		return
+	var kind: String = _keys[index][0]
+	var i: int = _keys[index][1]
+	match kind:
+		"party":
+			party_on[i] = not party_on[i]
+			if not party_on.has(true):
+				party_on[i] = true
+				_note.text = "Somebody has to fight."
+		"enemy":
+			_change_enemy(i, step)
+		"style":
+			sergio_style = wrapi(sergio_style + step, 0, _sergio_styles().size())
+		"rank":
+			sergio_rank = wrapi(sergio_rank - 1 + step, 0, 3) + 1
+		"hoods":
+			neighborhoods = wrapi(neighborhoods + step, 0, 7)
+		"contact":
+			_toggle_contact(i)
+		"funeral":
+			after_funeral = not after_funeral
+		"relationship":
+			var at: int = RELATIONSHIP_STEPS.find(relationship)
+			relationship = RELATIONSHIP_STEPS[wrapi(at + step, 0, RELATIONSHIP_STEPS.size())]
+		"sneakers":
+			dee_sneakers = not dee_sneakers
+		"reserve":
+			tina_reserve = wrapi(tina_reserve + step, 0, 4)
+		"full":
+			meters_full = not meters_full
+		"test_skills":
+			test_skills = not test_skills
+		"terms":
+			terms_possible = not terms_possible
+		"escape":
+			allow_escape = not allow_escape
+		_:
+			return
+	_redraw()
+
+
+func _toggle_contact(i: int) -> void:
+	var contacts: Array[ContactData] = _contacts()
+	if i >= contacts.size():
+		return
+	var id_: StringName = contacts[i].id
+	if phonebook.has(id_):
+		phonebook.erase(id_)
+	elif phonebook.size() >= (_party_data[1].kit as AlexKitData).max_equipped:
+		_note.text = "Six contacts at most: take one off first."
+	else:
+		phonebook.append(id_)
+
+
+func _change_enemy(i: int, step: int) -> void:
 	var total: int = 0
 	for count: int in enemy_counts:
 		total += count
@@ -172,30 +290,74 @@ func _change(step: int) -> void:
 	if step > 0 and enemy_counts[i] == MAX_EACH:
 		wanted = 0
 	enemy_counts[i] = wanted
-	_redraw()
+
+
+func _sergio_styles() -> Array[StyleData]:
+	var kit: SergioKitData = _party_data[0].kit as SergioKitData
+	return kit.styles if kit != null else [] as Array[StyleData]
+
+
+func _contacts() -> Array[ContactData]:
+	var kit: AlexKitData = _party_data[1].kit as AlexKitData
+	return kit.contacts if kit != null else [] as Array[ContactData]
+
+
+func _yes(value: bool) -> String:
+	return "yes" if value else "no"
 
 
 func _redraw() -> void:
 	_rows.clear()
+	_keys.clear()
 	for i: int in PARTY.size():
 		var s: StatBlock = _party_data[i].base_stats
-		_rows.append("[%s] %-8s HP %d SP %d STR %d VIT %d SPD %d TEC %d LCK %d" % ["x" if party_on[i] else " ",
+		_add("party", i, "[%s] %-6s HP %d SP %d STR %d VIT %d SPD %d TEC %d LCK %d" % ["x" if party_on[i] else " ",
 				_party_data[i].display_name, s.max_health, s.max_stamina,
 				s.attack, s.defense, s.speed, s.technique, s.luck])
+	var styles: Array[StyleData] = _sergio_styles()
+	if not styles.is_empty():
+		_add("style", 0, "  Sergio starts in: %s" % styles[sergio_style].display_name)
+		_add("rank", 0, "  Sergio style rank: %d (all four)" % sergio_rank)
+		_add("hoods", 0, "  Sergio neighborhoods done: %d/6" % neighborhoods)
+	var contacts: Array[ContactData] = _contacts()
+	for i: int in contacts.size():
+		var c: ContactData = contacts[i]
+		_add("contact", i, "  Alex [%s] %s (%s) %d Inf, cd %d" % ["x" if phonebook.has(c.id) else " ",
+				c.ability.display_name, c.contact_name, c.influence_cost, c.cooldown])
+	if not contacts.is_empty():
+		_add("funeral", 0, "  Alex after the funeral: %s" % _yes(after_funeral))
+		_add("relationship", 0, "  Alex relationship (Everybody Eats): %d%%" % relationship)
+	_add("sneakers", 0, "  Dee wears premium sneakers: %s" % _yes(dee_sneakers))
+	_add("reserve", 0, "  Tina reserve for Emergency Response: %d" % tina_reserve)
+	_add("full", 0, "Meters start full (ultimates ready): %s" % _yes(meters_full))
+	_add("test_skills", 0, "Shared-rule test skills too: %s" % _yes(test_skills))
+	_add("terms", 0, "Terms possible (The Sit-Down): %s" % _yes(terms_possible))
 	for i: int in ENEMIES.size():
 		var s: StatBlock = _enemy_data[i].base_stats
-		_rows.append("%d x %-26s HP %d SPD %d" % [enemy_counts[i], _enemy_data[i].display_name, s.max_health, s.speed])
-	_rows.append("Escape allowed: %s" % ("yes" if allow_escape else "no"))
-	_rows.append("START FIGHT (seed %d)" % fight_seed)
-	_rows.append("Back to title")
+		var weak: PackedStringArray = []
+		for tag: StringName in _enemy_data[i].weaknesses:
+			weak.append(String(tag))
+		_add("enemy", i, "%d x %-24s HP %d SPD %d%s%s" % [enemy_counts[i], _enemy_data[i].display_name,
+				s.max_health, s.speed, (" weak: " + ",".join(weak)) if not weak.is_empty() else "",
+				" BOSS" if _enemy_data[i].is_boss else ""])
+	_add("escape", 0, "Escape allowed: %s" % _yes(allow_escape))
+	_add("start", 0, "START FIGHT (seed %d)" % fight_seed)
+	_add("back", 0, "Back to title")
+	_row = clampi(_row, 0, _rows.size() - 1)
 	for child: Node in _list.get_children():
 		child.free()
-	for i: int in _rows.size():
+	var first: int = clampi(_row - VISIBLE_ROWS / 2, 0, maxi(_rows.size() - VISIBLE_ROWS, 0))
+	for i: int in range(first, mini(first + VISIBLE_ROWS, _rows.size())):
 		var label := Label.new()
 		label.add_theme_font_size_override(&"font_size", 10)
 		label.add_theme_color_override(&"font_color", Color(1, 0.88, 0.45) if i == _row else Color(0.85, 0.85, 0.9))
 		label.text = ("> " if i == _row else "  ") + _rows[i]
 		_list.add_child(label)
+
+
+func _add(kind: String, index: int, text: String) -> void:
+	_keys.append([kind, index])
+	_rows.append(text)
 
 
 func _build() -> void:
@@ -204,18 +366,18 @@ func _build() -> void:
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	var title := Label.new()
-	title.text = "DEV: COMBAT LAB  (party, enemies, then Start. Left/right change counts.)"
+	title.text = "DEV: COMBAT LAB  (party, kits, enemies, then Start. Left/right change values.)"
 	title.add_theme_font_size_override(&"font_size", 11)
 	title.add_theme_color_override(&"font_color", Color(1, 0.88, 0.45))
-	title.position = Vector2(16, 10)
+	title.position = Vector2(16, 6)
 	add_child(title)
 	_list = VBoxContainer.new()
-	_list.position = Vector2(16, 32)
-	_list.add_theme_constant_override(&"separation", 0)
+	_list.position = Vector2(16, 24)
+	_list.add_theme_constant_override(&"separation", -1)
 	add_child(_list)
 	_note = Label.new()
-	_note.position = Vector2(16, 326)
+	_note.position = Vector2(16, 336)
 	_note.add_theme_font_size_override(&"font_size", 10)
 	_note.add_theme_color_override(&"font_color", Color(0.75, 0.9, 1))
-	_note.text = "Everyone knows the PLACEHOLDER shared-rule skills. Bag: slices, colas, Turbolixr, revives."
+	_note.text = "Kits from docs/COMBAT_DESIGN.md. Bag: slices, colas, Turbolixr, revives."
 	add_child(_note)

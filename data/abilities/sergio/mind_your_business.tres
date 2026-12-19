@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_0047w"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_4wlk2"]
+[ext_resource type="Resource" path="res://data/statuses/kits/taunting.tres" id="3_dk4lg"]
+
+[resource]
+script = ExtResource("1_0047w")
+id = &"sergio_mind_your_business"
+display_name = "Mind Your Business"
+description = "Draw attention for two enemy actions."
+stamina_cost = 8
+target = 4
+weight = 0
+power_percent = 0
+statuses = Array[ExtResource("2_4wlk2")]([ExtResource("3_dk4lg")])

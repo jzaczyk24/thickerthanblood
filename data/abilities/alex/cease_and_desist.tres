@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_6dcpp"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_0dkmx"]
+[ext_resource type="Resource" path="res://data/statuses/kits/sealed.tres" id="3_7g6rd"]
+
+[resource]
+script = ExtResource("1_6dcpp")
+id = &"alex_cease_and_desist"
+display_name = "Cease and Desist"
+description = "Temporarily seal eligible specials. Preview exceptions."
+stamina_cost = 18
+target = 1
+tags = Array[StringName]([&"command"])
+power_percent = 0
+statuses = Array[ExtResource("2_0dkmx")]([ExtResource("3_7g6rd")])

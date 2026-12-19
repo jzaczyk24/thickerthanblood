@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_c2jux"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_4hf3p"]
+
+[resource]
+script = ExtResource("1_c2jux")
+id = &"tina_mass_casualty"
+display_name = "Mass Casualty"
+description = "Group heal scaled to missing HP."
+stamina_cost = 30
+target = 5
+weight = 2
+power_percent = 0
+heal_missing_percent = 50

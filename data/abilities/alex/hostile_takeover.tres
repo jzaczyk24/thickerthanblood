@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_8g6c5"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_sm6eo"]
+
+[resource]
+script = ExtResource("1_8g6c5")
+id = &"alex_hostile_takeover"
+display_name = "Hostile Takeover"
+description = "Transfer one selected enemy buff to Alex for its remaining duration."
+stamina_cost = 14
+tags = Array[StringName]([&"command"])
+effect = &"hostile_takeover"
+power_percent = 0

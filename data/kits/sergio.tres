@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="SergioKitData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/kits/sergio_kit_data.gd" id="1_q0470"]
+[ext_resource type="Texture2D" path="res://assets/portraits/brothers/128/adviser_smirk.png" id="2_qhjmx"]
+[ext_resource type="Script" path="res://src/combat/kits/style_data.gd" id="3_k4vde"]
+[ext_resource type="Texture2D" path="res://assets/portraits/brothers/128/adviser_neutral.png" id="4_mj8co"]
+
+[sub_resource type="Resource" id="Resource_q0470"]
+script = ExtResource("3_k4vde")
+id = &"brawler"
+display_name = "Brawler"
+description = "STR and stagger. Tradeoff: longer recovery."
+strength_percent = 20
+stagger_points = 20
+recovery_extra = 15
+
+[sub_resource type="Resource" id="Resource_qhjmx"]
+script = ExtResource("3_k4vde")
+id = &"boxer"
+display_name = "Boxer"
+description = "Speed, evasion and counters. Tradeoff: limited crowd control."
+speed_percent = 15
+evasion_points = 15
+counter_points = 20
+area_damage_percent = -30
+
+[sub_resource type="Resource" id="Resource_k4vde"]
+script = ExtResource("3_k4vde")
+id = &"enforcer"
+display_name = "Enforcer"
+description = "VIT, threat and interception. Tradeoff: slower turns."
+vitality_percent = 25
+speed_percent = -15
+threat = 3
+guards_interceptions = true
+
+[sub_resource type="Resource" id="Resource_mj8co"]
+script = ExtResource("3_k4vde")
+id = &"operator"
+display_name = "Operator"
+description = "TEC, item potency and status damage. Tradeoff: less direct damage."
+technique_percent = 25
+status_points = 20
+damage_percent = -20
+item_percent = 25
+
+[resource]
+script = ExtResource("1_q0470")
+styles = Array[ExtResource("3_k4vde")]([SubResource("Resource_q0470"), SubResource("Resource_qhjmx"), SubResource("Resource_k4vde"), SubResource("Resource_mj8co")])
+neighborhoods = PackedStringArray("Whitestone", "Flushing", "Jamaica", "Jackson Heights", "Astoria", "LIC")
+ultimate_portrait = ExtResource("4_mj8co")
+style_portrait = ExtResource("2_qhjmx")
+id = &"sergio"
+signature_name = "Styles"
+ultimate_name = "Made in Queens"
+ultimate_description = "Base strike, one hit per completed neighborhood, then the watch."

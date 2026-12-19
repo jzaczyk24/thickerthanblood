@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_jtb8t"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_b27xx"]
+[ext_resource type="Resource" path="res://data/statuses/kits/dueling.tres" id="3_u2vfr"]
+
+[resource]
+script = ExtResource("1_jtb8t")
+id = &"sergio_take_it_outside"
+display_name = "Take It Outside"
+description = "Isolate an eligible foe for a duel. Against bosses, draw the next eligible single hit."
+stamina_cost = 12
+effect = &"take_it_outside"
+power_percent = 0
+statuses = Array[ExtResource("2_b27xx")]([ExtResource("3_u2vfr")])

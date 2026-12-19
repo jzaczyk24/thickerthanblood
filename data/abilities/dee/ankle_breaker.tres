@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_gf4bw"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_up7wa"]
+[ext_resource type="Resource" path="res://data/statuses/kits/slowed.tres" id="3_bs6ql"]
+
+[resource]
+script = ExtResource("1_gf4bw")
+id = &"dee_ankle_breaker"
+display_name = "Ankle Breaker"
+description = "Quick crossover and sweep, lowers SPD."
+stamina_cost = 4
+weight = 0
+tags = Array[StringName]([&"sweep", &"kick"])
+power_percent = 90
+statuses = Array[ExtResource("2_up7wa")]([ExtResource("3_bs6ql")])
+status_chance = 80

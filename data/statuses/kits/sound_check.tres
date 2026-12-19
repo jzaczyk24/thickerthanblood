@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_p6e0u"]
+
+[resource]
+script = ExtResource("1_p6e0u")
+id = &"sound_check"
+display_name = "Sound Check"
+harmful = false
+speed_percent = 20
+crit_points = 15

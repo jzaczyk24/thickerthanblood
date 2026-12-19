@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_u4ae7"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_hf1ax"]
+[ext_resource type="Resource" path="res://data/statuses/dev/pumped.tres" id="3_ivn5f"]
+
+[resource]
+script = ExtResource("1_u4ae7")
+id = &"dev_pump"
+display_name = "PLACEHOLDER Pump Up"
+description = "PLACEHOLDER: shared-rule test move, not a character kit."
+stamina_cost = 6
+target = 4
+power_percent = 0
+statuses = Array[ExtResource("2_hf1ax")]([ExtResource("3_ivn5f")])

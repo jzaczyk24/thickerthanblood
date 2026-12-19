@@ -60,7 +60,7 @@ func test_shows_commands_on_players_turn() -> void:
 	assert_eq(combat.get_options(), CombatScene.COMMANDS)
 	assert_eq(combat.get_options()[0], "Attack")
 	combat.choose(4)
-	assert_true(combat.get_message().contains("kits come later"), "signature shows why it's unavailable")
+	assert_eq(combat.get_message(), "No signature moves.", "no kit: signature shows why it's unavailable")
 	combat.choose(6)
 	assert_eq(combat.get_message(), "Can't escape this fight.")
 	assert_eq(combat.mode, CombatScene.Mode.COMMAND)
