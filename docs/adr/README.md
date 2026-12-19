@@ -21,6 +21,7 @@ record; supersede it with a new one and update its status line.
 | [0014](0014-melee-weapons.md) | Melee weapons are families, weapons and passives as data; His Father's Hands is a flag | Accepted |
 | [0015](0015-firearms.md) | Firearm escalation lives in one Firearms object owned by Battle | Accepted |
 | [0016](0016-enemy-intelligence.md) | Enemy intelligence is a scoring mind owned by Battle | Accepted |
+| [0017](0017-relationships-and-progression.md) | Relationship and character progression live in story flags, read through Progression | Accepted |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.

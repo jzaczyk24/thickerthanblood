@@ -139,3 +139,11 @@ James asked for the complete melee weapon system from COMBAT_DESIGN.md. See ADR 
   enemy-mind inspector.
 - Tests: tests/unit/test_enemy_mind.gd (each tier, no-cheat, cooldowns, telegraph timing, every
   morale reaction, every representative encounter resolving with unscaled stats).
+
+## Relationship and progression pass (James, 2026-12-19)
+
+- Six arcs, rewards, Sergio's teachers and neighborhood trees, Alex's network, Dee's wholesale,
+  Tina's medical training, six pair attacks and Thicker Than Blood per ADR 0017.
+- Data from `tools/build_progression_data.gd` (after build_ai_data). Quests fire events by id.
+- Relationship menu from the item menu; lab rows for every arc, tree and event.
+- Tests: tests/unit/test_progression.gd.

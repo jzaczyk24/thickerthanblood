@@ -222,6 +222,11 @@ func ultimate_target() -> int:
 
 
 ## Runs the ultimate (Battle has checked it's ready and the target).
+## Empties the ultimate meter (Thicker Than Blood spends all four).
+func empty_meter() -> void:
+	pass
+
+
 func run_ultimate(_target: Combatant) -> BattleAction:
 	return null
 

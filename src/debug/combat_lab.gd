@@ -93,6 +93,12 @@ var morale_pick: int = 0
 var ai_pick: int = 0
 ## Open the enemy-mind inspector when the fight starts (F6 toggles it).
 var mind_panel: bool = true
+## Lab fights use the saved game's relationships and training (ADR 0017):
+## learned skills, Alex's network, kit rewards, pair attacks.
+var use_progression: bool = true
+## The progression event the "event" row fires.
+var event_pick: int = 0
+var _relationship_menu: RelationshipMenu
 ## Who wears Ettore's Watch: 0 nobody, 1 Sergio, 2 Alex.
 var watch_on: int = 0
 ## The last fight's party (shared bag and equipment), for tests.
@@ -130,7 +136,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if combat != null:
+	if combat != null or (_relationship_menu != null and _relationship_menu.is_open()):
 		return
 	if Input.is_action_just_pressed(&"move_down"):
 		_row = wrapi(_row + 1, 0, _rows.size())
@@ -226,9 +232,23 @@ func start_fight() -> CombatScene:
 	combat.finished.connect(_on_finished)
 	combat.forced_morale = morale_pick
 	combat.show_mind = mind_panel and OS.is_debug_build()
+	combat.progression = GameState.progression if use_progression else null
 	visible = false
 	get_parent().add_child(combat)
 	return combat
+
+
+## Shows the relationship menu over the lab (saved game's progress).
+func open_relationship_menu() -> RelationshipMenu:
+	if _relationship_menu == null:
+		_relationship_menu = RelationshipMenu.new()
+		add_child(_relationship_menu)
+		_relationship_menu.closed.connect(func() -> void:
+			_guard.arm(&"interact")
+			_guard.arm(&"cancel")
+			_redraw())
+	_relationship_menu.open()
+	return _relationship_menu
 
 
 func _on_finished(outcome: Battle.Outcome) -> void:
@@ -391,6 +411,27 @@ func _step(index: int, step: int) -> void:
 			morale_pick = wrapi(morale_pick + step, 0, MORALE_NAMES.size())
 		"ai":
 			ai_pick = wrapi(ai_pick + step, 0, AI_NAMES.size())
+		"bond":
+			var bond: BondData = Progression.get_bonds()[i]
+			DevUnlocks.set_bond_rank(bond.id, wrapi(GameState.progression.rank(bond.id) + step, 0, bond.max_rank() + 1))
+		"tree":
+			var tree: TrainingData = Progression.get_training()[i]
+			DevUnlocks.set_training(tree.id, wrapi(GameState.progression.training_steps(tree.id) + step, 0, tree.steps + 1))
+		"all_bonds":
+			DevUnlocks.set_all_progression(not GameState.progression.all_complete())
+		"event_pick":
+			event_pick = wrapi(event_pick + step, 0, maxi(Progression.get_events().size(), 1))
+		"event_fire":
+			var events: Array[ProgressionEventData] = Progression.get_events()
+			if not events.is_empty():
+				var event: ProgressionEventData = events[event_pick]
+				var why: String = GameState.progression.why_not_event(event.id)
+				var notes: PackedStringArray = DevUnlocks.trigger_event(event.id)
+				_note.text = why if why != "" else ("; ".join(notes) if not notes.is_empty() else "No change.")
+		"use_progression":
+			use_progression = not use_progression
+		"relationships":
+			open_relationship_menu()
 		"mind":
 			mind_panel = not mind_panel
 		"taser":
@@ -502,6 +543,25 @@ func _redraw() -> void:
 		_add("taser", 0, "Saved game: Sergio knows the Taser: %s" % _yes(GameState.player.taser_trained))
 	_add("morale", 0, "First draw's morale coin: %s" % MORALE_NAMES[morale_pick])
 	_add("ai", 0, "AI test encounter: %s" % AI_NAMES[ai_pick])
+	_add("use_progression", 0, "Fights use the saved game's relationships: %s" % _yes(use_progression))
+	if DevUnlocks.allowed():
+		var p: Progression = GameState.progression
+		for i: int in Progression.get_bonds().size():
+			var bond: BondData = Progression.get_bonds()[i]
+			_add("bond", i, "Saved game: %s rank %d/%d (%d pts)%s" % [bond.display_name, p.rank(bond.id),
+					bond.max_rank(), p.points(bond.id), "  duo" if p.duo_unlocked(bond) else ""])
+		for i: int in Progression.get_training().size():
+			var tree: TrainingData = Progression.get_training()[i]
+			_add("tree", i, "Saved game: %s training %d/%d" % [tree.neighborhood, p.training_steps(tree.id), tree.steps])
+		_add("all_bonds", 0, "Saved game: every arc and tree complete: %s (Thicker Than Blood)" % _yes(p.all_complete()))
+		var events: Array[ProgressionEventData] = Progression.get_events()
+		if not events.is_empty():
+			event_pick = clampi(event_pick, 0, events.size() - 1)
+			var event: ProgressionEventData = events[event_pick]
+			_add("event_pick", 0, "Progression event: %s (%s, happened %d)" % [event.id,
+					"repeatable" if event.repeatable else "once", p.event_count(event.id)])
+			_add("event_fire", 0, "  Fire that event")
+		_add("relationships", 0, "Open the relationship menu")
 	_add("mind", 0, "Enemy-mind inspector open (F6): %s" % _yes(mind_panel))
 	_add("full", 0, "Meters start full (ultimates ready): %s" % _yes(meters_full))
 	_add("test_skills", 0, "Shared-rule test skills too: %s" % _yes(test_skills))

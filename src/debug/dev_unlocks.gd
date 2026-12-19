@@ -80,3 +80,39 @@ static func grant_all_grails() -> int:
 		if item.tracks_acquisition and grant(item.id):
 			added += 1
 	return added
+
+
+# ---- relationships and training (ADR 0017) ---------------------------------------
+
+## Puts the saved game's [param bond_id] arc at [param rank] (its rewards
+## earned the same way real progress earns them).
+static func set_bond_rank(bond_id: StringName, rank: int) -> bool:
+	if not allowed():
+		return false
+	GameState.progression.set_rank(bond_id, rank)
+	return true
+
+
+static func set_training(tree_id: StringName, lessons: int) -> bool:
+	if not allowed():
+		return false
+	GameState.progression.set_training(tree_id, lessons)
+	return true
+
+
+## Every arc and tree complete (Thicker Than Blood unlocked), or all back to zero.
+static func set_all_progression(complete: bool) -> bool:
+	if not allowed():
+		return false
+	for bond: BondData in Progression.get_bonds():
+		GameState.progression.set_rank(bond.id, bond.max_rank() if complete else 0)
+	for tree: TrainingData in Progression.get_training():
+		GameState.progression.set_training(tree.id, tree.steps if complete else 0)
+	return true
+
+
+## Fires a progression event in the saved game, as a quest would.
+static func trigger_event(event_id: StringName) -> PackedStringArray:
+	if not allowed():
+		return PackedStringArray()
+	return GameState.progression.trigger(event_id)

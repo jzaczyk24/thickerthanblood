@@ -62,10 +62,25 @@ var return_facing: Vector2 = Vector2.DOWN
 var has_return_point: bool = false
 
 var _flags: Dictionary[StringName, Variant] = {}
+## Relationship arcs and Sergio's training (ADR 0017), kept in the flags
+## above. Story content advances it with progression events.
+var progression: Progression
 
 
 func _init() -> void:
 	_watch_party()
+	progression = Progression.new(get_flag, func(flag: StringName, value: Variant) -> void:
+		if value == null:
+			clear_flag(flag)
+		else:
+			set_flag(flag, value))
+	progression.grant_item = func(item: ItemData) -> void: party.acquire(item)
+
+
+## Fires a reusable progression event (a meal, favor, side story, lesson).
+## Returns what changed.
+func progression_event(event_id: StringName) -> PackedStringArray:
+	return progression.trigger(event_id)
 
 
 ## Back to a new game: starting money, no flags, no location.
@@ -202,6 +217,11 @@ func finish_encounter(won: bool) -> String:
 		for item: ItemData in fight.reward_items:
 			party.acquire(item)
 		set_flag(fight.get_won_flag())
+	# Shared fights build every bond present.
+	var ids: Array[StringName] = []
+	for member: CharacterState in party.members:
+		ids.append(member.data.id)
+	progression.on_shared_fight(ids)
 	return level_path
 
 

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_yc0op"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_1uois"]
+
+[resource]
+script = ExtResource("1_yc0op")
+id = &"duo_since_90"
+display_name = "Since ’90"
+description = "Synchronized physical combination."
+tags = Array[StringName]([&"strike"])
+effect = &"since_90"
+counterable = false

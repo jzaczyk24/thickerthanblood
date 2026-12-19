@@ -208,3 +208,14 @@ choices, set, clear, do, jump), each with an optional flag condition.
   (leader, coward, hired, loyal, professional, never_surrenders, cautious).
 - `AbilityData.cooldown_turns`: enemy own turns before reuse.
 - Status data/statuses/dev/ai_enraged.tres (loyal morale reaction).
+
+## Relationships and progression (ADR 0017)
+
+- `BondData` (data/progression/bonds/): id, display_name, first, second, rank_points, rewards.
+- `RewardData`: id, title, rank, kind (duo, teach, contact, contact_power, kit, style_rank, flag,
+  item, wholesale_discount, wholesale_item), character, field, amount, index, ability, item, contact_id.
+- `TrainingData` (data/progression/training/): id, neighborhood, teacher, steps, rewards.
+- `ProgressionEventData` (data/progression/events/): id, display_name, repeatable, requires_flag,
+  bond_points, training, set_flags.
+- Flags: bond_points_<bond>, bond_rank_<bond>, training_<tree>, event_<id>, reward_<id>.
+- Pair attacks: data/abilities/duos/*.tres (effect names the code path).

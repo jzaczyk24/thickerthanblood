@@ -106,6 +106,13 @@ var _acting: BattleAction
 var firearms: Firearms
 ## Enemy decisions and morale for intelligence tiers II-VI (ADR 0016).
 var mind: EnemyMind
+## Relationship and training progress (ADR 0017): per-fight kit copies,
+## learned skills, pair attacks, Thicker Than Blood. Null: none (authored kits).
+var progression: Progression
+## Pair attacks used this encounter, by bond id.
+var duos_used: Dictionary[StringName, bool] = {}
+## Isolation (a boss tactic): no pair attacks while true.
+var duos_disabled: bool = false
 
 
 ## [param player_state] leads; [param allies] fill the other party slots, up
@@ -139,6 +146,9 @@ func start() -> void:
 		if not fighter.is_out():
 			timeline.add(fighter)
 		var kit_data: KitData = fighter.state.data.kit
+		if progression != null and fighter.is_party():
+			kit_data = progression.prepare_kit(fighter.state.data.id, kit_data)
+			fighter.extra_skills = progression.learned_skills(fighter.state.data.id)
 		if kit_data != null:
 			fighter.kit = kit_data.create()
 			fighter.kit.setup(self, fighter, kit_data)
@@ -310,7 +320,8 @@ func get_turn_order(count: int = TurnTimeline.FORECAST_LENGTH) -> Array[Combatan
 ## (null for area and self moves). Assumes chance effects land. Reads no
 ## random numbers, so highlighting never changes the fight.
 func preview_turn_order(recovery: float, ability: AbilityData = null,
-		target: Combatant = null, count: int = TurnTimeline.FORECAST_LENGTH) -> Array[Combatant]:
+		target: Combatant = null, count: int = TurnTimeline.FORECAST_LENGTH,
+		extra_shifts: Dictionary = {}) -> Array[Combatant]:
 	var changes: Dictionary = {}
 	var added: Dictionary = {}
 	var removed: Dictionary = {}
@@ -332,6 +343,11 @@ func preview_turn_order(recovery: float, ability: AbilityData = null,
 				if (ability.dispel and not effect.data.harmful) or (ability.cleanse and effect.data.harmful):
 					gone.append(effect.data)
 			removed[on] = gone
+	# Other fighters' turns moved too (a pair attack's partner).
+	for on: Combatant in extra_shifts:
+		var change: Dictionary = changes.get(on, {"shift": 0.0})
+		change["shift"] = float(change.get("shift", 0.0)) + float(extra_shifts[on])
+		changes[on] = change
 	var order: Array[Combatant] = []
 	order.assign(timeline.forecast(count, recovery, {}, changes,
 			func(f: Object, turns: int) -> float: return _scheduled_speed(f, turns, added, removed)))
@@ -771,6 +787,32 @@ func enemy_windup(enemy: Combatant, target: Combatant, notes: PackedStringArray)
 	action.ability = enemy.commitment.get("ability") as AbilityData
 	action.notes.append_array(notes)
 	return _finish(action, TurnTimeline.QUICK)
+
+
+## Pair attacks the current actor can start (ADR 0017); see [Duos].
+func get_duo_options() -> Array[Dictionary]:
+	return Duos.options(self)
+
+
+func use_duo(bond_id: StringName, target: Combatant = null) -> BattleAction:
+	return Duos.use(self, bond_id, target)
+
+
+func why_no_thicker_than_blood() -> String:
+	return Duos.ttb_why_not(self)
+
+
+func use_thicker_than_blood(target: Combatant = null) -> BattleAction:
+	return Duos.use_ttb(self, target)
+
+
+## Supply and Demand's loot: whatever [param on] carries, even if already
+## lifted from once.
+func loot(by: Combatant, on: Combatant, hit: BattleAction.Hit) -> void:
+	var item: ItemData = on.state.data.steal_item
+	if item != null and by.is_party():
+		inventory.add(item)
+		hit.stolen = item
 
 
 ## Takes [param fighter] out of the fight without a knockout (surrender,

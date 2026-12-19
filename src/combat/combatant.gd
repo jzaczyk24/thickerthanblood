@@ -82,6 +82,8 @@ var last_target: Combatant = null
 ## Shift); [member guard_contact] is the phonebook row Alex named.
 var guard_cover: bool = false
 var guard_contact: int = -1
+## Skills learned from the crew (ADR 0017), added for this fight.
+var extra_skills: Array[AbilityData] = []
 ## Enemy intelligence (ADR 0016): ability id -> own turns left on cooldown.
 var cooldowns: Dictionary[StringName, int] = {}
 ## A telegraphed move: {"ability": AbilityData, "target": Combatant or
@@ -193,6 +195,9 @@ func get_skills() -> Array[AbilityData]:
 	skills.append_array(state.data.skills)
 	if skills.is_empty() and state.data.special != null:
 		skills.append(state.data.special)
+	for learned: AbilityData in extra_skills:
+		if not skills.has(learned):
+			skills.append(learned)
 	if not is_equipment_disabled():
 		for extra: AbilityData in state.get_weapon_skills():
 			if not skills.has(extra):

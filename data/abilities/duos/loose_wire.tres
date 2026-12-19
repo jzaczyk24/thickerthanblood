@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_q1oav"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_ckq2w"]
+[ext_resource type="Resource" path="res://data/statuses/kits/stunned.tres" id="3_okw6h"]
+
+[resource]
+script = ExtResource("1_q1oav")
+id = &"duo_loose_wire"
+display_name = "Loose Wire"
+description = "Improvised strike, stun and heavy stagger."
+tags = Array[StringName]([&"improvised"])
+effect = &"loose_wire"
+power_percent = 160
+stagger_chance = 100
+counterable = false
+statuses = Array[ExtResource("2_ckq2w")]([ExtResource("3_okw6h")])

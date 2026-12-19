@@ -17,10 +17,10 @@ extends Control
 
 signal finished(outcome: Battle.Outcome)
 
-enum Mode { WAITING, COMMAND, SKILL, TARGET, ITEM, ENDED, SIGNATURE, PICK, HOLSTER }
+enum Mode { WAITING, COMMAND, SKILL, TARGET, ITEM, ENDED, SIGNATURE, PICK, HOLSTER, TEAM }
 
 const MENU_MODES: Array[Mode] = [Mode.COMMAND, Mode.SKILL, Mode.TARGET, Mode.ITEM, Mode.SIGNATURE, Mode.PICK,
-		Mode.HOLSTER]
+		Mode.HOLSTER, Mode.TEAM]
 ## Made in Queens backdrops, in neighborhood order (temporary colours).
 const BACKDROP_COLORS: Array[Color] = [Color(0.18, 0.3, 0.2), Color(0.32, 0.18, 0.14), Color(0.3, 0.26, 0.1),
 		Color(0.32, 0.12, 0.28), Color(0.12, 0.22, 0.34), Color(0.26, 0.26, 0.3)]
@@ -47,7 +47,7 @@ const DIM := Color(0.55, 0.55, 0.62)
 const PREVIEW_BORDER := Color(1, 0.8, 0.2)
 ## Shared commands (docs/COMBAT_DESIGN.md, "Turn order"), in menu order.
 const COMMANDS: PackedStringArray = ["Attack", "Skills", "Guard", "Item", "Signature", "Ultimate", "Escape",
-		"Holster"]
+		"Holster", "Team"]
 ## Rows the command, skill, item and target menus show at once.
 const MENU_ROWS: int = 4
 ## Turn order strip: one slot per upcoming action.
@@ -132,6 +132,12 @@ var _enemy_names: Dictionary[Combatant, Label] = {}
 ## The Holster menu's rows, and which one is waiting for a target.
 var _holster: Array[KitOption] = []
 var _pending_holster: StringName = &""
+## The Team menu: pair attacks ({"bond", "ability", "partner", "why"}) and
+## Thicker Than Blood ({"ttb": true, "why"}).
+var _team: Array[Dictionary] = []
+var _pending_team: Dictionary = {}
+## Relationship progress for this fight (story fights: the saved game's).
+var progression: Progression
 var _convoy: Array[ColorRect] = []
 
 
@@ -158,6 +164,7 @@ func _ready() -> void:
 		# Started from the map: go back there (or to game over) afterwards.
 		setup(GameState.encounter.enemies, GameState.player, GameState.inventory)
 		_terms_possible = GameState.encounter.terms_possible
+		progression = GameState.progression
 		# Equipment stays put until the fight is over.
 		GameState.party.locked = true
 		finished.connect(_leave)
@@ -170,6 +177,7 @@ func _ready() -> void:
 	battle = Battle.new(_player_state, states, _inventory, _rng, _allies)
 	battle.can_escape = _can_escape
 	battle.terms_possible = _terms_possible
+	battle.progression = progression
 	_build()
 	battle.action_resolved.connect(_on_action)
 	battle.ended.connect(_on_ended)
@@ -214,7 +222,7 @@ func _physics_process(_delta: float) -> void:
 		Mode.ENDED:
 			if pick:
 				confirm()
-		Mode.COMMAND, Mode.SKILL, Mode.TARGET, Mode.ITEM, Mode.SIGNATURE, Mode.PICK, Mode.HOLSTER:
+		Mode.COMMAND, Mode.SKILL, Mode.TARGET, Mode.ITEM, Mode.SIGNATURE, Mode.PICK, Mode.HOLSTER, Mode.TEAM:
 			if Input.is_action_just_pressed(&"move_down"):
 				_select(wrapi(_selected + 1, 0, _options.size()))
 			elif Input.is_action_just_pressed(&"move_up"):
@@ -325,6 +333,20 @@ func _pick(index: int) -> void:
 					battle.escape()
 				7:
 					_show_holster()
+				8:
+					_show_team()
+		Mode.TEAM:
+			if index >= _team.size():
+				return
+			_pending_team = _team[index]
+			if _pending_team.has("ttb"):
+				_choose_target(&"team", battle.get_living_enemies())
+			else:
+				var move: AbilityData = _pending_team["ability"]
+				if move.is_single_target():
+					_choose_target(&"team", Duos.targets(battle, _pending_team["bond"]))
+				else:
+					battle.use_duo((_pending_team["bond"] as BondData).id)
 		Mode.HOLSTER:
 			if index >= _holster.size():
 				return
@@ -395,6 +417,8 @@ func _why_disabled(index: int) -> String:
 		return _signature[index].why
 	if mode == Mode.HOLSTER and index < _holster.size():
 		return _holster[index].why
+	if mode == Mode.TEAM and index < _team.size():
+		return _team[index]["why"]
 	if mode != Mode.COMMAND:
 		return "Not now."
 	match index:
@@ -406,6 +430,8 @@ func _why_disabled(index: int) -> String:
 			return "Can't escape this fight."
 		7:
 			return "Nothing in the holster."
+		8:
+			return "No pair attacks unlocked."
 	return "Not now."
 
 
@@ -438,6 +464,11 @@ func _act(target: Combatant, command: StringName = &"") -> void:
 			battle.use_ultimate(target)
 		&"holster":
 			battle.use_holster(_pending_holster, target)
+		&"team":
+			if _pending_team.has("ttb"):
+				battle.use_thicker_than_blood(target)
+			else:
+				battle.use_duo((_pending_team["bond"] as BondData).id, target)
 		&"item":
 			if battle.use_item(_pending_item, target) == null:
 				_show_message("Not needed right now.")
@@ -456,6 +487,8 @@ func _back() -> void:
 		_show_items()
 	elif mode == Mode.TARGET and _pending == &"holster":
 		_show_holster()
+	elif mode == Mode.TARGET and _pending == &"team":
+		_show_team()
 	else:
 		_show_commands()
 
@@ -468,7 +501,7 @@ func _show_commands() -> void:
 		names[5] = battle.get_ultimate_name()
 	var enabled: Array[bool] = [true, not _actor().get_skills().is_empty(), true, true,
 			not battle.get_signature_options().is_empty(), battle.why_no_ultimate() == "", battle.can_escape,
-			not battle.get_holster_options().is_empty()]
+			not battle.get_holster_options().is_empty(), not _team_options().is_empty()]
 	_show_menu(Mode.COMMAND, _actor().get_display_name(), names, enabled)
 
 
@@ -504,6 +537,42 @@ func _show_holster() -> void:
 		names.append(option.label)
 		enabled.append(option.enabled)
 	_show_menu(Mode.HOLSTER, "Holster", names, enabled)
+
+
+func _team_options() -> Array[Dictionary]:
+	var out: Array[Dictionary] = battle.get_duo_options()
+	if battle.progression != null and battle.progression.all_complete():
+		out.append({"ttb": true, "why": battle.why_no_thicker_than_blood()})
+	return out
+
+
+## Pair attacks and Thicker Than Blood (ADR 0017).
+func _show_team() -> void:
+	_team = _team_options()
+	var names := PackedStringArray()
+	var enabled: Array[bool] = []
+	for option: Dictionary in _team:
+		if option.has("ttb"):
+			names.append(Duos.TTB_NAME + "  (all four meters)")
+		else:
+			names.append("%s  (with %s)" % [(option["ability"] as AbilityData).display_name,
+					(option["partner"] as Combatant).get_display_name()])
+		enabled.append(option["why"] == "")
+	_show_menu(Mode.TEAM, "Team", names, enabled)
+
+
+## The cost line and forecast for a Team option.
+func _team_preview(option: Dictionary, target: Combatant) -> Array[Combatant]:
+	if option.has("ttb"):
+		_show_message("%s: every meter spent. Alex calls backup, Tina prepares the crew, Dee opens, Sergio finishes. %s"
+				% [Duos.TTB_NAME, option["why"]])
+		return battle.preview_turn_order(TurnTimeline.HEAVY)
+	var move: AbilityData = option["ability"]
+	var partner: Combatant = option["partner"]
+	_show_message("%s: uses %s's turn and delays %s by %d. %s %s" % [move.display_name, _actor().get_display_name(),
+			partner.get_display_name(), int(Duos.PARTNER_DELAY), move.description, option["why"]])
+	return battle.preview_turn_order(move.get_recovery(), move, target, TurnTimeline.FORECAST_LENGTH,
+			{partner: Duos.PARTNER_DELAY})
 
 
 ## Which of [param target]'s buffs Hostile Takeover takes.
@@ -659,6 +728,9 @@ func _preview() -> void:
 					var foes: Array[Combatant] = battle.get_holster_targets(&"fire")
 					text = battle.firearms.fire_warning(_actor(), foes[0] if not foes.is_empty() else null)
 				_show_message(text + ("" if option.enabled else " " + option.why))
+		Mode.TEAM:
+			if _selected < _team.size():
+				order = _team_preview(_team[_selected], null)
 		Mode.PICK:
 			if _selected < _pick_lines.size():
 				_show_message(_pick_lines[_selected])
@@ -675,6 +747,8 @@ func _preview() -> void:
 					order = battle.preview_turn_order(battle.attack_recovery(), null, null)
 				elif _pending == &"holster":
 					order = battle.preview_turn_order(TurnTimeline.STANDARD, null, null)
+				elif _pending == &"team":
+					order = _team_preview(_pending_team, target)
 				else:
 					order = battle.preview_turn_order(TurnTimeline.STANDARD, null, null)
 					if _pending == &"item" and target.is_out():

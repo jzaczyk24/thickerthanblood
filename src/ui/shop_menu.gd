@@ -39,29 +39,36 @@ func _refresh() -> void:
 		options.append("Back")
 		show_list("Sell", options, "Money %s" % ShopData.format_money(GameState.money))
 		return
-	for item: ItemData in _shop.stock:
-		var line: String = "%s   %s" % [item.display_name, ShopData.format_money(_shop.price_of(item))]
+	var discount: int = GameState.progression.wholesale_discount()
+	for item: ItemData in _shelves():
+		var line: String = "%s   %s" % [item.display_name, ShopData.format_money(_shop.price_for(item, discount))]
 		if item is EquipmentData:
 			var gear: EquipmentData = item
 			line += "   %s, %s" % [EquipmentData.kind_name(gear.kind), gear.describe_modifiers()]
 		options.append(line)
 	options.append("Sell")
 	options.append("Leave")
-	show_list(_shop.display_name, options, "Money %s" % ShopData.format_money(GameState.money))
+	show_list(_shop.display_name, options, "Money %s%s" % [ShopData.format_money(GameState.money),
+			("   Wholesale %d%% off" % discount) if discount > 0 else ""])
+
+
+func _shelves() -> Array[ItemData]:
+	return _shop.get_stock(GameState.progression.wholesale_items())
 
 
 func _on_pick(index: int) -> void:
 	if _selling:
 		_sell(index)
 		return
-	if index == _shop.stock.size():
+	var shelves: Array[ItemData] = _shelves()
+	if index == shelves.size():
 		_selling = true
 		_refresh()
 		return
-	if index > _shop.stock.size():
+	if index > shelves.size():
 		close()
 		return
-	var item: ItemData = _shop.stock[index]
+	var item: ItemData = shelves[index]
 	if _shop.buy(item, GameState):
 		set_message("Bought: %s (%d carried)" % [item.display_name, GameState.inventory.get_count(item)])
 		bought.emit(item)

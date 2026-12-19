@@ -39,6 +39,23 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 
 
+## The relationship menu, opened from the last row (ADR 0017).
+var relationships: RelationshipMenu
+
+
+func open_relationships() -> RelationshipMenu:
+	if relationships == null:
+		relationships = RelationshipMenu.new()
+		relationships.player = player
+		if get_parent() != null:
+			add_sibling(relationships)
+		else:
+			add_child(relationships)
+	close()
+	relationships.open()
+	return relationships
+
+
 func get_party() -> Party:
 	return GameState.party
 
@@ -77,6 +94,8 @@ func _show_main() -> void:
 		var at := value as EquipmentData.Slot
 		options.append(_slot_line(m, at))
 		_rows.append(at)
+	options.append("Relationships...")
+	_rows.append("relationships")
 	show_list("Items", options, _stats_text(m))
 	_update_footer()
 
@@ -214,6 +233,9 @@ func _pick_main(index: int) -> void:
 	if row is String and row == "member":
 		member_index = wrapi(member_index + 1, 0, get_party().members.size())
 		_reopen()
+		return
+	if row is String and row == "relationships":
+		open_relationships()
 		return
 	if row is int:
 		slot = row as EquipmentData.Slot

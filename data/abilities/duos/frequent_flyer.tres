@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_jgljc"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_ebtio"]
+
+[resource]
+script = ExtResource("1_jgljc")
+id = &"duo_frequent_flyer"
+display_name = "Frequent Flyer"
+description = "A reckless combo covered by Tina’s protection."
+tags = Array[StringName]([&"strike"])
+effect = &"frequent_flyer"
+power_percent = 220
+hits = 4
+counterable = false

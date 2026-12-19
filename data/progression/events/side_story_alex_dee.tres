@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ProgressionEventData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/progression_event_data.gd" id="1_wbn8j"]
+
+[resource]
+script = ExtResource("1_wbn8j")
+id = &"side_story_alex_dee"
+display_name = "PLACEHOLDER side story (alex_dee)"
+bond_points = Dictionary[StringName, int]({
+&"alex_dee": 40
+})

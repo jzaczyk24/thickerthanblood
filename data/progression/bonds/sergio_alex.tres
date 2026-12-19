@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="BondData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/reward_data.gd" id="1_r0cty"]
+[ext_resource type="Resource" path="res://data/abilities/duos/since_90.tres" id="2_ghleo"]
+[ext_resource type="Resource" path="res://data/abilities/alex/family_business.tres" id="3_n6txd"]
+[ext_resource type="Script" path="res://src/progression/bond_data.gd" id="4_fnc20"]
+
+[sub_resource type="Resource" id="Resource_2puba"]
+script = ExtResource("1_r0cty")
+id = &"sa_contact_boxer"
+title = "Network: Retired boxer answers"
+description = "PLACEHOLDER."
+kind = &"contact"
+character = &"alex"
+contact_id = &"still_got_it"
+
+[sub_resource type="Resource" id="Resource_5vert"]
+script = ExtResource("1_r0cty")
+id = &"sa_duo"
+title = "Pair attack: Since ’90"
+description = "PLACEHOLDER."
+rank = 2
+kind = &"duo"
+ability = ExtResource("2_ghleo")
+
+[sub_resource type="Resource" id="Resource_hhhp8"]
+script = ExtResource("1_r0cty")
+id = &"sa_teach_favor"
+title = "Sergio learns a basic favor (Family Business)"
+description = "PLACEHOLDER."
+rank = 2
+kind = &"teach"
+character = &"player"
+ability = ExtResource("3_n6txd")
+
+[sub_resource type="Resource" id="Resource_sx5ve"]
+script = ExtResource("1_r0cty")
+id = &"sa_calls_stronger"
+title = "Existing contacts get stronger (+20%)"
+description = "PLACEHOLDER."
+rank = 3
+kind = &"contact_power"
+character = &"alex"
+amount = 20
+
+[sub_resource type="Resource" id="Resource_ekysw"]
+script = ExtResource("1_r0cty")
+id = &"sa_leadership"
+title = "Leadership: Alex starts with +1 Influence"
+description = "PLACEHOLDER."
+rank = 3
+kind = &"kit"
+character = &"alex"
+field = &"start_influence"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_vatfh"]
+script = ExtResource("1_r0cty")
+id = &"sa_contact_sanitation"
+title = "Network: Whitestone sanitation crew answers"
+description = "PLACEHOLDER."
+rank = 4
+kind = &"contact"
+character = &"alex"
+contact_id = &"bulk_pickup"
+
+[sub_resource type="Resource" id="Resource_2057f"]
+script = ExtResource("1_r0cty")
+id = &"sa_everybody"
+title = "Everybody Eats +25% (relationship progress)"
+description = "PLACEHOLDER."
+rank = 4
+kind = &"kit"
+character = &"alex"
+field = &"relationship_percent"
+amount = 25
+
+[resource]
+script = ExtResource("4_fnc20")
+id = &"sergio_alex"
+display_name = "Sergio & Alex"
+first = &"player"
+second = &"alex"
+rewards = Array[ExtResource("1_r0cty")]([SubResource("Resource_2puba"), SubResource("Resource_5vert"), SubResource("Resource_hhhp8"), SubResource("Resource_sx5ve"), SubResource("Resource_ekysw"), SubResource("Resource_vatfh"), SubResource("Resource_2057f")])

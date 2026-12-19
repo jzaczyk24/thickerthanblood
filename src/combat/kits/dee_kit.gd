@@ -199,6 +199,10 @@ func describe() -> String:
 	return _heat_report()
 
 
+func empty_meter() -> void:
+	heat = 0
+
+
 func ultimate_ready() -> bool:
 	return heat >= kit().max_heat
 

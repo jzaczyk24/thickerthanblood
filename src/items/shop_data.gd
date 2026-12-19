@@ -13,16 +13,34 @@ func price_of(item: ItemData) -> int:
 	return price_overrides.get(item.id, item.price)
 
 
+## The price after [param discount_percent] off (Dee's wholesale
+## connections, ADR 0017).
+func price_for(item: ItemData, discount_percent: int) -> int:
+	return price_of(item) * (100 - clampi(discount_percent, 0, 100)) / 100
+
+
+## What's on the shelves: the stock, plus [param wholesale] pieces in any
+## shop that sells equipment.
+func get_stock(wholesale: Array[ItemData] = []) -> Array[ItemData]:
+	var out: Array[ItemData] = stock.duplicate()
+	if stock.any(func(i: ItemData) -> bool: return i is EquipmentData):
+		for item: ItemData in wholesale:
+			if not out.has(item):
+				out.append(item)
+	return out
+
+
 ## Buys one [param item] for [param state]: takes the money and adds the
 ## item to the party (and its look to the wardrobe), or changes nothing if
 ## it isn't sold here, can't be afforded or is a unique piece already owned.
 func buy(item: ItemData, state: GameStateNode) -> bool:
-	if not stock.has(item):
+	if not get_stock(state.progression.wholesale_items()).has(item):
 		return false
-	if not state.spend_money(price_of(item)):
+	var cost: int = price_for(item, state.progression.wholesale_discount())
+	if not state.spend_money(cost):
 		return false
 	if not state.party.acquire(item):
-		state.add_money(price_of(item))
+		state.add_money(cost)
 		return false
 	return true
 

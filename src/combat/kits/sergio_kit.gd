@@ -175,6 +175,10 @@ func describe() -> String:
 			rank(), marks, kit().marks_needed, kit().neighborhoods_completed, kit().neighborhoods.size()]
 
 
+func empty_meter() -> void:
+	marks = 0
+
+
 func ultimate_ready() -> bool:
 	return marks >= kit().marks_needed
 

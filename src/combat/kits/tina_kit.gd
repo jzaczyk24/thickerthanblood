@@ -282,6 +282,10 @@ func describe() -> String:
 			golden, kit().golden_marks]
 
 
+func empty_meter() -> void:
+	golden = 0
+
+
 func ultimate_ready() -> bool:
 	return golden >= kit().golden_marks
 

@@ -170,6 +170,10 @@ func describe() -> String:
 			(" Cooling: " + ", ".join(cooling) + ".") if not cooling.is_empty() else ""]
 
 
+func empty_meter() -> void:
+	influence = 0
+
+
 func ultimate_ready() -> bool:
 	return influence >= kit().max_influence
 

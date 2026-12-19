@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TrainingData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/reward_data.gd" id="1_08d0i"]
+[ext_resource type="Script" path="res://src/progression/training_data.gd" id="2_qbl71"]
+
+[sub_resource type="Resource" id="Resource_o3gqs"]
+script = ExtResource("1_08d0i")
+id = &"tr_flushing"
+title = "Brawler style rank +1"
+description = "PLACEHOLDER."
+rank = 0
+kind = &"style_rank"
+character = &"player"
+amount = 1
+
+[resource]
+script = ExtResource("2_qbl71")
+id = &"flushing"
+neighborhood = "Flushing"
+teacher = "Flushing bouncer (crowd control)"
+rewards = Array[ExtResource("1_08d0i")]([SubResource("Resource_o3gqs")])
