@@ -135,6 +135,8 @@ func _ready() -> void:
 		# Started from the map: go back there (or to game over) afterwards.
 		setup(GameState.encounter.enemies, GameState.player, GameState.inventory)
 		_terms_possible = GameState.encounter.terms_possible
+		# Equipment stays put until the fight is over.
+		GameState.party.locked = true
 		finished.connect(_leave)
 		MusicManager.enter_battle(GameState.encounter.music_cue)
 	elif _enemy_data.is_empty():
@@ -231,6 +233,7 @@ func confirm() -> void:
 
 
 func _leave(outcome: Battle.Outcome) -> void:
+	GameState.party.locked = false
 	var won: bool = outcome == Battle.Outcome.VICTORY
 	var restore: bool = GameState.encounter == null or GameState.encounter.restore_music_after
 	# Before the scene changes, so a loss goes straight to the Game Over cue
@@ -815,7 +818,8 @@ static func _describe_hits(action: BattleAction) -> String:
 		if hit.counter:
 			bits.append("%s counters." % hit.by.get_display_name())
 		if hit.intercepted_for != null:
-			bits.append("%s steps in front of %s." % [who_name, hit.intercepted_for.get_display_name()])
+			bits.append("%s steps in front of %s%s." % [who_name, hit.intercepted_for.get_display_name(),
+					" (the watch)" if hit.by_watch else ""])
 		if hit.auto_dodged:
 			bits.append("%s slips it." % who_name)
 		elif hit.missed:
@@ -828,7 +832,7 @@ static func _describe_hits(action: BattleAction) -> String:
 		if hit.executed:
 			bits.append("Finished.")
 		if hit.survived:
-			bits.append("%s holds on at 1 HP." % who_name)
+			bits.append("%s holds on at 1 HP%s." % [who_name, " (%s)" % hit.saved_note if hit.saved_note != "" else ""])
 		if hit.stolen != null:
 			bits.append("Lifted a %s." % hit.stolen.display_name)
 		if hit.buff_taken != null:
@@ -873,7 +877,7 @@ func _on_ended(outcome: Battle.Outcome) -> void:
 			_sprites[enemy].visible = false
 	match outcome:
 		Battle.Outcome.VICTORY:
-			_show_message("Victory!")
+			_show_message("Victory!" + ("  " + "  ".join(battle.victory_notes) if not battle.victory_notes.is_empty() else ""))
 		Battle.Outcome.ESCAPED:
 			_show_message("Got away.")
 		_:
@@ -910,6 +914,12 @@ func _refresh() -> void:
 			tags.append("Grd")
 		if member.kit != null:
 			tags.insert(0, member.kit.meter_text())
+		var protector: Combatant = battle.get_watch_protector(member)
+		var watch: TextureRect = row["watch"]
+		watch.visible = protector != null
+		watch.texture = protector.state.data.portrait if protector != null else null
+		if protector != null:
+			tags.append("<%s" % protector.get_display_name().left(4))
 		(row["numbers"] as Label).text = "HP %d/%d  SP %d/%d  %s" % [s.health, s.get_max_health(),
 				s.stamina, s.get_max_stamina(), " ".join(tags)]
 		(row["name"] as Label).add_theme_color_override(&"font_color",
@@ -1087,10 +1097,19 @@ func _build() -> void:
 		bars.add_child(hp)
 		var sp := _bar(STAMINA_COLOR, Vector2(60, 3))
 		bars.add_child(sp)
+		# Ettore's Watch: the wearer's face beside the ally they'll cover.
+		var watch := TextureRect.new()
+		watch.custom_minimum_size = Vector2(12, 12)
+		watch.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		watch.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		watch.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		watch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		watch.visible = false
+		line.add_child(watch)
 		var numbers := _label(Color.WHITE)
 		numbers.add_theme_font_size_override(&"font_size", 10)
 		line.add_child(numbers)
-		_party_rows[member] = {"name": name_label, "hp": hp, "sp": sp, "numbers": numbers}
+		_party_rows[member] = {"name": name_label, "hp": hp, "sp": sp, "numbers": numbers, "watch": watch}
 
 	_menu_box = VBoxContainer.new()
 	_menu_box.add_theme_constant_override(&"separation", 0)

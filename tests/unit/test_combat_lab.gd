@@ -8,7 +8,7 @@ func test_pick_four_and_several_enemies_fight_and_return() -> void:
 	var lab: CombatLab = LAB.instantiate()
 	scratch.add_child(lab)
 	lab.party_on = [true, true, true, true] as Array[bool]
-	lab.enemy_counts = [0, 2, 1, 0, 1, 0] as Array[int]
+	lab.enemy_counts = [0, 2, 1, 0, 1, 0, 0] as Array[int]
 	var combat: CombatScene = lab.start_fight()
 	assert_true(combat != null)
 	combat.turn_delay = 0.0
@@ -37,7 +37,7 @@ func test_pick_four_and_several_enemies_fight_and_return() -> void:
 func test_needs_an_enemy_and_a_fighter() -> void:
 	var lab: CombatLab = LAB.instantiate()
 	scratch.add_child(lab)
-	lab.enemy_counts = [0, 0, 0, 0, 0, 0] as Array[int]
+	lab.enemy_counts = [0, 0, 0, 0, 0, 0, 0] as Array[int]
 	assert_eq(lab.start_fight(), null)
 	lab.party_on = [false, true, false, false] as Array[bool]
 	lab.activate(1)
@@ -49,7 +49,7 @@ func test_every_ultimate_through_the_menus() -> void:
 	var lab: CombatLab = LAB.instantiate()
 	scratch.add_child(lab)
 	lab.party_on = [true, true, true, true] as Array[bool]
-	lab.enemy_counts = [0, 0, 0, 0, 0, 1] as Array[int]
+	lab.enemy_counts = [0, 0, 0, 0, 0, 0, 1] as Array[int]
 	lab.meters_full = true
 	var combat: CombatScene = lab.start_fight()
 	combat.turn_delay = 0.0
@@ -89,7 +89,7 @@ func test_signature_menus_and_kit_settings() -> void:
 	lab.activate(lab.find_row("hoods"))
 	assert_eq(lab.neighborhoods, 1)
 	lab.party_on = [true, false, false, false] as Array[bool]
-	lab.enemy_counts = [0, 1, 0, 0, 0, 0] as Array[int]
+	lab.enemy_counts = [0, 1, 0, 0, 0, 0, 0] as Array[int]
 	var combat: CombatScene = lab.start_fight()
 	combat.turn_delay = 0.0
 	for i: int in 60:

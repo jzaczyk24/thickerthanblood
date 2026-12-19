@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_tenp2"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_c7mja"]
+[ext_resource type="Resource" path="res://data/statuses/dev/despair.tres" id="3_2duhh"]
+
+[resource]
+script = ExtResource("1_tenp2")
+id = &"dev_bad_news"
+display_name = "PLACEHOLDER Bad News"
+description = "PLACEHOLDER: shared-rule test move, not a character kit."
+stamina_cost = 6
+power_percent = 0
+statuses = Array[ExtResource("2_c7mja")]([ExtResource("3_2duhh")])
+status_chance = 90

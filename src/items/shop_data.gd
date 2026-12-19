@@ -14,14 +14,26 @@ func price_of(item: ItemData) -> int:
 
 
 ## Buys one [param item] for [param state]: takes the money and adds the
-## item, or changes nothing if it isn't sold here or can't be afforded.
+## item to the party (and its look to the wardrobe), or changes nothing if
+## it isn't sold here, can't be afforded or is a unique piece already owned.
 func buy(item: ItemData, state: GameStateNode) -> bool:
 	if not stock.has(item):
 		return false
 	if not state.spend_money(price_of(item)):
 		return false
-	state.inventory.add(item)
+	if not state.party.acquire(item):
+		state.add_money(price_of(item))
+		return false
 	return true
+
+
+## Sells one carried [param item] for [param state]. Returns the cents, or
+## -1 if it couldn't be sold.
+static func sell(item: ItemData, state: GameStateNode) -> int:
+	var cents: int = state.inventory.sell(item)
+	if cents > 0:
+		state.add_money(cents)
+	return cents
 
 
 ## "$1.50" for 150 cents.

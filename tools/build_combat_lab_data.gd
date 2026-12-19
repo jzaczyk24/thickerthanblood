@@ -55,7 +55,7 @@ func _initialize() -> void:
 	sneakers.id = &"dev_premium_sneakers"
 	sneakers.display_name = "PLACEHOLDER premium sneakers"
 	sneakers.description = "PLACEHOLDER: combat lab only. Tagged premium_sneakers."
-	sneakers.slot = EquipmentData.Slot.CLOTHING
+	sneakers.kind = EquipmentData.Kind.FOOTWEAR
 	var tags: Array[StringName] = [&"premium_sneakers"]
 	sneakers.tags = tags
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://data/equipment/dev/"))
@@ -123,6 +123,27 @@ func _statuses() -> Dictionary:
 		s.tick_percent = row[10]
 		_save(s, STATUSES + row[0] + ".tres")
 		out[row[0]] = load(STATUSES + row[0] + ".tres")
+	# Tagged statuses the equipment immunities answer (Mirrored Aviators,
+	# the Knicks ring, the gym shirt).
+	for row: Array in [
+		["blinded", "PLACEHOLDER Blind", [&"blind"], {"technique_percent": -50}],
+		["despair", "PLACEHOLDER Despair", [&"despair"], {"strength_percent": -25}],
+		["shaken", "PLACEHOLDER Intimidated", [&"intimidation"], {"strength_percent": -15}],
+	]:
+		var s := StatusData.new()
+		s.id = StringName(row[0])
+		s.display_name = row[1]
+		s.description = "PLACEHOLDER: equipment immunity test status."
+		s.harmful = true
+		s.duration = 2
+		var tags: Array[StringName] = []
+		tags.assign(row[2])
+		s.tags = tags
+		var extra: Dictionary = row[3]
+		for key: String in extra:
+			s.set(key, extra[key])
+		_save(s, STATUSES + row[0] + ".tres")
+		out[row[0]] = load(STATUSES + row[0] + ".tres")
 	return out
 
 
@@ -150,6 +171,9 @@ func _abilities(st: Dictionary) -> void:
 		["cover", "Cover", 6, T.OTHER_ALLY, W.QUICK, 0, {"intercept": true}],
 		["weaken", "Weaken", 6, T.ENEMY, W.STANDARD, 0, {"statuses": ["weakened"]}],
 		["pump", "Pump Up", 6, T.SELF, W.STANDARD, 0, {"statuses": ["pumped"]}],
+		["flash", "Flash", 6, T.ENEMY, W.STANDARD, 0, {"statuses": ["blinded"], "status_chance": 90}],
+		["bad_news", "Bad News", 6, T.ENEMY, W.STANDARD, 0, {"statuses": ["despair"], "status_chance": 90}],
+		["stare_down", "Stare Down", 6, T.ENEMY, W.STANDARD, 0, {"statuses": ["shaken"], "status_chance": 90}],
 	]:
 		var a := AbilityData.new()
 		a.id = StringName("dev_" + row[0])
@@ -178,6 +202,7 @@ func _enemies() -> void:
 		["heavy", "PLACEHOLDER heavy", [140, 20, 16, 9, 6, 6, 4], ["haymaker", "guard_break"], 0.35, [&"grapple"], "sandwich", false],
 		["quick", "PLACEHOLDER quick", [55, 20, 8, 3, 22, 10, 10], ["jab", "bleed"], 0.3, [&"sweep"], "chips", false],
 		["shot_caller", "PLACEHOLDER shot caller", [80, 40, 10, 6, 10, 12, 8], ["haste", "slow", "stun"], 0.6, [&"ranged"], "spark_cola", false],
+		["heckler", "PLACEHOLDER heckler", [60, 40, 9, 4, 12, 10, 8], ["flash", "bad_news", "stare_down", "delay"], 0.7, [&"strike"], "chips", false],
 		["boss", "PLACEHOLDER boss", [420, 60, 15, 10, 11, 12, 8], ["pump", "haymaker", "stun"], 0.5, [&"blunt"], "turbolixr", true],
 	]:
 		var data := CharacterData.new()

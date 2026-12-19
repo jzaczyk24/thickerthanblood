@@ -80,6 +80,13 @@ var _current: Combatant
 var _health_at_start: Dictionary = {}
 ## Resolving a counter: no counters of counters.
 var _countering: bool = false
+## Ettore's Watch: protected ally -> the wearer who'll take the next
+## interceptable single-target attack on them. One pending mark per ally.
+var _watch: Dictionary[Combatant, Combatant] = {}
+## Shown with the result (Forty Seconds of Anti-Skip's LOW BATTERY).
+var victory_notes: PackedStringArray = []
+## The last [method _intercept] was the watch.
+var _last_by_watch: bool = false
 
 
 ## [param player_state] leads; [param allies] fill the other party slots, up
@@ -113,6 +120,9 @@ func start() -> void:
 		if kit_data != null:
 			fighter.kit = kit_data.create()
 			fighter.kit.setup(self, fighter, kit_data)
+		if not fighter.state.get_passives().is_empty():
+			fighter.gear = GearKit.new()
+			fighter.gear.setup(self, fighter, null)
 	for kit: CombatKit in get_kits():
 		kit.on_battle_start()
 	if _check_end():
@@ -120,13 +130,69 @@ func start() -> void:
 	_next_turn()
 
 
-## Every fighter's kit, party first.
+## Every fighter's equipment passives, then every kit, party first. Gear
+## first: the Rosary saves its wearer before Emergency Response spends
+## charges.
 func get_kits() -> Array[CombatKit]:
 	var kits: Array[CombatKit] = []
+	for fighter: Combatant in get_everyone():
+		if fighter.gear != null:
+			kits.append(fighter.gear)
 	for fighter: Combatant in get_everyone():
 		if fighter.kit != null:
 			kits.append(fighter.kit)
 	return kits
+
+
+# ---- Ettore's Watch -------------------------------------------------------
+
+## Who wears a piece with automatic interception and can still use it.
+func get_watch_wearer() -> Combatant:
+	for member: Combatant in party:
+		if not member.is_out() and member.passive(&"auto_intercept") != null:
+			return member
+	return null
+
+
+## The wearer who'll step in for [param ally]'s next interceptable hit, or null.
+func get_watch_protector(ally: Combatant) -> Combatant:
+	var wearer: Combatant = _watch.get(ally, null)
+	return wearer if wearer != null and not wearer.is_out() else null
+
+
+## Who would take a single-target attack on [param target] right now:
+## deliberate cover first, then the watch, else [param target].
+func predict_interceptor(target: Combatant) -> Combatant:
+	for guard_ally: Combatant in get_everyone():
+		if guard_ally.covering == target and guard_ally != target and not guard_ally.is_out() \
+				and not guard_ally.is_enemy_of(target):
+			return guard_ally
+	var wearer: Combatant = get_watch_protector(target)
+	return wearer if wearer != null else target
+
+
+## After fatal protection and before medical reactions: a living ally who
+## dropped from at least 25% HP to below it this turn gets the wearer's
+## promise. One pending mark per ally; staying low doesn't renew it.
+func _mark_watch(action: BattleAction) -> void:
+	var wearer: Combatant = get_watch_wearer()
+	if wearer == null:
+		return
+	for ally: Combatant in party:
+		if ally == wearer or ally.is_out() or _watch.has(ally):
+			continue
+		var top: int = ally.state.get_max_health()
+		var before: int = health_at_turn_start(ally)
+		if ally.state.health * 100 < top * 25 and before * 100 >= top * 25:
+			_watch[ally] = wearer
+			action.notes.append("%s will take the next hit on %s." % [wearer.get_display_name(), ally.get_display_name()])
+
+
+## Knockouts end a promise: either participant.
+func _clear_watch() -> void:
+	for ally: Combatant in _watch.keys():
+		if ally.is_out() or _watch[ally].is_out():
+			_watch.erase(ally)
 
 
 ## Rolls [param percent] against the fight's RNG (kits use this, so fights
@@ -429,10 +495,14 @@ func use_item(item: ItemData, target: Combatant = null) -> BattleAction:
 	var action := BattleAction.new(BattleAction.Kind.ITEM, user, on)
 	action.item = item
 	# Better use of items: Operator style, Professional Courtesy.
+	# EMS Trauma Shears: more HP from healing items the wearer uses.
 	var bonus: int = user.kit.item_bonus_percent() if user.kit != null else 0
-	if bonus > 0 and not was_out:
-		on.state.heal((on.state.health - health_before) * bonus / 100)
-		on.state.restore_stamina(maxi(on.state.stamina - stamina_before, 0) * bonus / 100)
+	var health_bonus: int = bonus + (user.gear.item_health_percent() if user.gear != null else 0)
+	if not was_out:
+		if health_bonus > 0:
+			on.state.heal(maxi(on.state.health - health_before, 0) * health_bonus / 100)
+		if bonus > 0:
+			on.state.restore_stamina(maxi(on.state.stamina - stamina_before, 0) * bonus / 100)
 	var hit := BattleAction.Hit.new(on)
 	hit.healed = on.state.health - health_before
 	hit.stamina = on.state.stamina - stamina_before
@@ -522,6 +592,8 @@ func _pick_party_target(enemy: Combatant) -> Combatant:
 	var total: int = 0
 	for member: Combatant in targets:
 		var weight: int = maxi(member.kit.threat() if member.kit != null else 1, 1)
+		if member.gear != null:
+			weight += member.gear.threat_bonus()
 		weights.append(weight)
 		total += weight
 	if total == targets.size():
@@ -564,7 +636,12 @@ func describe_intent(enemy: Combatant) -> String:
 	var target: Combatant = _aim(enemy, enemy.plan["target"]) if skill == null or skill.is_offensive() \
 			else enemy.plan["target"]
 	var move: String = "Attack" if skill == null else skill.display_name
-	return "%s on %s" % [move, target.get_display_name() if target != null else "?"]
+	var text: String = "%s on %s" % [move, target.get_display_name() if target != null else "?"]
+	if target != null and target.is_party() and (skill == null or skill.is_single_target()):
+		var taker: Combatant = predict_interceptor(target)
+		if taker != target:
+			text += " (%s steps in)" % taker.get_display_name()
+	return text
 
 
 ## Damage [param by] would do to [param on] before variance, criticals and
@@ -611,6 +688,7 @@ func _run_attack(by: Combatant, target: Combatant) -> BattleAction:
 			{"single": true, "intercepted": reached != target})
 	if reached != target:
 		hit.intercepted_for = target
+		hit.by_watch = _last_by_watch
 	if not hit.missed:
 		action.actor_stamina = by.state.restore_stamina(ATTACK_SP)
 		if basic != null and not reached.is_out():
@@ -661,7 +739,7 @@ func _run_skill(by: Combatant, ability: AbilityData, target: Combatant, opts: Di
 			continue
 		if on.is_enemy_of(by):
 			var single: bool = used.is_single_target()
-			var reached: Combatant = _intercept(on) if single else on
+			var reached: Combatant = _intercept(on, used.power_percent > 0) if single else on
 			var hit: BattleAction.Hit
 			if used.remove_foe and not reached.is_boss():
 				hit = action.add_hit(BattleAction.Hit.new(reached))
@@ -673,6 +751,7 @@ func _run_skill(by: Combatant, ability: AbilityData, target: Combatant, opts: Di
 				hit = action.add_hit(BattleAction.Hit.new(reached))
 			if reached != on:
 				hit.intercepted_for = on
+				hit.by_watch = _last_by_watch
 			if not hit.missed and used.steal:
 				_steal(by, reached, hit)
 			if not hit.missed and not reached.is_out():
@@ -693,13 +772,23 @@ func _first_target(by: Combatant, ability: AbilityData) -> Combatant:
 
 
 ## Protection: someone covering [param target] takes this single-target
-## attack instead. One interception per cover.
-func _intercept(target: Combatant) -> Combatant:
+## attack instead. One interception per cover. Deliberate cover (I Got You)
+## resolves first and leaves Ettore's Watch ready; otherwise a pending
+## watch mark is spent for the whole action, even if the wearer then
+## dodges. Group damage and damage over time never come through here.
+func _intercept(target: Combatant, attack: bool = true) -> Combatant:
+	_last_by_watch = false
 	for guard_ally: Combatant in get_everyone():
 		if guard_ally.covering == target and guard_ally != target and not guard_ally.is_out() \
 				and not guard_ally.is_enemy_of(target):
 			guard_ally.covering = null
 			return guard_ally
+	if attack and _watch.has(target):
+		var wearer: Combatant = _watch[target]
+		_watch.erase(target)
+		if not wearer.is_out() and not wearer.is_dueling():
+			_last_by_watch = true
+			return wearer
 	return target
 
 
@@ -730,13 +819,17 @@ func _strike(action: BattleAction, by: Combatant, on: Combatant, ability: Abilit
 	var power: int = opts.get("power", -1)
 	if power < 0 and ability != null and ability.opening_power_percent > 0 and by.turns_taken == 0:
 		power = ability.opening_power_percent
-	var damage: int = base_damage(by, on, ability, power, opts.get("bypass", 0))
+	var bypass: int = maxi(opts.get("bypass", 0), by.state.get_defense_bypass() if not by.is_equipment_disabled() else 0)
+	var damage: int = base_damage(by, on, ability, power, bypass)
 	var spread: int = damage * DAMAGE_VARIANCE_PERCENT / 100
 	damage = maxi(damage + _rng.randi_range(-spread, spread), 1)
+	var percent: int = 0
 	if by.kit != null:
-		var percent: int = by.kit.damage_percent(ability, opts.get("single", true))
-		if percent != 0:
-			damage = maxi(damage * (100 + percent) / 100, 1)
+		percent += by.kit.damage_percent(ability, opts.get("single", true))
+	if by.gear != null:
+		percent += by.gear.damage_percent(ability, opts.get("single", true))
+	if percent != 0:
+		damage = maxi(damage * (100 + percent) / 100, 1)
 	var tags: Array[StringName] = ability.tags if ability != null and not ability.tags.is_empty() else BASIC_TAGS
 	if opts.get("weakness", false) or on.state.data.weaknesses.any(func(t: StringName) -> bool: return tags.has(t)):
 		hit.weakness = true
@@ -812,7 +905,10 @@ func _maybe_counter(action: BattleAction, by: Combatant, on: Combatant, ability:
 		return
 	if ability != null and not ability.counterable:
 		return
-	var chance: int = 100 if hit.auto_dodged else on.get_points(&"counter")
+	# Whitestone Athletic Club Jacket: counter after covering an ally. One
+	# counter either way (duplicates merge).
+	var covered: bool = hit.intercepted_for != null and not hit.missed and on.passive(&"counter_after_cover") != null
+	var chance: int = 100 if hit.auto_dodged or covered else on.get_points(&"counter")
 	if chance <= 0 or not roll(chance):
 		return
 	_countering = true
@@ -836,7 +932,7 @@ func _after_hit(by: Combatant, on: Combatant, ability: AbilityData, hit: BattleA
 	var stagger: int = ability.stagger_chance
 	if by.kit != null and ability.power_percent > 0:
 		stagger += by.kit.stagger_bonus()
-	if stagger > 0 and not on.staggered \
+	if stagger > 0 and not on.staggered and not on.resists_displacement() \
 			and _rng.randi_range(1, 100) <= _status_odds(by, on, stagger):
 		on.staggered = true
 		hit.staggered = true
@@ -938,8 +1034,12 @@ func _support(action: BattleAction, by: Combatant, on: Combatant, ability: Abili
 			var missing: int = on.state.get_max_health() - on.state.health
 			var amount: int = missing * ability.heal_missing_percent / 100
 			hit.healed += on.state.heal(amount * (100 + by.get_stat(&"technique")) / 100)
+	# Swiss Automatic: more from Alex's calls.
+	var boost: int = by.gear.support_percent(ability) if by.gear != null else 0
+	if boost > 0 and hit.healed > 0 and not hit.revived:
+		hit.healed += on.state.heal(hit.healed * boost / 100)
 	if ability.restore_stamina > 0 and not on.is_out():
-		hit.stamina = on.state.restore_stamina(ability.restore_stamina)
+		hit.stamina = on.state.restore_stamina(ability.restore_stamina * (100 + boost) / 100)
 	if ability.cleanse:
 		hit.statuses_removed += on.clear_statuses(true)
 	elif ability.cleanse_one:
@@ -987,6 +1087,9 @@ func _shift(on: Combatant, ability: AbilityData, hit: BattleAction.Hit) -> void:
 		timeline.shift(on, -TurnTimeline.MAX_WORK)
 		hit.work_shift -= before
 	elif ability.shift_work != 0:
+		if ability.shift_work > 0 and on.resists_displacement():
+			hit.resisted = true
+			return
 		var before: float = timeline.get_work(on)
 		timeline.shift(on, ability.shift_work)
 		hit.work_shift += timeline.get_work(on) - before
@@ -1032,6 +1135,7 @@ func _finish(action: BattleAction, recovery: float) -> BattleAction:
 ## [member reactions]), then knockouts again.
 func _resolve_after(action: BattleAction) -> void:
 	_collect_knockouts(action)
+	_mark_watch(action)
 	for kit: CombatKit in get_kits():
 		kit.on_action(action)
 	for kit: CombatKit in get_kits():
@@ -1067,6 +1171,7 @@ func _collect_knockouts(action: BattleAction) -> void:
 			fighter.clear_for_knockout()
 			if not fighter.departed and not action.knocked_out.has(fighter):
 				action.knocked_out.append(fighter)
+	_clear_watch()
 
 
 func _next_turn() -> void:
@@ -1083,6 +1188,8 @@ func _next_turn() -> void:
 			_health_at_start[fighter] = fighter.state.health
 		if _current.kit != null:
 			_current.kit.on_turn_start()
+		if _current.gear != null:
+			_current.gear.on_turn_start()
 		var lost: BattleAction
 		if _current.is_stunned():
 			# A stun loses one action, then one action of immunity.
@@ -1119,6 +1226,13 @@ func _check_end() -> bool:
 func _end(result: Outcome) -> void:
 	outcome = result
 	_current = null
+	_watch.clear()
+	if result == Outcome.VICTORY:
+		for member: Combatant in get_living_party():
+			var skip: PassiveData = member.passive(&"low_battery")
+			if skip != null and roll(skip.amount):
+				victory_notes.append("%s: LOW BATTERY" % skip.display_name)
+				break
 	ended.emit(outcome)
 
 

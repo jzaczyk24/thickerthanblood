@@ -1,13 +1,28 @@
 class_name ItemMenu
 extends ListMenu
-## The player's items and gear, opened with menu_open while walking. Picking
-## food eats it, picking clothing, a weapon or an accessory puts it on, and
-## picking a worn slot takes it off. Stats show at the bottom, so better gear
-## visibly helps. A stand-in for the pause menu (task 13).
+## The party's items and equipment, opened with menu_open while walking.
+## Picking food eats it; picking a carried piece puts it on the chosen
+## member in its usual slot. Below the items: whose equipment is showing
+## (when more than one is in the party), then their eight slots
+## (docs/COMBAT_DESIGN.md, "Equipment"). Picking a slot lists what could go
+## there, with a comparison of stats, passives and the party's next turns
+## for whichever piece is highlighted; it also changes the slot's look.
+## Cancel steps back out. A stand-in for the pause menu (task 13).
 
 signal used(item: ItemData)
 
+enum Mode { MAIN, SLOT, LOOK }
+
+var mode: Mode = Mode.MAIN
+## Whose equipment is showing (index into the party).
+var member_index: int = 0
+## The slot being changed in SLOT and LOOK modes.
+var slot: EquipmentData.Slot = EquipmentData.Slot.HEADGEAR
+
 var _items: Array[ItemData] = []
+## MAIN rows: what each row is. SLOT and LOOK rows: the piece (null for
+## "take off" / "show what's worn") or a command string.
+var _rows: Array = []
 
 
 func _physics_process(delta: float) -> void:
@@ -18,64 +33,242 @@ func _physics_process(delta: float) -> void:
 	if _guard.take(&"menu_open"):
 		close()
 		return
+	if mode != Mode.MAIN and _guard.take(&"cancel"):
+		_back()
+		return
 	super(delta)
 
 
+func get_party() -> Party:
+	return GameState.party
+
+
+## The member whose equipment is showing.
+func get_member() -> CharacterState:
+	var members: Array[CharacterState] = get_party().members
+	return members[clampi(member_index, 0, members.size() - 1)]
+
+
 func open() -> void:
+	mode = Mode.MAIN
+	_show_main()
+
+
+func _show_main() -> void:
+	var m: CharacterState = get_member()
 	_items = GameState.inventory.get_items()
+	_rows.clear()
 	var options := PackedStringArray()
 	for item: ItemData in _items:
 		var line: String = "%s   x%d" % [item.display_name, GameState.inventory.get_count(item)]
 		if item is EquipmentData:
-			line += "   (%s)" % (item as EquipmentData).describe_modifiers()
+			var gear: EquipmentData = item
+			line += "   (%s%s)" % [EquipmentData.kind_name(gear.kind),
+					", " + gear.describe_modifiers() if gear.describe_modifiers() != "" else ""]
 		options.append(line)
-	if options.is_empty():
+		_rows.append(item)
+	if _items.is_empty():
 		options.append("(nothing)")
-	var p: CharacterState = GameState.player
+		_rows.append(null)
+	if get_party().members.size() > 1:
+		options.append("Equipment: %s  (pick to switch)" % m.data.display_name)
+		_rows.append("member")
 	for value: int in EquipmentData.Slot.values():
-		var slot := value as EquipmentData.Slot
-		var worn: EquipmentData = p.get_equipped(slot)
-		options.append("%s: %s" % [EquipmentData.slot_name(slot), worn.display_name if worn else "-"])
-	var stats: StatBlock = p.get_stats()
-	show_list("Items", options, "HP %d/%d   SP %d/%d\nSTR %d  VIT %d  SPD %d  TEC %d  LCK %d" % [p.health, p.get_max_health(),
-			p.stamina, p.get_max_stamina(), stats.attack, stats.defense, stats.speed, stats.technique, stats.luck])
+		var at := value as EquipmentData.Slot
+		options.append(_slot_line(m, at))
+		_rows.append(at)
+	show_list("Items", options, _stats_text(m))
+	_update_footer()
 
 
-## Index of the first slot row, after the items (or "(nothing)").
-func _first_slot_row() -> int:
-	return maxi(_items.size(), 1)
+static func _slot_line(m: CharacterState, at: EquipmentData.Slot) -> String:
+	var worn: EquipmentData = m.get_equipped(at)
+	var line: String = "%s: %s" % [EquipmentData.slot_name(at), worn.display_name if worn else "-"]
+	if m.has_look_override(at):
+		line += "  [look: %s]" % m.get_look(at).display_name
+	return line
+
+
+static func _stats_text(m: CharacterState) -> String:
+	var stats: StatBlock = m.get_stats()
+	return "%s  HP %d/%d   SP %d/%d\nSTR %d  VIT %d  SPD %d  TEC %d  LCK %d" % [m.data.display_name,
+			m.health, m.get_max_health(), m.stamina, m.get_max_stamina(),
+			stats.attack, stats.defense, stats.speed, stats.technique, stats.luck]
+
+
+## SLOT mode: what could go in [member slot] for the member.
+func _show_slot() -> void:
+	mode = Mode.SLOT
+	var m: CharacterState = get_member()
+	_rows.clear()
+	var options := PackedStringArray()
+	if m.get_equipped(slot) != null:
+		options.append("(take off)")
+		_rows.append(null)
+	for item: ItemData in GameState.inventory.get_items():
+		if item is EquipmentData and (item as EquipmentData).fits(slot):
+			var gear: EquipmentData = item
+			var why: String = m.why_cannot_wear(gear, slot)
+			options.append("%s%s" % [gear.display_name, "  (can't)" if why != "" else ""])
+			_rows.append(gear)
+	# Unique pieces another member wears can be handed over (the watch).
+	for other: CharacterState in get_party().members:
+		if other == m:
+			continue
+		for gear: EquipmentData in other.get_worn():
+			if gear.unique and gear.fits(slot):
+				options.append("%s  (from %s)" % [gear.display_name, other.data.display_name])
+				_rows.append(gear)
+	options.append("Change look...")
+	_rows.append("look")
+	options.append("Back")
+	_rows.append("back")
+	show_list(EquipmentData.slot_name(slot), options, "")
+	_select(0)
+
+
+## LOOK mode: looks the party has acquired for [member slot].
+func _show_looks() -> void:
+	mode = Mode.LOOK
+	var m: CharacterState = get_member()
+	_rows.clear()
+	var options := PackedStringArray(["(show what's worn)"])
+	_rows.append(null)
+	for look: EquipmentData in get_party().get_looks_for(m, slot):
+		options.append(look.display_name)
+		_rows.append(look)
+	options.append("Back")
+	_rows.append("back")
+	show_list("%s look (no stat change)" % EquipmentData.slot_name(slot), options, "")
+	_select(0)
+
+
+func _back() -> void:
+	if mode == Mode.LOOK:
+		_show_slot()
+	else:
+		mode = Mode.MAIN
+		_show_main()
+
+
+func _select(index: int) -> void:
+	super(index)
+	if is_open():
+		_update_footer()
+
+
+## The comparison for the highlighted piece, or the member's stats.
+func _update_footer() -> void:
+	var index: int = get_selected()
+	if index < 0 or index >= _rows.size():
+		return
+	var row: Variant = _rows[index]
+	var m: CharacterState = get_member()
+	var text: String = _stats_text(m)
+	match mode:
+		Mode.MAIN:
+			if row is EquipmentData:
+				var gear: EquipmentData = row
+				text = "%s on %s\n%s" % [gear.display_name, m.data.display_name,
+						EquipmentComparison.make(m, m.default_slot(gear), gear, get_party()).describe()]
+		Mode.SLOT:
+			if row is EquipmentData or (row == null and index == 0 and m.get_equipped(slot) != null):
+				var gear: EquipmentData = row as EquipmentData
+				text = EquipmentComparison.make(m, slot, gear, get_party()).describe()
+				if gear != null and gear.description != "" and not gear.description.begins_with("PLACEHOLDER"):
+					text = gear.description + "\n" + text
+		Mode.LOOK:
+			var worn: EquipmentData = m.get_equipped(slot)
+			text = "Wearing: %s. Looks never change stats." % (worn.display_name if worn else "-")
+	_footer.text = text
+	_footer.visible = true
 
 
 func _on_pick(index: int) -> void:
-	if index >= _first_slot_row():
-		var slot := (index - _first_slot_row()) as EquipmentData.Slot
-		var worn: EquipmentData = GameState.player.get_equipped(slot)
-		if worn != null and GameState.inventory.unequip(slot, GameState.player):
-			set_message("Took off: %s" % worn.display_name)
+	if index < 0 or index >= _rows.size():
+		return
+	match mode:
+		Mode.MAIN:
+			_pick_main(index)
+		Mode.SLOT:
+			_pick_slot(index)
+		Mode.LOOK:
+			_pick_look(index)
+
+
+func _pick_main(index: int) -> void:
+	var row: Variant = _rows[index]
+	var m: CharacterState = get_member()
+	if row is String and row == "member":
+		member_index = wrapi(member_index + 1, 0, get_party().members.size())
 		_reopen()
 		return
-	if index >= _items.size():
+	if row is int:
+		slot = row as EquipmentData.Slot
+		_show_slot()
 		return
-	var item: ItemData = _items[index]
+	if not row is ItemData:
+		return
+	var item: ItemData = row
 	if item is EquipmentData:
 		var gear: EquipmentData = item
-		if GameState.inventory.equip(gear, GameState.player):
+		var why: String = get_party().why_cannot_equip(m, gear)
+		if why == "" and get_party().equip(m, gear):
 			set_message("Put on: %s (%s)" % [gear.display_name, gear.describe_modifiers()])
+		else:
+			set_message(why)
 		_reopen()
 		return
-	var health_before: int = GameState.player.health
-	var stamina_before: int = GameState.player.stamina
-	if GameState.inventory.use(item, GameState.player):
+	var health_before: int = m.health
+	var stamina_before: int = m.stamina
+	if GameState.inventory.use(item, m):
 		set_message("%s: %s (%s)" % [item.get_use_verb(), item.display_name, ItemData.describe_restored(
-				GameState.player.health - health_before, GameState.player.stamina - stamina_before)])
+				m.health - health_before, m.stamina - stamina_before)])
 		used.emit(item)
 	else:
 		set_message("Not needed right now.")
 	_reopen()
 
 
-## Rebuilds the list, keeping the message.
+func _pick_slot(index: int) -> void:
+	var row: Variant = _rows[index]
+	var m: CharacterState = get_member()
+	if row is String:
+		if row == "look":
+			_show_looks()
+		else:
+			_back()
+		return
+	if row == null:
+		var worn: EquipmentData = m.get_equipped(slot)
+		if worn != null and get_party().unequip(m, slot):
+			set_message("Took off: %s" % worn.display_name)
+	else:
+		var gear: EquipmentData = row
+		var why: String = get_party().why_cannot_equip(m, gear, slot)
+		if why == "" and get_party().equip(m, gear, slot):
+			set_message("Put on: %s" % gear.display_name)
+		else:
+			set_message(why)
+			return
+	mode = Mode.MAIN
+	_reopen()
+
+
+func _pick_look(index: int) -> void:
+	var row: Variant = _rows[index]
+	if row is String:
+		_back()
+		return
+	var look: EquipmentData = row as EquipmentData
+	if get_party().set_look(get_member(), slot, look):
+		set_message("Look: %s" % (look.display_name if look != null else "what's worn"))
+	mode = Mode.MAIN
+	_reopen()
+
+
+## Rebuilds the main list, keeping the message.
 func _reopen() -> void:
 	var message: String = get_message()
-	open()
+	_show_main()
 	set_message(message)

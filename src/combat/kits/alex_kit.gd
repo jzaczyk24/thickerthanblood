@@ -15,12 +15,26 @@ var stole_buff: bool = false
 var answered: bool = false
 
 
+## The International's discount went on an earlier call this fight.
+var _discount_used: bool = false
+
+
 func kit() -> AlexKitData:
 	return data as AlexKitData
 
 
 func on_battle_start() -> void:
 	influence = clampi(kit().start_influence, 0, kit().max_influence)
+	# Ettore's Signet Ring: start at full Influence.
+	if owner.passive(&"full_influence") != null:
+		influence = kit().max_influence
+
+
+## Influence [param contact] costs now: The International takes one off
+## Alex's first call of the fight, never below zero.
+func cost_of_call(contact: ContactData) -> int:
+	var off: int = 0 if _discount_used else owner.passive_amount(&"first_call_discount")
+	return maxi(contact.influence_cost - off, 0)
 
 
 func on_turn_start() -> void:
@@ -54,11 +68,14 @@ func get_signature() -> Array[KitOption]:
 	for contact: ContactData in kit().get_equipped():
 		var call: AbilityData = contact.ability
 		var cooling: int = get_cooldown(contact)
-		var label: String = "%s  %d Inf" % [call.display_name, contact.influence_cost]
+		var cost: int = cost_of_call(contact)
+		var label: String = "%s  %d Inf" % [call.display_name, cost]
+		if cost < contact.influence_cost:
+			label += " (was %d)" % contact.influence_cost
 		if cooling > 0:
 			label += "  (%d)" % cooling
 		var info: String = "%s (%s): %s Cost %d Influence, cooldown %d Alex turns.%s" % [
-				call.display_name, contact.contact_name, call.description, contact.influence_cost,
+				call.display_name, contact.contact_name, call.description, cost,
 				contact.cooldown, " Ready." if cooling == 0 else " Cooling: %d more." % cooling]
 		var option := KitOption.make(label, info)
 		option.target = call.target
@@ -66,9 +83,9 @@ func get_signature() -> Array[KitOption]:
 		if cooling > 0:
 			option.enabled = false
 			option.why = "%s is cooling down: %d more Alex turn%s." % [contact.contact_name, cooling, "" if cooling == 1 else "s"]
-		elif influence < contact.influence_cost:
+		elif influence < cost:
 			option.enabled = false
-			option.why = "Needs %d Influence (%d now)." % [contact.influence_cost, influence]
+			option.why = "Needs %d Influence (%d now)." % [cost, influence]
 		elif battle.get_targets(call).is_empty():
 			option.enabled = false
 			option.why = "Nobody to send them after."
@@ -81,9 +98,12 @@ func use_signature(index: int, target: Combatant) -> BattleAction:
 	if index < 0 or index >= contacts.size():
 		return null
 	var contact: ContactData = contacts[index]
-	if get_cooldown(contact) > 0 or influence < contact.influence_cost:
+	var cost: int = cost_of_call(contact)
+	if get_cooldown(contact) > 0 or influence < cost:
 		return null
-	influence -= contact.influence_cost
+	influence -= cost
+	if cost < contact.influence_cost:
+		_discount_used = true
 	cooldowns[contact.id] = contact.cooldown
 	var lines: Array[Dictionary] = []
 	if not kit().after_funeral:

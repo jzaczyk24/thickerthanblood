@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_wcevx"]
+
+[resource]
+script = ExtResource("1_wcevx")
+id = &"despair"
+display_name = "PLACEHOLDER Despair"
+description = "PLACEHOLDER: equipment immunity test status."
+strength_percent = -25
+tags = Array[StringName]([&"despair"])

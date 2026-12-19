@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_gv8g7"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_ob83j"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_kp4ls"]
+
+[sub_resource type="Resource" id="Resource_seo74"]
+script = ExtResource("1_gv8g7")
+speed = 1
+luck = 1
+
+[resource]
+script = ExtResource("3_kp4ls")
+kind = 3
+modifiers = SubResource("Resource_seo74")
+id = &"italian_loafers"
+display_name = "Italian loafers"
+description = "PLACEHOLDER description."
+price = 40000
+usable_in_combat = false

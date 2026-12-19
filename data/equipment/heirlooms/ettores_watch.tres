@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_toth0"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_3ero8"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_kybfd"]
+
+[sub_resource type="Resource" id="Resource_kreqf"]
+script = ExtResource("1_toth0")
+
+[sub_resource type="Resource" id="Resource_r5q1f"]
+script = ExtResource("2_3ero8")
+effect = &"auto_intercept"
+display_name = "Automatic interception"
+description = "When another living party member drops from at least 25% HP to below 25%, the wearer steps in for the next interceptable single-target attack against that ally."
+affects = "Allies dropping below 25% HP"
+
+[resource]
+script = ExtResource("3_kybfd")
+kind = 4
+modifiers = SubResource("Resource_kreqf")
+base_stat_percent = 10
+passives = Array[ExtResource("2_3ero8")]([SubResource("Resource_r5q1f")])
+allowed_characters = Array[StringName]([&"player", &"alex"])
+unique = true
+sellable = false
+discardable = false
+id = &"ettores_watch"
+display_name = "Ettore’s Watch"
+description = "An understated gold automatic. The crystal is scratched. It still keeps perfect time."
+usable_in_combat = false

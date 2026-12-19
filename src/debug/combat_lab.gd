@@ -3,7 +3,9 @@ extends Control
 ## Development-only combat testing scene (debug builds: title menu
 ## "DEV: COMBAT LAB"). Pick up to four party members and any mix of enemies,
 ## set up each character's kit (Sergio's styles and neighborhoods, Alex's
-## phonebook, Dee's sneakers, Tina's reserve), then fight. Every kit skill,
+## phonebook, Dee's sneakers, Tina's reserve) and everyone's equipment (a
+## sample loadout, one extra piece of any kind, who wears Ettore's Watch),
+## then fight. Every kit skill,
 ## signature option and ultimate can be reached from here; "Meters start
 ## full" makes the ultimates available on the first turn. Everyone starts
 ## fresh each fight; nothing touches the saved game.
@@ -22,8 +24,11 @@ const PARTY: Array[String] = [
 const ENEMIES: Array[String] = [
 	"res://data/enemies/placeholder_enemy.tres", "res://data/enemies/dev/punk.tres",
 	"res://data/enemies/dev/heavy.tres", "res://data/enemies/dev/quick.tres",
-	"res://data/enemies/dev/shot_caller.tres", "res://data/enemies/dev/boss.tres",
+	"res://data/enemies/dev/shot_caller.tres", "res://data/enemies/dev/heckler.tres",
+	"res://data/enemies/dev/boss.tres",
 ]
+const WATCH: String = "res://data/equipment/heirlooms/ettores_watch.tres"
+const WATCH_WEARERS: Array[String] = ["nobody", "Sergio", "Alex"]
 const SKILL_DIR: String = "res://data/abilities/dev/"
 const SNEAKERS: String = "res://data/equipment/dev/premium_sneakers.tres"
 ## What the lab's bag holds at the start of every fight: path -> count.
@@ -32,13 +37,13 @@ const BAG: Dictionary[String, int] = {
 	"res://data/items/turbolixr.tres": 1, "res://data/items/dev_revive.tres": 3,
 }
 const MAX_EACH: int = 3
-const MAX_ENEMIES: int = 6
+const MAX_ENEMIES: int = 7
 ## Rows shown at once; the list scrolls with the cursor.
 const VISIBLE_ROWS: int = 21
 const RELATIONSHIP_STEPS: Array[int] = [100, 125, 150]
 
 var party_on: Array[bool] = [true, true, false, false]
-var enemy_counts: Array[int] = [0, 1, 0, 0, 0, 0]
+var enemy_counts: Array[int] = [0, 1, 0, 0, 0, 0, 0]
 var allow_escape: bool = true
 ## Each fight uses this seed, then it goes up by one.
 var fight_seed: int = 2002
@@ -60,6 +65,15 @@ var meters_full: bool = false
 var test_skills: bool = false
 ## The Sit-Down can work in this fight.
 var terms_possible: bool = false
+## Equipment, per party slot: which sample loadout (0: none, then
+## [method get_loadout_options]) and one extra piece (0: none, then
+## [method get_piece_options]).
+var loadout_pick: Array[int] = [0, 0, 0, 0]
+var piece_pick: Array[int] = [0, 0, 0, 0]
+## Who wears Ettore's Watch: 0 nobody, 1 Sergio, 2 Alex.
+var watch_on: int = 0
+## The last fight's party (shared bag and equipment), for tests.
+var last_party: Party
 
 var _row: int = 0
 ## One entry per row: [kind, index].
@@ -149,17 +163,26 @@ func start_fight() -> CombatScene:
 	if foes.is_empty():
 		_note.text = "Add at least one enemy."
 		return null
+	var bag := Inventory.new()
+	for path: String in BAG:
+		bag.add(load(path), BAG[path])
+	var group := Party.new(bag)
 	var members: Array[CharacterState] = []
 	for i: int in PARTY.size():
 		if party_on[i]:
 			var state := CharacterState.new(_for_fight(_party_data[i]))
-			if i == 2 and dee_sneakers:
-				state.equip(load(SNEAKERS))
+			group.add_member(state)
+			_dress(group, state, i)
 			members.append(state)
-	var bag := Inventory.new()
-	for path: String in BAG:
-		for n: int in BAG[path]:
-			bag.add(load(path))
+	if watch_on > 0 and party_on[watch_on - 1]:
+		var wearer: CharacterState = members[party_on.slice(0, watch_on - 1).count(true)]
+		if not group.owns(load(WATCH)):
+			group.acquire(load(WATCH))
+		group.equip(wearer, load(WATCH), EquipmentData.Slot.ACCESSORY_1)
+	for state: CharacterState in members:
+		state.heal(state.get_max_health())
+		state.restore_stamina(state.get_max_stamina())
+	last_party = group
 	var rng := RandomNumberGenerator.new()
 	rng.seed = fight_seed
 	combat = COMBAT.instantiate() as CombatScene
@@ -184,6 +207,37 @@ func _on_finished(outcome: Battle.Outcome) -> void:
 	_guard.arm(&"interact")
 	_guard.arm(&"cancel")
 	_redraw()
+
+
+## Puts member [param i]'s chosen loadout and extra piece on [param state].
+func _dress(group: Party, state: CharacterState, i: int) -> void:
+	var loadouts: Array[LoadoutData] = get_loadout_options(i)
+	if loadout_pick[i] > 0 and loadout_pick[i] <= loadouts.size():
+		group.apply_loadout(state, loadouts[loadout_pick[i] - 1])
+	var pieces: Array[EquipmentData] = get_piece_options(i)
+	if piece_pick[i] > 0 and piece_pick[i] <= pieces.size():
+		var piece: EquipmentData = pieces[piece_pick[i] - 1]
+		var at: int = EquipmentData.Slot.ACCESSORY_2 if piece.kind == EquipmentData.Kind.ACCESSORY else -1
+		if not group.owns(piece) or (not piece.unique and not group.inventory.has(piece)):
+			group.acquire(piece)
+		group.equip(state, piece, at)
+	if i == 2 and dee_sneakers:
+		if not group.inventory.has(load(SNEAKERS)):
+			group.acquire(load(SNEAKERS))
+		group.equip(state, load(SNEAKERS))
+
+
+## Sample loadouts for party slot [param i].
+func get_loadout_options(i: int) -> Array[LoadoutData]:
+	return EquipmentCatalog.get_loadouts(_party_data[i].id)
+
+
+## Every piece party slot [param i] could wear, except Ettore's Watch (its
+## own row).
+func get_piece_options(i: int) -> Array[EquipmentData]:
+	var probe := CharacterState.new(_party_data[i])
+	return EquipmentCatalog.get_all().filter(func(item: EquipmentData) -> bool:
+		return item.resource_path != WATCH and probe.why_cannot_wear(item) == "")
 
 
 ## A copy of [param data] with this lab's kit settings (and the shared-rule
@@ -261,6 +315,12 @@ func _step(index: int, step: int) -> void:
 			terms_possible = not terms_possible
 		"escape":
 			allow_escape = not allow_escape
+		"loadout":
+			loadout_pick[i] = wrapi(loadout_pick[i] + step, 0, get_loadout_options(i).size() + 1)
+		"piece":
+			piece_pick[i] = wrapi(piece_pick[i] + step, 0, get_piece_options(i).size() + 1)
+		"watch":
+			watch_on = wrapi(watch_on + step, 0, WATCH_WEARERS.size())
 		_:
 			return
 	_redraw()
@@ -329,6 +389,16 @@ func _redraw() -> void:
 		_add("relationship", 0, "  Alex relationship (Everybody Eats): %d%%" % relationship)
 	_add("sneakers", 0, "  Dee wears premium sneakers: %s" % _yes(dee_sneakers))
 	_add("reserve", 0, "  Tina reserve for Emergency Response: %d" % tina_reserve)
+	for i: int in PARTY.size():
+		var who: String = _party_data[i].display_name
+		var loadouts: Array[LoadoutData] = get_loadout_options(i)
+		_add("loadout", i, "  %s loadout: %s" % [who,
+				loadouts[loadout_pick[i] - 1].display_name if loadout_pick[i] > 0 else "none"])
+		var pieces: Array[EquipmentData] = get_piece_options(i)
+		var piece: EquipmentData = pieces[piece_pick[i] - 1] if piece_pick[i] > 0 else null
+		_add("piece", i, "  %s extra piece: %s" % [who, "none" if piece == null else "%s (%s) %s" % [
+				piece.display_name, EquipmentData.kind_name(piece.kind), piece.describe_passives()]])
+	_add("watch", 0, "Ettore's Watch on: %s (Accessory 1)" % WATCH_WEARERS[watch_on])
 	_add("full", 0, "Meters start full (ultimates ready): %s" % _yes(meters_full))
 	_add("test_skills", 0, "Shared-rule test skills too: %s" % _yes(test_skills))
 	_add("terms", 0, "Terms possible (The Sit-Down): %s" % _yes(terms_possible))

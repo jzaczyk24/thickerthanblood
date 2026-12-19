@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_hx0b2"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_6tisf"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_pigyc"]
+
+[sub_resource type="Resource" id="Resource_i0ags"]
+script = ExtResource("1_hx0b2")
+defense = 5
+speed = 5
+
+[sub_resource type="Resource" id="Resource_pv4bj"]
+script = ExtResource("2_6tisf")
+effect = &"immune"
+display_name = "JHS 194 Gym Shirt"
+description = "Resistance to intimidation."
+tags = Array[StringName]([&"intimidation"])
+
+[resource]
+script = ExtResource("3_pigyc")
+modifiers = SubResource("Resource_i0ags")
+passives = Array[ExtResource("2_6tisf")]([SubResource("Resource_pv4bj")])
+id = &"jhs_194_gym_shirt"
+display_name = "JHS 194 Gym Shirt"
+description = "The lettering is peeling. Your last name is still on the tag in permanent marker."
+price = 1500
+usable_in_combat = false

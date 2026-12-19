@@ -117,9 +117,12 @@ func on_action(action: BattleAction) -> void:
 				critical = true
 	var before: int = heat
 	if clean:
-		heat = 0
+		# Dee's First Chain: keep half, rounded down.
+		heat = heat / 2 if owner.passive(&"keep_half_heat") != null else 0
 	else:
-		var gain: int = int(attacked) + int(dodged) + int(countered) + int(critical)
+		# Jamaica Avenue Exclusive: one more on a critical.
+		var gain: int = int(attacked) + int(dodged) + int(countered) + int(critical) \
+				+ (owner.passive_amount(&"heat_on_crit") if critical else 0)
 		heat = clampi(heat - int(guarded) + gain, 0, kit().max_heat)
 	if heat != before:
 		action.notes.append("Heat %d." % heat)

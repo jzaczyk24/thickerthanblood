@@ -55,18 +55,27 @@ they can be unit tested without scenes.
 | `portrait` | `Texture2D` | optional, for dialogue |
 | `overworld_sprites` | `SpriteFrames` | optional |
 
-### EquipmentData — `data/equipment/`
+### EquipmentData — `data/equipment/` (built, 0.2; ADR 0013)
+
+Extends ItemData. Written by `tools/build_equipment_data.gd`.
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | `StringName` | |
-| `display_name` | `String` | |
-| `description` | `String` | |
-| `slot` | `enum Slot` | `CLOTHING`, `WEAPON`, `ACCESSORY` for 0.1 |
-| `stat_modifiers` | `Dictionary[StringName, int]` | keys are StatBlock field names; validated by a test |
-| `price` | `int` | |
-| `icon` | `Texture2D` | |
-| `equippable_by` | `Array[CharacterData]` | empty = anyone |
+| `kind` | `enum Kind` | `HEADGEAR`, `TOP`, `BOTTOM`, `FOOTWEAR`, `ACCESSORY`, `WEAPON`, `HOLSTER` |
+| `family` | `enum Family` | weapons and holster pieces (`FIST`, `ONE_HANDED_BLUNT`, ..., `HANDGUN`, `TASER`) |
+| `counts_as_unarmed` | `bool` | The Golden Gloves |
+| `modifiers` | `StatBlock` | added while worn |
+| `base_stat_percent` | `int` | Ettore's Watch: 10, applied to base stats first |
+| `defense_bypass_percent` | `int` | The Golden Gloves: 30 |
+| `passives` | `Array[PassiveData]` | effect + numbers; strongest duplicate applies |
+| `allowed_characters` | `Array[StringName]` | character ids; empty = anyone |
+| `unique`, `sellable`, `discardable`, `bulk_sellable`, `sell_value` | | heirlooms, 100% Genuine |
+| `tags` | `Array[StringName]` | e.g. `premium_sneakers` |
+
+Characters have eight slots (`EquipmentData.Slot`): Headgear, Top, Bottom, Footwear,
+Accessory 1, Accessory 2, Weapon, Holster. `CharacterData.refused_families` and
+`favored_families` hold weapon preferences. `LoadoutData` (`data/loadouts/`) is a sample
+loadout: a character id and slot -> piece.
 
 ### ItemData — `data/items/`
 

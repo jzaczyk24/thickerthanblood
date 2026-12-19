@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_wip1w"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_ldtyh"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_k7clx"]
+
+[sub_resource type="Resource" id="Resource_tb71n"]
+script = ExtResource("1_wip1w")
+
+[sub_resource type="Resource" id="Resource_806xh"]
+script = ExtResource("2_ldtyh")
+effect = &"immune"
+display_name = "Mirrored Aviators"
+description = "Immunity to Blind."
+tags = Array[StringName]([&"blind"])
+
+[resource]
+script = ExtResource("3_k7clx")
+kind = 4
+modifiers = SubResource("Resource_tb71n")
+passives = Array[ExtResource("2_ldtyh")]([SubResource("Resource_806xh")])
+id = &"mirrored_aviators"
+display_name = "Mirrored Aviators"
+description = "PLACEHOLDER description."
+price = 6000
+usable_in_combat = false

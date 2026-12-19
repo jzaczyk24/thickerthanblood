@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_cclq0"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_anv73"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_thbls"]
+
+[sub_resource type="Resource" id="Resource_l3wty"]
+script = ExtResource("1_cclq0")
+
+[sub_resource type="Resource" id="Resource_drpla"]
+script = ExtResource("2_anv73")
+effect = &"crit_points"
+display_name = "Diamond Studs"
+description = "+10 percentage points to critical chance."
+amount = 10
+
+[resource]
+script = ExtResource("3_thbls")
+kind = 4
+modifiers = SubResource("Resource_l3wty")
+passives = Array[ExtResource("2_anv73")]([SubResource("Resource_drpla")])
+id = &"diamond_studs"
+display_name = "Diamond Studs"
+description = "PLACEHOLDER description."
+price = 90000
+usable_in_combat = false

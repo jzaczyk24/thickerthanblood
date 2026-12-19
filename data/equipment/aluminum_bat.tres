@@ -1,18 +1,20 @@
-[gd_resource type="Resource" script_class="EquipmentData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
 
-[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="1_gear"]
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_stats"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_sh8ql"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_2cnx7"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_rsbyg"]
 
-[sub_resource type="Resource" id="Resource_mods"]
-script = ExtResource("2_stats")
+[sub_resource type="Resource" id="Resource_8ylfn"]
+script = ExtResource("1_sh8ql")
 attack = 4
 
 [resource]
-script = ExtResource("1_gear")
+script = ExtResource("3_rsbyg")
+kind = 5
+family = 3
+modifiers = SubResource("Resource_8ylfn")
 id = &"aluminum_bat"
 display_name = "Aluminum bat"
 description = "PLACEHOLDER description."
 price = 1200
 usable_in_combat = false
-slot = 1
-modifiers = SubResource("Resource_mods")

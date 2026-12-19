@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_1etm4"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_rghoo"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_6fycd"]
+
+[sub_resource type="Resource" id="Resource_njtcb"]
+script = ExtResource("1_1etm4")
+defense = 2
+technique = 2
+
+[resource]
+script = ExtResource("3_6fycd")
+modifiers = SubResource("Resource_njtcb")
+id = &"italian_suit_jacket"
+display_name = "Italian suit jacket"
+description = "PLACEHOLDER description."
+price = 500000
+usable_in_combat = false

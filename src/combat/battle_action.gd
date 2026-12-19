@@ -59,6 +59,10 @@ class Hit:
 	## Who struck, when not the action's actor (a counter); else null.
 	var by: Combatant
 	## Who it was aimed at, when someone stepped in; else null.
+	## Ettore's Watch, not deliberate cover, put the interceptor there.
+	var by_watch: bool = false
+	## What kept them at 1 HP when it wasn't a status (the Rosary).
+	var saved_note: String = ""
 	var intercepted_for: Combatant
 	var damage: int = 0
 	## Damage split across the move's cosmetic hits.

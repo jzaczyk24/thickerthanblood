@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_blm16"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_okwfs"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_dsach"]
+
+[sub_resource type="Resource" id="Resource_m77qj"]
+script = ExtResource("1_blm16")
+defense = 3
+
+[sub_resource type="Resource" id="Resource_havco"]
+script = ExtResource("2_okwfs")
+effect = &"counter_after_cover"
+display_name = "Whitestone A.C."
+description = "Counter after successfully covering an ally."
+amount = 1
+affects = "Interceptions"
+
+[resource]
+script = ExtResource("3_dsach")
+modifiers = SubResource("Resource_m77qj")
+passives = Array[ExtResource("2_okwfs")]([SubResource("Resource_havco")])
+unique = true
+id = &"whitestone_athletic_club_jacket"
+display_name = "Whitestone Athletic Club Jacket"
+description = "PLACEHOLDER description."
+price = 9000
+usable_in_combat = false

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_550lb"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_p6yl8"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_oapiw"]
+
+[sub_resource type="Resource" id="Resource_8a31j"]
+script = ExtResource("1_550lb")
+defense = 3
+
+[resource]
+script = ExtResource("3_oapiw")
+modifiers = SubResource("Resource_8a31j")
+id = &"heavyweight_hoodie"
+display_name = "Heavyweight hoodie"
+description = "PLACEHOLDER description."
+price = 4000
+usable_in_combat = false

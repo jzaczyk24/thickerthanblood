@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_otrsk"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_18nos"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_744ls"]
+
+[sub_resource type="Resource" id="Resource_jk4tm"]
+script = ExtResource("1_otrsk")
+
+[sub_resource type="Resource" id="Resource_i0s54"]
+script = ExtResource("2_18nos")
+effect = &"sp_on_strip"
+display_name = "King of Main Street"
+description = "Recover SP when stripping an enemy buff."
+amount = 5
+affects = "Hostile Takeover, dispels"
+
+[resource]
+script = ExtResource("3_744ls")
+kind = 4
+modifiers = SubResource("Resource_jk4tm")
+passives = Array[ExtResource("2_18nos")]([SubResource("Resource_i0s54")])
+unique = true
+id = &"king_of_main_street"
+display_name = "King of Main Street"
+description = "PLACEHOLDER description."
+price = 9000
+usable_in_combat = false

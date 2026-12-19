@@ -18,6 +18,8 @@ var reserve: int = 0
 var turns: int = 0
 ## Emergency Response already used on the action resolving now.
 var _emergency_used: bool = false
+## The First Responder Badge's free Emergency Response is spent.
+var _badge_used: bool = false
 ## Interventions made during the action resolving now, for the message.
 var _pending: Array[Dictionary] = []
 
@@ -53,11 +55,17 @@ func is_nonlethal() -> bool:
 ## Emergency Response: an otherwise fatal hit on an ally leaves them at 1 HP.
 func fatal_guard(hit: BattleAction.Hit, damage: int) -> int:
 	var on: Combatant = hit.target
+	# Tina's First Responder Badge: the first Emergency Response each battle
+	# is free, even at zero charges.
+	var free: bool = not _badge_used and owner.passive(&"free_first_emergency") != null
 	if not can_act() or on == owner or not on.is_party() or _emergency_used \
-			or not enabled.has(&"emergency_response") or charges < kit().emergency_cost:
+			or not enabled.has(&"emergency_response") or (charges < kit().emergency_cost and not free):
 		return damage
 	_emergency_used = true
-	charges -= kit().emergency_cost
+	if free:
+		_badge_used = true
+	else:
+		charges -= kit().emergency_cost
 	hit.saved_by = owner
 	_pending.append({"order": &"emergency_response", "who": on})
 	return on.state.health - 1

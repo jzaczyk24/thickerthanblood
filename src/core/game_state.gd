@@ -32,7 +32,11 @@ var money: int = STARTING_MONEY:
 	set(value):
 		money = maxi(value, 0)
 var player: CharacterState = _new_player()
+## The party's shared bag ([member party]'s inventory).
 var inventory: Inventory = Inventory.new()
+## Sergio (party[0], [member player]) and whoever has joined, sharing
+## [member inventory] and the wardrobe of looks.
+var party: Party = _new_party(player, inventory)
 var level_path: String = ""
 var spawn: StringName = &""
 ## The fight in progress, between [method start_encounter] and
@@ -52,6 +56,7 @@ func reset() -> void:
 	money = STARTING_MONEY
 	player = _new_player()
 	inventory.clear()
+	party = _new_party(player, inventory)
 	_flags.clear()
 	level_path = ""
 	spawn = &""
@@ -137,7 +142,7 @@ func finish_encounter(won: bool) -> String:
 		if fight.reward_money > 0:
 			add_money(fight.reward_money)
 		for item: ItemData in fight.reward_items:
-			inventory.add(item)
+			party.acquire(item)
 		set_flag(fight.get_won_flag())
 	return level_path
 
@@ -147,6 +152,12 @@ func finish_encounter(won: bool) -> String:
 func leave_encounter() -> String:
 	encounter = null
 	return level_path
+
+
+static func _new_party(lead: CharacterState, bag: Inventory) -> Party:
+	var group := Party.new(bag)
+	group.add_member(lead)
+	return group
 
 
 static func _new_player() -> CharacterState:

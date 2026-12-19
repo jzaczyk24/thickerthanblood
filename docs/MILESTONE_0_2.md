@@ -67,3 +67,31 @@ James asked for all four kits exactly as documented. See ADR 0012.
 - Has data, no system to act on yet: Friends and Family (shop prices), Sold Out (drops),
   Situational Awareness (ambushes). Teachers, duos, firearms and the Gantry phases are
   later work.
+
+## Equipment pass (James, 2026-12-19)
+James asked for the full equipment system from COMBAT_DESIGN.md. See ADR 0013.
+
+- Eight slots (seven plus the holster), restrictions by character (the watch for Sergio or
+  Alex, personal pieces for their owners, Tina refuses blades and handguns).
+- `Party`: one shared inventory, unique pieces that exist once, unsellable and
+  undiscardable heirlooms, 100% Genuine left out of bulk sales, a wardrobe of looks shown
+  as cosmetic overrides without changing stats.
+- Comparison in the item menu: stat changes, passives gained and lost (who benefits,
+  which actions) and the party's next turns before and after.
+- Migration: the prototype's pieces moved to Top, Weapon and Accessory; version 1 saves
+  load into the new slots.
+- Data: the ten standard accessories, Ettore's Watch and the four personal pieces, the
+  four neighborhood finds and the six Around Queens finds, the clothing for the four
+  sample loadouts plus Sergio's Gantry loadout. Numbers are first-pass.
+- Ettore's Watch in full: +10% base stats, automatic interception after a drop below 25%,
+  marked after fatal protection and before Stabilize, deliberate cover first, spent even
+  on a dodge, group damage and damage over time bypass it, cleared on knockout, handed
+  between Sergio and Alex between fights, face shown beside the protected ally.
+- Lab: a loadout row and an extra-piece row per member, and who wears the watch. A
+  PLACEHOLDER heckler inflicts Blind, Despair and intimidation and delays turns, for the
+  immunity and Local 79 pieces.
+- Tests: `test_equipment_system.gd`.
+- Dormant (no system yet): Two-Way Pager, 100% Genuine's appraisals and bluffing,
+  Anti-Skip's interruption guard, the Signet Ring's terms odds. Firearms, weapon family
+  rules, ordinary and grail weapons, personal ultimate weapons and collectibles are later.
+

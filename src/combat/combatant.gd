@@ -14,6 +14,9 @@ var slot: int = 0
 ## This fight's copy of the character's kit (styles, Influence, Heat,
 ## Triage), or null. [Battle] creates it when the fight starts.
 var kit: CombatKit
+## Equipment passives for this fight ([GearKit]), or null when nothing worn
+## has one. [Battle] creates it when the fight starts.
+var gear: GearKit
 
 ## Active statuses, oldest first.
 var statuses: Array[StatusEffect] = []
@@ -109,7 +112,32 @@ func get_points(kind: StringName) -> int:
 				total += effect.data.counter_points
 	if kit != null:
 		total += kit.points(kind)
+	if gear != null:
+		total += gear.points(kind)
 	return total
+
+
+## The strongest worn passive with [param effect], or null (none while
+## equipment is disabled).
+func passive(effect: StringName) -> PassiveData:
+	return null if is_equipment_disabled() else state.get_passive(effect)
+
+
+## [member PassiveData.amount] of [method passive], or 0.
+func passive_amount(effect: StringName) -> int:
+	var found: PassiveData = passive(effect)
+	return found.amount if found != null else 0
+
+
+## Fighting unarmed (empty weapon slot, The Golden Gloves, or equipment
+## disabled).
+func is_unarmed() -> bool:
+	return is_equipment_disabled() or state.is_unarmed()
+
+
+## Shrugs off stagger and turn delay (Local 79 Work Boots).
+func resists_displacement() -> bool:
+	return passive(&"steady_footing") != null
 
 
 ## Effective SPD, which the turn queue reads.
@@ -202,6 +230,11 @@ func why_immune(status: StatusData) -> String:
 		for tag: StringName in status.tags:
 			if effect.data.immune_tags.has(tag):
 				return effect.data.display_name
+	if not is_equipment_disabled():
+		for item: EquipmentData in state.get_worn():
+			for tag: StringName in status.tags:
+				if item.get_immune_tags().has(tag):
+					return item.display_name
 	return ""
 
 

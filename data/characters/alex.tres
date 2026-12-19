@@ -34,6 +34,7 @@ display_name = "Alex"
 base_stats = SubResource("Resource_lmc5u")
 skills = Array[ExtResource("5_eckyb")]([ExtResource("7_jmkkb"), ExtResource("8_ot0nw"), ExtResource("9_i7qhk"), ExtResource("10_qpwdo"), ExtResource("11_qv7ka"), ExtResource("12_ilih5"), ExtResource("13_6fyvu"), ExtResource("14_7hltv"), ExtResource("15_olfrf"), ExtResource("16_08k7a")])
 kit = ExtResource("3_lmc5u")
+favored_families = Array[int]([2, 7])
 portrait = ExtResource("3_m8q1p")
 battle_frames = ExtResource("2_8yomn")
 battle_sprite_height = 64

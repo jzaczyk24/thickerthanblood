@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_destw"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_ud12s"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_gvf3w"]
+
+[sub_resource type="Resource" id="Resource_umg60"]
+script = ExtResource("1_destw")
+
+[sub_resource type="Resource" id="Resource_8jmb7"]
+script = ExtResource("2_ud12s")
+effect = &"call_power"
+display_name = "Swiss Automatic"
+description = "+20% to damage and recovery from Alex's calls. Fixed outcomes such as removing a foe stay fixed."
+amount = 20
+benefits = Array[StringName]([&"alex"])
+affects = "Alex's calls"
+
+[resource]
+script = ExtResource("3_gvf3w")
+kind = 4
+modifiers = SubResource("Resource_umg60")
+passives = Array[ExtResource("2_ud12s")]([SubResource("Resource_8jmb7")])
+id = &"swiss_automatic"
+display_name = "Swiss Automatic"
+description = "PLACEHOLDER description."
+price = 250000
+usable_in_combat = false

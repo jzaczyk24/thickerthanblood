@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_2w5aa"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_s7co1"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="3_6jkw2"]
+
+[sub_resource type="Resource" id="Resource_enyp1"]
+script = ExtResource("1_2w5aa")
+
+[sub_resource type="Resource" id="Resource_2xa6f"]
+script = ExtResource("2_s7co1")
+effect = &"advance_on_fall"
+display_name = "Last Train Home"
+description = "Advance the wearer's turn when a teammate falls."
+amount = 35
+affects = "Turn order"
+
+[resource]
+script = ExtResource("3_6jkw2")
+kind = 4
+modifiers = SubResource("Resource_enyp1")
+passives = Array[ExtResource("2_s7co1")]([SubResource("Resource_2xa6f")])
+unique = true
+id = &"last_train_home"
+display_name = "Last Train Home"
+description = "PLACEHOLDER description."
+price = 9000
+usable_in_combat = false
