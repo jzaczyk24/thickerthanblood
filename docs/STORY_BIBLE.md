@@ -149,6 +149,36 @@ Give each a separate relationship with the boy and a plan for the week after the
 
 Save one memory for late in the game that has nothing to do with how they died.
 
+#### His Father’s Hands
+
+**Whitestone, 1990.** Before Sergio goes looking for the hand truck, give the player a minute in the kitchen. His father is waiting for the coffee. He holds his palms up. Sergio knows the drill. Two quick taps with the left, one with the right. His father moves the last target just far enough that the kid goes sailing past him.
+
+Sergio wants another shot. His mother wants the two of them out of the way of the silverware drawer. Let the player try again. His father grins when the right lands. The coffee’s ready.
+
+**Whitestone, 2002.** After Sergio finishes his personal story and masters the neighborhood disciplines, let him go back to the apartment. The player can stand where his father stood. The kitchen felt bigger when he was sixteen.
+
+Give him an ordinary afternoon from years before the stereo. They’d been boxing in the living room. His father had backed into the armchair and sat down hard. Sergio was laughing so much he could barely breathe.
+
+> **Father**  You know what these are for?
+>
+> **Sergio**  Fighting.
+>
+> **Father**  Sometimes. What else?
+>
+> **Sergio**  I don’t know.
+>
+> **Father**  Helping somebody back up.
+
+Hold out a hand. Let the player take it. Halfway up, his father pulls Sergio down into the chair with him. Now they’re both laughing.
+
+Back in the kitchen, Sergio tries the combination from his father’s side. Two catches with the right palm. The left moves a couple of inches out of reach. He smiles.
+
+**His Father’s Hands** appears when the player next inspects Sergio’s empty weapon slot. *He taught you more than you realized.*
+
+At Gantry he can carry his mother’s rosary, wear Ettore’s watch and fight with the hands his father taught him to use. All three of his parents are with him. Leave his holster empty if the player chose to. No equipment check, special ending or line explaining the combination. Alex can still be the son who wears the watch.
+
+[Combat rules for His Father’s Hands](COMBAT_DESIGN.md#sergio--his-fathers-hands)
+
 ### Viktor Andreyevich Volkov · Виктор Андреевич Волков
 
 **Principal antagonist.** Volkov’s Brighton Beach crew is the Russian mob presence the brothers keep running into throughout the game. In 1990 he’s the man the crew hires to solve a problem. In 2002 he runs it. At thirty-two he did for them what Sergio now does for the DiStefanos.

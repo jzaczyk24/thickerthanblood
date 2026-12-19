@@ -1,6 +1,6 @@
 # Thicker Than Blood | Combat design
 
-**Draft 0.3 · Queens, 2002 · Full story spoilers**
+**Draft 0.4 · Queens, 2002 · Full story spoilers**
 
 [Story bible](STORY_BIBLE.md) · [Data schemas](DATA_SCHEMAS.md) · [Music](MUSIC.md) · [Gantry Plaza](#gantry-plaza)
 
@@ -147,7 +147,7 @@ These are optional reward pitches. Keep the story clearable without them. See [E
 | Whitestone | Whitestone Athletic Club Jacket | Counter after successfully covering an ally. |
 | Flushing | King of Main Street | Recover SP when stripping an enemy buff. |
 | Jackson Heights | Last Train Home | Advance the wearer’s turn when a teammate falls. |
-| Astoria | The Golden Gloves | Unarmed attacks ignore 30% of defense. Equip as an accessory. |
+| Astoria | The Golden Gloves | Equip in Weapon. Counts as unarmed and ignores 30% of defense. |
 | Jamaica | Jamaica Avenue Exclusive | Dee earns one additional Heat on a critical, capped at five. |
 | LIC | Local 79 Work Boots | Resist all knockback, stagger and turn delay. |
 
@@ -169,17 +169,144 @@ Use fictional designs that belong in 2002. Treat later sneaker references as ins
 
 ## Melee weapons
 
-Leave the weapon slot empty for a full unarmed build through Gantry. Test Sergio against Volkov in a hoodie, cargos, white Uptowns and a Digital Shock Watch. The holster can stay empty all game.
+The weapon slot sets the rhythm of a fight. Compare recovery in the queue, show which passives apply to the selected action and let the player preview an empty slot. Bare hands must carry Sergio through Gantry even without his personal unlock. The holster is independent.
 
-| Family | Strength | Tradeoff |
-| --- | --- | --- |
-| Unarmed | Fast recovery, counters and combos | Lower damage per hit |
-| Fist weapons | Criticals and armor penetration | Fewer defensive options |
-| Blunt | Stagger and guard breaks | Long recovery |
-| Blades | Bleeding and sustained damage | Poor against armor |
-| Improvised | Unusual effects tied to specific moves | Situational |
+| Family | Damage | Speed | Stagger | Specialty |
+| --- | --- | --- | --- | --- |
+| Unarmed | B | S | C | Combos, counters and SP recovery |
+| Fist weapons | A | A | C | Critical hits and defense penetration at the cost of defensive options |
+| One-handed blunt | A | B | A | Disarming and flexible recovery |
+| Two-handed blunt | S | D | S | Guard breaks and crowd control |
+| Blades | A | A | D | Bleeding and pressure against lightly armored targets |
+| Defensive | C | B | A | Interception and incapacitation |
+| Improvised | Varies | Varies | Varies | Item-specific tricks |
 
-Sergio can learn every family. Alex favors blunt weapons and handguns. Dee favors unarmed, fist weapons and blades. Tina can use batons, defensive melee gear and suitable improvised items. She refuses lethal blades and firearms.
+Use quick recovery for bare-handed basics, standard for the nightstick and heavy for the sledgehammer. Explicit skill timing wins. Sergio can learn every family. Alex favors one-handed blunt weapons and handguns. Dee favors unarmed, fist weapons and blades. Tina uses defensive gear, batons and suitable improvised items. She refuses lethal blades and firearms. Personal weapons stay with their owners.
+
+### Ordinary finds
+
+Each entry gives the reason to keep the piece. A new neighborhood should add a choice even if the player likes their current weapon.
+
+| Family | Weapons and effects |
+| --- | --- |
+| Unarmed and fists | Bare Knuckles restore extra SP on contact. Boxing Wraps raise combo damage. Leather Gloves strengthen counters. Weighted Gloves add stagger. Brass Knuckles bypass part of defense. Imported Fighting Gloves raise critical chance. |
+| One-handed blunt | Wooden Baton adds stagger. Tire Iron punishes protected foes. Police Nightstick improves disarms. Claw Hammer raises critical damage. Lead Pipe adds heavy stagger. Black Walnut Cane improves counter chance. |
+| Two-handed blunt | Wooden Baseball Bat balances damage and recovery. Aluminum Baseball Bat adds stagger. Hockey Stick improves sweeps. Crowbar damages guard. Sledgehammer trades speed for raw power. Demolition Hammer always damages guard on contact. |
+| Blades | Pocketknife recovers quickly. Box Cutter trades damage for bleeding. Switchblade raises critical chance. Hunting Knife hits one foe hard. Stiletto pierces defense. Straight Razor punishes bleeding targets. |
+| Defensive | Heavy Flashlight improves accuracy. Collapsible Baton improves disarms. Reinforced Flashlight adds stagger. Rescue Tool breaks guards. Training Baton improves counters. |
+| Improvised | Rolled-Up Newspaper can blind. Frozen Turkey adds heavy stagger. Pool Cue improves precision. Umbrella raises evasion. Folding Chair punishes stunned enemies. Snow Shovel improves sweeps. Steering Wheel Lock damages guard. Boombox can confuse. |
+
+### Neighborhood grails
+
+**The Golden Gloves · Astoria · Fist weapons**
+
+*The leather is cracked. The stitching has been repaired three times. The man who wore them went 38–2.*
+
+Finish the retired boxer’s lessons. Beat him in a solo exhibition with bare hands, no items and no backup. Make this one of the hardest optional fights in Queens. When he loses, he takes his time undoing the laces. “Took you long enough, kid.”
+
+Occupies Weapon and counts as unarmed for skills and accessories. Ignore 30% of defense. Each consecutive successful attack adds 5% damage up to 15%. A miss resets the streak. A successful counter advances the wearer once per incoming action.
+
+**The Shop Steward · LIC · One-handed blunt**
+
+*A framing hammer. D.S. is stamped into the handle, somewhere under forty years of concrete dust.*
+
+Finish the DiStefano Construction story. Learn who swung this hammer alongside Ettore back when the two of them still spent their days building things. Counter after covering an ally, deal extra damage to an enemy targeting an ally below 25% HP and restore 5 SP on breaking guard. During Site Clearance the wearer taps the handle twice. The crew hits the marked target’s guard first. The jacket and hammer together still give one counter.
+
+**The Kid · Flushing · Two-handed blunt**
+
+*White ash. Black lettering. A faded number 8 on the knob. Somebody wrote “Believe” underneath the tape.*
+
+Finish the baseball story near Shea. The Gary Carter tribute builds STR by 5% per consecutive connecting attack, up to 15%. Every fourth consecutive connection is a guaranteed critical. Reset the count on a miss. Criticals ignore Guard. Record a clean wooden crack and a few bars of original ballpark organ on a knockout.
+
+**The Heavyweight · LIC · Two-handed blunt**
+
+*A demolition hammer from a building that no longer exists.*
+
+Finish the waterfront construction story. Massive STR, severe SPD penalty and heavy recovery. Break an ordinary guard on contact. Build double stagger against bosses. A guard break deals splash damage once. Splash cannot trigger another splash.
+
+**Sunday Best · Whitestone · Blade**
+
+*An imported Italian straight razor with a mother-of-pearl handle. The barber who owned it shaved three generations of the same families.*
+
+Finish the barber’s story. Keep the shop open for gossip and side leads. Criticals inflict Bleeding and raise evasion until the wielder’s next turn. Hitting an already bleeding target advances the wielder once per action. Dee can ride the extra tempo as long as he protects his Heat.
+
+**The Sunday Gravy · Jackson Heights · Improvised**
+
+*A cast-iron skillet. Older than everyone in your party. Better maintained, too.*
+
+Finish the restaurant owner’s lessons. Food served by the wielder restores double HP. Use the stronger healing multiplier if Trauma Shears are equipped. Immune to disarming. Hits can stun. Give every critical a ludicrously loud **CLANG**.
+
+**Fold the World · Queens · Improvised steel folding chair**
+
+*A “souvenir” from the Elks Lodge from the night Taz declared himself FTW champion.*
+
+Beat the underground wrestling champion. Under the seat, in orange paint, put **FTW · 5/14/98**. The event was [It Ain’t Seinfeld](https://ecwwrestling.com/champions). Let the initials do the work in the inventory.
+
+Hits raise threat and deal bonus damage to incapacitated opponents. Unlock **BAH GAWD** for 18 SP, a heavy single-target swing. Against a staggered boss, spend the finisher window for the same damage bonus. Save the full metallic crash for impact. The ordinary Folding Chair stays in shops.
+
+### Personal ultimate weapons
+
+These are optional endgame choices. Give the player a reason to go back to a familiar place after the practical problem there has been solved.
+
+#### Sergio · His Father’s Hands
+
+*He taught you more than you realized.*
+
+Complete Sergio’s personal story, master every neighborhood fighting discipline and revisit his childhood home. See [the lesson in 1990](STORY_BIBLE.md#his-fathers-hands). The empty Weapon slot now reads **His Father’s Hands**. This is a permanent mastery. Equipping a weapon suspends it. Unequipping restores it. It cannot be sold, taken or disarmed.
+
+- Inherit the passive proficiency bonuses of mastered families on unarmed attacks. Cap combined offense at +20% damage and 30% defense bypass. Exclude item effects, exclusive moves and extra actions. Keep bare-hand speed.
+- Counters restore 5 SP on contact. The first successful interception after each normal Sergio turn earns a second Made in Queens mark, the sole exception to its one-mark limit. Cap at four. One incoming action can never award more than two.
+- For Made in Queens, keep the watch adjustment. Finish with the little combination his father taught him. If the fight ends, Sergio turns and offers a hand to the nearest kneeling friend. No free revive.
+
+**Gantry loadout.** Black fitted, heavyweight hoodie, cargo pants, white Uptowns. His Father’s Hands, Morales Family Rosary, Ettore’s Watch. Empty holster. All three parents are with him. Keep the same ending available if Alex wears the watch.
+
+#### Alex · The Walking Stick
+
+*Black walnut. A brass ferrule. Somebody’s put a rubber tip on it so it won’t mark up the good floors.*
+
+**One-handed blunt · Alex only.** Early in the warehouse story an older tenant lends Alex his cane to point out which businesses are missing from the relocation plan pinned high on the wall. Alex circles the names. After the funeral, finish every tenant move and go back for the last set of keys. The man has a new cane. Alex is still carrying the old list.
+
+> **Alex**  I got everybody on here squared away.
+>
+> **Tenant**  I know. You called me six times.
+>
+> **Alex**  You want this back?
+>
+> **Tenant**  Keep it. You’re gonna find more names.
+
+**I’m Here.** When Alex Guards, choose another standing ally. He takes the next interceptable hit for them before his next normal turn, with Guard applied. If he takes the hit, earn one Influence and tick one cooling contact down by one Alex turn. Choose the contact in the phonebook when guarding. Show the revised availability. If nobody is cooling, the cover still works.
+
+He spends a turn he could have used to make a call. At full Influence he still has a reason to step in. Resolve this deliberate cover before Ettore’s Watch. Show a single chosen protector when it overlaps I Got You. A miss spends cover but earns nothing. No Influence for calling, no cooldown below zero and no free call.
+
+**Everybody Eats.** Alex sets the cane against the wall and takes the heavy end of a table as the crew arrives. The phone rings in his pocket. Somebody else picks it up.
+
+#### Dee · Paid in Full
+
+*Gray work gloves. Black rubber palms. A strip of masking tape across each wrist says DEE in somebody else’s handwriting.*
+
+**Fist weapons · Dee only.** Secure his Jamaica storefront and get his stock out of LIC. Come back the next morning. Dee’s truck is already there. Spend a short playable stretch loading the next tenant’s boxes. The tenant offers to pay him. Dee checks the invoice, writes PAID IN FULL across the bottom and hands it back. The gloves are the first thing he puts on the shelf in his empty store.
+
+> **Sergio**  You gonna sell those?
+>
+> **Dee**  You see a price on ’em?
+
+**Put It on My Tab.** At three or more Heat, spend exactly three to advance another standing ally by 35 work and give their next ordinary damaging action a guaranteed critical against one chosen target. Quick recovery for Dee. Show both queue changes and the Heat bonuses he’ll lose before confirmation. No self-target, stacking, bonus action or Heat gain from the handoff. Expire after the recipient’s next normal turn, even if they Guard. Exclude guns, calls, counters and ultimates.
+
+At five Heat he can keep dancing, cash out Everything Must Go or drop to two so Tina moves ahead of a lethal attack. She can use the turn to heal and let the critical expire. Dee’s First Chain never refunds voluntary spending. The gloves count as unarmed for the Digital Shock Watch.
+
+**Everything Must Go.** Keep the chain handoff and scuffed sneaker. Before the beat drops, he tightens the tape with his teeth. The first time through, let the player see his name.
+
+#### Tina · Night Shift
+
+*A battered six-cell flashlight. The initials of half a dozen EMTs are scratched into the casing. They used to pass it to whoever was going out next.*
+
+**Defensive · Tina only.** Finish Tina’s personal story. On the way out, her partner hands her the light. Leave enough space beside the other initials for hers.
+
+A successful incapacitation restores one Triage charge up to three. A successful disarm restores 5 SP. Guard can cover one chosen ally against the next interceptable hit before Tina’s next normal turn. Take 25% less damage on that interception after Guard. When another ally crosses below 25% HP, advance Tina once between her normal turns. A group hit advances her once. Reactions cannot recharge Triage. A boss delay alone never counts as incapacitation. Her holster remains available for the Taser.
+
+### Shared weapon rules
+
+Resolve streaks, advances and resource awards once per action, regardless of hit count or targets. Use the existing 35-work advance. An advance can bring a turn to zero work but never creates a turn. Merge duplicate counters. Apply the strongest duplicate passive. Keep existing meter caps and phase boundaries.
 
 ## Firearms and escalation
 
@@ -301,7 +428,7 @@ Pick one available voice per beat. Leave room for the weapon sound.
 
 **Teachers.** Alex teaches a basic favor, Dee theft and counters, Tina emergency first aid. A retired Astoria boxer teaches advanced counters, a Flushing bouncer crowd control, a Whitestone mechanic improvised weapons and a Jackson Heights restaurant owner better use of food. Sergio can collect the full conventional toolkit. He still has one turn, and the others retain their exclusive meters, reactions and ultimates.
 
-**Made in Queens.** Fill four marks through exploiting a weakness, intercepting an attack or landing a skill in a different style from the previous action. Maximum one mark per action. Sergio adjusts his watch. A base strike finds the weakest resistance. Each completed neighborhood tree adds a hit and a backdrop, in order from Whitestone through Flushing, Jamaica, Jackson Heights, Astoria and LIC. Finish with the watch, paying off Alex’s brass-knuckles joke. Usable with zero trees completed.
+**Made in Queens.** Fill four marks through exploiting a weakness, intercepting an attack or landing a skill in a different style from the previous action. Maximum one mark per action except for the interception bonus from His Father’s Hands. Sergio adjusts his watch. A base strike finds the weakest resistance. Each completed neighborhood tree adds a hit and a backdrop, in order from Whitestone through Flushing, Jamaica, Jackson Heights, Astoria and LIC. Finish with the watch, paying off Alex’s brass-knuckles joke. Usable with zero trees completed.
 
 ## Alessandro “Alex” DiStefano
 
@@ -586,6 +713,12 @@ Mix single-target pressure with area attacks. Use a visible two-person warning w
 Use Across the River before combat. Follow [the music guide](MUSIC.md) for cue IDs and quantized transitions. The current guide describes I advancing automatically and III resolving once. For this fight, provide a repeatable musical passage for a long first or third bar. Reserve the ending cadence for victory. If the party bursts through early, transition at the next suitable musical boundary without delaying input. Let defeat and retry cancel any queued movement. Test long stalls, skips and short phases. Keep the eight portrait beats in the bible in order.
 
 ## Playtest checklist
+
+- [ ] Clear Gantry bare-handed before mastery and after it. Equip and remove the Golden Gloves. Verify one source of defense bypass and the correct Made in Queens finish with either brother wearing the watch.
+- [ ] Guard with The Walking Stick under overlapping cover. Test a miss, a multi-hit, full Influence and a cooling contact. Verify one protector, one award and no automatic call.
+- [ ] Spend five Heat down to two with Paid in Full and the First Chain. Test healing, an area skill and a multi-hit. Confirm the handoff cannot multiply criticals or refund Heat.
+- [ ] Test Night Shift against a group hit and a boss interrupt. Check Triage caps. Test Fold the World against a stunned foe and a staggered boss.
+- [ ] Check streaks, duplicate counters, splash and advances on multi-target moves. Verify no extra actions or recursive attacks.
 
 - [ ] Force both morale outcomes with each side drawing first. Holster, disarm, redraw and change Gantry phases. Count exactly one escalation roll.
 - [ ] Fire first from either side, hit and miss. Verify one wave of free draws, unchanged queue positions, no automatic shots and a real response window even against repeated enemy turns.
