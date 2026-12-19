@@ -36,6 +36,13 @@ func take_turn() -> BattleAction:
 	return null
 
 
+## The owner's choice to draw a holstered handgun this turn (ADR 0022), for
+## kits that take their own turns: call it where the character would think
+## about the gun. Null: it keeps fighting.
+func consider_draw() -> BattleAction:
+	return battle.firearms.decide_to_draw(owner)
+
+
 ## The owner just hit 0 HP in [param _action]. True keeps them in the fight
 ## (a boss moving on to its next health bar): Battle then skips the knockout.
 func hold_knockout(_action: BattleAction) -> bool:

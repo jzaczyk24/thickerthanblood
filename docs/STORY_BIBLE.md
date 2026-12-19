@@ -590,7 +590,7 @@ Read both battle sheets left to right, then down. The numbers below are portrait
 
 **Three health bars.** Each movement begins when the party breaks the previous bar. Keep the player in control of who acts and who lands the last hit. See [Gantry Plaza combat design](COMBAT_DESIGN.md#gantry-plaza) for the AI, counters and score transitions.
 
-**I · Just Business.** Volkov makes them watch him undo their work. He buffs his defense, cuts their damage and heals aggressively. A crew that came too early can stay on its feet all night and never get past him. Give the player time to spot the interval between heals. Darius can tear through it, Alex can call someone who hits hard enough, or Sergio can put everything he learned in Queens to work. When they break through, Volkov checks the blood on his hand, wipes it off and straightens his jacket.
+**I · Just Business.** Volkov makes them watch him undo their work. He buffs his defense, cuts their damage and heals aggressively. A crew that came too early can stay on its feet all night and never get past him. Give the player time to spot the interval between heals. Darius can tear through it, Alex can call someone who hits hard enough, or Sergio can put everything he learned in Queens to work. When they break through, Volkov checks the blood on his hand, wipes it off and straightens his tie.
 
 **II · Collateral Damage.** He takes the time away. Status effects stay in play and his speed jumps. Leave the penalties alone and he acts three or four times in a row. Steal his advantage, slow him down or move a friend up in the queue and the rhythm changes. Alex calls Sergio’s name. Sergio takes that breath. Volkov watches Tina get somebody back on their feet. At the end of the movement his eyes stay on her.
 

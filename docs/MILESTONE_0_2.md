@@ -185,3 +185,10 @@ Viktor Volkov's three movements (I. Just Business, II. Collateral Damage, III. H
 COMBAT_DESIGN.md and STORY_BIBLE.md. ADR 0021, docs/GANTRY.md (priorities, counterplay, numbers,
 checklist-to-test map, placeholders, questions, missing art), tests/unit/test_gantry.gd. Data via
 tools/build_gantry_data.gd (last in tool order). DEV: GANTRY PLAZA on the title (debug builds).
+
+## Escalation roll (James, 2026-12-19)
+
+Draws are never automatic and never made by the system: each character decides on its own turn
+(kit, intelligence or simple pick). A "Who draws first" trigger prompts a roll of fear, aggression, morale
+and the encounter's lean, once per fear band (ADR 0022, tests/unit/test_escalation_roll.gd).
+Volkov uses the same roll. After I he straightens his tie (James).

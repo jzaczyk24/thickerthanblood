@@ -141,14 +141,14 @@ func _initialize() -> void:
 	var phase_i := _phase_character("volkov_i", StatBlock.make(240, 99, 9, 17, 12, 20, 12),
 			[moves[&"volkov_dismissal"], moves[&"volkov_professional_courtesy"], moves[&"volkov_contingency_plan"],
 			moves[&"volkov_defensive_posture"], moves[&"volkov_assessment"], moves[&"volkov_divide_and_conquer"],
-			moves[&"volkov_suppression"], moves[&"volkov_calculated_risk"], moves[&"volkov_second_opinion"]])
+			moves[&"volkov_suppression"], moves[&"volkov_calculated_risk"], moves[&"volkov_second_opinion"]], 10, 0)
 	var phase_ii := _phase_character("volkov_ii", StatBlock.make(200, 99, 12, 12, 20, 17, 12),
 			[moves[&"volkov_exploit"], moves[&"volkov_initiative"], moves[&"volkov_interruption"],
 			moves[&"volkov_disorientation"], moves[&"volkov_follow_through"], moves[&"volkov_isolation"],
-			moves[&"volkov_pressure"], moves[&"volkov_no_time"], moves[&"volkov_field_dressing"]])
+			moves[&"volkov_pressure"], moves[&"volkov_no_time"], moves[&"volkov_field_dressing"]], 25, 10)
 	var phase_iii := _phase_character("volkov_iii", StatBlock.make(300, 99, 22, 12, 17, 15, 12),
 			[moves[&"volkov_breakthrough"], moves[&"volkov_neutralize"], moves[&"volkov_follow_up"],
-			moves[&"volkov_crossfire"], moves[&"volkov_kill_zone"], moves[&"volkov_last_resort"]])
+			moves[&"volkov_crossfire"], moves[&"volkov_kill_zone"], moves[&"volkov_last_resort"]], 45, 30)
 
 	var i := BossPhaseData.new()
 	i.id = &"just_business"
@@ -162,7 +162,7 @@ func _initialize() -> void:
 	i.cadence_bar = 13
 	i.beats = [0, 1, 2]
 	i.beat_below_percent = [67, 34]
-	i.closing_lines = PackedStringArray(["Volkov checks the blood on his hand, wipes it off and straightens his jacket."])
+	i.closing_lines = PackedStringArray(["Volkov checks the blood on his hand, wipes it off and straightens his tie."])
 	i.spares_party = true
 	i.stall_cycles = 2
 
@@ -251,7 +251,11 @@ func _move(id_: String, title: String, target: int, weight: int, fields: Diction
 	return move
 
 
-func _phase_character(id_: String, stats: StatBlock, moves: Array[AbilityData]) -> CharacterData:
+## [param aggression] and [param fear] feed the escalation roll (he ignores
+## morale, so his stays 90): a decisive advantage only prompts him to
+## consider the gun. PLACEHOLDER numbers: calm in I, afraid in III.
+func _phase_character(id_: String, stats: StatBlock, moves: Array[AbilityData], aggression: int,
+		fear: int) -> CharacterData:
 	var data := CharacterData.new()
 	data.id = StringName(id_)
 	data.display_name = "Volkov"
@@ -265,6 +269,9 @@ func _phase_character(id_: String, stats: StatBlock, moves: Array[AbilityData]) 
 	data.ignores_morale = true
 	data.carries_handgun = true
 	data.draw_trigger = &"decisive"
+	data.aggression = aggression
+	data.base_fear = fear
+	data.morale = 90
 	data.portrait = load(PORTRAITS + "volkov_battle_00_composed.png")
 	_save(data, BOSS + id_ + ".tres")
 	return data

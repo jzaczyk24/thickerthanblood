@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted (Milestone 0.2, James's request of 2026-12-19).
+Accepted (Milestone 0.2, James's request of 2026-12-19). Amended by ADR 0022: enemies no longer
+draw on a trigger; each character decides on its own turn through the escalation roll.
 
 ## Context
 

@@ -141,6 +141,8 @@ var _pending_team: Dictionary = {}
 ## Relationship progress for this fight (story fights: the saved game's).
 var progression: Progression
 var _convoy: Array[ColorRect] = []
+## The encounter's lean toward a shootout (EncounterData.escalation).
+var escalation: int = 0
 ## The encounter bans items (no-items bouts).
 var _no_items: bool = false
 ## While true the fight waits between turns (a boss's stall report is up).
@@ -175,6 +177,7 @@ func _ready() -> void:
 		setup(GameState.encounter.enemies, GameState.player, GameState.inventory)
 		_terms_possible = GameState.encounter.terms_possible
 		_no_items = GameState.encounter.no_items
+		escalation = GameState.encounter.escalation
 		if GameState.encounter.solo:
 			_allies = []
 		progression = GameState.progression
@@ -206,6 +209,7 @@ func _start() -> void:
 	await _pause()
 	battle.start()
 	battle.firearms.forced_morale = forced_morale as Firearms.Morale
+	battle.firearms.escalation_bias = escalation
 	_attach_boss_hud()
 
 

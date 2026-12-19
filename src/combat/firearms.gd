@@ -36,6 +36,16 @@ var party_drew_first: bool = false
 var party_decisions: int = 0
 ## Set before the first draw to fix the coin (tests, the lab).
 var forced_morale: Morale = Morale.NONE
+## Escalation rolls for tests and the lab: -1 roll, 0 a prompted enemy
+## never draws, 1 it always draws.
+var forced_draw: int = -1
+## The encounter's lean toward a shootout, in percent (EncounterData.escalation).
+var escalation_bias: int = 0
+## Enemy -> the highest fear band it has already rolled in.
+var _rolled_band: Dictionary = {}
+## Enemy -> its last escalation roll, for the inspector: draw_odds() plus
+## "drew" (bool) and "turn".
+var draw_reports: Dictionary = {}
 
 
 func _init(owner_battle: Battle) -> void:
@@ -454,8 +464,9 @@ func _incapacitate(action: BattleAction, by: Combatant, on: Combatant, hit: Batt
 # ---- enemies ---------------------------------------------------------------------
 
 ## The enemy's firearm move this turn, or null to act normally: reload an
-## empty gun, fire when the party has had its decision, else draw when its
-## personality says so. Panic can make it hesitate or leave.
+## empty gun, or fire when the party has had its decision. Panic can make it
+## hesitate or leave. Drawing is not here: the character chooses it in its
+## own decision (decide_to_draw).
 func enemy_turn(enemy: Combatant) -> BattleAction:
 	if has_tag(enemy, &"panic") and not enemy.state.data.ignores_morale:
 		match enemy.state.data.panic_behavior:
@@ -481,13 +492,50 @@ func enemy_turn(enemy: Combatant) -> BattleAction:
 			var target: Combatant = battle._pick_party_target(enemy)
 			return fire(enemy, target) if target != null else null
 		return null
-	if enemy.has_holstered_handgun() and wants_to_draw(enemy):
-		return draw(enemy)
 	return null
 
 
-## "Who draws first": the enemy's trigger.
+## The character's own choice to draw, made inside its turn decision (its
+## kit, its intelligence or the simple pick), never by this system on its
+## behalf (James, 2026-12-19: "A firearm draw is a decision made by a
+## character"). The draw action, or null to do something else.
+func decide_to_draw(enemy: Combatant) -> BattleAction:
+	if not enemy.has_holstered_handgun() or not wants_to_draw(enemy):
+		return null
+	var action: BattleAction = draw(enemy)
+	var report: Dictionary = draw_reports.get(enemy, {})
+	if not report.is_empty():
+		action.notes.insert(0, "%s decides to go for the gun." % enemy.get_display_name())
+	return action
+
+
+## Whether [param enemy] draws this turn (James, 2026-12-19: never
+## automatic). Its trigger ("Who draws first") only prompts it to consider a
+## draw. It rolls draw_odds() once when first prompted, then again only when
+## its fear has climbed into a higher band; otherwise it keeps fighting.
+## &"always" and &"never" are scripted: no roll.
 func wants_to_draw(enemy: Combatant) -> bool:
+	match enemy.state.data.draw_trigger:
+		&"always":
+			return true
+		&"never":
+			return false
+	if not is_prompted(enemy):
+		return false
+	var odds: Dictionary = draw_odds(enemy)
+	var band: int = int(odds["fear"]) / maxi(rules.fear_band, 1)
+	if band <= int(_rolled_band.get(enemy, -1)):
+		return false
+	_rolled_band[enemy] = band
+	var drew: bool = forced_draw == 1 if forced_draw >= 0 else battle.roll(int(odds["chance"]))
+	odds["drew"] = drew
+	odds["turn"] = battle.turn_count
+	draw_reports[enemy] = odds
+	return drew
+
+
+## "Who draws first": the situation that makes [param enemy] consider a draw.
+func is_prompted(enemy: Combatant) -> bool:
 	var data: CharacterData = enemy.state.data
 	var hurt: float = float(enemy.state.health) / float(maxi(enemy.state.get_max_health(), 1))
 	var foes: Array[Combatant] = battle.get_living_party()
@@ -495,8 +543,6 @@ func wants_to_draw(enemy: Combatant) -> bool:
 	match data.draw_trigger:
 		&"always":
 			return true
-		&"never":
-			return false
 		&"losing":
 			return hurt < 0.5 or allies.size() < battle.enemies.size()
 		&"hurt_or_outnumbered":
@@ -509,6 +555,77 @@ func wants_to_draw(enemy: Combatant) -> bool:
 		&"decisive":
 			return foes.size() == 1 or foes.all(func(f: Combatant) -> bool: return f.state.health * 2 < f.state.get_max_health())
 	return false
+
+
+## Fear, 0-100: what they started with, plus HP lost (of the current bar),
+## allies down, being outnumbered and a party handgun out.
+func fear_of(enemy: Combatant) -> int:
+	var lost: int = 100 - enemy.state.health * 100 / maxi(enemy.state.get_max_health(), 1)
+	var fear: int = enemy.state.data.base_fear + lost * rules.fear_per_hp_lost / 100
+	fear += _allies_down(enemy) * rules.fear_per_ally_down
+	if battle.get_living_party().size() > battle.get_living_enemies().size():
+		fear += rules.fear_outnumbered
+	if battle.party.any(func(c: Combatant) -> bool: return not c.is_out() and c.in_hand == &"handgun"):
+		fear += rules.fear_party_armed
+	return clampi(fear, 0, 100)
+
+
+## Morale, 0-100: their steadiness, less allies down and wavering, plus
+## rage; Panic knocks it down, Resolve fills it. Fixed for ignores_morale.
+func morale_of(enemy: Combatant) -> int:
+	var data: CharacterData = enemy.state.data
+	if data.ignores_morale:
+		return data.morale
+	if morale == Morale.RESOLVE and party_drew_first:
+		return rules.morale_resolve
+	var value: int = data.morale - _allies_down(enemy) * rules.morale_per_ally_down \
+			+ enemy.rage * rules.morale_per_rage
+	if enemy.wavering:
+		value -= rules.morale_wavering
+	if has_tag(enemy, &"panic"):
+		value -= rules.morale_panic
+	return clampi(value, 0, 100)
+
+
+## The escalation roll's inputs and chance for [param enemy]: {"chance",
+## "fear", "aggression", "morale", "bias", "reasons": PackedStringArray}.
+func draw_odds(enemy: Combatant) -> Dictionary:
+	var fear: int = fear_of(enemy)
+	var aggression: int = enemy.state.data.aggression
+	var steady: int = morale_of(enemy)
+	var parts: Dictionary = {
+		"aggression": aggression * rules.aggression_weight / 100,
+		"fear": fear * rules.fear_weight / 100,
+		"morale": -steady * rules.morale_weight / 100,
+	}
+	var chance: int = rules.draw_base + int(parts["aggression"]) + int(parts["fear"]) + int(parts["morale"]) + escalation_bias
+	var reasons := PackedStringArray([
+		"aggression %d: %+d" % [aggression, parts["aggression"]],
+		"fear %d: %+d" % [fear, parts["fear"]],
+		"morale %d: %+d" % [steady, parts["morale"]],
+	])
+	if rules.draw_base != 0:
+		reasons.append("base %+d" % rules.draw_base)
+	if escalation_bias != 0:
+		reasons.append("encounter %+d" % escalation_bias)
+	return {"chance": clampi(chance, 0, rules.draw_cap), "fear": fear, "aggression": aggression,
+			"morale": steady, "bias": escalation_bias, "reasons": reasons}
+
+
+## One line for the inspector: "Draw: 18% (aggression 40: +16, ...) held".
+func explain_draw(enemy: Combatant) -> String:
+	if not enemy.state.data.carries_handgun:
+		return ""
+	var report: Dictionary = draw_reports.get(enemy, {})
+	if report.is_empty():
+		return "  Gun: not prompted yet (%s)." % enemy.state.data.draw_trigger \
+				if not is_prompted(enemy) else "  Gun: prompted, now %d%%." % int(draw_odds(enemy)["chance"])
+	return "  Gun: rolled %d%% on turn %d (%s): %s." % [report["chance"], report["turn"],
+			", ".join(report["reasons"]), "drew" if report["drew"] else "kept it holstered"]
+
+
+func _allies_down(enemy: Combatant) -> int:
+	return battle.enemies.filter(func(e: Combatant) -> bool: return e != enemy and e.is_out()).size()
 
 
 ## A party decision: newly readied enemy guns may now fire.

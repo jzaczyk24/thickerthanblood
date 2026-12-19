@@ -680,6 +680,9 @@ func run_enemy_turn() -> BattleAction:
 			return own
 	if mind.uses_brain(enemy):
 		return mind.take_turn(enemy)
+	var gun_drawn: BattleAction = firearms.decide_to_draw(enemy)
+	if gun_drawn != null:
+		return gun_drawn
 	var chosen: Dictionary = enemy.plan if _plan_still_valid(enemy) else _plan(enemy)
 	enemy.plan = {}
 	var skill: AbilityData = chosen["ability"]

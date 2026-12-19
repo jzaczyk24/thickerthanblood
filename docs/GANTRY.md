@@ -156,16 +156,17 @@ not as a difficulty reading.
 
 ## Questions for James
 
-1. The bible has Volkov fold his jacket before the fight; I's closing narration has him "straighten
-   his jacket". Keep both, or change one?
-2. "His eyes stay on her." is trimmed from a longer direction at II's close. OK?
-3. The score notes put holds before I's last four bars and before III's bar 25; the renders don't
+Answered 2026-12-19: the Russian shout stays a placeholder until James's script; after I he
+straightens his **tie** (the jacket is folded on a bench); he's the final boss and the last enemy,
+and his handgun goes through the escalation roll (ADR 0022) like everyone else's, never automatic.
+
+Still open:
+1. "His eyes stay on her." is trimmed from a longer direction at II's close. OK?
+2. The score notes put holds before I's last four bars and before III's bar 25; the renders don't
    have them, so the game loops rendered bars (I 5-12, III 17-24). Want dedicated hold stems?
-4. Volkov carries a handgun with the established "decisive" draw (one foe left, or all below half).
-   Keep that in the finale, or should he never draw?
-5. Who speaks at the end, and what?
+3. Who speaks at the end, and what?
 
 ## Missing art
 
-- Volkov battle sprite (idle, windup, hit, KO) and the jacket-off look.
+- Volkov battle sprite (idle, windup, hit, KO): sleeves rolled, tie on, jacket folded on a bench.
 - Gantry Plaza battle background (the combat scene uses the default backdrop).

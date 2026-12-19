@@ -45,6 +45,35 @@ extends Resource
 ## A panicking enemy's chance per turn to hesitate (Guard instead).
 @export var hesitate_chance: int = 50
 
+@export_group("Escalation")
+## Whether a prompted enemy actually draws (James, 2026-12-19: fear,
+## aggression, morale and some RNG decide WHETHER an encounter turns into a
+## shootout). The chance, in percent:
+## draw_base + aggression x aggression_weight% + fear x fear_weight%
+## - morale x morale_weight% + the encounter's escalation, within 0..draw_cap.
+## An enemy rolls once when first prompted and again only when its fear
+## climbs into a higher band, never every turn.
+@export var draw_base: int = 0
+@export var aggression_weight: int = 40
+@export var fear_weight: int = 40
+@export var morale_weight: int = 30
+@export var draw_cap: int = 75
+## Fear bands, in fear points: a new roll needs a higher band than the last.
+@export var fear_band: int = 25
+## Fear: points per percent of own HP lost (halves), per ally down, when the
+## party outnumbers them, and when a party member has a handgun out.
+@export var fear_per_hp_lost: int = 50
+@export var fear_per_ally_down: int = 15
+@export var fear_outnumbered: int = 15
+@export var fear_party_armed: int = 20
+## Morale: points lost per ally down, while wavering, and gained per rage.
+@export var morale_per_ally_down: int = 15
+@export var morale_wavering: int = 20
+@export var morale_per_rage: int = 10
+## Morale while under Panic (lost) and Resolve (set to).
+@export var morale_panic: int = 40
+@export var morale_resolve: int = 100
+
 
 const PATH: String = "res://data/weapons/firearm_rules.tres"
 

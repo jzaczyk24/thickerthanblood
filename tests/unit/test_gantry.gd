@@ -739,7 +739,7 @@ func test_staging_lines_play_at_the_handoffs() -> void:
 			lines.append(("%s: %s" % [c["speaker"], c["text"]]) if c["speaker"] != "" else String(c["text"])))
 	var dee: Combatant = _member(fight, &"dee")
 	_break_bar(fight, dee)
-	assert_true(lines.has("Volkov checks the blood on his hand, wipes it off and straightens his jacket."), str(lines))
+	assert_true(lines.has("Volkov checks the blood on his hand, wipes it off and straightens his tie."), str(lines))
 	assert_true(lines.has("ALEX: Sergio."), "Alex calls his name as II starts")
 	_break_bar(fight, dee)
 	assert_true(lines.has("His eyes stay on her."), "with Tina in the party")

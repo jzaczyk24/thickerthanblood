@@ -119,6 +119,11 @@ func take_turn() -> BattleAction:
 	var held: BattleAction = follow_through()
 	if held != null:
 		return _after(held)
+	# His call, between moves, never in the middle of a telegraph: a decisive
+	# advantage makes him weigh the gun; he can leave it holstered.
+	var gun: BattleAction = consider_draw()
+	if gun != null:
+		return gun
 	match phase:
 		0:
 			return _after(_turn_i())

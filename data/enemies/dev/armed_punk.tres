@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="CharacterData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_433gr"]
-[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_00xp6"]
-[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_i74hy"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_00xp6"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_i74hy"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_pepmq"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_np0t1"]
 
-[sub_resource type="Resource" id="Resource_pepmq"]
-script = ExtResource("1_433gr")
+[sub_resource type="Resource" id="Resource_bmpw8"]
+script = ExtResource("1_00xp6")
 max_health = 40
 max_stamina = 20
 attack = 6
@@ -15,9 +16,11 @@ technique = 10
 luck = 4
 
 [resource]
-script = ExtResource("2_00xp6")
+script = ExtResource("3_pepmq")
 id = &"armed_punk"
 display_name = "PLACEHOLDER armed punk"
-base_stats = SubResource("Resource_pepmq")
+base_stats = SubResource("Resource_bmpw8")
 carries_handgun = true
+aggression = 35
+morale = 40
 panic_behavior = &"flee"

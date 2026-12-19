@@ -44,7 +44,7 @@ cadence_bar = 13
 beats = Array[int]([0, 1, 2])
 beat_below_percent = Array[int]([67, 34])
 opening_lines = PackedStringArray()
-closing_lines = PackedStringArray("Volkov checks the blood on his hand, wipes it off and straightens his jacket.")
+closing_lines = PackedStringArray("Volkov checks the blood on his hand, wipes it off and straightens his tie.")
 spares_party = true
 stall_cycles = 2
 

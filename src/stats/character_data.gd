@@ -38,11 +38,21 @@ extends Resource
 @export var carries_handgun: bool = false
 ## The handgun is hidden until drawn: the player doesn't know who carries.
 @export var handgun_concealed: bool = true
-## What prompts a draw (docs/COMBAT_DESIGN.md, "Who draws first"):
-## &"losing" (street punk), &"hurt_or_outnumbered" (experienced thug),
-## &"protect" (enforcer), &"vulnerable" (professional hitman), &"decisive"
-## (Volkov), &"always", &"never".
+## What prompts them to consider a draw (docs/COMBAT_DESIGN.md, "Who draws
+## first"): &"losing" (street punk), &"hurt_or_outnumbered" (experienced
+## thug), &"protect" (enforcer), &"vulnerable" (professional hitman),
+## &"decisive" (Volkov). A prompt is never a draw by itself: the escalation
+## roll (Firearms.draw_odds) weighs fear, aggression and morale. &"always" and
+## &"never" are scripted (tests, the lab): no roll.
 @export var draw_trigger: StringName = &"losing"
+## Appetite for violence, 0-100: raises the odds of drawing when prompted.
+@export_range(0, 100) var aggression: int = 30
+## Steadiness, 0-100: a confident fighter keeps the gun holstered. Falls as
+## allies go down; Panic and Resolve move it (unless ignores_morale).
+@export_range(0, 100) var morale: int = 60
+## Fear they start with, 0-100, before getting hurt or outnumbered (Volkov's
+## last movement: "fear narrows his options").
+@export_range(0, 100) var base_fear: int = 0
 ## A shot seriously hurts instead of taking them out.
 @export var is_elite: bool = false
 ## Morale effects never apply (Volkov). A draw against them still spends

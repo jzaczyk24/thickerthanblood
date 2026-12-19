@@ -173,6 +173,13 @@ func take_turn(enemy: Combatant) -> BattleAction:
 		var held: BattleAction = _follow_through(enemy)
 		if held != null:
 			return held
+	var gun: BattleAction = battle.firearms.decide_to_draw(enemy)
+	if gun != null:
+		var data: CharacterData = enemy.state.data
+		reports[enemy] = {"turn": battle.turn_count, "tier": data.intelligence_tier, "archetype": data.archetype,
+				"chosen": "Draw handgun", "candidates": [], "patterns": PackedStringArray(),
+				"note": "Decided to draw."}
+		return gun
 	var choice: Dictionary = decide(enemy)
 	var skill: AbilityData = choice["ability"]
 	var target: Combatant = choice["target"]
@@ -609,6 +616,9 @@ func explain(enemy: Combatant, top: int = 4) -> PackedStringArray:
 	if enemy.is_out():
 		head += "  (out%s)" % ((": " + String(enemy.left_how)) if enemy.left_how != &"" else "")
 	lines.append(head)
+	var gun: String = battle.firearms.explain_draw(enemy)
+	if gun != "":
+		lines.append(gun)
 	if tier_of(enemy) < 2:
 		lines.append("  Tier I: weighted pick at the nearest threat.")
 		return lines

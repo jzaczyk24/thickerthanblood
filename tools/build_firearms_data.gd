@@ -135,12 +135,12 @@ func _holster(id_: String, title: String, family: EquipmentData.Family, text: St
 	_save(item, HOLSTER + id_ + ".tres")
 
 
-## Two PLACEHOLDER armed enemies for the lab: a street punk (draws when
-## losing, panics into flight) and an experienced thug (draws when hurt or
-## outnumbered).
+## Two PLACEHOLDER armed enemies for the lab: a street punk (considers a
+## draw when losing, panics into flight) and an experienced thug (when hurt
+## or outnumbered). Whether they draw is the escalation roll.
 func _enemies() -> void:
-	for row: Array in [["armed_punk", "PLACEHOLDER armed punk", 40, 6, 9, &"losing", &"flee", false],
-			["armed_thug", "PLACEHOLDER armed thug", 70, 8, 7, &"hurt_or_outnumbered", &"hesitate", true]]:
+	for row: Array in [["armed_punk", "PLACEHOLDER armed punk", 40, 6, 9, &"losing", &"flee", false, 35, 40],
+			["armed_thug", "PLACEHOLDER armed thug", 70, 8, 7, &"hurt_or_outnumbered", &"hesitate", true, 45, 55]]:
 		var data := CharacterData.new()
 		data.id = StringName(row[0])
 		data.display_name = row[1]
@@ -150,6 +150,8 @@ func _enemies() -> void:
 		data.draw_trigger = row[5]
 		data.panic_behavior = row[6]
 		data.is_elite = row[7]
+		data.aggression = row[8]
+		data.morale = row[9]
 		_save(data, ENEMIES + row[0] + ".tres")
 
 
