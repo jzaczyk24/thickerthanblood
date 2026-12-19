@@ -1,0 +1,17 @@
+# A guy looking for the bowling alley (docs/QUEENS_DEEP_CUTS.md, "Wrong Whitestone").
+# Ambient: no marker. The alley stays off the map.
+# The three quoted lines are verbatim. The doc doesn't say who answers him:
+# SERGIO is a stand-in for James to confirm.
+
+== start
+[if amb_wrong_whitestone_done] -> again
+GUY: PLACEHOLDER: he asks for Whitestone Lanes.
+SERGIO: Flushing.
+GUY: But it’s called Whitestone Lanes.
+SERGIO: I know what it’s fucking called.
+~ set amb_wrong_whitestone_done
+-> END
+
+== again
+GUY: PLACEHOLDER: still looking at his map.
+-> END

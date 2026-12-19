@@ -155,3 +155,15 @@ James asked for the complete melee weapon system from COMBAT_DESIGN.md. See ADR 
   and truck cargo, drops, theft and event rewards per ADR 0018. The stereo never sells.
 - Data from `tools/build_valuables_data.gd` (after build_progression_data).
 - Tests: tests/unit/test_valuables.gd.
+
+## Whitestone neighborhood pass (James, 2026-12-19)
+
+- 14th Avenue west (149th St to 150th St) and east (150th St to Clintonville St), walked onto from
+  either end of 14th Avenue on the 150th Street map; deli, barber, electronics shop and the 2002
+  Morales apartment. Three tracked side stories, ambient regulars, the 2002 street hockey callback,
+  the hall closet, the coat-hook jacket and the mechanic's lessons per docs/levels/WHITESTONE.md
+  and ADR 0019.
+- Data from `tools/build_whitestone_data.gd` (after build_valuables_data); scenes from
+  `tools/whitestone/make_14th_ave.py`, `tools/build_street_art.gd -- ...`, `tools/build_whitestone.gd`,
+  then `tools/build_150th_street.gd`.
+- Tests: tests/unit/test_whitestone.gd.

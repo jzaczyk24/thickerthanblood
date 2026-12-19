@@ -1,0 +1,26 @@
+# The counter at the 14th Avenue salumeria. Knows Sergio and Alex already
+# (STORY_BIBLE.md, Whitestone). Sells the blue paper cup of coffee.
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+
+== start
+[if not whitestone_deli_met] -> first
+COUNTER: PLACEHOLDER: greets the brothers by name, again.
+-> menu
+
+== first
+COUNTER: PLACEHOLDER: greets the brothers by name.
+~ set whitestone_deli_met
+-> menu
+
+== menu
+* PLACEHOLDER: buy something. -> buy
+* [if quest_lawn_chair_summit = 2] PLACEHOLDER: three coffees for the guys outside the garage. -> buy
+* PLACEHOLDER: never mind. -> goodbye
+
+== buy
+~ do open_shop
+-> END
+
+== goodbye
+COUNTER: PLACEHOLDER goodbye.
+-> END

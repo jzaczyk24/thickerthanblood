@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_co8t6"]
+
+[resource]
+script = ExtResource("1_co8t6")
+id = &"blue_paper_coffee"
+display_name = "Coffee (Blue Paper Cup)"
+description = "PLACEHOLDER description."
+restore_health = 10
+restore_stamina = 10
+price = 100
+is_drink = true

@@ -26,6 +26,8 @@ const STORY_FLAG: StringName = &"completed_sergio_personal_story"
 const SEEN_FLAG: StringName = &"memory_fathers_hands_seen"
 const SCENE: String = PROLOGUE_DIR + "fathers_hands_memory.tscn"
 ## Where his father stood waiting for the coffee in 1990 (morales_house.gd).
+## The 2002 Morales apartment on 14th Avenue (tools/build_whitestone.gd).
+const APARTMENT_LEVEL: String = "res://src/levels/whitestone/morales_apartment.tscn"
 const FATHER_SPOT: Vector2 = Vector2(432, 262)
 const CATCHES: Array[StringName] = [PalmDrill.RIGHT, PalmDrill.RIGHT, PalmDrill.LEFT]
 const MEMORY_PORTRAITS: Dictionary[String, String] = {
@@ -178,7 +180,8 @@ func _unlock_hands() -> void:
 func _leave() -> void:
 	if is_locked() or phase == "memory" or phase == "catches":
 		return
-	go_to(GameState.FIRST_LEVEL, &"", &"", 0.8)
+	# Back to the 2002 apartment's kitchen, where the walk-in started.
+	go_to(APARTMENT_LEVEL, &"from_memory", &"", 0.8)
 
 
 func _set_memory_visible(value: bool) -> void:

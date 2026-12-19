@@ -152,6 +152,11 @@ func _neighborhood() -> void:
 			"The lettering is peeling. Your last name is still on the tag in permanent marker.", 1500,
 			{"defense": 5, "speed": 5}, {"passives": [
 		_passive(&"immune", "JHS 194 Gym Shirt", "Resistance to intimidation.", 0, {"tags": [&"intimidation"]})]})
+	# The hall closet (QUEENS_DEEP_CUTS.md, Whitestone): prevents Bleeding at a
+	# severe speed cost. The -12 SPD is a first playtest value.
+	_piece(d, "plastic_couch_cover", "Plastic Couch Cover", K.TOP, PLACEHOLDER, 800,
+			{"speed": -12}, {"passives": [
+		_passive(&"immune", "Plastic Couch Cover", "Prevents Bleeding.", 0, {"tags": [&"bleed"]})]})
 	_piece(d, "forty_seconds_of_anti_skip", "Forty Seconds of Anti-Skip", K.ACCESSORY, PLACEHOLDER, 5000, {},
 			{"passives": [
 		_passive(&"no_interrupt", "Anti-Skip", "Prevent interruptions during preparation. Stun still works.", 1,

@@ -159,7 +159,8 @@ func test_every_dialogue_file_is_valid() -> void:
 		written.append_array(dialogue.get_flags_set())
 	assert_true(count > 0, "found dialogue files")
 	for flag: StringName in read:
-		assert_true(written.has(flag), "flag %s is read but never set" % flag)
+		# Some flags only code sets (quest stages, item checks): WorldEvents lists them.
+		assert_true(written.has(flag) or WorldEvents.is_code_flag(flag), "flag %s is read but never set" % flag)
 
 
 func test_pizzeria_counter_placeholder_plays_to_the_shop() -> void:

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_fvm1x"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="2_wb3np"]
+
+[resource]
+script = ExtResource("2_wb3np")
+id = &"barbers_story"
+title = "PLACEHOLDER title: the barber's story"
+neighborhood = "Whitestone"
+giver = "PLACEHOLDER barber on 14th Avenue"
+objectives = Array[String](["PLACEHOLDER objective: come back for the next part of the barber's story (2 of 3).", "PLACEHOLDER objective: come back for the end of the barber's story (3 of 3).", "PLACEHOLDER objective: hear how it ends."])
+progression_event = &"side_whitestone_barbers_story"
+set_flags = Array[StringName]([&"barber_shop_open"])

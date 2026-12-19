@@ -14,7 +14,7 @@ extends ListMenu
 
 signal used(item: ItemData)
 
-enum Mode { MAIN, SLOT, LOOK, VALUABLES }
+enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS }
 
 var mode: Mode = Mode.MAIN
 ## Whose equipment is showing (index into the party).
@@ -109,6 +109,8 @@ func _show_main() -> void:
 		var at := value as EquipmentData.Slot
 		options.append(_slot_line(m, at))
 		_rows.append(at)
+	options.append("Side stories (%d)..." % Quests.journal().size())
+	_rows.append("quests")
 	options.append("Relationships...")
 	_rows.append("relationships")
 	show_list("Items", options, _stats_text(m))
@@ -224,6 +226,24 @@ func show_valuables() -> void:
 	_update_footer()
 
 
+## The tracked side stories (ADR 0019): what each one wants next. Ambient
+## discoveries never show up here.
+func show_quests() -> void:
+	mode = Mode.QUESTS
+	_rows.clear()
+	var options := PackedStringArray()
+	for quest: QuestData in Quests.journal():
+		options.append("%s%s" % [quest.title, "   (done)" if Quests.is_done(quest.id) else ""])
+		_rows.append(quest)
+	if _rows.is_empty():
+		options.append("(nothing yet)")
+		_rows.append(null)
+	options.append("Back")
+	_rows.append("back")
+	show_list("Side stories", options, "")
+	_update_footer()
+
+
 func _back() -> void:
 	if mode == Mode.LOOK:
 		_show_slot()
@@ -266,6 +286,14 @@ func _update_footer() -> void:
 		Mode.LOOK:
 			var worn: EquipmentData = m.get_equipped(slot)
 			text = "Wearing: %s. Looks never change stats." % (worn.display_name if worn else "-")
+		Mode.QUESTS:
+			text = "Side stories you've taken on."
+			if row is QuestData:
+				var quest: QuestData = row
+				text = "%s · %s\n%s" % [quest.neighborhood, quest.giver, Quests.objective(quest.id)]
+				if quest.fund_label != "" and Quests.is_started(quest.id):
+					var cents: int = Quests.fund(quest.id)
+					text += "\n%s: $%d.%02d" % [quest.fund_label, cents / 100, cents % 100]
 		Mode.VALUABLES:
 			text = "Only good for flipping at a buyer."
 			if row is ValuableData:
@@ -290,6 +318,9 @@ func _on_pick(index: int) -> void:
 			_pick_look(index)
 		Mode.VALUABLES:
 			_pick_valuable(index)
+		Mode.QUESTS:
+			if _rows[index] is String:
+				_back()
 
 
 func _pick_valuable(index: int) -> void:
@@ -335,6 +366,9 @@ func _pick_main(index: int) -> void:
 	if row is String and row == "valuables":
 		show_valuables()
 		return
+	if row is String and row == "quests":
+		show_quests()
+		return
 	if row is int:
 		slot = row as EquipmentData.Slot
 		_show_slot()
@@ -351,7 +385,11 @@ func _pick_main(index: int) -> void:
 			set_message(why)
 		_reopen()
 		return
-	if item.keepsake:
+	if item.refuse_use_line != "":
+		set_message(item.refuse_use_line)
+		_reopen()
+		return
+	if item.keepsake or item.quest_item:
 		set_message(item.description if item.description != "" else "%s. Not for sale." % item.display_name)
 		_reopen()
 		return

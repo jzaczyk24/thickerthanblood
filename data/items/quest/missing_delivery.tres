@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_2hg2y"]
+
+[resource]
+script = ExtResource("1_2hg2y")
+id = &"missing_delivery"
+display_name = "Missing Delivery"
+description = "PLACEHOLDER description."
+usable_in_combat = false
+quest_item = true

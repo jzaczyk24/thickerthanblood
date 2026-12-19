@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_oh46d"]
+
+[resource]
+script = ExtResource("1_oh46d")
+id = &"the_good_towels"
+display_name = "The Good Towels"
+description = "PLACEHOLDER description."
+usable_in_combat = false
+refuse_use_line = "Those are for company."

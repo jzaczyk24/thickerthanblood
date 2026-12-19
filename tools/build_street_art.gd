@@ -3,6 +3,11 @@ extends SceneTree
 ## OpenStreetMap blockout, using the PR 25 art pack:
 ##
 ##   godot --headless --path . -s res://tools/build_street_art.gd
+##   godot --headless --path . -s res://tools/build_street_art.gd -- <blockout.json> <output.tscn>
+##
+## With arguments it paints another blockout in the same format (Whitestone's
+## 14th Avenue, tools/whitestone/make_14th_ave.py). Freddy's corner, the
+## bodega and the clothing shop exceptions only apply to 150th Street.
 ##
 ## Reads tools/data/150th_street_blockout.json and writes
 ## src/levels/whitestone_150th_st/street_art.tscn, which
@@ -90,8 +95,27 @@ var _size: Vector2i
 var _taken: Dictionary[Vector2i, bool] = {}
 
 
+var _data_path: String = DATA
+var _output_path: String = OUTPUT
+var _freddys_cells: Rect2i = FREDDYS_CELLS
+var _freddys_area: Rect2i = FREDDYS_CORNER_AREA
+var _side_awnings: Array[Array] = SIDE_AWNINGS
+var _door_mats: Array[Vector2i] = DOOR_MATS
+
+
 func _initialize() -> void:
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if args.size() >= 2:
+		_data_path = args[0]
+		_output_path = args[1]
+		_freddys_cells = Rect2i()
+		_freddys_area = Rect2i()
+		_side_awnings = []
+		_door_mats = []
+		for i: int in range(2, args.size()):
+			var xy: PackedStringArray = args[i].split(",")
+			_door_mats.append(Vector2i(int(xy[0]), int(xy[1])))
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(_data_path))
 	_size = Vector2i(int(data["size"][0]), int(data["size"][1]))
 	_ground = data["ground"]
 	for entry: Array in data["solids"]:
@@ -122,8 +146,8 @@ func _initialize() -> void:
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)
 	if err == OK:
-		err = ResourceSaver.save(packed, OUTPUT)
-	print("Saved %s: %s" % [OUTPUT, error_string(err)])
+		err = ResourceSaver.save(packed, _output_path)
+	print("Saved %s: %s" % [_output_path, error_string(err)])
 	root.free()
 	quit(0 if err == OK else 1)
 
@@ -154,7 +178,7 @@ func _paint_ground(paving: TileMapLayer, marks: TileMapLayer) -> void:
 			if c in "RLBTs":
 				atlas = _corner_or(atlas, x, y)
 			paving.set_cell(cell, SOURCE, atlas)
-			if cell in DOOR_MATS:
+			if cell in _door_mats:
 				marks.set_cell(cell, SOURCE, MAT)
 				continue
 			# The odd maple leaf on the sidewalk (swept this morning, mostly).
@@ -192,7 +216,7 @@ func _paint_structures(structures: TileMapLayer, facades: Node2D) -> void:
 	var awning: Texture2D = load(ART + "modules/striped_awning.png")
 
 	for cell: Vector2i in _solid:
-		if FREDDYS_CELLS.has_point(cell):
+		if _freddys_cells.has_point(cell):
 			continue
 		var kind: Vector2i = _solid[cell]
 		var atlas: Vector2i
@@ -212,7 +236,7 @@ func _paint_structures(structures: TileMapLayer, facades: Node2D) -> void:
 	# Windows on homes and offices; shop windows and awnings on shops.
 	var awning_runs: Dictionary[Vector2i, int] = {}
 	for cell: Vector2i in bottom:
-		if FREDDYS_CELLS.has_point(cell):
+		if _freddys_cells.has_point(cell):
 			continue
 		var row: int = _solid[cell].y
 		var shop: bool = PALETTES[row][1]
@@ -232,7 +256,7 @@ func _paint_structures(structures: TileMapLayer, facades: Node2D) -> void:
 			window.centered = false
 			window.position = Vector2(cell.x * TILE + (TILE - window.texture.get_width()) / 2.0, (cell.y + 1) * TILE - 4 - SASH_SIZE.y)
 			_own(facades.get_parent(), facades, window)
-	for spec: Array in SIDE_AWNINGS:
+	for spec: Array in _side_awnings:
 		var first: Vector2i = spec[1]
 		var length: int = spec[2]
 		var side: Vector2i = spec[3]
@@ -308,7 +332,7 @@ func _place_props(props: Node2D) -> void:
 	for y: int in _size.y:
 		for x: int in _size.x:
 			var cell := Vector2i(x, y)
-			if FREDDYS_CORNER_AREA.has_point(cell) or _taken.has(cell):
+			if _freddys_area.has_point(cell) or _taken.has(cell):
 				continue
 			var c: String = _code(x, y)
 			if c in "RLBTs" and _is_street_corner(x, y) and not lamps.any(func(other: Vector2i) -> bool: return (other - cell).length_squared() <= 16):

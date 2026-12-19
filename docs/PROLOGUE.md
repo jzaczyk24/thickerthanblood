@@ -81,6 +81,9 @@ camera on it, so the same numbers give the same shot on any curb:
 - stick kid on the curb at anchor + (-150, -4), goalie at anchor + (0, 126)
 - landmark in frame: the bakery door at anchor + (232, -76)
 
+The 2002 shot is on 14th Avenue east (docs/levels/WHITESTONE.md, `CarCallback`): the anchor is
+placed so James's bakery door lands at anchor + (232, -76).
+
 For 2002, put the anchor on the matching curb of the 2002 street and use
 `camera_center(anchor)`, `goal_play(anchor)` and the rest. Then, per the
 deep cuts: the brothers are in the car, Alex waits for a kid to get his

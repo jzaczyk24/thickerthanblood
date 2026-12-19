@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ProgressionEventData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_j55ts"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/grails/sunday_best.tres" id="2_uivvf"]
+[ext_resource type="Script" path="res://src/progression/progression_event_data.gd" id="3_kyj5r"]
+
+[resource]
+script = ExtResource("3_kyj5r")
+id = &"side_whitestone_barbers_story"
+display_name = "PLACEHOLDER side story (the barber's story)"
+bond_points = Dictionary[StringName, int]({
+&"sergio_alex": 20
+})
+reward_items = Array[ExtResource("1_j55ts")]([ExtResource("2_uivvf")])

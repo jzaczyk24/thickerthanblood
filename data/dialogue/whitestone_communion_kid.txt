@@ -1,0 +1,28 @@
+# A kid who needs a console (docs/QUEENS_DEEP_CUTS.md, "The communion money").
+# Tracked side quest data/quests/communion_money.tres. Alex refuses to get
+# involved; Sergio is already pricing used consoles.
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+
+== start
+[if quest_communion_money_done] -> after
+[if quest_communion_money = 3] -> report
+[if quest_communion_money] -> waiting
+KID: PLACEHOLDER: he needs a console, and his communion money is gone.
+ALEX: PLACEHOLDER: Alex refuses to get involved.
+SERGIO: PLACEHOLDER: Sergio is already pricing used consoles.
+~ set quest_communion_money = 1
+-> END
+
+== waiting
+KID: PLACEHOLDER: did you find out anything?
+-> END
+
+== report
+SERGIO: PLACEHOLDER: what a used console costs.
+KID: PLACEHOLDER: the kid's answer.
+~ do quest_done_communion_money
+-> END
+
+== after
+KID: PLACEHOLDER: the kid, afterwards.
+-> END

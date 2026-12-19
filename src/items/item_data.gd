@@ -25,6 +25,9 @@ extends Resource
 @export var keepsake: bool = false
 ## Needed by a story: never sold or thrown away while carried.
 @export var quest_item: bool = false
+## Shown instead of using it, which never happens (The Good Towels: "Those
+## are for company."). Empty: the item is used as normal.
+@export var refuse_use_line: String = ""
 
 
 ## True if using it on [param target] would do anything.
