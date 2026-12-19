@@ -127,11 +127,57 @@ Give him a pleasure, a petty grievance and a standing commitment to each son bef
 
 His most consequential mistake might be assuming the boys know what he meant when he called them both his sons. He never had to explain what that meant for the business. They do.
 
+#### What Ettore leaves behind
+
+Among Ettore’s personal effects are an ivory-handled .45 and an understated gold automatic with a scratched crystal. The watch still keeps perfect time.
+
+**His gun** is an expensive, beautifully crafted instrument of violence. It does exactly what any other handgun in Queens does. Picking it up counts toward completion. The player can leave it in the case for the rest of the game.
+
+**His watch** gives one of his sons the ability to protect the people he loves. When a friend is hurt, the son wearing it steps in front of the next blow. There’s only one watch. The player decides which brother wears it.
+
+The gun represents what Ettore did for a living.
+
+The watch represents who he was as a father.
+
+Let the player discover that distinction the first time one of the boys steps in. Nobody needs to say it out loud.
+
+[Combat rules for the watch](COMBAT_DESIGN.md#ettores-watch) · [The Gentleman’s .45](COMBAT_DESIGN.md#handgun-collection)
+
 ### The parents · Two lives before the restaurant
 
 Give each a separate relationship with the boy and a plan for the week after the hit. Let the brothers disagree over an ordinary memory. One remembers his mother as a terrible driver. The other remembers she was the only adult who’d drive them anywhere.
 
 Save one memory for late in the game that has nothing to do with how they died.
+
+#### His Father’s Hands
+
+**Whitestone, 1990.** Before Sergio goes looking for the hand truck, give the player a minute in the kitchen. His father is waiting for the coffee. He holds his palms up. Sergio knows the drill. Two quick taps with the left, one with the right. His father moves the last target just far enough that the kid goes sailing past him.
+
+Sergio wants another shot. His mother wants the two of them out of the way of the silverware drawer. Let the player try again. His father grins when the right lands. The coffee’s ready.
+
+**Whitestone, 2002.** After Sergio finishes his personal story and masters the neighborhood disciplines, let him go back to the apartment. The player can stand where his father stood. The kitchen felt bigger when he was sixteen.
+
+Give him an ordinary afternoon from years before the stereo. They’d been boxing in the living room. His father had backed into the armchair and sat down hard. Sergio was laughing so much he could barely breathe.
+
+> **Father**  You know what these are for?
+>
+> **Sergio**  Fighting.
+>
+> **Father**  Sometimes. What else?
+>
+> **Sergio**  I don’t know.
+>
+> **Father**  Helping somebody back up.
+
+Hold out a hand. Let the player take it. Halfway up, his father pulls Sergio down into the chair with him. Now they’re both laughing.
+
+Back in the kitchen, Sergio tries the combination from his father’s side. Two catches with the right palm. The left moves a couple of inches out of reach. He smiles.
+
+**His Father’s Hands** appears when the player next inspects Sergio’s empty weapon slot. *He taught you more than you realized.*
+
+At Gantry he can carry his mother’s rosary, wear Ettore’s watch and fight with the hands his father taught him to use. All three of his parents are with him. Leave his holster empty if the player chose to. No equipment check, special ending or line explaining the combination. Alex can still be the son who wears the watch.
+
+[Combat rules for His Father’s Hands](COMBAT_DESIGN.md#sergio--his-fathers-hands)
 
 ### Viktor Andreyevich Volkov · Виктор Андреевич Волков
 
@@ -323,6 +369,12 @@ This gives the player a concrete job early on. Find out what it would take to mo
 
 ## Queens on foot
 
+[Queens deep cuts](QUEENS_DEEP_CUTS.md) holds the neighborhood scenes, shop stock, inspection lines and repeat visits. Treat 2002 as the present. Let people use the things they own. Let the player recognize what changed.
+
+**Street hockey.** In 1990 Sergio and Alex haul the goal aside for a passing car. In 2002 frame the same curb from the same spot. The boys are in the car. Let “GAME ON!” follow them down the block.
+
+**The stereo and the shop.** Dee can get a price for practically any [electronics the party finds](QUEENS_DEEP_CUTS.md#electronics). What he learns in Malba is why Sergio kept the one thing Dee would have replaced for him.
+
 **Established map.** Seven playable areas. Keep the order of the streets and the turns people use to give directions. Shorten the walk between them where it helps. The brothers start out in northeastern Queens with a whole neighborhood looking out for them. At the western edge of the borough, they have to decide what all of it was worth.
 
 | Area | West to east | North to south | Target walk across |
@@ -352,6 +404,8 @@ Classic boom bap. Clean sidewalks, detached houses, Italian storefronts and autu
 ### Flushing · Opportunity
 
 **One word. Kamurocho.**
+
+Put Modell’s on Roosevelt just off Main. Let a chubby redheaded kid rap for a few friends on a corner. Leave him unnamed. Give the brothers [four lines about Gloria’s, Lucia’s and Joe’s Shanghai](QUEENS_DEEP_CUTS.md#flushing) on their way to lunch.
 
 Flushing is the place you can spend an entire evening getting across. The direct walk takes three minutes. By the third visit you can give somebody directions from the train to the restaurant, and you’re still wondering what’s upstairs over the travel agency.
 
@@ -386,6 +440,8 @@ The social center of the game. Jazz rap in the vein of A Tribe Called Quest. Ale
 ### Jamaica · Survival
 
 Compress the approach from the Van Wyck most aggressively. Save the space for the central shopping streets, buses pulling in, vendors working the curb and crowds spilling around them. Give the drums the blunt force of Dizzee Rascal’s “Fix Up, Look Sharp,” with room to experiment with drill rhythms in the score.
+
+[Fell Off a Truck](QUEENS_DEEP_CUTS.md#fell-off-a-truck) gives Dee a reason to look into the backs of parked trucks and Alex a reason to ask whose truck it is. Keep the truck Dee brings back to move his neighbors separate.
 
 **Scene pitch.** A vendor asks the brothers to watch his table for five minutes. His regulars know the prices. Alex doesn’t. By the time the guy gets back, one of the customers is running the table.
 
