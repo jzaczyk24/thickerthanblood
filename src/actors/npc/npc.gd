@@ -123,6 +123,12 @@ func _on_dialogue_closed() -> void:
 	if _shop_requested and shop != null and shop_menu != null:
 		shop_menu.open(shop)
 	_shop_requested = false
+	# ~ do challenge_<id>: the bout starts once the talking is done.
+	if Challenges.requested != &"" and is_inside_tree():
+		var scene: Node = get_tree().current_scene
+		var player: Node2D = scene.get_node_or_null(^"%Player") as Node2D if scene != null else null
+		if Challenges.begin_requested(get_tree(), player):
+			_notes = PackedStringArray()
 	last_notes = _notes
 	_notes = PackedStringArray()
 	if not last_notes.is_empty():

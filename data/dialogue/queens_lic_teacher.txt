@@ -1,0 +1,35 @@
+# PLACEHOLDER LIC teacher (unnamed in the docs) teaches PLACEHOLDER discipline (COMBAT_DESIGN.md, "Teachers"): one lesson a
+# visit, data/progression/training/lic.tres. The tree's last step is the
+# lic mastery bout (data/challenges/lic_mastery.tres, ADR 0020).
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+
+== start
+~ do check_training_lic
+[if mastered_lic] -> trained
+[if lessons_done_lic] -> mastery
+[if lesson_today_lic] -> tomorrow
+TEACHER: PLACEHOLDER: offers a lesson (PLACEHOLDER discipline).
+* PLACEHOLDER: take the lesson. -> lesson
+* PLACEHOLDER: not now. -> END
+
+== lesson
+TEACHER: PLACEHOLDER: the lesson.
+~ do lesson_lic
+-> END
+
+== tomorrow
+TEACHER: PLACEHOLDER: that's enough for today.
+-> END
+
+== mastery
+TEACHER: PLACEHOLDER: one last lesson, and it's a fight. (PLACEHOLDER rule.)
+* PLACEHOLDER: step in. -> mastery_go
+* PLACEHOLDER: not yet. -> END
+
+== mastery_go
+~ do challenge_lic_mastery
+-> END
+
+== trained
+TEACHER: PLACEHOLDER: nothing left to teach you.
+-> END

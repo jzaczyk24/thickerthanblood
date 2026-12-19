@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ChallengeData" format=3]
+
+[ext_resource type="Resource" path="res://data/encounters/challenges/jamaica_mastery.tres" id="1_6y5t0"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_jkr4d"]
+[ext_resource type="Script" path="res://src/challenges/challenge_data.gd" id="3_cb3dk"]
+
+[resource]
+script = ExtResource("3_cb3dk")
+id = &"jamaica_mastery"
+title = "Jamaica mastery"
+kind = &"mastery"
+neighborhood = "Jamaica"
+host = "PLACEHOLDER Jamaica teacher"
+encounter = ExtResource("1_6y5t0")
+rule_text = "PLACEHOLDER rule."
+requires_lessons = Array[StringName]([&"jamaica"])
+training = Array[StringName]([&"jamaica"])
+win_lines = PackedStringArray()

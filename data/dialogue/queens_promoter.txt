@@ -1,0 +1,51 @@
+# The underground wrestling promoter (COMBAT_DESIGN.md, "Fold the World"):
+# three bouts, then the champion. Each rung opens the next; everything can
+# be rematched once won. Fold the World comes with the first title win.
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+
+== start
+[if challenge_wrestling_championship_done] -> rematches
+[if challenge_wrestling_bout_3_done] -> title
+[if challenge_wrestling_bout_2_done] -> bout_3
+[if challenge_wrestling_bout_1_done] -> bout_2
+PROMOTER: PLACEHOLDER: pitches the first bout on the card.
+* PLACEHOLDER: step in. -> go_1
+* PLACEHOLDER: not tonight. -> END
+
+== bout_2
+PROMOTER: PLACEHOLDER: pitches the second bout.
+* PLACEHOLDER: step in. -> go_2
+* PLACEHOLDER: not tonight. -> END
+
+== bout_3
+PROMOTER: PLACEHOLDER: pitches the contender.
+* PLACEHOLDER: step in. -> go_3
+* PLACEHOLDER: not tonight. -> END
+
+== title
+PROMOTER: PLACEHOLDER: pitches the title match.
+* PLACEHOLDER: step in. -> go_title
+* PLACEHOLDER: not tonight. -> END
+
+== rematches
+PROMOTER: PLACEHOLDER: offers a rematch.
+* PLACEHOLDER: the title. -> go_title
+* PLACEHOLDER: the contender. -> go_3
+* PLACEHOLDER: the opener. -> go_1
+* PLACEHOLDER: not tonight. -> END
+
+== go_1
+~ do challenge_wrestling_bout_1
+-> END
+
+== go_2
+~ do challenge_wrestling_bout_2
+-> END
+
+== go_3
+~ do challenge_wrestling_bout_3
+-> END
+
+== go_title
+~ do challenge_wrestling_championship
+-> END

@@ -65,6 +65,9 @@ extends Resource
 ## &"loyal" (enraged when an ally falls), &"professional" (covers a retreat),
 ## &"never_surrenders", &"cautious" (guards more).
 @export var traits: Array[StringName] = []
+## Points the fighter always has, like a stance that never ends: &"counter",
+## &"evasion", &"crit" (the retired boxer's counters and footwork).
+@export var innate_points: Dictionary[StringName, int] = {}
 
 @export_group("Look")
 ## Small portrait for the turn order and party panel (64x64 set). Enemies

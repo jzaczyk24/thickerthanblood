@@ -235,7 +235,8 @@ func test_quest_log_tracks_quests_not_jokes() -> void:
 	assert_true(Quests.objective(&"lawn_chair_summit") != "")
 	var ids: Array[StringName] = []
 	for quest: QuestData in Quests.get_all():
-		ids.append(quest.id)
+		if quest.neighborhood == "Whitestone" and quest.id != &"sergio_personal_story":
+			ids.append(quest.id)
 	assert_eq(ids, [&"barbers_story", &"communion_money", &"lawn_chair_summit"] as Array[StringName])
 	for flag: StringName in GameState.get_flags():
 		assert_true(not String(flag).begins_with("achievement"), "no achievement for %s" % flag)
@@ -262,15 +263,21 @@ func test_package_appears_on_the_porch() -> void:
 	assert_true(package.visible)
 
 
-func test_mechanic_teaches_one_lesson_a_visit() -> void:
+func test_mechanic_teaches_one_lesson_a_visit_then_the_mastery_bout() -> void:
+	# Talking lessons stop one short: the last step is his mastery bout
+	# (ADR 0020), and he lends something improvised for it.
 	for visit: int in 3:
-		GameState.clear_flag(&"mechanic_lesson_this_visit")
+		GameState.clear_flag(WorldEvents.lesson_today_flag(&"whitestone"))
 		_talk("whitestone_mechanic.txt", &"start", [0])
 		_talk("whitestone_mechanic.txt", &"start", [0])
-	assert_eq(GameState.progression.training_steps(&"whitestone"), 3)
-	assert_true(GameState.progression.is_trained(&"whitestone"))
-	var lines: PackedStringArray = _talk("whitestone_mechanic.txt")
-	assert_true(lines[0].contains("nothing left"))
+	assert_eq(GameState.progression.training_steps(&"whitestone"), 2)
+	assert_true(not GameState.progression.is_trained(&"whitestone"))
+	var notes := PackedStringArray()
+	var lines: PackedStringArray = _talk("whitestone_mechanic.txt", &"start", [0], notes)
+	assert_true(lines[0].contains("it's a fight"))
+	assert_true(GameState.party.owns(load(WorldEvents.MECHANIC_BENCH_TOOL) as EquipmentData))
+	assert_eq(Challenges.requested, &"", "no bout until the improvised weapon is in hand")
+	assert_true(notes[notes.size() - 1].contains("Improvised"), "says why: %s" % notes)
 
 
 func test_jacket_hangs_on_the_coat_hook_once() -> void:

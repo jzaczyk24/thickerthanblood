@@ -1,0 +1,270 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/levels/queens/jamaica_storefront.gd" id="1_xc883"]
+[ext_resource type="TileSet" path="res://assets/placeholder/tiles/street_tiles.tres" id="2_g20s8"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="3_l40gn"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="4_bvc1c"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="5_5cj03"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="6_uo4ap"]
+[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="7_btfci"]
+[ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_aflf2"]
+[ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="9_lxmuk"]
+[ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="10_u0kte"]
+[ext_resource type="Script" path="res://src/world/neighborhood/box_haul.gd" id="11_vq7g8"]
+[ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="12_jbiiv"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="13_6xxma"]
+[ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="14_wi53n"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="15_1iqe6"]
+[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="16_33au4"]
+[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="17_7370j"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l5wqk"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_31vb0"]
+distance = -384.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_706sq"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wmf00"]
+normal = Vector2(-1, 0)
+distance = -512.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xj0yf"]
+size = Vector2(64, 12)
+
+[node name="JamaicaStorefront" type="Node2D" unique_id=828719127]
+script = ExtResource("1_xc883")
+music_cue = &"sutphin"
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=327503027]
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAgAAAABAAAAAAAAAAgAAAACAAAAAAAAAAgAAAADAAAAAAAAAAgAAAAEAAAAAAAAAAgAAAAFAAAAAAAAAAgAAAAGAAAAAAAAAAgAAAAHAAAAAAAAAAgAAAAIAAAAAAAAAAgAAAAJAAAAAAAAAAgAAAAKAAAAAAAAAAgAAAALAAAAAAAAAAgAAAAMAAAAAAAAAAgAAAANAAAAAAAAAAgAAAAOAAAAAAAAAAgAAAAPAAAAAAAAAAgAAAAAAAEAAAAAAAgAAAABAAEAAAAAAAgAAAACAAEAAAAAAAgAAAADAAEAAAAAAAgAAAAEAAEAAAAAAAgAAAAFAAEAAAAAAAgAAAAGAAEAAAAAAAgAAAAHAAEAAAAAAAgAAAAIAAEAAAAAAAgAAAAJAAEAAAAAAAgAAAAKAAEAAAAAAAgAAAALAAEAAAAAAAgAAAAMAAEAAAAAAAgAAAANAAEAAAAAAAgAAAAOAAEAAAAAAAgAAAAPAAEAAAAAAAgAAAAAAAIAAAAAAAgAAAABAAIAAAAAAAgAAAACAAIAAAAAAAgAAAADAAIAAAAAAAgAAAAEAAIAAAAAAAgAAAAFAAIAAAAAAAgAAAAGAAIAAAAAAAgAAAAHAAIAAAAAAAgAAAAIAAIAAAAAAAgAAAAJAAIAAAAAAAgAAAAKAAIAAAAAAAgAAAALAAIAAAAAAAgAAAAMAAIAAAAAAAgAAAANAAIAAAAAAAgAAAAOAAIAAAAAAAgAAAAPAAIAAAAAAAgAAAAAAAMAAAAAAAgAAAABAAMAAAAAAAgAAAACAAMAAAAAAAgAAAADAAMAAAAAAAgAAAAEAAMAAAAAAAgAAAAFAAMAAAAAAAgAAAAGAAMAAAAAAAgAAAAHAAMAAAAAAAgAAAAIAAMAAAAAAAgAAAAJAAMAAAAAAAgAAAAKAAMAAAAAAAgAAAALAAMAAAAAAAgAAAAMAAMAAAAAAAgAAAANAAMAAAAAAAgAAAAOAAMAAAAAAAgAAAAPAAMAAAAAAAgAAAAAAAQAAAAAAAgAAAABAAQAAAAAAAgAAAACAAQAAAAAAAgAAAADAAQAAAAAAAgAAAAEAAQAAAAAAAgAAAAFAAQAAAAAAAgAAAAGAAQAAAAAAAgAAAAHAAQAAAAAAAgAAAAIAAQAAAAAAAgAAAAJAAQAAAAAAAgAAAAKAAQAAAAAAAgAAAALAAQAAAAAAAgAAAAMAAQAAAAAAAgAAAANAAQAAAAAAAgAAAAOAAQAAAAAAAgAAAAPAAQAAAAAAAgAAAAAAAUAAAAAAAgAAAABAAUAAAAAAAgAAAACAAUAAAAAAAgAAAADAAUAAAAAAAgAAAAEAAUAAAAAAAgAAAAFAAUAAAAAAAgAAAAGAAUAAAAAAAgAAAAHAAUAAAAAAAgAAAAIAAUAAAAAAAgAAAAJAAUAAAAAAAgAAAAKAAUAAAAAAAgAAAALAAUAAAAAAAgAAAAMAAUAAAAAAAgAAAANAAUAAAAAAAgAAAAOAAUAAAAAAAgAAAAPAAUAAAAAAAgAAAAAAAYAAAAAAAgAAAABAAYAAAAAAAgAAAACAAYAAAAAAAgAAAADAAYAAAAAAAgAAAAEAAYAAAAAAAgAAAAFAAYAAAAAAAgAAAAGAAYAAAAAAAgAAAAHAAYAAAAAAAgAAAAIAAYAAAAAAAgAAAAJAAYAAAAAAAgAAAAKAAYAAAAAAAgAAAALAAYAAAAAAAgAAAAMAAYAAAAAAAgAAAANAAYAAAAAAAgAAAAOAAYAAAAAAAgAAAAPAAYAAAAAAAgAAAAAAAcAAAAAAAgAAAABAAcAAAAAAAgAAAACAAcAAAAAAAgAAAADAAcAAAAAAAgAAAAEAAcAAAAAAAgAAAAFAAcAAAAAAAgAAAAGAAcAAAAAAAgAAAAHAAcAAAAAAAgAAAAIAAcAAAAAAAgAAAAJAAcAAAAAAAgAAAAKAAcAAAAAAAgAAAALAAcAAAAAAAgAAAAMAAcAAAAAAAgAAAANAAcAAAAAAAgAAAAOAAcAAAAAAAgAAAAPAAcAAAAAAAgAAAAAAAgAAAAAAAgAAAABAAgAAAAAAAgAAAACAAgAAAAAAAgAAAADAAgAAAAAAAgAAAAEAAgAAAAAAAgAAAAFAAgAAAAAAAgAAAAGAAgAAAAAAAgAAAAHAAgAAAAAAAgAAAAIAAgAAAAAAAgAAAAJAAgAAAAAAAgAAAAKAAgAAAAAAAgAAAALAAgAAAAAAAgAAAAMAAgAAAAAAAgAAAANAAgAAAAAAAgAAAAOAAgAAAAAAAgAAAAPAAgAAAAAAAgAAAAAAAkAAAAAAAgAAAABAAkAAAAAAAgAAAACAAkAAAAAAAgAAAADAAkAAAAAAAgAAAAEAAkAAAAAAAgAAAAFAAkAAAAAAAgAAAAGAAkAAAAAAAgAAAAHAAkAAAAAAAgAAAAIAAkAAAAAAAgAAAAJAAkAAAAAAAgAAAAKAAkAAAAAAAgAAAALAAkAAAAAAAgAAAAMAAkAAAAAAAgAAAANAAkAAAAAAAgAAAAOAAkAAAAAAAgAAAAPAAkAAAAAAAgAAAAAAAoAAAAAAAgAAAABAAoAAAAAAAgAAAACAAoAAAAAAAgAAAADAAoAAAAAAAgAAAAEAAoAAAAAAAgAAAAFAAoAAAAAAAgAAAAGAAoAAAAAAAgAAAAHAAoAAAAAAAgAAAAIAAoAAAAAAAgAAAAJAAoAAAAAAAgAAAAKAAoAAAAAAAgAAAALAAoAAAAAAAgAAAAMAAoAAAAAAAgAAAANAAoAAAAAAAgAAAAOAAoAAAAAAAgAAAAPAAoAAAAAAAgAAAAAAAsAAAAAAAgAAAABAAsAAAAAAAgAAAACAAsAAAAAAAgAAAADAAsAAAAAAAgAAAAEAAsAAAAAAAgAAAAFAAsAAAAAAAgAAAAGAAsAAAAAAAgAAAAHAAsAAAAAAAgAAAAIAAsAAAAAAAgAAAAJAAsAAAAAAAgAAAAKAAsAAAAAAAgAAAALAAsAAAAAAAgAAAAMAAsAAAAAAAgAAAANAAsAAAAAAAgAAAAOAAsAAAAAAAgAAAAPAAsAAAAAAAgAAAA=")
+tile_set = ExtResource("2_g20s8")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1585357189]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=514945421]
+shape = SubResource("WorldBoundaryShape2D_l5wqk")
+
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=288044475]
+shape = SubResource("WorldBoundaryShape2D_31vb0")
+
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=186337213]
+shape = SubResource("WorldBoundaryShape2D_706sq")
+
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=340371928]
+shape = SubResource("WorldBoundaryShape2D_wmf00")
+
+[node name="World" type="Node2D" parent="." unique_id=224876131]
+y_sort_enabled = true
+
+[node name="Buildings" type="TileMapLayer" parent="World" unique_id=900127621]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAMAAAAAAABAAYAAAANAAAAAAABAAYAAAAOAAAAAAABAAYAAAAPAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAMAAEAAAABAAYAAAANAAEAAAABAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAMAAIAAAABAAYAAAANAAIAAAABAAYAAAAOAAIAAAACAAYAAAAPAAIAAAABAAYAAAAAAAMAAAAAAAYAAAAPAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAAPAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAAPAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAAPAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAAPAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAAPAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAAPAAkAAAAAAAYAAAAAAAoAAAAAAAYAAAAPAAoAAAAAAAYAAAAAAAsAAAAAAAYAAAABAAsAAAAAAAYAAAACAAsAAAAAAAYAAAADAAsAAAAAAAYAAAAEAAsAAAAAAAYAAAAFAAsAAAAAAAYAAAAGAAsAAAAAAAYAAAAJAAsAAAAAAAYAAAAKAAsAAAAAAAYAAAALAAsAAAAAAAYAAAAMAAsAAAAAAAYAAAANAAsAAAAAAAYAAAAOAAsAAAAAAAYAAAAPAAsAAAAAAAYAAAA=")
+tile_set = ExtResource("2_g20s8")
+
+[node name="ExitDoor" type="Area2D" parent="World" unique_id=1990946971]
+position = Vector2(256, 378)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("3_l40gn")
+target_level = "res://src/levels/whitestone/14th_ave_west.tscn"
+target_spawn = &"car_west"
+
+[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=1710418923]
+shape = SubResource("RectangleShape2D_xj0yf")
+
+[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=278724546]
+position = Vector2(256, 352)
+script = ExtResource("4_bvc1c")
+id = &"entrance"
+facing = Vector2(0, -1)
+
+[node name="Player" parent="World" unique_id=420160291 instance=ExtResource("5_5cj03")]
+unique_name_in_owner = true
+position = Vector2(256, 352)
+
+[node name="Alex" parent="World" unique_id=37809553 node_paths=PackedStringArray("leader") instance=ExtResource("6_uo4ap")]
+position = Vector2(256, 312)
+leader = NodePath("../Player")
+
+[node name="EmptyShelves" parent="World" unique_id=386975684 instance=ExtResource("7_btfci")]
+position = Vector2(128, 120)
+size = Vector2(160, 20)
+footprint_height = 30.0
+color = Color(0.45, 0.45, 0.5, 1)
+
+[node name="Dee" parent="World" unique_id=1965584527 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_aflf2")]
+position = Vector2(192, 160)
+dialogue_path = "res://data/dialogue/queens_dee_storefront.txt"
+dialogue_box = NodePath("../../DialogueBox")
+start_facing = 0
+
+[node name="DebugName" type="Label" parent="World/Dee" unique_id=1514094401 groups=["debug_only"]]
+z_index = 50
+offset_left = -60.0
+offset_top = -64.0
+offset_right = 214.0
+offset_bottom = -41.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "PLACEHOLDER Dee (stand-in figure)"
+horizontal_alignment = 1
+
+[node name="QuestMarker" type="Node2D" parent="World/Dee" unique_id=2019833154]
+script = ExtResource("9_lxmuk")
+quest_id = &"paid_in_full"
+stages = Array[int]([0, 5])
+
+[node name="NextTenant" parent="World" unique_id=971688679 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_aflf2")]
+position = Vector2(256, 160)
+dialogue_box = NodePath("../../DialogueBox")
+start_facing = 0
+
+[node name="DebugName" type="Label" parent="World/NextTenant" unique_id=933211994 groups=["debug_only"]]
+z_index = 50
+offset_left = -60.0
+offset_top = -64.0
+offset_right = 147.0
+offset_bottom = -41.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "PLACEHOLDER next tenant"
+horizontal_alignment = 1
+
+[node name="FlagGate" type="Node" parent="World/NextTenant" unique_id=1105694468]
+script = ExtResource("10_u0kte")
+show_if = &"quest_paid_in_full"
+show_if_value = "5"
+
+[node name="Teacher" parent="World" unique_id=1226486579 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_aflf2")]
+position = Vector2(416, 128)
+dialogue_path = "res://data/dialogue/queens_jamaica_teacher.txt"
+dialogue_box = NodePath("../../DialogueBox")
+start_facing = 0
+
+[node name="DebugName" type="Label" parent="World/Teacher" unique_id=1980943534 groups=["debug_only"]]
+z_index = 50
+offset_left = -60.0
+offset_top = -64.0
+offset_right = 181.0
+offset_bottom = -41.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "PLACEHOLDER Jamaica teacher"
+horizontal_alignment = 1
+
+[node name="BoxHaul" type="Node2D" parent="World" unique_id=398652408]
+y_sort_enabled = true
+script = ExtResource("11_vq7g8")
+
+[node name="Box1" parent="World/BoxHaul" unique_id=917773226 instance=ExtResource("7_btfci")]
+unique_name_in_owner = true
+position = Vector2(76, 276)
+script = ExtResource("12_jbiiv")
+label_text = "box"
+solid = true
+interactive = true
+reach = Vector2(40, 40)
+art = null
+art_rect = Rect2(0, 0, 0, 0)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(24, 20)
+footprint_height = 20.0
+color = Color(0.62, 0.48, 0.3, 1)
+
+[node name="Box2" parent="World/BoxHaul" unique_id=1885872550 instance=ExtResource("7_btfci")]
+unique_name_in_owner = true
+position = Vector2(124, 276)
+script = ExtResource("12_jbiiv")
+label_text = "box"
+solid = true
+interactive = true
+reach = Vector2(40, 40)
+art = null
+art_rect = Rect2(0, 0, 0, 0)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(24, 20)
+footprint_height = 20.0
+color = Color(0.62, 0.48, 0.3, 1)
+
+[node name="Box3" parent="World/BoxHaul" unique_id=1386933102 instance=ExtResource("7_btfci")]
+unique_name_in_owner = true
+position = Vector2(172, 276)
+script = ExtResource("12_jbiiv")
+label_text = "box"
+solid = true
+interactive = true
+reach = Vector2(40, 40)
+art = null
+art_rect = Rect2(0, 0, 0, 0)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(24, 20)
+footprint_height = 20.0
+color = Color(0.62, 0.48, 0.3, 1)
+
+[node name="Box4" parent="World/BoxHaul" unique_id=1182811286 instance=ExtResource("7_btfci")]
+unique_name_in_owner = true
+position = Vector2(220, 276)
+script = ExtResource("12_jbiiv")
+label_text = "box"
+solid = true
+interactive = true
+reach = Vector2(40, 40)
+art = null
+art_rect = Rect2(0, 0, 0, 0)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(24, 20)
+footprint_height = 20.0
+color = Color(0.62, 0.48, 0.3, 1)
+
+[node name="Truck" parent="World/BoxHaul" unique_id=1262702079 instance=ExtResource("7_btfci")]
+unique_name_in_owner = true
+position = Vector2(400, 296)
+script = ExtResource("12_jbiiv")
+label_text = "Dee's truck"
+solid = true
+interactive = true
+reach = Vector2(40, 40)
+art = null
+art_rect = Rect2(0, 0, 0, 0)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(96, 40)
+footprint_height = 40.0
+color = Color(0.85, 0.85, 0.85, 1)
+
+[node name="GameCamera" parent="." unique_id=1278919313 node_paths=PackedStringArray("target") instance=ExtResource("13_6xxma")]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+limit_right = 512
+limit_bottom = 384
+target = NodePath("../World/Player")
+
+[node name="DebugOverlay" parent="." unique_id=795343031 node_paths=PackedStringArray("player") instance=ExtResource("14_wi53n")]
+player = NodePath("../World/Player")
+
+[node name="DialogueBox" parent="." unique_id=2070686829 node_paths=PackedStringArray("player") instance=ExtResource("15_1iqe6")]
+unique_name_in_owner = true
+player = NodePath("../World/Player")
+
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=1965904451 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+layer = 60
+visible = false
+script = ExtResource("16_33au4")
+player = NodePath("../World/Player")
+
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=839369426 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+layer = 60
+visible = false
+script = ExtResource("17_7370j")
+player = NodePath("../World/Player")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_2wd2p"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/personal/the_walking_stick.tres" id="2_0dk5k"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="3_lh8ni"]
+
+[resource]
+script = ExtResource("3_lh8ni")
+id = &"the_walking_stick"
+title = "The Walking Stick"
+neighborhood = "Long Island City"
+giver = "PLACEHOLDER older tenant"
+objectives = Array[String](["PLACEHOLDER objective: help the tenant mark the missing businesses on the relocation plan.", "PLACEHOLDER objective: finish every tenant move (3).", "PLACEHOLDER objective: go back for the last set of keys."])
+reward_items = Array[ExtResource("1_2wd2p")]([ExtResource("2_0dk5k")])

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ChallengeData" format=3]
+
+[ext_resource type="Resource" path="res://data/encounters/challenges/flushing_mastery.tres" id="1_bvyfc"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_73vfh"]
+[ext_resource type="Script" path="res://src/challenges/challenge_data.gd" id="3_e3lmg"]
+
+[resource]
+script = ExtResource("3_e3lmg")
+id = &"flushing_mastery"
+title = "Flushing mastery"
+kind = &"mastery"
+neighborhood = "Flushing"
+host = "PLACEHOLDER Flushing bouncer"
+encounter = ExtResource("1_bvyfc")
+rule_text = "Clear the crowd: four at once."
+requires_lessons = Array[StringName]([&"flushing"])
+training = Array[StringName]([&"flushing"])
+win_lines = PackedStringArray()

@@ -1,0 +1,20 @@
+# Night Shift (COMBAT_DESIGN.md, "Tina · Night Shift"): "Finish Tina's
+# personal story. On the way out, her partner hands her the light." Tina's
+# personal story isn't written yet, so this is one PLACEHOLDER step.
+
+== start
+[if quest_tina_personal_story_done] -> after
+PARTNER: PLACEHOLDER: Tina's personal story.
+* PLACEHOLDER: see it through. -> story
+* PLACEHOLDER: not now. -> END
+
+== story
+~ set quest_tina_personal_story = 1
+PLACEHOLDER narration. Tina's personal story.
+PLACEHOLDER narration. On the way out, her partner hands her the light.
+~ do quest_done_tina_personal_story
+-> END
+
+== after
+PARTNER: PLACEHOLDER.
+-> END

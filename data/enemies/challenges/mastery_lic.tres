@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_3bedm"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_sq3bg"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_x55ry"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_c8ur2"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="5_ra0xd"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_guard_break.tres" id="6_gdh0o"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_haymaker.tres" id="7_b3871"]
+
+[sub_resource type="Resource" id="Resource_ck1hu"]
+script = ExtResource("1_3bedm")
+max_health = 110
+max_stamina = 35
+attack = 13
+defense = 9
+speed = 9
+technique = 8
+luck = 6
+
+[resource]
+script = ExtResource("3_x55ry")
+id = &"mastery_lic"
+display_name = "PLACEHOLDER LIC sparring opponent"
+base_stats = SubResource("Resource_ck1hu")
+special = ExtResource("5_ra0xd")
+skills = Array[ExtResource("4_c8ur2")]([ExtResource("5_ra0xd"), ExtResource("6_gdh0o"), ExtResource("7_b3871")])
+intelligence_tier = 3
+archetype = &"enforcer"

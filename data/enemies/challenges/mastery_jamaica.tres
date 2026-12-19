@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_xb20x"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_jpm68"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_4enwi"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_kexqh"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="5_bnw8o"]
+[ext_resource type="Resource" path="res://data/abilities/dev/flurry.tres" id="6_1xaoq"]
+
+[sub_resource type="Resource" id="Resource_shwym"]
+script = ExtResource("1_xb20x")
+max_health = 95
+max_stamina = 35
+attack = 12
+defense = 7
+speed = 12
+technique = 10
+luck = 8
+
+[resource]
+script = ExtResource("3_4enwi")
+id = &"mastery_jamaica"
+display_name = "PLACEHOLDER Jamaica sparring opponent"
+base_stats = SubResource("Resource_shwym")
+special = ExtResource("5_bnw8o")
+skills = Array[ExtResource("4_kexqh")]([ExtResource("5_bnw8o"), ExtResource("6_1xaoq")])
+intelligence_tier = 3
+archetype = &"hustler"

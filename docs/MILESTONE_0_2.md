@@ -167,3 +167,14 @@ James asked for the complete melee weapon system from COMBAT_DESIGN.md. See ADR 
   `tools/whitestone/make_14th_ave.py`, `tools/build_street_art.gd -- ...`, `tools/build_whitestone.gd`,
   then `tools/build_150th_street.gd`.
 - Tests: tests/unit/test_whitestone.gd.
+
+## Optional challenges and personal weapon stories (James, 2026-12-19)
+
+- The retired boxer's exhibition (The Golden Gloves), the underground wrestling ladder (three
+  bouts and the title, Fold the World), a mastery bout for each of the six training trees (The
+  Sunday Gravy from Jackson Heights), rematches, a Challenges log in the item menu, and The Walking
+  Stick, Paid in Full, Night Shift and a PLACEHOLDER Sergio personal story for His Father's Hands.
+  Details, placeholders and open questions in docs/CHALLENGES.md; design in ADR 0020.
+- Data from `tools/build_challenges_data.gd` (after build_whitestone_data); scenes from
+  `tools/build_queens_venues.gd` (after build_whitestone).
+- Tests: tests/unit/test_challenges.gd.

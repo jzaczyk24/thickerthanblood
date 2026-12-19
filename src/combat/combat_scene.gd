@@ -139,6 +139,8 @@ var _pending_team: Dictionary = {}
 ## Relationship progress for this fight (story fights: the saved game's).
 var progression: Progression
 var _convoy: Array[ColorRect] = []
+## The encounter bans items (no-items bouts).
+var _no_items: bool = false
 
 
 ## Who to fight, with whose health and items. [param rng] makes it repeatable.
@@ -164,6 +166,9 @@ func _ready() -> void:
 		# Started from the map: go back there (or to game over) afterwards.
 		setup(GameState.encounter.enemies, GameState.player, GameState.inventory)
 		_terms_possible = GameState.encounter.terms_possible
+		_no_items = GameState.encounter.no_items
+		if GameState.encounter.solo:
+			_allies = []
 		progression = GameState.progression
 		# Equipment stays put until the fight is over.
 		GameState.party.locked = true
@@ -177,6 +182,7 @@ func _ready() -> void:
 	battle = Battle.new(_player_state, states, _inventory, _rng, _allies)
 	battle.can_escape = _can_escape
 	battle.terms_possible = _terms_possible
+	battle.items_allowed = not _no_items
 	battle.progression = progression
 	_build()
 	battle.action_resolved.connect(_on_action)
@@ -292,6 +298,8 @@ func _leave(outcome: Battle.Outcome) -> void:
 	# Before the scene changes, so a loss goes straight to the Game Over cue
 	# and exploration music is never heard in between.
 	MusicManager.end_battle(won or outcome == Battle.Outcome.ESCAPED, restore)
+	GameState.last_battle = {"items_used": battle.items_used, "counters": battle.counters_landed,
+			"turns": battle.turn_count}
 	var next: String = GameState.finish_encounter(won) if outcome != Battle.Outcome.ESCAPED \
 			else GameState.leave_encounter()
 	get_tree().change_scene_to_file.call_deferred(next)
@@ -422,6 +430,8 @@ func _why_disabled(index: int) -> String:
 	if mode != Mode.COMMAND:
 		return "Not now."
 	match index:
+		3:
+			return "No items in this fight."
 		4:
 			return "No signature moves."
 		5:
@@ -499,7 +509,7 @@ func _show_commands() -> void:
 		names[4] = battle.get_signature_name()
 	if battle.get_ultimate_name() != "":
 		names[5] = battle.get_ultimate_name()
-	var enabled: Array[bool] = [true, not _actor().get_skills().is_empty(), true, true,
+	var enabled: Array[bool] = [true, not _actor().get_skills().is_empty(), true, battle.items_allowed,
 			not battle.get_signature_options().is_empty(), battle.why_no_ultimate() == "", battle.can_escape,
 			not battle.get_holster_options().is_empty(), not _team_options().is_empty()]
 	_show_menu(Mode.COMMAND, _actor().get_display_name(), names, enabled)

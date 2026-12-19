@@ -1,0 +1,49 @@
+# The retired Astoria boxer (COMBAT_DESIGN.md, "Teachers" and "The Golden
+# Gloves"): advanced counters, one lesson a visit; the last step is a bout
+# with his sparring partner (bare hands, land two counters). Once the
+# discipline is mastered he offers the exhibition: solo, bare hands, no
+# items, no backup. Its win lines are verbatim in
+# data/challenges/astoria_exhibition.tres. Rematches any time after.
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+
+== start
+~ do check_training_astoria
+[if challenge_astoria_exhibition_done] -> rematch
+[if mastered_astoria] -> exhibition
+[if lessons_done_astoria] -> mastery
+[if lesson_today_astoria] -> tomorrow
+BOXER: PLACEHOLDER: offers a lesson (advanced counters).
+* PLACEHOLDER: take the lesson. -> lesson
+* PLACEHOLDER: not now. -> END
+
+== lesson
+BOXER: PLACEHOLDER: the lesson.
+~ do lesson_astoria
+-> END
+
+== tomorrow
+BOXER: PLACEHOLDER: that's enough for today.
+-> END
+
+== mastery
+BOXER: PLACEHOLDER: go a few rounds with my sparring partner. (Bare hands. Land two counters.)
+* PLACEHOLDER: step in. -> mastery_go
+* PLACEHOLDER: not yet. -> END
+
+== mastery_go
+~ do challenge_astoria_mastery
+-> END
+
+== exhibition
+BOXER: PLACEHOLDER: offers the exhibition. (Solo. Bare hands, no items, no backup.)
+* PLACEHOLDER: lace up. -> exhibition_go
+* PLACEHOLDER: not yet. -> END
+
+== exhibition_go
+~ do challenge_astoria_exhibition
+-> END
+
+== rematch
+BOXER: PLACEHOLDER: offers a rematch.
+* PLACEHOLDER: lace up. -> exhibition_go
+* PLACEHOLDER: not today. -> END

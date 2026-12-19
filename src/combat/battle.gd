@@ -90,6 +90,17 @@ var _current: Combatant
 var _health_at_start: Dictionary = {}
 ## Resolving a counter: no counters of counters.
 var _countering: bool = false
+## False turns off the Item command (no-items bouts).
+var items_allowed: bool = true
+## Tallies for challenge rules: items the party used, counters it landed.
+var items_used: int = 0
+var counters_landed: int = 0
+## A fighter with the &"reads_patterns" trait (the retired boxer) counters
+## far more often when the attacker repeats their last move against them
+## ("Break a predictable pattern before the counter").
+const PATTERN_COUNTER_BONUS: int = 45
+## Each attacker's last move, by id (&"attack" for a basic attack).
+var _last_move: Dictionary[Combatant, StringName] = {}
 ## Ettore's Watch: protected ally -> the wearer who'll take the next
 ## interceptable single-target attack on them. One pending mark per ally.
 var _watch: Dictionary[Combatant, Combatant] = {}
@@ -579,7 +590,7 @@ func get_guard_cover_targets() -> Array[Combatant]:
 ## turn isn't wasted on food at full health. A revive item brings a fallen
 ## ally back into the queue with full work to go.
 func use_item(item: ItemData, target: Combatant = null) -> BattleAction:
-	if not is_player_turn() or not item.usable_in_combat:
+	if not is_player_turn() or not item.usable_in_combat or not items_allowed:
 		return null
 	var user: Combatant = _current
 	var on: Combatant = target if target != null else user
@@ -590,6 +601,7 @@ func use_item(item: ItemData, target: Combatant = null) -> BattleAction:
 	var stamina_before: int = on.state.stamina
 	if not inventory.use(item, on.state):
 		return null
+	items_used += 1
 	var action := BattleAction.new(BattleAction.Kind.ITEM, user, on)
 	action.item = item
 	# Better use of items: Operator style, Professional Courtesy.
@@ -1189,11 +1201,17 @@ func _maybe_counter(action: BattleAction, by: Combatant, on: Combatant, ability:
 	# counter either way (duplicates merge).
 	var covered: bool = hit.intercepted_for != null and not hit.missed and on.passive(&"counter_after_cover") != null
 	var chance: int = 100 if hit.auto_dodged or covered else on.get_points(&"counter")
+	var move: StringName = ability.id if ability != null else &"attack"
+	if on.state.data.traits.has(&"reads_patterns") and _last_move.get(by, &"") == move:
+		chance += PATTERN_COUNTER_BONUS
+	_last_move[by] = move
 	if chance <= 0 or not roll(chance):
 		return
 	_countering = true
 	var basic: AbilityData = _basic_attack(on)
 	var back: BattleAction.Hit = _strike(action, on, by, basic, {"single": true, "counter": true})
+	if not back.missed and on.is_party():
+		counters_landed += 1
 	if not back.missed and not by.is_out():
 		for effect: StatusEffect in on.statuses:
 			var st: StatusData = effect.data.counter_status

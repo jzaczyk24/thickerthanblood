@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_gvjaf"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ht1js"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_xf4h1"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_404hk"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="5_scr3u"]
+[ext_resource type="Resource" path="res://data/abilities/dev/flurry.tres" id="6_lc8qp"]
+
+[sub_resource type="Resource" id="Resource_p01eo"]
+script = ExtResource("1_gvjaf")
+max_health = 80
+max_stamina = 30
+attack = 10
+defense = 6
+speed = 11
+technique = 9
+luck = 6
+
+[resource]
+script = ExtResource("3_xf4h1")
+id = &"sparring_partner"
+display_name = "PLACEHOLDER sparring partner"
+base_stats = SubResource("Resource_p01eo")
+special = ExtResource("5_scr3u")
+skills = Array[ExtResource("4_404hk")]([ExtResource("5_scr3u"), ExtResource("6_lc8qp")])
+intelligence_tier = 2
+archetype = &"boxer"

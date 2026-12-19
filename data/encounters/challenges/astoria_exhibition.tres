@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="1_e88hu"]
+[ext_resource type="Resource" path="res://data/enemies/challenges/retired_boxer.tres" id="2_gv477"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="3_xp5jl"]
+[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="4_s6jop"]
+
+[resource]
+script = ExtResource("4_s6jop")
+id = &"challenge_astoria_exhibition"
+enemies = Array[ExtResource("1_e88hu")]([ExtResource("2_gv477")])
+friendly = true
+solo = true
+no_items = true

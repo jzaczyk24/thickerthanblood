@@ -245,8 +245,6 @@ func _street(root_name: String, data_path: String, art_path: String, is_east: bo
 	_begin(root_name, STREET_SCRIPT, size)
 	_root.set(&"music_cue", &"150th_street")
 	_root.set(&"is_east", is_east)
-	var visit: Array[StringName] = [&"mechanic_lesson_this_visit"]
-	_root.set(&"visit_flags", visit)
 	var tile_set: TileSet = load("res://assets/placeholder/tiles/street_tiles.tres")
 	var ground: TileMapLayer = _root.get_node(^"Ground")
 	var rows: Array = data["ground"]
@@ -347,6 +345,11 @@ func _apartment() -> void:
 	# kitchen). Walking onto it starts the memory once it's unlocked.
 	_zone("FatherSpot", Rect2(Vector2(12 * TILE, 5 * TILE), Vector2(32, 28)))
 	Parts.add_spawn(_root, _world, &"from_memory", Vector2(10 * TILE, 5 * TILE + 16), Vector2.DOWN)
+	# Sergio's personal story (PLACEHOLDER until it's written, ADR 0020):
+	# the last story requirement for His Father's Hands.
+	var story: Node2D = _npc("PersonalStory", Vector2(3 * TILE, 8 * TILE), D + "whitestone_sergio_story.txt", 0,
+			"PLACEHOLDER Sergio's personal story")
+	_marker(story, &"sergio_personal_story", [0])
 	_save(APARTMENT)
 
 

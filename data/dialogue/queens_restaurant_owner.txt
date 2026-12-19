@@ -1,0 +1,36 @@
+# The Jackson Heights restaurant owner teaches better use of food (COMBAT_DESIGN.md, "Teachers"): one lesson a
+# visit, data/progression/training/jackson_heights.tres. The tree's last step is the
+# jackson_heights mastery bout (data/challenges/jackson_heights_mastery.tres, ADR 0020).
+# Winning it finishes his lessons: The Sunday Gravy.
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+
+== start
+~ do check_training_jackson_heights
+[if mastered_jackson_heights] -> trained
+[if lessons_done_jackson_heights] -> mastery
+[if lesson_today_jackson_heights] -> tomorrow
+OWNER: PLACEHOLDER: offers a lesson (better use of food).
+* PLACEHOLDER: take the lesson. -> lesson
+* PLACEHOLDER: not now. -> END
+
+== lesson
+OWNER: PLACEHOLDER: the lesson.
+~ do lesson_jackson_heights
+-> END
+
+== tomorrow
+OWNER: PLACEHOLDER: that's enough for today.
+-> END
+
+== mastery
+OWNER: PLACEHOLDER: one last lesson, and it's a fight. (Use food or drink in the fight.)
+* PLACEHOLDER: step in. -> mastery_go
+* PLACEHOLDER: not yet. -> END
+
+== mastery_go
+~ do challenge_jackson_heights_mastery
+-> END
+
+== trained
+OWNER: PLACEHOLDER: nothing left to teach you.
+-> END

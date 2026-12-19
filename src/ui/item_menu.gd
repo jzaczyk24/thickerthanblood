@@ -14,7 +14,7 @@ extends ListMenu
 
 signal used(item: ItemData)
 
-enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS }
+enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS, CHALLENGES }
 
 var mode: Mode = Mode.MAIN
 ## Whose equipment is showing (index into the party).
@@ -111,6 +111,8 @@ func _show_main() -> void:
 		_rows.append(at)
 	options.append("Side stories (%d)..." % Quests.journal().size())
 	_rows.append("quests")
+	options.append("Challenges (%d/%d)..." % [Challenges.done_count(), Challenges.get_all().size()])
+	_rows.append("challenges")
 	options.append("Relationships...")
 	_rows.append("relationships")
 	show_list("Items", options, _stats_text(m))
@@ -244,6 +246,23 @@ func show_quests() -> void:
 	_update_footer()
 
 
+## Optional fights (ADR 0020): every one, with its record and whether it's
+## open, locked or won. Completion tracking for the challenges.
+func show_challenges() -> void:
+	mode = Mode.CHALLENGES
+	_rows.clear()
+	var options := PackedStringArray()
+	var lines: PackedStringArray = Challenges.journal()
+	var all: Array[ChallengeData] = Challenges.get_all()
+	for i: int in all.size():
+		options.append(lines[i])
+		_rows.append(all[i])
+	options.append("Back")
+	_rows.append("back")
+	show_list("Challenges %d/%d" % [Challenges.done_count(), all.size()], options, "")
+	_update_footer()
+
+
 func _back() -> void:
 	if mode == Mode.LOOK:
 		_show_slot()
@@ -294,6 +313,14 @@ func _update_footer() -> void:
 				if quest.fund_label != "" and Quests.is_started(quest.id):
 					var cents: int = Quests.fund(quest.id)
 					text += "\n%s: $%d.%02d" % [quest.fund_label, cents / 100, cents % 100]
+		Mode.CHALLENGES:
+			text = "Optional fights. Won, open or locked."
+			if row is ChallengeData:
+				var challenge: ChallengeData = row
+				text = "%s · %s\n%s" % [challenge.neighborhood, challenge.host, challenge.rule_text]
+				var why: String = Challenges.why_locked(challenge.id)
+				if not Challenges.is_done(challenge.id) and why != "":
+					text += "\n" + why
 		Mode.VALUABLES:
 			text = "Only good for flipping at a buyer."
 			if row is ValuableData:
@@ -318,7 +345,7 @@ func _on_pick(index: int) -> void:
 			_pick_look(index)
 		Mode.VALUABLES:
 			_pick_valuable(index)
-		Mode.QUESTS:
+		Mode.QUESTS, Mode.CHALLENGES:
 			if _rows[index] is String:
 				_back()
 
@@ -368,6 +395,9 @@ func _pick_main(index: int) -> void:
 		return
 	if row is String and row == "quests":
 		show_quests()
+		return
+	if row is String and row == "challenges":
+		show_challenges()
 		return
 	if row is int:
 		slot = row as EquipmentData.Slot

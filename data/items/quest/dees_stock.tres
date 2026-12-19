@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_anfvr"]
+
+[resource]
+script = ExtResource("1_anfvr")
+id = &"dees_stock"
+display_name = "PLACEHOLDER Dee's stock"
+description = "PLACEHOLDER."
+usable_in_combat = false
+quest_item = true

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ChallengeData" format=3]
+
+[ext_resource type="Resource" path="res://data/encounters/challenges/wrestling_championship.tres" id="1_2a6a2"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_77sdg"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/grails/fold_the_world.tres" id="3_7t7bb"]
+[ext_resource type="Script" path="res://src/challenges/challenge_data.gd" id="4_qpatb"]
+
+[resource]
+script = ExtResource("4_qpatb")
+id = &"wrestling_championship"
+title = "Underground championship"
+kind = &"championship"
+neighborhood = "Queens"
+host = "PLACEHOLDER promoter"
+encounter = ExtResource("1_2a6a2")
+rule_text = "One on one, for the belt."
+requires_challenges = Array[StringName]([&"wrestling_bout_3"])
+reward_items = Array[ExtResource("2_77sdg")]([ExtResource("3_7t7bb")])
+reward_money = 15000
+win_lines = PackedStringArray()
+rematch = true
+rematch_money = 7500

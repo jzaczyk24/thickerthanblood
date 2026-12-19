@@ -60,6 +60,9 @@ var encounter: EncounterData
 var return_position: Vector2 = Vector2.ZERO
 var return_facing: Vector2 = Vector2.DOWN
 var has_return_point: bool = false
+## Tallies from the last fight (items used, counters landed, turns), for
+## challenge rules. Set by the combat scene before finish_encounter.
+var last_battle: Dictionary = {}
 
 var _flags: Dictionary[StringName, Variant] = {}
 ## Relationship arcs and Sergio's training (ADR 0017), kept in the flags
@@ -109,6 +112,9 @@ func progression_event(event_id: StringName) -> PackedStringArray:
 
 ## Back to a new game: starting money, no flags, no location.
 func reset() -> void:
+	Challenges.pending = PackedStringArray()
+	Challenges.requested = &""
+	last_battle = {}
 	money = STARTING_MONEY
 	player = _new_player()
 	inventory.clear()
@@ -232,6 +238,14 @@ func start_encounter(fight: EncounterData, at: Vector2, facing: Vector2) -> void
 func finish_encounter(won: bool) -> String:
 	var fight: EncounterData = encounter
 	encounter = null
+	# Optional challenges keep their own record (wins, rematches, rewards).
+	if fight != null:
+		Challenges.on_encounter_finished(fight, won, last_battle)
+	last_battle = {}
+	if not won and fight != null and fight.friendly:
+		# A bout, not the street: back on your feet where it started.
+		player.health = maxi(player.health, 1)
+		return level_path
 	if not won:
 		has_return_point = false
 		return GAME_OVER_SCENE

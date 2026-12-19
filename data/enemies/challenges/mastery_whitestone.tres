@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_qfppg"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_pdncf"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_myahb"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_7m2ce"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="5_pgarj"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_haymaker.tres" id="6_h7eh7"]
+
+[sub_resource type="Resource" id="Resource_1kc20"]
+script = ExtResource("1_qfppg")
+max_health = 95
+max_stamina = 30
+attack = 12
+defense = 8
+speed = 10
+technique = 8
+luck = 6
+
+[resource]
+script = ExtResource("3_myahb")
+id = &"mastery_whitestone"
+display_name = "PLACEHOLDER garage brawler"
+base_stats = SubResource("Resource_1kc20")
+special = ExtResource("5_pgarj")
+skills = Array[ExtResource("4_7m2ce")]([ExtResource("5_pgarj"), ExtResource("6_h7eh7")])
+intelligence_tier = 3
+archetype = &"thug"

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_h0dpb"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_s0cta"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_8xbw4"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_ixm5t"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="5_m7uqr"]
+[ext_resource type="Resource" path="res://data/abilities/challenges/boxer_check_hook.tres" id="6_u7m3x"]
+[ext_resource type="Resource" path="res://data/abilities/challenges/boxer_body_shot.tres" id="7_vgi81"]
+[ext_resource type="Resource" path="res://data/abilities/dev/flurry.tres" id="8_kpaxa"]
+
+[sub_resource type="Resource" id="Resource_7u48n"]
+script = ExtResource("1_h0dpb")
+max_health = 110
+max_stamina = 70
+attack = 12
+defense = 7
+speed = 13
+technique = 15
+luck = 12
+
+[resource]
+script = ExtResource("3_8xbw4")
+id = &"retired_boxer"
+display_name = "PLACEHOLDER retired Astoria boxer"
+base_stats = SubResource("Resource_7u48n")
+special = ExtResource("5_m7uqr")
+skills = Array[ExtResource("4_ixm5t")]([ExtResource("5_m7uqr"), ExtResource("6_u7m3x"), ExtResource("7_vgi81"), ExtResource("8_kpaxa")])
+ignores_morale = true
+intelligence_tier = 6
+archetype = &"boxer"
+traits = Array[StringName]([&"reads_patterns", &"never_surrenders"])
+innate_points = Dictionary[StringName, int]({
+&"counter": 28,
+&"crit": 10,
+&"evasion": 20
+})

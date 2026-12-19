@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_rc2qs"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_t4s3e"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_kom15"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_apxnv"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="5_hwy0g"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_haymaker.tres" id="6_rlr4j"]
+[ext_resource type="Resource" path="res://data/abilities/dev/stun.tres" id="7_kid46"]
+
+[sub_resource type="Resource" id="Resource_jnw8b"]
+script = ExtResource("1_rc2qs")
+max_health = 120
+max_stamina = 30
+attack = 14
+defense = 8
+speed = 9
+technique = 8
+luck = 6
+
+[resource]
+script = ExtResource("3_kom15")
+id = &"mastery_jackson_heights"
+display_name = "PLACEHOLDER kitchen brawler"
+base_stats = SubResource("Resource_jnw8b")
+special = ExtResource("5_hwy0g")
+skills = Array[ExtResource("4_apxnv")]([ExtResource("5_hwy0g"), ExtResource("6_rlr4j"), ExtResource("7_kid46")])
+intelligence_tier = 3
+archetype = &"heavy"

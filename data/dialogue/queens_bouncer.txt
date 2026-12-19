@@ -1,0 +1,35 @@
+# The Flushing bouncer teaches crowd control (COMBAT_DESIGN.md, "Teachers"): one lesson a
+# visit, data/progression/training/flushing.tres. The tree's last step is the
+# flushing mastery bout (data/challenges/flushing_mastery.tres, ADR 0020).
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+
+== start
+~ do check_training_flushing
+[if mastered_flushing] -> trained
+[if lessons_done_flushing] -> mastery
+[if lesson_today_flushing] -> tomorrow
+BOUNCER: PLACEHOLDER: offers a lesson (crowd control).
+* PLACEHOLDER: take the lesson. -> lesson
+* PLACEHOLDER: not now. -> END
+
+== lesson
+BOUNCER: PLACEHOLDER: the lesson.
+~ do lesson_flushing
+-> END
+
+== tomorrow
+BOUNCER: PLACEHOLDER: that's enough for today.
+-> END
+
+== mastery
+BOUNCER: PLACEHOLDER: one last lesson, and it's a fight. (Four at once.)
+* PLACEHOLDER: step in. -> mastery_go
+* PLACEHOLDER: not yet. -> END
+
+== mastery_go
+~ do challenge_flushing_mastery
+-> END
+
+== trained
+BOUNCER: PLACEHOLDER: nothing left to teach you.
+-> END

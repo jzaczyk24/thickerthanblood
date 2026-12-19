@@ -1,0 +1,20 @@
+# Sergio's personal story (COMBAT_DESIGN.md, "His Father's Hands"). Not
+# written yet: one PLACEHOLDER step that sets completed_sergio_personal_story,
+# so His Father's Hands stays reachable (all six disciplines + this + the
+# kitchen in the Morales apartment).
+
+== start
+[if quest_sergio_personal_story_done] -> after
+PLACEHOLDER narration. Sergio's personal story.
+* PLACEHOLDER: see it through. -> story
+* PLACEHOLDER: not now. -> END
+
+== story
+~ set quest_sergio_personal_story = 1
+PLACEHOLDER narration. Sergio's personal story ends.
+~ do quest_done_sergio_personal_story
+-> END
+
+== after
+PLACEHOLDER narration. Sergio's personal story is done.
+-> END

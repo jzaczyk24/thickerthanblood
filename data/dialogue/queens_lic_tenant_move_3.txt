@@ -1,0 +1,17 @@
+# A tenant move for The Walking Stick (stage 2, 3 of 3).
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+
+== start
+[if walking_stick_move_3] -> done
+[if quest_the_walking_stick = 2] -> move
+NEIGHBOR: PLACEHOLDER: packing up.
+-> END
+
+== move
+PLACEHOLDER narration. The brothers move this tenant out.
+~ do walking_stick_move_3
+-> END
+
+== done
+NEIGHBOR: PLACEHOLDER: thanks.
+-> END

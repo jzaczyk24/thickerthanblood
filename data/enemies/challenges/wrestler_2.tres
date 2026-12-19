@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_1nf4n"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_4hd4r"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_udspg"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_eh03d"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="5_abpfs"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_haymaker.tres" id="6_04qig"]
+[ext_resource type="Resource" path="res://data/abilities/dev/stun.tres" id="7_hqe8a"]
+
+[sub_resource type="Resource" id="Resource_r7u7x"]
+script = ExtResource("1_1nf4n")
+max_health = 115
+max_stamina = 40
+attack = 13
+defense = 8
+speed = 8
+technique = 8
+luck = 6
+
+[resource]
+script = ExtResource("3_udspg")
+id = &"wrestler_2"
+display_name = "PLACEHOLDER wrestler (midcard)"
+base_stats = SubResource("Resource_r7u7x")
+special = ExtResource("5_abpfs")
+skills = Array[ExtResource("4_eh03d")]([ExtResource("5_abpfs"), ExtResource("6_04qig"), ExtResource("7_hqe8a")])
+intelligence_tier = 3
+archetype = &"heavy"

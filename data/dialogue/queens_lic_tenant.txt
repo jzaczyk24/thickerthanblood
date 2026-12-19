@@ -1,0 +1,39 @@
+# The Walking Stick (COMBAT_DESIGN.md, "Alex · The Walking Stick"). The
+# exchange in == keys is verbatim. The rest is PLACEHOLDER, and the story
+# gates the main plot will own (the warehouse story, the funeral) are not
+# in the game yet: see docs/CHALLENGES.md.
+
+== start
+[if quest_the_walking_stick_done] -> after
+[if quest_the_walking_stick = 3] -> keys
+[if quest_the_walking_stick = 2] -> moving
+[if quest_the_walking_stick = 1] -> plan
+TENANT: PLACEHOLDER: the relocation plan is pinned high on the wall.
+* PLACEHOLDER: help with the plan. -> begin
+* PLACEHOLDER: not now. -> END
+
+== begin
+~ set quest_the_walking_stick = 1
+-> plan
+
+== plan
+PLACEHOLDER narration. The tenant lends Alex his cane to point out the missing businesses. Alex circles the names.
+~ set quest_the_walking_stick = 2
+-> END
+
+== moving
+TENANT: PLACEHOLDER: asks how the moves are going.
+-> END
+
+== keys
+PLACEHOLDER narration. The man has a new cane. Alex is still carrying the old list.
+ALEX: I got everybody on here squared away.
+TENANT: I know. You called me six times.
+ALEX: You want this back?
+TENANT: Keep it. You’re gonna find more names.
+~ do quest_done_the_walking_stick
+-> END
+
+== after
+TENANT: PLACEHOLDER.
+-> END

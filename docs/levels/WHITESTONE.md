@@ -51,8 +51,9 @@ and the parkway service road aren't built), and so does 12th Road's crossing on 
 
 From COMBAT_DESIGN.md: Whitestone Athletic Club Jacket on the mechanic's coat hook (find), Sunday
 Best from the barber's story (the shop then stays open with gossip and side leads), the Whitestone
-mechanic's improvised weapons lessons (one per visit, three to finish the tree, event
-`lesson_whitestone`). Each side story fires a progression event with PLACEHOLDER bond points for
+mechanic's improvised weapons lessons (one per visit, two by talking, then his mastery bout with an
+improvised weapon from his bench for the third; see docs/CHALLENGES.md and ADR 0020). The Morales
+apartment also holds a PLACEHOLDER stand-in for Sergio's personal story (His Father's Hands). Each side story fires a progression event with PLACEHOLDER bond points for
 Sergio and Alex. Bulk Pickup stays a Sergio and Alex bond reward; the sanitation crew is only
 ambient here.
 

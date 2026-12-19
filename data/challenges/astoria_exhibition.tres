@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ChallengeData" format=3]
+
+[ext_resource type="Resource" path="res://data/encounters/challenges/astoria_exhibition.tres" id="1_k3vfn"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_gxcjh"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/grails/the_golden_gloves.tres" id="3_i3h17"]
+[ext_resource type="Script" path="res://src/challenges/challenge_data.gd" id="4_a14gw"]
+
+[resource]
+script = ExtResource("4_a14gw")
+id = &"astoria_exhibition"
+title = "The retired boxer's exhibition"
+kind = &"exhibition"
+neighborhood = "Astoria"
+host = "PLACEHOLDER retired Astoria boxer"
+encounter = ExtResource("1_k3vfn")
+bare_hands = true
+rule_text = "Solo. Bare hands, no items, no backup."
+requires_mastered = Array[StringName]([&"astoria"])
+reward_items = Array[ExtResource("2_gxcjh")]([ExtResource("3_i3h17")])
+win_lines = PackedStringArray("He takes his time undoing the laces.", "BOXER: Took you long enough, kid.")
+rematch = true
+rematch_money = 5000

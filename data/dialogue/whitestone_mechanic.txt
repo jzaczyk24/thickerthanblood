@@ -1,12 +1,15 @@
-# The Whitestone mechanic teaches improvised weapons (COMBAT_DESIGN.md,
-# "Teachers"): one lesson a visit, training tree data/progression/training/whitestone.tres.
+# The Whitestone mechanic teaches improvised weapons (COMBAT_DESIGN.md, "Teachers"): one lesson a
+# visit, data/progression/training/whitestone.tres. The tree's last step is the
+# whitestone mastery bout (data/challenges/whitestone_mastery.tres, ADR 0020).
+# The garage bench next to him has an improvised weapon for the bout.
 # PLACEHOLDER: every line below is a stand-in for James to replace.
 
 == start
-~ do check_whitestone_training
-[if mechanic_training_done] -> trained
-[if mechanic_lesson_this_visit] -> tomorrow
-MECHANIC: PLACEHOLDER: offers a lesson with whatever's lying around the garage.
+~ do check_training_whitestone
+[if mastered_whitestone] -> trained
+[if lessons_done_whitestone] -> mastery
+[if lesson_today_whitestone] -> tomorrow
+MECHANIC: PLACEHOLDER: offers a lesson (improvised weapons).
 * PLACEHOLDER: take the lesson. -> lesson
 * PLACEHOLDER: not now. -> END
 
@@ -17,6 +20,17 @@ MECHANIC: PLACEHOLDER: the lesson.
 
 == tomorrow
 MECHANIC: PLACEHOLDER: that's enough for today.
+-> END
+
+== mastery
+MECHANIC: PLACEHOLDER: one last lesson, and it's a fight. (Improvised weapons only.)
+MECHANIC: PLACEHOLDER: grab something off the bench.
+~ do mechanic_bench
+* PLACEHOLDER: step in. -> mastery_go
+* PLACEHOLDER: not yet. -> END
+
+== mastery_go
+~ do challenge_whitestone_mastery
 -> END
 
 == trained

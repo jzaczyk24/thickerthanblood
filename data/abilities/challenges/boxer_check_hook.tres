@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_mxtcg"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_smotn"]
+
+[resource]
+script = ExtResource("1_mxtcg")
+id = &"boxer_check_hook"
+display_name = "PLACEHOLDER check hook"
+description = "PLACEHOLDER."
+stamina_cost = 6
+weight = 0
+power_percent = 120
+defense_bypass_percent = 20
+cooldown_turns = 1
