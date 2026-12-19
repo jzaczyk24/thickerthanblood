@@ -1,5 +1,7 @@
 # Queens on foot | Neighborhood asset guide for Claude
 
+[Street kit 01 and Godot placement notes](QUEENS_KIT.md)
+
 **Autumn 2002 · Seven playable areas · 1990 prologue separately staged**
 Based on `art/queens-battlefields` at `168f579`. Check this branch's assets are present before wiring encounters. Start with Freddy's, then block out one recognizable walk per neighborhood. Preserve the order of turns, crossings, barriers and destinations when shortening the walk.
 
