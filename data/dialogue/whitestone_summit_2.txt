@@ -1,0 +1,6 @@
+# The second guy at the lawn chair summit.
+# PLACEHOLDER: a stand-in for James to replace.
+
+== start
+GUY: PLACEHOLDER: the second guy in a lawn chair.
+-> END

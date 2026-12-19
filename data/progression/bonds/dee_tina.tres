@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="BondData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/reward_data.gd" id="1_t75w3"]
+[ext_resource type="Resource" path="res://data/abilities/duos/frequent_flyer.tres" id="2_8lyxo"]
+[ext_resource type="Script" path="res://src/progression/bond_data.gd" id="3_65it5"]
+
+[sub_resource type="Resource" id="Resource_8e7er"]
+script = ExtResource("1_t75w3")
+id = &"dt_stabilize"
+title = "Stabilize heals +5%"
+description = "PLACEHOLDER."
+kind = &"kit"
+character = &"tina"
+field = &"stabilize_heal_percent"
+amount = 5
+
+[sub_resource type="Resource" id="Resource_ulnss"]
+script = ExtResource("1_t75w3")
+id = &"dt_duo"
+title = "Pair attack: Frequent Flyer"
+description = "PLACEHOLDER."
+rank = 2
+kind = &"duo"
+ability = ExtResource("2_8lyxo")
+
+[sub_resource type="Resource" id="Resource_2tejp"]
+script = ExtResource("1_t75w3")
+id = &"dt_opening"
+title = "Safer openings: First Come, First Served +15"
+description = "PLACEHOLDER."
+rank = 3
+kind = &"kit"
+character = &"dee"
+field = &"opening_advance"
+amount = 15
+
+[sub_resource type="Resource" id="Resource_fk7wj"]
+script = ExtResource("1_t75w3")
+id = &"dt_threshold"
+title = "Stabilize triggers below 30%"
+description = "PLACEHOLDER."
+rank = 4
+kind = &"kit"
+character = &"tina"
+field = &"stabilize_threshold"
+amount = 5
+
+[resource]
+script = ExtResource("3_65it5")
+id = &"dee_tina"
+display_name = "Dee & Tina"
+first = &"dee"
+second = &"tina"
+rewards = Array[ExtResource("1_t75w3")]([SubResource("Resource_8e7er"), SubResource("Resource_ulnss"), SubResource("Resource_2tejp"), SubResource("Resource_fk7wj")])

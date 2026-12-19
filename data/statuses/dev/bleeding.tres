@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_u22bb"]
+
+[resource]
+script = ExtResource("1_u22bb")
+id = &"bleeding"
+display_name = "PLACEHOLDER Bleeding"
+description = "PLACEHOLDER: shared-rule test status."
+duration = 3
+tick_percent = 5

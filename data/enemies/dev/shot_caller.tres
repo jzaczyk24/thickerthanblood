@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_by8tj"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_2km7j"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_dhl64"]
+[ext_resource type="Resource" path="res://data/abilities/dev/haste.tres" id="4_rxe27"]
+[ext_resource type="Resource" path="res://data/abilities/dev/slow.tres" id="5_t8ih2"]
+[ext_resource type="Resource" path="res://data/abilities/dev/stun.tres" id="6_3b8eo"]
+[ext_resource type="Resource" path="res://data/items/spark_cola.tres" id="7_sju22"]
+
+[sub_resource type="Resource" id="Resource_d1kvu"]
+script = ExtResource("1_by8tj")
+max_health = 80
+max_stamina = 40
+attack = 10
+defense = 6
+speed = 10
+technique = 12
+luck = 8
+
+[resource]
+script = ExtResource("2_2km7j")
+id = &"dev_shot_caller"
+display_name = "PLACEHOLDER shot caller"
+base_stats = SubResource("Resource_d1kvu")
+special = ExtResource("4_rxe27")
+special_chance = 0.6
+skills = Array[ExtResource("3_dhl64")]([ExtResource("4_rxe27"), ExtResource("5_t8ih2"), ExtResource("6_3b8eo")])
+weaknesses = Array[StringName]([&"ranged"])
+steal_item = ExtResource("7_sju22")

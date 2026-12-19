@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_gdegw"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_lhf24"]
+
+[resource]
+script = ExtResource("1_gdegw")
+id = &"call_still_got_it"
+display_name = "Still Got It"
+description = "Extreme single-target damage."
+tags = Array[StringName]([&"call", &"strike"])
+power_percent = 350

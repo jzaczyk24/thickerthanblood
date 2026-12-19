@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_sq812"]
+
+[resource]
+script = ExtResource("1_sq812")
+id = &"blinded"
+display_name = "PLACEHOLDER Blind"
+description = "PLACEHOLDER: equipment immunity test status."
+technique_percent = -50
+tags = Array[StringName]([&"blind"])

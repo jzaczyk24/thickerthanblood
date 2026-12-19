@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_as57b"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_ngvex"]
+
+[resource]
+script = ExtResource("1_as57b")
+id = &"call_pending_litigation"
+display_name = "Pending Litigation"
+description = "Delay enemy turns."
+target = 1
+power_percent = 0
+shift_work = 35

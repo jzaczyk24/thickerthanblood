@@ -1,0 +1,24 @@
+# The Whitestone mechanic teaches improvised weapons (COMBAT_DESIGN.md,
+# "Teachers"): one lesson a visit, training tree data/progression/training/whitestone.tres.
+# PLACEHOLDER: every line below is a stand-in for James to replace.
+
+== start
+~ do check_whitestone_training
+[if mechanic_training_done] -> trained
+[if mechanic_lesson_this_visit] -> tomorrow
+MECHANIC: PLACEHOLDER: offers a lesson with whatever's lying around the garage.
+* PLACEHOLDER: take the lesson. -> lesson
+* PLACEHOLDER: not now. -> END
+
+== lesson
+MECHANIC: PLACEHOLDER: the lesson.
+~ do lesson_whitestone
+-> END
+
+== tomorrow
+MECHANIC: PLACEHOLDER: that's enough for today.
+-> END
+
+== trained
+MECHANIC: PLACEHOLDER: nothing left to teach you.
+-> END

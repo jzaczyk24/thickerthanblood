@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_7k0c6"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_ynbgp"]
+
+[resource]
+script = ExtResource("1_7k0c6")
+id = &"sergio_handle_it"
+display_name = "Handle It"
+description = "Guaranteed critical on a staggered target."
+stamina_cost = 20
+tags = Array[StringName]([&"strike"])
+power_percent = 170
+crit_if_staggered = true

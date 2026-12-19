@@ -134,6 +134,9 @@ func find_portrait(speaker: String, mood: String) -> Texture2D:
 		var path: String = prefix + candidate.to_lower() + ".png"
 		if ResourceLoader.exists(path):
 			return load(path)
+		var atlas_path: String = path.get_basename() + ".tres"
+		if ResourceLoader.exists(atlas_path):
+			return load(atlas_path) as Texture2D
 	return null
 
 

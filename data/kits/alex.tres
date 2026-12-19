@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AlexKitData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/portraits/brothers/128/heir_neutral.png" id="1_cmid7"]
+[ext_resource type="Script" path="res://src/combat/kits/contact_data.gd" id="2_441rm"]
+[ext_resource type="Resource" path="res://data/kits/contacts/site_clearance.tres" id="3_pfe87"]
+[ext_resource type="Resource" path="res://data/kits/contacts/alternate_side_parking.tres" id="4_k7xlt"]
+[ext_resource type="Resource" path="res://data/kits/contacts/on_the_house.tres" id="5_vgbsi"]
+[ext_resource type="Resource" path="res://data/kits/contacts/technical_difficulties.tres" id="6_t61yi"]
+[ext_resource type="Resource" path="res://data/kits/contacts/bulk_pickup.tres" id="7_suqx8"]
+[ext_resource type="Resource" path="res://data/kits/contacts/still_got_it.tres" id="8_j1h0v"]
+[ext_resource type="Resource" path="res://data/kits/contacts/sound_check.tres" id="9_e1opx"]
+[ext_resource type="Resource" path="res://data/kits/contacts/pending_litigation.tres" id="10_os2rr"]
+[ext_resource type="Resource" path="res://data/kits/contacts/sunday_ride.tres" id="11_qk8ac"]
+[ext_resource type="Resource" path="res://data/kits/contacts/a_friendly_conversation.tres" id="12_mp4a7"]
+[ext_resource type="Resource" path="res://data/statuses/kits/everybody_eats.tres" id="13_45gtv"]
+[ext_resource type="Texture2D" path="res://assets/portraits/brothers/128/heir_smirk.png" id="14_462jt"]
+[ext_resource type="Script" path="res://src/combat/kits/alex_kit_data.gd" id="15_ebicq"]
+
+[resource]
+script = ExtResource("15_ebicq")
+contacts = Array[ExtResource("2_441rm")]([ExtResource("3_pfe87"), ExtResource("4_k7xlt"), ExtResource("5_vgbsi"), ExtResource("6_t61yi"), ExtResource("7_suqx8"), ExtResource("8_j1h0v"), ExtResource("9_e1opx"), ExtResource("10_os2rr"), ExtResource("11_qk8ac"), ExtResource("12_mp4a7")])
+equipped = Array[StringName]([&"site_clearance", &"alternate_side_parking", &"on_the_house", &"sound_check", &"sunday_ride", &"a_friendly_conversation"])
+eats_boost = ExtResource("13_45gtv")
+call_portrait = ExtResource("1_cmid7")
+eats_portrait = ExtResource("14_462jt")
+id = &"alex"
+signature_name = "Phonebook"
+ultimate_name = "Everybody Eats"
+ultimate_description = "The whole phonebook at once: area attack, party heal and boost. Clears cooldowns."

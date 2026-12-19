@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_d568m"]
+
+[resource]
+script = ExtResource("1_d568m")
+base_usd = 10
+id = &"cassette_player"
+display_name = "Portable Cassette Player"
+price = 1000
+usable_in_combat = false

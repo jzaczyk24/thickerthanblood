@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_a2o8d"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_lo1ai"]
+[ext_resource type="Resource" path="res://data/statuses/dev/defended.tres" id="3_epxgm"]
+
+[resource]
+script = ExtResource("1_a2o8d")
+id = &"dev_fortify"
+display_name = "PLACEHOLDER Fortify"
+description = "PLACEHOLDER: shared-rule test move, not a character kit."
+stamina_cost = 14
+target = 5
+power_percent = 0
+statuses = Array[ExtResource("2_lo1ai")]([ExtResource("3_epxgm")])

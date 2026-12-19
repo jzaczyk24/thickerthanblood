@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_b0dnv"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_auibo"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_r3fjs"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_38cn3"]
+
+[sub_resource type="Resource" id="Resource_ddgim"]
+script = ExtResource("2_auibo")
+attack = 14
+speed = -6
+
+[sub_resource type="Resource" id="Resource_8br55"]
+script = ExtResource("3_r3fjs")
+effect = &"guard_damage"
+display_name = "The Heavyweight"
+description = "Breaks an ordinary guard on contact."
+amount = 100
+affects = "Guard breaks"
+
+[sub_resource type="Resource" id="Resource_ddvjf"]
+script = ExtResource("3_r3fjs")
+effect = &"boss_stagger_double"
+display_name = "The Heavyweight"
+description = "Double stagger against bosses."
+amount = 1
+affects = "Stagger"
+
+[sub_resource type="Resource" id="Resource_m3uvb"]
+script = ExtResource("3_r3fjs")
+effect = &"splash_on_break"
+display_name = "The Heavyweight"
+description = "A guard break deals splash damage once. Splash cannot trigger another splash."
+amount = 50
+affects = "Guard breaks"
+
+[resource]
+script = ExtResource("4_38cn3")
+kind = 5
+family = 3
+modifiers = SubResource("Resource_ddgim")
+passives = Array[ExtResource("3_r3fjs")]([SubResource("Resource_8br55"), SubResource("Resource_ddvjf"), SubResource("Resource_m3uvb")])
+basic_recovery = 140.0
+tracks_acquisition = true
+unique = true
+id = &"the_heavyweight"
+display_name = "The Heavyweight"
+description = "A demolition hammer from a building that no longer exists."
+usable_in_combat = false

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_l2sqb"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_l6a0m"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_muqck"]
+[ext_resource type="Resource" path="res://data/abilities/dev/haste.tres" id="4_scto3"]
+[ext_resource type="Resource" path="res://data/abilities/dev/weaken.tres" id="5_5s7sq"]
+[ext_resource type="Resource" path="res://data/abilities/dev/bleed.tres" id="6_om8xo"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_sweep.tres" id="7_vjuef"]
+[ext_resource type="Resource" path="res://data/abilities/dev/heal.tres" id="8_lwht6"]
+
+[sub_resource type="Resource" id="Resource_2ndfe"]
+script = ExtResource("1_l2sqb")
+max_health = 110
+max_stamina = 40
+attack = 12
+defense = 6
+speed = 10
+technique = 10
+luck = 7
+
+[resource]
+script = ExtResource("2_l6a0m")
+id = &"ai_lieutenant"
+display_name = "PLACEHOLDER lieutenant (IV)"
+base_stats = SubResource("Resource_2ndfe")
+special = ExtResource("4_scto3")
+skills = Array[ExtResource("3_muqck")]([ExtResource("4_scto3"), ExtResource("5_5s7sq"), ExtResource("6_om8xo"), ExtResource("7_vjuef"), ExtResource("8_lwht6")])
+intelligence_tier = 4
+archetype = &"lieutenant"
+traits = Array[StringName]([&"leader", &"loyal"])

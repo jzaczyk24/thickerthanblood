@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_cj3f7"]
+
+[resource]
+script = ExtResource("1_cj3f7")
+base_usd = 200
+rarity = &"rare"
+id = &"sealed_dreamcast"
+display_name = "Sealed Dreamcast"
+description = "Somebody at the warehouse is still holding out hope."
+price = 20000
+usable_in_combat = false

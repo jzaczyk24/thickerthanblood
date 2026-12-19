@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_s4p56"]
+
+[resource]
+script = ExtResource("1_s4p56")
+id = &"gun_steeled"
+display_name = "Steeled"
+description = "PLACEHOLDER: negative morale cleared, harder to intimidate."
+harmful = false
+duration = 9
+tags = Array[StringName]([&"intimidation_resistant"])

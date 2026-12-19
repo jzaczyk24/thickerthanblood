@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ap02v"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_68dt2"]
+
+[resource]
+script = ExtResource("1_ap02v")
+id = &"put_it_on_my_tab"
+display_name = "Put It on My Tab"
+description = "Spend three Heat: another ally moves up and their next ordinary damaging action is a guaranteed critical against one chosen target."
+target = 3
+weight = 0
+effect = &"put_on_my_tab"
+power_percent = 0

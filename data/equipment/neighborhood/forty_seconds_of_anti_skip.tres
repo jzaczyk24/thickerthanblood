@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_3j2lf"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_ws1rv"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_tsiti"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_wldd8"]
+
+[sub_resource type="Resource" id="Resource_35tnn"]
+script = ExtResource("2_ws1rv")
+
+[sub_resource type="Resource" id="Resource_wtwgy"]
+script = ExtResource("3_tsiti")
+effect = &"no_interrupt"
+display_name = "Anti-Skip"
+description = "Prevent interruptions during preparation. Stun still works."
+amount = 1
+dormant_reason = "No move has a preparation step to interrupt yet."
+
+[sub_resource type="Resource" id="Resource_663ur"]
+script = ExtResource("3_tsiti")
+effect = &"low_battery"
+display_name = "Forty Seconds of Anti-Skip"
+description = "Occasionally display LOW BATTERY on victory."
+amount = 20
+
+[resource]
+script = ExtResource("4_wldd8")
+kind = 4
+modifiers = SubResource("Resource_35tnn")
+passives = Array[ExtResource("3_tsiti")]([SubResource("Resource_wtwgy"), SubResource("Resource_663ur")])
+id = &"forty_seconds_of_anti_skip"
+display_name = "Forty Seconds of Anti-Skip"
+description = "PLACEHOLDER description."
+price = 5000
+usable_in_combat = false

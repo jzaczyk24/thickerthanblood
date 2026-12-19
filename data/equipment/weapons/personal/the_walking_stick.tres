@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_nf2n6"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_3tgca"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_ss3oj"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_k5rik"]
+
+[sub_resource type="Resource" id="Resource_doafq"]
+script = ExtResource("2_3tgca")
+attack = 4
+
+[sub_resource type="Resource" id="Resource_qurhv"]
+script = ExtResource("3_ss3oj")
+effect = &"guard_cover"
+display_name = "I’m Here"
+description = "When Alex Guards, choose another standing ally. He takes the next interceptable hit for them before his next normal turn. If he takes it: one Influence and one cooling contact ticks down."
+amount = 1
+affects = "Guard"
+
+[sub_resource type="Resource" id="Resource_5cla1"]
+script = ExtResource("3_ss3oj")
+effect = &"ultimate_note"
+display_name = "The Walking Stick"
+description = "Alex sets the cane against the wall and takes the heavy end of a table as the crew arrives.
+The phone rings in his pocket. Somebody else picks it up."
+affects = "Everybody Eats"
+
+[resource]
+script = ExtResource("4_k5rik")
+kind = 5
+family = 2
+modifiers = SubResource("Resource_doafq")
+passives = Array[ExtResource("3_ss3oj")]([SubResource("Resource_qurhv"), SubResource("Resource_5cla1")])
+tracks_acquisition = true
+allowed_characters = Array[StringName]([&"alex"])
+unique = true
+sellable = false
+discardable = false
+bulk_sellable = false
+id = &"the_walking_stick"
+display_name = "The Walking Stick"
+description = "Black walnut. A brass ferrule. Somebody’s put a rubber tip on it so it won’t mark up the good floors."
+usable_in_combat = false

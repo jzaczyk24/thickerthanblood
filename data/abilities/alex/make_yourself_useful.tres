@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_4u5ty"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_2o7fc"]
+
+[resource]
+script = ExtResource("1_4u5ty")
+id = &"alex_make_yourself_useful"
+display_name = "Make Yourself Useful"
+description = "Advance an ally."
+stamina_cost = 12
+target = 3
+tags = Array[StringName]([&"command", &"assist"])
+power_percent = 0
+shift_work = -35

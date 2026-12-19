@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LoadoutData" format=3]
+
+[ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_e5sg4"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="2_fx534"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/italian_suit_jacket.tres" id="3_68xl7"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/tailored_trousers.tres" id="4_02mck"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/italian_loafers.tres" id="5_j5801"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/swiss_automatic.tres" id="6_8gfm8"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/two_way_pager.tres" id="7_5h6jp"]
+
+[resource]
+script = ExtResource("1_e5sg4")
+id = &"alex_underboss"
+display_name = "Alex · The Underboss"
+character = &"alex"
+slots = Dictionary[int, ExtResource("2_fx534")]({
+1: ExtResource("3_68xl7"),
+2: ExtResource("4_02mck"),
+3: ExtResource("5_j5801"),
+4: ExtResource("6_8gfm8"),
+5: ExtResource("7_5h6jp")
+})

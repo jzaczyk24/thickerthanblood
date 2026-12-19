@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TrainingData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/reward_data.gd" id="1_23r3m"]
+[ext_resource type="Script" path="res://src/progression/training_data.gd" id="2_xcilm"]
+
+[sub_resource type="Resource" id="Resource_qyltl"]
+script = ExtResource("1_23r3m")
+id = &"tr_jackson_heights"
+title = "Operator style rank +1"
+description = "PLACEHOLDER."
+rank = 0
+kind = &"style_rank"
+character = &"player"
+amount = 1
+index = 3
+
+[resource]
+script = ExtResource("2_xcilm")
+id = &"jackson_heights"
+neighborhood = "Jackson Heights"
+teacher = "Jackson Heights restaurant owner (better use of food)"
+rewards = Array[ExtResource("1_23r3m")]([SubResource("Resource_qyltl")])

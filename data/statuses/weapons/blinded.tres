@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_jg2eo"]
+
+[resource]
+script = ExtResource("1_jg2eo")
+id = &"blinded"
+display_name = "Blinded"
+description = "PLACEHOLDER: can't see straight. Worse accuracy."
+technique_percent = -50
+tags = Array[StringName]([&"blind"])

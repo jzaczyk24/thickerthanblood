@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_u0je0"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_atjjl"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_cwr32"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_wh0o3"]
+
+[sub_resource type="Resource" id="Resource_k3be2"]
+script = ExtResource("2_atjjl")
+attack = 2
+
+[sub_resource type="Resource" id="Resource_67kvv"]
+script = ExtResource("3_cwr32")
+effect = &"accuracy"
+display_name = "Heavy Flashlight"
+description = "+15 accuracy."
+amount = 15
+affects = "Accuracy"
+
+[resource]
+script = ExtResource("4_wh0o3")
+kind = 5
+family = 5
+modifiers = SubResource("Resource_k3be2")
+passives = Array[ExtResource("3_cwr32")]([SubResource("Resource_67kvv")])
+id = &"heavy_flashlight"
+display_name = "Heavy Flashlight"
+description = "PLACEHOLDER description."
+price = 1500
+usable_in_combat = false

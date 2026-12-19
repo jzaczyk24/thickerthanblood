@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_3e8vb"]
+
+[resource]
+script = ExtResource("1_3e8vb")
+base_usd = 75
+rarity = &"uncommon"
+id = &"broken_titanium_laptop"
+display_name = "Broken Titanium Laptop"
+description = "Word to my mother, it's a touchscreen"
+price = 7500
+usable_in_combat = false

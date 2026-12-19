@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ahb4u"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_8xdjw"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_yo1qs"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_4tmt7"]
+
+[sub_resource type="Resource" id="Resource_7rkv3"]
+script = ExtResource("2_8xdjw")
+
+[sub_resource type="Resource" id="Resource_dlo1o"]
+script = ExtResource("3_yo1qs")
+effect = &"false_appraisal"
+display_name = "100% Genuine"
+description = "Enemy appraisals return false information."
+amount = 1
+dormant_reason = "Enemies don't appraise the party yet."
+
+[sub_resource type="Resource" id="Resource_axhow"]
+script = ExtResource("3_yo1qs")
+effect = &"bluff_odds"
+display_name = "100% Genuine"
+description = "Better odds when bluffing."
+amount = 1
+dormant_reason = "There's no bluffing yet."
+
+[resource]
+script = ExtResource("4_4tmt7")
+kind = 4
+modifiers = SubResource("Resource_7rkv3")
+passives = Array[ExtResource("3_yo1qs")]([SubResource("Resource_dlo1o"), SubResource("Resource_axhow")])
+bulk_sellable = false
+sell_value = 1200
+id = &"one_hundred_percent_genuine"
+display_name = "100% Genuine"
+description = "According to the gentleman who sold it to you."
+price = 1200
+usable_in_combat = false

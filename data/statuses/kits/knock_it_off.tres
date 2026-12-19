@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Resource" path="res://data/statuses/kits/stunned.tres" id="1_syttu"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_rlhok"]
+
+[resource]
+script = ExtResource("2_rlhok")
+id = &"knock_it_off"
+display_name = "Knock It Off"
+harmful = false
+duration = 3
+counter_points = 100
+counter_stun_chance = 40
+counter_status = ExtResource("1_syttu")

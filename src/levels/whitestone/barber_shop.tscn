@@ -1,0 +1,166 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/levels/neighborhood_level.gd" id="1_v5dpo"]
+[ext_resource type="TileSet" path="res://assets/placeholder/tiles/street_tiles.tres" id="2_2egjg"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="3_52si5"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="4_1wmok"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="5_dtnh7"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="6_svd4n"]
+[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="7_kv21v"]
+[ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_4p4dk"]
+[ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="9_5ktt6"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_x3uil"]
+[ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_b8jtj"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="12_dxjcu"]
+[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="13_tghsb"]
+[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="14_41516"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oullb"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_f7j7c"]
+distance = -320.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tyiq5"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5cid3"]
+normal = Vector2(-1, 0)
+distance = -384.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q0ahh"]
+size = Vector2(64, 12)
+
+[node name="WhitestoneBarber" type="Node2D" unique_id=1645024984]
+script = ExtResource("1_v5dpo")
+visit_flags = Array[StringName]([&"barber_heard_this_visit"])
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1920979548]
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAgAAAABAAAAAAAAAAgAAAACAAAAAAAAAAgAAAADAAAAAAAAAAgAAAAEAAAAAAAAAAgAAAAFAAAAAAAAAAgAAAAGAAAAAAAAAAgAAAAHAAAAAAAAAAgAAAAIAAAAAAAAAAgAAAAJAAAAAAAAAAgAAAAKAAAAAAAAAAgAAAALAAAAAAAAAAgAAAAAAAEAAAAAAAgAAAABAAEAAAAAAAgAAAACAAEAAAAAAAgAAAADAAEAAAAAAAgAAAAEAAEAAAAAAAgAAAAFAAEAAAAAAAgAAAAGAAEAAAAAAAgAAAAHAAEAAAAAAAgAAAAIAAEAAAAAAAgAAAAJAAEAAAAAAAgAAAAKAAEAAAAAAAgAAAALAAEAAAAAAAgAAAAAAAIAAAAAAAgAAAABAAIAAAAAAAgAAAACAAIAAAAAAAgAAAADAAIAAAAAAAgAAAAEAAIAAAAAAAgAAAAFAAIAAAAAAAgAAAAGAAIAAAAAAAgAAAAHAAIAAAAAAAgAAAAIAAIAAAAAAAgAAAAJAAIAAAAAAAgAAAAKAAIAAAAAAAgAAAALAAIAAAAAAAgAAAAAAAMAAAAAAAgAAAABAAMAAAAAAAgAAAACAAMAAAAAAAgAAAADAAMAAAAAAAgAAAAEAAMAAAAAAAgAAAAFAAMAAAAAAAgAAAAGAAMAAAAAAAgAAAAHAAMAAAAAAAgAAAAIAAMAAAAAAAgAAAAJAAMAAAAAAAgAAAAKAAMAAAAAAAgAAAALAAMAAAAAAAgAAAAAAAQAAAAAAAgAAAABAAQAAAAAAAgAAAACAAQAAAAAAAgAAAADAAQAAAAAAAgAAAAEAAQAAAAAAAgAAAAFAAQAAAAAAAgAAAAGAAQAAAAAAAgAAAAHAAQAAAAAAAgAAAAIAAQAAAAAAAgAAAAJAAQAAAAAAAgAAAAKAAQAAAAAAAgAAAALAAQAAAAAAAgAAAAAAAUAAAAAAAgAAAABAAUAAAAAAAgAAAACAAUAAAAAAAgAAAADAAUAAAAAAAgAAAAEAAUAAAAAAAgAAAAFAAUAAAAAAAgAAAAGAAUAAAAAAAgAAAAHAAUAAAAAAAgAAAAIAAUAAAAAAAgAAAAJAAUAAAAAAAgAAAAKAAUAAAAAAAgAAAALAAUAAAAAAAgAAAAAAAYAAAAAAAgAAAABAAYAAAAAAAgAAAACAAYAAAAAAAgAAAADAAYAAAAAAAgAAAAEAAYAAAAAAAgAAAAFAAYAAAAAAAgAAAAGAAYAAAAAAAgAAAAHAAYAAAAAAAgAAAAIAAYAAAAAAAgAAAAJAAYAAAAAAAgAAAAKAAYAAAAAAAgAAAALAAYAAAAAAAgAAAAAAAcAAAAAAAgAAAABAAcAAAAAAAgAAAACAAcAAAAAAAgAAAADAAcAAAAAAAgAAAAEAAcAAAAAAAgAAAAFAAcAAAAAAAgAAAAGAAcAAAAAAAgAAAAHAAcAAAAAAAgAAAAIAAcAAAAAAAgAAAAJAAcAAAAAAAgAAAAKAAcAAAAAAAgAAAALAAcAAAAAAAgAAAAAAAgAAAAAAAgAAAABAAgAAAAAAAgAAAACAAgAAAAAAAgAAAADAAgAAAAAAAgAAAAEAAgAAAAAAAgAAAAFAAgAAAAAAAgAAAAGAAgAAAAAAAgAAAAHAAgAAAAAAAgAAAAIAAgAAAAAAAgAAAAJAAgAAAAAAAgAAAAKAAgAAAAAAAgAAAALAAgAAAAAAAgAAAAAAAkAAAAAAAgAAAABAAkAAAAAAAgAAAACAAkAAAAAAAgAAAADAAkAAAAAAAgAAAAEAAkAAAAAAAgAAAAFAAkAAAAAAAgAAAAGAAkAAAAAAAgAAAAHAAkAAAAAAAgAAAAIAAkAAAAAAAgAAAAJAAkAAAAAAAgAAAAKAAkAAAAAAAgAAAALAAkAAAAAAAgAAAA=")
+tile_set = ExtResource("2_2egjg")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=220040083]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=838658651]
+shape = SubResource("WorldBoundaryShape2D_oullb")
+
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=587510214]
+shape = SubResource("WorldBoundaryShape2D_f7j7c")
+
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1863278729]
+shape = SubResource("WorldBoundaryShape2D_tyiq5")
+
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=1721350604]
+shape = SubResource("WorldBoundaryShape2D_5cid3")
+
+[node name="World" type="Node2D" parent="." unique_id=828979525]
+y_sort_enabled = true
+
+[node name="Buildings" type="TileMapLayer" parent="World" unique_id=73807478]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAAAAMAAAAAAAYAAAALAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAALAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAALAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAALAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAALAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAALAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAABAAkAAAAAAAYAAAACAAkAAAAAAAYAAAADAAkAAAAAAAYAAAAEAAkAAAAAAAYAAAAHAAkAAAAAAAYAAAAIAAkAAAAAAAYAAAAJAAkAAAAAAAYAAAAKAAkAAAAAAAYAAAALAAkAAAAAAAYAAAA=")
+tile_set = ExtResource("2_2egjg")
+
+[node name="ExitDoor" type="Area2D" parent="World" unique_id=2114440374]
+position = Vector2(192, 314)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("3_52si5")
+target_level = "res://src/levels/whitestone/14th_ave_west.tscn"
+target_spawn = &"barber_front"
+
+[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=1665645119]
+shape = SubResource("RectangleShape2D_q0ahh")
+
+[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=1070609772]
+position = Vector2(192, 288)
+script = ExtResource("4_1wmok")
+id = &"entrance"
+facing = Vector2(0, -1)
+
+[node name="Player" parent="World" unique_id=213721071 instance=ExtResource("5_dtnh7")]
+unique_name_in_owner = true
+position = Vector2(192, 288)
+
+[node name="Alex" parent="World" unique_id=456585939 node_paths=PackedStringArray("leader") instance=ExtResource("6_svd4n")]
+position = Vector2(192, 248)
+leader = NodePath("../Player")
+
+[node name="Chair1" parent="World" unique_id=810054837 instance=ExtResource("7_kv21v")]
+position = Vector2(96, 160)
+size = Vector2(28, 28)
+footprint_height = 20.0
+color = Color(0.55, 0.2, 0.2, 1)
+
+[node name="Chair2" parent="World" unique_id=1271450448 instance=ExtResource("7_kv21v")]
+position = Vector2(192, 160)
+size = Vector2(28, 28)
+footprint_height = 20.0
+color = Color(0.55, 0.2, 0.2, 1)
+
+[node name="Chair3" parent="World" unique_id=1039741036 instance=ExtResource("7_kv21v")]
+position = Vector2(288, 160)
+size = Vector2(28, 28)
+footprint_height = 20.0
+color = Color(0.55, 0.2, 0.2, 1)
+
+[node name="Mirror" parent="World" unique_id=1301707950 instance=ExtResource("7_kv21v")]
+position = Vector2(192, 104)
+size = Vector2(288, 8)
+footprint_height = 8.0
+color = Color(0.8, 0.9, 0.95, 1)
+
+[node name="Barber" parent="World" unique_id=1530524611 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_4p4dk")]
+position = Vector2(128, 168)
+dialogue_path = "res://data/dialogue/whitestone_barber.txt"
+dialogue_box = NodePath("../../DialogueBox")
+start_facing = 0
+
+[node name="DebugName" type="Label" parent="World/Barber" unique_id=358641186 groups=["debug_only"]]
+z_index = 50
+offset_left = -60.0
+offset_top = -64.0
+offset_right = 109.0
+offset_bottom = -41.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "PLACEHOLDER barber"
+horizontal_alignment = 1
+
+[node name="QuestMarker" type="Node2D" parent="World/Barber" unique_id=1346361746]
+script = ExtResource("9_5ktt6")
+quest_id = &"barbers_story"
+stages = Array[int]([0, 1, 2])
+
+[node name="GameCamera" parent="." unique_id=669434520 node_paths=PackedStringArray("target") instance=ExtResource("10_x3uil")]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+limit_right = 384
+limit_bottom = 320
+target = NodePath("../World/Player")
+
+[node name="DebugOverlay" parent="." unique_id=884289630 node_paths=PackedStringArray("player") instance=ExtResource("11_b8jtj")]
+player = NodePath("../World/Player")
+
+[node name="DialogueBox" parent="." unique_id=1733608344 node_paths=PackedStringArray("player") instance=ExtResource("12_dxjcu")]
+unique_name_in_owner = true
+player = NodePath("../World/Player")
+
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=1960554598 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+layer = 60
+visible = false
+script = ExtResource("13_tghsb")
+player = NodePath("../World/Player")
+
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1138695010 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+layer = 60
+visible = false
+script = ExtResource("14_41516")
+player = NodePath("../World/Player")

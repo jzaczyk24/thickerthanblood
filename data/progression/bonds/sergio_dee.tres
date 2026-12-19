@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="BondData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/reward_data.gd" id="1_e6fy5"]
+[ext_resource type="Resource" path="res://data/abilities/duos/loose_wire.tres" id="2_23nd1"]
+[ext_resource type="Resource" path="res://data/abilities/dee/five_finger_discount.tres" id="3_qugmc"]
+[ext_resource type="Resource" path="res://data/equipment/wholesale/wholesale_sneakers.tres" id="4_wxsfe"]
+[ext_resource type="Resource" path="res://data/abilities/dee/you_missed.tres" id="5_7n0r4"]
+[ext_resource type="Resource" path="res://data/equipment/heirlooms/dees_first_chain.tres" id="6_swgvf"]
+[ext_resource type="Script" path="res://src/progression/bond_data.gd" id="7_8a8t3"]
+
+[sub_resource type="Resource" id="Resource_nfdq6"]
+script = ExtResource("1_e6fy5")
+id = &"sd_wholesale"
+title = "Wholesale connections: 10% off at shops"
+description = "PLACEHOLDER."
+kind = &"wholesale_discount"
+character = &"dee"
+amount = 10
+
+[sub_resource type="Resource" id="Resource_dx56q"]
+script = ExtResource("1_e6fy5")
+id = &"sd_duo"
+title = "Pair attack: Loose Wire"
+description = "PLACEHOLDER."
+rank = 2
+kind = &"duo"
+ability = ExtResource("2_23nd1")
+
+[sub_resource type="Resource" id="Resource_s3s23"]
+script = ExtResource("1_e6fy5")
+id = &"sd_teach_theft"
+title = "Sergio learns theft (Five Finger Discount)"
+description = "PLACEHOLDER."
+rank = 2
+kind = &"teach"
+character = &"player"
+ability = ExtResource("3_qugmc")
+
+[sub_resource type="Resource" id="Resource_eedex"]
+script = ExtResource("1_e6fy5")
+id = &"sd_stock"
+title = "Equipment access: wholesale sneakers in stock"
+description = "PLACEHOLDER."
+rank = 3
+kind = &"wholesale_item"
+character = &"dee"
+item = ExtResource("4_wxsfe")
+
+[sub_resource type="Resource" id="Resource_odpqd"]
+script = ExtResource("1_e6fy5")
+id = &"sd_teach_counters"
+title = "Sergio learns counters (You Missed)"
+description = "PLACEHOLDER."
+rank = 3
+kind = &"teach"
+character = &"player"
+ability = ExtResource("5_7n0r4")
+
+[sub_resource type="Resource" id="Resource_kplp7"]
+script = ExtResource("1_e6fy5")
+id = &"sd_heat"
+title = "Protect the Heat: Dee starts at Heat 1"
+description = "PLACEHOLDER."
+rank = 4
+kind = &"kit"
+character = &"dee"
+field = &"start_heat"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_b63dd"]
+script = ExtResource("1_e6fy5")
+id = &"sd_chain"
+title = "Dee’s First Chain"
+description = "PLACEHOLDER."
+rank = 4
+kind = &"item"
+character = &"dee"
+item = ExtResource("6_swgvf")
+
+[resource]
+script = ExtResource("7_8a8t3")
+id = &"sergio_dee"
+display_name = "Sergio & Dee"
+first = &"player"
+second = &"dee"
+rewards = Array[ExtResource("1_e6fy5")]([SubResource("Resource_nfdq6"), SubResource("Resource_dx56q"), SubResource("Resource_s3s23"), SubResource("Resource_eedex"), SubResource("Resource_odpqd"), SubResource("Resource_kplp7"), SubResource("Resource_b63dd")])

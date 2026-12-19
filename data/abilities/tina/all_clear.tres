@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_e6w2g"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_mvnyk"]
+
+[resource]
+script = ExtResource("1_e6w2g")
+id = &"tina_all_clear"
+display_name = "All Clear"
+description = "Cleanse the entire party."
+stamina_cost = 24
+target = 5
+power_percent = 0
+cleanse = true

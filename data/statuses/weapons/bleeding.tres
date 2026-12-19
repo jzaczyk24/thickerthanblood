@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_6qmix"]
+
+[resource]
+script = ExtResource("1_6qmix")
+id = &"bleeding"
+display_name = "Bleeding"
+description = "PLACEHOLDER: loses HP each turn."
+duration = 3
+tags = Array[StringName]([&"bleed"])
+tick_percent = 5

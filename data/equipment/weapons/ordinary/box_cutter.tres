@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_b58po"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_bw3rd"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_4gm2u"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_vs6oi"]
+
+[sub_resource type="Resource" id="Resource_fqoui"]
+script = ExtResource("2_bw3rd")
+attack = 1
+
+[sub_resource type="Resource" id="Resource_1eju7"]
+script = ExtResource("3_4gm2u")
+effect = &"inflict"
+display_name = "Box Cutter"
+description = "Hits can cause Bleeding (50%)."
+amount = 50
+tags = Array[StringName]([&"bleeding"])
+affects = "Bleeding"
+
+[resource]
+script = ExtResource("4_vs6oi")
+kind = 5
+family = 4
+modifiers = SubResource("Resource_fqoui")
+passives = Array[ExtResource("3_4gm2u")]([SubResource("Resource_1eju7")])
+basic_power_percent = 85
+id = &"box_cutter"
+display_name = "Box Cutter"
+description = "PLACEHOLDER description."
+price = 800
+usable_in_combat = false

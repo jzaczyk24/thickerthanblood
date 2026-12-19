@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_wep6c"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_tji7a"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_ul7fk"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_hf2yt"]
+
+[sub_resource type="Resource" id="Resource_1ixe1"]
+script = ExtResource("2_tji7a")
+speed = -12
+
+[sub_resource type="Resource" id="Resource_asy77"]
+script = ExtResource("3_ul7fk")
+effect = &"immune"
+display_name = "Plastic Couch Cover"
+description = "Prevents Bleeding."
+tags = Array[StringName]([&"bleed"])
+
+[resource]
+script = ExtResource("4_hf2yt")
+modifiers = SubResource("Resource_1ixe1")
+passives = Array[ExtResource("3_ul7fk")]([SubResource("Resource_asy77")])
+id = &"plastic_couch_cover"
+display_name = "Plastic Couch Cover"
+description = "PLACEHOLDER description."
+price = 800
+usable_in_combat = false

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_2r1k4"]
+
+[resource]
+script = ExtResource("1_2r1k4")
+id = &"stunned"
+display_name = "Stunned"
+duration = 1
+stun = true

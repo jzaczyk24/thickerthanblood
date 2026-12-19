@@ -114,5 +114,13 @@ func _passes(condition: Dictionary) -> bool:
 	if condition.is_empty():
 		return true
 	var value: Variant = state.get_flag(condition["flag"])
-	var result: bool = value == condition["equals"] if condition.has("equals") else bool(value)
+	var result: bool
+	if condition.has("equals"):
+		var expected: Variant = condition["equals"]
+		# An unset flag (false) never equals a number or text, and comparing
+		# them would be an error.
+		var numbers: bool = (value is int or value is float) and (expected is int or expected is float)
+		result = value == expected if numbers or typeof(value) == typeof(expected) else false
+	else:
+		result = FlagGate.truthy(value)
 	return not result if condition["negate"] else result

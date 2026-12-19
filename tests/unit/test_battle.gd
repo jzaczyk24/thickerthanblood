@@ -62,9 +62,11 @@ func test_turn_order_by_speed() -> void:
 	var player := _character(50, 0, 5, 0, 8)
 	var battle := _battle(player, [slow, fast] as Array[CharacterState])
 	var order: Array[Combatant] = battle.get_turn_order()
+	assert_eq(order.size(), 8, "eight upcoming actions")
 	assert_eq(order[0].state, fast)
 	assert_eq(order[1].state, player)
-	assert_eq(order[2].state, slow)
+	assert_eq(order[2].state, fast, "the fast one comes round again before the slow one")
+	assert_true(order.slice(0, 3).all(func(c: Combatant) -> bool: return c.state != slow))
 	assert_eq(battle.get_current_actor().state, fast, "fastest acts first")
 	assert_true(not battle.is_player_turn())
 
@@ -95,13 +97,52 @@ func test_damage_is_at_least_one() -> void:
 
 func test_turn_passes_after_action() -> void:
 	var player := _character(50, 0, 5, 0, 10)
-	var battle := _battle(player, [_character(50, 0, 5, 0, 1)] as Array[CharacterState])
+	var battle := _battle(player, [_character(50, 0, 5, 0, 10)] as Array[CharacterState])
 	battle.attack(battle.enemies[0])
 	assert_true(not battle.is_player_turn(), "enemy's turn now")
 	assert_eq(battle.attack(battle.enemies[0]), null, "can't act out of turn")
 	assert_true(battle.run_enemy_turn() != null)
 	assert_true(battle.is_player_turn())
-	assert_eq(battle.round_number, 2)
+	assert_eq(battle.turn_count, 3)
+
+
+func test_much_faster_side_acts_several_times_in_a_row() -> void:
+	var player := _character(500, 0, 1, 0, 30)
+	var battle := _battle(player, [_character(500, 0, 1, 0, 9)] as Array[CharacterState])
+	var streak: int = 0
+	while battle.is_player_turn():
+		battle.attack(battle.enemies[0])
+		streak += 1
+	# Bare hands recover quickly (70 work): four.
+	assert_eq(streak, 4, "SPD 30 against 9, quick bare-hand basics: four actions before the enemy's first")
+
+
+func test_party_of_four_takes_turns_and_loses_only_when_all_down() -> void:
+	var allies: Array[CharacterState] = [_character(1, 0, 5, 0, 9), _character(1, 0, 5, 0, 8), _character(1, 0, 5, 0, 7)]
+	var lead := _character(1, 0, 5, 0, 10)
+	var battle := Battle.new(lead, [_character(5000, 0, 50, 0, 1)] as Array[CharacterState], inventory, rng, allies)
+	battle.start()
+	assert_eq(battle.party.size(), 4)
+	var acted: Array[CharacterState] = []
+	for i: int in 4:
+		assert_true(battle.is_player_turn())
+		acted.append(battle.get_current_actor().state)
+		battle.attack(battle.enemies[0])
+	assert_eq(acted, [lead, allies[0], allies[1], allies[2]] as Array[CharacterState], "fastest first")
+	var downs: int = 0
+	while not battle.is_over():
+		if battle.is_player_turn():
+			battle.attack(battle.enemies[0])
+		else:
+			battle.run_enemy_turn()
+			downs += 1
+			if not battle.is_over():
+				assert_eq(battle.get_living_party().size(), 4 - downs, "one down per hit")
+				for member: Combatant in battle.party:
+					if member.is_out():
+						assert_true(not battle.get_turn_order().has(member), "the fallen leave the queue")
+	assert_eq(battle.outcome, Battle.Outcome.DEFEAT)
+	assert_eq(downs, 4)
 
 
 func test_special_spends_stamina_and_hits_harder() -> void:
@@ -133,7 +174,7 @@ func test_item_heals_and_uses_turn() -> void:
 	player.take_damage(50)
 	player.spend_stamina(10)
 	inventory.add(SLICE)
-	var battle := _battle(player, [_character(50, 0, 5, 0, 1)] as Array[CharacterState])
+	var battle := _battle(player, [_character(50, 0, 5, 0, 10)] as Array[CharacterState])
 	var action: BattleAction = battle.use_item(SLICE)
 	assert_eq(action.kind, BattleAction.Kind.ITEM)
 	assert_eq(action.amount, 30)
@@ -212,7 +253,7 @@ func test_scripted_defeat() -> void:
 
 func test_defeated_enemy_loses_its_turn() -> void:
 	var player := _character(100, 0, 100, 0, 10)
-	var enemies: Array[CharacterState] = [_character(10, 0, 5, 0, 5), _character(500, 0, 5, 0, 4)]
+	var enemies: Array[CharacterState] = [_character(10, 0, 5, 0, 10), _character(500, 0, 5, 0, 10)]
 	var battle := _battle(player, enemies)
 	battle.attack(battle.enemies[0])
 	assert_eq(battle.get_current_actor(), battle.enemies[1], "the fallen one is skipped")

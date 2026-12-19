@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_4x58g"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_fcuoh"]
+[ext_resource type="Resource" path="res://data/statuses/kits/toned_down.tres" id="3_he0u4"]
+
+[resource]
+script = ExtResource("1_4x58g")
+id = &"alex_watch_your_tone"
+display_name = "Watch Your Tone"
+description = "Reduce enemy STR."
+stamina_cost = 8
+tags = Array[StringName]([&"command"])
+power_percent = 0
+statuses = Array[ExtResource("2_fcuoh")]([ExtResource("3_he0u4")])
+status_chance = 90

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_rudvo"]
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="2_1qu2v"]
+
+[resource]
+script = ExtResource("2_1qu2v")
+id = &"communion_money"
+title = "The communion money"
+neighborhood = "Whitestone"
+giver = "PLACEHOLDER kid on 14th Avenue"
+objectives = Array[String](["PLACEHOLDER objective: ask the kid's mother about the communion money.", "PLACEHOLDER objective: price a used console.", "PLACEHOLDER objective: tell the kid what a used console costs."])
+progression_event = &"side_whitestone_communion_money"
+fund_label = "Communion money (not yours)"

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="FamilyData" format=3]
+
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="1_bq67n"]
+[ext_resource type="Script" path="res://src/items/family_data.gd" id="2_y1vcx"]
+
+[sub_resource type="Resource" id="Resource_8qyow"]
+script = ExtResource("1_bq67n")
+effect = &"combo_damage"
+display_name = "Unarmed proficiency"
+description = "Multi-hit moves deal 10% more damage."
+amount = 10
+affects = "Combos"
+group = &"proficiency"
+
+[sub_resource type="Resource" id="Resource_kfyg8"]
+script = ExtResource("1_bq67n")
+effect = &"counter_damage"
+display_name = "Unarmed proficiency"
+description = "Counters deal 25% more damage."
+amount = 25
+affects = "Counters"
+group = &"proficiency"
+
+[sub_resource type="Resource" id="Resource_24imy"]
+script = ExtResource("1_bq67n")
+effect = &"sp_on_contact"
+display_name = "Unarmed proficiency"
+description = "Restore 2 SP when an attack connects."
+amount = 2
+affects = "SP"
+group = &"proficiency"
+
+[resource]
+script = ExtResource("2_y1vcx")
+display_name = "Unarmed"
+specialty = "Combos, counters and SP recovery"
+grades = "Damage B · Speed S · Stagger C"
+basic_recovery = 70.0
+proficiency = Array[ExtResource("1_bq67n")]([SubResource("Resource_8qyow"), SubResource("Resource_kfyg8"), SubResource("Resource_24imy")])

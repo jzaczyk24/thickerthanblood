@@ -76,8 +76,8 @@ func test_sells_one_of_each_slot() -> void:
 	var slots: Dictionary[int, bool] = {}
 	for item: ItemData in SHOP.stock:
 		assert_true(item is EquipmentData, "%s is gear" % item.display_name)
-		slots[(item as EquipmentData).slot] = true
-	assert_eq(slots.size(), 3, "clothing, weapon and accessory")
+		slots[(item as EquipmentData).kind] = true
+	assert_eq(slots.size(), 3, "tops, a weapon and an accessory")
 
 
 func test_buy_better_clothing_put_it_on_and_see_the_stats() -> void:
@@ -101,9 +101,9 @@ func test_buy_better_clothing_put_it_on_and_see_the_stats() -> void:
 	await physics_frames(2)
 	await _press(&"menu_open")
 	assert_true(level.item_menu.is_open(), "item menu")
-	assert_true(level.item_menu.get_options().has("Clothing: -"), "nothing worn yet")
+	assert_true(level.item_menu.get_options().has("Top: -"), "nothing worn yet")
 	await _press(&"interact")
-	assert_eq(GameState.player.get_equipped(EquipmentData.Slot.CLOTHING), JACKET, "wearing it")
+	assert_eq(GameState.player.get_equipped(EquipmentData.Slot.TOP), JACKET, "wearing it")
 	assert_eq(GameState.player.get_stats().defense, defense_before + JACKET.modifiers.defense, "defense up")
-	assert_true(level.item_menu.get_options().has("Clothing: Leather jacket"), "menu shows it worn")
-	assert_true(level.item_menu._footer.text.contains("DEF %d" % (defense_before + JACKET.modifiers.defense)), "menu shows the new stats")
+	assert_true(level.item_menu.get_options().has("Top: Leather jacket"), "menu shows it worn")
+	assert_true(level.item_menu._footer.text.contains("VIT %d" % (defense_before + JACKET.modifiers.defense)), "menu shows the new stats")

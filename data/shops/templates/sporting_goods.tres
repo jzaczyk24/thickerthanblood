@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_jri7h"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_un2o3"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/ordinary/wooden_baseball_bat.tres" id="3_unscg"]
+[ext_resource type="Resource" path="res://data/equipment/aluminum_bat.tres" id="4_41ih3"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/ordinary/hockey_stick.tres" id="5_2tdh2"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/ordinary/imported_fighting_gloves.tres" id="6_88w11"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/ordinary/boxing_wraps.tres" id="7_ulhvk"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/basketball_sneakers.tres" id="8_1f0yb"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/black_fitted.tres" id="9_vgrcg"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/throwback_jersey.tres" id="10_fyxp5"]
+
+[resource]
+script = ExtResource("1_jri7h")
+id = &"sporting_goods"
+display_name = "PLACEHOLDER sporting goods (Modell's spot)"
+stock = Array[ExtResource("2_un2o3")]([ExtResource("3_unscg"), ExtResource("4_41ih3"), ExtResource("5_2tdh2"), ExtResource("6_88w11"), ExtResource("7_ulhvk"), ExtResource("8_1f0yb"), ExtResource("9_vgrcg"), ExtResource("10_fyxp5")])
+template = &"sporting_goods"

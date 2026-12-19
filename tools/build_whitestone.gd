@@ -1,0 +1,643 @@
+extends SceneTree
+## Builds Whitestone beyond 150th Street (docs/levels/WHITESTONE.md):
+##
+##   python3 tools/whitestone/make_14th_ave.py
+##   godot --headless --path . -s res://tools/build_street_art.gd -- res://tools/data/14th_ave_west_blockout.json res://src/levels/whitestone/14th_ave_west_art.tscn 37,9 47,9 56,9
+##   godot --headless --path . -s res://tools/build_street_art.gd -- res://tools/data/14th_ave_east_blockout.json res://src/levels/whitestone/14th_ave_east_art.tscn 15,9
+##   godot --headless --path . -s res://tools/build_whitestone.gd
+##   godot --headless --path . -s res://tools/build_150th_street.gd
+##
+## Writes src/levels/whitestone/: 14th Avenue west (149th St to 150th St)
+## and east (150th St to Clintonville St), the deli, the barber shop, the
+## electronics shop, the 2002 Morales apartment, and 150th_street_life.tscn
+## (the Q14 stop and the walk-offs onto 14th Avenue), which
+## tools/build_150th_street.gd instances into the 150th Street level.
+## Derived scenes: re-run rather than edit by hand.
+##
+## Every character is a placeholder figure with a debug name (F3). Lines are
+## in data/dialogue/whitestone_*.txt.
+
+const Parts := preload("res://tools/level_parts.gd")
+
+const TILE: int = 32
+const SOURCE: int = 0
+const DIR: String = "res://src/levels/whitestone/"
+const WEST: String = DIR + "14th_ave_west.tscn"
+const EAST: String = DIR + "14th_ave_east.tscn"
+const DELI: String = DIR + "deli.tscn"
+const BARBER: String = DIR + "barber_shop.tscn"
+const ELECTRONICS: String = DIR + "electronics_shop.tscn"
+const APARTMENT: String = DIR + "morales_apartment.tscn"
+const LIFE: String = DIR + "150th_street_life.tscn"
+const STREET_150TH: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
+const STREET_150TH_WIDTH: float = 64 * 32
+const WEST_DATA: String = "res://tools/data/14th_ave_west_blockout.json"
+const EAST_DATA: String = "res://tools/data/14th_ave_east_blockout.json"
+const WEST_ART: String = DIR + "14th_ave_west_art.tscn"
+const EAST_ART: String = DIR + "14th_ave_east_art.tscn"
+
+const STREET_SCRIPT: String = "res://src/levels/whitestone/whitestone_street.gd"
+const ROOM_SCRIPT: String = "res://src/levels/neighborhood_level.gd"
+const APARTMENT_SCRIPT: String = "res://src/levels/whitestone/morales_apartment.gd"
+const CALLBACK_SCRIPT: String = "res://src/levels/whitestone/car_callback.gd"
+const Q14_SCRIPT: String = "res://src/world/neighborhood/q14_stop.gd"
+const GATE_SCRIPT: String = "res://src/world/neighborhood/flag_gate.gd"
+const MARKER_SCRIPT: String = "res://src/world/neighborhood/quest_marker.gd"
+const CHATTER_SCRIPT: String = "res://src/world/neighborhood/ambient_chatter.gd"
+const ALARM_SCRIPT: String = "res://src/world/neighborhood/car_alarm.gd"
+const STORY_PROP: String = "res://src/world/props/story_prop.gd"
+const STORY_ZONE: String = "res://src/world/story_zone.gd"
+const BLOCK_SCENE: String = "res://src/world/props/placeholder_block.tscn"
+const PROP_SCENE: String = "res://src/world/props/street_prop.tscn"
+const LOOT_SCENE: String = "res://src/world/props/loot_container.tscn"
+const D: String = "res://data/dialogue/"
+const ART: String = "res://assets/environment/whitestone/"
+const FRAMING: String = "res://data/prologue/street_hockey_framing.tres"
+
+const GROUND_TILES: Dictionary[String, Vector2i] = {
+	".": Vector2i(0, 0), "s": Vector2i(1, 0), "a": Vector2i(2, 0), "h": Vector2i(3, 0),
+	"B": Vector2i(4, 0), "T": Vector2i(5, 0), "l": Vector2i(0, 5), "R": Vector2i(1, 5),
+	"L": Vector2i(2, 5), "v": Vector2i(3, 5), "z": Vector2i(4, 5), "p": Vector2i(5, 5),
+	"c": Vector2i(0, 8), "d": Vector2i(3, 8),
+}
+## The walk-off onto 14th Avenue spans these rows of each map (both
+## sidewalks, kerbs and road). 14th Avenue is rows 11-19 here and 59-67 on
+## 150th Street.
+const AVENUE_ROWS_HERE := Vector2i(9, 21)
+const AVENUE_OFFSET_150TH: int = 48
+const EDGE_DEPTH: float = 12.0
+const FLOOR: Vector2i = Vector2i(0, 8)
+const WALL_TOP: Vector2i = Vector2i(0, 6)
+const WALL: Vector2i = Vector2i(1, 6)
+const WALL_WINDOW: Vector2i = Vector2i(2, 6)
+const WOOD: Color = Color(0.5, 0.36, 0.24)
+const STEEL: Color = Color(0.6, 0.62, 0.66)
+const FABRIC: Color = Color(0.55, 0.2, 0.2)
+const INVISIBLE: Color = Color(0, 0, 0, 0)
+
+var _root: Node2D
+var _world: Node2D
+var _box: CanvasLayer
+var _shop_menu: CanvasLayer
+var _player: Node2D
+var _ok: bool = true
+
+
+func _initialize() -> void:
+	_west()
+	_east()
+	_deli()
+	_barber()
+	_electronics()
+	_apartment()
+	_life_150th()
+	quit(0 if _ok else 1)
+
+
+# ---- streets -------------------------------------------------------------------------
+
+func _west() -> void:
+	var data: Dictionary = _street("WhitestoneWest", WEST_DATA, WEST_ART, false)
+	var size: Vector2i = _size(data)
+	var right: float = size.x * TILE
+	# East edge: onto 150th Street's west end of 14th Avenue.
+	_edge_exit("To150thSt", right - EDGE_DEPTH, &"from_14th_west")
+	Parts.add_spawn(_root, _world, &"from_150th", Vector2(right - 56.0, 10 * TILE + 16.0), Vector2.LEFT)
+	_shop_door("DeliDoor", _spot(data, "deli_door"), DELI, &"deli_front")
+	_shop_door("BarberDoor", _spot(data, "barber_door"), BARBER, &"barber_front")
+	_shop_door("ElectronicsDoor", _spot(data, "electronics_door"), ELECTRONICS, &"electronics_front")
+	_player.position = Vector2(right - 56.0, 10 * TILE + 16.0)
+
+	var car_cell: Vector2i = _spot(data, "car")
+	var car: Node2D = _car("DiStefanoCar", Vector2(car_cell * TILE) + Vector2(0, 60), true, "the brothers' car")
+	_gate(car, &"", &"whitestone_car_parked_east")
+	Parts.add_spawn(_root, _world, &"car_west", Vector2(car_cell.x * TILE, 10 * TILE + 16.0), Vector2.DOWN)
+
+	_street_prop("Payphone", "props/payphone.png", _cell_base(_spot(data, "payphone")) + Vector2(0, -2), Vector2i(20, 78), 6.0)
+	_street_prop("NewsBox", "props/news_box.png", _cell_base(_spot(data, "news_box")) + Vector2(0, -2), Vector2i(13, 44), 6.0)
+	_street_prop("Mums1", "props/mums.png", Vector2(66 * TILE, 9 * TILE + 24), Vector2i(14, 28), 0.0)
+	_street_prop("Mums2", "props/mums.png", Vector2(75 * TILE, 9 * TILE + 24), Vector2i(14, 28), 0.0)
+	_street_prop("Flag1", "props/flag.png", Vector2(84 * TILE + 8, 9 * TILE + 6), Vector2i(4, 52), 0.0)
+	_street_prop("Mailbox1", "props/mailbox.png", Vector2(62 * TILE, 10 * TILE + 26), Vector2i(16, 46), 8.0)
+	_car("ParkedCar1", Vector2(30 * TILE, 18 * TILE + 28), false, "")
+	_car("ParkedCar2", Vector2(80 * TILE, 18 * TILE + 28), false, "")
+
+	# Regulars outside the deli: overheard, never a prompt.
+	var a: Node2D = _npc("DeliRegular1", Vector2(34 * TILE, 10 * TILE + 20), "", 2, "PLACEHOLDER regular")
+	var b: Node2D = _npc("DeliRegular2", Vector2(35 * TILE + 8, 10 * TILE + 20), "", 6, "PLACEHOLDER regular")
+	_chatter("DeliChatter", Rect2(31 * TILE, 9 * TILE, 7 * TILE, 4 * TILE), [a, b], [
+		"DeliRegular1: PLACEHOLDER overheard: an argument about baseball caps.",
+		"DeliRegular2: PLACEHOLDER overheard: the end of that argument.",
+	])
+	_save(WEST)
+
+
+func _east() -> void:
+	var data: Dictionary = _street("WhitestoneEast", EAST_DATA, EAST_ART, true)
+	_edge_exit("To150thSt", 0.0, &"from_14th_east")
+	Parts.add_spawn(_root, _world, &"from_150th", Vector2(56.0, 10 * TILE + 16.0), Vector2.RIGHT)
+	_player.position = Vector2(56.0, 10 * TILE + 16.0)
+	_shop_door("ApartmentDoor", _spot(data, "apartment_door"), APARTMENT, &"apartment_front")
+
+	# James's bakery front, the landmark of the street hockey shot.
+	var bakery: Vector2i = _spot(data, "bakery_front")
+	_street_prop("Bakery", "shops/bakery.png", Vector2(bakery.x * TILE, (bakery.y + 1) * TILE), Vector2i(0, 224), 0.0)
+	_callback(Vector2(bakery.x * TILE + 28.0, (bakery.y + 1) * TILE) - (load(FRAMING) as StreetHockeyFraming).landmark_offset)
+
+	var car_cell: Vector2i = _spot(data, "car")
+	var car: Node2D = _car("DiStefanoCar", Vector2(car_cell * TILE) + Vector2(0, 60), true, "the brothers' car")
+	_gate(car, &"whitestone_car_parked_east", &"")
+	Parts.add_spawn(_root, _world, &"car_east", Vector2(car_cell.x * TILE, 10 * TILE + 16.0), Vector2.DOWN)
+
+	# The lawn chair summit.
+	var chairs: Vector2 = _cell_base(_spot(data, "summit_chairs"))
+	var guy1: Node2D = _npc("SummitGuy1", chairs + Vector2(-8, -4), D + "whitestone_summit.txt", 0, "PLACEHOLDER retired guy")
+	_marker(guy1, &"lawn_chair_summit", [1, 2])
+	var guy2: Node2D = _npc("SummitGuy2", chairs + Vector2(32, -4), D + "whitestone_summit_2.txt", 0, "PLACEHOLDER retired guy")
+	var guy3: Node2D = _npc("SummitGuy3", chairs + Vector2(72, -4), D + "whitestone_summit_3.txt", 0, "PLACEHOLDER retired guy")
+	for i: int in 3:
+		_prop("LawnChair%d" % (i + 1), Rect2(chairs + Vector2(-20 + i * 40, -6), Vector2(24, 10)), FABRIC, "", false)
+	_chatter("SummitChatter", Rect2(chairs + Vector2(-96, -32), Vector2(240, 96)), [guy1, guy2, guy3], [
+		"SummitGuy1: PLACEHOLDER overheard: who came home late.",
+		"SummitGuy2: PLACEHOLDER overheard: who's hiring.",
+		"SummitGuy3: PLACEHOLDER overheard: who's stopped going to Mass.",
+	])
+	var porch: Vector2 = _cell_base(_spot(data, "neighbor_porch"))
+	var neighbor: Node2D = _npc("Neighbor", porch + Vector2(0, -4), D + "whitestone_neighbor.txt", 0, "PLACEHOLDER neighbor")
+	_marker(neighbor, &"lawn_chair_summit", [0, 3])
+	var package: Node2D = _prop("PackageOnPorch", Rect2(porch + Vector2(18, -14), Vector2(14, 10)), WOOD, "package", false)
+	_gate(package, &"whitestone_package_delivered", &"")
+
+	# The communion money.
+	var kid: Node2D = _npc("CommunionKid", _cell_base(_spot(data, "kid")) + Vector2(0, -4), D + "whitestone_communion_kid.txt", 0, "PLACEHOLDER kid")
+	_marker(kid, &"communion_money", [0, 3])
+	var mother: Node2D = _npc("CommunionMother", _cell_base(_spot(data, "mother")) + Vector2(0, -4), D + "whitestone_communion_mother.txt", 0, "PLACEHOLDER mother")
+	_marker(mother, &"communion_money", [1])
+
+	# The mechanic (improvised weapons) and the jacket on his coat hook.
+	_npc("Mechanic", _cell_base(_spot(data, "mechanic")) + Vector2(0, -4), D + "whitestone_mechanic.txt", 0, "PLACEHOLDER mechanic")
+	var hook: Vector2 = _cell_base(_spot(data, "coat_hook"))
+	_loot("CoatHook", hook + Vector2(0, -6), &"whitestone_coat_hook", "PLACEHOLDER coat hook",
+			["res://data/equipment/neighborhood/whitestone_athletic_club_jacket.tres"])
+
+	# Ambient: Wrong Whitestone, bulk pickup, neighbors talking, a car alarm.
+	var driver: Node2D = _npc("LostDriver", _cell_base(_spot(data, "lost_driver")) + Vector2(0, 4), D + "whitestone_wrong_whitestone.txt", 4, "PLACEHOLDER lost guy")
+	_gate(driver, &"", &"amb_wrong_whitestone_done", false)
+	var pickup: Vector2 = _cell_base(_spot(data, "bulk_pickup"))
+	_npc("SanitationCrew", pickup + Vector2(0, 4), D + "whitestone_bulk_pickup.txt", 4, "PLACEHOLDER sanitation crew")
+	_prop("CurbCouch", Rect2(pickup + Vector2(24, -18), Vector2(56, 22)), FABRIC, "couch (bulk pickup)", true)
+	var chat: Vector2 = _cell_base(_spot(data, "neighbors_chat"))
+	var n1: Node2D = _npc("NeighborA", chat + Vector2(-14, 4), "", 2, "PLACEHOLDER neighbor")
+	var n2: Node2D = _npc("NeighborB", chat + Vector2(14, 4), "", 6, "PLACEHOLDER neighbor")
+	_chatter("NeighborsChatter", Rect2(chat + Vector2(-112, -64), Vector2(224, 128)), [n1, n2], [
+		"NeighborA: PLACEHOLDER overheard: giving directions by a business that closed two years ago.",
+		"NeighborB: PLACEHOLDER overheard: correcting him, then giving the exact same directions.",
+	])
+	var alarm_cell: Vector2i = _spot(data, "alarm_car")
+	var alarm_car: Node2D = _car("AlarmCar", Vector2(alarm_cell * TILE) + Vector2(0, 28), false, "")
+	var alarm := Area2D.new()
+	alarm.set_script(load(ALARM_SCRIPT))
+	alarm.name = "Alarm"
+	Parts.own(_root, alarm_car, alarm)
+	_box_shape(alarm, Rect2(-80, -72, 160, 96))
+	_street_prop("Mums1", "props/mums.png", Vector2(64 * TILE, 9 * TILE + 24), Vector2i(14, 28), 0.0)
+	_street_prop("Flag1", "props/flag.png", Vector2(13 * TILE, 9 * TILE + 6), Vector2i(4, 52), 0.0)
+	_street_prop("Mailbox1", "props/mailbox.png", Vector2(46 * TILE + 16, 10 * TILE + 26), Vector2i(16, 46), 8.0)
+	_car("ParkedCar1", Vector2(68 * TILE, 18 * TILE + 28), false, "")
+	_save(EAST)
+
+
+## The 2002 street hockey shot, built hidden; [CarCallback] stages it.
+func _callback(anchor: Vector2) -> void:
+	var node := Node2D.new()
+	node.set_script(load(CALLBACK_SCRIPT))
+	node.name = "CarCallback"
+	node.position = anchor
+	node.set(&"anchor", anchor)
+	Parts.own(_root, _world, node)
+	node.unique_name_in_owner = true
+	node.y_sort_enabled = true
+	var goal: Node2D = (load(BLOCK_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	goal.set_script(load(STORY_PROP))
+	goal.name = "Goal"
+	goal.set(&"size", Vector2(48, 20))
+	goal.set(&"color", Color(0.85, 0.2, 0.2))
+	goal.set(&"label_text", "PLACEHOLDER hockey goal")
+	goal.set(&"solid", false)
+	Parts.own(_root, node, goal)
+	for kid_name: String in ["StickKid", "Goalie"]:
+		var kid: Node2D = Parts.add_npc(_root, node, kid_name, Vector2.ZERO, "", _box)
+		_debug_name(kid, "PLACEHOLDER kid")
+	var car := Sprite2D.new()
+	car.name = "Car"
+	car.texture = load(ART + "props/sedan.png")
+	car.rotation = -PI / 2.0
+	car.z_index = 1
+	Parts.own(_root, node, car)
+	var point := Marker2D.new()
+	point.name = "CameraPoint"
+	Parts.own(_root, node, point)
+
+
+func _street(root_name: String, data_path: String, art_path: String, is_east: bool) -> Dictionary:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(data_path))
+	var size: Vector2i = _size(data)
+	_begin(root_name, STREET_SCRIPT, size)
+	_root.set(&"music_cue", &"150th_street")
+	_root.set(&"is_east", is_east)
+	var visit: Array[StringName] = [&"mechanic_lesson_this_visit"]
+	_root.set(&"visit_flags", visit)
+	var tile_set: TileSet = load("res://assets/placeholder/tiles/street_tiles.tres")
+	var ground: TileMapLayer = _root.get_node(^"Ground")
+	var rows: Array = data["ground"]
+	for y: int in rows.size():
+		var row: String = rows[y]
+		for x: int in row.length():
+			ground.set_cell(Vector2i(x, y), SOURCE, GROUND_TILES[row[x]])
+	var solids := TileMapLayer.new()
+	solids.name = "Buildings"
+	solids.tile_set = tile_set
+	solids.y_sort_enabled = true
+	Parts.own(_root, _world, solids)
+	for entry: Array in data["solids"]:
+		solids.set_cell(Vector2i(int(entry[0]), int(entry[1])), SOURCE, Vector2i(int(entry[2]), int(entry[3])))
+	solids.set_script(load("res://src/world/covered_tile_layer.gd"))
+	var covered: Array[Rect2i] = [Rect2i(Vector2i.ZERO, size)]
+	solids.set(&"covered_rects", covered)
+	var art: Node2D = (load(art_path) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	Parts.own(_root, _world, art)
+	_finish_level(size)
+	_labels(data["labels"])
+	return data
+
+
+## A walk-off along 14th Avenue at [param x] (a thin strip down the map's
+## edge) to the 150th Street level.
+func _edge_exit(door_name: String, x: float, target_spawn: StringName) -> void:
+	var top: float = AVENUE_ROWS_HERE.x * TILE
+	var height: float = (AVENUE_ROWS_HERE.y - AVENUE_ROWS_HERE.x + 1) * TILE
+	Parts.add_door(_root, _world, door_name, Rect2(x, top, EDGE_DEPTH, height), STREET_150TH, target_spawn)
+
+
+## A door in a south-facing front at [param cell]: walk up into it.
+func _shop_door(door_name: String, cell: Vector2i, level: String, spawn_id: StringName) -> void:
+	var wall_bottom: float = (cell.y + 1) * TILE
+	Parts.add_door(_root, _world, door_name, Rect2(cell.x * TILE + 4.0, wall_bottom, TILE - 8.0, 4.0), level, &"entrance")
+	Parts.add_spawn(_root, _world, spawn_id, Vector2(cell.x * TILE + TILE / 2.0, wall_bottom + 24.0), Vector2.DOWN)
+	_street_prop(door_name + "Art", "modules/door.png", Vector2(cell.x * TILE + TILE / 2.0, wall_bottom), Vector2i(18, 76), 0.0)
+
+
+# ---- rooms ---------------------------------------------------------------------------
+
+func _deli() -> void:
+	var size := Vector2i(14, 10)
+	_room("WhitestoneDeli", size, WEST, &"deli_front")
+	_block("CounterTop", Vector2(4 * TILE, 6 * TILE), Vector2(6 * TILE, 32), 24.0, WOOD)
+	_block("DeliCase", Vector2(10.5 * TILE, 3 * TILE + 24), Vector2(5 * TILE, 24), 24.0, Color(0.75, 0.85, 0.9))
+	_prop("CoffeeUrn", Rect2(Vector2(1.5 * TILE, 5 * TILE - 30), Vector2(20, 30)), STEEL, "coffee urn", true)
+	var counter: Node2D = _npc("Counter", Vector2(4 * TILE, 5 * TILE - 8), D + "whitestone_deli_counter.txt", 0, "PLACEHOLDER counter guy", 32.0)
+	counter.set(&"shop", load("res://data/shops/whitestone_deli.tres"))
+	counter.set(&"shop_menu", _shop_menu)
+	_save(DELI)
+
+
+func _barber() -> void:
+	var size := Vector2i(12, 10)
+	_room("WhitestoneBarber", size, WEST, &"barber_front")
+	var visit: Array[StringName] = [&"barber_heard_this_visit"]
+	_root.set(&"visit_flags", visit)
+	for i: int in 3:
+		_block("Chair%d" % (i + 1), Vector2((3 + i * 3) * TILE, 5 * TILE), Vector2(28, 28), 20.0, FABRIC)
+	_block("Mirror", Vector2(6 * TILE, 3 * TILE + 8), Vector2(9 * TILE, 8), 8.0, Color(0.8, 0.9, 0.95))
+	var barber: Node2D = _npc("Barber", Vector2(4 * TILE, 5 * TILE + 8), D + "whitestone_barber.txt", 0, "PLACEHOLDER barber")
+	_marker(barber, &"barbers_story", [0, 1, 2])
+	_save(BARBER)
+
+
+func _electronics() -> void:
+	var size := Vector2i(12, 10)
+	_room("WhitestoneElectronics", size, WEST, &"electronics_front")
+	_block("CounterTop", Vector2(4 * TILE, 6 * TILE), Vector2(6 * TILE, 32), 24.0, WOOD)
+	_block("Shelves", Vector2(9.5 * TILE, 3 * TILE + 24), Vector2(4 * TILE, 24), 24.0, Color(0.4, 0.4, 0.45))
+	var clerk: Node2D = _npc("Clerk", Vector2(4 * TILE, 5 * TILE - 8), D + "whitestone_electronics_clerk.txt", 0, "PLACEHOLDER clerk", 32.0)
+	clerk.set(&"shop", load("res://data/shops/templates/electronics.tres"))
+	clerk.set(&"shop_menu", _shop_menu)
+	_marker(clerk, &"communion_money", [2])
+	_save(ELECTRONICS)
+
+
+## The Morales apartment in 2002 (STORY_BIBLE.md: "let him go back to the
+## apartment"). Hall closet, the crucifix, the kitchen where his father
+## stood. Where its door belongs on 14th Avenue is James's call.
+func _apartment() -> void:
+	var size := Vector2i(16, 12)
+	_room("MoralesApartment2002", size, EAST, &"apartment_front", APARTMENT_SCRIPT)
+	_block("KitchenCounter", Vector2(12 * TILE, 3 * TILE + 24), Vector2(6 * TILE, 24), 24.0, Color(0.85, 0.85, 0.82))
+	_block("KitchenTable", Vector2(11 * TILE, 7 * TILE), Vector2(3 * TILE, 40), 30.0, WOOD)
+	_block("HallWall", Vector2(6.5 * TILE, 7 * TILE), Vector2(16, 4 * TILE), 4 * TILE, Color(0.55, 0.5, 0.45))
+	_prop("TV", Rect2(Vector2(14.2 * TILE, 5 * TILE), Vector2(28, 24)), Color(0.15, 0.15, 0.2), "TV", true, true)
+	_loot("HallCloset", Vector2(2 * TILE, 4 * TILE), &"morales_hall_closet", "hall closet", [
+		"res://data/equipment/neighborhood/jhs_194_gym_shirt.tres",
+		"res://data/equipment/neighborhood/plastic_couch_cover.tres",
+		"res://data/keepsakes/the_good_towels.tres",
+	])
+	_loot("Crucifix", Vector2(4.5 * TILE, 3 * TILE + 8), &"morales_crucifix_palm", "crucifix",
+			["res://data/keepsakes/last_years_palm.tres"])
+	# Where his father stood (FathersHandsMemory.FATHER_SPOT's place in the
+	# kitchen). Walking onto it starts the memory once it's unlocked.
+	_zone("FatherSpot", Rect2(Vector2(12 * TILE, 5 * TILE), Vector2(32, 28)))
+	Parts.add_spawn(_root, _world, &"from_memory", Vector2(10 * TILE, 5 * TILE + 16), Vector2.DOWN)
+	_save(APARTMENT)
+
+
+# ---- 150th Street --------------------------------------------------------------------
+
+## The Q14 stop and the two walk-offs onto 14th Avenue, instanced into the
+## 150th Street level by tools/build_150th_street.gd.
+func _life_150th() -> void:
+	_root = Node2D.new()
+	_root.name = "WhitestoneLife"
+	_root.y_sort_enabled = true
+	_world = _root
+	_box = null
+	var top: float = (AVENUE_ROWS_HERE.x + AVENUE_OFFSET_150TH) * TILE
+	var height: float = (AVENUE_ROWS_HERE.y - AVENUE_ROWS_HERE.x + 1) * TILE
+	Parts.add_door(_root, _root, "To14thAveWest", Rect2(0, top, EDGE_DEPTH, height), WEST, &"from_150th")
+	Parts.add_door(_root, _root, "To14thAveEast", Rect2(STREET_150TH_WIDTH - EDGE_DEPTH, top, EDGE_DEPTH, height), EAST, &"from_150th")
+	# On the road: a bike rack stands on the west end of the kerb.
+	var avenue_y: float = (61 * TILE) + 16.0
+	Parts.add_spawn(_root, _root, &"from_14th_west", Vector2(56.0, avenue_y), Vector2.RIGHT)
+	Parts.add_spawn(_root, _root, &"from_14th_east", Vector2(STREET_150TH_WIDTH - 56.0, avenue_y), Vector2.LEFT)
+
+	# The 150th Street stop south of 14th Avenue (OSM bus stop at 912, 2520).
+	var stop := Node2D.new()
+	stop.set_script(load(Q14_SCRIPT))
+	stop.name = "Q14Stop"
+	stop.y_sort_enabled = true
+	Parts.own(_root, _root, stop)
+	_world = stop
+	var woman: Node2D = _npc("Q14Woman", Vector2(870, 2548), D + "whitestone_q14_woman.txt", 0, "PLACEHOLDER older woman")
+	_gate(woman, &"", &"amb_q14_lift_ready", false)
+	# Pulled up alongside him, on 150th Street at the kerb.
+	var car: Node2D = _car("Q14WomansCar", Vector2(990, 2700), false, "")
+	_gate(car, &"amb_q14_lift_ready", &"")
+	var driver: Node2D = _npc("Q14WomanInCar", Vector2(870, 2690), D + "whitestone_q14_woman.txt", 2, "PLACEHOLDER older woman (in her car)")
+	driver.set(&"dialogue_section", &"lift")
+	_gate(driver, &"amb_q14_lift_ready", &"")
+	_save(LIFE)
+
+
+# ---- pieces --------------------------------------------------------------------------
+
+func _begin(root_name: String, script_path: String, size: Vector2i) -> void:
+	_root = Node2D.new()
+	_root.set_script(load(script_path))
+	_root.name = root_name
+	var ground := TileMapLayer.new()
+	ground.name = "Ground"
+	ground.tile_set = load("res://assets/placeholder/tiles/street_tiles.tres")
+	ground.z_index = -10
+	Parts.own(_root, _root, ground)
+	Parts.add_bounds(_root, Vector2(size * TILE))
+	_world = Node2D.new()
+	_world.name = "World"
+	_world.y_sort_enabled = true
+	Parts.own(_root, _root, _world)
+
+
+func _finish_level(size: Vector2i) -> void:
+	_player = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	_player.name = "Player"
+	Parts.own(_root, _world, _player)
+	_player.unique_name_in_owner = true
+	Parts.add_follower(_root, _world, _player)
+	var camera: GameCamera = (load("res://src/camera/game_camera.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	Parts.own(_root, _root, camera)
+	camera.unique_name_in_owner = true
+	camera.target = _player
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = size.x * TILE
+	camera.limit_bottom = size.y * TILE
+	var overlay: CanvasLayer = (load("res://src/debug/debug_overlay.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	Parts.own(_root, _root, overlay)
+	overlay.set(&"player", _player)
+	_box = Parts.add_dialogue_box(_root, _player)
+	_shop_menu = Parts.add_menus(_root, _player)
+
+
+## A placeholder room like the bodega: back wall with windows, side walls,
+## a doorway at the bottom back out to [param street] at [param street_spawn].
+func _room(root_name: String, size: Vector2i, street: String, street_spawn: StringName, script_path: String = ROOM_SCRIPT) -> void:
+	_begin(root_name, script_path, size)
+	var ground: TileMapLayer = _root.get_node(^"Ground")
+	var walls := TileMapLayer.new()
+	walls.name = "Buildings"
+	walls.tile_set = ground.tile_set
+	walls.y_sort_enabled = true
+	Parts.own(_root, _world, walls)
+	var door_columns: Array[int] = [size.x / 2 - 1, size.x / 2]
+	for y: int in size.y:
+		for x: int in size.x:
+			var cell := Vector2i(x, y)
+			ground.set_cell(cell, SOURCE, FLOOR)
+			if y < 3:
+				walls.set_cell(cell, SOURCE, WALL_WINDOW if y == 2 and x % 4 == 2 else WALL)
+			elif x == 0 or x == size.x - 1 or (y == size.y - 1 and x not in door_columns):
+				walls.set_cell(cell, SOURCE, WALL_TOP)
+	var door_left: float = door_columns[0] * TILE
+	var bottom: float = size.y * TILE
+	Parts.add_door(_root, _world, "ExitDoor", Rect2(door_left, bottom - 12.0, 2 * TILE, 12.0), street, street_spawn)
+	var spawn_at := Vector2(door_left + TILE, bottom - 32.0)
+	Parts.add_spawn(_root, _world, &"entrance", spawn_at, Vector2.UP)
+	_finish_level(size)
+	_player.position = spawn_at
+	_world.get_node(^"Alex").position = spawn_at + Vector2(0, -40)
+
+
+func _npc(npc_name: String, at: Vector2, dialogue: String, facing: int, debug_name: String, reach: float = 0.0) -> Node2D:
+	var npc: Node2D = Parts.add_npc(_root, _world, npc_name, at, dialogue, _box, reach)
+	npc.set(&"start_facing", facing)
+	_debug_name(npc, debug_name)
+	return npc
+
+
+## Who a placeholder figure stands for, shown with the F3 debug labels.
+func _debug_name(node: Node2D, text: String) -> void:
+	var label := Label.new()
+	label.name = "DebugName"
+	label.text = text
+	label.add_theme_font_size_override(&"font_size", 8)
+	label.add_theme_constant_override(&"outline_size", 3)
+	label.add_theme_color_override(&"font_outline_color", Color.BLACK)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.size = Vector2(120, 12)
+	label.position = Vector2(-60, -64)
+	label.z_index = 50
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Parts.own(_root, node, label)
+	label.add_to_group(&"debug_only", true)
+
+
+func _marker(node: Node2D, quest: StringName, stages: Array[int]) -> void:
+	var marker := Node2D.new()
+	marker.set_script(load(MARKER_SCRIPT))
+	marker.name = "QuestMarker"
+	marker.set(&"quest_id", quest)
+	marker.set(&"stages", stages)
+	Parts.own(_root, node, marker)
+
+
+func _gate(node: Node, show_if: StringName, hide_if: StringName, live: bool = true) -> void:
+	var gate := Node.new()
+	gate.set_script(load(GATE_SCRIPT))
+	gate.name = "FlagGate"
+	gate.set(&"show_if", show_if)
+	gate.set(&"hide_if", hide_if)
+	gate.set(&"live", live)
+	Parts.own(_root, node, gate)
+
+
+func _chatter(chat_name: String, rect: Rect2, speakers: Array[Node2D], lines: PackedStringArray) -> void:
+	var chat := Area2D.new()
+	chat.set_script(load(CHATTER_SCRIPT))
+	chat.name = chat_name
+	chat.position = rect.get_center()
+	Parts.own(_root, _world, chat)
+	_box_shape(chat, Rect2(-rect.size / 2.0, rect.size))
+	chat.set(&"lines", lines)
+	var paths: Array[NodePath] = []
+	for speaker: Node2D in speakers:
+		paths.append(chat.get_path_to(speaker))
+	chat.set(&"speakers", paths)
+
+
+func _box_shape(area: Node, rect: Rect2) -> void:
+	var shape := CollisionShape2D.new()
+	shape.name = "Shape"
+	var box := RectangleShape2D.new()
+	box.size = rect.size
+	shape.shape = box
+	shape.position = rect.get_center()
+	Parts.own(_root, area, shape)
+
+
+func _zone(zone_name: String, rect: Rect2) -> void:
+	var zone := Area2D.new()
+	zone.set_script(load(STORY_ZONE))
+	zone.name = zone_name
+	zone.position = rect.get_center()
+	Parts.own(_root, _world, zone)
+	zone.unique_name_in_owner = true
+	_box_shape(zone, Rect2(-rect.size / 2.0, rect.size))
+
+
+func _block(block_name: String, at: Vector2, size: Vector2, footprint: float, color: Color) -> void:
+	var block: PlaceholderBlock = (load(BLOCK_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	block.name = block_name
+	block.position = at
+	block.size = size
+	block.footprint_height = footprint
+	block.color = color
+	Parts.own(_root, _world, block)
+
+
+func _prop(prop_name: String, rect: Rect2, color: Color, label: String, solid: bool, interactive: bool = false) -> Node2D:
+	var block: Node2D = (load(BLOCK_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	block.set_script(load(STORY_PROP))
+	block.name = prop_name
+	block.position = Vector2(rect.get_center().x, rect.end.y)
+	block.set(&"size", rect.size)
+	block.set(&"footprint_height", rect.size.y)
+	block.set(&"color", color)
+	block.set(&"label_text", label)
+	block.set(&"solid", solid)
+	block.set(&"interactive", interactive)
+	Parts.own(_root, _world, block)
+	block.unique_name_in_owner = true
+	return block
+
+
+## A car parked along 14th Avenue: James's sedan, turned to face east.
+func _car(car_name: String, base: Vector2, interactive: bool, label: String) -> Node2D:
+	var car: Node2D = _prop(car_name, Rect2(base - Vector2(60, 56), Vector2(120, 56)), INVISIBLE, label, true, interactive)
+	car.set(&"reach", Vector2(150, 110))
+	var sprite := Sprite2D.new()
+	sprite.name = "Art"
+	sprite.texture = load(ART + "props/sedan.png")
+	sprite.rotation = -PI / 2.0
+	sprite.position = Vector2(0, -30)
+	Parts.own(_root, car, sprite)
+	return car
+
+
+func _loot(loot_name: String, at: Vector2, loot_id: StringName, label: String, items: Array[String]) -> void:
+	var box: Node2D = (load(LOOT_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	box.name = loot_name
+	box.position = at
+	box.set(&"loot_id", loot_id)
+	box.set(&"label_text", label)
+	box.set(&"size", Vector2(28, 28))
+	box.set(&"footprint_height", 16.0)
+	box.set(&"color", WOOD)
+	var contents: Array[ItemData] = []
+	for path: String in items:
+		contents.append(load(path) as ItemData)
+	box.set(&"contents", contents)
+	Parts.own(_root, _world, box)
+
+
+func _street_prop(prop_name: String, texture: String, at: Vector2, base: Vector2i, radius: float) -> void:
+	var prop: Node2D = (load(PROP_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	prop.name = prop_name
+	prop.position = at
+	prop.set(&"texture", load(ART + texture))
+	prop.set(&"base", base)
+	prop.set(&"footprint_radius", radius)
+	Parts.own(_root, _world, prop)
+
+
+func _labels(labels: Array) -> void:
+	var holder := Node2D.new()
+	holder.name = "MapLabels"
+	holder.z_index = 50
+	Parts.own(_root, _root, holder)
+	holder.add_to_group(&"debug_only", true)
+	for i: int in labels.size():
+		var entry: Dictionary = labels[i]
+		var label := Label.new()
+		label.name = "Label%d" % (i + 1)
+		label.text = String(entry["name"])
+		label.position = Vector2(float(entry["x"]) * TILE - 80.0, float(entry["y"]) * TILE - 16.0)
+		label.size = Vector2(160.0, 32.0)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.add_theme_font_size_override(&"font_size", 12)
+		label.add_theme_constant_override(&"outline_size", 4)
+		label.add_theme_color_override(&"font_outline_color", Color.BLACK)
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		Parts.own(_root, holder, label)
+
+
+func _size(data: Dictionary) -> Vector2i:
+	return Vector2i(int(data["size"][0]), int(data["size"][1]))
+
+
+func _spot(data: Dictionary, spot_name: String) -> Vector2i:
+	var xy: Array = data["spots"][spot_name]
+	return Vector2i(int(xy[0]), int(xy[1]))
+
+
+## The bottom-centre of [param cell]: where a figure standing in it has its feet.
+func _cell_base(cell: Vector2i) -> Vector2:
+	return Vector2(cell.x * TILE + TILE / 2.0, (cell.y + 1) * TILE - 4.0)
+
+
+func _save(path: String) -> void:
+	var packed := PackedScene.new()
+	var err: Error = packed.pack(_root)
+	if err == OK:
+		err = ResourceSaver.save(packed, path)
+	print("Saved %s: %s" % [path, error_string(err)])
+	if err != OK:
+		_ok = false
+	_root.free()

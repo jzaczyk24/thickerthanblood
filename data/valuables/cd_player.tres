@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_bb86s"]
+
+[resource]
+script = ExtResource("1_bb86s")
+base_usd = 25
+id = &"cd_player"
+display_name = "Portable CD Player"
+description = "Forty seconds of anti-skip protection. Approximately thirty-eight seconds of optimism."
+price = 2500
+usable_in_combat = false

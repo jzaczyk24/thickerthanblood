@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_dor16"]
+[ext_resource type="SpriteFrames" path="res://assets/combat/party/dee_battle.tres" id="2_i1yoh"]
+[ext_resource type="Resource" path="res://data/kits/dee.tres" id="2_omd1x"]
+[ext_resource type="Texture2D" path="res://assets/portraits/party/64/dee_2002_neutral.png" id="2_qpmtl"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_a5lww"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_1wive"]
+[ext_resource type="Resource" path="res://data/abilities/dee/ankle_breaker.tres" id="6_i1yoh"]
+[ext_resource type="Resource" path="res://data/abilities/dee/five_finger_discount.tres" id="7_6v4yx"]
+[ext_resource type="Resource" path="res://data/abilities/dee/limited_release.tres" id="8_ve5n3"]
+[ext_resource type="Resource" path="res://data/abilities/dee/check_your_pockets.tres" id="9_qcr7y"]
+[ext_resource type="Resource" path="res://data/abilities/dee/windmill.tres" id="10_lyapr"]
+[ext_resource type="Resource" path="res://data/abilities/dee/catch_a_brick.tres" id="11_5gnot"]
+[ext_resource type="Resource" path="res://data/abilities/dee/deadstock.tres" id="12_f2f4d"]
+[ext_resource type="Resource" path="res://data/abilities/dee/you_missed.tres" id="13_p2k7q"]
+[ext_resource type="Resource" path="res://data/abilities/dee/double_or_nothing.tres" id="14_1sfjo"]
+[ext_resource type="Resource" path="res://data/abilities/dee/no_refunds.tres" id="15_okxil"]
+[ext_resource type="Resource" path="res://data/abilities/dee/final_sale.tres" id="16_km44k"]
+[ext_resource type="Resource" path="res://data/abilities/dee/run_it_back.tres" id="17_aylo3"]
+
+[sub_resource type="Resource" id="Resource_i1yoh"]
+script = ExtResource("1_dor16")
+max_health = 65
+max_stamina = 28
+attack = 12
+defense = 4
+speed = 14
+technique = 12
+luck = 14
+
+[resource]
+script = ExtResource("3_a5lww")
+id = &"dee"
+display_name = "Dee"
+base_stats = SubResource("Resource_i1yoh")
+skills = Array[ExtResource("4_1wive")]([ExtResource("6_i1yoh"), ExtResource("7_6v4yx"), ExtResource("8_ve5n3"), ExtResource("9_qcr7y"), ExtResource("10_lyapr"), ExtResource("11_5gnot"), ExtResource("12_f2f4d"), ExtResource("13_p2k7q"), ExtResource("14_1sfjo"), ExtResource("15_okxil"), ExtResource("16_km44k"), ExtResource("17_aylo3")])
+kit = ExtResource("2_omd1x")
+favored_families = Array[int]([9, 1, 4])
+portrait = ExtResource("2_qpmtl")
+battle_frames = ExtResource("2_i1yoh")
+battle_sprite_height = 64

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_hcrs3"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_b5l1s"]
+
+[resource]
+script = ExtResource("1_hcrs3")
+id = &"duo_supply_and_demand"
+display_name = "Supply and Demand"
+description = "Summoned attack with extra damage and loot."
+tags = Array[StringName]([&"call"])
+effect = &"supply_and_demand"
+power_percent = 230
+counterable = false

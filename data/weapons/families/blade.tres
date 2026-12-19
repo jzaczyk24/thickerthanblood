@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="FamilyData" format=3]
+
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="1_uknh7"]
+[ext_resource type="Script" path="res://src/items/family_data.gd" id="2_0bd4t"]
+
+[sub_resource type="Resource" id="Resource_ivrfb"]
+script = ExtResource("1_uknh7")
+effect = &"inflict"
+display_name = "Blade proficiency"
+description = "Hits can cause Bleeding (25%)."
+amount = 25
+tags = Array[StringName]([&"bleeding"])
+affects = "Bleeding"
+group = &"proficiency"
+
+[sub_resource type="Resource" id="Resource_5icwb"]
+script = ExtResource("1_uknh7")
+effect = &"vs_light_armor"
+display_name = "Blade proficiency"
+description = "20% more damage against lightly armored foes (VIT 8 or less)."
+amount = 20
+limit = 8
+affects = "Light armor"
+group = &"proficiency"
+
+[resource]
+script = ExtResource("2_0bd4t")
+family = 4
+display_name = "Blades"
+specialty = "Bleeding and pressure against lightly armored targets"
+grades = "Damage A · Speed A · Stagger D"
+basic_power_percent = 115
+basic_recovery = 85.0
+proficiency = Array[ExtResource("1_uknh7")]([SubResource("Resource_ivrfb"), SubResource("Resource_5icwb")])

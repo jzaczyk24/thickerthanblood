@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_jq3c7"]
+
+[resource]
+script = ExtResource("1_jq3c7")
+id = &"golden_hour"
+display_name = "Golden Hour"
+harmful = false
+duration = 1
+survive_fatal = true

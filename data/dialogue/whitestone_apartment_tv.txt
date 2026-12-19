@@ -1,0 +1,7 @@
+# The TV in the Morales apartment kitchen ("Around the borough": the local news
+# channel on in kitchens). The doc names a real channel; the game needs a
+# fictional one. PLACEHOLDER for James.
+
+== start
+PLACEHOLDER: the local news, on low.
+-> END

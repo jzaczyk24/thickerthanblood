@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LoadoutData" format=3]
+
+[ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_1shhd"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="2_5uy5v"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/black_fitted.tres" id="3_8vmi5"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/heavyweight_hoodie.tres" id="4_l7acv"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/cargo_pants.tres" id="5_t06qp"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/white_uptowns.tres" id="6_6co1r"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/digital_shock_watch.tres" id="7_2ikex"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/gold_cuban_link.tres" id="8_5u1cw"]
+
+[resource]
+script = ExtResource("1_1shhd")
+id = &"sergio_street_brawler"
+display_name = "Sergio · Street Brawler"
+character = &"player"
+slots = Dictionary[int, ExtResource("2_5uy5v")]({
+0: ExtResource("3_8vmi5"),
+1: ExtResource("4_l7acv"),
+2: ExtResource("5_t06qp"),
+3: ExtResource("6_6co1r"),
+4: ExtResource("7_2ikex"),
+5: ExtResource("8_5u1cw")
+})

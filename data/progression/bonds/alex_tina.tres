@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BondData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/reward_data.gd" id="1_sw068"]
+[ext_resource type="Resource" path="res://data/abilities/duos/old_friends.tres" id="2_6nfwn"]
+[ext_resource type="Script" path="res://src/progression/bond_data.gd" id="3_vu2hj"]
+
+[sub_resource type="Resource" id="Resource_hrpkr"]
+script = ExtResource("1_sw068")
+id = &"at_care"
+title = "Tina regains +1 charge for care"
+description = "PLACEHOLDER."
+kind = &"kit"
+character = &"tina"
+field = &"charges_for_care"
+amount = 1
+
+[sub_resource type="Resource" id="Resource_nq4ga"]
+script = ExtResource("1_sw068")
+id = &"at_duo"
+title = "Pair attack: Old Friends"
+description = "PLACEHOLDER."
+rank = 2
+kind = &"duo"
+ability = ExtResource("2_6nfwn")
+
+[sub_resource type="Resource" id="Resource_wen8j"]
+script = ExtResource("1_sw068")
+id = &"at_contact_attorney"
+title = "Network: Personal injury attorney answers"
+description = "PLACEHOLDER."
+rank = 3
+kind = &"contact"
+character = &"alex"
+contact_id = &"pending_litigation"
+
+[sub_resource type="Resource" id="Resource_8yxr5"]
+script = ExtResource("1_sw068")
+id = &"at_everybody"
+title = "Everybody Eats +10%"
+description = "PLACEHOLDER."
+rank = 4
+kind = &"kit"
+character = &"alex"
+field = &"relationship_percent"
+amount = 10
+
+[resource]
+script = ExtResource("3_vu2hj")
+id = &"alex_tina"
+display_name = "Alex & Tina"
+first = &"alex"
+second = &"tina"
+rewards = Array[ExtResource("1_sw068")]([SubResource("Resource_hrpkr"), SubResource("Resource_nq4ga"), SubResource("Resource_wen8j"), SubResource("Resource_8yxr5")])

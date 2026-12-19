@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LoadoutData" format=3]
+
+[ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_xggpb"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="2_k180u"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/black_fitted.tres" id="3_2hexu"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/heavyweight_hoodie.tres" id="4_ufe1q"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/cargo_pants.tres" id="5_b5ge3"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/white_uptowns.tres" id="6_nm82t"]
+[ext_resource type="Resource" path="res://data/equipment/heirlooms/morales_family_rosary.tres" id="7_e1ada"]
+[ext_resource type="Resource" path="res://data/equipment/heirlooms/ettores_watch.tres" id="8_xvjx0"]
+
+[resource]
+script = ExtResource("1_xggpb")
+id = &"sergio_gantry"
+display_name = "Sergio · Gantry"
+character = &"player"
+slots = Dictionary[int, ExtResource("2_k180u")]({
+0: ExtResource("3_2hexu"),
+1: ExtResource("4_ufe1q"),
+2: ExtResource("5_b5ge3"),
+3: ExtResource("6_nm82t"),
+4: ExtResource("7_e1ada"),
+5: ExtResource("8_xvjx0")
+})

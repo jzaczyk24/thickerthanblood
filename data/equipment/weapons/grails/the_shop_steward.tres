@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_6t4ot"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_txc07"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_v611t"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_2kucv"]
+
+[sub_resource type="Resource" id="Resource_5b3lk"]
+script = ExtResource("2_txc07")
+attack = 5
+
+[sub_resource type="Resource" id="Resource_8ltcf"]
+script = ExtResource("3_v611t")
+effect = &"counter_after_cover"
+display_name = "The Shop Steward"
+description = "Counter after covering an ally."
+amount = 1
+affects = "Counters"
+
+[sub_resource type="Resource" id="Resource_cero5"]
+script = ExtResource("3_v611t")
+effect = &"low_ally_hunter"
+display_name = "The Shop Steward"
+description = "Extra damage to an enemy targeting an ally below 25% HP."
+amount = 25
+affects = "Attacks"
+
+[sub_resource type="Resource" id="Resource_pjp8m"]
+script = ExtResource("3_v611t")
+effect = &"sp_on_guard_break"
+display_name = "The Shop Steward"
+description = "Restore 5 SP on breaking guard."
+amount = 5
+affects = "SP"
+
+[sub_resource type="Resource" id="Resource_u333l"]
+script = ExtResource("3_v611t")
+effect = &"site_clearance_marks"
+display_name = "The Shop Steward"
+description = "During Site Clearance the wearer taps the handle twice. The crew hits the marked target’s guard first."
+amount = 1
+affects = "Site Clearance"
+
+[resource]
+script = ExtResource("4_2kucv")
+kind = 5
+family = 2
+modifiers = SubResource("Resource_5b3lk")
+passives = Array[ExtResource("3_v611t")]([SubResource("Resource_8ltcf"), SubResource("Resource_cero5"), SubResource("Resource_pjp8m"), SubResource("Resource_u333l")])
+tracks_acquisition = true
+unique = true
+id = &"the_shop_steward"
+display_name = "The Shop Steward"
+description = "A framing hammer. D.S. is stamped into the handle, somewhere under forty years of concrete dust."
+usable_in_combat = false

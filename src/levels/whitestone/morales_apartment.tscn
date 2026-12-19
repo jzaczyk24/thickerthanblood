@@ -1,0 +1,194 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/levels/whitestone/morales_apartment.gd" id="1_wl352"]
+[ext_resource type="TileSet" path="res://assets/placeholder/tiles/street_tiles.tres" id="2_abths"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="3_1qjh2"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="4_3obku"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="5_xby2f"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="6_ldff2"]
+[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="7_fumxe"]
+[ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="8_gtjri"]
+[ext_resource type="PackedScene" path="res://src/world/props/loot_container.tscn" id="9_yu5nh"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="10_qwdg8"]
+[ext_resource type="Resource" path="res://data/equipment/neighborhood/jhs_194_gym_shirt.tres" id="11_ivh2k"]
+[ext_resource type="Resource" path="res://data/equipment/neighborhood/plastic_couch_cover.tres" id="12_codi1"]
+[ext_resource type="Resource" path="res://data/keepsakes/the_good_towels.tres" id="13_d6aoi"]
+[ext_resource type="Resource" path="res://data/keepsakes/last_years_palm.tres" id="14_ec2ge"]
+[ext_resource type="Script" path="res://src/world/story_zone.gd" id="15_bhpxw"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="16_11324"]
+[ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="17_a2tn6"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="18_jx8mi"]
+[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="19_gsoti"]
+[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="20_56wsa"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_i6rcb"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fsc4v"]
+distance = -384.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_f35tk"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2ypud"]
+normal = Vector2(-1, 0)
+distance = -512.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nf5w"]
+size = Vector2(64, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dsdi0"]
+size = Vector2(32, 28)
+
+[node name="MoralesApartment2002" type="Node2D" unique_id=1455220841]
+script = ExtResource("1_wl352")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1456285323]
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAgAAAABAAAAAAAAAAgAAAACAAAAAAAAAAgAAAADAAAAAAAAAAgAAAAEAAAAAAAAAAgAAAAFAAAAAAAAAAgAAAAGAAAAAAAAAAgAAAAHAAAAAAAAAAgAAAAIAAAAAAAAAAgAAAAJAAAAAAAAAAgAAAAKAAAAAAAAAAgAAAALAAAAAAAAAAgAAAAMAAAAAAAAAAgAAAANAAAAAAAAAAgAAAAOAAAAAAAAAAgAAAAPAAAAAAAAAAgAAAAAAAEAAAAAAAgAAAABAAEAAAAAAAgAAAACAAEAAAAAAAgAAAADAAEAAAAAAAgAAAAEAAEAAAAAAAgAAAAFAAEAAAAAAAgAAAAGAAEAAAAAAAgAAAAHAAEAAAAAAAgAAAAIAAEAAAAAAAgAAAAJAAEAAAAAAAgAAAAKAAEAAAAAAAgAAAALAAEAAAAAAAgAAAAMAAEAAAAAAAgAAAANAAEAAAAAAAgAAAAOAAEAAAAAAAgAAAAPAAEAAAAAAAgAAAAAAAIAAAAAAAgAAAABAAIAAAAAAAgAAAACAAIAAAAAAAgAAAADAAIAAAAAAAgAAAAEAAIAAAAAAAgAAAAFAAIAAAAAAAgAAAAGAAIAAAAAAAgAAAAHAAIAAAAAAAgAAAAIAAIAAAAAAAgAAAAJAAIAAAAAAAgAAAAKAAIAAAAAAAgAAAALAAIAAAAAAAgAAAAMAAIAAAAAAAgAAAANAAIAAAAAAAgAAAAOAAIAAAAAAAgAAAAPAAIAAAAAAAgAAAAAAAMAAAAAAAgAAAABAAMAAAAAAAgAAAACAAMAAAAAAAgAAAADAAMAAAAAAAgAAAAEAAMAAAAAAAgAAAAFAAMAAAAAAAgAAAAGAAMAAAAAAAgAAAAHAAMAAAAAAAgAAAAIAAMAAAAAAAgAAAAJAAMAAAAAAAgAAAAKAAMAAAAAAAgAAAALAAMAAAAAAAgAAAAMAAMAAAAAAAgAAAANAAMAAAAAAAgAAAAOAAMAAAAAAAgAAAAPAAMAAAAAAAgAAAAAAAQAAAAAAAgAAAABAAQAAAAAAAgAAAACAAQAAAAAAAgAAAADAAQAAAAAAAgAAAAEAAQAAAAAAAgAAAAFAAQAAAAAAAgAAAAGAAQAAAAAAAgAAAAHAAQAAAAAAAgAAAAIAAQAAAAAAAgAAAAJAAQAAAAAAAgAAAAKAAQAAAAAAAgAAAALAAQAAAAAAAgAAAAMAAQAAAAAAAgAAAANAAQAAAAAAAgAAAAOAAQAAAAAAAgAAAAPAAQAAAAAAAgAAAAAAAUAAAAAAAgAAAABAAUAAAAAAAgAAAACAAUAAAAAAAgAAAADAAUAAAAAAAgAAAAEAAUAAAAAAAgAAAAFAAUAAAAAAAgAAAAGAAUAAAAAAAgAAAAHAAUAAAAAAAgAAAAIAAUAAAAAAAgAAAAJAAUAAAAAAAgAAAAKAAUAAAAAAAgAAAALAAUAAAAAAAgAAAAMAAUAAAAAAAgAAAANAAUAAAAAAAgAAAAOAAUAAAAAAAgAAAAPAAUAAAAAAAgAAAAAAAYAAAAAAAgAAAABAAYAAAAAAAgAAAACAAYAAAAAAAgAAAADAAYAAAAAAAgAAAAEAAYAAAAAAAgAAAAFAAYAAAAAAAgAAAAGAAYAAAAAAAgAAAAHAAYAAAAAAAgAAAAIAAYAAAAAAAgAAAAJAAYAAAAAAAgAAAAKAAYAAAAAAAgAAAALAAYAAAAAAAgAAAAMAAYAAAAAAAgAAAANAAYAAAAAAAgAAAAOAAYAAAAAAAgAAAAPAAYAAAAAAAgAAAAAAAcAAAAAAAgAAAABAAcAAAAAAAgAAAACAAcAAAAAAAgAAAADAAcAAAAAAAgAAAAEAAcAAAAAAAgAAAAFAAcAAAAAAAgAAAAGAAcAAAAAAAgAAAAHAAcAAAAAAAgAAAAIAAcAAAAAAAgAAAAJAAcAAAAAAAgAAAAKAAcAAAAAAAgAAAALAAcAAAAAAAgAAAAMAAcAAAAAAAgAAAANAAcAAAAAAAgAAAAOAAcAAAAAAAgAAAAPAAcAAAAAAAgAAAAAAAgAAAAAAAgAAAABAAgAAAAAAAgAAAACAAgAAAAAAAgAAAADAAgAAAAAAAgAAAAEAAgAAAAAAAgAAAAFAAgAAAAAAAgAAAAGAAgAAAAAAAgAAAAHAAgAAAAAAAgAAAAIAAgAAAAAAAgAAAAJAAgAAAAAAAgAAAAKAAgAAAAAAAgAAAALAAgAAAAAAAgAAAAMAAgAAAAAAAgAAAANAAgAAAAAAAgAAAAOAAgAAAAAAAgAAAAPAAgAAAAAAAgAAAAAAAkAAAAAAAgAAAABAAkAAAAAAAgAAAACAAkAAAAAAAgAAAADAAkAAAAAAAgAAAAEAAkAAAAAAAgAAAAFAAkAAAAAAAgAAAAGAAkAAAAAAAgAAAAHAAkAAAAAAAgAAAAIAAkAAAAAAAgAAAAJAAkAAAAAAAgAAAAKAAkAAAAAAAgAAAALAAkAAAAAAAgAAAAMAAkAAAAAAAgAAAANAAkAAAAAAAgAAAAOAAkAAAAAAAgAAAAPAAkAAAAAAAgAAAAAAAoAAAAAAAgAAAABAAoAAAAAAAgAAAACAAoAAAAAAAgAAAADAAoAAAAAAAgAAAAEAAoAAAAAAAgAAAAFAAoAAAAAAAgAAAAGAAoAAAAAAAgAAAAHAAoAAAAAAAgAAAAIAAoAAAAAAAgAAAAJAAoAAAAAAAgAAAAKAAoAAAAAAAgAAAALAAoAAAAAAAgAAAAMAAoAAAAAAAgAAAANAAoAAAAAAAgAAAAOAAoAAAAAAAgAAAAPAAoAAAAAAAgAAAAAAAsAAAAAAAgAAAABAAsAAAAAAAgAAAACAAsAAAAAAAgAAAADAAsAAAAAAAgAAAAEAAsAAAAAAAgAAAAFAAsAAAAAAAgAAAAGAAsAAAAAAAgAAAAHAAsAAAAAAAgAAAAIAAsAAAAAAAgAAAAJAAsAAAAAAAgAAAAKAAsAAAAAAAgAAAALAAsAAAAAAAgAAAAMAAsAAAAAAAgAAAANAAsAAAAAAAgAAAAOAAsAAAAAAAgAAAAPAAsAAAAAAAgAAAA=")
+tile_set = ExtResource("2_abths")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1574770366]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1712440376]
+shape = SubResource("WorldBoundaryShape2D_i6rcb")
+
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=1973660757]
+shape = SubResource("WorldBoundaryShape2D_fsc4v")
+
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=963146321]
+shape = SubResource("WorldBoundaryShape2D_f35tk")
+
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=569119473]
+shape = SubResource("WorldBoundaryShape2D_2ypud")
+
+[node name="World" type="Node2D" parent="." unique_id=1146627684]
+y_sort_enabled = true
+
+[node name="Buildings" type="TileMapLayer" parent="World" unique_id=2086044346]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAMAAAAAAABAAYAAAANAAAAAAABAAYAAAAOAAAAAAABAAYAAAAPAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAMAAEAAAABAAYAAAANAAEAAAABAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAMAAIAAAABAAYAAAANAAIAAAABAAYAAAAOAAIAAAACAAYAAAAPAAIAAAABAAYAAAAAAAMAAAAAAAYAAAAPAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAAPAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAAPAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAAPAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAAPAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAAPAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAAPAAkAAAAAAAYAAAAAAAoAAAAAAAYAAAAPAAoAAAAAAAYAAAAAAAsAAAAAAAYAAAABAAsAAAAAAAYAAAACAAsAAAAAAAYAAAADAAsAAAAAAAYAAAAEAAsAAAAAAAYAAAAFAAsAAAAAAAYAAAAGAAsAAAAAAAYAAAAJAAsAAAAAAAYAAAAKAAsAAAAAAAYAAAALAAsAAAAAAAYAAAAMAAsAAAAAAAYAAAANAAsAAAAAAAYAAAAOAAsAAAAAAAYAAAAPAAsAAAAAAAYAAAA=")
+tile_set = ExtResource("2_abths")
+
+[node name="ExitDoor" type="Area2D" parent="World" unique_id=1494351998]
+position = Vector2(256, 378)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("3_1qjh2")
+target_level = "res://src/levels/whitestone/14th_ave_east.tscn"
+target_spawn = &"apartment_front"
+
+[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=1961047584]
+shape = SubResource("RectangleShape2D_7nf5w")
+
+[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=170538926]
+position = Vector2(256, 352)
+script = ExtResource("4_3obku")
+id = &"entrance"
+facing = Vector2(0, -1)
+
+[node name="Player" parent="World" unique_id=809308688 instance=ExtResource("5_xby2f")]
+unique_name_in_owner = true
+position = Vector2(256, 352)
+
+[node name="Alex" parent="World" unique_id=859112952 node_paths=PackedStringArray("leader") instance=ExtResource("6_ldff2")]
+position = Vector2(256, 312)
+leader = NodePath("../Player")
+
+[node name="KitchenCounter" parent="World" unique_id=2048201953 instance=ExtResource("7_fumxe")]
+position = Vector2(384, 120)
+size = Vector2(192, 24)
+footprint_height = 24.0
+color = Color(0.85, 0.85, 0.82, 1)
+
+[node name="KitchenTable" parent="World" unique_id=838744447 instance=ExtResource("7_fumxe")]
+position = Vector2(352, 224)
+size = Vector2(96, 40)
+footprint_height = 30.0
+color = Color(0.5, 0.36, 0.24, 1)
+
+[node name="HallWall" parent="World" unique_id=1761169832 instance=ExtResource("7_fumxe")]
+position = Vector2(208, 224)
+size = Vector2(16, 128)
+footprint_height = 128.0
+color = Color(0.55, 0.5, 0.45, 1)
+
+[node name="TV" parent="World" unique_id=2020944646 instance=ExtResource("7_fumxe")]
+unique_name_in_owner = true
+position = Vector2(468.4, 184)
+script = ExtResource("8_gtjri")
+label_text = "TV"
+solid = true
+interactive = true
+reach = Vector2(40, 40)
+art = null
+art_rect = Rect2(0, 0, 0, 0)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(28, 24)
+footprint_height = 24.0
+color = Color(0.15, 0.15, 0.2, 1)
+
+[node name="HallCloset" parent="World" unique_id=386060801 instance=ExtResource("9_yu5nh")]
+position = Vector2(64, 128)
+loot_id = &"morales_hall_closet"
+contents = Array[ExtResource("10_qwdg8")]([ExtResource("11_ivh2k"), ExtResource("12_codi1"), ExtResource("13_d6aoi")])
+label_text = "hall closet"
+size = Vector2(28, 28)
+footprint_height = 16.0
+color = Color(0.5, 0.36, 0.24, 1)
+
+[node name="Crucifix" parent="World" unique_id=1343819329 instance=ExtResource("9_yu5nh")]
+position = Vector2(144, 104)
+loot_id = &"morales_crucifix_palm"
+contents = Array[ExtResource("10_qwdg8")]([ExtResource("14_ec2ge")])
+label_text = "crucifix"
+size = Vector2(28, 28)
+footprint_height = 16.0
+color = Color(0.5, 0.36, 0.24, 1)
+
+[node name="FatherSpot" type="Area2D" parent="World" unique_id=315876321]
+unique_name_in_owner = true
+position = Vector2(400, 174)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("15_bhpxw")
+
+[node name="Shape" type="CollisionShape2D" parent="World/FatherSpot" unique_id=319457180]
+shape = SubResource("RectangleShape2D_dsdi0")
+
+[node name="Spawn_from_memory" type="Marker2D" parent="World" unique_id=1363751843]
+position = Vector2(320, 176)
+script = ExtResource("4_3obku")
+id = &"from_memory"
+
+[node name="GameCamera" parent="." unique_id=1716238949 node_paths=PackedStringArray("target") instance=ExtResource("16_11324")]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+limit_right = 512
+limit_bottom = 384
+target = NodePath("../World/Player")
+
+[node name="DebugOverlay" parent="." unique_id=437677754 node_paths=PackedStringArray("player") instance=ExtResource("17_a2tn6")]
+player = NodePath("../World/Player")
+
+[node name="DialogueBox" parent="." unique_id=2008554817 node_paths=PackedStringArray("player") instance=ExtResource("18_jx8mi")]
+unique_name_in_owner = true
+player = NodePath("../World/Player")
+
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=159016740 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+layer = 60
+visible = false
+script = ExtResource("19_gsoti")
+player = NodePath("../World/Player")
+
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1164215881 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+layer = 60
+visible = false
+script = ExtResource("20_56wsa")
+player = NodePath("../World/Player")

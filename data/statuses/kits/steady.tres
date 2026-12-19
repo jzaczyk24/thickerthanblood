@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_4vamh"]
+
+[resource]
+script = ExtResource("1_4vamh")
+id = &"steady"
+display_name = "I've Seen Worse"
+harmful = false
+duration = 3
+tags = Array[StringName]([&"prevent"])
+immune_tags = Array[StringName]([&"fear", &"intimidation"])

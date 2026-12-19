@@ -1,0 +1,7 @@
+# The Whitestone sanitation crew, out for bulk pickup (COMBAT_DESIGN.md,
+# contacts: Bulk Pickup comes from Sergio and Alex's bond, not from here).
+# PLACEHOLDER: a stand-in for James to replace.
+
+== start
+CREW: PLACEHOLDER: the sanitation crew, wrestling a couch onto the truck.
+-> END

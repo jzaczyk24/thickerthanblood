@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TinaKitData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/portraits/party/128/tina_ems_exhausted.png" id="1_0ueyt"]
+[ext_resource type="Texture2D" path="res://assets/portraits/party/128/tina_ems_reassuring.png" id="2_ch7hi"]
+[ext_resource type="Resource" path="res://data/statuses/kits/golden_hour.tres" id="3_r546h"]
+[ext_resource type="Texture2D" path="res://assets/portraits/party/128/tina_ems_command.png" id="4_yffud"]
+[ext_resource type="Script" path="res://src/combat/kits/tina_kit_data.gd" id="5_k20o0"]
+[ext_resource type="Texture2D" path="res://assets/portraits/party/128/tina_ems_focused.png" id="6_or1mh"]
+
+[resource]
+script = ExtResource("5_k20o0")
+golden_status = ExtResource("3_r546h")
+golden_portrait = ExtResource("2_ch7hi")
+order_portrait = ExtResource("4_yffud")
+stabilize_portrait = ExtResource("6_or1mh")
+exhausted_portrait = ExtResource("1_0ueyt")
+id = &"tina"
+signature_name = "Orders"
+ultimate_name = "Golden Hour"
+ultimate_description = "Revive everyone, refill HP, clear debuffs, refill charges; one fatal hit survived each."

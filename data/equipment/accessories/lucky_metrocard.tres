@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_4r2no"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_3s1ui"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_nfccc"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_v0h3p"]
+
+[sub_resource type="Resource" id="Resource_ior17"]
+script = ExtResource("2_3s1ui")
+
+[sub_resource type="Resource" id="Resource_4jhek"]
+script = ExtResource("3_nfccc")
+effect = &"bonus_action"
+display_name = "Lucky MetroCard"
+description = "10% chance of a bonus action after a normal action. Cannot chain."
+amount = 10
+affects = "Attack, skills, Guard, items"
+
+[resource]
+script = ExtResource("4_v0h3p")
+kind = 4
+modifiers = SubResource("Resource_ior17")
+passives = Array[ExtResource("3_nfccc")]([SubResource("Resource_4jhek")])
+id = &"lucky_metrocard"
+display_name = "Lucky MetroCard"
+description = "PLACEHOLDER description."
+price = 150
+usable_in_combat = false

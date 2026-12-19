@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_pbh5g"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_28nfk"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_smbjk"]
+[ext_resource type="Resource" path="res://data/abilities/dev/pump.tres" id="4_32tqt"]
+[ext_resource type="Resource" path="res://data/abilities/dev/haymaker.tres" id="5_han8u"]
+[ext_resource type="Resource" path="res://data/abilities/dev/stun.tres" id="6_g2rxo"]
+[ext_resource type="Resource" path="res://data/items/turbolixr.tres" id="7_0nvln"]
+
+[sub_resource type="Resource" id="Resource_n2ye2"]
+script = ExtResource("1_pbh5g")
+max_health = 420
+max_stamina = 60
+attack = 15
+defense = 10
+speed = 11
+technique = 12
+luck = 8
+
+[resource]
+script = ExtResource("2_28nfk")
+id = &"dev_boss"
+display_name = "PLACEHOLDER boss"
+base_stats = SubResource("Resource_n2ye2")
+special = ExtResource("4_32tqt")
+special_chance = 0.5
+skills = Array[ExtResource("3_smbjk")]([ExtResource("4_32tqt"), ExtResource("5_han8u"), ExtResource("6_g2rxo")])
+is_boss = true
+weaknesses = Array[StringName]([&"blunt"])
+steal_item = ExtResource("7_0nvln")

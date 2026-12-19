@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_iu7fg"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_gixbp"]
+
+[resource]
+script = ExtResource("1_iu7fg")
+id = &"alex_non_negotiable"
+display_name = "Non-Negotiable"
+description = "Heavy guard break."
+stamina_cost = 16
+tags = Array[StringName]([&"blunt", &"command"])
+power_percent = 160
+guard_break = true
+stagger_chance = 30

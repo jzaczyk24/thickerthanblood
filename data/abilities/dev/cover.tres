@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_iuele"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_pl538"]
+
+[resource]
+script = ExtResource("1_iuele")
+id = &"dev_cover"
+display_name = "PLACEHOLDER Cover"
+description = "PLACEHOLDER: shared-rule test move, not a character kit."
+stamina_cost = 6
+target = 3
+weight = 0
+power_percent = 0
+intercept = true

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_6x5ts"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_xha0d"]
+
+[resource]
+script = ExtResource("1_6x5ts")
+id = &"tina_first_aid"
+display_name = "First Aid"
+description = "Restore one ally's HP."
+stamina_cost = 6
+target = 2
+power_percent = 0
+heal_percent = 35

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_wfbg1"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_jypx1"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/two_way_pager.tres" id="3_5pg37"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/digital_shock_watch.tres" id="4_ropwb"]
+
+[resource]
+script = ExtResource("1_wfbg1")
+id = &"electronics"
+display_name = "PLACEHOLDER electronics shop"
+stock = Array[ExtResource("2_jypx1")]([ExtResource("3_5pg37"), ExtResource("4_ropwb")])
+buys = Array[StringName]([&"electronics"])
+template = &"electronics"

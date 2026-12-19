@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_w3cay"]
+[ext_resource type="Resource" path="res://data/abilities/weapons/cuando_lleguemos_a_casa.tres" id="2_vaor1"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="3_5r10g"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="4_2bnhx"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="5_dd1hu"]
+
+[sub_resource type="Resource" id="Resource_3r2f5"]
+script = ExtResource("3_5r10g")
+attack = 4
+
+[sub_resource type="Resource" id="Resource_e844y"]
+script = ExtResource("4_2bnhx")
+effect = &"never_miss"
+display_name = "La Chancla"
+description = "Always connects against a valid target."
+amount = 1
+affects = "Accuracy"
+
+[sub_resource type="Resource" id="Resource_w5wna"]
+script = ExtResource("4_2bnhx")
+effect = &"reach_any"
+display_name = "La Chancla"
+description = "Reaches anywhere on the field. The throw returns it to the wielder."
+amount = 1
+affects = "Targeting"
+
+[sub_resource type="Resource" id="Resource_i7bvw"]
+script = ExtResource("4_2bnhx")
+effect = &"crit_points"
+display_name = "La Chancla"
+description = "+25 critical chance."
+amount = 25
+affects = "Criticals"
+
+[sub_resource type="Resource" id="Resource_cyed6"]
+script = ExtResource("4_2bnhx")
+effect = &"inflict"
+display_name = "La Chancla"
+description = "Inflicts heavy intimidation (60%)."
+amount = 60
+tags = Array[StringName]([&"heavily_intimidated"])
+affects = "Intimidation"
+
+[sub_resource type="Resource" id="Resource_5dhwr"]
+script = ExtResource("4_2bnhx")
+effect = &"immune"
+display_name = "La Chancla"
+description = "Cannot be disarmed."
+tags = Array[StringName]([&"disarm"])
+affects = "Disarms"
+
+[resource]
+script = ExtResource("5_dd1hu")
+kind = 5
+family = 2
+modifiers = SubResource("Resource_3r2f5")
+passives = Array[ExtResource("4_2bnhx")]([SubResource("Resource_e844y"), SubResource("Resource_w5wna"), SubResource("Resource_i7bvw"), SubResource("Resource_cyed6"), SubResource("Resource_5dhwr")])
+grants_skills = Array[ExtResource("1_w3cay")]([ExtResource("2_vaor1")])
+tracks_acquisition = true
+unique = true
+id = &"la_chancla"
+display_name = "La Chancla"
+description = "Size 7. Floral pattern. Covered in blood."
+usable_in_combat = false

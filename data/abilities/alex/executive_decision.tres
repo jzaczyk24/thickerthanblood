@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_vs5k0"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_qgpsq"]
+
+[resource]
+script = ExtResource("1_vs5k0")
+id = &"alex_executive_decision"
+display_name = "Executive Decision"
+description = "Pull another ally's next turn to the front."
+stamina_cost = 24
+target = 3
+tags = Array[StringName]([&"command", &"assist"])
+power_percent = 0
+immediate = true

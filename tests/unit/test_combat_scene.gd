@@ -57,8 +57,13 @@ func test_shows_commands_on_players_turn() -> void:
 	var player := CharacterState.new(_character(50, 10, 10, 10, AbilityData.new()))
 	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
 	assert_true(await _wait_for(combat, CombatScene.Mode.COMMAND), "command menu")
-	assert_eq(combat.get_options().size(), 3)
+	assert_eq(combat.get_options(), CombatScene.COMMANDS)
 	assert_eq(combat.get_options()[0], "Attack")
+	combat.choose(4)
+	assert_eq(combat.get_message(), "No signature moves.", "no kit: signature shows why it's unavailable")
+	combat.choose(6)
+	assert_eq(combat.get_message(), "Can't escape this fight.")
+	assert_eq(combat.mode, CombatScene.Mode.COMMAND)
 
 
 func test_attacking_to_victory_reports_result_once() -> void:
@@ -98,8 +103,10 @@ func test_special_without_stamina_keeps_menu() -> void:
 	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
 	await _wait_for(combat, CombatScene.Mode.COMMAND)
 	combat.choose(1)
+	assert_eq(combat.mode, CombatScene.Mode.SKILL)
+	combat.choose(0)
 	assert_eq(combat.get_message(), "Not enough SP.")
-	assert_eq(combat.mode, CombatScene.Mode.COMMAND)
+	assert_eq(combat.mode, CombatScene.Mode.SKILL)
 	assert_eq(combat.battle.enemies[0].state.health, 50, "no turn taken")
 
 
@@ -109,7 +116,7 @@ func test_eating_from_item_menu() -> void:
 	inventory.add(SLICE)
 	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
 	await _wait_for(combat, CombatScene.Mode.COMMAND)
-	combat.choose(2)
+	combat.choose(3)
 	assert_eq(combat.mode, CombatScene.Mode.ITEM)
 	assert_true(combat.get_options()[0].begins_with(SLICE.display_name))
 	combat.choose(0)
@@ -126,6 +133,8 @@ func test_keyboard_picks_special() -> void:
 	await _wait_for(combat, CombatScene.Mode.COMMAND)
 	await _press(&"move_down")
 	await _press(&"interact")
+	assert_eq(combat.mode, CombatScene.Mode.SKILL)
+	await _press(&"interact")
 	assert_eq(player.stamina, 6, "special used")
 
 
@@ -133,7 +142,7 @@ func test_cancel_leaves_item_menu() -> void:
 	var player := CharacterState.new(_character(50, 10, 10, 10))
 	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
 	await _wait_for(combat, CombatScene.Mode.COMMAND)
-	combat.choose(2)
+	combat.choose(3)
 	assert_eq(combat.get_options()[0], "(nothing)")
 	await _press(&"cancel")
 	assert_eq(combat.mode, CombatScene.Mode.COMMAND)
@@ -145,7 +154,7 @@ func test_drinking_in_combat() -> void:
 	inventory.add(preload("res://data/items/spark_cola.tres"))
 	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
 	await _wait_for(combat, CombatScene.Mode.COMMAND)
-	combat.choose(2)
+	combat.choose(3)
 	combat.choose(0)
 	assert_eq(player.stamina, 20)
 	assert_true(combat.get_message().contains("drinks"), combat.get_message())
@@ -158,7 +167,76 @@ func test_turbolixr_in_combat_shows_the_cost() -> void:
 	inventory.add(preload("res://data/items/turbolixr.tres"))
 	var combat := _scene(player, [_character(50, 0, 1, 1)] as Array[CharacterData])
 	await _wait_for(combat, CombatScene.Mode.COMMAND)
-	combat.choose(2)
+	combat.choose(3)
 	combat.choose(0)
 	assert_eq(player.health, 85)
 	assert_true(combat.get_message().contains("SP +40, HP -15"), combat.get_message())
+
+
+func test_turn_order_strip_shows_eight_upcoming_actions() -> void:
+	var player_data := _character(50, 10, 10, 20)
+	player_data.display_name = "Sergio"
+	var enemy := _character(50, 0, 1, 10)
+	enemy.display_name = "Thug"
+	var combat := _scene(CharacterState.new(player_data), [enemy] as Array[CharacterData])
+	assert_true(await _wait_for(combat, CombatScene.Mode.COMMAND))
+	var names: PackedStringArray = combat.get_turn_order_names()
+	assert_eq(names.size(), 8)
+	assert_eq(names[0], "Sergio", "whoever is acting first")
+	# The cursor starts on Attack: the strip previews a bare-handed (quick) attack.
+	assert_eq(" ".join(names), " ".join(PackedStringArray(combat.battle.preview_turn_order(
+			combat.battle.attack_recovery()).map(
+			func(c: Combatant) -> String: return c.get_display_name()))), "matches the forecast")
+	assert_true(names.count("Sergio") > names.count("Thug"), "twice the speed, more slots")
+
+
+func test_four_party_members_and_several_enemies() -> void:
+	var lead := CharacterState.new(load("res://data/characters/player.tres"))
+	var allies: Array[CharacterState] = []
+	for id: String in ["alex", "dee", "tina"]:
+		allies.append(CharacterState.new(load("res://data/characters/%s.tres" % id)))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var combat: CombatScene = SCENE.instantiate()
+	combat.turn_delay = 0.0
+	var foes: Array[CharacterData] = [load("res://data/enemies/dev/punk.tres"), load("res://data/enemies/dev/punk.tres"), load("res://data/enemies/dev/heavy.tres")]
+	combat.setup(foes, lead, inventory, rng)
+	combat.setup_party(allies, true)
+	scratch.add_child(combat)
+	assert_true(await _wait_for(combat, CombatScene.Mode.COMMAND))
+	assert_eq(combat.battle.party.size(), 4)
+	assert_eq(combat.battle.enemies.size(), 3)
+	combat.choose(0)
+	assert_eq(combat.mode, CombatScene.Mode.TARGET, "three enemies: pick one")
+	assert_eq(combat.get_options().size(), 3)
+	await _press(&"cancel")
+	assert_eq(combat.mode, CombatScene.Mode.COMMAND)
+	combat.choose(6)
+	assert_true(await _wait_for(combat, CombatScene.Mode.ENDED))
+	assert_eq(combat.get_message(), "Got away.")
+
+
+func test_highlighting_previews_the_turn_order() -> void:
+	var data := _character(100, 50, 10, 10)
+	data.display_name = "Hero"
+	var quick := AbilityData.new()
+	quick.display_name = "Quick"
+	quick.weight = AbilityData.Weight.QUICK
+	var heavy := AbilityData.new()
+	heavy.display_name = "Heavy"
+	heavy.weight = AbilityData.Weight.HEAVY
+	data.skills = [quick, heavy] as Array[AbilityData]
+	var foe := _character(500, 0, 1, 9)
+	foe.display_name = "Foe"
+	var combat := _scene(CharacterState.new(data), [foe] as Array[CharacterData])
+	assert_true(await _wait_for(combat, CombatScene.Mode.COMMAND))
+	var plain: PackedStringArray = combat.get_turn_order_names()
+	combat.choose(1)
+	combat.highlight(0)
+	var with_quick: PackedStringArray = combat.get_turn_order_names()
+	combat.highlight(1)
+	var with_heavy: PackedStringArray = combat.get_turn_order_names()
+	assert_true(with_quick != with_heavy, "quick %s vs heavy %s" % [with_quick, with_heavy])
+	assert_eq(with_quick.count("Hero"), plain.count("Hero") + 1 if with_quick != plain else plain.count("Hero"))
+	assert_true(combat.is_previewing())
+	assert_eq(combat.battle.enemies[0].state.health, 500, "highlighting takes no turn")

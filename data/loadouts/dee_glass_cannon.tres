@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LoadoutData" format=3]
+
+[ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_q81qc"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="2_2b5fn"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/durag.tres" id="3_ilw6g"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/throwback_jersey.tres" id="4_ysktm"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/baggy_denim.tres" id="5_i1hrl"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/basketball_sneakers.tres" id="6_34bit"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/diamond_studs.tres" id="7_a78mt"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/lucky_metrocard.tres" id="8_7kfvc"]
+
+[resource]
+script = ExtResource("1_q81qc")
+id = &"dee_glass_cannon"
+display_name = "Dee · Glass Cannon"
+character = &"dee"
+slots = Dictionary[int, ExtResource("2_2b5fn")]({
+0: ExtResource("3_ilw6g"),
+1: ExtResource("4_ysktm"),
+2: ExtResource("5_i1hrl"),
+3: ExtResource("6_34bit"),
+4: ExtResource("7_a78mt"),
+5: ExtResource("8_7kfvc")
+})

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_at4pi"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_8cghm"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/swiss_automatic.tres" id="3_t2lc7"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/ordinary/boombox.tres" id="4_ikfln"]
+
+[resource]
+script = ExtResource("1_at4pi")
+id = &"pawnshop"
+display_name = "PLACEHOLDER pawnshop"
+stock = Array[ExtResource("2_8cghm")]([ExtResource("3_t2lc7"), ExtResource("4_ikfln")])
+buys = Array[StringName]([&"electronics"])
+template = &"pawnshop"

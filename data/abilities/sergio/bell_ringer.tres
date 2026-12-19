@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_c06dd"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_q2bn1"]
+[ext_resource type="Resource" path="res://data/statuses/kits/stunned.tres" id="3_hgdgn"]
+
+[resource]
+script = ExtResource("1_c06dd")
+id = &"sergio_bell_ringer"
+display_name = "Bell Ringer"
+description = "Heavy strike with a stun chance."
+stamina_cost = 8
+weight = 2
+tags = Array[StringName]([&"strike"])
+power_percent = 190
+statuses = Array[ExtResource("2_q2bn1")]([ExtResource("3_hgdgn")])
+status_chance = 35

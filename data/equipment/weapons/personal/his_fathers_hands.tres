@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ryowu"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_h6qne"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_dtqkq"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_clmh0"]
+
+[sub_resource type="Resource" id="Resource_eh61p"]
+script = ExtResource("2_h6qne")
+
+[sub_resource type="Resource" id="Resource_el23c"]
+script = ExtResource("3_dtqkq")
+effect = &"counter_sp"
+display_name = "His Father’s Hands"
+description = "Counters restore 5 SP on contact."
+amount = 5
+affects = "Counters"
+
+[sub_resource type="Resource" id="Resource_6vof1"]
+script = ExtResource("3_dtqkq")
+effect = &"interception_double_mark"
+display_name = "His Father’s Hands"
+description = "The first successful interception after each normal Sergio turn earns a second Made in Queens mark. Cap at four. One incoming action never awards more than two."
+amount = 1
+limit = 4
+affects = "Made in Queens"
+
+[sub_resource type="Resource" id="Resource_ngv3e"]
+script = ExtResource("3_dtqkq")
+effect = &"immune"
+display_name = "His Father’s Hands"
+description = "Cannot be sold, taken or disarmed."
+tags = Array[StringName]([&"disarm"])
+affects = "Disarms"
+
+[sub_resource type="Resource" id="Resource_7nlg0"]
+script = ExtResource("3_dtqkq")
+effect = &"ultimate_note"
+display_name = "His Father’s Hands"
+description = "PLACEHOLDER: Sergio finishes with the little combination his father taught him."
+affects = "Made in Queens"
+
+[resource]
+script = ExtResource("4_clmh0")
+kind = 5
+family = 9
+counts_as_unarmed = true
+modifiers = SubResource("Resource_eh61p")
+passives = Array[ExtResource("3_dtqkq")]([SubResource("Resource_el23c"), SubResource("Resource_6vof1"), SubResource("Resource_ngv3e"), SubResource("Resource_7nlg0")])
+tags = Array[StringName]([&"mastery"])
+allowed_characters = Array[StringName]([&"player"])
+unique = true
+sellable = false
+discardable = false
+bulk_sellable = false
+id = &"his_fathers_hands"
+display_name = "His Father’s Hands"
+description = "He taught you more than you realized."
+usable_in_combat = false

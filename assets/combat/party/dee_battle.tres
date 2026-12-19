@@ -1,0 +1,46 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/combat/party/dee_battle.png" id="1_frames"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("1_frames")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1_frames")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("1_frames")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("1_frames")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("1_frames")
+region = Rect2(0, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("1_frames")
+region = Rect2(48, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
+atlas = ExtResource("1_frames")
+region = Rect2(96, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7"]
+atlas = ExtResource("1_frames")
+region = Rect2(144, 64, 48, 64)
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_0")}], "loop": 1, "name": &"idle_w", "speed": 5.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_0")}], "loop": 1, "name": &"idle_s", "speed": 5.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_1")}], "loop": 1, "name": &"pose_guard", "speed": 5.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_2")}], "loop": 1, "name": &"pose_strike", "speed": 5.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_3")}], "loop": 1, "name": &"pose_hit", "speed": 5.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_4")}], "loop": 1, "name": &"pose_windup", "speed": 5.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_5")}], "loop": 1, "name": &"pose_knee", "speed": 5.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_6")}], "loop": 1, "name": &"pose_hold_this", "speed": 5.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_7")}], "loop": 1, "name": &"pose_down", "speed": 5.0}]

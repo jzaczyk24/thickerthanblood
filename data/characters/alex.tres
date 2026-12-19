@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_piwjo"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/alex/alex_frames.tres" id="2_8yomn"]
+[ext_resource type="Resource" path="res://data/kits/alex.tres" id="3_lmc5u"]
+[ext_resource type="Texture2D" path="res://assets/portraits/brothers/64/heir_neutral.png" id="3_m8q1p"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="4_11h50"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="5_eckyb"]
+[ext_resource type="Resource" path="res://data/abilities/alex/straighten_the_tie.tres" id="7_jmkkb"]
+[ext_resource type="Resource" path="res://data/abilities/alex/family_business.tres" id="8_ot0nw"]
+[ext_resource type="Resource" path="res://data/abilities/alex/watch_your_tone.tres" id="9_i7qhk"]
+[ext_resource type="Resource" path="res://data/abilities/alex/make_yourself_useful.tres" id="10_qpwdo"]
+[ext_resource type="Resource" path="res://data/abilities/alex/hostile_takeover.tres" id="11_qv7ka"]
+[ext_resource type="Resource" path="res://data/abilities/alex/non_negotiable.tres" id="12_ilih5"]
+[ext_resource type="Resource" path="res://data/abilities/alex/cease_and_desist.tres" id="13_6fyvu"]
+[ext_resource type="Resource" path="res://data/abilities/alex/consider_this_a_warning.tres" id="14_7hltv"]
+[ext_resource type="Resource" path="res://data/abilities/alex/executive_decision.tres" id="15_olfrf"]
+[ext_resource type="Resource" path="res://data/abilities/alex/the_sit_down.tres" id="16_08k7a"]
+
+[sub_resource type="Resource" id="Resource_lmc5u"]
+script = ExtResource("1_piwjo")
+max_health = 100
+max_stamina = 36
+attack = 10
+defense = 7
+speed = 8
+technique = 10
+luck = 10
+
+[resource]
+script = ExtResource("4_11h50")
+id = &"alex"
+display_name = "Alex"
+base_stats = SubResource("Resource_lmc5u")
+skills = Array[ExtResource("5_eckyb")]([ExtResource("7_jmkkb"), ExtResource("8_ot0nw"), ExtResource("9_i7qhk"), ExtResource("10_qpwdo"), ExtResource("11_qv7ka"), ExtResource("12_ilih5"), ExtResource("13_6fyvu"), ExtResource("14_7hltv"), ExtResource("15_olfrf"), ExtResource("16_08k7a")])
+kit = ExtResource("3_lmc5u")
+favored_families = Array[int]([2, 7])
+portrait = ExtResource("3_m8q1p")
+battle_frames = ExtResource("2_8yomn")
+battle_sprite_height = 64

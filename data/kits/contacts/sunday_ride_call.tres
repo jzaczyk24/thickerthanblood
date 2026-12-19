@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_8vp31"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_wgg58"]
+
+[resource]
+script = ExtResource("1_8vp31")
+id = &"call_sunday_ride"
+display_name = "Sunday Ride"
+description = "Multiple quick strikes."
+target = 1
+weight = 0
+tags = Array[StringName]([&"call", &"strike"])
+power_percent = 90
+hits = 4

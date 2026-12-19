@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_nehi7"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_t7y8k"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_40plh"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="4_7jugf"]
+[ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_haymaker.tres" id="5_xpdbr"]
+
+[sub_resource type="Resource" id="Resource_i71mw"]
+script = ExtResource("1_nehi7")
+max_health = 70
+max_stamina = 24
+attack = 11
+defense = 5
+speed = 9
+technique = 8
+luck = 5
+
+[resource]
+script = ExtResource("2_t7y8k")
+id = &"ai_thug"
+display_name = "PLACEHOLDER thug (II)"
+base_stats = SubResource("Resource_i71mw")
+special = ExtResource("4_7jugf")
+skills = Array[ExtResource("3_40plh")]([ExtResource("4_7jugf"), ExtResource("5_xpdbr")])
+intelligence_tier = 2
+archetype = &"thug"
+traits = Array[StringName]([&"hired"])

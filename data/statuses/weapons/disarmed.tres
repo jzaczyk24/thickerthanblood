@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_oncgp"]
+
+[resource]
+script = ExtResource("1_oncgp")
+id = &"disarmed"
+display_name = "Disarmed"
+description = "PLACEHOLDER: weapon knocked loose. Weaker attacks."
+strength_percent = -25
+tags = Array[StringName]([&"disarm"])
