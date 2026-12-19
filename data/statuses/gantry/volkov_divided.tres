@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="1_3cotb"]
+
+[resource]
+script = ExtResource("1_3cotb")
+id = &"volkov_divided"
+display_name = "Divided"
+description = "Attack down."
+strength_percent = -25

@@ -1,0 +1,7 @@
+# After the last bar breaks. "Leave the result on screen. Sergio gets his
+# moment afterward regardless of whose turn it was. Leave Volkov's fate
+# open." The ending is still open in the story bible.
+
+== start
+SERGIO: PLACEHOLDER (his moment after the fight, whoever landed the last hit)
+-> END

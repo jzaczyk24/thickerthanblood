@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/portraits/gantry/128/volkov_eras_05_2002_smile.png" id="1_pwju6"]
+
+[resource]
+atlas = ExtResource("1_pwju6")
+region = Rect2(0, 0, 128, 128)

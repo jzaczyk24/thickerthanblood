@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="GantryPreset" format=3]
+
+[ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_y3l4y"]
+[ext_resource type="Resource" path="res://data/loadouts/sergio_street_brawler.tres" id="2_buhgc"]
+[ext_resource type="Resource" path="res://data/loadouts/alex_underboss.tres" id="3_6l2ng"]
+[ext_resource type="Resource" path="res://data/loadouts/dee_glass_cannon.tres" id="4_ipjmf"]
+[ext_resource type="Resource" path="res://data/loadouts/tina_combat_medic.tres" id="5_mtj81"]
+[ext_resource type="Script" path="res://src/combat/boss/gantry_preset.gd" id="6_p3p2x"]
+
+[resource]
+script = ExtResource("6_p3p2x")
+id = &"phase_iii"
+display_name = "Start in III"
+description = "The baseline party straight into His Father's Son."
+loadouts = Dictionary[StringName, ExtResource("1_y3l4y")]({
+&"alex": ExtResource("3_6l2ng"),
+&"dee": ExtResource("4_ipjmf"),
+&"player": ExtResource("2_buhgc"),
+&"tina": ExtResource("5_mtj81")
+})
+bag = Dictionary[String, int]({
+"res://data/items/pizza_slice.tres": 3,
+"res://data/items/sandwich.tres": 3,
+"res://data/items/spark_cola.tres": 3,
+"res://data/items/turbolixr.tres": 1
+})
+start_phase = 2

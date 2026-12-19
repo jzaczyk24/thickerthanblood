@@ -120,3 +120,10 @@ records the mixed output:
 ```sh
 xvfb-run godot --path . -s res://tests/smoke/music_smoke.gd -- /tmp/music_smoke
 ```
+
+## Section loops and bar jumps (Gantry Plaza)
+
+`MusicManager.set_section_loop(from, to)` loops rendered bars of the playing cue until cleared;
+`jump_to_bar(bar)` jumps at the next bar line. The Volkov HUD uses them because the V3 renders don't
+include the holds the score notes describe: I loops bars 5-12 and leaves through 13-16 into II, III
+loops 17-24 and plays its cadence from bar 25 on victory. See docs/GANTRY.md.

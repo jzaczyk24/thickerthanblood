@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_paejd"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_ydq0w"]
+[ext_resource type="Resource" path="res://data/statuses/gantry/volkov_initiative.tres" id="3_r1o5c"]
+
+[resource]
+script = ExtResource("1_paejd")
+id = &"volkov_initiative"
+display_name = "Initiative"
+description = "A large, stealable speed increase. Its queue shows before it lands."
+target = 4
+weight = 0
+power_percent = 0
+statuses = Array[ExtResource("2_ydq0w")]([ExtResource("3_r1o5c")])

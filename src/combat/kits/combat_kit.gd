@@ -30,6 +30,24 @@ func on_turn_start() -> void:
 	pass
 
 
+## An enemy kit that decides its owner's turns itself (a boss's movements,
+## ADR 0021). Null leaves the choice to [EnemyMind].
+func take_turn() -> BattleAction:
+	return null
+
+
+## The owner just hit 0 HP in [param _action]. True keeps them in the fight
+## (a boss moving on to its next health bar): Battle then skips the knockout.
+func hold_knockout(_action: BattleAction) -> bool:
+	return false
+
+
+## What the owner is going to do, when the kit shows it ("" for Battle's own
+## intent text).
+func intent_text() -> String:
+	return ""
+
+
 ## Percent change to a [StatBlock] field.
 func stat_percent(_field: StringName) -> int:
 	return 0

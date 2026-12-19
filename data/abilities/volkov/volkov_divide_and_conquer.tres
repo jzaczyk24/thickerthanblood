@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_msi11"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_w0ym4"]
+[ext_resource type="Resource" path="res://data/statuses/gantry/volkov_divided.tres" id="3_w3f5g"]
+
+[resource]
+script = ExtResource("1_msi11")
+id = &"volkov_divide_and_conquer"
+display_name = "Divide and Conquer"
+description = "Lowers attack on the two biggest recent damage dealers."
+power_percent = 0
+counterable = false
+statuses = Array[ExtResource("2_w0ym4")]([ExtResource("3_w3f5g")])

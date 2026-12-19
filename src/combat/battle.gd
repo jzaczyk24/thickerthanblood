@@ -573,7 +573,7 @@ func guard(cover: Combatant = null, contact: int = -1) -> BattleAction:
 		actor.guard_contact = contact
 		action.target = cover
 		action.notes.append("%s guards %s." % [actor.get_display_name(), cover.get_display_name()])
-	action.actor_stamina = actor.state.restore_stamina(GUARD_SP)
+	action.actor_stamina = actor.state.restore_stamina(stamina_gain(actor, GUARD_SP))
 	return _finish(action, TurnTimeline.STANDARD)
 
 
@@ -674,6 +674,10 @@ func run_enemy_turn() -> BattleAction:
 	var gun: BattleAction = firearms.enemy_turn(enemy)
 	if gun != null:
 		return gun
+	if enemy.kit != null:
+		var own: BattleAction = enemy.kit.take_turn()
+		if own != null:
+			return own
 	if mind.uses_brain(enemy):
 		return mind.take_turn(enemy)
 	var chosen: Dictionary = enemy.plan if _plan_still_valid(enemy) else _plan(enemy)
@@ -844,6 +848,9 @@ func _aim(enemy: Combatant, target: Combatant) -> Combatant:
 ## What [param enemy] is going to do, once revealed (Read the Room): the
 ## move's name and target, or "" if unknown.
 func describe_intent(enemy: Combatant) -> String:
+	var told: String = enemy.kit.intent_text() if enemy.kit != null else ""
+	if told != "":
+		return told
 	if not enemy.commitment.is_empty():
 		var move: AbilityData = enemy.commitment["ability"]
 		var aimed: Combatant = enemy.commitment.get("target") as Combatant
@@ -911,7 +918,7 @@ func _run_attack(by: Combatant, target: Combatant, notes: PackedStringArray = []
 		hit.intercepted_for = target
 		hit.by_watch = _last_by_watch
 	if not hit.missed:
-		action.actor_stamina = by.state.restore_stamina(ATTACK_SP)
+		action.actor_stamina = by.state.restore_stamina(stamina_gain(by, ATTACK_SP))
 		if basic != null and not reached.is_out():
 			_after_hit(by, reached, basic, hit)
 	_maybe_counter(action, by, reached, basic, hit)
@@ -1103,6 +1110,7 @@ func _strike(action: BattleAction, by: Combatant, on: Combatant, ability: Abilit
 	var percent: int = 0
 	if by.kit != null:
 		percent += by.kit.damage_percent(ability, opts.get("single", true))
+		percent += by.kit.strike_percent(on, ability, opts)
 	if by.gear != null:
 		percent += by.gear.damage_percent(ability, opts.get("single", true))
 		percent += by.gear.strike_percent(on, ability, opts)
@@ -1409,6 +1417,31 @@ func _support(action: BattleAction, by: Combatant, on: Combatant, ability: Abili
 	action.add_hit(hit)
 
 
+## A weighted pick for kits (a boss choosing whom to mark): the index of
+## [param weights] chosen, reading the fight's RNG once.
+func pick_weighted(weights: Array[int]) -> int:
+	var total: int = 0
+	for w: int in weights:
+		total += maxi(w, 0)
+	if total <= 0:
+		return -1
+	var at: int = _rng.randi_range(1, total)
+	for i: int in weights.size():
+		at -= maxi(weights[i], 0)
+		if at <= 0:
+			return i
+	return weights.size() - 1
+
+
+## SP a fighter gets back from an attack or a guard: halved while Pressure
+## (status tag &"pressured") is on them.
+func stamina_gain(on: Combatant, amount: int) -> int:
+	for effect: StatusEffect in on.statuses:
+		if effect.data.tags.has(&"pressured"):
+			return amount / 2
+	return amount
+
+
 ## Public for kits: heals [param on] by [param amount]; returns what took.
 func heal(on: Combatant, amount: int) -> int:
 	return on.state.heal(maxi(amount, 0))
@@ -1538,6 +1571,8 @@ func _end_turn(actor: Combatant, recovery: float, action: BattleAction) -> void:
 
 func _collect_knockouts(action: BattleAction) -> void:
 	for fighter: Combatant in get_everyone():
+		if fighter.is_out() and not fighter.departed and fighter.kit != null and fighter.kit.hold_knockout(action):
+			continue
 		if fighter.is_out() and timeline.has(fighter):
 			# At zero HP, out of the queue until revived.
 			timeline.remove(fighter)

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_0fd48"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_aqmw6"]
+[ext_resource type="Resource" path="res://data/statuses/gantry/volkov_isolated.tres" id="3_tu42r"]
+
+[resource]
+script = ExtResource("1_0fd48")
+id = &"volkov_isolation"
+display_name = "Isolation"
+description = "Temporarily disables pair attacks."
+target = 1
+weight = 0
+power_percent = 0
+counterable = false
+statuses = Array[ExtResource("2_aqmw6")]([ExtResource("3_tu42r")])

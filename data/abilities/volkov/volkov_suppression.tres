@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ml0ga"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_liqv7"]
+
+[resource]
+script = ExtResource("1_ml0ga")
+id = &"volkov_suppression"
+display_name = "Suppression"
+description = "Drains SP. Attack and Guard stay available."
+weight = 0
+power_percent = 0
+counterable = false

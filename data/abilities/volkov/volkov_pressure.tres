@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_4iofg"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_eds4j"]
+[ext_resource type="Resource" path="res://data/statuses/gantry/volkov_pressured.tres" id="3_pi7s6"]
+
+[resource]
+script = ExtResource("1_4iofg")
+id = &"volkov_pressure"
+display_name = "Pressure"
+description = "Reduces stamina recovery."
+weight = 0
+tags = Array[StringName]([&"strike"])
+power_percent = 80
+statuses = Array[ExtResource("2_eds4j")]([ExtResource("3_pi7s6")])

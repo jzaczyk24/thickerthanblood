@@ -153,6 +153,8 @@ func get_points(kind: StringName) -> int:
 				total += effect.data.evasion_points
 			&"counter":
 				total += effect.data.counter_points
+			&"accuracy":
+				total += effect.data.accuracy_points
 	total += int(state.data.innate_points.get(kind, 0)) if state != null and state.data != null else 0
 	if kit != null:
 		total += kit.points(kind)
@@ -366,7 +368,7 @@ func clear_one_harmful() -> int:
 ## ones go. Statuses counted in enemy actions wait for those.
 func tick_statuses() -> void:
 	for effect: StatusEffect in statuses:
-		if effect.data.enemy_actions == 0:
+		if effect.data.enemy_actions == 0 and not effect.data.permanent:
 			effect.turns_left -= 1
 	_drop_spent()
 

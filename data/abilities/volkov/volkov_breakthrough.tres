@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_i3ank"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_00i1j"]
+
+[resource]
+script = ExtResource("1_i3ank")
+id = &"volkov_breakthrough"
+display_name = "Breakthrough"
+description = "Ignores part of defense. Guard still matters."
+tags = Array[StringName]([&"strike"])
+power_percent = 180
+defense_bypass_percent = 50

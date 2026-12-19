@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_nfgk8"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_pxaog"]
+[ext_resource type="Resource" path="res://data/statuses/gantry/volkov_disoriented.tres" id="3_v6ri0"]
+
+[resource]
+script = ExtResource("1_nfgk8")
+id = &"volkov_disorientation"
+display_name = "Disorientation"
+description = "Lowers accuracy and SPD."
+weight = 0
+tags = Array[StringName]([&"strike"])
+power_percent = 70
+statuses = Array[ExtResource("2_pxaog")]([ExtResource("3_v6ri0")])

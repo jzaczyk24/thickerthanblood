@@ -178,3 +178,10 @@ James asked for the complete melee weapon system from COMBAT_DESIGN.md. See ADR 
 - Data from `tools/build_challenges_data.gd` (after build_whitestone_data); scenes from
   `tools/build_queens_venues.gd` (after build_whitestone).
 - Tests: tests/unit/test_challenges.gd.
+
+## Gantry Plaza final battle (James, 2026-12-19)
+
+Viktor Volkov's three movements (I. Just Business, II. Collateral Damage, III. His Father's Son) per
+COMBAT_DESIGN.md and STORY_BIBLE.md. ADR 0021, docs/GANTRY.md (priorities, counterplay, numbers,
+checklist-to-test map, placeholders, questions, missing art), tests/unit/test_gantry.gd. Data via
+tools/build_gantry_data.gd (last in tool order). DEV: GANTRY PLAZA on the title (debug builds).

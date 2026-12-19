@@ -16,6 +16,8 @@ extends Control
 ## [signal finished] once the result has been shown and confirmed.
 
 signal finished(outcome: Battle.Outcome)
+## A boss fight's overlay is up ([member boss_hud]).
+signal boss_hud_ready(hud: BossHud)
 
 enum Mode { WAITING, COMMAND, SKILL, TARGET, ITEM, ENDED, SIGNATURE, PICK, HOLSTER, TEAM }
 
@@ -141,6 +143,12 @@ var progression: Progression
 var _convoy: Array[ColorRect] = []
 ## The encounter bans items (no-items bouts).
 var _no_items: bool = false
+## While true the fight waits between turns (a boss's stall report is up).
+var held: bool = false
+## A boss fight's overlay (ADR 0021), when the fight has a [BossKit].
+var boss_hud: BossHud
+## Won: leave the music playing (the final battle's cadence plays out).
+var keep_music_on_victory: bool = false
 
 
 ## Who to fight, with whose health and items. [param rng] makes it repeatable.
@@ -198,6 +206,18 @@ func _start() -> void:
 	await _pause()
 	battle.start()
 	battle.firearms.forced_morale = forced_morale as Firearms.Morale
+	_attach_boss_hud()
+
+
+## The Gantry overlay, if an enemy's kit is a multi-phase boss.
+func _attach_boss_hud() -> void:
+	for enemy: Combatant in battle.enemies:
+		if enemy.kit is BossKit and boss_hud == null:
+			boss_hud = BossHud.new()
+			add_child(boss_hud)
+			boss_hud.setup(self, enemy.kit as BossKit)
+			boss_hud.start_music()
+			boss_hud_ready.emit(boss_hud)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -297,7 +317,10 @@ func _leave(outcome: Battle.Outcome) -> void:
 	var restore: bool = GameState.encounter == null or GameState.encounter.restore_music_after
 	# Before the scene changes, so a loss goes straight to the Game Over cue
 	# and exploration music is never heard in between.
-	MusicManager.end_battle(won or outcome == Battle.Outcome.ESCAPED, restore)
+	if won and keep_music_on_victory:
+		MusicManager.clear_overrides()
+	else:
+		MusicManager.end_battle(won or outcome == Battle.Outcome.ESCAPED, restore)
 	GameState.last_battle = {"items_used": battle.items_used, "counters": battle.counters_landed,
 			"turns": battle.turn_count}
 	var next: String = GameState.finish_encounter(won) if outcome != Battle.Outcome.ESCAPED \
@@ -1160,6 +1183,8 @@ func _pause() -> void:
 		await get_tree().create_timer(wait).timeout
 	else:
 		await get_tree().process_frame
+	while held and is_inside_tree():
+		await get_tree().process_frame
 
 
 func _show_message(text: String) -> void:
@@ -1206,6 +1231,8 @@ func _refresh() -> void:
 		elif not member.is_out() and sprite.call(&"get_pose") == &"down":
 			_rest(member)
 	for enemy: Combatant in battle.enemies:
+		# A boss's next bar can be longer or shorter than the last.
+		_enemy_bars[enemy].max_value = enemy.state.get_max_health()
 		_enemy_bars[enemy].value = enemy.state.health
 		if _enemy_names.has(enemy):
 			var label: Label = _enemy_names[enemy]

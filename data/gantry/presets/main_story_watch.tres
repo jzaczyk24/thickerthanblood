@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="GantryPreset" format=3]
+
+[ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_j4bu7"]
+[ext_resource type="Resource" path="res://data/loadouts/sergio_street_brawler.tres" id="2_hv7da"]
+[ext_resource type="Resource" path="res://data/loadouts/alex_underboss.tres" id="3_w24hh"]
+[ext_resource type="Resource" path="res://data/loadouts/dee_glass_cannon.tres" id="4_n7wcq"]
+[ext_resource type="Resource" path="res://data/loadouts/tina_combat_medic.tres" id="5_r4ty6"]
+[ext_resource type="Script" path="res://src/combat/boss/gantry_preset.gd" id="6_yeyik"]
+
+[resource]
+script = ExtResource("6_yeyik")
+id = &"main_story_watch"
+display_name = "Main story, Sergio wears the watch"
+description = "The baseline with Ettore's Watch on Sergio."
+loadouts = Dictionary[StringName, ExtResource("1_j4bu7")]({
+&"alex": ExtResource("3_w24hh"),
+&"dee": ExtResource("4_n7wcq"),
+&"player": ExtResource("2_hv7da"),
+&"tina": ExtResource("5_r4ty6")
+})
+watch_wearer = &"player"
+bag = Dictionary[String, int]({
+"res://data/items/pizza_slice.tres": 3,
+"res://data/items/sandwich.tres": 3,
+"res://data/items/spark_cola.tres": 3,
+"res://data/items/turbolixr.tres": 1
+})

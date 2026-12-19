@@ -1,0 +1,17 @@
+# Gantry Plaza State Park, 2002. The settlement Volkov came to make.
+# The exchange is the story bible's finale, verbatim. Across the River plays
+# through it; the fight opens with Just Business when it ends.
+# Portraits: VOLKOV uses the 2002 row of the two-era sheet; (veal) is the
+# last frame, "remembering the veal".
+
+== start
+VOLKOV: Your father had nothing to do with it.
+SERGIO: I know.
+VOLKOV: Then you understand.
+SERGIO: What was he eating?
+VOLKOV: What?
+SERGIO: My father. What was he eating?
+VOLKOV (veal): Veal. I believe it was veal.
+SERGIO: Yeah. He liked veal.
+Volkov takes off his jacket, folds it, slips the Vostok into the inside pocket and rolls up his sleeves.
+-> END

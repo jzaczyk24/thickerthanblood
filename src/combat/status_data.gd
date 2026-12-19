@@ -31,6 +31,8 @@ extends Resource
 @export var evasion_points: int = 0
 ## Percentage points of chance to counter a single-target physical attack.
 @export var counter_points: int = 0
+## Hit chance points (Disorientation takes them away, His Father's Son adds).
+@export var accuracy_points: int = 0
 ## Chance, 0-100 before TEC and LCK, that a counter while this lasts puts
 ## [member counter_status] on the attacker (Knock It Off's stun).
 @export var counter_stun_chance: int = 0
@@ -60,6 +62,8 @@ extends Resource
 ## Percentage of max HP lost at the end of each of the fighter's turns;
 ## negative heals (regeneration). Damage over time can knock someone out.
 @export var tick_percent: int = 0
+## Never wears off during the fight (His Father's Son at Gantry).
+@export var permanent: bool = false
 
 
 ## Percent change to the stat named by a [StatBlock] field.

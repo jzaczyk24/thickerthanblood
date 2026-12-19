@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_86c3p"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_id0rf"]
+
+[resource]
+script = ExtResource("1_86c3p")
+id = &"volkov_no_time"
+display_name = "No Time"
+description = "Cancels a visibly prepared action. Skipped when there is none."
+weight = 0
+tags = Array[StringName]([&"strike"])
+power_percent = 60

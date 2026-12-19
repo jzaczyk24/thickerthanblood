@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_237b2"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_c3ij5"]
+
+[resource]
+script = ExtResource("1_237b2")
+id = &"volkov_kill_zone"
+display_name = "Kill Zone"
+description = "Heavy damage to the whole party."
+target = 1
+weight = 2
+tags = Array[StringName]([&"strike"])
+power_percent = 190
+counterable = false

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_t37s6"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_u8vs5"]
+
+[resource]
+script = ExtResource("1_t37s6")
+id = &"volkov_field_dressing"
+display_name = "Field Dressing"
+description = "One small heal per phase."
+target = 4
+power_percent = 0
