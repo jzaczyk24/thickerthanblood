@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_k0xic"]
 [ext_resource type="Texture2D" path="res://assets/portraits/party/64/tina_ems_focused.png" id="2_g68hn"]
 [ext_resource type="Resource" path="res://data/kits/tina.tres" id="2_jlo4f"]
+[ext_resource type="SpriteFrames" path="res://assets/combat/party/tina_battle.tres" id="2_luo40"]
 [ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_8oaox"]
 [ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_cqh1g"]
 [ext_resource type="Resource" path="res://data/abilities/tina/first_aid.tres" id="6_luo40"]
@@ -18,7 +19,7 @@
 [ext_resource type="Resource" path="res://data/abilities/tina/all_clear.tres" id="16_hmlbq"]
 [ext_resource type="Resource" path="res://data/abilities/tina/mass_casualty.tres" id="17_xp0kq"]
 
-[sub_resource type="Resource" id="Resource_jlo4f"]
+[sub_resource type="Resource" id="Resource_fdrvw"]
 script = ExtResource("1_k0xic")
 max_health = 90
 max_stamina = 45
@@ -32,7 +33,9 @@ luck = 8
 script = ExtResource("3_8oaox")
 id = &"tina"
 display_name = "Tina"
-base_stats = SubResource("Resource_jlo4f")
+base_stats = SubResource("Resource_fdrvw")
 skills = Array[ExtResource("4_cqh1g")]([ExtResource("6_luo40"), ExtResource("7_fdrvw"), ExtResource("8_evb7b"), ExtResource("9_jaqf5"), ExtResource("10_hq22v"), ExtResource("11_6mdw3"), ExtResource("12_gupcj"), ExtResource("13_pr766"), ExtResource("14_hsbft"), ExtResource("15_b8c40"), ExtResource("16_hmlbq"), ExtResource("17_xp0kq")])
 kit = ExtResource("2_jlo4f")
 portrait = ExtResource("2_g68hn")
+battle_frames = ExtResource("2_luo40")
+battle_sprite_height = 64

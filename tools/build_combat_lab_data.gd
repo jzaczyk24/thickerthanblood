@@ -78,8 +78,8 @@ func _party() -> void:
 	# his TEC and LCK come from here, written by hand into that file.
 	var looks: Dictionary[String, Array] = {
 		"alex": ["Alex", "res://assets/portraits/brothers/64/heir_neutral.png", "res://assets/characters/alex/alex_frames.tres", 64],
-		"dee": ["Dee", "res://assets/portraits/party/64/dee_2002_neutral.png", "", 48],
-		"tina": ["Tina", "res://assets/portraits/party/64/tina_ems_focused.png", "", 48],
+		"dee": ["Dee", "res://assets/portraits/party/64/dee_2002_neutral.png", "res://assets/combat/party/dee_battle.tres", 64],
+		"tina": ["Tina", "res://assets/portraits/party/64/tina_ems_focused.png", "res://assets/combat/party/tina_battle.tres", 64],
 	}
 	for id: String in looks:
 		# Keep the kit and skills tools/build_kits_data.gd attached.

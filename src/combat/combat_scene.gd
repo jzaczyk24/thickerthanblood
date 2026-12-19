@@ -572,6 +572,8 @@ func _target_label(target: Combatant) -> String:
 func _on_turn_started(actor: Combatant) -> void:
 	_hide_menu()
 	_refresh()
+	if not actor.is_out():
+		_rest(actor)
 	_show_order(battle.get_turn_order(), false)
 	# Let the last action's message be read before the next turn.
 	if _just_acted or not actor.is_party():
@@ -602,7 +604,62 @@ func _on_action(action: BattleAction) -> void:
 		if hit.departed:
 			_sprites[hit.target].visible = false
 	_present(action)
+	_pose_action(action)
 	_just_acted = true
+
+
+## Held battle poses where the art has them (Dee's and Tina's sheets):
+## the actor strikes, guards, gives first aid or steps in; whoever is hit
+## flinches; the fallen stay down. Others keep their idle frame.
+func _pose_action(action: BattleAction) -> void:
+	var actor: Combatant = action.actor
+	var offensive: bool = action.hits.any(func(h: BattleAction.Hit) -> bool:
+			return h.target.is_enemy_of(actor) and h.source(action) == actor)
+	match action.kind:
+		BattleAction.Kind.GUARD:
+			_pose(actor, &"guard", 0.0)
+		BattleAction.Kind.ATTACK, BattleAction.Kind.SPECIAL, BattleAction.Kind.CALL, BattleAction.Kind.ULTIMATE:
+			if action.kind == BattleAction.Kind.ULTIMATE and action.cut_ins.size() > 1 and action.callouts.size() > 0:
+				_pose(actor, &"hold_this")
+			elif offensive:
+				var kick: bool = action.ability != null and action.ability.tags.has(&"kick")
+				if not (kick and _pose(actor, &"knee")):
+					_pose(actor, &"strike")
+			elif action.hits.any(func(h: BattleAction.Hit) -> bool: return h.healed > 0 or h.revived or h.statuses_removed > 0):
+				_pose(actor, &"first_aid")
+	for kit_owner: Combatant in battle.party:
+		if kit_owner.kit is TinaKit and action.cut_ins.any(func(c: Dictionary) -> bool:
+				return c.get("title", "") != "" and c["speaker"] == kit_owner.get_display_name()):
+			_pose(kit_owner, &"intervene")
+	for hit: BattleAction.Hit in action.hits:
+		if hit.damage > 0 and hit.target != actor:
+			_pose(hit.target, &"hit", 0.45)
+
+
+## Holds [param pose] on [param who] if their frames have it, then returns
+## to rest after [param seconds] (0: until their next action). Returns
+## whether the frames had it.
+func _pose(who: Combatant, pose: StringName, seconds: float = 0.6) -> bool:
+	var sprite: Node2D = _sprites.get(who)
+	if sprite == null or not sprite.call(&"set_pose", pose):
+		return false
+	if seconds > 0.0 and is_inside_tree():
+		var tween: Tween = create_tween()
+		tween.tween_interval(maxf(seconds, turn_delay * 0.6))
+		tween.tween_callback(_rest.bind(who))
+	return true
+
+
+## At rest: down if knocked out, winded below 25% HP, else idle.
+func _rest(who: Combatant) -> void:
+	var sprite: Node2D = _sprites.get(who)
+	if sprite == null:
+		return
+	if who.is_out() and sprite.call(&"set_pose", &"down"):
+		return
+	if who.state.health * 4 < who.state.get_max_health() and sprite.call(&"set_pose", &"winded"):
+		return
+	sprite.call(&"clear_pose")
 
 
 ## Plays an action's cut-ins, backdrops and temporary effects, and makes
@@ -857,7 +914,14 @@ func _refresh() -> void:
 				s.stamina, s.get_max_stamina(), " ".join(tags)]
 		(row["name"] as Label).add_theme_color_override(&"font_color",
 				DIM if member.is_out() else (Color.WHITE if member == _actor() else PARTY_COLOR))
-		_sprites[member].modulate.a = 0.35 if member.is_out() else 1.0
+		var sprite: Node2D = _sprites[member]
+		var down: bool = member.is_out() and sprite.call(&"get_pose") == &"down"
+		sprite.modulate.a = 1.0 if down or not member.is_out() else 0.35
+		if member.is_out() and not down:
+			_rest(member)
+			sprite.modulate.a = 1.0 if sprite.call(&"get_pose") == &"down" else 0.35
+		elif not member.is_out() and sprite.call(&"get_pose") == &"down":
+			_rest(member)
 	for enemy: Combatant in battle.enemies:
 		_enemy_bars[enemy].value = enemy.state.health
 		_sprites[enemy].modulate.a = 0.35 if enemy.is_out() else 1.0
