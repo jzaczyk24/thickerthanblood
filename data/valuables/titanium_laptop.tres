@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_0o38h"]
+
+[resource]
+script = ExtResource("1_0o38h")
+base_usd = 1500
+rarity = &"legendary"
+id = &"titanium_laptop"
+display_name = "Titanium Laptop"
+description = "Beautiful. Expensive. Just watch those hinges"
+price = 150000
+usable_in_combat = false

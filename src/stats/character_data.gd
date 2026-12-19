@@ -24,6 +24,9 @@ extends Resource
 @export var weaknesses: Array[StringName] = []
 ## What Five Finger Discount can lift, once.
 @export var steal_item: ItemData
+## Valuables (or anything) it drops when its encounter is won, once
+## (ADR 0018). How it was beaten doesn't matter: no extra drops for guns.
+@export var drops: Array[ItemData] = []
 ## Weapon and holster families this character won't use (Tina refuses
 ## lethal blades and firearms).
 @export var refused_families: Array[EquipmentData.Family] = []

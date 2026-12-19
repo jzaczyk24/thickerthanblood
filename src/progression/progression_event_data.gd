@@ -14,5 +14,8 @@ extends Resource
 @export var bond_points: Dictionary[StringName, int] = {}
 ## Training id -> lessons.
 @export var training: Dictionary[StringName, int] = {}
+## Items handed over each time it happens (side-story and tournament
+## prizes, valuables included; ADR 0018).
+@export var reward_items: Array[ItemData] = []
 ## Story flags to set.
 @export var set_flags: Array[StringName] = []

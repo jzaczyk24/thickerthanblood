@@ -282,6 +282,10 @@ func trigger(event_id: StringName) -> PackedStringArray:
 		notes.append_array(add_training(tree_id, event.training[tree_id]))
 	for flag: StringName in event.set_flags:
 		_set.call(flag, true)
+	for item: ItemData in event.reward_items:
+		if grant_item.is_valid():
+			grant_item.call(item)
+			notes.append("Received: %s" % item.display_name)
 	if not notes.is_empty():
 		advanced.emit(notes)
 	return notes

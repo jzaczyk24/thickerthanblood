@@ -21,6 +21,10 @@ extends Resource
 ## Drinks say "drank" rather than "ate" in menus and combat.
 @export var is_drink: bool = false
 @export var icon: Texture2D
+## Kept for good: never sold or thrown away (Sergio's secondhand stereo).
+@export var keepsake: bool = false
+## Needed by a story: never sold or thrown away while carried.
+@export var quest_item: bool = false
 
 
 ## True if using it on [param target] would do anything.

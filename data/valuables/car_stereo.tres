@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_thuhf"]
+
+[resource]
+script = ExtResource("1_thuhf")
+base_usd = 100
+rarity = &"uncommon"
+id = &"car_stereo"
+display_name = "Car Stereo"
+price = 10000
+usable_in_combat = false

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_4krwt"]
+
+[resource]
+script = ExtResource("1_4krwt")
+base_usd = 2500
+rarity = &"legendary"
+id = &"console_case"
+display_name = "Sealed Case of Game Consoles"
+price = 250000
+usable_in_combat = false

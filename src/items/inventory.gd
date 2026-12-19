@@ -82,6 +82,8 @@ func unequip(slot: EquipmentData.Slot, target: CharacterState) -> bool:
 func why_unsellable(item: ItemData) -> String:
 	if item is EquipmentData and not (item as EquipmentData).sellable:
 		return "%s can't be sold." % item.display_name
+	if item.keepsake or item.quest_item:
+		return "%s isn't for sale." % item.display_name
 	return ""
 
 
@@ -91,6 +93,8 @@ func sell(item: ItemData) -> int:
 	if not has(item) or why_unsellable(item) != "":
 		return -1
 	remove(item)
+	if item is ValuableData:
+		return item.price
 	return (item as EquipmentData).get_sell_value() if item is EquipmentData else item.price / 2
 
 
@@ -112,6 +116,8 @@ func sell_all_of_kind(kind: EquipmentData.Kind) -> int:
 func discard(item: ItemData) -> bool:
 	if item is EquipmentData and not (item as EquipmentData).discardable:
 		return false
+	if item.keepsake or item.quest_item:
+		return false
 	return remove(item)
 
 
@@ -120,6 +126,20 @@ func get_items() -> Array[ItemData]:
 	var list: Array[ItemData] = []
 	list.assign(_items.values())
 	return list
+
+
+## The Valuables category (ADR 0018): carried resale goods only.
+func get_valuables() -> Array[ValuableData]:
+	var list: Array[ValuableData] = []
+	for item: ItemData in _items.values():
+		if item is ValuableData:
+			list.append(item)
+	return list
+
+
+## Everything except Valuables (food, drinks, gear, keepsakes).
+func get_non_valuables() -> Array[ItemData]:
+	return get_items().filter(func(item: ItemData) -> bool: return not item is ValuableData)
 
 
 func is_empty() -> bool:

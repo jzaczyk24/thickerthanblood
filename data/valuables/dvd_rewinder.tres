@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_x0etg"]
+
+[resource]
+script = ExtResource("1_x0etg")
+rarity = &"gag"
+id = &"dvd_rewinder"
+display_name = "DVD Rewinder"
+description = "You've been had."
+usable_in_combat = false

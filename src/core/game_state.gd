@@ -77,6 +77,30 @@ func _init() -> void:
 	progression.grant_item = func(item: ItemData) -> void: party.acquire(item)
 
 
+## A loot source (a container, a truck box, a prize) already emptied.
+## Recorded as the flag "looted_" + id, so it stays empty across area
+## transitions, saves and reloads.
+func is_looted(source_id: StringName) -> bool:
+	return is_flag_set(StringName("looted_" + String(source_id)))
+
+
+## Hands over [param items] (with [param counts], default one each) from
+## [param source_id] exactly once: the flag is set before anything is
+## given. Returns lines saying what was found, or nothing if it was already
+## taken.
+func award_loot(source_id: StringName, items: Array[ItemData], counts: Array[int] = []) -> PackedStringArray:
+	var notes := PackedStringArray()
+	if source_id == &"" or is_looted(source_id):
+		return notes
+	set_flag(StringName("looted_" + String(source_id)))
+	for i: int in items.size():
+		var count: int = counts[i] if i < counts.size() else 1
+		for n: int in count:
+			party.acquire(items[i])
+		notes.append("Found %s%s." % [items[i].display_name, (" x%d" % count) if count > 1 else ""])
+	return notes
+
+
 ## Fires a reusable progression event (a meal, favor, side story, lesson).
 ## Returns what changed.
 func progression_event(event_id: StringName) -> PackedStringArray:
@@ -216,6 +240,10 @@ func finish_encounter(won: bool) -> String:
 			add_money(fight.reward_money)
 		for item: ItemData in fight.reward_items:
 			party.acquire(item)
+		# Enemy drops: once per encounter, inside the won-flag guard.
+		for foe: CharacterData in fight.enemies:
+			for item: ItemData in foe.drops:
+				party.acquire(item)
 		set_flag(fight.get_won_flag())
 	# Shared fights build every bond present.
 	var ids: Array[StringName] = []

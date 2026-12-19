@@ -8,10 +8,13 @@ extends ListMenu
 ## there, with a comparison of stats, passives and the party's next turns
 ## for whichever piece is highlighted; it also changes the slot's look.
 ## Cancel steps back out. A stand-in for the pause menu (task 13).
+## Resale goods live in their own Valuables category (ADR 0018): one row
+## opens it, showing each one's base value, rarity and inspection copy.
+## Valuables do nothing here; picking one twice discards it.
 
 signal used(item: ItemData)
 
-enum Mode { MAIN, SLOT, LOOK }
+enum Mode { MAIN, SLOT, LOOK, VALUABLES }
 
 var mode: Mode = Mode.MAIN
 ## Whose equipment is showing (index into the party).
@@ -23,6 +26,14 @@ var _items: Array[ItemData] = []
 ## MAIN rows: what each row is. SLOT and LOOK rows: the piece (null for
 ## "take off" / "show what's worn") or a command string.
 var _rows: Array = []
+## The valuable picked once in VALUABLES mode: picked again, it's discarded.
+var _discarding: ItemData
+## First Broken Titanium Laptop inspection with Dee in the party, verbatim
+## from docs/QUEENS_DEEP_CUTS.md. Played once (flag).
+const LAPTOP_FLAG: StringName = &"seen_broken_laptop_with_dee"
+const LAPTOP_LINES: String = "DEE: Why’s the screen pointing the other way?\nSERGIO: Convertible.\nDEE: Motherfucker.\n"
+## The last scene played here (for tests); shown in the level's dialogue box.
+var last_lines: String = ""
 
 
 func _physics_process(delta: float) -> void:
@@ -73,7 +84,7 @@ func open() -> void:
 
 func _show_main() -> void:
 	var m: CharacterState = get_member()
-	_items = GameState.inventory.get_items()
+	_items = GameState.inventory.get_non_valuables()
 	_rows.clear()
 	var options := PackedStringArray()
 	for item: ItemData in _items:
@@ -82,11 +93,15 @@ func _show_main() -> void:
 			var gear: EquipmentData = item
 			line += "   (%s%s)" % [EquipmentData.kind_name(gear.kind),
 					", " + gear.describe_modifiers() if gear.describe_modifiers() != "" else ""]
+		elif item.keepsake:
+			line += "   (keepsake)"
 		options.append(line)
 		_rows.append(item)
 	if _items.is_empty():
 		options.append("(nothing)")
 		_rows.append(null)
+	options.append("Valuables (%d)" % GameState.inventory.get_valuables().size())
+	_rows.append("valuables")
 	if get_party().members.size() > 1:
 		options.append("Equipment: %s  (pick to switch)" % m.data.display_name)
 		_rows.append("member")
@@ -170,6 +185,30 @@ func _show_looks() -> void:
 	_select(0)
 
 
+## The Valuables category: base value and rarity per row, the highlighted
+## one's inspection copy below.
+func show_valuables() -> void:
+	mode = Mode.VALUABLES
+	_discarding = null
+	_rows.clear()
+	var options := PackedStringArray()
+	var bag: Inventory = GameState.inventory
+	var total: int = 0
+	for item: ValuableData in bag.get_valuables():
+		var count: int = bag.get_count(item)
+		total += item.base_usd * count
+		options.append("%s   x%d   $%d   %s" % [item.display_name, count, item.base_usd,
+				ValuableData.rarity_name(item.rarity)])
+		_rows.append(item)
+	if _rows.is_empty():
+		options.append("(nothing to flip)")
+		_rows.append(null)
+	options.append("Back")
+	_rows.append("back")
+	show_list("Valuables   base value $%d" % total, options, "")
+	_update_footer()
+
+
 func _back() -> void:
 	if mode == Mode.LOOK:
 		_show_slot()
@@ -211,6 +250,14 @@ func _update_footer() -> void:
 		Mode.LOOK:
 			var worn: EquipmentData = m.get_equipped(slot)
 			text = "Wearing: %s. Looks never change stats." % (worn.display_name if worn else "-")
+		Mode.VALUABLES:
+			text = "Only good for flipping at a buyer."
+			if row is ValuableData:
+				var item: ValuableData = row
+				text = "%s   base $%d   %s" % [item.display_name, item.base_usd, ValuableData.rarity_name(item.rarity)]
+				if item.description != "":
+					text += "\n" + item.description
+				_maybe_laptop_scene(item)
 	_footer.text = text
 	_footer.visible = true
 
@@ -225,6 +272,38 @@ func _on_pick(index: int) -> void:
 			_pick_slot(index)
 		Mode.LOOK:
 			_pick_look(index)
+		Mode.VALUABLES:
+			_pick_valuable(index)
+
+
+func _pick_valuable(index: int) -> void:
+	var row: Variant = _rows[index]
+	if not row is ItemData:
+		if row is String:
+			_back()
+		return
+	var item: ItemData = row
+	if _discarding != item:
+		_discarding = item
+		set_message("Pick again to throw out: %s" % item.display_name)
+		return
+	var thrown: bool = GameState.inventory.discard(item)
+	show_valuables()
+	set_message(("Threw out: %s" % item.display_name) if thrown else "%s can't be thrown out." % item.display_name)
+
+
+## Dee looks at the broken laptop the first time it's inspected with him
+## in the party.
+func _maybe_laptop_scene(item: ValuableData) -> void:
+	if item.id != &"broken_titanium_laptop" or GameState.is_flag_set(LAPTOP_FLAG) \
+			or get_party().get_member(&"dee") == null:
+		return
+	GameState.set_flag(LAPTOP_FLAG)
+	last_lines = LAPTOP_LINES
+	var level: Level = get_tree().current_scene as Level if is_inside_tree() else null
+	if level != null and level.dialogue_box != null:
+		close()
+		level.dialogue_box.play(DialogueScript.parse("== start\n" + LAPTOP_LINES))
 
 
 func _pick_main(index: int) -> void:
@@ -236,6 +315,9 @@ func _pick_main(index: int) -> void:
 		return
 	if row is String and row == "relationships":
 		open_relationships()
+		return
+	if row is String and row == "valuables":
+		show_valuables()
 		return
 	if row is int:
 		slot = row as EquipmentData.Slot
@@ -251,6 +333,10 @@ func _pick_main(index: int) -> void:
 			set_message("Put on: %s (%s)" % [gear.display_name, gear.describe_modifiers()])
 		else:
 			set_message(why)
+		_reopen()
+		return
+	if item.keepsake:
+		set_message(item.description if item.description != "" else "%s. Not for sale." % item.display_name)
 		_reopen()
 		return
 	var health_before: int = m.health

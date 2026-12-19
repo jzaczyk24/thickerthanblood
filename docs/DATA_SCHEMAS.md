@@ -216,6 +216,19 @@ choices, set, clear, do, jump), each with an optional flag condition.
   item, wholesale_discount, wholesale_item), character, field, amount, index, ability, item, contact_id.
 - `TrainingData` (data/progression/training/): id, neighborhood, teacher, steps, rewards.
 - `ProgressionEventData` (data/progression/events/): id, display_name, repeatable, requires_flag,
-  bond_points, training, set_flags.
+  bond_points, training, set_flags, reward_items.
 - Flags: bond_points_<bond>, bond_rank_<bond>, training_<tree>, event_<id>, reward_<id>.
 - Pair attacks: data/abilities/duos/*.tres (effect names the code path).
+
+## Valuables (ADR 0018)
+
+- `ValuableData` (data/valuables/, from docs/data/valuables.json): ItemData plus base_usd, rarity,
+  category. price = base_usd * 100.
+- `ItemData.keepsake`, `ItemData.quest_item`: never sold or discarded (data/keepsakes/).
+- `ShopData`: buys (categories), wholesale_network, requires_flag, template (data/shops/templates/).
+- `CharacterData.drops`: given once per encounter on the first win.
+- `LootContainer`: loot_id, contents, counts, is_truck, owner_family, excluded, confrontation,
+  confrontation_chance.
+- Flags: looted_<id>, achievement_embezzlement, seen_fell_off_a_truck, seen_broken_laptop_with_dee,
+  dee_storefront_open.
+

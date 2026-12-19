@@ -11,15 +11,24 @@ signal sold(item: ItemData, cents: int)
 var _shop: ShopData
 var _selling: bool = false
 var _for_sale: Array[ItemData] = []
+## Sell rows: "all" (Sell All Valuables), an ItemData, or "back".
+var _sell_rows: Array = []
+## A valuables sale waiting for confirmation (item -> count); empty if none.
+var _basket: Dictionary = {}
 
 
 func open(shop: ShopData) -> void:
 	_shop = shop
 	_selling = false
+	_basket = {}
 	_refresh()
 
 
 func _physics_process(delta: float) -> void:
+	if is_open() and not _basket.is_empty() and _guard.take(&"cancel"):
+		_basket = {}
+		_refresh()
+		return
 	if is_open() and _selling and _guard.take(&"cancel"):
 		_selling = false
 		_refresh()
@@ -27,16 +36,54 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 
 
+## Opens the sell list (for tests and the "Sell" row).
+func show_sell() -> void:
+	_selling = true
+	_basket = {}
+	_refresh()
+
+
+## Asks to confirm selling [param basket] (item -> count) with the full
+## breakdown: base value, Dee's bonus, total.
+func confirm_valuables(basket: Dictionary) -> void:
+	_basket = basket
+	_refresh()
+
+
+## The breakdown text the confirmation shows.
+func get_breakdown() -> String:
+	return _footer.text
+
+
 func _refresh() -> void:
 	var options := PackedStringArray()
+	if not is_open_now():
+		show_list(_shop.display_name, PackedStringArray(["Leave"]), "PLACEHOLDER: not open yet.")
+		return
+	if not _basket.is_empty():
+		var q: Dictionary = Resale.quote(_basket, Resale.bonus_percent(GameState.progression, _shop))
+		show_list("Sell valuables?", PackedStringArray(["Confirm sale", "Cancel"]),
+				"\n".join(q["lines"]) + "\n" + Resale.describe(q, GameState.progression))
+		return
 	if _selling:
 		_for_sale = GameState.inventory.get_items()
+		_sell_rows.clear()
+		if not _shop.buys.is_empty():
+			var all: Dictionary = Resale.sell_all_basket(GameState.inventory, _shop)
+			options.append("Sell All Valuables   (%d)" % all.values().reduce(func(a: int, b: int) -> int: return a + b, 0))
+			_sell_rows.append("all")
 		for item: ItemData in _for_sale:
 			var why: String = GameState.inventory.why_unsellable(item)
-			var value: int = (item as EquipmentData).get_sell_value() if item is EquipmentData else item.price / 2
-			options.append("%s   x%d   %s" % [item.display_name, GameState.inventory.get_count(item),
-					"can't sell" if why != "" else ShopData.format_money(value)])
+			var price: String
+			if item is ValuableData:
+				price = ("base " + ShopData.format_money(item.price)) if Resale.buys(_shop, item) else "not bought here"
+			else:
+				var value: int = (item as EquipmentData).get_sell_value() if item is EquipmentData else item.price / 2
+				price = "can't sell" if why != "" else ShopData.format_money(value)
+			options.append("%s   x%d   %s" % [item.display_name, GameState.inventory.get_count(item), price])
+			_sell_rows.append(item)
 		options.append("Back")
+		_sell_rows.append("back")
 		show_list("Sell", options, "Money %s" % ShopData.format_money(GameState.money))
 		return
 	var discount: int = GameState.progression.wholesale_discount()
@@ -56,7 +103,23 @@ func _shelves() -> Array[ItemData]:
 	return _shop.get_stock(GameState.progression.wholesale_items())
 
 
+## Dee's storefront opens with the story (its flag).
+func is_open_now() -> bool:
+	return _shop.requires_flag == &"" or GameState.is_flag_set(_shop.requires_flag)
+
+
 func _on_pick(index: int) -> void:
+	if not is_open_now():
+		close()
+		return
+	if not _basket.is_empty():
+		if index == 0:
+			var q: Dictionary = Resale.sell(_basket, _shop, GameState)
+			set_message("Sold for %s (%s of it Dee's bonus)." % [ShopData.format_money(q["total"]),
+					ShopData.format_money(q["bonus"])] if not q.is_empty() else "They won't take that.")
+		_basket = {}
+		_refresh()
+		return
 	if _selling:
 		_sell(index)
 		return
@@ -80,11 +143,24 @@ func _on_pick(index: int) -> void:
 
 
 func _sell(index: int) -> void:
-	if index >= _for_sale.size():
+	if index >= _sell_rows.size() or (_sell_rows[index] is String and _sell_rows[index] == "back"):
 		_selling = false
 		_refresh()
 		return
-	var item: ItemData = _for_sale[index]
+	if _sell_rows[index] is String and _sell_rows[index] == "all":
+		var all: Dictionary = Resale.sell_all_basket(GameState.inventory, _shop)
+		if all.is_empty():
+			set_message("Nothing here they'd buy.")
+		else:
+			confirm_valuables(all)
+		return
+	var item: ItemData = _sell_rows[index]
+	if item is ValuableData:
+		if not Resale.buys(_shop, item):
+			set_message("They don't buy that here.")
+		elif GameState.inventory.why_unsellable(item) == "":
+			confirm_valuables({item: 1})
+		return
 	var why: String = GameState.inventory.why_unsellable(item)
 	if why != "":
 		set_message(why)

@@ -147,3 +147,11 @@ James asked for the complete melee weapon system from COMBAT_DESIGN.md. See ADR 
 - Data from `tools/build_progression_data.gd` (after build_ai_data). Quests fire events by id.
 - Relationship menu from the item menu; lab rows for every arc, tree and event.
 - Tests: tests/unit/test_progression.gd.
+
+## Valuables economy pass (James, 2026-12-19)
+
+- All 18 catalog items from docs/data/valuables.json, a Valuables category, Resale with Dee's bonus,
+  Sell All with a confirmation breakdown, buyers and six shop templates, persistent loot containers
+  and truck cargo, drops, theft and event rewards per ADR 0018. The stereo never sells.
+- Data from `tools/build_valuables_data.gd` (after build_progression_data).
+- Tests: tests/unit/test_valuables.gd.

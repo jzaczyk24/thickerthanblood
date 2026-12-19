@@ -7,6 +7,16 @@ extends Resource
 @export var stock: Array[ItemData] = []
 ## Item id -> price in cents, where it differs from the item's own price.
 @export var price_overrides: Dictionary[StringName, int] = {}
+## Valuables categories this shop buys (pawnshop, electronics reseller,
+## Dee's storefront; ADR 0018). Empty: it doesn't buy Valuables.
+@export var buys: Array[StringName] = []
+## On Dee's wholesale network: pays the Family rate (his storefront).
+@export var wholesale_network: bool = false
+## Open only once this story flag is set (Dee's eventual storefront).
+@export var requires_flag: StringName = &""
+## Which template it was made from: &"sporting_goods", &"sneakers",
+## &"jewelry", &"electronics", &"pawnshop", &"dee_storefront", or &"".
+@export var template: StringName = &""
 
 
 func price_of(item: ItemData) -> int:

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ValuableData" format=3]
+
+[ext_resource type="Script" path="res://src/items/valuable_data.gd" id="1_7qhjf"]
+
+[resource]
+script = ExtResource("1_7qhjf")
+base_usd = 35
+id = &"cordless_phone"
+display_name = "Cordless Telephone"
+price = 3500
+usable_in_combat = false
