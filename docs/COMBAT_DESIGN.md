@@ -1,6 +1,6 @@
 # Thicker Than Blood | Combat design
 
-**Draft 0.4 · Queens, 2002 · Full story spoilers**
+**Draft 0.5 · Queens, 2002 · Full story spoilers**
 
 [Story bible](STORY_BIBLE.md) · [Data schemas](DATA_SCHEMAS.md) · [Music](MUSIC.md) · [Gantry Plaza](#gantry-plaza)
 
@@ -196,7 +196,32 @@ Each entry gives the reason to keep the piece. A new neighborhood should add a c
 | Defensive | Heavy Flashlight improves accuracy. Collapsible Baton improves disarms. Reinforced Flashlight adds stagger. Rescue Tool breaks guards. Training Baton improves counters. |
 | Improvised | Rolled-Up Newspaper can blind. Frozen Turkey adds heavy stagger. Pool Cue improves precision. Umbrella raises evasion. Folding Chair punishes stunned enemies. Snow Shovel improves sweeps. Steering Wheel Lock damages guard. Boombox can confuse. |
 
+### Neighborhood gear
+
+| Find | Slot | Playtest rule |
+| --- | --- | --- |
+| [JHS 194 Gym Shirt](QUEENS_DEEP_CUTS.md#whitestone) | Top | +5 VIT, +5 SPD and resistance to intimidation. *The lettering is peeling. Your last name is still on the tag in permanent marker.* |
+| Forty Seconds of Anti-Skip | Accessory | Prevent interruptions during preparation. Stun still works. Occasionally display LOW BATTERY on victory. The sellable CD player has no passive. |
+| The International | Accessory | Alex’s first successful call costs one less Influence, minimum zero. Preview the discount. |
+| 100% Genuine | Accessory | *According to the gentleman who sold it to you.* Enemy appraisals return false information. Better odds when bluffing. Worth $12, excluded from bulk sales. |
+
+Buy ordinary equipment at [Modell’s](QUEENS_DEEP_CUTS.md#flushing). Keep [electronic valuables](QUEENS_DEEP_CUTS.md#electronics) out of all slots and combat menus. No passive bonuses, even on legendary drops.
+
 ### Neighborhood grails
+
+#### La Chancla
+
+*Size 7. Floral pattern. Covered in blood.*
+
+Find it in Jackson Heights after [The Wedding Tape](QUEENS_DEEP_CUTS.md#jackson-heights). One-handed blunt. It always connects against a valid target anywhere on the field, adds 25 percentage points to critical chance, inflicts heavy intimidation and cannot be disarmed. The throw returns it to the wielder.
+
+> **Tina**  It's covered in blood!
+>
+> **Sergio**  That's how you know it works
+
+**Cuando Lleguemos a Casa.** Apply Dread to all present enemies. Show a countdown on each portrait. At the end of each target’s third subsequent turn, resolve one unavoidable hit. No dodge, counter or new accuracy check. Reapplying cannot stack hits or postpone the original deadline. Clear on defeat, surrender, escape or the end of a boss phase. Respect normal damage caps. *You knew this was coming.*
+
+#### Other neighborhood grails
 
 **The Golden Gloves · Astoria · Fist weapons**
 

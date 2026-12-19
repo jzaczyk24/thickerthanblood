@@ -39,6 +39,8 @@ Playable script and Claude handoff  •  Draft for James Zaczyk
 
 **Mom**   Try the bakery. And call when you get to Alex’s.
 
+*On the counter, a grease-stained Gloria Pizza plate. A JHS 194 gym shirt hangs over the back of a chair, MORALES in marker on the tag.*
+
 *Optional. Look at the shoes.*
 
 **Sergio**   You’re driving in those?
@@ -70,6 +72,8 @@ Playable script and Claude handoff  •  Draft for James Zaczyk
 **Sergio**   I know where it is.
 
 **Alex**   That wasn’t the question.
+
+*On the walk to the bakery, let the boys take a shift in the street hockey game. A kid yells “CAR!” Take one post. Alex takes the other. Drag the goal to the curb together. When the car clears, “GAME ON!” Put the net back and hand the sticks off. Keep the bakery in view. Save [this camera position for 2002](QUEENS_DEEP_CUTS.md#whitestone).*
 
 *Lou is on the sidewalk beside a refrigerator strapped to the cart. He’s holding the door of the building open with one foot.*
 

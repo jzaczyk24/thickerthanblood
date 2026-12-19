@@ -369,6 +369,12 @@ This gives the player a concrete job early on. Find out what it would take to mo
 
 ## Queens on foot
 
+[Queens deep cuts](QUEENS_DEEP_CUTS.md) holds the neighborhood scenes, shop stock, inspection lines and repeat visits. Treat 2002 as the present. Let people use the things they own. Let the player recognize what changed.
+
+**Street hockey.** In 1990 Sergio and Alex haul the goal aside for a passing car. In 2002 frame the same curb from the same spot. The boys are in the car. Let “GAME ON!” follow them down the block.
+
+**The stereo and the shop.** Dee can get a price for practically any [electronics the party finds](QUEENS_DEEP_CUTS.md#electronics). What he learns in Malba is why Sergio kept the one thing Dee would have replaced for him.
+
 **Established map.** Seven playable areas. Keep the order of the streets and the turns people use to give directions. Shorten the walk between them where it helps. The brothers start out in northeastern Queens with a whole neighborhood looking out for them. At the western edge of the borough, they have to decide what all of it was worth.
 
 | Area | West to east | North to south | Target walk across |
@@ -398,6 +404,8 @@ Classic boom bap. Clean sidewalks, detached houses, Italian storefronts and autu
 ### Flushing · Opportunity
 
 **One word. Kamurocho.**
+
+Put Modell’s on Roosevelt just off Main. Let a chubby redheaded kid rap for a few friends on a corner. Leave him unnamed. Give the brothers [four lines about Gloria’s, Lucia’s and Joe’s Shanghai](QUEENS_DEEP_CUTS.md#flushing) on their way to lunch.
 
 Flushing is the place you can spend an entire evening getting across. The direct walk takes three minutes. By the third visit you can give somebody directions from the train to the restaurant, and you’re still wondering what’s upstairs over the travel agency.
 
@@ -432,6 +440,8 @@ The social center of the game. Jazz rap in the vein of A Tribe Called Quest. Ale
 ### Jamaica · Survival
 
 Compress the approach from the Van Wyck most aggressively. Save the space for the central shopping streets, buses pulling in, vendors working the curb and crowds spilling around them. Give the drums the blunt force of Dizzee Rascal’s “Fix Up, Look Sharp,” with room to experiment with drill rhythms in the score.
+
+[Fell Off a Truck](QUEENS_DEEP_CUTS.md#fell-off-a-truck) gives Dee a reason to look into the backs of parked trucks and Alex a reason to ask whose truck it is. Keep the truck Dee brings back to move his neighbors separate.
 
 **Scene pitch.** A vendor asks the brothers to watch his table for five minutes. His regulars know the prices. Alex doesn’t. By the time the guy gets back, one of the customers is running the table.
 
