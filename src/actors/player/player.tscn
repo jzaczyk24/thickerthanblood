@@ -31,3 +31,4 @@ target_position = Vector2(0, 28)
 collision_mask = 8
 collide_with_areas = true
 collide_with_bodies = false
+hit_from_inside = true

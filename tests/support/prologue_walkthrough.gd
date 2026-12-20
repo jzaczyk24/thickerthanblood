@@ -163,6 +163,30 @@ func use(target: Vector2, half: Vector2, side: Vector2 = Vector2.DOWN) -> void:
 	await press(&"interact")
 
 
+## Walks into whatever is at [param target] from [param side] with real
+## movement, until something stops him or his chest is inside its interact
+## area (point-blank range, QA 2026-12-20), then presses interact.
+func walk_into(target: Vector2, half: Vector2, side: Vector2 = Vector2.DOWN) -> void:
+	var p: Player = player()
+	var reach: float = absf(side.x) * half.x + absf(side.y) * half.y
+	p.global_position = target + side * (reach + 10.0) + Vector2(0, 8)
+	p.facing = -side
+	p.reset_physics_interpolation()
+	await frames(3)
+	var action: StringName = {Vector2.DOWN: &"move_up", Vector2.UP: &"move_down", Vector2.LEFT: &"move_right",
+			Vector2.RIGHT: &"move_left"}[side]
+	var last: Dictionary = {"at": p.global_position, "still": 0}
+	await hold(action, func() -> bool:
+		var chest: Vector2 = p.global_position + Vector2(0, -8)
+		var inside: bool = absf(chest.x - target.x) < half.x - 2.0 and absf(chest.y - target.y) < half.y - 2.0
+		last["still"] = int(last["still"]) + 1 if p.global_position.distance_to(last["at"]) < 0.2 else 0
+		last["at"] = p.global_position
+		return inside or int(last["still"]) >= 4, 180)
+	p.facing = -side
+	await frames(2)
+	await press(&"interact")
+
+
 func use_prop(prop: StoryProp, side: Vector2 = Vector2.DOWN) -> void:
 	await use(prop.global_position + Vector2(0, -minf(prop.size.y, 16.0) / 2.0), prop.reach / 2.0, side)
 

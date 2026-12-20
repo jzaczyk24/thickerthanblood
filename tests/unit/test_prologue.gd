@@ -239,3 +239,94 @@ func _await_scene(path: String) -> Node:
 		await tree.process_frame
 	fail("never reached %s" % path)
 	return null
+
+
+## QA handoff 2026-12-20 (P1): walk right up to Dad, the west goalpost and
+## Lou with real movement until stopped or point-blank, and press interact
+## there. Story beats run through the real input, never called directly.
+func test_point_blank_route_dad_goalpost_lou() -> void:
+	await _new_game()
+	var walk: RefCounted = Walkthrough.new(tree)
+	# Board, hand truck, garage, Mom's hint; no lesson yet (the walkthrough's
+	# garage steps, minus its walk out the door).
+	assert_true(await walk.call(&"arrive", P.MORALES_HOUSE), "the kitchen")
+	await walk.call(&"place", Vector2(270, 276))
+	await walk.call(&"settle")
+	await walk.call(&"use_prop", walk.call(&"node", "Board"), Vector2.DOWN)
+	await walk.call(&"settle")
+	assert_true(GameState.is_flag_set(&"pro_hand_truck_asked"), "asked about the hand truck")
+	await walk.call(&"place", Vector2(90, 256), Vector2.UP)
+	assert_true(GameState.is_flag_set(&"pro_garage_checked"), "garage checked")
+	await walk.call(&"place", Vector2(200, 300))
+	await walk.call(&"settle")
+	assert_true(GameState.is_flag_set(&"pro_mom_hint"), "Mom's hint")
+	var lvl: PrologueScene = walk.call(&"level")
+	var dad: Npc = walk.call(&"node", "Dad")
+	await walk.call(&"walk_into", dad.global_position + Vector2(0, -8), Vector2(20, 20), Vector2.UP)
+	assert_true(await _until_true(func() -> bool: return lvl.get(&"drill") != null, 20.0),
+			"Dad walks to the stove and the palms come up")
+	# A wrong direction first: the drill just waits, then L L R.
+	for attempt: int in 2:
+		assert_true(await _until_true(func() -> bool:
+				return lvl.get(&"drill") != null and int(lvl.get(&"lesson_tries")) == attempt + 1, 20.0),
+				"try %d" % (attempt + 1))
+		await walk.call(&"frames", 20)
+		if attempt == 0:
+			await walk.call(&"press", &"move_right")
+			await walk.call(&"frames", 26)
+		for action: StringName in [&"move_left", &"move_left", &"move_right"]:
+			await walk.call(&"press", action)
+			await walk.call(&"frames", 26)
+		if attempt == 0:
+			assert_true(not GameState.is_flag_set(&"pro_lesson_done"), "the first right sails past (scripted)")
+	await walk.call(&"until_free")
+	assert_true(GameState.is_flag_set(&"pro_lesson_done"), "the second sequence lands")
+	await walk.call(&"settle")
+	await walk.call(&"place", Vector2(300, 352), Vector2.DOWN)
+	# The street: "CAR!", the west post at point-blank, GAME ON!, the net back.
+	assert_true(await walk.call(&"reach", P.STREET), "out the door onto the street")
+	await walk.call(&"settle")
+	await walk.call(&"place", Vector2(305, 280), Vector2.RIGHT)
+	lvl = walk.call(&"level")
+	assert_true(await _until_true(func() -> bool: return int(lvl.get(&"hockey")) == 1, 10.0), "took a shift")
+	assert_true(await walk.call(&"until_talking", 30.0), "CAR!")
+	await walk.call(&"settle")
+	var post: StoryProp = walk.call(&"node", "PostWest")
+	await walk.call(&"walk_into", post.global_position + Vector2(0, -minf(post.size.y, 16.0) / 2.0), post.reach / 2.0,
+			Vector2.UP)
+	assert_true(await _until_true(func() -> bool: return int(lvl.get(&"hockey")) == 3, 10.0),
+			"grabbed the west post at point-blank range")
+	await walk.call(&"hold", &"move_up", func() -> bool: return int(lvl.get(&"hockey")) != 3, 600)
+	assert_true(await walk.call(&"until_talking", 15.0), "GAME ON!")
+	await walk.call(&"settle")
+	# Again, without stepping away.
+	await walk.call(&"press", &"interact")
+	assert_true(await _until_true(func() -> bool: return int(lvl.get(&"hockey")) == 3, 10.0),
+			"the second grab works from where he stands")
+	await walk.call(&"hold", &"move_down", func() -> bool: return GameState.is_flag_set(&"pro_goal_back"), 600)
+	assert_true(GameState.is_flag_set(&"pro_goal_back"), "the net is back")
+	await walk.call(&"until_free")
+	await walk.call(&"walk_into", (walk.call(&"node", "StickKid") as Npc).global_position + Vector2(0, -8),
+			Vector2(20, 20), Vector2.DOWN)
+	await walk.call(&"frames", 4)
+	await walk.call(&"settle")
+	assert_true(GameState.is_flag_set(&"pro_hockey_done"), "sticks handed off")
+	# Lou, from the left, walking right up to him.
+	var lou: Npc = walk.call(&"node", "Lou")
+	await walk.call(&"walk_into", lou.global_position + Vector2(0, -8), Vector2(20, 20), Vector2.LEFT)
+	assert_true(await walk.call(&"until_talking", 10.0), "Lou starts talking")
+	await walk.call(&"settle")
+	assert_true(GameState.is_flag_set(&"pro_lou_met"), "pro_lou_met")
+	var cart: HandTruck = walk.call(&"node", "HandTruck")
+	await walk.call(&"use_cart", cart)
+	assert_true(cart.is_pushed(), "the fridge cart is usable after the exchange")
+	_check(walk)
+
+
+func _until_true(done: Callable, max_seconds: float) -> bool:
+	var start: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+		if done.call():
+			return true
+		await tree.physics_frame
+	return false
