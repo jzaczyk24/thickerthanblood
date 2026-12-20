@@ -31,9 +31,10 @@ from what he sees, and the restriction enforced by the architecture rather than 
   near-equal options. No difficulty modifiers, no rule changes.
 - **The kit executes.** `VolkovKit` maps intents to ordinary combat actions and may refuse an illegal
   one; the mind learns only that it couldn't be done.
-- **Rules stay rules.** Juke is a `sure_dodge` status checked first in `Battle._strike`; Tina's
-  reactions are untouched; Crack Shot is an ordinary strike that asks `CombatKit.prevent_gear_loss()`
-  before `Battle.break_gear()`, and broken gear comes back when the fight ends unless permanent.
+- **Rules stay rules.** Juke (a turn and one Heat) is a `sure_dodge` status checked first in
+  `Battle._strike`; Tina's reactions are untouched; Crack Shot never misses, hits lightly and
+  `Battle.disable_gear()` takes the piece out until the fight ends, unless a kit's usual work denies
+  it (`CombatKit.denies_gear_disable()`: Tina's preventive care).
 - **Instrumentation only reads.** The trace, F6, the Gantry lab and `report()` never feed back.
 
 ## Consequences
@@ -42,6 +43,6 @@ from what he sees, and the restriction enforced by the architecture rather than 
   never saw her do it gets its biggest threat marked instead.
 - The same seed and the same play give the same fight; different hidden state with the same visible
   history gives the same decisions (the acceptance test).
-- Crack Shot only fires once he believes a piece matters, which today needs a party call that doesn't
-  exist yet (docs/VOLKOV_MIND.md, blockers).
+- Crack Shot only fires once he believes a piece matters (in practice, a ChirpTec on Alex while he
+  calls his contacts).
 - Other enemies keep EnemyMind (ADR 0016), which still reads the fight directly.

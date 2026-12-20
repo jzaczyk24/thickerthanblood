@@ -36,10 +36,10 @@ func take_turn() -> BattleAction:
 	return null
 
 
-## A reaction that keeps [param item], worn by [param on], from being
-## destroyed by [param action] (Crack Shot). True: it survives. None of the
-## established kits has one yet (Tina's equipment save is not designed).
-func prevent_gear_loss(_on: Combatant, _item: EquipmentData, _action: BattleAction) -> bool:
+## True if this kit's ordinary work already denies [param action] (Crack
+## Shot) disabling [param item], worn by [param on]. Not a save: the kit's
+## usual skills got there first (Tina's preventive care, James 2026-12-20).
+func denies_gear_disable(_on: Combatant, _item: EquipmentData, _action: BattleAction) -> bool:
 	return false
 
 

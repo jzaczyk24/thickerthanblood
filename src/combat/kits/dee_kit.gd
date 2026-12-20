@@ -176,8 +176,7 @@ func get_signature() -> Array[KitOption]:
 	var options: Array[KitOption] = [option]
 	if kit().juke_status != null:
 		var juke := KitOption.make("Juke  %d Heat" % kit().juke_cost,
-				"Spend %d Heat: the next attack aimed at Darius misses. Costs no turn." % kit().juke_cost)
-		juke.free = true
+				"Spend %d Heat and this turn: the next attack aimed at Darius misses." % kit().juke_cost)
 		var why: String = why_not_juke()
 		if why != "":
 			juke.enabled = false
@@ -199,10 +198,13 @@ func use_signature(index: int, _target: Combatant) -> BattleAction:
 	if index == 1 and kit().juke_status != null:
 		if why_not_juke() != "":
 			return null
+		# A Heat Action that takes his turn (James, 2026-12-20).
 		heat -= kit().juke_cost
 		owner.add_status(kit().juke_status, owner)
-		action.notes.append("Juke: Heat %d." % heat)
-		return action
+		var turn := BattleAction.new(BattleAction.Kind.SPECIAL, owner, owner)
+		turn.title = "Juke"
+		turn.notes.append("Juke: Heat %d." % heat)
+		return battle.finish(turn, kit().juke_recovery)
 	action.notes.append(_heat_report())
 	return action
 

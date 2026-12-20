@@ -7,7 +7,8 @@
 script = ExtResource("1_nmn1m")
 id = &"volkov_crack_shot"
 display_name = "Crack Shot"
-description = "PLACEHOLDER: one shot at one worn piece he can see. It breaks for the rest of the fight."
+description = "One sure shot at a worn accessory he can see: light damage, and the piece is out for the rest of the fight."
 tags = Array[StringName]([&"strike"])
-power_percent = 0
+power_percent = 30
+never_misses = true
 cooldown_turns = 3

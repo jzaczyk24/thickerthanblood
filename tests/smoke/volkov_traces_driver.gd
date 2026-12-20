@@ -32,9 +32,8 @@ func _ready() -> void:
 		bot.heals = row[2]
 		while not fight.is_over() and fight.turn_count < 2000:
 			if fight.is_player_turn():
-				if row[3]:
-					_maybe_juke(fight)
-				bot.act(fight)
+				if not (row[3] and _maybe_juke(fight)):
+					bot.act(fight)
 			else:
 				fight.run_enemy_turn()
 		var kit: VolkovKit = fight.enemies[0].kit as VolkovKit
@@ -62,11 +61,10 @@ func _ready() -> void:
 	get_tree().quit()
 
 
-## Darius readies Juke before acting whenever he has the Heat for it.
-func _maybe_juke(fight: Battle) -> void:
+## Darius spends his turn on Juke whenever he has the Heat and isn't set already.
+func _maybe_juke(fight: Battle) -> bool:
 	var me: Combatant = fight.get_current_actor()
 	if me.state.data.id != &"dee":
-		return
+		return false
 	var dee: DeeKit = me.kit as DeeKit
-	if dee != null and dee.why_not_juke() == "":
-		dee.use_signature(1, null)
+	return dee != null and dee.why_not_juke() == "" and fight.use_signature(1) != null

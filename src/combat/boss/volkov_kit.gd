@@ -289,13 +289,12 @@ func _field_dressing() -> BattleAction:
 	return battle.finish(action, skill.get_recovery())
 
 
-## Crack Shot (James, 2026-12-20): one shot at one worn piece he can see.
-## It's an ordinary single-target attack: it can miss, Juke and You Missed
-## get out of its way, and a kit that can save the piece
-## ([method CombatKit.prevent_gear_loss]) is asked before it breaks. The
-## piece is gone for the rest of the fight (back afterwards unless
-## [member VolkovKitData.crack_shot_permanent]). Null if the piece isn't
-## worn any more.
+## Crack Shot (James, 2026-12-20): "low damage but guaranteed to disable an
+## accessory for the rest of the battle". It never misses (Juke still takes
+## it: Darius's guarantee is about the next attack, whatever it is). If a
+## kit's usual skills already deny it ([method CombatKit.denies_gear_disable],
+## Tina's preventive care) the piece stays in play; otherwise it's out until
+## the fight ends. Null if the piece isn't worn any more.
 func _crack_shot(on: Combatant, piece: String, notes: PackedStringArray) -> BattleAction:
 	var slot: int = -1
 	for s: int in VolkovPerception.VISIBLE_SLOTS:
@@ -313,18 +312,18 @@ func _crack_shot(on: Combatant, piece: String, notes: PackedStringArray) -> Batt
 	var hit: BattleAction.Hit = battle.strike(action, owner, on, skill, {"single": true})
 	if not hit.missed:
 		var item: EquipmentData = on.state.get_equipped(slot as EquipmentData.Slot)
-		var saver: Combatant = null
+		var denier: Combatant = null
 		for kit_: CombatKit in battle.get_kits():
-			if kit_.prevent_gear_loss(on, item, action):
-				saver = kit_.owner
+			if kit_.denies_gear_disable(on, item, action):
+				denier = kit_.owner
 				break
-		if saver != null:
-			action.notes.append("%s keeps %s in one piece." % [saver.get_display_name(), piece])
-			mind.observe([perception.gear_saved(perception.handle_of(on), piece, perception.handle_of(saver))]
+		if denier != null:
+			action.notes.append("%s got there first: %s stays in play." % [denier.get_display_name(), piece])
+			mind.observe([perception.gear_denied(perception.handle_of(on), piece, perception.handle_of(denier))]
 					as Array[VolkovObservation])
 		else:
-			battle.break_gear(on, slot as EquipmentData.Slot, vk().crack_shot_permanent)
-			action.notes.append("%s's %s is destroyed." % [on.get_display_name(), piece])
+			battle.disable_gear(on, slot as EquipmentData.Slot)
+			action.notes.append("%s's %s is out for the rest of the fight." % [on.get_display_name(), piece])
 	return battle.finish(action, skill.get_recovery())
 
 

@@ -88,6 +88,20 @@ func _until_boss(fight: Battle, bot: GantryBot, limit: int = 400) -> bool:
 	return false
 
 
+func _until_turn(fight: Battle, who: Combatant, limit: int = 400) -> bool:
+	var bot := GantryBot.new()
+	for i: int in limit:
+		if fight.is_over():
+			return false
+		if fight.get_current_actor() == who:
+			return true
+		if fight.is_player_turn():
+			bot.act(fight)
+		else:
+			fight.run_enemy_turn()
+	return false
+
+
 ## A synthetic observation (what the gateway would have made).
 func _obs(kind: StringName, who: int, on: int = -1, about: StringName = &"", extra: Dictionary = {}) -> VolkovObservation:
 	var o := VolkovObservation.new()
@@ -273,7 +287,7 @@ func test_concealed_handgun_and_unseen_statuses_stay_out_of_the_scene() -> void:
 	var sergio: Combatant = _member(fight, &"player")
 	sergio.state.equip(load("res://data/equipment/holster/the_gentlemans_45.tres"), EquipmentData.Slot.HOLSTER)
 	(dee.kit as DeeKit).heat = 3
-	assert_true(dee.kit.use_signature(1, null) != null, "Juke set")
+	dee.add_status((dee.kit as DeeKit).kit().juke_status, dee)  # Juke readied
 	var view: VolkovScene = _kit(fight).perception.scene()
 	var text: String = _scene_text(view)
 	assert_true(not text.contains("Gentleman"), "a holstered gun is concealed")
@@ -340,7 +354,7 @@ func test_identical_observations_different_hidden_state_same_decisions() -> void
 	(_member(a, &"dee").kit as DeeKit).heat = 0
 	var dee_b: DeeKit = _member(b, &"dee").kit as DeeKit
 	dee_b.heat = 3
-	dee_b.use_signature(1, null)  # Juke readied: unseen
+	_member(b, &"dee").add_status(dee_b.kit().juke_status, _member(b, &"dee"))  # Juke readied: unseen
 	(_member(b, &"tina").kit as TinaKit).charges = 0
 	(_member(a, &"tina").kit as TinaKit).charges = 9
 	var ka: VolkovKit = _kit(a)
@@ -512,10 +526,11 @@ func test_juke_still_evades_however_sure_he_is() -> void:
 	for i: int in 6:
 		_feed(kit.mind, [_obs(O.EVADED, dee.slot, -2, O.TECHNIQUE)])
 	assert_eq(kit.mind.beliefs.peek(dee.slot, B.EVASIVE).state(), "understood")
-	assert_true(_until_boss(fight, GantryBot.new()))
+	assert_true(_until_turn(fight, dee))
 	dk.heat = 2
-	assert_true(dk.use_signature(1, null) != null, "Juke readied")
+	assert_true(fight.use_signature(1) != null, "Juke readied")
 	assert_eq(dk.heat, 1, "it spends one Heat")
+	assert_true(_until_boss(fight, GantryBot.new()))
 	var seen_before: int = kit.mind.memory.total
 	var health: int = dee.state.health
 	var action: BattleAction = _volkov_uses(fight, VolkovDecision.EXPLOIT, dee)
@@ -532,14 +547,38 @@ func test_juke_still_evades_however_sure_he_is() -> void:
 				"never what it cost or what it's called")
 
 
+func test_juke_costs_a_turn_and_one_heat() -> void:
+	var fight: Battle = _battle(&"phase_ii")
+	var dee: Combatant = _member(fight, &"dee")
+	var dk: DeeKit = dee.kit as DeeKit
+	assert_true(_until_turn(fight, dee))
+	dk.heat = 0
+	assert_true(not fight.get_signature_options()[1].enabled, "no Heat, no Juke")
+	dk.heat = 3
+	var option: KitOption = fight.get_signature_options()[1]
+	assert_true(option.enabled and not option.free, "a Heat Action that takes the turn (James)")
+	var turns: int = fight.turn_count
+	var action: BattleAction = fight.use_signature(1)
+	assert_eq(action.kind, BattleAction.Kind.SPECIAL)
+	assert_eq(dk.heat, 2, "one Heat")
+	assert_true(fight.get_current_actor() != dee and fight.turn_count > turns, "his turn is over")
+	assert_true(dee.has_status(&"juked"))
+
+
 func test_juke_is_learned_only_by_watching_it() -> void:
 	var fight: Battle = _battle(&"phase_ii")
 	var kit: VolkovKit = _kit(fight)
 	var dee: Combatant = _member(fight, &"dee")
+	assert_true(_until_turn(fight, dee))
 	(dee.kit as DeeKit).heat = 2
-	dee.kit.use_signature(1, null)
-	assert_eq(kit.mind.beliefs.peek(dee.slot, B.EVASIVE), null, "readying it is invisible (a free choice)")
-	assert_eq(kit.mind.memory.total, 0, "nothing at all was seen")
+	var seen_before: int = kit.mind.memory.total
+	fight.use_signature(1)
+	var fresh: Array[VolkovObservation] = kit.mind.memory.recent.slice(kit.mind.memory.recent.size()
+			- (kit.mind.memory.total - seen_before))
+	assert_eq(fresh.size(), 1, "he sees Darius spend a turn")
+	assert_eq(fresh[0].kind, O.ACTED)
+	assert_eq(fresh[0].about, &"", "with nothing to show for it")
+	assert_eq(kit.mind.beliefs.peek(dee.slot, B.EVASIVE), null, "and learns nothing about evasion from it")
 
 
 func test_tina_still_steps_in_however_much_he_expects_it() -> void:
@@ -573,64 +612,76 @@ func test_tina_still_steps_in_however_much_he_expects_it() -> void:
 			"he sees her intervene, not her charges")
 
 
-func test_crack_shot_destroys_a_visible_piece_for_the_fight_then_it_comes_back() -> void:
+func test_crack_shot_never_misses_hits_lightly_and_disables_the_piece_for_the_fight() -> void:
 	var fight: Battle = _wearing(&"phase_ii", {&"alex": CHIRPTEC})
 	var kit: VolkovKit = _kit(fight)
 	var alex: Combatant = _member(fight, &"alex")
 	var chirp: EquipmentData = load(CHIRPTEC)
+	var shot: AbilityData = kit.move(&"volkov_crack_shot")
+	assert_true(shot.never_misses, "guaranteed (James)")
+	assert_true(shot.power_percent > 0 and shot.power_percent < kit.move(&"volkov_exploit").power_percent,
+			"low damage")
+	for seed: int in [1000, 1001, 1002, 1003, 1004]:
+		var f: Battle = _wearing(&"phase_ii", {&"alex": CHIRPTEC}, seed)
+		assert_true(_until_boss(f, GantryBot.new()))
+		var a: Combatant = _member(f, &"alex")
+		var hit: BattleAction.Hit = _volkov_uses(f, VolkovDecision.CRACK_SHOT, a, "ChirpTec").hits[0]
+		assert_true(not hit.missed, "never misses (seed %d)" % seed)
+		assert_true(hit.damage < a.state.get_max_health() / 4, "light damage (seed %d)" % seed)
+		assert_eq(a.state.get_equipped(EquipmentData.Slot.ACCESSORY_2), null, "disabled (seed %d)" % seed)
 	assert_true(_until_boss(fight, GantryBot.new()))
-	var action: BattleAction = null
-	for attempt: int in 20:
-		action = _volkov_uses(fight, VolkovDecision.CRACK_SHOT, alex, "ChirpTec")
-		if action != null and not action.hits[0].missed:
-			break
-		_boss(fight).cooldowns.erase(&"volkov_crack_shot")
-		assert_true(_until_boss(fight, GantryBot.new()))
-	assert_true(action != null and not action.hits[0].missed, "it landed")
-	assert_eq(alex.state.get_equipped(EquipmentData.Slot.ACCESSORY_2), null, "the ChirpTec is gone")
-	assert_true(kit.mind.memory.latest(O.GEAR_DESTROYED, 1).size() == 1, "he saw it break")
-	assert_true(_boss(fight).cooldown_left(kit.move(&"volkov_crack_shot")) > 0, "cooldown per the data")
+	_volkov_uses(fight, VolkovDecision.CRACK_SHOT, alex, "ChirpTec")
+	assert_eq(alex.state.get_equipped(EquipmentData.Slot.ACCESSORY_2), null, "the ChirpTec is out")
+	assert_true(kit.mind.memory.latest(O.GEAR_DESTROYED, 1).size() == 1, "he saw it go")
+	assert_true(_boss(fight).cooldown_left(shot) > 0, "cooldown per the data")
 	fight._end(Battle.Outcome.VICTORY)
-	assert_eq(alex.state.get_equipped(EquipmentData.Slot.ACCESSORY_2), chirp, "restored after the fight")
+	assert_eq(alex.state.get_equipped(EquipmentData.Slot.ACCESSORY_2), chirp, "back after the fight")
 
 
-func test_crack_shot_misses_a_juke_and_a_saved_piece_survives() -> void:
+func test_juke_still_takes_crack_shot() -> void:
 	var fight: Battle = _wearing(&"phase_ii", {&"dee": "res://data/equipment/accessories/two_way_pager.tres"})
-	var kit: VolkovKit = _kit(fight)
 	var dee: Combatant = _member(fight, &"dee")
 	var pager: EquipmentData = load("res://data/equipment/accessories/two_way_pager.tres")
 	assert_true(_until_boss(fight, GantryBot.new()))
-	(dee.kit as DeeKit).heat = 2
-	dee.kit.use_signature(1, null)
+	dee.add_status((dee.kit as DeeKit).kit().juke_status, dee)
 	var action: BattleAction = _volkov_uses(fight, VolkovDecision.CRACK_SHOT, dee, pager.display_name)
-	assert_true(action.hits[0].auto_dodged, "Juke works on Crack Shot too")
+	assert_true(action.hits[0].auto_dodged, "Darius's guarantee covers the next attack, whatever it is")
 	assert_eq(dee.state.get_equipped(EquipmentData.Slot.ACCESSORY_2), pager)
-	# A kit that keeps gear in one piece (the interface Tina's save would use).
-	var saver := SaverKit.new()
-	saver.owner = _member(fight, &"tina")
-	saver.battle = fight
-	var old: CombatKit = saver.owner.kit
-	saver.owner.kit = saver
-	_boss(fight).cooldowns.erase(&"volkov_crack_shot")
+
+
+## James: "it's not a save. it's her usual skillset pre-empting and denying
+## crack shot."
+func test_tinas_care_already_on_them_denies_crack_shot() -> void:
+	var fight: Battle = _wearing(&"phase_ii", {&"alex": CHIRPTEC})
+	var kit: VolkovKit = _kit(fight)
+	var alex: Combatant = _member(fight, &"alex")
+	var tina: Combatant = _member(fight, &"tina")
+	var tk: TinaKit = tina.kit as TinaKit
+	var chirp: EquipmentData = load(CHIRPTEC)
 	assert_true(_until_boss(fight, GantryBot.new()))
-	action = null
-	for attempt: int in 20:
-		action = _volkov_uses(fight, VolkovDecision.CRACK_SHOT, dee, pager.display_name)
-		if action != null and not action.hits[0].missed:
-			break
-		_boss(fight).cooldowns.erase(&"volkov_crack_shot")
-		assert_true(_until_boss(fight, GantryBot.new()))
-	saver.owner.kit = old
-	assert_true(action != null and not action.hits[0].missed)
-	assert_eq(dee.state.get_equipped(EquipmentData.Slot.ACCESSORY_2), pager, "saved")
-	assert_eq(kit.mind.memory.latest(O.GEAR_SAVED, 1).size(), 1, "and he saw it saved")
+	alex.add_status(load("res://data/statuses/kits/scene_safe.tres"), tina)
+	var charges: int = tk.charges
+	var action: BattleAction = _volkov_uses(fight, VolkovDecision.CRACK_SHOT, alex, "ChirpTec")
+	assert_true(not action.hits[0].missed, "the shot still lands")
+	assert_eq(alex.state.get_equipped(EquipmentData.Slot.ACCESSORY_2), chirp, "but the piece stays in play")
+	assert_eq(tk.charges, charges, "no charges spent: it's her usual work, not a reaction")
+	assert_true(" ".join(action.notes).contains("got there first"))
+	var denied: Array[VolkovObservation] = kit.mind.memory.latest(O.GEAR_DENIED, 1)
+	assert_eq(denied.size(), 1, "he sees it denied")
+	assert_eq(denied[0].who, tina.slot, "and by whom")
+	assert_true(kit.mind.beliefs.weight(tina.slot, B.GUARDIAN) > 0.0, "it shapes what he thinks of her")
 
 
-class SaverKit:
-	extends CombatKit
-
-	func prevent_gear_loss(_on: Combatant, _item: EquipmentData, _action: BattleAction) -> bool:
-		return true
+func test_without_her_care_or_with_her_down_crack_shot_takes_the_piece() -> void:
+	var fight: Battle = _wearing(&"phase_ii", {&"alex": CHIRPTEC})
+	var alex: Combatant = _member(fight, &"alex")
+	var tina: Combatant = _member(fight, &"tina")
+	assert_true(_until_boss(fight, GantryBot.new()))
+	alex.add_status(load("res://data/statuses/kits/scene_safe.tres"), tina)
+	tina.state.health = 0
+	fight._collect_knockouts(BattleAction.new(BattleAction.Kind.GUARD, tina, tina))
+	_volkov_uses(fight, VolkovDecision.CRACK_SHOT, alex, "ChirpTec")
+	assert_eq(alex.state.get_equipped(EquipmentData.Slot.ACCESSORY_2), null, "no denial while she's down")
 
 
 # ---- 6. phases and retries ------------------------------------------------------------

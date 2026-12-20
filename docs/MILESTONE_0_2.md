@@ -198,5 +198,6 @@ Volkov uses the same roll. After I he straightens his tie (James).
 Volkov decides from what he has seen: a one-way gateway (VolkovPerception), bounded memory,
 inference, revisable beliefs and utility decisions, with no engine references in his mind (ADR 0023,
 docs/VOLKOV_MIND.md, tests/unit/test_volkov_mind.gd, traces in docs/volkov_traces/). Adds Darius's
-Juke (Heat Action), Crack Shot (II and III), ChirpTec and TXTR. Blockers: party calls, Sergio's
-summons, Tina's gear save, Juke's cost and Crack Shot's numbers are not designed yet.
+Juke (a turn and one Heat), Crack Shot (II and III: light, never misses, disables an accessory for
+the fight, denied by Tina's preventive care), ChirpTec and TXTR. Open: Sergio's summons, Crack Shot's
+numbers.

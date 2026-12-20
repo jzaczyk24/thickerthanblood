@@ -7,10 +7,11 @@ extends KitData
 @export var start_heat: int = 0
 
 @export_group("Juke")
-## Juke (James, 2026-12-20): a Heat Action. Spends this much Heat; the next
-## attack aimed at Darius misses, guaranteed. Taking it costs no turn
-## (PLACEHOLDER: the action cost isn't in COMBAT_DESIGN.md yet).
+## Juke (James, 2026-12-20): "should cost a turn and one Heat". The next
+## attack aimed at Darius misses, guaranteed.
 @export var juke_cost: int = 1
+## Work the Juke turn adds (PLACEHOLDER: a standard turn).
+@export var juke_recovery: float = TurnTimeline.STANDARD
 @export var juke_status: StatusData
 
 @export_group("Heat tiers (cumulative)")
