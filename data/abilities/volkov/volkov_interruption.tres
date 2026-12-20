@@ -10,5 +10,5 @@ display_name = "Interruption"
 description = "Pushes one ally back in the queue."
 weight = 0
 tags = Array[StringName]([&"strike"])
-power_percent = 60
+power_percent = 120
 shift_work = 60

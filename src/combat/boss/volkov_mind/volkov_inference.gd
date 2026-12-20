@@ -16,6 +16,7 @@ const UNKNOWNS: Dictionary = {
 	&"healer": ["how much is left in the tank", "how much it takes"],
 	&"caller": ["who answers", "how long between calls"],
 	&"gear_help": ["what the piece actually does"],
+	&"braces": ["whether they can do it every time", "what it costs them"],
 }
 const ALTERNATIVES: Dictionary = {
 	&"evasive": ["a trained reflex", "a trick he pays for", "he's reading my windup", "luck"],
@@ -50,6 +51,9 @@ func infer(seen: VolkovObservation, memory: VolkovMemory, model: VolkovBeliefMod
 					_add(model, seen, seen.on, B.STURDY, 0.3, "took it well")
 				elif seen.magnitude >= 3:
 					_add(model, seen, seen.on, B.STURDY, 0.4, "it hurt them", false)
+					var bracing: VolkovBelief = model.peek(seen.on, B.BRACES)
+					if bracing != null and bracing.support_count > 0:
+						_add(model, seen, seen.on, B.BRACES, 0.4, "caught them open", false)
 		O.MISSED:
 			if seen.on == O.SELF:
 				_add(model, seen, seen.who, B.THREAT, 0.15, "swung and missed", false)
@@ -59,6 +63,7 @@ func infer(seen: VolkovObservation, memory: VolkovMemory, model: VolkovBeliefMod
 			_add(model, seen, seen.who, B.EVASIVE, 1.0, "got out of the way on purpose")
 		O.BLOCKED:
 			_add(model, seen, seen.who, B.STURDY, 0.6, "took it on the guard")
+			_add(model, seen, seen.who, B.BRACES, 1.0, "braced for it")
 		O.RESISTED:
 			_add(model, seen, seen.who, B.DISRUPTABLE, 1.0, "shook it off", false)
 		O.IMPAIRED:

@@ -1,38 +1,36 @@
 [gd_resource type="Resource" script_class="CharacterData" format=3]
 
-[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/volkov/volkov_iii_battle.tres" id="90_battle"]
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_od5rk"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_u7eht"]
-[ext_resource type="Texture2D" path="res://assets/portraits/gantry/128/volkov_battle_00_composed.png" id="3_qrhan"]
-[ext_resource type="Script" path="res://src/stats/character_data.gd" id="4_dkl1d"]
-[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="5_r7oix"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_breakthrough.tres" id="6_yb2t4"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_neutralize.tres" id="7_lq3yk"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_follow_up.tres" id="8_u0usv"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_crossfire.tres" id="9_1cfws"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_kill_zone.tres" id="10_fb3eu"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_last_resort.tres" id="11_n45wn"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_crack_shot.tres" id="12_8a8y5"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_u7eht"]
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/volkov/volkov_iii_battle.tres" id="2_qrhan"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="3_dkl1d"]
+[ext_resource type="Texture2D" path="res://assets/portraits/gantry/128/volkov_battle_00_composed.png" id="4_r7oix"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="5_yb2t4"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="6_lq3yk"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_breakthrough.tres" id="7_u0usv"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_neutralize.tres" id="8_1cfws"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_follow_up.tres" id="9_fb3eu"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_crossfire.tres" id="10_n45wn"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_kill_zone.tres" id="11_8a8y5"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_last_resort.tres" id="12_w2bd1"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_crack_shot.tres" id="13_2r35d"]
 
-[sub_resource type="Resource" id="Resource_w2bd1"]
-script = ExtResource("1_od5rk")
+[sub_resource type="Resource" id="Resource_dqqwj"]
+script = ExtResource("1_u7eht")
 max_health = 300
 max_stamina = 99
-attack = 22
+attack = 28
 defense = 12
 speed = 17
 technique = 15
 luck = 12
 
 [resource]
-script = ExtResource("4_dkl1d")
-battle_frames = ExtResource("90_battle")
-battle_sprite_height = 64
+script = ExtResource("5_yb2t4")
 id = &"volkov_iii"
 display_name = "Volkov"
-base_stats = SubResource("Resource_w2bd1")
-special = ExtResource("6_yb2t4")
-skills = Array[ExtResource("5_r7oix")]([ExtResource("6_yb2t4"), ExtResource("7_lq3yk"), ExtResource("8_u0usv"), ExtResource("9_1cfws"), ExtResource("10_fb3eu"), ExtResource("11_n45wn"), ExtResource("12_8a8y5")])
+base_stats = SubResource("Resource_dqqwj")
+special = ExtResource("7_u0usv")
+skills = Array[ExtResource("6_lq3yk")]([ExtResource("7_u0usv"), ExtResource("8_1cfws"), ExtResource("9_fb3eu"), ExtResource("10_n45wn"), ExtResource("11_8a8y5"), ExtResource("12_w2bd1"), ExtResource("13_2r35d")])
 is_boss = true
 carries_handgun = true
 draw_trigger = &"decisive"
@@ -43,4 +41,6 @@ ignores_morale = true
 intelligence_tier = 6
 archetype = &"mastermind"
 traits = Array[StringName]([&"never_surrenders"])
-portrait = ExtResource("3_qrhan")
+portrait = ExtResource("4_r7oix")
+battle_frames = ExtResource("2_qrhan")
+battle_sprite_height = 64

@@ -10,4 +10,4 @@ display_name = "Neutralize"
 description = "A massive, interceptable single-target hit. The target shows and stays locked."
 weight = 2
 tags = Array[StringName]([&"strike"])
-power_percent = 380
+power_percent = 420

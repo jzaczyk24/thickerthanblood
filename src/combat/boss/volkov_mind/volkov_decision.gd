@@ -50,6 +50,11 @@ const NEAR: float = 6.0
 const LAST_RESORT_BELOW: int = 34
 ## Field Dressing below this percent (II, once).
 const DRESSING_BELOW: int = 50
+## II: how much more a strike on an opening is worth while his Initiative
+## runs (he presses the tempo he has).
+const PRESS_WITH_TEMPO: float = 10.0
+## III: respect for someone he has watched brace for his blows.
+const BRACE_RESPECT: float = 60.0
 ## Phase risk appetite: how much he discounts a single strike at someone he
 ## believes slips them (I cautious, III committed).
 const EVASION_RESPECT: Array[float] = [30.0, 25.0, 12.0]
@@ -278,16 +283,20 @@ func _options_ii(view: VolkovScene, memory: VolkovMemory, model: VolkovBeliefMod
 			together = maxf(together, p.weight())
 	if together > 0.25 and last_move != ISOLATION and acts % 4 == 0:
 		out.append(_intent(ISOLATION, "isolation", -1, 45.0 + 30.0 * together, ["they work together %.2f" % together]))
+	# With the tempo his, he cashes in what he set up (balance pass,
+	# 2026-12-20): an opening left alone gets hit, hard.
+	var pressing: float = PRESS_WITH_TEMPO if me.has(&"volkov_initiative") else 0.0
 	for s: VolkovScene.Sighting in view.standing():
 		var h: int = s.handle
 		var k: float = keeper(model, h)
 		if (s.set_up or s.boosts > 0) and view.standing().size() > 1 and last_move != NO_TIME:
 			out.append(_intent(NO_TIME, "no_time", h, 50.0, ["visibly set up"]))
 		if s.harmed() >= 2:
-			out.append(_strike_option(EXPLOIT, s, model, 52.0 + 8.0 * s.harmed() + 10.0 * k,
+			out.append(_strike_option(EXPLOIT, s, model, 62.0 + 8.0 * s.harmed() + 10.0 * k + pressing,
 					["%d things on them" % s.harmed(), "keeps others going %.2f" % k]))
-		elif s.harmed() == 1 and last_move != FOLLOW_THROUGH:
-			out.append(_strike_option(FOLLOW_THROUGH, s, model, 38.0 + 8.0 * k, ["one thing on them"]))
+		if s.harmed() >= 1 and last_move != FOLLOW_THROUGH:
+			out.append(_strike_option(FOLLOW_THROUGH, s, model, 56.0 + 8.0 * k + pressing,
+					["%d thing(s) on them" % s.harmed()]))
 		if memory.count(h, "acted:guard") >= 2 and not s.has_mine(&"volkov_pressured"):
 			out.append(_intent(PRESSURE, "act", h, 42.0, ["guards a lot (%d)" % memory.count(h, "acted:guard")]))
 		out.append(_strike_option(EXPLOIT, s, model, 20.0 + 10.0 * threat(model, h), ["fallback"]))
@@ -349,8 +358,9 @@ func _options_iii(view: VolkovScene, memory: VolkovMemory, model: VolkovBeliefMo
 	var pick: int = _best_target(view, model)
 	if pick >= 0 and last_move != NEUTRALIZE:
 		var s: VolkovScene.Sighting = view.sighting(pick)
-		out.append(_intent(NEUTRALIZE, "telegraph", pick, 45.0 + 4.0 * _target_value(s, model) - _respect(model, pick),
-				["value %.1f" % _target_value(s, model)], MARK_WORK))
+		out.append(_intent(NEUTRALIZE, "telegraph", pick, 45.0 + 4.0 * _target_value(s, model) - _respect(model, pick)
+				- _brace(model, pick), ["value %.1f" % _target_value(s, model), "braces %.2f" % model.weight(pick, B.BRACES)],
+				MARK_WORK))
 	for s: VolkovScene.Sighting in living:
 		out.append(_strike_option(BREAKTHROUGH, s, model, 22.0 + 3.0 * _target_value(s, model), ["fallback"]))
 	out.append_array(_crack_shots(view, model, 30.0))
@@ -384,7 +394,7 @@ func _best_target(view: VolkovScene, model: VolkovBeliefModel) -> int:
 	var best: int = -1
 	var score: float = -999.0
 	for s: VolkovScene.Sighting in view.standing():
-		var v: float = _target_value(s, model) - _respect(model, s.handle) / 10.0
+		var v: float = _target_value(s, model) - _respect(model, s.handle) / 10.0 - _brace(model, s.handle) / 2.0
 		if v > score:
 			best = s.handle
 			score = v
@@ -417,6 +427,13 @@ func _respect(model: VolkovBeliefModel, h: int) -> float:
 	if b == null:
 		return 0.0
 	return EVASION_RESPECT[mini(phase, 2)] * b.weight()
+
+
+## III: how much a marked blow at [param h] is worth less because he has
+## watched them take his blows on the guard (balance pass, 2026-12-20: he
+## stops feeding a wall and goes where the answers aren't).
+func _brace(model: VolkovBeliefModel, h: int) -> float:
+	return BRACE_RESPECT * model.weight(h, B.BRACES) if phase >= 2 else 0.0
 
 
 ## A single-target move at [param s], marked down if he believes they slip

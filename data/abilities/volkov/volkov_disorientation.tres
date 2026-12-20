@@ -11,5 +11,5 @@ display_name = "Disorientation"
 description = "Lowers accuracy and SPD."
 weight = 0
 tags = Array[StringName]([&"strike"])
-power_percent = 70
+power_percent = 140
 statuses = Array[ExtResource("2_pxaog")]([ExtResource("3_v6ri0")])

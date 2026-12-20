@@ -1,15 +1,15 @@
 [gd_resource type="Resource" script_class="EncounterData" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/combat/backgrounds/lic_gantry_final.png" id="90_backdrop"]
-[ext_resource type="Script" path="res://src/stats/character_data.gd" id="1_uqbsv"]
-[ext_resource type="Resource" path="res://data/bosses/volkov/volkov.tres" id="2_6i3pe"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="3_cer7o"]
-[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="4_1u0u8"]
+[ext_resource type="Texture2D" path="res://assets/combat/backgrounds/lic_gantry_final.png" id="1_6i3pe"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_cer7o"]
+[ext_resource type="Resource" path="res://data/bosses/volkov/volkov.tres" id="3_1u0u8"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="4_ws0ra"]
+[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="5_3vapy"]
 
 [resource]
-script = ExtResource("4_1u0u8")
-backdrop = ExtResource("90_backdrop")
+script = ExtResource("5_3vapy")
 id = &"gantry_volkov"
-enemies = Array[ExtResource("1_uqbsv")]([ExtResource("2_6i3pe")])
+enemies = Array[ExtResource("2_cer7o")]([ExtResource("3_1u0u8")])
+backdrop = ExtResource("1_6i3pe")
 music_cue = &"thicker_than_blood_i_just_business"
 restore_music_after = false

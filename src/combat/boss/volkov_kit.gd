@@ -29,6 +29,14 @@ var _recovery_owed: float = 0.0
 var _composure_paid: int = -1
 ## Sergio drew first in III (the quiet line played).
 var _asked_about_gun: bool = false
+## Disruptions the party landed since his last Contingency Plan (I).
+var disruptions: int = 0
+## A slow already cost him ground since his last action.
+var _off_balance: bool = false
+## An announced move is landing now (set around [method land]).
+var _landing: bool = false
+## He was already slowed before the party's last action.
+var _slowed_before: bool = false
 
 
 func vk() -> VolkovKitData:
@@ -182,7 +190,7 @@ func _execute(intent: Dictionary) -> BattleAction:
 		"telegraph":
 			if skill.id == &"volkov_last_resort":
 				return telegraph(skill, null, notes, [] as Array[Combatant], int(intent["need"]))
-			return telegraph(skill, target, notes, [] as Array[Combatant], 1,
+			return telegraph(skill, target, notes, [] as Array[Combatant], vk().mark_window,
 					work if work > 0.0 else TurnTimeline.QUICK)
 		"telegraph_area":
 			return telegraph(skill, null, notes, [] as Array[Combatant], 1, work if work > 0.0 else TurnTimeline.QUICK)
@@ -191,7 +199,7 @@ func _execute(intent: Dictionary) -> BattleAction:
 			if pair.size() < 2:
 				return null
 			mind.memory.covers = 0
-			return telegraph(skill, pair[0], notes, pair, 1, work if work > 0.0 else TurnTimeline.QUICK)
+			return telegraph(skill, pair[0], notes, pair, vk().mark_window, work if work > 0.0 else TurnTimeline.QUICK)
 	if skill.id == &"volkov_follow_through":
 		# The bonus strike only works on a debuffed target.
 		owner.bonus_pending = true
@@ -218,12 +226,22 @@ func _first_living() -> Combatant:
 	return living[0] if not living.is_empty() else null
 
 
+## Contingency Plan (I): the heal he built his setup for. Every disruption
+## the party landed since the last one (a buff taken, a slow, a stagger or a
+## stun) takes [member VolkovKitData.disruption_percent] off it; enough of
+## them and it falls through.
 func _contingency_plan() -> BattleAction:
 	var skill: AbilityData = move(&"volkov_contingency_plan")
 	var action := BattleAction.new(BattleAction.Kind.SPECIAL, owner, owner)
 	action.ability = skill
 	var hit := BattleAction.Hit.new(owner)
-	hit.healed = battle.heal(owner, owner.state.get_max_health() * vk().contingency_percent / 100)
+	var percent: int = contingency_percent_now()
+	if percent > 0:
+		hit.healed = battle.heal(owner, owner.state.get_max_health() * percent / 100)
+	if disruptions > 0:
+		action.notes.append("%s's plan is off: %s." % [owner.get_display_name(),
+				"it only buys him %d%%" % percent])
+	disruptions = 0
 	action.add_hit(hit)
 	action.amount = hit.healed
 	var result: BattleAction = battle.finish(action, skill.get_recovery())
@@ -231,15 +249,25 @@ func _contingency_plan() -> BattleAction:
 	return result
 
 
+## What Contingency Plan would restore now, in percent of the bar.
+func contingency_percent_now() -> int:
+	return maxi(vk().contingency_percent - vk().disruption_percent * disruptions, vk().contingency_floor_percent)
+
+
+## Suppression drains SP from whoever he believes hurts him most. Someone
+## covering them (I Got You) takes the drain instead.
 func _suppression(on: Combatant) -> BattleAction:
 	var skill: AbilityData = move(&"volkov_suppression")
 	var action := BattleAction.new(BattleAction.Kind.SPECIAL, owner, on)
 	action.ability = skill
-	var hit := BattleAction.Hit.new(on)
-	var drained: int = mini(on.state.stamina, vk().suppression_drain)
-	on.state.stamina -= drained
+	var reached: Combatant = battle._intercept(on)
+	var hit := BattleAction.Hit.new(reached)
+	if reached != on:
+		hit.intercepted_for = on
+	var drained: int = mini(reached.state.stamina, vk().suppression_drain)
+	reached.state.stamina -= drained
 	action.add_hit(hit)
-	action.notes.append("%s loses %d SP." % [on.get_display_name(), drained])
+	action.notes.append("%s loses %d SP." % [reached.get_display_name(), drained])
 	return battle.finish(action, skill.get_recovery())
 
 
@@ -352,6 +380,13 @@ func _harm(c: Combatant) -> int:
 # ---- III ---------------------------------------------------------------------
 
 func land(skill: AbilityData, target: Combatant, marks: Array) -> BattleAction:
+	_landing = true
+	var done: BattleAction = _land(skill, target, marks)
+	_landing = false
+	return done
+
+
+func _land(skill: AbilityData, target: Combatant, marks: Array) -> BattleAction:
 	var notes := PackedStringArray()
 	if skill.is_single_target() and (target == null or target.is_out()):
 		# The locked target fell before it landed: he turns on whoever is
@@ -411,7 +446,15 @@ func strike_percent(on: Combatant, ability: AbilityData, opts: Dictionary) -> in
 		percent += vk().exploit_percent_per_status * _harm(on)
 	if opts.get("intercepted", false) and is_composed(on):
 		percent -= vk().composure_intercept_percent
+	# A prepared party: Tina's preventive care blunts what he throws.
+	if on.is_party() and ability != null and ability.is_offensive() and _prepared(on):
+		percent -= vk().prepared_percent
 	return percent
+
+
+## Under Tina's preventive care (Scene Safe, I've Seen Worse: prevent-tagged).
+static func _prepared(on: Combatant) -> bool:
+	return on.statuses.any(func(e: StatusEffect) -> bool: return e.data.tags.has(&"prevent"))
 
 
 ## I · Just Business: his damage can't take anyone below 1 HP.
@@ -429,6 +472,7 @@ func fatal_guard(hit: BattleAction.Hit, damage: int) -> int:
 
 func on_action(action: BattleAction) -> void:
 	super.on_action(action)
+	_openings(action)
 	var tina: Combatant = _tina()
 	for hit: BattleAction.Hit in action.hits:
 		# Calculated Risk counters one physical attack, then drops.
@@ -449,6 +493,88 @@ func on_action(action: BattleAction) -> void:
 				return c.statuses.any(func(e: StatusEffect) -> bool: return e.data.tags.has(&"isolation")))
 	if phase == 2:
 		_composure(action)
+
+
+## What the party earns by reading him right (balance pass, 2026-12-20):
+## - a disruption (buff taken, slow, stagger, stun) weakens I's next
+##   Contingency Plan;
+## - a slow costs him ground once between his turns;
+## - a blow someone steps in front of, and an announced blow that's
+##   answered (missed, dodged, guarded, covered, shielded), leave him
+##   exposed, and the announced ones push his next turn back;
+## - a hit on someone Tina already protected brings her next turn forward.
+## All of it follows from what happened on the field; his decisions don't
+## read it.
+func _openings(action: BattleAction) -> void:
+	if owner.is_out():
+		return
+	if action.actor == owner:
+		if action.is_normal():
+			_off_balance = false
+		_his_blow(action)
+		return
+	if not action.actor.is_party():
+		return
+	var was_slowed: bool = _slowed_before
+	_slowed_before = owner.has_status(&"slowed")
+	for hit: BattleAction.Hit in action.hits:
+		if hit.target != owner or hit.missed:
+			continue
+		var slowed: bool = hit.statuses_added.any(func(st: StatusData) -> bool: return st.id == &"slowed")
+		var stunned: bool = hit.statuses_added.any(func(st: StatusData) -> bool: return st.id == &"stunned")
+		if phase == 0 and (hit.buff_taken != null or slowed or stunned or hit.staggered):
+			disruptions += 1
+		# Only a fresh slow costs him ground: refreshing one he's already
+		# fighting through doesn't chain (no crowd-control lock).
+		if slowed and not was_slowed and not _off_balance and battle.timeline.has(owner):
+			_off_balance = true
+			battle.shift_turn(owner, vk().off_balance_work)
+			action.notes.append("%s loses his footing." % owner.get_display_name())
+
+
+func _his_blow(action: BattleAction) -> void:
+	if action.ability == null or not action.ability.is_offensive() or action.kind == BattleAction.Kind.WINDUP:
+		return
+	var stepped_in: bool = false
+	var answered: int = 0
+	var aimed: int = 0
+	var protected_by_tina: bool = false
+	for hit: BattleAction.Hit in action.hits:
+		if hit.target == null or not hit.target.is_party():
+			continue
+		aimed += 1
+		if hit.intercepted_for != null:
+			stepped_in = true
+		# A single marked blow is answered by a response aimed at it (a
+		# cover, a guard, a dodge, a miss); party-wide preparation counts
+		# against the wide ones.
+		var shielded: bool = not action.ability.is_single_target() and _prepared(hit.target)
+		if hit.missed or hit.auto_dodged or hit.guarded or hit.intercepted_for != null or shielded:
+			answered += 1
+		if hit.damage > 0 and (_prepared(hit.target) or hit.target.has_status(&"second_wind")):
+			protected_by_tina = true
+	if aimed == 0:
+		return
+	var failed: bool = _landing and answered * 2 >= aimed
+	if failed and battle.timeline.has(owner):
+		battle.shift_turn(owner, vk().overextend_work)
+	# III: an announced blow nobody answered lands clean, and he presses on
+	# (a bonus action). Last Resort spends everything he has; never after it.
+	var dealt: int = 0
+	for hit: BattleAction.Hit in action.hits:
+		if hit.target != null and hit.target.is_party():
+			dealt += hit.damage
+	if _landing and phase == 2 and answered == 0 and dealt > 0 and vk().press_unanswered \
+			and action.ability.id != &"volkov_last_resort" and not owner.next_is_bonus:
+		owner.bonus_pending = true
+		action.notes.append("%s presses the advantage." % owner.get_display_name())
+	if stepped_in or failed:
+		owner.exposed = true
+		action.notes.append("%s overcommits: he's open." % owner.get_display_name())
+	var tina: Combatant = _tina()
+	if protected_by_tina and tina != null and not tina.is_out() and battle.timeline.has(tina):
+		battle.shift_turn(tina, -vk().anticipation_work)
+		action.notes.append("%s was ready for it." % tina.get_display_name())
 
 
 ## III: His Father's Son stays with Sergio (back on after a revive) and pays

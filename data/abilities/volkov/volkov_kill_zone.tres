@@ -11,5 +11,5 @@ description = "Heavy damage to the whole party."
 target = 1
 weight = 2
 tags = Array[StringName]([&"strike"])
-power_percent = 190
+power_percent = 230
 counterable = false

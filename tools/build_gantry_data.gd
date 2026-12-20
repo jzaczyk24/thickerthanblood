@@ -96,13 +96,13 @@ func _initialize() -> void:
 	moves[&"volkov_initiative"] = _move("volkov_initiative", "Initiative", SELF, QUICK,
 			{"statuses": [initiative] as Array[StatusData]}, "A large, stealable speed increase. Its queue shows before it lands.")
 	moves[&"volkov_interruption"] = _move("volkov_interruption", "Interruption", ENEMY, QUICK,
-			{"power_percent": 60, "shift_work": 60, "tags": [&"strike"] as Array[StringName]},
+			{"power_percent": 120, "shift_work": 60, "tags": [&"strike"] as Array[StringName]},
 			"Pushes one ally back in the queue.")
 	moves[&"volkov_disorientation"] = _move("volkov_disorientation", "Disorientation", ENEMY, QUICK,
-			{"power_percent": 70, "statuses": [disoriented] as Array[StatusData], "tags": [&"strike"] as Array[StringName]},
+			{"power_percent": 140, "statuses": [disoriented] as Array[StatusData], "tags": [&"strike"] as Array[StringName]},
 			"Lowers accuracy and SPD.")
 	moves[&"volkov_follow_through"] = _move("volkov_follow_through", "Follow Through", ENEMY, QUICK,
-			{"power_percent": 110, "tags": [&"strike"] as Array[StringName]},
+			{"power_percent": 200, "tags": [&"strike"] as Array[StringName]},
 			"An immediate bonus strike against a debuffed target. Fails on a clean one.")
 	moves[&"volkov_isolation"] = _move("volkov_isolation", "Isolation", ALL, QUICK,
 			{"power_percent": 0, "statuses": [isolated] as Array[StatusData], "counterable": false},
@@ -114,14 +114,14 @@ func _initialize() -> void:
 			{"power_percent": 60, "tags": [&"strike"] as Array[StringName]},
 			"Cancels a visibly prepared action. Skipped when there is none.")
 	moves[&"volkov_exploit"] = _move("volkov_exploit", "Exploit", ENEMY, STANDARD,
-			{"power_percent": 110, "tags": [&"strike"] as Array[StringName]},
+			{"power_percent": 220, "tags": [&"strike"] as Array[StringName]},
 			"More damage for each harmful status on the target.")
 	moves[&"volkov_field_dressing"] = _move("volkov_field_dressing", "Field Dressing", SELF, STANDARD, {},
 			"One small heal per phase.")
 
 	# ---- III · His Father's Son ----
 	moves[&"volkov_neutralize"] = _move("volkov_neutralize", "Neutralize", ENEMY, HEAVY,
-			{"power_percent": 380, "tags": [&"strike"] as Array[StringName]},
+			{"power_percent": 420, "tags": [&"strike"] as Array[StringName]},
 			"A massive, interceptable single-target hit. The target shows and stays locked.")
 	moves[&"volkov_follow_up"] = _move("volkov_follow_up", "Follow-Up", ENEMY, STANDARD,
 			{"power_percent": 190, "tags": [&"strike"] as Array[StringName]},
@@ -130,13 +130,13 @@ func _initialize() -> void:
 			{"power_percent": 220, "counterable": false, "tags": [&"strike"] as Array[StringName]},
 			"Heavy damage to two marked targets.")
 	moves[&"volkov_kill_zone"] = _move("volkov_kill_zone", "Kill Zone", ALL, HEAVY,
-			{"power_percent": 190, "counterable": false, "tags": [&"strike"] as Array[StringName]},
+			{"power_percent": 230, "counterable": false, "tags": [&"strike"] as Array[StringName]},
 			"Heavy damage to the whole party.")
 	moves[&"volkov_breakthrough"] = _move("volkov_breakthrough", "Breakthrough", ENEMY, STANDARD,
 			{"power_percent": 180, "defense_bypass_percent": 50, "tags": [&"strike"] as Array[StringName]},
 			"Ignores part of defense. Guard still matters.")
 	moves[&"volkov_last_resort"] = _move("volkov_last_resort", "Last Resort", ALL, HEAVY,
-			{"power_percent": 280, "counterable": false, "tags": [&"strike"] as Array[StringName]},
+			{"power_percent": 330, "counterable": false, "tags": [&"strike"] as Array[StringName]},
 			"A devastating party attack after a full, visible preparation window. Leaves him open afterwards.")
 	# Crack Shot (James, 2026-12-20): "low damage but guaranteed to disable an
 	# accessory for the rest of the battle". Never misses. PLACEHOLDER: II and
@@ -152,12 +152,12 @@ func _initialize() -> void:
 			[moves[&"volkov_dismissal"], moves[&"volkov_professional_courtesy"], moves[&"volkov_contingency_plan"],
 			moves[&"volkov_defensive_posture"], moves[&"volkov_assessment"], moves[&"volkov_divide_and_conquer"],
 			moves[&"volkov_suppression"], moves[&"volkov_calculated_risk"], moves[&"volkov_second_opinion"]], 10, 0)
-	var phase_ii := _phase_character("volkov_ii", StatBlock.make(200, 99, 12, 12, 20, 17, 12),
+	var phase_ii := _phase_character("volkov_ii", StatBlock.make(200, 99, 18, 12, 20, 17, 12),
 			[moves[&"volkov_exploit"], moves[&"volkov_initiative"], moves[&"volkov_interruption"],
 			moves[&"volkov_disorientation"], moves[&"volkov_follow_through"], moves[&"volkov_isolation"],
 			moves[&"volkov_pressure"], moves[&"volkov_no_time"], moves[&"volkov_field_dressing"],
 			moves[&"volkov_crack_shot"]], 25, 10)
-	var phase_iii := _phase_character("volkov_iii", StatBlock.make(300, 99, 22, 12, 17, 15, 12),
+	var phase_iii := _phase_character("volkov_iii", StatBlock.make(300, 99, 28, 12, 17, 15, 12),
 			[moves[&"volkov_breakthrough"], moves[&"volkov_neutralize"], moves[&"volkov_follow_up"],
 			moves[&"volkov_crossfire"], moves[&"volkov_kill_zone"], moves[&"volkov_last_resort"],
 			moves[&"volkov_crack_shot"]], 45, 30)
