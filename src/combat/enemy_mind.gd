@@ -619,6 +619,9 @@ func explain(enemy: Combatant, top: int = 4) -> PackedStringArray:
 	var gun: String = battle.firearms.explain_draw(enemy)
 	if gun != "":
 		lines.append(gun)
+	if enemy.kit != null and enemy.kit.has_method(&"explain_mind"):
+		lines.append_array(enemy.kit.call(&"explain_mind") as PackedStringArray)
+		return lines
 	if tier_of(enemy) < 2:
 		lines.append("  Tier I: weighted pick at the nearest threat.")
 		return lines

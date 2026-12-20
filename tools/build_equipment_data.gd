@@ -106,7 +106,19 @@ func _accessories() -> void:
 	_piece(d, "two_way_pager", "Two-Way Pager", K.ACCESSORY, PLACEHOLDER, 9000, {}, {"passives": [
 		_passive(&"call_delay", "Two-Way Pager", "Backup arrives one turn sooner. Instant calls stay instant.", 1,
 				{"benefits": [&"alex"], "affects": "Alex's delayed calls",
-				"dormant_reason": "Every call in the phonebook is instant, and instant calls stay instant."})]})
+				"dormant_reason": "Every call in the phonebook is instant, and instant calls stay instant."})],
+		"tags": [&"handheld_device"]})
+	# James, 2026-12-20 (Volkov's belief model): Alex's ChirpTec and Sergio's
+	# TXTR, both handheld communication devices anyone can see in use.
+	# ChirpTec: +15% summon effectiveness. TXTR: summon wait times, amount
+	# not given and Sergio has no calls yet, so it waits. Prices PLACEHOLDER.
+	_piece(d, "chirptec", "ChirpTec", K.ACCESSORY, PLACEHOLDER, 15000, {}, {"allowed": [&"alex"], "passives": [
+		_passive(&"call_power", "ChirpTec", "+15% to damage and recovery from Alex's calls.", 15,
+				{"benefits": [&"alex"], "affects": "Alex's calls"})], "tags": [&"handheld_device"]})
+	_piece(d, "txtr", "TXTR", K.ACCESSORY, PLACEHOLDER, 15000, {}, {"allowed": [&"player"], "passives": [
+		_passive(&"call_delay", "TXTR", "PLACEHOLDER: shortens summon wait times (amount not set).", 0,
+				{"affects": "Sergio's summons",
+				"dormant_reason": "Sergio has no summons yet."})], "tags": [&"handheld_device"]})
 	_piece(d, "knicks_championship_ring", "Knicks Championship Ring (1973)", K.ACCESSORY,
 			"You’ve suffered enough.", 50000, {}, {"passives": [
 		_passive(&"immune", "Knicks Championship Ring", "Immunity to Despair.", 0, {"tags": [&"despair"]})]})

@@ -134,6 +134,12 @@ func _initialize() -> void:
 	moves[&"volkov_last_resort"] = _move("volkov_last_resort", "Last Resort", ALL, HEAVY,
 			{"power_percent": 280, "counterable": false, "tags": [&"strike"] as Array[StringName]},
 			"A devastating party attack after a full, visible preparation window. Leaves him open afterwards.")
+	# Crack Shot (James, 2026-12-20): destroys one equipped accessory. Which
+	# movements have it, its power, cost and cooldown are PLACEHOLDER (not in
+	# COMBAT_DESIGN.md yet): II and III, a grazing hit, every fourth turn.
+	moves[&"volkov_crack_shot"] = _move("volkov_crack_shot", "Crack Shot", ENEMY, STANDARD,
+			{"power_percent": 0, "cooldown_turns": 3, "tags": [&"strike"] as Array[StringName]},
+			"PLACEHOLDER: one shot at one worn piece he can see. It breaks for the rest of the fight.")
 
 	# ---- the three movements ----
 	# Grades C 9, B 12, A 15-17, S 17, S+ 20-22 (party base ATK 8-12); III's
@@ -145,10 +151,12 @@ func _initialize() -> void:
 	var phase_ii := _phase_character("volkov_ii", StatBlock.make(200, 99, 12, 12, 20, 17, 12),
 			[moves[&"volkov_exploit"], moves[&"volkov_initiative"], moves[&"volkov_interruption"],
 			moves[&"volkov_disorientation"], moves[&"volkov_follow_through"], moves[&"volkov_isolation"],
-			moves[&"volkov_pressure"], moves[&"volkov_no_time"], moves[&"volkov_field_dressing"]], 25, 10)
+			moves[&"volkov_pressure"], moves[&"volkov_no_time"], moves[&"volkov_field_dressing"],
+			moves[&"volkov_crack_shot"]], 25, 10)
 	var phase_iii := _phase_character("volkov_iii", StatBlock.make(300, 99, 22, 12, 17, 15, 12),
 			[moves[&"volkov_breakthrough"], moves[&"volkov_neutralize"], moves[&"volkov_follow_up"],
-			moves[&"volkov_crossfire"], moves[&"volkov_kill_zone"], moves[&"volkov_last_resort"]], 45, 30)
+			moves[&"volkov_crossfire"], moves[&"volkov_kill_zone"], moves[&"volkov_last_resort"],
+			moves[&"volkov_crack_shot"]], 45, 30)
 
 	var i := BossPhaseData.new()
 	i.id = &"just_business"

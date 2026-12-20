@@ -1,55 +1,34 @@
 class_name VolkovKit
 extends BossKit
-## Viktor Volkov's decisions at Gantry Plaza (docs/COMBAT_DESIGN.md, "Gantry
-## Plaza"; ADR 0021). He picks only from the current movement's moves, reads
-## only what has resolved or been announced, and never reads a highlighted
-## command, private inventory or a future roll. The RNG is read only to pick
-## a target in III (weighted), so a replay with the same seed and the same
-## committed actions makes the same decisions.
+## Viktor Volkov at Gantry Plaza (docs/COMBAT_DESIGN.md, "Gantry Plaza";
+## ADRs 0021, 0023): the action executor of his intelligence, plus the
+## movement's presentation and numbers.
 ##
-## I · Just Business: makes the party watch him undo their work. Contingency
-## Plan every third personal action while injured (shown one action ahead);
-## between heals, missing defense first, then regeneration, then suppressing
-## the strongest threat. No back-to-back cleanses. His hits can't knock anyone
-## out. II · Collateral Damage: takes their time away. Initiative (shown with
-## its projected queue before it lands), then Disorientation, Interruption of
-## the next party actor, Exploit or Follow Through; at most four actions in a
-## row. III · His Father's Son: no healing or buffs. Marks Tina first, weights
-## Tina 8, Darius 4, Alex 2, Sergio 1, alternates single strikes with area
-## attacks (never two area moves in a row), answers repeated interceptions
-## with Crossfire, and leaves recovery after Last Resort. Sergio gets His
-## Father's Son for the movement.
+## His decisions come from [VolkovMind], which only ever receives what the
+## observation gateway ([VolkovPerception]) lets through: handles, apparent
+## injury and exhaustion, visible gear and conditions, observed events. This
+## kit turns the mind's intent (a move id and handles) into combat actions
+## through the ordinary rules. If an intent isn't legal now (a move not
+## ready, a target no longer standing, a piece no longer worn), the mind is
+## told only that, and offers its next best.
+##
+## I · Just Business: makes the party watch him undo their work. II ·
+## Collateral Damage: takes their time away, at most four actions in a row.
+## III · His Father's Son: no healing; Sergio gets His Father's Son.
 
-## III's marks are quick: a look, then the swing (work for the windup).
-const MARK_WORK: float = 40.0
+## Where his generator's seed comes from: the fight's seed, mixed.
+const SEED_MIX: int = 0x5EED_2002
 
-## Phase I: personal actions since the movement started.
-var _acts: int = 0
-## The last move he used, by id.
-var _last: StringName = &""
-## Phase II: Field Dressing used this movement.
-var _dressed: bool = false
-## Phase III: Tina has been marked once (her portrait is marked from then on).
-var tina_marked: bool = false
-## Phase III: the last move was an area attack.
-var _last_area: bool = false
-## Interceptions the party has made against him (Crossfire's trigger).
-var covers_seen: int = 0
-## Fighters he saw go critical, with the boss action count when they did.
-var _critical_at: Dictionary[Combatant, int] = {}
-## Tina got back up in III: reconsider her on the next decision.
-var _tina_back: bool = false
+var perception: VolkovPerception
+var mind: VolkovMind
 ## Tina got someone back on their feet in II (staged once).
 var _watched_tina: bool = false
 ## Last Resort used, and the recovery it still owes.
-var _last_resort_used: bool = false
 var _recovery_owed: float = 0.0
 ## Party turn numbers on which Sergio's committed style change paid SP.
 var _composure_paid: int = -1
 ## Sergio drew first in III (the quiet line played).
 var _asked_about_gun: bool = false
-## Single physical attacks on him since his last counter stance.
-var _physical: int = 0
 
 
 func vk() -> VolkovKitData:
@@ -60,11 +39,17 @@ func move(id_: StringName) -> AbilityData:
 	return vk().moves.get(id_) as AbilityData
 
 
+func on_battle_start() -> void:
+	perception = VolkovPerception.new(battle, owner)
+	mind = VolkovMind.new(hash(battle.get_seed()) ^ SEED_MIX)
+	mind.decision.contingency_every = vk().contingency_every
+	mind.decision.crossfire_after = vk().crossfire_after_covers
+	battle.action_resolved.connect(_saw)
+	super.on_battle_start()
+
+
 func on_phase_start(action: BattleAction) -> void:
-	_acts = 0
-	_last = &""
-	_last_area = false
-	_dressed = false
+	mind.on_phase(phase)
 	battle.duos_disabled = false
 	for member: Combatant in battle.party:
 		member.statuses = member.statuses.filter(func(e: StatusEffect) -> bool:
@@ -81,7 +66,16 @@ func on_phase_end(action: BattleAction) -> void:
 		action.cut_ins = keep
 
 
-# ---- characters ---------------------------------------------------------------
+## Everything resolved goes through the gateway to his mind.
+func _saw(action: BattleAction) -> void:
+	var seen: Array[VolkovObservation] = perception.observe(action)
+	mind.observe(seen)
+	for o: VolkovObservation in seen:
+		if o.kind == VolkovObservation.BACK_UP:
+			mind.noticed_back_up(o.on)
+
+
+# ---- characters (presentation only, never decisions) ----------------------------
 
 func _member(id_: StringName) -> Combatant:
 	for member: Combatant in battle.party:
@@ -113,29 +107,104 @@ func is_composed(c: Combatant) -> bool:
 	return phase == 2 and vk().composure_status != null and c.has_status(vk().composure_status.id)
 
 
-# ---- the turn ---------------------------------------------------------------
+# ---- the turn: carrying out the intent ----------------------------------------
 
 func take_turn() -> BattleAction:
 	var held: BattleAction = follow_through()
 	if held != null:
-		return _after(held)
+		return held
 	# His call, between moves, never in the middle of a telegraph: a decisive
-	# advantage makes him weigh the gun; he can leave it holstered.
+	# advantage in what he sees makes him weigh the gun.
 	var gun: BattleAction = consider_draw()
 	if gun != null:
 		return gun
-	match phase:
-		0:
-			return _after(_turn_i())
-		1:
-			return _after(_turn_ii())
-	return _after(_turn_iii())
+	var view: VolkovScene = perception.scene()
+	var intent: Dictionary = mind.decide(view)
+	for attempt: int in 6:
+		var done: BattleAction = _execute(intent)
+		if done != null:
+			return done
+		intent = mind.rejected(intent)
+		if intent.is_empty():
+			break
+	return _act(&"volkov_dismissal", _first_living())
 
 
-func _after(action: BattleAction) -> BattleAction:
-	if action != null and action.ability != null:
-		_last = action.ability.id
-	return action
+func consider_draw() -> BattleAction:
+	var prompted: int = 1 if mind.sees_decisive_advantage(perception.scene()) else 0
+	return battle.firearms.decide_to_draw(owner, prompted)
+
+
+## True when his next personal action is the heal (shown one action ahead).
+func heal_next() -> bool:
+	return mind != null and mind.heal_next(perception.scene())
+
+
+## The intent as a combat action, or null if it isn't legal right now.
+func _execute(intent: Dictionary) -> BattleAction:
+	var skill: AbilityData = move(intent["move"])
+	if skill == null or not owner.get_skills().has(skill) or not owner.can_afford(skill) \
+			or owner.cooldown_left(skill) > 0:
+		return null
+	var target: Combatant = null
+	var handle: int = int(intent["target"])
+	if handle >= 0:
+		target = perception.fighter(handle)
+		if target == null or target.is_out():
+			return null
+	var notes := PackedStringArray(intent["notes"])
+	if String(intent["line"]) != "":
+		notes.insert(0, "%s %s" % [owner.get_display_name(), intent["line"]])
+	var work: float = float(intent["work"])
+	match String(intent["mode"]):
+		"contingency":
+			return _contingency_plan()
+		"suppression":
+			return _suppression(target)
+		"divide":
+			var aimed: Array[Combatant] = _fighters(intent["marks"])
+			return _divide_and_conquer(aimed) if not aimed.is_empty() else null
+		"stance":
+			notes.append("%s settles into a counter stance." % owner.get_display_name())
+			mind.memory.blows_since_stance = 0
+			return _act(skill.id, owner, notes)
+		"initiative":
+			notes.append("If it lands: %s." % projected_names())
+			return telegraph(skill, null, notes, [] as Array[Combatant])
+		"field_dressing":
+			return _field_dressing()
+		"no_time":
+			return _no_time(target)
+		"isolation":
+			return _act(skill.id, null, notes)
+		"crack_shot":
+			return _crack_shot(target, String(intent["gear"]), notes)
+		"telegraph":
+			if skill.id == &"volkov_last_resort":
+				return telegraph(skill, null, notes, [] as Array[Combatant], int(intent["need"]))
+			return telegraph(skill, target, notes, [] as Array[Combatant], 1,
+					work if work > 0.0 else TurnTimeline.QUICK)
+		"telegraph_area":
+			return telegraph(skill, null, notes, [] as Array[Combatant], 1, work if work > 0.0 else TurnTimeline.QUICK)
+		"crossfire":
+			var pair: Array[Combatant] = _fighters(intent["marks"])
+			if pair.size() < 2:
+				return null
+			mind.memory.covers = 0
+			return telegraph(skill, pair[0], notes, pair, 1, work if work > 0.0 else TurnTimeline.QUICK)
+	if skill.id == &"volkov_follow_through":
+		# The bonus strike only works on a debuffed target.
+		owner.bonus_pending = true
+	return _act(skill.id, target if target != null else (owner if skill.target == AbilityData.Target.SELF else null), notes)
+
+
+func _fighters(handles: Variant) -> Array[Combatant]:
+	var out: Array[Combatant] = []
+	for h: int in (handles as PackedInt32Array):
+		var f: Combatant = perception.fighter(h)
+		if f != null and not f.is_out():
+			out.append(f)
+	return out
 
 
 ## Rules of the fight still apply: a taunt, a duel or Take It Outside decide
@@ -144,51 +213,9 @@ func _act(id_: StringName, target: Combatant, notes: PackedStringArray = []) -> 
 	return battle.enemy_act(owner, move(id_), target, notes)
 
 
-# ---- I · Just Business --------------------------------------------------------
-
-func _injured() -> bool:
-	return owner.state.health < owner.state.get_max_health()
-
-
-## True when his next personal action is the heal (shown one action ahead).
-func heal_next() -> bool:
-	return phase == 0 and (_acts + 1) % vk().contingency_every == 0 and _injured()
-
-
-func _turn_i() -> BattleAction:
-	_acts += 1
-	var notes := PackedStringArray()
-	if _acts % vk().contingency_every == 0 and _injured():
-		return _contingency_plan()
-	var action: BattleAction = _pick_i(notes)
-	if heal_next() and not action.notes.has("Next: Contingency Plan."):
-		action.notes.append("Next: Contingency Plan.")
-	return action
-
-
-func _pick_i(notes: PackedStringArray) -> BattleAction:
-	var harmful: bool = owner.statuses.any(func(e: StatusEffect) -> bool: return e.data.harmful)
-	if harmful and _last != &"volkov_professional_courtesy":
-		return _act(&"volkov_professional_courtesy", owner, notes)
-	if not owner.has_status(&"volkov_posture"):
-		return _act(&"volkov_defensive_posture", owner, notes)
-	if not owner.has_status(&"volkov_second_opinion"):
-		return _act(&"volkov_second_opinion", owner, notes)
-	var threat: Combatant = strongest_threat()
-	if threat != null and threat.state.stamina >= vk().suppression_drain and _last != &"volkov_suppression":
-		return _suppression(threat)
-	var dealers: Array[Combatant] = top_dealers(2).filter(func(c: Combatant) -> bool:
-			return not c.has_status(&"volkov_divided"))
-	if not dealers.is_empty() and _last != &"volkov_divide_and_conquer":
-		return _divide_and_conquer()
-	if not battle.get_living_party().any(func(c: Combatant) -> bool: return c.has_status(&"volkov_assessed")) \
-			and _last != &"volkov_assessment":
-		return _act(&"volkov_assessment", null, notes)
-	if _attacking_him() and not owner.has_status(&"volkov_calculated_risk") and _last != &"volkov_calculated_risk":
-		notes.append("%s settles into a counter stance." % owner.get_display_name())
-		_physical = 0
-		return _act(&"volkov_calculated_risk", owner, notes)
-	return _act(&"volkov_dismissal", threat if threat != null else _first_living(), notes)
+func _first_living() -> Combatant:
+	var living: Array[Combatant] = battle.get_living_party()
+	return living[0] if not living.is_empty() else null
 
 
 func _contingency_plan() -> BattleAction:
@@ -216,9 +243,8 @@ func _suppression(on: Combatant) -> BattleAction:
 	return battle.finish(action, skill.get_recovery())
 
 
-func _divide_and_conquer() -> BattleAction:
+func _divide_and_conquer(aimed: Array[Combatant]) -> BattleAction:
 	var skill: AbilityData = move(&"volkov_divide_and_conquer")
-	var aimed: Array[Combatant] = top_dealers(2)
 	var action := BattleAction.new(BattleAction.Kind.SPECIAL, owner, aimed[0])
 	action.ability = skill
 	for on: Combatant in aimed:
@@ -232,78 +258,80 @@ func _divide_and_conquer() -> BattleAction:
 	return battle.finish(action, skill.get_recovery())
 
 
-## The living party member who hurt him most recently (ties: soonest in the
-## party order).
-func strongest_threat() -> Combatant:
-	var dealers: Array[Combatant] = top_dealers(1)
-	return dealers[0] if not dealers.is_empty() else null
-
-
-## Up to [param count] living party members by recent damage to him; with
-## nothing recorded, the strongest attackers.
-func top_dealers(count: int) -> Array[Combatant]:
-	var living: Array[Combatant] = battle.get_living_party()
-	living.sort_custom(func(a: Combatant, b: Combatant) -> bool:
-		var da: int = int(recent_damage.get(a, 0))
-		var db: int = int(recent_damage.get(b, 0))
-		if da != db:
-			return da > db
-		var sa: int = a.get_stat(&"attack")
-		var sb: int = b.get_stat(&"attack")
-		return sa > sb if sa != sb else a.slot < b.slot)
-	return living.slice(0, count)
-
-
-## The party keeps hitting him with single physical attacks (what Calculated
-## Risk answers): two or more since he last took the stance.
-func _attacking_him() -> bool:
-	return _physical >= 2
-
-
-func _first_living() -> Combatant:
-	var living: Array[Combatant] = battle.get_living_party()
-	return living[0] if not living.is_empty() else null
-
-
-# ---- II · Collateral Damage ---------------------------------------------------
-
-func _turn_ii() -> BattleAction:
-	_acts += 1
+func _no_time(on: Combatant) -> BattleAction:
 	var notes := PackedStringArray()
-	if not owner.has_status(&"volkov_initiative"):
-		notes.append("If it lands: %s." % projected_names())
-		return telegraph(move(&"volkov_initiative"), null, notes, [] as Array[Combatant])
-	if not _dressed and health_percent() < 50:
-		_dressed = true
-		return _field_dressing()
-	var next: Combatant = _next_party_actor()
-	var clean: Array[Combatant] = battle.get_living_party().filter(func(c: Combatant) -> bool:
-			return not c.has_status(&"volkov_disoriented"))
-	if next != null and clean.has(next) and _last != &"volkov_disorientation":
-		return _act(&"volkov_disorientation", next, notes)
-	if next != null and _last != &"volkov_interruption" and not next.resists_displacement():
-		return _act(&"volkov_interruption", next, notes)
-	if battle.progression != null and not battle.duos_disabled and _last != &"volkov_isolation" and _acts % 4 == 0:
-		return _isolation()
-	var prepared: Combatant = _prepared()
-	if prepared != null and battle.get_living_party().size() > 1 and _last != &"volkov_no_time":
-		return _no_time(prepared)
-	var debuffed: Combatant = _most_debuffed()
-	if debuffed != null and _harm(debuffed) >= 2:
-		return _act(&"volkov_exploit", debuffed, notes)
-	if debuffed != null and _last != &"volkov_follow_through":
-		# The bonus strike only works on a debuffed target.
-		owner.bonus_pending = true
-		return _act(&"volkov_follow_through", debuffed, notes)
-	var guarded: Combatant = _guards_a_lot()
-	if guarded != null and not guarded.has_status(&"volkov_pressured"):
-		return _act(&"volkov_pressure", guarded, notes)
-	if not clean.is_empty() and _last != &"volkov_disorientation":
-		return _act(&"volkov_disorientation", clean[0], notes)
-	return _act(&"volkov_exploit", debuffed if debuffed != null else _first_living(), notes)
+	if on.bonus_pending or on.next_is_bonus:
+		on.bonus_pending = false
+		on.next_is_bonus = false
+		notes.append("%s's extra action is gone." % on.get_display_name())
+	elif on.tab_target != null:
+		on.tab_target = null
+		on.tab_from = null
+		notes.append("%s's tab is cancelled." % on.get_display_name())
+	else:
+		var buffs: Array[StatusEffect] = on.get_buffs().filter(func(e: StatusEffect) -> bool:
+				return not e.data.permanent and not e.data.tags.has(VolkovPerception.UNSEEN_TAG))
+		if not buffs.is_empty():
+			var gone: StatusEffect = buffs[buffs.size() - 1]
+			on.remove_status(gone)
+			notes.append("%s loses %s." % [on.get_display_name(), gone.data.display_name])
+	return _act(&"volkov_no_time", on, notes)
 
 
-## The turn order if Initiative landed now (the preview shown with it).
+func _field_dressing() -> BattleAction:
+	var skill: AbilityData = move(&"volkov_field_dressing")
+	var action := BattleAction.new(BattleAction.Kind.SPECIAL, owner, owner)
+	action.ability = skill
+	var hit := BattleAction.Hit.new(owner)
+	hit.healed = battle.heal(owner, owner.state.get_max_health() * vk().field_dressing_percent / 100)
+	action.amount = hit.healed
+	action.add_hit(hit)
+	return battle.finish(action, skill.get_recovery())
+
+
+## Crack Shot (James, 2026-12-20): one shot at one worn piece he can see.
+## It's an ordinary single-target attack: it can miss, Juke and You Missed
+## get out of its way, and a kit that can save the piece
+## ([method CombatKit.prevent_gear_loss]) is asked before it breaks. The
+## piece is gone for the rest of the fight (back afterwards unless
+## [member VolkovKitData.crack_shot_permanent]). Null if the piece isn't
+## worn any more.
+func _crack_shot(on: Combatant, piece: String, notes: PackedStringArray) -> BattleAction:
+	var slot: int = -1
+	for s: int in VolkovPerception.VISIBLE_SLOTS:
+		var worn: EquipmentData = on.state.get_equipped(s as EquipmentData.Slot)
+		if worn != null and worn.display_name == piece:
+			slot = s
+	if slot < 0:
+		return null
+	var skill: AbilityData = move(&"volkov_crack_shot")
+	if skill.cooldown_turns > 0:
+		owner.cooldowns[skill.id] = skill.cooldown_turns + 1
+	var action := BattleAction.new(BattleAction.Kind.SPECIAL, owner, on)
+	action.ability = skill
+	action.notes.append_array(notes)
+	var hit: BattleAction.Hit = battle.strike(action, owner, on, skill, {"single": true})
+	if not hit.missed:
+		var item: EquipmentData = on.state.get_equipped(slot as EquipmentData.Slot)
+		var saver: Combatant = null
+		for kit_: CombatKit in battle.get_kits():
+			if kit_.prevent_gear_loss(on, item, action):
+				saver = kit_.owner
+				break
+		if saver != null:
+			action.notes.append("%s keeps %s in one piece." % [saver.get_display_name(), piece])
+			mind.observe([perception.gear_saved(perception.handle_of(on), piece, perception.handle_of(saver))]
+					as Array[VolkovObservation])
+		else:
+			battle.break_gear(on, slot as EquipmentData.Slot, vk().crack_shot_permanent)
+			action.notes.append("%s's %s is destroyed." % [on.get_display_name(), piece])
+	return battle.finish(action, skill.get_recovery())
+
+
+# ---- II presentation -------------------------------------------------------------
+
+## The turn order if Initiative landed now (the preview shown with it, for
+## the player; his mind never sees it).
 func projected_order() -> Array[Combatant]:
 	var initiative: AbilityData = move(&"volkov_initiative")
 	var added: Dictionary = {owner: initiative.statuses.duplicate()}
@@ -318,172 +346,18 @@ func projected_names() -> String:
 			return c.get_display_name().get_slice(" ", 0)))
 
 
-func _next_party_actor() -> Combatant:
-	for who: Combatant in battle.get_turn_order():
-		if who.is_party() and not who.is_out():
-			return who
-	return _first_living()
-
-
 func _harm(c: Combatant) -> int:
 	return c.statuses.filter(func(e: StatusEffect) -> bool: return e.data.harmful).size()
 
 
-func _most_debuffed() -> Combatant:
-	var best: Combatant = null
-	for member: Combatant in battle.get_living_party():
-		if _harm(member) > 0 and (best == null or _harm(member) > _harm(best)):
-			best = member
-	return best
-
-
-## A party member with a visible preparation: a bonus action coming, a
-## tab running or a buff of their own.
-func _prepared() -> Combatant:
-	for member: Combatant in battle.get_living_party():
-		if member.bonus_pending or member.next_is_bonus or member.tab_target != null:
-			return member
-	for member: Combatant in battle.get_living_party():
-		if not member.get_buffs().filter(func(e: StatusEffect) -> bool: return not e.data.permanent).is_empty():
-			return member
-	return null
-
-
-func _guards_a_lot() -> Combatant:
-	if battle.mind == null:
-		return null
-	for member: Combatant in battle.get_living_party():
-		if battle.mind.count(owner, &"guard", member) >= 2:
-			return member
-	return null
-
-
-func _no_time(on: Combatant) -> BattleAction:
-	var notes := PackedStringArray()
-	if on.bonus_pending or on.next_is_bonus:
-		on.bonus_pending = false
-		on.next_is_bonus = false
-		notes.append("%s's extra action is gone." % on.get_display_name())
-	elif on.tab_target != null:
-		on.tab_target = null
-		on.tab_from = null
-		notes.append("%s's tab is cancelled." % on.get_display_name())
-	else:
-		var buffs: Array[StatusEffect] = on.get_buffs().filter(func(e: StatusEffect) -> bool: return not e.data.permanent)
-		if not buffs.is_empty():
-			var gone: StatusEffect = buffs[buffs.size() - 1]
-			on.remove_status(gone)
-			notes.append("%s loses %s." % [on.get_display_name(), gone.data.display_name])
-	return _act(&"volkov_no_time", on, notes)
-
-
-func _isolation() -> BattleAction:
-	var action: BattleAction = _act(&"volkov_isolation", null)
-	return action
-
-
-func _field_dressing() -> BattleAction:
-	var skill: AbilityData = move(&"volkov_field_dressing")
-	var action := BattleAction.new(BattleAction.Kind.SPECIAL, owner, owner)
-	action.ability = skill
-	var hit := BattleAction.Hit.new(owner)
-	hit.healed = battle.heal(owner, owner.state.get_max_health() * vk().field_dressing_percent / 100)
-	action.amount = hit.healed
-	action.add_hit(hit)
-	return battle.finish(action, skill.get_recovery())
-
-
-# ---- III · His Father's Son -----------------------------------------------------
-
-func _turn_iii() -> BattleAction:
-	_acts += 1
-	var notes := PackedStringArray()
-	var tina: Combatant = _tina()
-	if not tina_marked and tina != null and not tina.is_out():
-		tina_marked = true
-		return telegraph(move(&"volkov_neutralize"), tina, notes, [] as Array[Combatant], 1, MARK_WORK)
-	if _tina_back and tina != null and not tina.is_out():
-		_tina_back = false
-		notes.append("%s notices Tina is back up." % owner.get_display_name())
-		return telegraph(move(&"volkov_neutralize"), tina, notes, [] as Array[Combatant], 1, MARK_WORK)
-	if not _last_resort_used and health_percent() < 34 and not _last_area:
-		_last_resort_used = true
-		return telegraph(move(&"volkov_last_resort"), null, notes, [] as Array[Combatant],
-				battle.get_living_party().size())
-	var wounded: Combatant = _follow_up_target()
-	if wounded != null:
-		return _act(&"volkov_follow_up", wounded, notes)
-	var living: Array[Combatant] = battle.get_living_party()
-	if covers_seen >= vk().crossfire_after_covers and living.size() >= 2 and _last != &"volkov_crossfire":
-		covers_seen = 0
-		var pair: Array[Combatant] = _pick_two()
-		return telegraph(move(&"volkov_crossfire"), pair[0], notes, pair, 1, MARK_WORK)
-	if not _last_area and living.size() >= 2 and _acts % 2 == 0:
-		_last_area = true
-		return telegraph(move(&"volkov_kill_zone"), null, notes, [] as Array[Combatant], 1, MARK_WORK)
-	_last_area = false
-	var target: Combatant = pick_target()
-	if target != null and target.guarding:
-		return _act(&"volkov_breakthrough", target, notes)
-	if target != null and _last != &"volkov_neutralize":
-		return telegraph(move(&"volkov_neutralize"), target, notes, [] as Array[Combatant], 1, MARK_WORK)
-	return _act(&"volkov_breakthrough", target, notes)
-
-
-## Weights for III's single-target choice: Tina 8, Darius 4, Alex 2, Sergio
-## 1; a target he can finish or who is exposed counts for more. Fallen
-## fighters are left out.
-func target_weights() -> Dictionary[Combatant, int]:
-	var weights: Dictionary[Combatant, int] = {}
-	var power: AbilityData = move(&"volkov_neutralize")
-	for member: Combatant in battle.get_living_party():
-		var w: int = int(vk().target_weights.get(member.state.data.id, 1))
-		if member.exposed or Battle.base_damage(owner, member, power) >= member.state.health:
-			w += vk().finish_weight
-		weights[member] = w
-	return weights
-
-
-## A weighted pick from [method target_weights] (reads the RNG once, only
-## when there's a real choice).
-func pick_target() -> Combatant:
-	var forced: Combatant = battle.constrained_target(owner)
-	if forced != null:
-		return forced
-	var weights: Dictionary[Combatant, int] = target_weights()
-	var who: Array[Combatant] = []
-	who.assign(weights.keys())
-	if who.size() <= 1:
-		return who[0] if not who.is_empty() else null
-	var values: Array[int] = []
-	for c: Combatant in who:
-		values.append(weights[c])
-	return who[battle.pick_weighted(values)]
-
-
-func _pick_two() -> Array[Combatant]:
-	var first: Combatant = pick_target()
-	var rest: Array[Combatant] = battle.get_living_party().filter(func(c: Combatant) -> bool: return c != first)
-	var weights: Dictionary[Combatant, int] = target_weights()
-	rest.sort_custom(func(a: Combatant, b: Combatant) -> bool:
-		return weights.get(a, 0) > weights.get(b, 0) if weights.get(a, 0) != weights.get(b, 0) else a.slot < b.slot)
-	return [first, rest[0]] as Array[Combatant]
-
-
-## A survivor who went critical before his last action (a later action).
-func _follow_up_target() -> Combatant:
-	for member: Combatant in battle.get_living_party():
-		if _critical_at.has(member) and _critical_at[member] < phase_actions:
-			return member
-	return null
-
+# ---- III ---------------------------------------------------------------------
 
 func land(skill: AbilityData, target: Combatant, marks: Array) -> BattleAction:
 	var notes := PackedStringArray()
 	if skill.is_single_target() and (target == null or target.is_out()):
 		# The locked target fell before it landed: he turns on whoever is
 		# left (said out loud, never a silent switch).
-		var next: Combatant = pick_target()
+		var next: Combatant = perception.fighter(mind.repick(perception.scene()))
 		if next == null:
 			return null
 		notes.append("%s turns on %s." % [owner.get_display_name(), next.get_display_name()])
@@ -502,7 +376,10 @@ func _crossfire(skill: AbilityData, marks: Array) -> BattleAction:
 		if who != null and not who.is_out():
 			aimed.append(who)
 	if aimed.is_empty():
-		aimed.append(pick_target())
+		var next: Combatant = perception.fighter(mind.repick(perception.scene()))
+		if next == null:
+			return null
+		aimed.append(next)
 	var action := BattleAction.new(BattleAction.Kind.SPECIAL, owner, aimed[0])
 	action.ability = skill
 	for on: Combatant in aimed:
@@ -549,22 +426,17 @@ func fatal_guard(hit: BattleAction.Hit, damage: int) -> int:
 	return maxi(hit.target.state.health - 1, 0)
 
 
-# ---- watching -------------------------------------------------------------------
+# ---- presentation and upkeep (engine side) ---------------------------------------
 
 func on_action(action: BattleAction) -> void:
 	super.on_action(action)
 	var tina: Combatant = _tina()
-	if action.actor.is_party() and action.kind in [BattleAction.Kind.ATTACK, BattleAction.Kind.SPECIAL] \
-			and action.target == owner and (action.ability == null or action.ability.is_single_target()):
-		_physical += 1
-	# Calculated Risk counters one physical attack, then drops.
 	for hit: BattleAction.Hit in action.hits:
+		# Calculated Risk counters one physical attack, then drops.
 		if hit.counter and hit.by == owner:
 			var stance: StatusEffect = owner.get_status(&"volkov_calculated_risk")
 			if stance != null:
 				owner.remove_status(stance)
-		if hit.intercepted_for != null and hit.target.is_party() and action.actor == owner:
-			covers_seen += 1
 		if hit.revived and action.actor == tina and phase == 1 and not _watched_tina:
 			_watched_tina = true
 			action.cut_ins.append(staging_line("Volkov watches Tina get somebody back on their feet."))
@@ -572,20 +444,6 @@ func on_action(action: BattleAction) -> void:
 	if action.actor == owner and action.ability != null and action.ability.id == &"volkov_follow_through" \
 			and (action.hits.is_empty() or action.hits[0].missed):
 		owner.bonus_pending = false
-	# Tina back up in III: he notices.
-	if phase == 2 and tina != null and action.hits.any(func(h: BattleAction.Hit) -> bool:
-			return h.revived and h.target == tina):
-		_tina_back = true
-	# Who's critical, and since when.
-	for member: Combatant in battle.party:
-		var low: bool = not member.is_out() and member.state.health * 100 <= member.state.get_max_health() * vk().critical_percent
-		if low and not _critical_at.has(member):
-			_critical_at[member] = phase_actions
-		elif not low:
-			_critical_at.erase(member)
-	if action.actor == owner and action.ability != null and action.ability.id == &"volkov_follow_up":
-		for hit: BattleAction.Hit in action.hits:
-			_critical_at.erase(hit.target)
 	# Isolation lasts while anyone carries it.
 	if phase == 1:
 		battle.duos_disabled = battle.get_living_party().any(func(c: Combatant) -> bool:
@@ -612,6 +470,41 @@ func _composure(action: BattleAction) -> void:
 				return e.in_hand == &"handgun"):
 		_asked_about_gun = true
 		action.cut_ins.append(staging_line("VOLKOV: Are you going to use it?"))
+
+
+# ---- developer view (never read by his decisions) ---------------------------------
+
+## Lines for the F6 inspector: what he believes, what he weighed last, what
+## the gateway kept from him, and how long deciding took.
+func explain_mind(top: int = 8) -> PackedStringArray:
+	var lines := PackedStringArray()
+	if mind == null:
+		return lines
+	lines.append("  Mind: movement %d, memory %d/%d (%d seen), %d beliefs, last %d us, max %d us" % [phase + 1,
+			mind.memory.size(), VolkovMemory.CAPACITY, mind.memory.total, mind.beliefs.size(), mind.last_usec,
+			mind.max_usec])
+	var beliefs: PackedStringArray = mind.belief_lines()
+	for i: int in mini(top, beliefs.size()):
+		lines.append("  believes " + beliefs[i])
+	for e: Dictionary in mind.trace.slice(maxi(mind.trace.size() - 12, 0)):
+		if String(e["kind"]) == "chose":
+			lines.append("  chose %s -> %s (%s)" % [e["move"], e["target"], e["why"]])
+	var last: Array[Dictionary] = mind.decision.last_candidates
+	for c: Dictionary in last.slice(0, 5):
+		lines.append("    %6.1f %s -> %s" % [c["utility"], c["move"], mind._name(int(c["target"]))])
+	for f: String in perception.filtered.slice(maxi(perception.filtered.size() - 4, 0)):
+		lines.append("  kept from him: " + f)
+	return lines
+
+
+## The checklist's report plus his mind's (developer view).
+func report() -> Dictionary:
+	var out: Dictionary = super.report()
+	if mind != null:
+		out["mind"] = {"beliefs": mind.belief_lines(), "memory": mind.memory.size(), "seen": mind.memory.total,
+				"decisions": mind.decisions, "avg_usec": mind.total_usec / maxi(mind.decisions, 1),
+				"max_usec": mind.max_usec, "trace": mind.trace_text()}
+	return out
 
 
 func intent_text() -> String:

@@ -55,6 +55,8 @@ func _statuses() -> void:
 		["intimidated", "Intimidated", true, 2, {"strength_percent": -15, "speed_percent": -10, "tags": [&"intimidation"]}],
 		["leaned_on", "Leaned on", true, 2, {"strength_percent": -10, "vitality_percent": -25, "tags": [&"intimidation"]}],
 		["you_missed", "You Missed", false, 3, {"auto_dodge": true}],
+		# Juke (James, 2026-12-20): lasts until the next attack aimed at him.
+		["juked", "Juke", false, 99, {"sure_dodge": true, "tags": [&"unseen"]}],
 		["knock_it_off", "Knock It Off", false, 3, {"counter_points": 100, "counter_stun_chance": 40, "counter_status": "stunned"}],
 		["second_wind", "Second Wind", false, 3, {"tick_percent": -8}],
 		["sharp", "Eyes on Me", false, 2, {"technique_percent": 30}],
@@ -330,6 +332,7 @@ func _dee_kit() -> DeeKitData:
 	kit.ultimate_description = "Spend the streak: every move he's got, then the scuff."
 	kit.hot_portrait = load(FRIENDS + "dee_2002_grin.png")
 	kit.scuff_portrait = load(FRIENDS + "dee_2002_angry.png")
+	kit.juke_status = _st["juked"]
 	_save(kit, KITS + "dee.tres")
 	return load(KITS + "dee.tres")
 

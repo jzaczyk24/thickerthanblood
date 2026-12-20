@@ -158,6 +158,12 @@ static func describe_report(from: GantryFinale) -> PackedStringArray:
 				(". Heal cycles: " + ", ".join(cycles)) if not cycles.is_empty() else ""])
 	lines.append("Knockouts: %s" % str(report.get("knockouts", {})))
 	lines.append("Unused skills: %s" % ", ".join(report.get("unused_skills", PackedStringArray())))
+	var mind: Dictionary = report.get("mind", {})
+	if not mind.is_empty():
+		lines.append("Volkov's mind: %d decisions, avg %d us, max %d us, memory %d (%d seen)" % [mind["decisions"],
+				mind["avg_usec"], mind["max_usec"], mind["memory"], mind["seen"]])
+		for b: String in (mind["beliefs"] as PackedStringArray).slice(0, 6):
+			lines.append("  " + b)
 	return lines
 
 

@@ -1,8 +1,9 @@
 class_name VolkovKitData
 extends BossKitData
 ## Viktor Volkov at Gantry Plaza (docs/COMBAT_DESIGN.md, "Gantry Plaza"):
-## the three movements plus the numbers his decisions use. Every number is
-## a first-pass playtest value.
+## the three movements plus the numbers his moves use. Who he targets comes
+## from what he observes (ADR 0023), never from authored weights. Every
+## number is a first-pass playtest value.
 
 @export_group("I · Just Business")
 ## Contingency Plan restores this percent of the current bar.
@@ -17,16 +18,13 @@ extends BossKitData
 ## Exploit: extra damage per harmful status on the target, in percent.
 @export var exploit_percent_per_status: int = 25
 @export_group("III · His Father's Son")
-## Starting target weights by character id (Tina 8, Darius 4, Alex 2, Sergio 1).
-@export var target_weights: Dictionary[StringName, int] = {&"tina": 8, &"dee": 4, &"alex": 2, &"player": 1}
-## Added to a target he can finish or who is exposed.
-@export var finish_weight: int = 6
-## HP percent at or below which a survivor counts as critically wounded.
-@export var critical_percent: int = 25
 ## Survival Instinct: extra damage at 0 HP, in percent (scales with HP lost).
 @export var survival_percent: int = 40
 ## Interceptions he sees before he answers them with Crossfire.
 @export var crossfire_after_covers: int = 2
+## Crack Shot's broken piece stays broken after the fight (unresolved in
+## COMBAT_DESIGN.md: PLACEHOLDER false, back when the fight ends).
+@export var crack_shot_permanent: bool = false
 ## Work added after Last Resort (the recovery the party gets).
 @export var last_resort_recovery: float = 80.0
 ## Sergio's status for the last movement (His Father's Son).

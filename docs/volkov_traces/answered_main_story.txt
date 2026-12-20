@@ -1,0 +1,1063 @@
+Strategy: answered_main_story (preset main_story, seed 1000)
+Outcome: VICTORY after 206 turns
+Last 216 trace entries (saw / belief changes / options / choice):
+
+== movement 1 (memory 0, beliefs 0)
+  saw #1 t1 acted who=p2 on=Volkov technique form1
+  saw #2 t1 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.00->0.10
+      p2 threat +0.80 (landed on me) conf 0.00->0.21
+      p2 support_role -0.30 (hits like a lead) conf 0.10->0.18
+  saw #3 t2 acted who=p2 on=Volkov technique form2
+  saw #4 t2 connected who=p2 on=Volkov technique size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.18->0.25
+      p2 predictable -0.40 (switched it up) conf 0.00->0.12
+      p2 threat +1.30 (landed on me) conf 0.21->0.41
+      p2 support_role -0.30 (hits like a lead) conf 0.25->0.30
+  saw #5 t3 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.00->0.08
+  saw #6 t4 acted who=p0 on=Volkov technique form3
+  saw #7 t4 connected who=p0 on=Volkov technique size 2
+      p0 support_role -0.35 (went on the attack) conf 0.00->0.10
+      p0 threat +1.20 (landed on me) conf 0.00->0.29
+      p0 support_role -0.60 (hits like a lead) conf 0.10->0.24
+  saw #8 t5 acted who=p3 on=Volkov strike
+  saw #9 t5 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.00->0.10
+      p3 threat +0.80 (landed on me) conf 0.00->0.21
+      p3 support_role -0.30 (hits like a lead) conf 0.10->0.18
+> volkov_defensive_posture -> himself  (my guard is down)
+      70.0 volkov_defensive_posture -> himself: my guard is down
+      60.0 volkov_second_opinion -> himself: no regeneration running
+      52.3 volkov_suppression -> Dee: threat 0.48, not spent (looks winded)
+      48.1 volkov_assessment -> -: what I don't know: 0.92
+      46.1 volkov_suppression -> Tina: threat 0.27, not spent (looks fresh)
+      45.0 volkov_calculated_risk -> himself: 4 blows since my last stance
+      44.4 volkov_divide_and_conquer -> Dee: top two threats 0.83
+      38.0 volkov_suppression -> Alex: threat 0.00, not spent (looks fresh)
+  saw #10 t7 acted who=p1 on=Volkov hinder form4
+  saw #11 t8 acted who=p2 on=Volkov technique form2
+  saw #12 t8 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.29->0.34
+      p2 threat +0.80 (landed on me) conf 0.40->0.48
+      p2 support_role -0.30 (hits like a lead) conf 0.34->0.38
+  saw #13 t9 acted who=p3 on=Volkov strike
+  saw #14 t9 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.17->0.24
+      p3 threat +0.80 (landed on me) conf 0.20->0.34
+      p3 support_role -0.30 (hits like a lead) conf 0.24->0.30
+> volkov_defensive_posture -> himself  (my guard is down)
+      70.0 volkov_defensive_posture -> himself: my guard is down
+      60.0 volkov_second_opinion -> himself: no regeneration running
+      50.2 volkov_suppression -> Tina: threat 0.41, not spent (looks fresh)
+      47.7 volkov_assessment -> -: what I don't know: 0.91
+      46.3 volkov_divide_and_conquer -> Dee: top two threats 0.95
+      45.0 volkov_calculated_risk -> himself: 6 blows since my last stance
+      38.0 volkov_suppression -> Alex: threat 0.00, not spent (looks fresh)
+      24.5 volkov_dismissal -> Dee: threat 0.54
+  saw #15 t11 acted who=p2 on=Volkov technique form5
+  saw #16 t11 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.37->0.41
+      p2 predictable -0.40 (switched it up) conf 0.11->0.20
+      p2 threat +0.80 (landed on me) conf 0.47->0.53
+      p2 support_role -0.30 (hits like a lead) conf 0.41->0.45
+  saw #17 t12 acted who=p3 on=Volkov strike
+  saw #18 t12 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.28->0.34
+      p3 threat +0.80 (landed on me) conf 0.33->0.43
+      p3 support_role -0.30 (hits like a lead) conf 0.34->0.38
+  saw #19 t13 acted who=p2 on=Volkov strike
+  saw #20 t13 connected who=p2 on=Volkov strike size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.45->0.48
+      p2 threat +1.30 (landed on me) conf 0.53->0.61
+      p2 support_role -0.30 (hits like a lead) conf 0.48->0.50
+  saw #21 t14 acted who=p0 on=Volkov strike
+  saw #22 t14 missed who=p0 on=Volkov strike CONTRADICTS
+      p0 support_role -0.35 (went on the attack) conf 0.22->0.28
+      p0 threat -0.15 (swung and missed) conf 0.26->0.22
+  saw #23 t15 acted who=p1 on=Volkov hinder form4
+      p1 predictable +0.70 (the same thing again) conf 0.00->0.19
+  saw #24 t16 acted who=p2 on=Volkov technique form6
+  saw #25 t16 connected who=p2 on=Volkov technique size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.50->0.53
+      p2 threat +1.30 (landed on me) conf 0.61->0.67
+      p2 support_role -0.30 (hits like a lead) conf 0.53->0.55
+> volkov_contingency_plan -> himself  (every third action while hurt)
+     100.0 volkov_contingency_plan -> himself: every third action while hurt
+  saw #26 t18 acted who=p3 on=Volkov strike
+  saw #27 t18 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.37->0.41
+      p3 threat +0.80 (landed on me) conf 0.41->0.49
+      p3 support_role -0.30 (hits like a lead) conf 0.41->0.44
+  saw #28 t19 acted who=p2 on=Volkov strike
+  saw #29 t19 missed who=p2 on=Volkov strike CONTRADICTS
+      p2 support_role -0.35 (went on the attack) conf 0.54->0.56
+      p2 threat -0.15 (swung and missed) conf 0.65->0.62
+  saw #30 t20 acted who=p0 on=Volkov strike
+  saw #31 t20 connected who=p0 on=Volkov strike size 1
+      p0 support_role -0.35 (went on the attack) conf 0.27->0.33
+      p0 threat +0.80 (landed on me) conf 0.21->0.34
+      p0 support_role -0.30 (hits like a lead) conf 0.33->0.37
+  saw #32 t21 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.06->0.13
+  saw #33 t22 acted who=p3 on=Volkov strike
+  saw #34 t22 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.44->0.48
+      p3 threat +0.80 (landed on me) conf 0.49->0.55
+      p3 support_role -0.30 (hits like a lead) conf 0.48->0.50
+  saw #35 t23 acted who=p1 on=Volkov strike
+  saw #36 t23 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.00->0.10
+      p1 threat +0.80 (landed on me) conf 0.00->0.21
+      p1 support_role -0.30 (hits like a lead) conf 0.10->0.18
+  saw #37 t24 acted who=p2 on=Volkov technique form2
+  saw #38 t24 connected who=p2 on=Volkov technique size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.56->0.58
+      p2 threat +1.30 (landed on me) conf 0.62->0.67
+      p2 support_role -0.30 (hits like a lead) conf 0.58->0.60
+  saw #39 t25 acted who=p0 on=Volkov technique form7
+  saw #40 t25 connected who=p0 on=Volkov technique size 1
+      p0 support_role -0.35 (went on the attack) conf 0.37->0.41
+      p0 threat +0.80 (landed on me) conf 0.34->0.43
+      p0 support_role -0.30 (hits like a lead) conf 0.41->0.45
+> volkov_defensive_posture -> himself  (my guard is down)
+      70.0 volkov_defensive_posture -> himself: my guard is down
+      60.0 volkov_second_opinion -> himself: no regeneration running
+      56.4 volkov_suppression -> Tina: threat 0.61, not spent (looks fresh)
+      52.0 volkov_divide_and_conquer -> Dee: top two threats 1.33
+      46.1 volkov_assessment -> -: what I don't know: 0.84
+      46.1 volkov_suppression -> Alex: threat 0.27, not spent (looks winded)
+      45.0 volkov_calculated_risk -> himself: 18 blows since my last stance
+      26.6 volkov_dismissal -> Dee: threat 0.72
+  saw #41 t27 acted who=p3 on=Volkov strike
+  saw #42 t27 missed who=p3 on=Volkov strike CONTRADICTS
+      p3 support_role -0.35 (went on the attack) conf 0.49->0.52
+      p3 threat -0.15 (swung and missed) conf 0.54->0.50
+  saw #43 t28 acted who=p2 on=Volkov technique form5
+  saw #44 t28 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.58->0.60
+      p2 predictable -0.40 (switched it up) conf 0.18->0.26
+      p2 threat +0.80 (landed on me) conf 0.66->0.69
+      p2 support_role -0.30 (hits like a lead) conf 0.60->0.62
+  saw #45 t29 acted who=p1 on=Volkov strike
+  saw #46 t29 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.17->0.24
+      p1 threat +0.80 (landed on me) conf 0.20->0.34
+      p1 support_role -0.30 (hits like a lead) conf 0.24->0.30
+  saw #47 t30 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.13->0.18
+  saw #48 t31 acted who=p2 on=Volkov technique form2
+  saw #49 t31 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.62->0.63
+      p2 threat +0.80 (landed on me) conf 0.69->0.71
+      p2 support_role -0.30 (hits like a lead) conf 0.63->0.65
+  saw #50 t32 acted who=p0 on=Volkov strike
+  saw #51 t32 connected who=p0 on=Volkov strike size 1 telling
+      p0 support_role -0.35 (went on the attack) conf 0.43->0.47
+      p0 threat +1.30 (landed on me) conf 0.41->0.52
+      p0 support_role -0.30 (hits like a lead) conf 0.47->0.49
+  saw #52 t33 acted who=p3 on=Volkov strike
+  saw #53 t33 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.52->0.54
+      p3 threat +0.80 (landed on me) conf 0.50->0.56
+      p3 support_role -0.30 (hits like a lead) conf 0.54->0.56
+  saw #54 t34 acted who=p2 on=Volkov technique form5
+  saw #55 t34 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.65->0.66
+      p2 predictable -0.40 (switched it up) conf 0.26->0.33
+      p2 threat +0.80 (landed on me) conf 0.71->0.73
+      p2 support_role -0.30 (hits like a lead) conf 0.66->0.67
+> volkov_professional_courtesy -> himself  (clear what they put on me)
+      80.0 volkov_professional_courtesy -> himself: clear what they put on me
+      60.0 volkov_second_opinion -> himself: no regeneration running
+      56.4 volkov_suppression -> Tina: threat 0.61, not spent (looks fresh)
+      55.6 volkov_suppression -> Sergio: threat 0.59, not spent (looks winded)
+      52.7 volkov_divide_and_conquer -> Dee: top two threats 1.38
+      50.2 volkov_suppression -> Alex: threat 0.41, not spent (looks fresh)
+      45.5 volkov_assessment -> -: what I don't know: 0.82
+      45.0 volkov_calculated_risk -> himself: 25 blows since my last stance
+  saw #56 t36 acted who=p1 on=Volkov hinder form4
+  saw #57 t37 acted who=p3 on=Volkov strike
+  saw #58 t37 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.55->0.57
+      p3 threat +0.80 (landed on me) conf 0.54->0.59
+      p3 support_role -0.30 (hits like a lead) conf 0.57->0.59
+  saw #59 t38 acted who=p0 on=Volkov technique form8
+  saw #60 t38 connected who=p0 on=Volkov technique size 2
+      p0 support_role -0.35 (went on the attack) conf 0.48->0.51
+      p0 threat +1.20 (landed on me) conf 0.51->0.59
+      p0 support_role -0.60 (hits like a lead) conf 0.51->0.55
+  saw #61 t39 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.18->0.23
+  saw #62 t41 acted who=p2 on=Volkov technique form2
+  saw #63 t41 connected who=p2 on=Volkov technique size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.66->0.67
+      p2 threat +1.30 (landed on me) conf 0.72->0.75
+      p2 support_role -0.30 (hits like a lead) conf 0.67->0.68
+  saw #64 t42 acted who=p3 on=Volkov strike
+  saw #65 t42 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.59->0.61
+      p3 threat +0.80 (landed on me) conf 0.59->0.63
+      p3 support_role -0.30 (hits like a lead) conf 0.61->0.62
+  saw #66 t43 acted who=p2 on=Volkov technique form5
+  saw #67 t43 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.68->0.69
+      p2 predictable -0.40 (switched it up) conf 0.31->0.37
+      p2 threat +0.80 (landed on me) conf 0.75->0.76
+      p2 support_role -0.30 (hits like a lead) conf 0.69->0.70
+  saw #68 t44 acted who=p1 on=Volkov strike
+  saw #69 t44 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.28->0.34
+      p1 threat +0.80 (landed on me) conf 0.33->0.43
+      p1 support_role -0.30 (hits like a lead) conf 0.34->0.38
+  saw #70 t45 acted who=p3 on=Volkov strike
+  saw #71 t45 connected who=p3 on=Volkov strike size 1 telling
+      p3 support_role -0.35 (went on the attack) conf 0.62->0.64
+      p3 threat +1.30 (landed on me) conf 0.63->0.67
+      p3 support_role -0.30 (hits like a lead) conf 0.64->0.65
+> volkov_contingency_plan -> himself  (every third action while hurt)
+     100.0 volkov_contingency_plan -> himself: every third action while hurt
+  saw #72 t47 acted who=p2 on=Volkov strike
+  saw #73 t47 connected who=p2 on=Volkov strike size 1
+      p2 support_role -0.35 (went on the attack) conf 0.69->0.70
+      p2 threat +0.80 (landed on me) conf 0.75->0.76
+      p2 support_role -0.30 (hits like a lead) conf 0.70->0.71
+  saw #74 t48 acted who=p0 on=p0 guard
+      p0 sturdy +0.25 (guards) conf 0.00->0.08
+  saw #75 t49 acted who=p2 on=Volkov technique form2
+  saw #76 t49 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.71->0.72
+      p2 threat +0.80 (landed on me) conf 0.76->0.78
+      p2 support_role -0.30 (hits like a lead) conf 0.72->0.73
+  saw #77 t50 acted who=p3 on=Volkov strike
+  saw #78 t50 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.64->0.65
+      p3 threat +0.80 (landed on me) conf 0.66->0.69
+      p3 support_role -0.30 (hits like a lead) conf 0.65->0.66
+  saw #79 t51 acted who=p1 on=Volkov strike
+  saw #80 t51 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.37->0.41
+      p1 threat +0.80 (landed on me) conf 0.41->0.49
+      p1 support_role -0.30 (hits like a lead) conf 0.41->0.44
+  saw #81 t52 acted who=p2 on=Volkov strike
+  saw #82 t52 connected who=p2 on=Volkov strike size 1
+      p2 support_role -0.35 (went on the attack) conf 0.73->0.74
+      p2 threat +0.80 (landed on me) conf 0.78->0.79
+      p2 support_role -0.30 (hits like a lead) conf 0.74->0.74
+  saw #83 t53 acted who=p0 on=Volkov technique form8
+  saw #84 t53 connected who=p0 on=Volkov technique size 2
+      p0 support_role -0.35 (went on the attack) conf 0.54->0.56
+      p0 threat +1.20 (landed on me) conf 0.57->0.63
+      p0 support_role -0.60 (hits like a lead) conf 0.56->0.60
+> volkov_professional_courtesy -> himself  (clear what they put on me)
+      80.0 volkov_professional_courtesy -> himself: clear what they put on me
+      70.0 volkov_defensive_posture -> himself: my guard is down
+      62.6 volkov_suppression -> Dee: threat 0.82, not spent (looks winded)
+      60.0 volkov_second_opinion -> himself: no regeneration running
+      59.9 volkov_suppression -> Tina: threat 0.73, not spent (looks fresh)
+      55.3 volkov_divide_and_conquer -> Dee: top two threats 1.55
+      54.7 volkov_suppression -> Alex: threat 0.56, not spent (looks winded)
+      45.0 volkov_calculated_risk -> himself: 38 blows since my last stance
+  saw #85 t55 acted who=p3 on=Volkov strike
+  saw #86 t55 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.65->0.66
+      p3 threat +0.80 (landed on me) conf 0.68->0.70
+      p3 support_role -0.30 (hits like a lead) conf 0.66->0.67
+  saw #87 t56 acted who=p2 on=Volkov technique form6
+  saw #88 t56 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.73->0.74
+      p2 threat +0.80 (landed on me) conf 0.78->0.79
+      p2 support_role -0.30 (hits like a lead) conf 0.74->0.74
+  saw #89 t57 acted who=p1 on=Volkov strike
+  saw #90 t57 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.43->0.46
+      p1 threat +0.80 (landed on me) conf 0.48->0.54
+      p1 support_role -0.30 (hits like a lead) conf 0.46->0.49
+  saw #91 t58 acted who=p2 on=Volkov strike
+  saw #92 t58 connected who=p2 on=Volkov strike size 1
+      p2 support_role -0.35 (went on the attack) conf 0.74->0.75
+      p2 threat +0.80 (landed on me) conf 0.79->0.80
+      p2 support_role -0.30 (hits like a lead) conf 0.75->0.76
+> volkov_defensive_posture -> himself  (my guard is down)
+      70.0 volkov_defensive_posture -> himself: my guard is down
+      62.9 volkov_suppression -> Dee: threat 0.83, not spent (looks winded)
+      60.2 volkov_suppression -> Tina: threat 0.74, not spent (looks fresh)
+      60.0 volkov_second_opinion -> himself: no regeneration running
+      56.0 volkov_suppression -> Alex: threat 0.60, not spent (looks fresh)
+      55.6 volkov_divide_and_conquer -> Dee: top two threats 1.57
+      45.0 volkov_calculated_risk -> himself: 42 blows since my last stance
+      44.5 volkov_assessment -> -: what I don't know: 0.78
+  saw #93 t60 acted who=p3 on=Volkov strike
+  saw #94 t60 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.66->0.67
+      p3 threat +0.80 (landed on me) conf 0.69->0.71
+      p3 support_role -0.30 (hits like a lead) conf 0.67->0.68
+  saw #95 t61 acted who=p2 on=Volkov technique form2
+  saw #96 t61 missed who=p2 on=Volkov technique CONTRADICTS
+      p2 support_role -0.35 (went on the attack) conf 0.75->0.75
+      p2 threat -0.15 (swung and missed) conf 0.79->0.77
+  saw #97 t62 acted who=p1 on=Volkov hinder form4
+  saw #98 t63 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.20->0.25
+  saw #99 t64 acted who=p3 on=Volkov strike
+  saw #100 t64 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.68->0.69
+      p3 threat +0.80 (landed on me) conf 0.71->0.73
+      p3 support_role -0.30 (hits like a lead) conf 0.69->0.70
+  saw #101 t65 acted who=p0 on=Volkov strike
+  saw #102 t65 connected who=p0 on=Volkov strike size 1
+      p0 support_role -0.35 (went on the attack) conf 0.57->0.59
+      p0 threat +0.80 (landed on me) conf 0.60->0.64
+      p0 support_role -0.30 (hits like a lead) conf 0.59->0.60
+> volkov_contingency_plan -> himself  (every third action while hurt)
+     100.0 volkov_contingency_plan -> himself: every third action while hurt
+  saw #103 t67 acted who=p2 on=Volkov technique form2
+  saw #104 t67 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.74->0.75
+      p2 threat +0.80 (landed on me) conf 0.76->0.78
+      p2 support_role -0.30 (hits like a lead) conf 0.75->0.76
+  saw #105 t68 acted who=p3 on=Volkov strike
+  saw #106 t68 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.69->0.70
+      p3 threat +0.80 (landed on me) conf 0.72->0.74
+      p3 support_role -0.30 (hits like a lead) conf 0.70->0.71
+  saw #107 t69 acted who=p0 on=Volkov technique form7
+  saw #108 t69 connected who=p0 on=Volkov technique size 1
+      p0 support_role -0.35 (went on the attack) conf 0.59->0.61
+      p0 threat +0.80 (landed on me) conf 0.63->0.66
+      p0 support_role -0.30 (hits like a lead) conf 0.61->0.62
+  saw #109 t70 acted who=p2 on=Volkov strike
+  saw #110 t70 missed who=p2 on=Volkov strike CONTRADICTS
+      p2 support_role -0.35 (went on the attack) conf 0.76->0.76
+      p2 threat -0.15 (swung and missed) conf 0.78->0.76
+  saw #111 t71 acted who=p1 on=Volkov strike
+  saw #112 t71 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.46->0.49
+      p1 threat +0.80 (landed on me) conf 0.51->0.57
+      p1 support_role -0.30 (hits like a lead) conf 0.49->0.52
+> volkov_defensive_posture -> himself  (my guard is down)
+      70.0 volkov_defensive_posture -> himself: my guard is down
+      61.2 volkov_suppression -> Tina: threat 0.77, not spent (looks fresh)
+      60.0 volkov_second_opinion -> himself: no regeneration running
+      56.7 volkov_suppression -> Alex: threat 0.62, not spent (looks winded)
+      55.5 volkov_divide_and_conquer -> Dee: top two threats 1.56
+      45.0 volkov_calculated_risk -> himself: 51 blows since my last stance
+      44.3 volkov_assessment -> -: what I don't know: 0.77
+      27.5 volkov_dismissal -> Dee: threat 0.79
+  saw #113 t73 acted who=p3 on=Volkov strike
+  saw #114 t73 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.70->0.71
+      p3 threat +0.80 (landed on me) conf 0.72->0.74
+      p3 support_role -0.30 (hits like a lead) conf 0.71->0.72
+  saw #115 t74 acted who=p2 on=Volkov strike
+  saw #116 t74 connected who=p2 on=Volkov strike size 1
+      p2 support_role -0.35 (went on the attack) conf 0.75->0.76
+      p2 threat +0.80 (landed on me) conf 0.75->0.76
+      p2 support_role -0.30 (hits like a lead) conf 0.76->0.76
+  saw #117 t75 acted who=p2 on=Volkov technique form6
+  saw #118 t75 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.76->0.77
+      p2 threat +0.80 (landed on me) conf 0.76->0.77
+      p2 support_role -0.30 (hits like a lead) conf 0.77->0.78
+  saw #119 t76 acted who=p0 on=Volkov strike
+  saw #120 t76 connected who=p0 on=Volkov strike size 1
+      p0 support_role -0.35 (went on the attack) conf 0.61->0.62
+      p0 threat +0.80 (landed on me) conf 0.64->0.67
+      p0 support_role -0.30 (hits like a lead) conf 0.62->0.64
+  saw #121 t77 acted who=p3 on=Volkov strike
+  saw #122 t77 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.72->0.72
+      p3 threat +0.80 (landed on me) conf 0.74->0.76
+      p3 support_role -0.30 (hits like a lead) conf 0.72->0.73
+  saw #123 t78 acted who=p1 on=Volkov strike
+  saw #124 t78 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.50->0.53
+      p1 threat +0.80 (landed on me) conf 0.55->0.60
+      p1 support_role -0.30 (hits like a lead) conf 0.53->0.55
+  saw #125 t79 acted who=p2 on=Volkov strike
+  saw #126 t79 connected who=p2 on=Volkov strike size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.78->0.78
+      p2 threat +1.30 (landed on me) conf 0.77->0.79
+      p2 support_role -0.30 (hits like a lead) conf 0.78->0.79
+> volkov_suppression -> Dee  (threat 0.82, not spent (looks winded))
+      62.6 volkov_suppression -> Dee: threat 0.82, not spent (looks winded)
+      61.8 volkov_suppression -> Tina: threat 0.79, not spent (looks fresh)
+      60.0 volkov_second_opinion -> himself: no regeneration running
+      59.6 volkov_suppression -> Sergio: threat 0.72, not spent (looks winded)
+      57.6 volkov_suppression -> Alex: threat 0.65, not spent (looks winded)
+      56.2 volkov_divide_and_conquer -> Dee: top two threats 1.61
+      45.0 volkov_calculated_risk -> himself: 58 blows since my last stance
+      44.1 volkov_assessment -> -: what I don't know: 0.76
+  saw #127 t81 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.21->0.26
+  saw #128 t82 acted who=p0 on=Volkov technique form8
+  saw #129 t82 connected who=p0 on=Volkov technique size 2 telling
+      p0 support_role -0.35 (went on the attack) conf 0.62->0.64
+      p0 threat +1.70 (landed on me) conf 0.66->0.71
+      p0 support_role -0.60 (hits like a lead) conf 0.64->0.66
+== movement 2 (memory 64, beliefs 12)
+  saw #130 t83 acted who=p3 on=Volkov strike
+  saw #131 t83 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.72->0.73
+      p3 threat +0.80 (landed on me) conf 0.75->0.76
+      p3 support_role -0.30 (hits like a lead) conf 0.73->0.74
+  saw #132 t84 acted who=p1 on=Volkov strike
+  saw #133 t84 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.53->0.56
+      p1 threat +0.80 (landed on me) conf 0.59->0.63
+      p1 support_role -0.30 (hits like a lead) conf 0.56->0.58
+  saw #134 t85 acted who=p2 on=Volkov technique form5
+  saw #135 t85 missed who=p2 on=Volkov technique CONTRADICTS
+      p2 support_role -0.35 (went on the attack) conf 0.78->0.78
+      p2 threat -0.15 (swung and missed) conf 0.78->0.77
+  saw #136 t86 acted who=p2 on=Volkov technique form5
+  saw #137 t86 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.78->0.79
+      p2 predictable +0.70 (the same thing again) conf 0.29->0.11
+      p2 threat +0.80 (landed on me) conf 0.77->0.78
+      p2 support_role -0.30 (hits like a lead) conf 0.79->0.79
+  saw #138 t87 acted who=p3 on=Volkov strike
+  saw #139 t87 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.74->0.74
+      p3 threat +0.80 (landed on me) conf 0.76->0.78
+      p3 support_role -0.30 (hits like a lead) conf 0.74->0.75
+  saw #140 t88 acted who=p2 on=Volkov technique form5
+  saw #141 t88 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.79->0.80
+      p2 predictable +0.70 (the same thing again) conf 0.11->0.03
+      p2 threat +0.80 (landed on me) conf 0.78->0.79
+      p2 support_role -0.30 (hits like a lead) conf 0.80->0.80
+> volkov_initiative -> -  (keep the initiative)
+     100.0 volkov_initiative -> -: keep the initiative
+  saw #142 t90 acted who=p1 on=Volkov technique form9
+  saw #143 t90 connected who=p1 on=Volkov technique size 1
+      p1 support_role -0.35 (went on the attack) conf 0.56->0.58
+      p1 threat +0.80 (landed on me) conf 0.61->0.65
+      p1 support_role -0.30 (hits like a lead) conf 0.58->0.60
+  saw #144 t91 acted who=p0 on=Volkov strike
+  saw #145 t91 connected who=p0 on=Volkov strike size 2
+      p0 support_role -0.35 (went on the attack) conf 0.65->0.66
+      p0 threat +1.20 (landed on me) conf 0.70->0.73
+      p0 support_role -0.60 (hits like a lead) conf 0.66->0.68
+  saw #146 t92 acted who=p3 support form10
+      p3 support_role +0.60 (set someone up) conf 0.74->0.65
+  saw #147 t93 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.25->0.30
+  saw #148 t95 acted who=p2 on=Volkov technique form5
+  saw #149 t95 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.79->0.79
+      p2 threat +0.80 (landed on me) conf 0.78->0.79
+      p2 support_role -0.30 (hits like a lead) conf 0.79->0.80
+> volkov_disorientation -> Dee  (expect Dee next (50%))
+      57.5 volkov_disorientation -> Dee: expect Dee next (50%)
+      50.0 volkov_interruption -> Dee: expect Dee next, shook it off before 0.00
+      50.0 volkov_no_time -> Sergio: visibly set up
+      50.0 volkov_no_time -> Alex: visibly set up
+      50.0 volkov_no_time -> Dee: visibly set up
+      50.0 volkov_no_time -> Tina: visibly set up
+      42.0 volkov_pressure -> Dee: guards a lot (7)
+      28.2 volkov_exploit -> Dee: fallback
+  saw #150 t96 connected who=Volkov on=p2 technique size 1
+  saw #151 t96 injury who=? on=p2 injury 0->1
+      p2 sturdy +0.30 (took it well) conf 0.28->0.33
+  saw #152 t97 acted who=p0 on=Volkov technique form7
+  saw #153 t97 connected who=p0 on=Volkov technique size 1
+      p0 support_role -0.35 (went on the attack) conf 0.67->0.68
+      p0 threat +0.80 (landed on me) conf 0.72->0.74
+      p0 support_role -0.30 (hits like a lead) conf 0.68->0.69
+  saw #154 t98 acted who=p2 on=Volkov technique form2
+  saw #155 t98 connected who=p2 on=Volkov technique size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.79->0.79
+      p2 predictable -0.40 (switched it up) conf 0.03->0.04
+      p2 threat +1.30 (landed on me) conf 0.78->0.80
+      p2 support_role -0.30 (hits like a lead) conf 0.79->0.80
+  saw #156 t99 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.33->0.37
+  saw #157 t100 acted who=p3 on=Volkov strike
+  saw #158 t100 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.64->0.65
+      p3 threat +0.80 (landed on me) conf 0.75->0.77
+      p3 support_role -0.30 (hits like a lead) conf 0.65->0.66
+> volkov_no_time -> Sergio  (visibly set up)
+      50.0 volkov_no_time -> Sergio: visibly set up
+      50.0 volkov_no_time -> Alex: visibly set up
+      50.0 volkov_no_time -> Tina: visibly set up
+      45.0 volkov_interruption -> Tina: expect Tina next, shook it off before 0.00
+      42.0 volkov_pressure -> Dee: guards a lot (8)
+      28.2 volkov_exploit -> Dee: fallback
+      28.0 volkov_exploit -> Tina: fallback
+      27.8 volkov_exploit -> Sergio: fallback
+  saw #159 t101 connected who=Volkov on=p0 technique size 1
+  saw #160 t101 injury who=? on=p0 injury 0->1
+      p0 sturdy +0.30 (took it well) conf 0.05->0.13
+  saw #161 t102 acted who=p1 on=p1 guard
+      p1 sturdy +0.25 (guards) conf 0.00->0.08
+> volkov_disorientation -> Alex  (expect Alex next (50%))
+      57.5 volkov_disorientation -> Alex: expect Alex next (50%)
+      50.0 volkov_interruption -> Alex: expect Alex next, shook it off before 0.00
+      42.0 volkov_pressure -> Dee: guards a lot (8)
+      28.2 volkov_exploit -> Dee: fallback
+      27.9 volkov_exploit -> Tina: fallback
+      27.7 volkov_exploit -> Sergio: fallback
+      26.7 volkov_exploit -> Alex: fallback
+  saw #162 t103 blocked who=p1 on=Volkov technique size 1
+  saw #163 t103 injury who=? on=p1 injury 0->1
+      p1 sturdy +0.60 (took it on the guard) conf 0.07->0.22
+> volkov_no_time -> Alex  (visibly set up)
+      50.0 volkov_interruption -> Alex: expect Alex next, shook it off before 0.00
+      50.0 volkov_no_time -> Alex: visibly set up
+      50.0 volkov_no_time -> Tina: visibly set up
+      42.0 volkov_pressure -> Dee: guards a lot (8)
+      28.1 volkov_exploit -> Dee: fallback
+      27.8 volkov_exploit -> Tina: fallback
+      27.6 volkov_exploit -> Sergio: fallback
+      26.6 volkov_exploit -> Alex: fallback
+  saw #164 t104 blocked who=p1 on=Volkov technique size 1
+      p1 sturdy +0.60 (took it on the guard) conf 0.21->0.32
+  saw #165 t105 acted who=p2 on=Volkov technique form5
+  saw #166 t105 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.77->0.77
+      p2 threat +0.80 (landed on me) conf 0.77->0.78
+      p2 support_role -0.30 (hits like a lead) conf 0.77->0.78
+> volkov_disorientation -> Alex  (expect Alex next (50%))
+      57.5 volkov_disorientation -> Alex: expect Alex next (50%)
+      50.0 volkov_interruption -> Alex: expect Alex next, shook it off before 0.00
+      42.0 volkov_pressure -> Dee: guards a lot (8)
+      28.1 volkov_exploit -> Dee: fallback
+      27.7 volkov_exploit -> Tina: fallback
+      27.4 volkov_exploit -> Sergio: fallback
+      26.5 volkov_exploit -> Alex: fallback
+  saw #167 t106 missed who=Volkov on=p1 technique
+      p1 evasive +0.25 (my blow went wide) conf 0.00->0.08
+  saw #168 t107 acted who=p0 on=Volkov strike
+  saw #169 t107 connected who=p0 on=Volkov strike size 1
+      p0 support_role -0.35 (went on the attack) conf 0.64->0.65
+      p0 threat +0.80 (landed on me) conf 0.69->0.71
+      p0 support_role -0.30 (hits like a lead) conf 0.65->0.66
+  saw #170 t108 acted who=p3 on=Volkov strike
+  saw #171 t108 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.62->0.63
+      p3 threat +0.80 (landed on me) conf 0.72->0.74
+      p3 support_role -0.30 (hits like a lead) conf 0.63->0.64
+  saw #172 t109 acted who=p2 on=Volkov technique form2
+  saw #173 t109 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.77->0.77
+      p2 predictable -0.40 (switched it up) conf 0.04->0.11
+      p2 threat +0.80 (landed on me) conf 0.77->0.78
+      p2 support_role -0.30 (hits like a lead) conf 0.77->0.78
+> volkov_initiative -> -  (keep the initiative)
+     100.0 volkov_initiative -> -: keep the initiative
+  saw #174 t111 acted who=p3 support form10
+      p3 support_role +0.60 (set someone up) conf 0.63->0.54
+  saw #175 t112 acted who=p2 on=Volkov strike
+  saw #176 t112 connected who=p2 on=Volkov strike size 1
+      p2 support_role -0.35 (went on the attack) conf 0.77->0.77
+      p2 threat +0.80 (landed on me) conf 0.77->0.79
+      p2 support_role -0.30 (hits like a lead) conf 0.77->0.78
+  saw #177 t113 acted who=p1 on=Volkov strike
+  saw #178 t113 connected who=p1 on=Volkov strike size 1 telling
+      p1 support_role -0.35 (went on the attack) conf 0.51->0.53
+      p1 threat +1.30 (landed on me) conf 0.56->0.63
+      p1 support_role -0.30 (hits like a lead) conf 0.53->0.56
+  saw #179 t114 acted who=p0 on=Volkov technique form7
+  saw #180 t114 connected who=p0 on=Volkov technique size 1
+      p0 support_role -0.35 (went on the attack) conf 0.65->0.66
+      p0 threat +0.80 (landed on me) conf 0.70->0.72
+      p0 support_role -0.30 (hits like a lead) conf 0.66->0.68
+  saw #181 t116 acted who=p2 on=Volkov technique form5
+  saw #182 t116 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.78->0.78
+      p2 threat +0.80 (landed on me) conf 0.79->0.80
+      p2 support_role -0.30 (hits like a lead) conf 0.78->0.79
+> volkov_field_dressing -> himself  (once, below half)
+     100.0 volkov_field_dressing -> himself: once, below half
+  saw #183 t118 acted who=p2 on=Volkov technique form5
+  saw #184 t118 connected who=p2 on=Volkov technique size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.78->0.78
+      p2 predictable +0.70 (the same thing again) conf 0.10->0.03
+      p2 threat +1.30 (landed on me) conf 0.79->0.80
+      p2 support_role -0.30 (hits like a lead) conf 0.78->0.79
+  saw #185 t119 acted who=p2 on=Volkov technique form5
+  saw #186 t119 connected who=p2 on=Volkov technique size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.79->0.79
+      p2 predictable +0.70 (the same thing again) conf 0.03->0.13
+      p2 threat +1.30 (landed on me) conf 0.80->0.82
+      p2 support_role -0.30 (hits like a lead) conf 0.79->0.80
+> volkov_disorientation -> Dee  (expect Dee next (50%))
+      57.5 volkov_disorientation -> Dee: expect Dee next (50%)
+      50.0 volkov_interruption -> Dee: expect Dee next, shook it off before 0.00
+      50.0 volkov_no_time -> Sergio: visibly set up
+      50.0 volkov_no_time -> Alex: visibly set up
+      50.0 volkov_no_time -> Tina: visibly set up
+      42.0 volkov_pressure -> Dee: guards a lot (8)
+      32.3 volkov_exploit -> Alex: fallback, expects them to slip it -2.4, test whether that was luck +8
+      28.4 volkov_exploit -> Dee: fallback
+  saw #187 t120 connected who=Volkov on=p2 technique size 1
+      p2 sturdy +0.30 (took it well) conf 0.27->0.32
+  saw #188 t121 acted who=p3 on=Volkov strike
+  saw #189 t121 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.52->0.54
+      p3 threat +0.80 (landed on me) conf 0.71->0.73
+      p3 support_role -0.30 (hits like a lead) conf 0.54->0.55
+  saw #190 t122 acted who=p0 on=Volkov strike
+  saw #191 t122 connected who=p0 on=Volkov strike size 1
+      p0 support_role -0.35 (went on the attack) conf 0.65->0.66
+      p0 threat +0.80 (landed on me) conf 0.70->0.72
+      p0 support_role -0.30 (hits like a lead) conf 0.66->0.67
+  saw #192 t123 acted who=p1 on=Volkov hinder form4
+  saw #193 t124 acted who=p2 on=Volkov strike
+  saw #194 t124 connected who=p2 on=Volkov strike size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.79->0.79
+      p2 threat +1.30 (landed on me) conf 0.81->0.82
+      p2 support_role -0.30 (hits like a lead) conf 0.79->0.80
+> volkov_initiative -> -  (keep the initiative)
+     100.0 volkov_initiative -> -: keep the initiative
+  saw #195 t126 acted who=p2 on=Volkov technique form5
+  saw #196 t126 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.79->0.79
+      p2 threat +0.80 (landed on me) conf 0.81->0.82
+      p2 support_role -0.30 (hits like a lead) conf 0.79->0.80
+  saw #197 t127 acted who=p1 on=Volkov strike
+  saw #198 t127 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.51->0.54
+      p1 threat +0.80 (landed on me) conf 0.59->0.63
+      p1 support_role -0.30 (hits like a lead) conf 0.54->0.56
+  saw #199 t128 acted who=p3 support form10
+      p3 support_role +0.60 (set someone up) conf 0.54->0.46
+  saw #200 t130 acted who=p0 on=Volkov technique form7
+  saw #201 t130 connected who=p0 on=Volkov technique size 1
+      p0 support_role -0.35 (went on the attack) conf 0.66->0.67
+      p0 threat +0.80 (landed on me) conf 0.71->0.73
+      p0 support_role -0.30 (hits like a lead) conf 0.67->0.68
+  saw #202 t131 acted who=p2 on=Volkov technique form5
+  saw #203 t131 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.80->0.80
+      p2 predictable +0.70 (the same thing again) conf 0.12->0.21
+      p2 threat +0.80 (landed on me) conf 0.82->0.83
+      p2 support_role -0.30 (hits like a lead) conf 0.80->0.80
+> volkov_disorientation -> Tina  (expect Tina next (50%))
+      57.5 volkov_disorientation -> Tina: expect Tina next (50%)
+      50.0 volkov_interruption -> Tina: expect Tina next, shook it off before 0.00
+      50.0 volkov_no_time -> Sergio: visibly set up
+      50.0 volkov_no_time -> Alex: visibly set up
+      50.0 volkov_no_time -> Dee: visibly set up
+      50.0 volkov_no_time -> Tina: visibly set up
+      42.0 volkov_pressure -> Dee: guards a lot (8)
+      32.6 volkov_exploit -> Alex: fallback, expects them to slip it -2.2, test whether that was luck +8
+  saw #204 t132 connected who=Volkov on=p3 technique size 1
+  saw #205 t132 injury who=? on=p3 injury 0->1
+      p3 sturdy +0.30 (took it well) conf 0.00->0.09
+  saw #206 t133 acted who=p1 on=Volkov strike
+  saw #207 t133 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.54->0.56
+      p1 threat +0.80 (landed on me) conf 0.61->0.65
+      p1 support_role -0.30 (hits like a lead) conf 0.56->0.58
+> volkov_no_time -> Tina  (visibly set up)
+      50.0 volkov_interruption -> Dee: expect Dee next, shook it off before 0.00
+      50.0 volkov_no_time -> Sergio: visibly set up
+      50.0 volkov_no_time -> Alex: visibly set up
+      50.0 volkov_no_time -> Dee: visibly set up
+      50.0 volkov_no_time -> Tina: visibly set up
+      42.0 volkov_pressure -> Dee: guards a lot (8)
+      32.9 volkov_exploit -> Alex: fallback, expects them to slip it -2.0, test whether that was luck +8
+      28.4 volkov_exploit -> Dee: fallback
+  saw #208 t134 connected who=Volkov on=p3 technique size 1
+      p3 sturdy +0.30 (took it well) conf 0.09->0.16
+  saw #209 t135 acted who=p2 on=Volkov technique form5
+  saw #210 t135 missed who=p2 on=Volkov technique CONTRADICTS
+      p2 support_role -0.35 (went on the attack) conf 0.78->0.79
+      p2 predictable +0.70 (the same thing again) conf 0.20->0.28
+      p2 threat -0.15 (swung and missed) conf 0.81->0.80
+> volkov_disorientation -> Dee  (expect Dee next (50%))
+      57.5 volkov_disorientation -> Dee: expect Dee next (50%)
+      50.0 volkov_interruption -> Dee: expect Dee next, shook it off before 0.00
+      42.0 volkov_pressure -> Dee: guards a lot (8)
+      32.9 volkov_exploit -> Alex: fallback, expects them to slip it -1.9, test whether that was luck +8
+      28.2 volkov_exploit -> Dee: fallback
+      27.5 volkov_exploit -> Sergio: fallback
+      27.3 volkov_exploit -> Tina: fallback
+  saw #211 t136 connected who=Volkov on=p2 technique size 1
+      p2 sturdy +0.30 (took it well) conf 0.27->0.32
+> volkov_interruption -> Dee  (expect Dee next, shook it off before 0.00)
+      50.0 volkov_interruption -> Dee: expect Dee next, shook it off before 0.00
+      50.0 volkov_no_time -> Sergio: visibly set up
+      50.0 volkov_no_time -> Alex: visibly set up
+      50.0 volkov_no_time -> Dee: visibly set up
+      42.0 volkov_pressure -> Dee: guards a lot (8)
+      32.9 volkov_exploit -> Alex: fallback, expects them to slip it -1.8, test whether that was luck +8
+      28.2 volkov_exploit -> Dee: fallback
+      27.3 volkov_exploit -> Sergio: fallback
+  saw #212 t137 connected who=Volkov on=p2 technique size 1
+      p2 sturdy +0.30 (took it well) conf 0.31->0.35
+  saw #213 t138 acted who=p3 on=Volkov strike
+  saw #214 t138 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.42->0.44
+      p3 threat +0.80 (landed on me) conf 0.66->0.69
+      p3 support_role -0.30 (hits like a lead) conf 0.44->0.46
+  saw #215 t139 acted who=p0 on=Volkov strike
+  saw #216 t139 missed who=p0 on=Volkov strike CONTRADICTS
+      p0 support_role -0.35 (went on the attack) conf 0.63->0.64
+      p0 threat -0.15 (swung and missed) conf 0.68->0.65
+> volkov_disorientation -> Dee  (expect Dee next (50%))
+      57.5 volkov_disorientation -> Dee: expect Dee next (50%)
+      50.0 volkov_no_time -> Sergio: visibly set up
+      50.0 volkov_no_time -> Alex: visibly set up
+      50.0 volkov_no_time -> Dee: visibly set up
+      42.0 volkov_pressure -> Dee: guards a lot (8)
+      32.9 volkov_exploit -> Alex: fallback, expects them to slip it -1.7, test whether that was luck +8
+      28.1 volkov_exploit -> Dee: fallback
+      27.4 volkov_exploit -> Tina: fallback
+  saw #217 t140 connected who=Volkov on=p2 technique size 2 telling
+  saw #218 t140 injury who=? on=p2 injury 1->2
+  saw #219 t141 acted who=p1 on=Volkov strike
+  saw #220 t141 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.52->0.55
+      p1 threat +0.80 (landed on me) conf 0.59->0.63
+      p1 support_role -0.30 (hits like a lead) conf 0.55->0.57
+  saw #221 t142 acted who=p2 on=Volkov strike
+  saw #222 t142 connected who=p2 on=Volkov strike size 1
+      p2 support_role -0.35 (went on the attack) conf 0.76->0.76
+      p2 threat +0.80 (landed on me) conf 0.77->0.78
+      p2 support_role -0.30 (hits like a lead) conf 0.76->0.77
+> volkov_initiative -> -  (keep the initiative)
+     100.0 volkov_initiative -> -: keep the initiative
+  saw #223 t144 acted who=p3 support form10
+      p3 support_role +0.60 (set someone up) conf 0.44->0.35
+  saw #224 t145 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.32->0.36
+  saw #225 t146 acted who=p0 on=Volkov strike
+  saw #226 t146 connected who=p0 on=Volkov strike size 1
+      p0 support_role -0.35 (went on the attack) conf 0.61->0.63
+      p0 threat +0.80 (landed on me) conf 0.63->0.66
+      p0 support_role -0.30 (hits like a lead) conf 0.63->0.64
+> volkov_disorientation -> Tina  (expect Tina next (50%))
+      57.5 volkov_disorientation -> Tina: expect Tina next (50%)
+      50.0 volkov_interruption -> Tina: expect Tina next, shook it off before 0.00
+      50.0 volkov_no_time -> Sergio: visibly set up
+      50.0 volkov_no_time -> Alex: visibly set up
+      50.0 volkov_no_time -> Dee: visibly set up
+      50.0 volkov_no_time -> Tina: visibly set up
+      42.0 volkov_pressure -> Dee: guards a lot (9)
+      33.1 volkov_exploit -> Alex: fallback, expects them to slip it -1.5, test whether that was luck +8
+  saw #227 t148 connected who=Volkov on=p3 technique size 1
+      p3 sturdy +0.30 (took it well) conf 0.12->0.20
+  saw #228 t149 acted who=p1 on=Volkov hinder form4
+  saw #229 t150 acted who=p2 on=Volkov technique form5
+  saw #230 t150 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.75->0.75
+      p2 threat +0.80 (landed on me) conf 0.76->0.78
+      p2 support_role -0.30 (hits like a lead) conf 0.75->0.76
+> volkov_initiative -> -  (keep the initiative)
+     100.0 volkov_initiative -> -: keep the initiative
+  saw #231 t152 acted who=p3 support form10
+      p3 support_role +0.60 (set someone up) conf 0.34->0.25
+      p3 predictable +0.70 (the same thing again) conf 0.00->0.19
+== movement 3 (memory 64, beliefs 16)
+  saw #232 t153 acted who=p0 on=Volkov technique form8
+  saw #233 t153 connected who=p0 on=Volkov technique size 1
+      p0 support_role -0.35 (went on the attack) conf 0.61->0.63
+      p0 threat +0.80 (landed on me) conf 0.63->0.66
+      p0 support_role -0.30 (hits like a lead) conf 0.63->0.64
+  saw #234 t154 acted who=p2 on=Volkov technique form11 CONTRADICTS
+  saw #235 t154 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.75->0.76
+      p2 predictable -0.40 (switched it up) conf 0.24->0.16
+      p2 threat +0.80 (landed on me) conf 0.77->0.78
+      p2 support_role -0.30 (hits like a lead) conf 0.76->0.76
+  saw #236 t155 acted who=p1 on=Volkov strike
+  saw #237 t155 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.52->0.55
+      p1 threat +0.80 (landed on me) conf 0.59->0.63
+      p1 support_role -0.30 (hits like a lead) conf 0.55->0.57
+  saw #238 t156 acted who=p2 on=Volkov technique form5
+  saw #239 t156 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.76->0.77
+      p2 predictable -0.40 (switched it up) conf 0.16->0.09
+      p2 threat +0.80 (landed on me) conf 0.78->0.79
+      p2 support_role -0.30 (hits like a lead) conf 0.77->0.77
+  saw #240 t157 acted who=p1 on=Volkov strike
+  saw #241 t157 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.57->0.59
+      p1 threat +0.80 (landed on me) conf 0.63->0.66
+      p1 support_role -0.30 (hits like a lead) conf 0.59->0.60
+  saw #242 t158 acted who=p3 on=Volkov strike
+  saw #243 t158 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.25->0.28
+      p3 threat +0.80 (landed on me) conf 0.64->0.67
+      p3 support_role -0.30 (hits like a lead) conf 0.28->0.30
+  saw #244 t159 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.33->0.37
+  saw #245 t160 acted who=p1 on=Volkov technique form9
+  saw #246 t160 connected who=p1 on=Volkov technique size 1
+      p1 support_role -0.35 (went on the attack) conf 0.60->0.62
+      p1 threat +0.80 (landed on me) conf 0.66->0.69
+      p1 support_role -0.30 (hits like a lead) conf 0.62->0.63
+  saw #247 t161 acted who=p2 on=Volkov technique form2
+  saw #248 t161 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.77->0.78
+      p2 threat +0.80 (landed on me) conf 0.79->0.80
+      p2 support_role -0.30 (hits like a lead) conf 0.78->0.78
+  saw #249 t162 acted who=p0 on=p0 guard
+      p0 sturdy +0.25 (guards) conf 0.06->0.13
+> volkov_neutralize -> Dee  (first mark: biggest threat (no keeper seen), Dee)
+     100.0 volkov_neutralize -> Dee: first mark: biggest threat (no keeper seen), Dee
+  saw #250 t164 acted who=p3 on=Volkov strike
+  saw #251 t164 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.30->0.32
+      p3 threat +0.80 (landed on me) conf 0.66->0.68
+      p3 support_role -0.30 (hits like a lead) conf 0.32->0.34
+  saw #252 t165 connected who=Volkov on=p2 technique size 3 CONTRADICTS
+  saw #253 t165 intervened who=p3 on=p2
+  saw #254 t165 injury who=? on=p2 injury 2->4
+      p2 sturdy -0.40 (it hurt them) conf 0.35->0.25
+      p3 guardian +1.20 (acted out of turn to stop it) conf 0.00->0.29
+      p3 healer +0.40 (kept someone up) conf 0.00->0.12
+  saw #255 t166 acted who=p2 on=Volkov technique form5
+  saw #256 t166 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.77->0.78
+      p2 predictable -0.40 (switched it up) conf 0.08->0.02
+      p2 threat +0.80 (landed on me) conf 0.79->0.80
+      p2 support_role -0.30 (hits like a lead) conf 0.78->0.78
+  saw #257 t167 acted who=p3 on=p2 treatment form12
+  saw #258 t167 recovered who=p3 on=p2 size 3
+  saw #259 t167 injury who=? on=p2 injury 4->3
+      p3 support_role +0.80 (treated someone) conf 0.34->0.24
+      p3 healer +1.40 (patched someone up) conf 0.12->0.38
+      p3 support_role +0.40 (tends to the others) conf 0.24->0.20
+  saw #260 t168 acted who=p1 on=p1 guard
+      p1 sturdy +0.25 (guards) conf 0.16->0.22
+  saw #261 t169 acted who=p2 on=Volkov strike
+  saw #262 t169 connected who=p2 on=Volkov strike size 1
+      p2 support_role -0.35 (went on the attack) conf 0.78->0.79
+      p2 threat +0.80 (landed on me) conf 0.80->0.81
+      p2 support_role -0.30 (hits like a lead) conf 0.79->0.79
+  saw #263 t170 acted who=p0 on=Volkov technique form8
+  saw #264 t170 connected who=p0 on=Volkov technique size 1
+      p0 support_role -0.35 (went on the attack) conf 0.63->0.64
+      p0 threat +0.80 (landed on me) conf 0.65->0.68
+      p0 support_role -0.30 (hits like a lead) conf 0.64->0.66
+  saw #265 t172 acted who=p2 on=Volkov technique form2
+  saw #266 t172 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.79->0.80
+      p2 threat +0.80 (landed on me) conf 0.81->0.82
+      p2 support_role -0.30 (hits like a lead) conf 0.80->0.80
+  saw #267 t173 acted who=p3 on=p2 treatment form12
+  saw #268 t173 recovered who=p3 on=p2 size 3
+  saw #269 t173 injury who=? on=p2 injury 3->1
+      p3 support_role +0.80 (treated someone) conf 0.20->0.12
+      p3 predictable +0.70 (the same thing again) conf 0.18->0.31
+      p3 healer +1.40 (patched someone up) conf 0.38->0.52
+      p3 support_role +0.40 (tends to the others) conf 0.12->0.09
+  saw #270 t174 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.25->0.28
+> volkov_breakthrough -> Alex  (guarding, expects them to slip it -0.6, test whether that was luck +8)
+      57.4 volkov_breakthrough -> Alex: guarding, expects them to slip it -0.6, test whether that was luck +8
+      50.0 volkov_breakthrough -> Dee: guarding
+      50.0 volkov_kill_zone -> -: alternate with a wide swing
+      42.0 volkov_breakthrough -> Tina: fallback
+      38.9 volkov_breakthrough -> Alex: fallback, expects them to slip it -0.6, test whether that was luck +8
+      32.6 volkov_breakthrough -> Dee: fallback
+      31.5 volkov_breakthrough -> Sergio: fallback
+  saw #271 t175 blocked who=p1 on=Volkov technique size 2
+      p1 sturdy +0.60 (took it on the guard) conf 0.21->0.32
+  saw #272 t176 acted who=p1 on=Volkov strike
+  saw #273 t176 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.61->0.62
+      p1 threat +0.80 (landed on me) conf 0.66->0.69
+      p1 support_role -0.30 (hits like a lead) conf 0.62->0.64
+  saw #274 t177 acted who=p2 on=Volkov technique form2
+  saw #275 t177 connected who=p2 on=Volkov technique size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.79->0.80
+      p2 threat +1.30 (landed on me) conf 0.81->0.82
+      p2 support_role -0.30 (hits like a lead) conf 0.80->0.80
+  saw #276 t178 acted who=p0 on=Volkov strike
+  saw #277 t178 connected who=p0 on=Volkov strike size 1
+      p0 support_role -0.35 (went on the attack) conf 0.64->0.66
+      p0 threat +0.80 (landed on me) conf 0.66->0.69
+      p0 support_role -0.30 (hits like a lead) conf 0.66->0.67
+  saw #278 t179 acted who=p3 on=Volkov strike
+  saw #279 t179 connected who=p3 on=Volkov strike size 1
+      p3 support_role -0.35 (went on the attack) conf 0.09->0.11
+      p3 threat +0.80 (landed on me) conf 0.67->0.70
+      p3 support_role -0.30 (hits like a lead) conf 0.11->0.13
+  saw #280 t180 acted who=p2 on=Volkov technique form5
+  saw #281 t180 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.80->0.81
+      p2 predictable -0.40 (switched it up) conf 0.02->0.04
+      p2 threat +0.80 (landed on me) conf 0.82->0.83
+      p2 support_role -0.30 (hits like a lead) conf 0.81->0.81
+> volkov_neutralize -> Tina  (value 6.6)
+      71.4 volkov_neutralize -> Tina: value 6.6
+      41.8 volkov_breakthrough -> Tina: fallback
+      39.0 volkov_breakthrough -> Alex: fallback, expects them to slip it -0.6, test whether that was luck +8
+      32.7 volkov_breakthrough -> Dee: fallback
+      31.6 volkov_breakthrough -> Sergio: fallback
+  saw #282 t182 acted who=p1 on=Volkov strike
+  saw #283 t182 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.62->0.64
+      p1 threat +0.80 (landed on me) conf 0.68->0.70
+      p1 support_role -0.30 (hits like a lead) conf 0.64->0.65
+  saw #284 t183 connected who=Volkov on=p3 technique size 3
+  saw #285 t183 intervened who=p3
+  saw #286 t183 injury who=? on=p3 injury 1->3
+      p3 sturdy -0.40 (it hurt them) conf 0.16->0.04
+      p3 guardian +1.20 (acted out of turn to stop it) conf 0.26->0.43
+      p3 healer +0.40 (kept someone up) conf 0.49->0.52
+  saw #287 t184 acted who=p2 on=Volkov strike
+  saw #288 t184 connected who=p2 on=Volkov strike size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.80->0.80
+      p2 threat +1.30 (landed on me) conf 0.82->0.83
+      p2 support_role -0.30 (hits like a lead) conf 0.80->0.81
+  saw #289 t185 acted who=p0 on=Volkov technique form7
+  saw #290 t185 connected who=p0 on=Volkov technique size 1
+      p0 support_role -0.35 (went on the attack) conf 0.65->0.67
+      p0 threat +0.80 (landed on me) conf 0.68->0.70
+      p0 support_role -0.30 (hits like a lead) conf 0.67->0.68
+  saw #291 t186 acted who=p3 on=p3 treatment form12
+  saw #292 t186 recovered who=p3 on=p3 size 3
+  saw #293 t186 injury who=? on=p3 injury 3->2
+      p3 support_role +0.80 (treated someone) conf 0.13->0.06
+      p3 healer +1.40 (patched someone up) conf 0.52->0.61
+      p3 support_role +0.40 (tends to the others) conf 0.06->0.03
+  saw #294 t187 acted who=p2 on=Volkov technique form6
+  saw #295 t187 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.81->0.81
+      p2 threat +0.80 (landed on me) conf 0.83->0.84
+      p2 support_role -0.30 (hits like a lead) conf 0.81->0.82
+  saw #296 t188 acted who=p1 on=Volkov technique form9
+  saw #297 t188 connected who=p1 on=Volkov technique size 1
+      p1 support_role -0.35 (went on the attack) conf 0.65->0.66
+      p1 threat +0.80 (landed on me) conf 0.70->0.72
+      p1 support_role -0.30 (hits like a lead) conf 0.66->0.68
+  saw #298 t189 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.26->0.30
+> volkov_kill_zone -> -  (alternate with a wide swing)
+      50.0 volkov_breakthrough -> Dee: guarding
+      50.0 volkov_kill_zone -> -: alternate with a wide swing
+      43.5 volkov_breakthrough -> Tina: fallback
+      39.3 volkov_breakthrough -> Alex: fallback, expects them to slip it -0.6, test whether that was luck +8
+      32.7 volkov_breakthrough -> Dee: fallback
+      31.7 volkov_breakthrough -> Sergio: fallback
+  saw #299 t191 acted who=p0 on=Volkov strike
+  saw #300 t191 connected who=p0 on=Volkov strike size 1 telling
+      p0 support_role -0.35 (went on the attack) conf 0.67->0.68
+      p0 threat +1.30 (landed on me) conf 0.69->0.72
+      p0 support_role -0.30 (hits like a lead) conf 0.68->0.69
+  saw #301 t192 connected who=Volkov on=p0 area size 3
+  saw #302 t192 connected who=Volkov on=p1 area size 3 CONTRADICTS
+  saw #303 t192 blocked who=p2 on=Volkov area size 3
+  saw #304 t192 connected who=Volkov on=p3 area size 3
+  saw #305 t192 injury who=? on=p0 injury 1->2
+  saw #306 t192 injury who=? on=p1 injury 1->3
+  saw #307 t192 injury who=? on=p2 injury 1->3
+  saw #308 t192 injury who=? on=p3 injury 2->3
+      p0 sturdy -0.40 (it hurt them) conf 0.10->0.02
+      p1 evasive -0.50 (I caught them clean) conf 0.03->0.11
+      p1 sturdy -0.40 (it hurt them) conf 0.29->0.18
+      p2 sturdy +0.60 (took it on the guard) conf 0.29->0.36
+      p3 sturdy -0.40 (it hurt them) conf 0.04->0.06
+  saw #309 t193 acted who=p3 on=p3 treatment form12
+  saw #310 t193 recovered who=p3 on=p3 size 3
+  saw #311 t193 injury who=? on=p3 injury 3->2
+      p3 support_role +0.80 (treated someone) conf 0.03->0.03
+      p3 predictable +0.70 (the same thing again) conf 0.27->0.38
+      p3 healer +1.40 (patched someone up) conf 0.59->0.66
+      p3 support_role +0.40 (tends to the others) conf 0.03->0.06
+  saw #312 t194 acted who=p2 on=Volkov technique form2
+  saw #313 t194 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.81->0.81
+      p2 threat +0.80 (landed on me) conf 0.83->0.84
+      p2 support_role -0.30 (hits like a lead) conf 0.81->0.81
+  saw #314 t195 acted who=p2 on=Volkov technique form5
+  saw #315 t195 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.81->0.82
+      p2 predictable -0.40 (switched it up) conf 0.04->0.09
+      p2 threat +0.80 (landed on me) conf 0.84->0.84
+      p2 support_role -0.30 (hits like a lead) conf 0.82->0.82
+  saw #316 t196 acted who=p0 on=Volkov technique form8
+  saw #317 t196 connected who=p0 on=Volkov technique size 2
+      p0 support_role -0.35 (went on the attack) conf 0.69->0.70
+      p0 threat +1.20 (landed on me) conf 0.72->0.75
+      p0 support_role -0.60 (hits like a lead) conf 0.70->0.72
+  saw #318 t197 acted who=p1 on=Volkov strike
+  saw #319 t197 connected who=p1 on=Volkov strike size 1
+      p1 support_role -0.35 (went on the attack) conf 0.66->0.67
+      p1 threat +0.80 (landed on me) conf 0.71->0.73
+      p1 support_role -0.30 (hits like a lead) conf 0.67->0.68
+  saw #320 t198 acted who=p3 on=p2 treatment form12
+  saw #321 t198 recovered who=p3 on=p2 size 3
+  saw #322 t198 injury who=? on=p2 injury 3->1
+      p3 support_role +0.80 (treated someone) conf 0.06->0.11
+      p3 predictable +0.70 (the same thing again) conf 0.38->0.46
+      p3 healer +1.40 (patched someone up) conf 0.66->0.70
+      p3 support_role +0.40 (tends to the others) conf 0.11->0.14
+  saw #323 t199 acted who=p2 on=Volkov strike
+  saw #324 t199 connected who=p2 on=Volkov strike size 1
+      p2 support_role -0.35 (went on the attack) conf 0.82->0.82
+      p2 threat +0.80 (landed on me) conf 0.84->0.85
+      p2 support_role -0.30 (hits like a lead) conf 0.82->0.83
+  saw #325 t200 acted who=p2 on=Volkov technique form2
+  saw #326 t200 connected who=p2 on=Volkov technique size 1
+      p2 support_role -0.35 (went on the attack) conf 0.83->0.83
+      p2 threat +0.80 (landed on me) conf 0.85->0.85
+      p2 support_role -0.30 (hits like a lead) conf 0.83->0.83
+> volkov_neutralize -> Tina  (value 7.6)
+      75.5 volkov_neutralize -> Tina: value 7.6
+      57.6 volkov_breakthrough -> Alex: fallback, expects them to slip it -0.4, test whether that was luck +8, looks badly hurt +6
+      44.9 volkov_breakthrough -> Tina: fallback
+      32.9 volkov_breakthrough -> Dee: fallback
+      32.1 volkov_breakthrough -> Sergio: fallback
+  saw #327 t202 acted who=p1 on=Volkov strike
+  saw #328 t202 missed who=p1 on=Volkov strike CONTRADICTS
+      p1 support_role -0.35 (went on the attack) conf 0.67->0.68
+      p1 threat -0.15 (swung and missed) conf 0.72->0.70
+  saw #329 t203 connected who=Volkov on=p3 technique size 3
+  saw #330 t203 injury who=? on=p3 injury 2->5
+  saw #331 t203 down who=? on=p3
+      p3 sturdy -0.40 (it hurt them) conf 0.05->0.14
+  saw #332 t204 acted who=p2 on=p2 guard
+      p2 sturdy +0.25 (guards) conf 0.35->0.38
+  saw #333 t205 acted who=p0 on=Volkov strike
+  saw #334 t205 connected who=p0 on=Volkov strike size 1
+      p0 support_role -0.35 (went on the attack) conf 0.70->0.71
+      p0 threat +0.80 (landed on me) conf 0.74->0.75
+      p0 support_role -0.30 (hits like a lead) conf 0.71->0.72
+  saw #335 t206 acted who=p2 on=Volkov technique form2
+  saw #336 t206 connected who=p2 on=Volkov technique size 1 telling
+      p2 support_role -0.35 (went on the attack) conf 0.83->0.83
+      p2 threat +1.30 (landed on me) conf 0.85->0.86
+      p2 support_role -0.30 (hits like a lead) conf 0.83->0.83
+
+Beliefs at the end:
+Dee: threat  strength 0.94, confidence 0.86 [understood]  for 51 [295, 313, 315, 324, 326, 336], against 5 [29, 96, 110, 135, 210]  or: a lucky one
+Sergio: threat  strength 0.90, confidence 0.75 [understood]  for 24 [264, 277, 290, 300, 317, 334], against 2 [22, 216]  or: a lucky one
+Alex: threat  strength 0.87, confidence 0.70 [understood]  for 20 [241, 246, 273, 283, 297, 319], against 1 [328]  or: a lucky one
+Tina: healer  strength 0.87, confidence 0.69 [understood]  for 7 [258, 268, 285, 292, 310, 321], against 0 []  unknown: how much is left in the tank, how much it takes
+Tina: threat  strength 0.85, confidence 0.66 [understood]  for 25 [171, 189, 214, 243, 251, 279], against 1 [42]  or: a lucky one
+Tina: predictable  strength 0.70, confidence 0.44 [observed]  for 4 [231, 267, 309, 320], against 0 []
+Tina: guardian  strength 0.67, confidence 0.40 [observed]  for 2 [253, 285], against 0 []  or: standing orders; instinct; she was simply close  unknown: how many more times, what it costs, what makes her step in
+Dee: sturdy  strength 0.66, confidence 0.38 [observed]  for 18 [224, 244, 270, 298, 303, 332], against 1 [252]
+Tina: support_role  strength 0.54, confidence 0.13 [observed]  for 15 [291, 292, 309, 310, 320, 321], against 51 [242, 243, 250, 251, 278, 279]
+Alex: sturdy  strength 0.45, confidence 0.17 [observed]  for 5 [161, 162, 164, 260, 271], against 1 [302]
+Dee: predictable  strength 0.33, confidence 0.09 [observed]  for 6 [136, 140, 183, 185, 202, 209], against 12 [172, 234, 238, 255, 280, 314]
+Tina: sturdy  strength 0.19, confidence 0.14 [observed]  for 3 [204, 208, 227], against 3 [284, 304, 329]
+Sergio: sturdy  strength 0.19, confidence 0.02 [observed]  for 3 [74, 159, 249], against 1 [301]
+Alex: predictable  strength 0.09, confidence 0.03 [observed]  for 1 [23], against 0 []
+Alex: evasive  strength 0.06, confidence 0.11 [observed]  for 1 [167], against 1 [302]  or: a trained reflex; a trick he pays for; he's reading my windup; luck  unknown: what it costs, how often, how long it lasts, what sets it off
+Alex: support_role  strength 0.00, confidence 0.68 [understood]  for 0 [], against 41 [283, 296, 297, 318, 319, 327]
+Sergio: support_role  strength 0.00, confidence 0.72 [understood]  for 0 [], against 50 [299, 300, 316, 317, 333, 334]
+Dee: support_role  strength 0.00, confidence 0.83 [understood]  for 0 [], against 107 [323, 324, 325, 326, 335, 336]
+
+Withheld by the gateway (last entries):
+t196: move identity withheld (form 8)
+t196: exact damage withheld
+t197: exact damage withheld
+t198: move identity withheld (form 12)
+t199: exact damage withheld
+t200: move identity withheld (form 2)
+t200: exact damage withheld
+t201: 1 message line(s) not read (meters, Influence, Heat, numbers)
+t202: exact damage withheld
+t205: exact damage withheld
+t206: move identity withheld (form 2)
+t206: exact damage withheld

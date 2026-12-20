@@ -41,6 +41,9 @@ extends Resource
 @export_group("Conditions")
 ## Dodge the next eligible attack outright (then the status ends).
 @export var auto_dodge: bool = false
+## Get out of the way of the next attack aimed at this fighter, whatever
+## it is (Juke), then the status ends.
+@export var sure_dodge: bool = false
 ## Enemies aim their single-target attacks here while it lasts.
 @export var taunt: bool = false
 ## Dueling: this fighter and its duel partner can only target each other.

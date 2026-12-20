@@ -94,6 +94,8 @@ static func use(battle: Battle, bond_id: StringName, target: Combatant = null) -
 	var action := BattleAction.new(BattleAction.Kind.SPECIAL, actor, target)
 	action.ability = move
 	action.title = move.display_name
+	# Two people visibly moving together (what an observer can see).
+	action.set_meta(&"duo_partner", partner)
 	action.notes.append("%s and %s: %s." % [actor.get_display_name(), partner.get_display_name(), move.display_name])
 	var sergio: Combatant = _member(battle, &"player")
 	var dee: Combatant = _member(battle, &"dee")
