@@ -456,16 +456,38 @@ func test_no_time_skips_with_one_party_member_left() -> void:
 
 # ---- III · His Father's Son -------------------------------------------------------------
 
-func test_iii_marks_tina_first_and_i_got_you_takes_it() -> void:
+## Tina visibly patches [param who] up (what he would have seen earlier).
+func _tina_treats(fight: Battle, who: Combatant) -> void:
+	var tina: Combatant = _member(fight, &"tina")
+	who.state.health = maxi(who.state.health - who.state.get_max_health() / 2, 1)
+	_kit(fight)._saw(BattleAction.new(BattleAction.Kind.GUARD, who, who))
+	var action := BattleAction.new(BattleAction.Kind.SPECIAL, tina, who)
+	action.ability = _skill_of(tina)
+	var hit := BattleAction.Hit.new(who)
+	hit.healed = fight.heal(who, who.state.get_max_health() / 2)
+	action.add_hit(hit)
+	_kit(fight)._saw(action)
+
+
+func _skill_of(c: Combatant) -> AbilityData:
+	for skill: AbilityData in c.get_skills():
+		if not skill.is_offensive():
+			return skill
+	return c.get_skills()[0]
+
+
+func test_iii_marks_who_he_saw_keeping_them_going_and_i_got_you_takes_it() -> void:
 	var fight: Battle = _battle(&"phase_iii")
 	var kit: VolkovKit = _kit(fight)
 	var tina: Combatant = _member(fight, &"tina")
 	var sergio: Combatant = _member(fight, &"player")
 	var bot := GantryBot.new()
+	_tina_treats(fight, _member(fight, &"dee"))
+	_tina_treats(fight, _member(fight, &"alex"))
 	_until_boss(fight, bot)
 	fight.run_enemy_turn()
-	assert_true(kit.marked().has(tina), "his first look is at Tina")
-	assert_true(kit.tina_marked)
+	assert_true(kit.marked().has(tina), "his first look is at the one he saw patching people up")
+	assert_eq(kit.mind.decision.keeper_marked, tina.slot)
 	# Alex pulls Sergio forward in the queue; Sergio steps in front of her.
 	fight.shift_turn(sergio, -TurnTimeline.MAX_WORK)
 	_until_turn(fight, bot, sergio)
@@ -482,37 +504,56 @@ func test_iii_marks_tina_first_and_i_got_you_takes_it() -> void:
 	assert_eq(hits[0].intercepted_for, tina)
 
 
+func test_iii_with_nothing_seen_he_has_no_reason_to_single_out_tina() -> void:
+	var fight: Battle = _battle(&"phase_iii")
+	var kit: VolkovKit = _kit(fight)
+	var bot := GantryBot.new()
+	bot.heals = false
+	_until_boss(fight, bot)
+	var tina: Combatant = _member(fight, &"tina")
+	var seen_tina_help: bool = kit.mind.beliefs.weight(tina.slot, VolkovBeliefModel.HEALER) > 0.0 \
+			or kit.mind.beliefs.weight(tina.slot, VolkovBeliefModel.GUARDIAN) > 0.0
+	fight.run_enemy_turn()
+	if not seen_tina_help:
+		assert_true(not kit.marked().has(tina) or kit.mind.decision.top_threat(kit.perception.scene(),
+				kit.mind.beliefs) == tina.slot, "no counter to a capability he hasn't seen")
+
+
 func test_iii_notices_tina_back_up() -> void:
 	var fight: Battle = _battle(&"phase_iii")
 	var kit: VolkovKit = _kit(fight)
 	var tina: Combatant = _member(fight, &"tina")
 	var bot := GantryBot.new()
 	bot.answers = false
-	kit.tina_marked = true
+	kit.mind.decision.keeper_marked = tina.slot
 	tina.state.health = 0
 	fight._collect_knockouts(BattleAction.new(BattleAction.Kind.GUARD, tina, tina))
+	kit._saw(BattleAction.new(BattleAction.Kind.GUARD, tina, tina))
 	var hit := BattleAction.Hit.new(tina)
 	fight.revive(tina, 40)
 	hit.revived = true
 	var action := BattleAction.new(BattleAction.Kind.SPECIAL, fight.party[0], tina)
 	action.add_hit(hit)
-	kit.on_action(action)
+	kit._saw(action)
 	_until_boss(fight, bot)
 	var next: BattleAction = fight.run_enemy_turn()
 	assert_true(kit.marked().has(tina) or next.target == tina, "he reconsiders Tina as soon as she returns")
 	assert_true(" ".join(next.notes).contains("notices Tina is back up"), "and it shows")
 
 
-func test_iii_target_weights_and_locked_target() -> void:
+func test_iii_targets_follow_beliefs_and_leave_out_the_fallen() -> void:
 	var fight: Battle = _battle(&"phase_iii")
 	var kit: VolkovKit = _kit(fight)
-	var w: Dictionary[Combatant, int] = kit.target_weights()
-	assert_true(w[_member(fight, &"tina")] >= 8 and w[_member(fight, &"player")] < w[_member(fight, &"alex")],
-			"Tina 8, Darius 4, Alex 2, Sergio 1")
-	assert_true(w[_member(fight, &"dee")] > w[_member(fight, &"alex")])
-	_member(fight, &"tina").state.health = 0
+	_tina_treats(fight, _member(fight, &"dee"))
+	var view: VolkovScene = kit.perception.scene()
+	var tina: Combatant = _member(fight, &"tina")
+	assert_eq(kit.mind.decision._best_target(view, kit.mind.beliefs), tina.slot, "the one keeping them going")
+	tina.state.health = 0
 	fight._collect_knockouts(BattleAction.new(BattleAction.Kind.GUARD, fight.party[0], fight.party[0]))
-	assert_true(not kit.target_weights().has(_member(fight, &"tina")), "fallen targets are left out")
+	view = kit.perception.scene()
+	assert_true(not view.standing().any(func(s: VolkovScene.Sighting) -> bool: return s.handle == tina.slot),
+			"fallen targets are left out")
+	assert_true(kit.mind.decision._best_target(view, kit.mind.beliefs) != tina.slot)
 
 
 func test_iii_never_heals_never_two_area_moves_and_leaves_recovery() -> void:
@@ -534,7 +575,7 @@ func test_last_resort_waits_for_every_living_member() -> void:
 	var fight: Battle = _battle(&"phase_iii", 1000, 2, 30)
 	var kit: VolkovKit = _kit(fight)
 	var bot := GantryBot.new()
-	kit.tina_marked = true
+	kit.mind.decision.keeper_marked = 0
 	_until_boss(fight, bot)
 	var windup: BattleAction = fight.run_enemy_turn()
 	assert_eq(windup.ability.id, &"volkov_last_resort", "a full visible preparation")
@@ -699,7 +740,8 @@ func test_retry_starts_fresh() -> void:
 		_step(a, bot)
 	var b: Battle = _battle(&"main_story")
 	assert_eq(_kit(b).phase_actions, 0, "a retry clears the history")
-	assert_eq(_kit(b).covers_seen, 0)
+	assert_eq(_kit(b).mind.memory.total, 0, "no memory of the last attempt")
+	assert_eq(_kit(b).mind.beliefs.size(), 0, "no beliefs from the last attempt")
 	assert_eq(_boss(b).state.health, _boss(b).state.get_max_health())
 
 

@@ -41,6 +41,9 @@ one full turn, phase lines played. Party HP, SP, statuses, knockouts and items c
 | Music | I (loops bars 5-12, leaves through 13-16 into II) | II | III (loops 17-24, cadence from 25 on victory) |
 | Lethal | Never: party HP floors at 1 against him | Yes | Yes |
 
+Since ADR 0023 every choice about the party comes from what he has seen (docs/VOLKOV_MIND.md);
+the lists below are what each movement values, scored as utilities, not a fixed order.
+
 ### I. Just Business: targeting priorities
 
 Contingency Plan every third action once he's hurt, always announced one action ahead
@@ -49,7 +52,7 @@ Contingency Plan every third action once he's hurt, always announced one action 
 1. Courtesy (cleanse), never twice in a row.
 2. Posture (defense up).
 3. Second Opinion (slow regen, 2 a turn).
-4. Suppression on the strongest threat (SP drain 12).
+4. Suppression on the threat he believes strongest (SP drain 12).
 5. Divide and Conquer.
 6. Assessment.
 7. Calculated Risk, after two or more single physical hits on him (drops his guard: punish it).
@@ -78,9 +81,12 @@ when Pressured, revive fast (his staged line on Tina's first revive).
 
 ### III. His Father's Son
 
-- Marks Tina first; when she's back up he notices and marks her again.
-- Target weights: Tina 8, Dee 4, Alex 2, Sergio 1, plus 6 on anyone he can finish. A locked target
-  that falls before the blow lands turns him on another ("turns on X").
+- His first mark is whoever he has seen keeping them going (healing, reviving, stepping in), else his
+  biggest believed threat; when that person is back up he notices and marks them again. Usually
+  that's Tina, because he watched her do it, never because of who she is (ADR 0023,
+  docs/VOLKOV_MIND.md).
+- Targets by believed value (keeper, threat, caller, looks badly hurt, exposed) less respect for
+  believed evasion. A locked target that falls before the blow lands turns him on another ("turns on X").
 - **Neutralize** (380, heavy, telegraphed): the big lethal one. Answer with I Got You, guard, or kill
   him first.
 - **Kill Zone** (190, all) on even actions, never two area moves back to back.
@@ -132,7 +138,7 @@ them. Rows about other systems are covered by those passes' tests (firearms, equ
 | Clear I with Darius, Alex and Sergio | test_darius_alex_and_sergio_can_each_clear_i, test_i_never_knocks_anyone_out |
 | Stall an underleveled party ten cycles; explanation and exit | test_underleveled_party_stalls_ten_cycles_without_a_knockout, test_stall_report_offers_a_way_out |
 | II untreated three to four, never five; preview changes | test_ii_untreated_runs_three_or_four_never_five, test_initiative_shows_its_queue_and_stealing_it_changes_the_preview |
-| III: intercept for Tina, revive, next target, defend a telegraph | test_iii_marks_tina_first_and_i_got_you_takes_it, test_iii_notices_tina_back_up, test_iii_target_weights_and_locked_target, test_last_resort_waits_for_every_living_member |
+| III: intercept for Tina, revive, next target, defend a telegraph | test_iii_marks_who_he_saw_keeping_them_going_and_i_got_you_takes_it, test_iii_notices_tina_back_up, test_iii_targets_follow_beliefs_and_leave_out_the_fallen, test_last_resort_waits_for_every_living_member |
 | Win with each final hitter | test_every_member_can_land_the_last_hit, test_tina_alone_can_end_it_on_a_counter |
 | Cross every bar with multi-hit, counter, team ultimate; one transition, portraits, music | test_multi_hit_crosses_one_bar_only, test_a_counter_can_cross_a_bar_once, test_ultimate_crosses_a_bar_once, test_breaking_a_bar_hands_off_once_and_keeps_the_party, test_eight_beats_in_order_with_the_right_frames, test_hud_music_follows_the_phases_and_defeat_cancels |
 | Record phase duration, damage per heal cycle, streak, KOs, unused skills | test_report_has_everything_the_checklist_records (`BossKit.report()`, shown in the lab) |

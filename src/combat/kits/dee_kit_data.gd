@@ -6,6 +6,13 @@ extends KitData
 @export var max_heat: int = 5
 @export var start_heat: int = 0
 
+@export_group("Juke")
+## Juke (James, 2026-12-20): a Heat Action. Spends this much Heat; the next
+## attack aimed at Darius misses, guaranteed. Taking it costs no turn
+## (PLACEHOLDER: the action cost isn't in COMBAT_DESIGN.md yet).
+@export var juke_cost: int = 1
+@export var juke_status: StatusData
+
 @export_group("Heat tiers (cumulative)")
 ## 1: SPD.
 @export var tier_speed_percent: int = 10

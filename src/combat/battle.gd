@@ -75,6 +75,9 @@ var can_escape: bool = false
 ## Fatal protection: [code]func(hit: BattleAction.Hit, damage: int) -> int[/code]
 ## returns the damage to apply (leave someone at 1 HP by returning less).
 var fatal_guards: Array[Callable] = []
+## Worn pieces destroyed this fight (Crack Shot): {"state", "slot", "item",
+## "permanent"}. Non-permanent ones go back on when the fight ends.
+var broken_gear: Array[Dictionary] = []
 ## Reactions after an incoming action resolves, once each per action:
 ## [code]func(battle: Battle, action: BattleAction) -> void[/code].
 var reactions: Array[Callable] = []
@@ -1089,6 +1092,13 @@ func _strike(action: BattleAction, by: Combatant, on: Combatant, ability: Abilit
 	if opts.get("counter", false):
 		hit.by = by
 		hit.counter = true
+	# Juke: the next attack aimed at them misses, whatever it is.
+	var juke: StatusEffect = on.find_status(&"sure_dodge") if on.is_enemy_of(by) else null
+	if juke != null:
+		on.remove_status(juke)
+		hit.missed = true
+		hit.auto_dodged = true
+		return action.add_hit(hit)
 	if opts.get("single", false) and on.is_enemy_of(by) and (ability == null or ability.counterable):
 		var dodge: StatusEffect = on.find_status(&"auto_dodge")
 		if dodge != null:
@@ -1502,6 +1512,28 @@ func _status_odds(by: Combatant, on: Combatant, chance: int, status: StatusData 
 
 ## Public for kits: ends the actor's turn with [param recovery] and
 ## resolves everything that follows. Returns [param action].
+## The seed this fight's generator started from (an enemy mind seeds its own
+## generator from it, so it never draws from the fight's rolls).
+func get_seed() -> int:
+	return _rng.seed
+
+
+## Destroys the piece [param on] wears in [param slot] for the rest of the
+## fight (Crack Shot). Returns it, or null if the slot was empty.
+func break_gear(on: Combatant, slot: EquipmentData.Slot, permanent: bool = false) -> EquipmentData:
+	var item: EquipmentData = on.state.unequip(slot)
+	if item != null:
+		broken_gear.append({"state": on.state, "slot": slot, "item": item, "permanent": permanent})
+	return item
+
+
+func _restore_gear() -> void:
+	for entry: Dictionary in broken_gear:
+		if not bool(entry["permanent"]):
+			(entry["state"] as CharacterState).equip(entry["item"] as EquipmentData, int(entry["slot"]))
+	broken_gear.clear()
+
+
 func finish(action: BattleAction, recovery: float = TurnTimeline.STANDARD) -> BattleAction:
 	return _finish(action, recovery)
 
@@ -1646,6 +1678,7 @@ func _check_end() -> bool:
 
 func _end(result: Outcome) -> void:
 	outcome = result
+	_restore_gear()
 	_current = null
 	_watch.clear()
 	# Everyone left standing gave up or ran: a peaceful win, full progression.

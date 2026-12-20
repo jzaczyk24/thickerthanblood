@@ -27,6 +27,7 @@ record; supersede it with a new one and update its status line.
 | [0020](0020-optional-challenges.md) | Optional challenges are ChallengeData over story flags; mastery is won in a bout | Accepted |
 | [0021](0021-multi-phase-bosses.md) | Multi-phase bosses are a BossKit over per-phase character data | Accepted |
 | [0022](0022-escalation-roll.md) | Whether an enemy draws is a roll of fear, aggression and morale | Accepted |
+| [0023](0023-volkov-observation-model.md) | Volkov decides from what he has seen, through a one-way gateway | Accepted |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.

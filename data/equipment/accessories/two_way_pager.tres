@@ -23,6 +23,7 @@ script = ExtResource("4_hclte")
 kind = 4
 modifiers = SubResource("Resource_7ujb1")
 passives = Array[ExtResource("3_2mfbx")]([SubResource("Resource_neew0")])
+tags = Array[StringName]([&"handheld_device"])
 id = &"two_way_pager"
 display_name = "Two-Way Pager"
 description = "PLACEHOLDER description."

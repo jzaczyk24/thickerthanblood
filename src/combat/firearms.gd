@@ -499,8 +499,8 @@ func enemy_turn(enemy: Combatant) -> BattleAction:
 ## kit, its intelligence or the simple pick), never by this system on its
 ## behalf (James, 2026-12-19: "A firearm draw is a decision made by a
 ## character"). The draw action, or null to do something else.
-func decide_to_draw(enemy: Combatant) -> BattleAction:
-	if not enemy.has_holstered_handgun() or not wants_to_draw(enemy):
+func decide_to_draw(enemy: Combatant, prompted: int = -1) -> BattleAction:
+	if not enemy.has_holstered_handgun() or not wants_to_draw(enemy, prompted):
 		return null
 	var action: BattleAction = draw(enemy)
 	var report: Dictionary = draw_reports.get(enemy, {})
@@ -514,13 +514,15 @@ func decide_to_draw(enemy: Combatant) -> BattleAction:
 ## draw. It rolls draw_odds() once when first prompted, then again only when
 ## its fear has climbed into a higher band; otherwise it keeps fighting.
 ## &"always" and &"never" are scripted: no roll.
-func wants_to_draw(enemy: Combatant) -> bool:
+## [param prompted]: the character's own reading of the situation (1 yes,
+## 0 no) when it has one (Volkov's mind), else -1 for the trigger.
+func wants_to_draw(enemy: Combatant, prompted: int = -1) -> bool:
 	match enemy.state.data.draw_trigger:
 		&"always":
 			return true
 		&"never":
 			return false
-	if not is_prompted(enemy):
+	if prompted == 0 or (prompted < 0 and not is_prompted(enemy)):
 		return false
 	var odds: Dictionary = draw_odds(enemy)
 	var band: int = int(odds["fear"]) / maxi(rules.fear_band, 1)

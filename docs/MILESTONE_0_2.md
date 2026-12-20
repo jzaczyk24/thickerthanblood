@@ -192,3 +192,11 @@ Draws are never automatic and never made by the system: each character decides o
 (kit, intelligence or simple pick). A "Who draws first" trigger prompts a roll of fear, aggression, morale
 and the encounter's lean, once per fear band (ADR 0022, tests/unit/test_escalation_roll.gd).
 Volkov uses the same roll. After I he straightens his tie (James).
+
+## Volkov's observation model (James, 2026-12-20)
+
+Volkov decides from what he has seen: a one-way gateway (VolkovPerception), bounded memory,
+inference, revisable beliefs and utility decisions, with no engine references in his mind (ADR 0023,
+docs/VOLKOV_MIND.md, tests/unit/test_volkov_mind.gd, traces in docs/volkov_traces/). Adds Darius's
+Juke (Heat Action), Crack Shot (II and III), ChirpTec and TXTR. Blockers: party calls, Sergio's
+summons, Tina's gear save, Juke's cost and Crack Shot's numbers are not designed yet.

@@ -36,6 +36,13 @@ func take_turn() -> BattleAction:
 	return null
 
 
+## A reaction that keeps [param item], worn by [param on], from being
+## destroyed by [param action] (Crack Shot). True: it survives. None of the
+## established kits has one yet (Tina's equipment save is not designed).
+func prevent_gear_loss(_on: Combatant, _item: EquipmentData, _action: BattleAction) -> bool:
+	return false
+
+
 ## The owner's choice to draw a holstered handgun this turn (ADR 0022), for
 ## kits that take their own turns: call it where the character would think
 ## about the gun. Null: it keeps fighting.

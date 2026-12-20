@@ -173,11 +173,36 @@ func _remember(action: BattleAction) -> void:
 func get_signature() -> Array[KitOption]:
 	var option := KitOption.make("Heat check  %d/%d" % [heat, kit().max_heat], _heat_report())
 	option.free = true
-	return [option] as Array[KitOption]
+	var options: Array[KitOption] = [option]
+	if kit().juke_status != null:
+		var juke := KitOption.make("Juke  %d Heat" % kit().juke_cost,
+				"Spend %d Heat: the next attack aimed at Darius misses. Costs no turn." % kit().juke_cost)
+		juke.free = true
+		var why: String = why_not_juke()
+		if why != "":
+			juke.enabled = false
+			juke.why = why
+		options.append(juke)
+	return options
 
 
-func use_signature(_index: int, _target: Combatant) -> BattleAction:
+func why_not_juke() -> String:
+	if heat < kit().juke_cost:
+		return "Needs Heat %d (%d now)." % [kit().juke_cost, heat]
+	if owner.has_status(kit().juke_status.id):
+		return "Already set to juke the next one."
+	return ""
+
+
+func use_signature(index: int, _target: Combatant) -> BattleAction:
 	var action := BattleAction.new(BattleAction.Kind.FREE, owner, owner)
+	if index == 1 and kit().juke_status != null:
+		if why_not_juke() != "":
+			return null
+		heat -= kit().juke_cost
+		owner.add_status(kit().juke_status, owner)
+		action.notes.append("Juke: Heat %d." % heat)
+		return action
 	action.notes.append(_heat_report())
 	return action
 

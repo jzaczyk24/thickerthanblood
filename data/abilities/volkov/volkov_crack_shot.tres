@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_nmn1m"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_wf2lh"]
+
+[resource]
+script = ExtResource("1_nmn1m")
+id = &"volkov_crack_shot"
+display_name = "Crack Shot"
+description = "PLACEHOLDER: one shot at one worn piece he can see. It breaks for the rest of the fight."
+tags = Array[StringName]([&"strike"])
+power_percent = 0
+cooldown_turns = 3
