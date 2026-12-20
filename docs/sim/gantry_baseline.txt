@@ -1,0 +1,261 @@
+GANTRY PLAZA SIMULATION  [baseline]  500 paired seeds (20000..20499)  2026-12-20T23:20:19
+Policies read only what the player sees. Main-story policies: main_story preset; optimized: all_bonds.
+
+== basic (main_story)
+  victory 90.4%  (95% CI 87.5-92.7)  452 of 500
+  not won: defeat in III 48
+  actor turns, wins:        p10 147 / p25 153 / median 164 / p75 175 / p90 185 (n 452)
+  movement I   cleared:    p10 70 / p25 74 / median 79 / p75 87 / p90 94 (n 500)
+  movement II  cleared:    p10 28 / p25 32 / median 38 / p75 45 / p90 50 (n 500)
+  movement III cleared:    p10 36 / p25 39 / median 44 / p75 52 / p90 59 (n 452)
+  knockouts per fight:      0: 42%, 1: 13%, 2: 15%, 3: 15%, 4: 7%, 5: 2%, 6: 7%   (6 = 6+)
+  revives per fight:        0: 51%, 1: 11%, 2: 30%, 3: 8%
+  knockouts by member:      dee 571, tina 100, alex 94, player 78
+  SP spent per fight:       tina 24
+  party turns short of SP for their cheapest skill: 0.2%
+  counters per fight (deliberate / incidental):
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|unanswered             n   264  damage  152.9  KO 0.10
+    last_resort|unanswered           n   260  damage  229.4  KO 0.95
+    neutralize|unanswered            n  1311  damage   36.3  KO 0.25
+  Volkov I   (5224 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): defensive_posture 35%, contingency_plan 30%, suppression 24%, second_opinion 11%
+  Volkov II  (6406 moves, longest streak p10 2 / p25 2 / median 2 / p75 2 / p90 3): disorientation 33%, interruption 25%, initiative (announce) 18%, initiative 16%, field_dressing 8%
+  Volkov III (4233 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): neutralize (announce) 32%, neutralize 31%, last_resort (announce) 9%, breakthrough 8%, kill_zone (announce) 6%, kill_zone 6%, last_resort 6%, interruption 0%, disorientation 0%, follow_up 0%
+  party commands (top 14, command|reason): attack|basic 64780, first_aid|heal 1323, revive|revive 480, item|heal 85
+
+== aggressive (main_story)
+  victory 97.6%  (95% CI 95.9-98.6)  488 of 500
+  not won: defeat in III 12
+  actor turns, wins:        p10 130 / p25 139 / median 150 / p75 162 / p90 173 (n 488)
+  movement I   cleared:    p10 50 / p25 57 / median 68 / p75 76 / p90 84 (n 500)
+  movement II  cleared:    p10 29 / p25 32 / median 38 / p75 42 / p90 47 (n 500)
+  movement III cleared:    p10 38 / p25 41 / median 46 / p75 50 / p90 54 (n 488)
+  knockouts per fight:      0: 31%, 1: 13%, 2: 30%, 3: 18%, 4: 4%, 5: 2%, 6: 2%   (6 = 6+)
+  revives per fight:        0: 32%, 1: 16%, 2: 40%, 3: 12%
+  knockouts by member:      dee 687, alex 66, player 57, tina 34
+  SP spent per fight:       dee 232, player 78, alex 90, tina 26
+  party turns short of SP for their cheapest skill: 33.2%
+  counters per fight (deliberate / incidental):
+    slow                        0.00 /  1.67
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|unanswered             n   211  damage  151.7  KO 0.27
+    last_resort|unanswered           n   249  damage  223.6  KO 0.91
+    neutralize|unanswered            n  1281  damage   30.5  KO 0.23
+  Volkov I   (4378 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): defensive_posture 35%, contingency_plan 29%, second_opinion 14%, suppression 14%, professional_courtesy 7%, divide_and_conquer 2%
+  Volkov II  (6126 moves, longest streak p10 2 / p25 2 / median 2 / p75 3 / p90 3): disorientation 34%, interruption 24%, initiative (announce) 18%, initiative 16%, field_dressing 8%, exploit 0%
+  Volkov III (4066 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): neutralize (announce) 33%, neutralize 32%, last_resort (announce) 10%, breakthrough 8%, last_resort 6%, kill_zone (announce) 5%, kill_zone 5%, disorientation 0%, interruption 0%, follow_up 0%
+  party commands (top 14, command|reason): attack|damage 37349, dee_check_your_pockets|damage 5700, dee_catch_a_brick|damage 5636, sergio_one_two|damage 3632, alex_non_negotiable|damage 2827, sergio_bell_ringer|damage 1313, dee_ankle_breaker|damage 1127, first_aid|heal 800, revive|revive 655, dee_no_refunds|damage 500, sergio_say_goodnight|damage 500, item|heal 14
+
+== competent (main_story)
+  victory 96.6%  (95% CI 94.6-97.9)  483 of 500
+  not won: defeat in III 17
+  actor turns, wins:        p10 161 / p25 174 / median 188 / p75 207 / p90 223 (n 483)
+  movement I   cleared:    p10 68 / p25 76 / median 87 / p75 102 / p90 118 (n 500)
+  movement II  cleared:    p10 35 / p25 40 / median 46 / p75 53 / p90 59 (n 500)
+  movement III cleared:    p10 46 / p25 50 / median 54 / p75 58 / p90 64 (n 483)
+  knockouts per fight:      0: 53%, 1: 23%, 2: 14%, 3: 4%, 4: 5%, 5: 1%, 6: 1%   (6 = 6+)
+  revives per fight:        0: 79%, 1: 10%, 2: 7%, 3: 3%, 4: 2%
+  knockouts by member:      dee 226, tina 140, player 61, alex 31
+  SP spent per fight:       dee 310, player 102, alex 117, tina 28
+  party turns short of SP for their cheapest skill: 28.3%
+  counters per fight (deliberate / incidental):
+    guard_vs_announced          5.19 /  1.59
+    intercept                   0.19 /  0.00
+    shield                      1.06 /  0.00
+    slow                        0.00 /  6.70
+  announced moves landing (per landing: party damage, knockouts):
+    crossfire|answered               n     1  damage   87.0  KO 0.00
+    crossfire|unanswered             n     1  damage  103.0  KO 0.00
+    kill_zone|answered               n   213  damage  131.2  KO 0.00
+    kill_zone|incidental             n    46  damage  125.6  KO 0.02
+    kill_zone|unanswered             n    88  damage  151.8  KO 0.05
+    last_resort|answered             n   423  damage  155.8  KO 0.31
+    neutralize|answered              n   939  damage   34.4  KO 0.16
+    neutralize|incidental            n   112  damage   42.7  KO 0.04
+    neutralize|unanswered            n   273  damage   49.2  KO 0.21
+  Volkov I   (5883 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): defensive_posture 33%, contingency_plan 30%, professional_courtesy 18%, second_opinion 9%, suppression 9%, divide_and_conquer 1%
+  Volkov II  (7989 moves, longest streak p10 2 / p25 2 / median 2 / p75 3 / p90 3): disorientation 36%, interruption 23%, initiative (announce) 17%, initiative 16%, field_dressing 6%, pressure 2%, exploit 0%
+  Volkov III (4620 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): neutralize (announce) 30%, neutralize 29%, last_resort (announce) 9%, last_resort 9%, kill_zone (announce) 8%, kill_zone 8%, breakthrough 7%, disorientation 0%, interruption 0%, follow_up 0%, crossfire (announce) 0%, crossfire 0%, pressure 0%
+  party commands (top 14, command|reason): attack|damage 35449, dee_catch_a_brick|damage 8180, guard|catch_breath 7000, dee_ankle_breaker|damage 4578, dee_check_your_pockets|damage 3958, alex_non_negotiable|damage 3684, sergio_one_two|damage 3544, sergio_bell_ringer|damage 2733, guard|answer:guard_area 1646, first_aid|heal 1458, dee_no_refunds|damage 1022, guard|answer:guard_mark 947, scene_safe|answer:shield 529, sergio_say_goodnight|damage 503
+
+== coordinated (main_story)
+  victory 97.4%  (95% CI 95.6-98.5)  487 of 500
+  not won: defeat in III 13
+  actor turns, wins:        p10 123 / p25 130 / median 142 / p75 153 / p90 167 (n 487)
+  movement I   cleared:    p10 37 / p25 41 / median 49 / p75 58 / p90 70 (n 500)
+  movement II  cleared:    p10 31 / p25 36 / median 42 / p75 47 / p90 53 (n 500)
+  movement III cleared:    p10 41 / p25 45 / median 50 / p75 55 / p90 60 (n 487)
+  knockouts per fight:      0: 71%, 1: 19%, 2: 6%, 3: 2%, 4: 2%, 5: 1%   (6 = 6+)
+  revives per fight:        0: 91%, 1: 7%, 2: 2%
+  knockouts by member:      tina 109, dee 73, player 35, alex 23
+  SP spent per fight:       dee 257, player 115, tina 98, alex 113
+  party turns short of SP for their cheapest skill: 19.7%
+  counters per fight (deliberate / incidental):
+    guard_vs_announced          4.58 /  1.38
+    intercept                   0.22 /  0.00
+    restore_sp                  7.57 /  0.00
+    shield                      1.34 /  0.00
+    slow                        7.05 /  6.07
+    steal:initiative            0.97 /  0.00
+    steal:posture               1.58 /  0.00
+  announced moves landing (per landing: party damage, knockouts):
+    crossfire|answered               n     1  damage   39.0  KO 0.00
+    kill_zone|answered               n   156  damage  134.5  KO 0.00
+    kill_zone|incidental             n   118  damage  133.4  KO 0.01
+    kill_zone|unanswered             n    71  damage  153.9  KO 0.00
+    last_resort|answered             n   416  damage  152.7  KO 0.23
+    neutralize|answered              n   935  damage   32.9  KO 0.09
+    neutralize|incidental            n    41  damage   46.2  KO 0.02
+    neutralize|unanswered            n   118  damage   51.6  KO 0.16
+  Volkov I   (2816 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): professional_courtesy 39%, defensive_posture 34%, contingency_plan 26%, suppression 0%, second_opinion 0%
+  Volkov II  (5681 moves, longest streak p10 1 / p25 2 / median 2 / p75 2 / p90 3): disorientation 29%, initiative (announce) 23%, initiative 20%, interruption 18%, field_dressing 8%, no_time 1%, pressure 1%
+  Volkov III (3971 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): neutralize (announce) 28%, neutralize 28%, last_resort (announce) 10%, last_resort 10%, kill_zone (announce) 9%, kill_zone 9%, breakthrough 5%, disorientation 0%, follow_up 0%, interruption 0%, pressure 0%, crossfire (announce) 0%, crossfire 0%
+  party commands (top 14, command|reason): attack|damage 17939, dee_ankle_breaker|answer:slow 4766, sergio_bell_ringer|damage 4676, dee_ankle_breaker|damage 4165, dee_catch_a_brick|damage 4131, guard|catch_breath 3818, take_five|answer:restore_sp 3786, dee_check_your_pockets|damage 2376, alex_non_negotiable|damage 2296, guard|answer:guard_area 1645, hostile_takeover|answer:steal 1274, sergio_one_two|damage 1207, first_aid|heal 1004, dee_no_refunds|damage 941
+
+== optimized (all_bonds)
+  victory 100.0%  (95% CI 99.2-100.0)  500 of 500
+  not won: -
+  actor turns, wins:        p10 44 / p25 48 / median 53 / p75 60 / p90 69 (n 500)
+  movement I   cleared:    p10 10 / p25 11 / median 14 / p75 18 / p90 21 (n 500)
+  movement II  cleared:    p10 9 / p25 11 / median 15 / p75 19 / p90 22 (n 500)
+  movement III cleared:    p10 16 / p25 19 / median 24 / p75 30 / p90 34 (n 500)
+  knockouts per fight:      0: 96%, 1: 4%, 2: 0%   (6 = 6+)
+  revives per fight:        0: 100%
+  knockouts by member:      tina 22, dee 1
+  SP spent per fight:       dee 96, player 60, tina 39, alex 44
+  party turns short of SP for their cheapest skill: 11.8%
+  counters per fight (deliberate / incidental):
+    guard_vs_announced          1.75 /  0.46
+    intercept                   0.18 /  0.00
+    restore_sp                  3.54 /  0.00
+    shield                      0.38 /  0.00
+    slow                        2.03 /  2.14
+    steal:initiative            0.28 /  0.00
+    steal:posture               0.28 /  0.00
+    steal:second_opinion        0.01 /  0.00
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|answered               n    24  damage  141.6  KO 0.00
+    kill_zone|incidental             n     6  damage  150.7  KO 0.17
+    kill_zone|unanswered             n    27  damage  174.0  KO 0.07
+    last_resort|answered             n   161  damage  169.4  KO 0.09
+    neutralize|answered              n   388  damage   50.1  KO 0.00
+    neutralize|incidental            n     5  damage   54.2  KO 0.00
+    neutralize|unanswered            n    96  damage   83.1  KO 0.04
+  Volkov I   (610 moves, longest streak p10 0 / p25 1 / median 1 / p75 1 / p90 1): professional_courtesy 46%, defensive_posture 45%, contingency_plan 7%, second_opinion 1%, suppression 0%
+  Volkov II  (1255 moves, longest streak p10 0 / p25 1 / median 1 / p75 1 / p90 2): initiative (announce) 45%, initiative 25%, field_dressing 13%, disorientation 10%, interruption 3%, isolation 2%, no_time 1%, pressure 0%
+  Volkov III (1511 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): neutralize (announce) 35%, neutralize 32%, last_resort (announce) 13%, last_resort 11%, kill_zone (announce) 4%, kill_zone 4%, breakthrough 1%
+  party commands (top 14, command|reason): attack|damage 4308, ultimate|team 2235, sergio_bell_ringer|damage 1831, take_five|answer:restore_sp 1770, dee_ankle_breaker|damage 1489, dee_ankle_breaker|answer:slow 1393, dee_catch_a_brick|damage 1094, alex_non_negotiable|damage 1056, dee_no_refunds|damage 733, dee_check_your_pockets|damage 731, guard|catch_breath 717, guard|answer:guard_area 588, sergio_say_goodnight|damage 506, duo:alex_tina|team 500
+
+== busiest (main_story)
+  victory 92.6%  (95% CI 90.0-94.6)  463 of 500
+  not won: defeat in III 37
+  actor turns, wins:        p10 146 / p25 153 / median 164 / p75 175 / p90 185 (n 463)
+  movement I   cleared:    p10 70 / p25 74 / median 79 / p75 87 / p90 94 (n 500)
+  movement II  cleared:    p10 28 / p25 32 / median 38 / p75 45 / p90 50 (n 500)
+  movement III cleared:    p10 36 / p25 39 / median 44 / p75 52 / p90 58 (n 463)
+  knockouts per fight:      0: 45%, 1: 12%, 2: 20%, 3: 10%, 4: 6%, 5: 3%, 6: 4%   (6 = 6+)
+  revives per fight:        0: 52%, 1: 13%, 2: 24%, 3: 11%, 4: 1%
+  knockouts by member:      dee 521, alex 86, tina 73, player 57
+  SP spent per fight:       tina 30
+  party turns short of SP for their cheapest skill: 0.2%
+  counters per fight (deliberate / incidental):
+    guard_vs_announced          0.44 /  0.00
+    shield                      0.73 /  0.00
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|answered               n    64  damage  143.5  KO 0.00
+    kill_zone|incidental             n    72  damage  145.7  KO 0.25
+    kill_zone|unanswered             n   125  damage  154.4  KO 0.10
+    last_resort|answered             n   199  damage  202.4  KO 0.73
+    last_resort|incidental           n     5  damage  190.0  KO 1.00
+    last_resort|unanswered           n    37  damage  207.4  KO 1.05
+    neutralize|answered              n   435  damage   39.9  KO 0.14
+    neutralize|incidental            n    34  damage   45.9  KO 0.00
+    neutralize|unanswered            n   861  damage   37.9  KO 0.27
+  Volkov I   (5224 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): defensive_posture 35%, contingency_plan 30%, suppression 24%, second_opinion 11%
+  Volkov II  (6406 moves, longest streak p10 2 / p25 2 / median 2 / p75 2 / p90 3): disorientation 33%, interruption 25%, initiative (announce) 18%, initiative 16%, field_dressing 8%
+  Volkov III (4215 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): neutralize (announce) 33%, neutralize 32%, last_resort (announce) 10%, breakthrough 8%, kill_zone (announce) 6%, kill_zone 6%, last_resort 6%, follow_up 0%, interruption 0%, disorientation 0%
+  party commands (top 14, command|reason): attack|basic 52521, attack|damage 11669, first_aid|heal 987, revive|revive 473, scene_safe|answer:shield 364, first_aid|answer:shield 180, guard|answer:guard_area 114, guard|answer:guard_mark 107, item|heal 66, guard|catch_breath 36
+
+== bot_on (main_story)
+  victory 95.2%  (95% CI 93.0-96.8)  476 of 500
+  not won: defeat in III 24
+  actor turns, wins:        p10 159 / p25 172 / median 188 / p75 203 / p90 219 (n 476)
+  movement I   cleared:    p10 61 / p25 73 / median 83 / p75 98 / p90 115 (n 500)
+  movement II  cleared:    p10 39 / p25 45 / median 52 / p75 59 / p90 65 (n 500)
+  movement III cleared:    p10 42 / p25 46 / median 52 / p75 57 / p90 62 (n 476)
+  knockouts per fight:      0: 45%, 1: 25%, 2: 17%, 3: 7%, 4: 4%, 5: 1%, 6: 1%   (6 = 6+)
+  revives per fight:        0: 74%, 1: 8%, 2: 16%, 3: 2%
+  knockouts by member:      dee 295, tina 163, alex 43, player 42
+  SP spent per fight:       dee 294, player 100, alex 120, tina 28
+  party turns short of SP for their cheapest skill: 27.6%
+  counters per fight (deliberate / incidental):
+    guard_vs_announced          0.00 /  3.70
+    intercept                   0.00 /  0.16
+    shield                      0.00 /  0.93
+    slow                        0.00 / 10.96
+    steal:initiative            0.00 /  0.97
+    steal:posture               0.00 /  3.54
+    steal:second_opinion        0.00 /  0.12
+  announced moves landing (per landing: party damage, knockouts):
+    crossfire|unanswered             n     1  damage  104.0  KO 0.00
+    kill_zone|incidental             n   189  damage  132.0  KO 0.01
+    kill_zone|unanswered             n    65  damage  155.9  KO 0.02
+    last_resort|incidental           n   342  damage  200.6  KO 0.47
+    last_resort|unanswered           n    32  damage  242.7  KO 0.72
+    neutralize|incidental            n   251  damage   45.1  KO 0.18
+    neutralize|unanswered            n   979  damage   41.0  KO 0.17
+  Volkov I   (5689 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): defensive_posture 42%, contingency_plan 30%, professional_courtesy 19%, suppression 5%, second_opinion 4%, divide_and_conquer 1%
+  Volkov II  (7876 moves, longest streak p10 2 / p25 2 / median 2 / p75 3 / p90 3): disorientation 32%, initiative (announce) 20%, interruption 20%, initiative 18%, field_dressing 6%, pressure 1%, no_time 1%
+  Volkov III (4225 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): neutralize (announce) 31%, neutralize 29%, last_resort (announce) 10%, last_resort 9%, breakthrough 8%, kill_zone (announce) 6%, kill_zone 6%, disorientation 0%, interruption 0%, follow_up 0%, crossfire (announce) 0%, crossfire 0%
+  party commands (top 14, command|reason): attack 35376, guard 7999, dee_catch_a_brick 7348, dee_ankle_breaker 4586, dee_check_your_pockets 3914, sergio_one_two 3625, slow 2855, sergio_bell_ringer 2619, steal 2313, alex_non_negotiable 1741, first_aid 1501, dee_no_refunds 616, sergio_say_goodnight 500, scene_safe 467
+
+== bot_off (main_story)
+  victory 90.6%  (95% CI 87.7-92.9)  453 of 500
+  not won: defeat in III 47
+  actor turns, wins:        p10 157 / p25 167 / median 179 / p75 195 / p90 211 (n 453)
+  movement I   cleared:    p10 68 / p25 74 / median 83 / p75 97 / p90 111 (n 500)
+  movement II  cleared:    p10 35 / p25 40 / median 45 / p75 52 / p90 57 (n 500)
+  movement III cleared:    p10 41 / p25 45 / median 49 / p75 55 / p90 60 (n 453)
+  knockouts per fight:      0: 27%, 1: 21%, 2: 20%, 3: 15%, 4: 10%, 5: 3%, 6: 4%   (6 = 6+)
+  revives per fight:        0: 55%, 1: 11%, 2: 25%, 3: 9%, 4: 0%
+  knockouts by member:      dee 545, tina 192, alex 99, player 87
+  SP spent per fight:       dee 291, player 97, alex 113, tina 25
+  party turns short of SP for their cheapest skill: 27.4%
+  counters per fight (deliberate / incidental):
+    guard_vs_announced          0.00 /  2.28
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|incidental             n    78  damage  128.6  KO 0.10
+    kill_zone|unanswered             n   154  damage  149.3  KO 0.09
+    last_resort|incidental           n   138  damage  201.1  KO 0.91
+    last_resort|unanswered           n   191  damage  223.0  KO 1.07
+    neutralize|incidental            n   144  damage   36.3  KO 0.26
+    neutralize|unanswered            n  1303  damage   41.0  KO 0.23
+  Volkov I   (5966 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): defensive_posture 36%, contingency_plan 30%, suppression 17%, second_opinion 14%, divide_and_conquer 3%
+  Volkov II  (8382 moves, longest streak p10 2 / p25 2 / median 2 / p75 3 / p90 3): disorientation 35%, interruption 24%, initiative (announce) 17%, initiative 16%, field_dressing 6%, pressure 2%, exploit 0%, follow_through 0%
+  Volkov III (4731 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): neutralize (announce) 32%, neutralize 31%, breakthrough 11%, last_resort (announce) 9%, last_resort 7%, kill_zone (announce) 5%, kill_zone 5%, disorientation 0%, interruption 0%, follow_up 0%
+  party commands (top 14, command|reason): attack 36275, dee_catch_a_brick 9140, guard 7503, alex_non_negotiable 3547, sergio_one_two 3539, dee_check_your_pockets 3490, sergio_bell_ringer 2563, first_aid 1511, dee_deadstock 998, dee_no_refunds 500, sergio_say_goodnight 500, dee_five_finger_discount 451, revive 443, item 223
+
+== Paired comparisons (same seeds)
+  basic        vs aggressive    seeds only the first won   12, only the second won   48
+  basic        vs competent     seeds only the first won   16, only the second won   47
+  basic        vs coordinated   seeds only the first won   11, only the second won   46
+  basic        vs busiest       seeds only the first won   26, only the second won   37
+  basic        vs bot_on        seeds only the first won   21, only the second won   45
+  basic        vs bot_off       seeds only the first won   42, only the second won   43
+  aggressive   vs competent     seeds only the first won   17, only the second won   12
+  aggressive   vs coordinated   seeds only the first won   13, only the second won   12
+  aggressive   vs busiest       seeds only the first won   37, only the second won   12
+  aggressive   vs bot_on        seeds only the first won   24, only the second won   12
+  aggressive   vs bot_off       seeds only the first won   46, only the second won   11
+  competent    vs coordinated   seeds only the first won   12, only the second won   16
+  competent    vs busiest       seeds only the first won   37, only the second won   17
+  competent    vs bot_on        seeds only the first won   24, only the second won   17
+  competent    vs bot_off       seeds only the first won   44, only the second won   14
+  coordinated  vs busiest       seeds only the first won   36, only the second won   12
+  coordinated  vs bot_on        seeds only the first won   24, only the second won   13
+  coordinated  vs bot_off       seeds only the first won   47, only the second won   13
+  busiest      vs bot_on        seeds only the first won   22, only the second won   35
+  busiest      vs bot_off       seeds only the first won   42, only the second won   32
+  bot_on       vs bot_off       seeds only the first won   44, only the second won   21
+
+(581 s)

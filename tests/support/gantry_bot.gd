@@ -12,8 +12,10 @@ extends RefCounted
 ## anyone guards against an announced party-wide hit. Everyone else hits as
 ## hard as their SP allows.
 
-## Use the documented answers (steal, slow, intercept, shield). Off: just
-## attack and heal.
+## Use the documented answers (steal, slow, intercept, shield, guard against
+## an announced area hit). Off: just attack and heal, and no slowing rider
+## picked up through damage selection either (balance review, 2026-12-20).
+## The balance sims use [GantryPolicy]; this bot drives the unit tests.
 var answers: bool = true
 ## Use healing at all (off: a party that never heals, for stall tests).
 var heals: bool = true
@@ -41,7 +43,9 @@ func act(battle: Battle) -> BattleAction:
 	var boss: Combatant = battle.get_living_enemies()[0]
 	var kit: VolkovKit = boss.kit as VolkovKit
 	var marked: Array[Combatant] = kit.marked() if kit != null else [] as Array[Combatant]
-	var area_coming: bool = kit != null and not boss.commitment.is_empty() and marked.is_empty()
+	# An announced hit on everyone (Initiative's windup is a self-buff, not a hit).
+	var area_coming: bool = kit != null and not boss.commitment.is_empty() and marked.is_empty() \
+			and (boss.commitment["ability"] as AbilityData).is_offensive()
 	var id_: StringName = me.state.data.id
 	if basic_only:
 		return _note("attack", battle.attack(boss))
@@ -54,7 +58,7 @@ func act(battle: Battle) -> BattleAction:
 		var cover: AbilityData = _skill(me, &"sergio_i_got_you")
 		if aimed != me and cover != null and battle.why_not(cover) == "" and battle.get_targets(cover).has(aimed):
 			return _note("i_got_you", battle.use_skill(cover, aimed))
-	if area_coming and me.state.health * 100 < me.state.get_max_health() * 70:
+	if answers and area_coming and me.state.health * 100 < me.state.get_max_health() * 70:
 		return _note("guard", battle.guard())
 	if answers and id_ == &"alex" and not boss.get_buffs().is_empty():
 		var steal: AbilityData = _skill(me, &"alex_hostile_takeover")
@@ -99,6 +103,10 @@ func _best_damage(battle: Battle, me: Combatant) -> AbilityData:
 	var best: AbilityData = null
 	for skill: AbilityData in me.get_skills():
 		if skill.target != AbilityData.Target.ENEMY or skill.power_percent <= 0 or skill.effect != &"":
+			continue
+		# Without answers, no slows by the back door (Ankle Breaker's rider).
+		if not answers and not skill.statuses.is_empty() and skill.statuses.any(
+				func(st: StatusData) -> bool: return st.id == &"slowed"):
 			continue
 		if battle.why_not(skill) != "" or me.state.stamina - battle.cost_of(skill) < 0:
 			continue
