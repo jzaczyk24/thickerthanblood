@@ -14,6 +14,12 @@ const LAYER_BIT: int = 1 << 3
 
 ## When false the probe still finds it, but nothing happens.
 @export var enabled: bool = true
+## The verb on the contextual prompt ("Talk", "Push"). Empty asks the owner
+## (see [method get_prompt_verb]), then falls back to [constant DEFAULT_VERB].
+@export var prompt_verb: String = ""
+
+## Shown on the prompt for things that don't say otherwise.
+const DEFAULT_VERB: String = "Check"
 
 
 func _init() -> void:
@@ -29,3 +35,31 @@ func interact(by: Node2D) -> bool:
 		return false
 	interacted.emit(by)
 	return true
+
+
+## The verb shown on the [InteractPrompt] while this is targeted. The owner
+## can answer with a [code]get_prompt_verb()[/code] method of its own.
+func get_prompt_verb() -> String:
+	if not prompt_verb.is_empty():
+		return prompt_verb
+	var owner_node: Node = get_parent()
+	if owner_node != null and owner_node.has_method(&"get_prompt_verb"):
+		var verb: String = owner_node.call(&"get_prompt_verb")
+		if not verb.is_empty():
+			return verb
+	return DEFAULT_VERB
+
+
+## Global point the prompt sits just above: the top of whatever the player
+## sees. The owner can answer with [code]get_prompt_anchor()[/code];
+## otherwise it is the top of this area's first shape.
+func get_prompt_anchor() -> Vector2:
+	var owner_node: Node = get_parent()
+	if owner_node != null and owner_node.has_method(&"get_prompt_anchor"):
+		return owner_node.call(&"get_prompt_anchor")
+	for child: Node in get_children():
+		var shape_node: CollisionShape2D = child as CollisionShape2D
+		if shape_node != null and shape_node.shape != null:
+			var rect: Rect2 = shape_node.shape.get_rect()
+			return shape_node.global_position + Vector2(0.0, rect.position.y)
+	return global_position

@@ -67,6 +67,15 @@ func _ready() -> void:
 	_update_art()
 
 
+## The prompt over the cart: Sergio takes the handles.
+func get_prompt_verb() -> String:
+	return "Push"
+
+
+func get_prompt_anchor() -> Vector2:
+	return global_position + Vector2(0.0, -CELL.y + 8.0)
+
+
 func _physics_process(_delta: float) -> void:
 	if pusher == null:
 		return

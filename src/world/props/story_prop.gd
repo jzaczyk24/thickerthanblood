@@ -7,7 +7,9 @@ extends PlaceholderBlock
 
 signal used(by: Node2D)
 
-## Shown over the block so a reviewer can tell what it stands in for.
+## What the block stands in for. Not shown in play: the player finds props
+## through the [InteractPrompt]. Reviewers see it with the debug overlay (F3),
+## like the street's map labels.
 @export var label_text: String = ""
 ## False lets actors walk over it (a cord on the floor, tracks in sawdust).
 @export var solid: bool = true
@@ -52,6 +54,10 @@ func _ready() -> void:
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.size = Vector2(maxf(size.x, 96.0), 12.0)
 	_label.position = Vector2(-_label.size.x / 2.0, -size.y - 12.0)
+	_label.name = "DebugLabel"
+	_label.visible = false
+	if art == null:
+		_label.add_to_group(&"debug_only")
 	add_child(_label)
 	set_label(label_text)
 	if art != null:
@@ -72,6 +78,12 @@ func set_label(text: String) -> void:
 	label_text = text
 	if _label != null:
 		_label.text = text
+
+
+## Where the [InteractPrompt] sits: just above the drawn prop.
+func get_prompt_anchor() -> Vector2:
+	var top: float = art_rect.position.y if art != null else -size.y
+	return global_position + Vector2(0.0, top)
 
 
 ## Turns the interaction on or off without removing it.

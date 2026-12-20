@@ -43,3 +43,8 @@ func _apply() -> void:
 	shape.size = Vector2(size.x, solid_height)
 	collision.shape = shape
 	collision.position = Vector2(0.0, -solid_height / 2.0)
+
+
+## Where an [InteractPrompt] for this block sits: just above its top edge.
+func get_prompt_anchor() -> Vector2:
+	return global_position + Vector2(0.0, -size.y)
