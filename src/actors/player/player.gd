@@ -74,6 +74,15 @@ func try_interact() -> bool:
 	_probe.target_position = facing * INTERACT_REACH
 	_probe.force_raycast_update()
 	var target: Interactable = _probe.get_collider() as Interactable
+	# The probe hits from inside an area (point-blank range). If it started
+	# inside one, something he's actually facing within reach still wins.
+	if target != null and _probe.get_collision_normal() == Vector2.ZERO:
+		_probe.add_exception(target)
+		_probe.force_raycast_update()
+		var ahead: Interactable = _probe.get_collider() as Interactable
+		_probe.remove_exception(target)
+		if ahead != null:
+			target = ahead
 	if target == null or not target.interact(self):
 		return false
 	interacted.emit(target)
