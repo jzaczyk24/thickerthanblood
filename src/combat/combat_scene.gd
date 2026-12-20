@@ -67,6 +67,10 @@ const PARTY_SPOTS: Array[Vector2] = [Vector2(470, 150), Vector2(530, 182), Vecto
 
 ## Seconds each action's message stays up before the next turn. Tests set 0.
 @export var turn_delay: float = 0.9
+## The battlefield behind everyone. Set before the scene enters the tree
+## (the Gantry finale does); otherwise the encounter's backdrop, otherwise
+## 150th Street.
+@export var backdrop: Texture2D
 
 var battle: Battle
 var mode: Mode = Mode.WAITING
@@ -117,6 +121,9 @@ var _menu_title: Label
 var _menu_box: VBoxContainer
 var _cursor: Polygon2D
 var _sprites: Dictionary[Combatant, Node2D] = {}
+## A pose someone holds at rest instead of idle (Sergio's guard in Gantry I).
+var _rest_poses: Dictionary[Combatant, StringName] = {}
+var _breaths: Dictionary[Combatant, Tween] = {}
 var _enemy_bars: Dictionary[Combatant, ProgressBar] = {}
 var _party_rows: Dictionary[Combatant, Dictionary] = {}
 var _queue_panels: Array[PanelContainer] = []
@@ -227,7 +234,55 @@ func _attach_boss_hud() -> void:
 			add_child(boss_hud)
 			boss_hud.setup(self, enemy.kit as BossKit)
 			boss_hud.start_music()
+			(enemy.kit as BossKit).phase_changed.connect(_on_boss_phase.bind(enemy))
+			_on_boss_phase((enemy.kit as BossKit).phase, enemy)
 			boss_hud_ready.emit(boss_hud)
+
+
+## A new movement: the boss wears that movement's sheet (Volkov comes apart
+## across Gantry's three), and Sergio settles a step further each time:
+## guard up and quick breaths in I, his stance in II, slow and even in III.
+func _on_boss_phase(index: int, boss: Combatant) -> void:
+	var sprite: AnimatedSprite2D = _sprites.get(boss) as AnimatedSprite2D
+	var frames: SpriteFrames = boss.state.data.battle_frames
+	if sprite != null and frames != null and sprite.sprite_frames != frames:
+		sprite.sprite_frames = frames
+		sprite.modulate = Color.WHITE
+		sprite.set(&"_direction", -1)
+		sprite.call(&"clear_pose")
+		sprite.call(&"show_state", Direction8.EAST, false)
+	for member: Combatant in battle.party:
+		if member.kit is SergioKit:
+			set_calm(member, index)
+
+
+## How settled [param who] looks: 0 tense (guard held at rest, fast breath),
+## 1 steady, 2 calm (slow breath). Gantry's movements drive it for Sergio.
+func set_calm(who: Combatant, level: int) -> void:
+	if level <= 0:
+		_rest_poses[who] = &"guard"
+	else:
+		_rest_poses.erase(who)
+	_rest(who)
+	var sprite: AnimatedSprite2D = _sprites.get(who) as AnimatedSprite2D
+	if sprite == null:
+		return
+	if _breaths.has(who) and _breaths[who].is_valid():
+		_breaths[who].kill()
+	var base: float = -_sprite_height(who) / 2.0
+	sprite.offset.y = base
+	if not is_inside_tree():
+		return
+	var half: float = [0.45, 0.8, 1.3][clampi(level, 0, 2)]
+	var breath: Tween = create_tween().set_loops()
+	breath.tween_property(sprite, ^"offset:y", base - 1.0, half).set_trans(Tween.TRANS_SINE)
+	breath.tween_property(sprite, ^"offset:y", base, half).set_trans(Tween.TRANS_SINE)
+	_breaths[who] = breath
+
+
+## The rest pose [param who] holds now (&"" for idle). For tests.
+func get_rest_pose(who: Combatant) -> StringName:
+	return _rest_poses.get(who, &"")
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -964,6 +1019,8 @@ func _rest(who: Combatant) -> void:
 		return
 	if who.state.health * 4 < who.state.get_max_health() and sprite.call(&"set_pose", &"winded"):
 		return
+	if _rest_poses.has(who) and sprite.call(&"set_pose", _rest_poses[who]):
+		return
 	sprite.call(&"clear_pose")
 
 
@@ -1340,7 +1397,9 @@ func _popup(target: Combatant, text: String, color: Color) -> void:
 func _build() -> void:
 	_background = TextureRect.new()
 	_background.texture = DISTRICTS["Whitestone"]
-	if GameState.encounter != null and GameState.encounter.backdrop != null:
+	if backdrop != null:
+		_background.texture = backdrop
+	elif GameState.encounter != null and GameState.encounter.backdrop != null:
 		_background.texture = GameState.encounter.backdrop
 	_background.size = Vector2(640, 260)
 	_background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -1363,7 +1422,9 @@ func _build() -> void:
 		var enemy: Combatant = battle.enemies[i]
 		# Two columns, front (right) column first, rows centred on the ground.
 		var at := Vector2(210 - 90 * (i % 2), 196 + 46 * (i / 2) - 23 * (rows - 1))
-		_sprites[enemy] = _sprite(at, Direction8.EAST, ENEMY_TINT, enemy.state.data.battle_frames, enemy.state.data.battle_sprite_height)
+		# The red tint marks placeholder enemies only; real art keeps its colours.
+		var enemy_tint: Color = Color.WHITE if enemy.state.data.battle_frames != null else ENEMY_TINT
+		_sprites[enemy] = _sprite(at, Direction8.EAST, enemy_tint, enemy.state.data.battle_frames, enemy.state.data.battle_sprite_height)
 		var name_label := _label(ENEMY_COLOR)
 		name_label.add_theme_font_size_override(&"font_size", SMALL_FONT)
 		name_label.text = _initials(enemy) if count > 1 else enemy.get_display_name()

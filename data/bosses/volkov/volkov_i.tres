@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="CharacterData" format=3]
 
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/volkov/volkov_i_battle.tres" id="90_battle"]
 [ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_xdcmh"]
 [ext_resource type="Script" path="res://src/items/item_data.gd" id="2_6j01x"]
 [ext_resource type="Texture2D" path="res://assets/portraits/gantry/128/volkov_battle_00_composed.png" id="3_w152d"]
@@ -27,6 +28,8 @@ luck = 12
 
 [resource]
 script = ExtResource("4_k7t83")
+battle_frames = ExtResource("90_battle")
+battle_sprite_height = 64
 id = &"volkov_i"
 display_name = "Volkov"
 base_stats = SubResource("Resource_k0jh5")
