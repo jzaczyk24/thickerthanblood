@@ -34,10 +34,10 @@ const REINFORCE_REQUESTED: StringName = &"reinforce_requested"
 const REINFORCE_ARRIVED: StringName = &"reinforce_arrived"
 ## A worn piece was visibly put to use ([member gear] names it).
 const GEAR_USED: StringName = &"gear_used"
-## A worn piece was destroyed.
+## A worn piece was knocked out of the fight.
 const GEAR_DESTROYED: StringName = &"gear_destroyed"
-## A worn piece should have been destroyed and wasn't.
-const GEAR_SAVED: StringName = &"gear_saved"
+## A piece he went for stayed in play: someone's care got there first.
+const GEAR_DENIED: StringName = &"gear_denied"
 ## How badly hurt someone looks changed ([member injury_before] -> [member injury]).
 const INJURY: StringName = &"injury"
 ## Someone was visibly hindered ([member label] names how it looks).
@@ -55,7 +55,7 @@ const COORDINATED: StringName = &"coordinated"
 
 ## The whole vocabulary: the gateway emits nothing else.
 const KINDS: Array[StringName] = [ACTED, CONNECTED, MISSED, EVADED, BLOCKED, RESISTED, COVERED, INTERVENED,
-		REINFORCE_REQUESTED, REINFORCE_ARRIVED, GEAR_USED, GEAR_DESTROYED, GEAR_SAVED, INJURY, IMPAIRED,
+		REINFORCE_REQUESTED, REINFORCE_ARRIVED, GEAR_USED, GEAR_DESTROYED, GEAR_DENIED, INJURY, IMPAIRED,
 		IMPAIRMENT_REMOVED, RECOVERED, DOWN, BACK_UP, COORDINATED]
 
 # What a turn looked like ([member about] for ACTED).

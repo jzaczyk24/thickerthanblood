@@ -367,13 +367,13 @@ func _diff(action: BattleAction, out: Array[VolkovObservation]) -> void:
 		_last[h] = now
 
 
-## The executor reports a worn piece that should have broken and didn't.
-func gear_saved(handle: int, piece: String, by: int) -> VolkovObservation:
+## The executor reports a piece he went for that someone's care kept in play.
+func gear_denied(handle: int, piece: String, by: int) -> VolkovObservation:
 	var seen := VolkovObservation.new()
 	_seq += 1
 	seen.seq = _seq
 	seen.turn = _turns
-	seen.kind = VolkovObservation.GEAR_SAVED
+	seen.kind = VolkovObservation.GEAR_DENIED
 	seen.who = by
 	seen.on = handle
 	seen.gear = piece

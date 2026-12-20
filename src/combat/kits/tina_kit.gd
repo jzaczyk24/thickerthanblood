@@ -71,6 +71,16 @@ func fatal_guard(hit: BattleAction.Hit, damage: int) -> int:
 	return on.state.health - 1
 
 
+## Crack Shot (James, 2026-12-20): "it's not a save. it's her usual skillset
+## pre-empting and denying crack shot". Her preventive care already on the
+## target (a status of hers tagged [member TinaKitData.prevent_tag]: Scene
+## Safe, I've Seen Worse) keeps the piece in play. No charges, no reaction.
+func denies_gear_disable(on: Combatant, _item: EquipmentData, _action: BattleAction) -> bool:
+	if not can_act() or not on.is_party():
+		return false
+	return on.statuses.any(func(e: StatusEffect) -> bool: return e.data.tags.has(kit().prevent_tag))
+
+
 func on_action(action: BattleAction) -> void:
 	if action.actor != owner or not action.is_normal() or action.kind == BattleAction.Kind.ULTIMATE:
 		return

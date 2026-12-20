@@ -22,9 +22,6 @@ extends BossKitData
 @export var survival_percent: int = 40
 ## Interceptions he sees before he answers them with Crossfire.
 @export var crossfire_after_covers: int = 2
-## Crack Shot's broken piece stays broken after the fight (unresolved in
-## COMBAT_DESIGN.md: PLACEHOLDER false, back when the fight ends).
-@export var crack_shot_permanent: bool = false
 ## Work added after Last Resort (the recovery the party gets).
 @export var last_resort_recovery: float = 80.0
 ## Sergio's status for the last movement (His Father's Son).

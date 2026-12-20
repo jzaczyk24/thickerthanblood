@@ -1057,7 +1057,8 @@ static func describe(action: BattleAction) -> String:
 		BattleAction.Kind.ATTACK:
 			text = "%s attacks. %s" % [who, _describe_hits(action)]
 		BattleAction.Kind.SPECIAL:
-			text = "%s uses %s. %s" % [who, action.ability.display_name, _describe_hits(action)]
+			text = "%s uses %s. %s" % [who, action.ability.display_name if action.ability != null else action.title,
+					_describe_hits(action)]
 		BattleAction.Kind.CALL:
 			text = "%s calls %s: %s. %s" % [who, action.title, action.ability.display_name, _describe_hits(action)]
 		BattleAction.Kind.ULTIMATE:

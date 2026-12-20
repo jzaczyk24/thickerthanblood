@@ -2,7 +2,7 @@
 
 James's spec (2026-12-20), "Viktor Volkov: Observation, Inference and Belief Model". ADR 0023 records
 the engine decisions. Code: `src/combat/boss/volkov_mind/`, executor `src/combat/boss/volkov_kit.gd`.
-Tests: `tests/unit/test_volkov_mind.gd` (31 tests) and the III tests in `tests/unit/test_gantry.gd`.
+Tests: `tests/unit/test_volkov_mind.gd` (34 tests) and the III tests in `tests/unit/test_gantry.gd`.
 Traces: `docs/volkov_traces/` (regenerate with
 `godot --headless --path . -s res://tests/smoke/volkov_traces.gd`).
 
@@ -58,8 +58,8 @@ His turn: VolkovPerception.scene() ──> VolkovMind.decide(VolkovScene) ──
 - Accessory stat modifiers, passives, hidden equipment effects: only `display_name` of the weapon and
   accessory slots is read. The holster is never read, so a concealed handgun stays concealed.
 - Skill trees, unused abilities, cooldowns, queued commands, menu state: never read. Free kit choices
-  (Juke's readiness, Heat checks) are `FREE` actions that never resolve, and statuses tagged
-  `unseen` are skipped.
+  (Heat checks, Tina's standing orders) are `FREE` actions that never resolve, and statuses tagged
+  `unseen` (Juke's readiness) are skipped.
 - Selected targets before they're observable: he sees a turn only after it resolves.
 - Damage calculations, RNG: blows become a 0-3 size against the victim's max; the mind has its own
   generator seeded from the fight's seed and never draws from the fight's.
@@ -144,19 +144,24 @@ He never changes the rules of a player ability, only his choices about it.
 
 ## Required interactions
 
-- **Juke** (Darius, Heat Action, James 2026-12-20): spends 1 Heat; the next attack aimed at Darius
-  misses, whatever it is, by any enemy (a `sure_dodge` status checked in `Battle._strike` before
-  everything else, then removed). Readying it is a free choice he never sees. He sees only that
-  Darius got out of the way, and learns "evasive" from repeats. However sure he is, the next attack
+- **Juke** (Darius, Heat Action, James 2026-12-20): "should cost a turn and one Heat". The next attack
+  aimed at Darius misses, whatever it is, by any enemy (a `sure_dodge` status checked in
+  `Battle._strike` before everything else, then removed). He sees Darius spend a turn with nothing to
+  show for it, then sees Darius get out of the way, and learns "evasive" from repeats. However sure he is, the next attack
   still misses (`test_juke_still_evades_however_sure_he_is`).
 - **Tina's interventions:** Emergency Response and her other reactions run exactly as written. He sees
   her step in (her cut-in portrait: only the speaker is read) and builds a guardian or healer belief
   from that; nothing in his code disables or pre-empts her
   (`test_tina_still_steps_in_however_much_he_expects_it`).
 - **Crack Shot** (II and III): aimed at a visible piece he believes matters (gear-help weight 0.2+).
-  A normal strike: it can miss, Juke dodges it, cover rules apply. If it lands, every kit is asked
-  `prevent_gear_loss()` first (the hook for a save); otherwise the piece is unequipped for the rest of
-  the fight and put back when the fight ends, unless `crack_shot_permanent`.
+  James: "low damage but guaranteed to disable an accessory for the rest of the battle". It never
+  misses (power 30, PLACEHOLDER). Juke still takes it, because Darius's guarantee covers the next
+  attack whatever it is. When it lands the piece is out until the fight ends
+  (`Battle.disable_gear`), unless Tina's usual skills already deny it: James, "it's not a save. it's
+  her usual skillset pre-empting and denying crack shot". Reading used: her preventive care already
+  on the target (a status of hers tagged `prevent`: Scene Safe, I've Seen Worse) keeps the piece in
+  play, with no charges and no reaction (`TinaKit.denies_gear_disable`). He sees it denied, and by
+  whom, and that feeds his guardian belief about her.
 - **ChirpTec** (Alex) and **TXTR** (Sergio) exist as accessories with the `handheld_device` tag: worn,
   they're visibly operated when the wearer calls for help.
 - **Sergio and Alex:** Sergio's build isn't known to him; he reads it from what Sergio does. Playing
@@ -206,21 +211,22 @@ The test fails above 3 ms average or 50 ms worst.
 
 ## Blockers and unresolved balancing (for James)
 
-1. **Juke's action cost**: implemented as a free action (no turn). PLACEHOLDER until James decides.
-2. **Crack Shot**: in II and III, cooldown 3, power 0, not permanent. Phases, cost, cooldown, damage
-   and permanence are PLACEHOLDER. "Accessory restoration, permanent destruction rules, action cost
-   and cooldown remain governed by the combat design specification": COMBAT_DESIGN.md doesn't cover
-   Crack Shot yet, so nothing is final.
-3. **Tina's equipment save**: no such reaction exists. `CombatKit.prevent_gear_loss()` is the hook and is
-   tested with a stub kit; nothing in Tina's kit uses it.
-4. **Party reinforcements**: no party member can call for help yet (calls are enemy-side). The gateway
-   already reports calls, gear used and arrivals, so ChirpTec and TXTR inference works the moment a
-   party call exists. Until then Crack Shot never has a reason to fire in real play.
-5. **Sergio's summons**: he has none, so a Monk/Summoner hybrid can't be played. TXTR's summon-wait
+Decided by James 2026-12-20: Juke costs a turn and one Heat; Crack Shot is low damage, never misses
+and disables the piece for the rest of the fight; Tina's usual skills deny it, it isn't a save.
+
+1. **Crack Shot's numbers**: power 30, cooldown 3, II and III only. PLACEHOLDER.
+2. **Which of Tina's skills deny Crack Shot**: implemented as her preventive statuses (Scene Safe,
+   I've Seen Worse) already on the target. If James means something else (a reaction that spends
+   charges, or her orders), it's one function to change.
+3. **Juke against Crack Shot**: both are "guaranteed"; Juke wins (it's Darius's next-attack guarantee).
+4. **Sergio's summons**: he has none, so a Monk/Summoner hybrid can't be played. TXTR's summon-wait
    effect is dormant ("Sergio has no summons yet."). ChirpTec's +15% summon effectiveness is stored as
-   `call_power 15` and does nothing until summons exist.
-6. **Prior knowledge**: he knows nothing about the party before the fight. If the story gives him
+   `call_power 15` and isn't applied to Alex's calls yet.
+5. **Prior knowledge**: he knows nothing about the party before the fight. If the story gives him
    intel (his people watched them), that should be authored by James; there's no interface yet.
+
+Alex's contact calls are party calls: with a ChirpTec on, each call is seen as the piece being used,
+so Crack Shot can come up in real play. The test bot never calls, so the traces don't show it.
 
 ## Limitations
 

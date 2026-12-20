@@ -75,9 +75,9 @@ var can_escape: bool = false
 ## Fatal protection: [code]func(hit: BattleAction.Hit, damage: int) -> int[/code]
 ## returns the damage to apply (leave someone at 1 HP by returning less).
 var fatal_guards: Array[Callable] = []
-## Worn pieces destroyed this fight (Crack Shot): {"state", "slot", "item",
-## "permanent"}. Non-permanent ones go back on when the fight ends.
-var broken_gear: Array[Dictionary] = []
+## Worn pieces out of this fight (Crack Shot): {"state", "slot", "item"}.
+## They go back on when the fight ends.
+var disabled_gear: Array[Dictionary] = []
 ## Reactions after an incoming action resolves, once each per action:
 ## [code]func(battle: Battle, action: BattleAction) -> void[/code].
 var reactions: Array[Callable] = []
@@ -1518,20 +1518,20 @@ func get_seed() -> int:
 	return _rng.seed
 
 
-## Destroys the piece [param on] wears in [param slot] for the rest of the
-## fight (Crack Shot). Returns it, or null if the slot was empty.
-func break_gear(on: Combatant, slot: EquipmentData.Slot, permanent: bool = false) -> EquipmentData:
+## Takes the piece [param on] wears in [param slot] out of the fight (Crack
+## Shot). It goes back on when the fight ends. Returns it, or null if the
+## slot was empty.
+func disable_gear(on: Combatant, slot: EquipmentData.Slot) -> EquipmentData:
 	var item: EquipmentData = on.state.unequip(slot)
 	if item != null:
-		broken_gear.append({"state": on.state, "slot": slot, "item": item, "permanent": permanent})
+		disabled_gear.append({"state": on.state, "slot": slot, "item": item})
 	return item
 
 
 func _restore_gear() -> void:
-	for entry: Dictionary in broken_gear:
-		if not bool(entry["permanent"]):
-			(entry["state"] as CharacterState).equip(entry["item"] as EquipmentData, int(entry["slot"]))
-	broken_gear.clear()
+	for entry: Dictionary in disabled_gear:
+		(entry["state"] as CharacterState).equip(entry["item"] as EquipmentData, int(entry["slot"]))
+	disabled_gear.clear()
 
 
 func finish(action: BattleAction, recovery: float = TurnTimeline.STANDARD) -> BattleAction:

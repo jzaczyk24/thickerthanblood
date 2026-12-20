@@ -88,7 +88,10 @@ func infer(seen: VolkovObservation, memory: VolkovMemory, model: VolkovBeliefMod
 		O.GEAR_DESTROYED:
 			for b: VolkovBelief in model.all_of(seen.on, B.GEAR_HELP):
 				if b.detail == seen.gear:
-					b.unknowns = PackedStringArray(["whether it mattered: it's gone"])
+					b.unknowns = PackedStringArray(["whether it mattered: it's out of the fight"])
+		O.GEAR_DENIED:
+			_add(model, seen, seen.who, B.GUARDIAN, 0.9, "her care got there before my shot")
+			_add(model, seen, seen.who, B.PARTNER, 0.4, "looks after them", true, str(seen.on))
 		O.COORDINATED:
 			_add(model, seen, seen.who, B.PARTNER, 1.0, "worked a move together", true, str(seen.on))
 			_add(model, seen, seen.on, B.PARTNER, 0.6, "worked a move together", true, str(seen.who))

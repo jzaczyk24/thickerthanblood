@@ -134,12 +134,12 @@ func _initialize() -> void:
 	moves[&"volkov_last_resort"] = _move("volkov_last_resort", "Last Resort", ALL, HEAVY,
 			{"power_percent": 280, "counterable": false, "tags": [&"strike"] as Array[StringName]},
 			"A devastating party attack after a full, visible preparation window. Leaves him open afterwards.")
-	# Crack Shot (James, 2026-12-20): destroys one equipped accessory. Which
-	# movements have it, its power, cost and cooldown are PLACEHOLDER (not in
-	# COMBAT_DESIGN.md yet): II and III, a grazing hit, every fourth turn.
+	# Crack Shot (James, 2026-12-20): "low damage but guaranteed to disable an
+	# accessory for the rest of the battle". Never misses. PLACEHOLDER: II and
+	# III, power 30, every fourth turn.
 	moves[&"volkov_crack_shot"] = _move("volkov_crack_shot", "Crack Shot", ENEMY, STANDARD,
-			{"power_percent": 0, "cooldown_turns": 3, "tags": [&"strike"] as Array[StringName]},
-			"PLACEHOLDER: one shot at one worn piece he can see. It breaks for the rest of the fight.")
+			{"power_percent": 30, "never_misses": true, "cooldown_turns": 3, "tags": [&"strike"] as Array[StringName]},
+			"One sure shot at a worn accessory he can see: light damage, and the piece is out for the rest of the fight.")
 
 	# ---- the three movements ----
 	# Grades C 9, B 12, A 15-17, S 17, S+ 20-22 (party base ATK 8-12); III's
