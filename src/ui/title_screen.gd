@@ -12,6 +12,18 @@ const GANTRY_LAB: String = "res://src/debug/gantry_lab.tscn"
 const PAPER := Color("#ffebcc")
 const OXBLOOD := Color("#a51c30")
 const GOLD := Color("#ffb36b")
+## Release rows: baselines and sizes as before (New Game 256, Quit 282).
+const RELEASE_TOP: int = 256
+const RELEASE_STEP: int = 26
+const MAIN_SIZE: int = 14
+## Debug rows: everything moves up so all seven fit above the bottom edge.
+const DEBUG_TOP: int = 236
+const DEBUG_MAIN_STEP: int = 20
+const DEBUG_STEP: int = 16
+const DEV_SIZE: int = 9
+## Left edge of a row's hover and click area, and its width.
+const ROW_LEFT: int = 39
+const ROW_WIDTH: int = 190
 var _selected: int = 0
 var _options: PackedStringArray = OPTIONS
 var _guard := PressGuard.new()
@@ -49,24 +61,56 @@ func _draw() -> void:
 	# Cinzel ExtraBold at 2x keeps the lettering and rules aligned at 1280x720.
 	draw_texture_rect(TITLE, Rect2(34, 62, 260, 148), false)
 	for i: int in _options.size():
-		var y := 256 + mini(i, OPTIONS.size()) * 26 + maxi(0, i - OPTIONS.size()) * 18
+		var row: Dictionary = row_layout(i)
+		var y: int = row["baseline"]
 		var active := i == _selected
 		if active:
-			var p := Vector2(45 + roundf(sin(_time * 4)), y - 5)
+			var p := Vector2(45 + roundf(sin(_time * 4)), y - int(row["size"]) / 3)
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0,-5),
 					p + Vector2(7,0), p + Vector2(0,5)]), OXBLOOD)
-		draw_string(font, Vector2(62, y), _options[i], 0, -1, 14 if i < OPTIONS.size() else 9,
+		draw_string(font, Vector2(62, y), _options[i], 0, -1, row["size"],
 				PAPER if active else Color("#afaec3"))
+
+
+## Row [param index]'s layout, used for drawing, the cursor, hover and
+## clicks alike: {"baseline": int, "size": int (font), "rect": Rect2 (the
+## hover and click area, rows touching but never overlapping)}.
+func row_layout(index: int) -> Dictionary:
+	var debug: bool = _options.size() > OPTIONS.size()
+	var main_step: int = DEBUG_MAIN_STEP if debug else RELEASE_STEP
+	var top: int = DEBUG_TOP if debug else RELEASE_TOP
+	var main: int = mini(index, OPTIONS.size())
+	var baseline: int = top + main * main_step + maxi(0, index - OPTIONS.size()) * DEBUG_STEP
+	if index >= OPTIONS.size():
+		# The first dev row sits a dev step below Quit, not a main step.
+		baseline -= main_step - DEBUG_STEP
+	var size_: int = MAIN_SIZE if index < OPTIONS.size() else DEV_SIZE
+	var step: int = main_step if index < OPTIONS.size() else DEBUG_STEP
+	var height: float = float(step)
+	# Text sits mostly above its baseline: each area ends a little below its
+	# baseline and runs one step up, so neighbouring rows touch exactly.
+	var bottom: float = baseline + (DEBUG_STEP if debug else RELEASE_STEP) / 4
+	return {"baseline": baseline, "size": size_, "rect": Rect2(ROW_LEFT, bottom - height, ROW_WIDTH, height)}
+
+
+## The row under [param point], or -1.
+func row_at(point: Vector2) -> int:
+	for i: int in _options.size():
+		if (row_layout(i)["rect"] as Rect2).has_point(point):
+			return i
+	return -1
 
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouse:
-		for i: int in OPTIONS.size():
-			if Rect2(39, 238 + 26 * i, 112, 25).has_point(event.position):
-				if event is InputEventMouseMotion:
-					_select(i)
-				elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-					choose(i)
+		var i: int = row_at(event.position)
+		if i < 0:
+			return
+		if event is InputEventMouseMotion:
+			_select(i)
+		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_select(i)
+			choose(i)
 
 
 func _select(index: int) -> void:
