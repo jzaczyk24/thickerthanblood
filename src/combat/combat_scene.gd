@@ -24,8 +24,14 @@ enum Mode { WAITING, COMMAND, SKILL, TARGET, ITEM, ENDED, SIGNATURE, PICK, HOLST
 const MENU_MODES: Array[Mode] = [Mode.COMMAND, Mode.SKILL, Mode.TARGET, Mode.ITEM, Mode.SIGNATURE, Mode.PICK,
 		Mode.HOLSTER, Mode.TEAM]
 ## Made in Queens backdrops, in neighborhood order (temporary colours).
-const BACKDROP_COLORS: Array[Color] = [Color(0.18, 0.3, 0.2), Color(0.32, 0.18, 0.14), Color(0.3, 0.26, 0.1),
-		Color(0.32, 0.12, 0.28), Color(0.12, 0.22, 0.34), Color(0.26, 0.26, 0.3)]
+const DISTRICTS: Dictionary[String, Texture2D] = {
+	"Whitestone": preload("res://assets/combat/backgrounds/whitestone_150th.png"),
+	"Flushing": preload("res://assets/combat/backgrounds/flushing_main.png"),
+	"Jamaica": preload("res://assets/combat/backgrounds/jamaica_market.png"),
+	"Jackson Heights": preload("res://assets/combat/backgrounds/jackson_heights_roosevelt.png"),
+	"Astoria": preload("res://assets/combat/backgrounds/astoria_cafe.png"),
+	"LIC": preload("res://assets/combat/backgrounds/lic_gantry.png"),
+}
 const DRAIN_SHADER: String = """shader_type canvas_item;
 uniform sampler2D screen : hint_screen_texture, filter_nearest;
 void fragment() {
@@ -114,7 +120,7 @@ var _sprites: Dictionary[Combatant, Node2D] = {}
 var _enemy_bars: Dictionary[Combatant, ProgressBar] = {}
 var _party_rows: Dictionary[Combatant, Dictionary] = {}
 var _queue_panels: Array[PanelContainer] = []
-var _background: ColorRect
+var _background: TextureRect
 var _cut_in: PanelContainer
 var _cut_in_face: TextureRect
 var _cut_in_name: Label
@@ -899,7 +905,7 @@ func _on_action(action: BattleAction) -> void:
 	_just_acted = true
 
 
-## Held battle poses where the art has them (Dee's and Tina's sheets):
+## Held battle poses from the party sheets:
 ## the actor strikes, guards, gives first aid or steps in; whoever is hit
 ## flinches; the fallen stay down. Others keep their idle frame.
 func _pose_action(action: BattleAction) -> void:
@@ -910,7 +916,13 @@ func _pose_action(action: BattleAction) -> void:
 		BattleAction.Kind.GUARD:
 			_pose(actor, &"guard", 0.0)
 		BattleAction.Kind.ATTACK, BattleAction.Kind.SPECIAL, BattleAction.Kind.CALL, BattleAction.Kind.ULTIMATE:
-			if action.kind == BattleAction.Kind.ULTIMATE and action.cut_ins.size() > 1 and action.callouts.size() > 0:
+			if action.kind == BattleAction.Kind.ULTIMATE and actor.kit is SergioKit:
+				_pose(actor, &"watch")
+			elif actor.kit is AlexKit and action.kind in [BattleAction.Kind.CALL, BattleAction.Kind.ULTIMATE]:
+				_pose(actor, &"call")
+			elif actor.kit is AlexKit and action.kind == BattleAction.Kind.SPECIAL:
+				_pose(actor, &"command")
+			elif action.kind == BattleAction.Kind.ULTIMATE and action.cut_ins.size() > 1 and action.callouts.size() > 0:
 				_pose(actor, &"hold_this")
 			elif offensive:
 				var kick: bool = action.ability != null and action.ability.tags.has(&"kick")
@@ -923,7 +935,9 @@ func _pose_action(action: BattleAction) -> void:
 				return c.get("title", "") != "" and c["speaker"] == kit_owner.get_display_name()):
 			_pose(kit_owner, &"intervene")
 	for hit: BattleAction.Hit in action.hits:
-		if hit.damage > 0 and hit.target != actor:
+		if hit.intercepted_for != null and hit.target.kit is SergioKit:
+			_pose(hit.target, &"intercept", 0.45)
+		elif hit.damage > 0 and hit.target != actor:
 			_pose(hit.target, &"hit", 0.45)
 
 
@@ -988,13 +1002,13 @@ func _present(action: BattleAction) -> void:
 	if not last_line.is_empty():
 		tween.tween_callback(_show_cut_in.bind(last_line))
 		tween.tween_interval(each)
-	var base: Color = _background.color
+	var base: Texture2D = _background.texture
 	for i: int in action.backdrops.size():
 		tween.tween_callback(_show_backdrop.bind(action.backdrops[i], i))
 		tween.tween_interval(each)
 	tween.tween_callback(_hide_cut_in)
 	if not action.backdrops.is_empty():
-		tween.tween_property(_background, ^"color", base, 0.3)
+		tween.tween_callback(func() -> void: _background.texture = base)
 	if action.effects.has(&"flash"):
 		tween.tween_callback(func() -> void: _flash_rect.modulate.a = 0.7)
 		tween.tween_property(_flash_rect, ^"modulate:a", 0.0, 0.35)
@@ -1032,9 +1046,9 @@ func _hide_cut_in() -> void:
 	_backdrop_label.visible = false
 
 
-func _show_backdrop(place: String, index: int) -> void:
+func _show_backdrop(place: String, _index: int) -> void:
 	_cut_in.visible = false
-	_background.color = BACKDROP_COLORS[index % BACKDROP_COLORS.size()]
+	_background.texture = DISTRICTS.get(place, _background.texture)
 	_backdrop_label.text = place.to_upper()
 	_backdrop_label.visible = true
 
@@ -1324,16 +1338,24 @@ func _popup(target: Combatant, text: String, color: Color) -> void:
 # ---- layout (placeholder) -------------------------------------------------
 
 func _build() -> void:
-	var background := ColorRect.new()
-	background.color = Color(0.12, 0.13, 0.17)
-	background.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(background)
-	_background = background
-	var ground := ColorRect.new()
-	ground.color = Color(0.25, 0.25, 0.28)
-	ground.position = Vector2(0, 120)
-	ground.size = Vector2(640, 140)
-	add_child(ground)
+	_background = TextureRect.new()
+	_background.texture = DISTRICTS["Whitestone"]
+	if GameState.encounter != null and GameState.encounter.backdrop != null:
+		_background.texture = GameState.encounter.backdrop
+	_background.size = Vector2(640, 260)
+	_background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_background)
+	var shade := ColorRect.new()
+	shade.size = Vector2(640, 260)
+	shade.color = Color(0.035, 0.035, 0.08, 0.23)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(shade)
+	var ribbon := ColorRect.new()
+	ribbon.size = Vector2(640, 82)
+	ribbon.color = Color(0.025, 0.025, 0.06, 0.56)
+	ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ribbon)
 
 	var count: int = battle.enemies.size()
 	var rows: int = ceili(count / 2.0)
