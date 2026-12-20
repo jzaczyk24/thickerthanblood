@@ -158,7 +158,7 @@ not as a difficulty reading.
 - Sergio's after-fight moment (`gantry_after.txt`).
 - Ability and status names that the docs describe but don't name exactly are in data, marked in
   their descriptions.
-- Volkov has no battle sprite: the combat scene uses the generic enemy placeholder.
+- ~~Volkov has no battle sprite~~ (2026-12-20: James's three phase sheets, baked to 48x64).
 
 ## Questions for James
 
@@ -172,7 +172,30 @@ Still open:
    have them, so the game loops rendered bars (I 5-12, III 17-24). Want dedicated hold stems?
 3. Who speaks at the end, and what?
 
+## Battlefield art (polish pass, 2026-12-20)
+
+- **Backdrop:** James's `assets/combat/backgrounds/lic_gantry_final.png` (art/queens-battlefields,
+  "a separate night stage under the gantries"): night, gantries framing the top, the East River and
+  Midtown behind the fighters. Checked by eye: no Twin Towers or One World Trade Center (from
+  Gantry Plaza the view is Midtown, Empire State, Chrysler, the UN). Individual buildings weren't
+  dated. The combat scene's usual shade keeps the HUD readable over it. Set by
+  `EncounterData.backdrop` and passed by GantryFinale as `CombatScene.backdrop`.
+- **Volkov:** `tools/bake_volkov_battle.gd` box-averages James's three 1536x1024 sheets
+  (art/enemy-palettes, `assets/combat/enemies/source/`, .gdignored) to 192x128 sheets of 48x64 cells
+  in `assets/combat/enemies/volkov/`, one SpriteFrames per movement on `volkov_i/ii/iii.tres`. The
+  scene swaps the sheet on `BossKit.phase_changed`: composed (I), roughed up (II), torn shirt and
+  sweat (III). Poses: idle, guard, strike, hit, then I tie / beckon / sleeves / blood, II crouch /
+  lunge / winded / point, III shout / lunge / winded / down. Only idle, guard, strike, hit, winded
+  and down are triggered by the combat scene; the rest are baked and named for staging later.
+- **Sergio settles** (`CombatScene.set_calm`): I holds his guard at rest with quick breaths, II his
+  ordinary stance, III slow breaths. This rides on the portrait progression that was already there
+  (rage, grief, breath, smile, focus, resolve). My reading of "progressively calmer" with the poses
+  that exist; a dedicated calm stance would say it better.
+
 ## Missing art
 
-- Volkov battle sprite (idle, windup, hit, KO): sleeves rolled, tie on, jacket folded on a bench.
-- Gantry Plaza battle background (the combat scene uses the default backdrop).
+- A calm, settled Sergio battle stance for Movement III (the sheet has idle, guard, strike, hit,
+  watch, intercept, winded, down).
+- Volkov windup and knockout poses as such: III's kneeling "down" stands in for the knockout;
+  there is no windup cell, so telegraphs show his idle.
+- The bottom-row moments (tie, beckon, sleeves, blood, point, shout) aren't staged to beats yet.

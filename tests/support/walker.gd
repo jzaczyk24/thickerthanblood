@@ -86,12 +86,16 @@ func face(player: Player, direction: Vector2) -> void:
 	if direction == Vector2.ZERO:
 		return
 	var actions: Array[StringName] = _actions_for(direction)
+	# One frame at normal speed: a sped-up test would turn a tap into a step.
+	var scale: float = Engine.time_scale
+	Engine.time_scale = 1.0
 	for action: StringName in actions:
 		Input.action_press(action)
 	await tree.physics_frame
 	for action: StringName in actions:
 		Input.action_release(action)
 	await tree.physics_frame
+	Engine.time_scale = scale
 	await tree.physics_frame
 
 

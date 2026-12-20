@@ -64,6 +64,9 @@ func _pro_flags() -> PackedStringArray:
 
 
 func test_whole_prologue_walked_on_foot() -> void:
+	# Real time: at 4x a held step covers 4x the ground per physics frame,
+	# so the precise approaches (the wire, the tape deck) overshoot.
+	Engine.time_scale = 1.0
 	await _new_game()
 	var walk: RefCounted = Walkthrough.new(tree)
 	walk.set(&"walking", true)
