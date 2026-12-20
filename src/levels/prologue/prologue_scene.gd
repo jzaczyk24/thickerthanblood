@@ -202,7 +202,10 @@ func carry(text: String) -> void:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size = Vector2(96, 12)
 	label.position = Vector2(-48, -18)
-	label.visible = art_path.is_empty()
+	# The name is for reviewers (F3), not floated over Sergio in play.
+	label.visible = false
+	if art_path.is_empty():
+		label.add_to_group(&"debug_only")
 	marker.add_child(label)
 	player.add_child(marker)
 

@@ -51,6 +51,21 @@ func _ready() -> void:
 	_interactable.interacted.connect(_on_interacted)
 
 
+## The [InteractPrompt] says "Talk" for people.
+func get_prompt_verb() -> String:
+	return "Talk"
+
+
+## Just above the head, so the prompt never covers the face.
+func get_prompt_anchor() -> Vector2:
+	var height: float = 48.0
+	if _sprite.sprite_frames != null and _sprite.sprite_frames.has_animation(_sprite.animation):
+		var frame: Texture2D = _sprite.sprite_frames.get_frame_texture(_sprite.animation, 0)
+		if frame != null:
+			height = frame.get_height()
+	return _sprite.global_position + Vector2(0.0, _sprite.offset.y - height / 2.0)
+
+
 func face(direction: int) -> void:
 	facing = direction
 	_sprite.show_state(direction, false)

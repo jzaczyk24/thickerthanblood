@@ -117,3 +117,19 @@ func test_map_labels_are_debug_only_and_follow_overlay() -> void:
 	assert_eq(labels.visible, shown, "labels start in step with overlay")
 	overlay.toggle()
 	assert_eq(labels.visible, not shown, "labels follow the toggle")
+
+
+## Polish pass (2026-12-20): every level used to open with the F3 readout
+## and its reference labels (today's shop names, debug captions) on screen.
+## They start hidden now; F3 still brings them up.
+func test_debug_overlay_and_labels_start_hidden() -> void:
+	await physics_frames(2)
+	var overlay: DebugOverlay = level.get_node("DebugOverlay")
+	assert_true(not overlay.visible, "the F3 readout starts off")
+	for node: Node in tree.get_nodes_in_group(&"debug_only"):
+		if node is CanvasItem and level.is_ancestor_of(node):
+			assert_true(not (node as CanvasItem).visible, "%s hidden" % node.name)
+	var scene: PackedScene = load("res://src/debug/debug_overlay.tscn")
+	var fresh: DebugOverlay = scene.instantiate()
+	assert_true(not fresh.visible, "every level's overlay inherits hidden")
+	fresh.free()

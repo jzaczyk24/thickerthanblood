@@ -57,6 +57,14 @@ func test_kitchen_has_the_plate_and_the_gym_shirt() -> void:
 	assert_true("MORALES" in (level.get_node(^"%GymShirt") as StoryProp).label_text)
 	assert_true(PrologueMemory.recall(PrologueMemory.GLORIA_PLATE, false))
 	assert_eq(PrologueMemory.recall(PrologueMemory.GYM_SHIRT), "morales_kitchen")
+	# Polish pass: the kitchen is discovered, not captioned.
+	assert_true(level.interact_prompt != null, "the level made its interact prompt")
+	for prop_name: String in ["Coffee", "GloriaPlate", "GymShirt"]:
+		var label: Label = level.get_node(NodePath("%" + prop_name)).get_node(^"DebugLabel")
+		assert_true(not (label.is_visible_in_tree()), "%s has no floating label" % prop_name)
+	for node: Node in level.find_children("*", "Label", true, false):
+		if (node as Label).is_visible_in_tree() and node.get_parent() is StoryProp:
+			fail("visible prop label: %s" % (node as Label).text)
 
 
 func test_boxing_lesson_sails_past_then_lands() -> void:

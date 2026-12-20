@@ -18,9 +18,16 @@ extends Node2D
 @onready var dialogue_box: DialogueBox = get_node_or_null(^"%DialogueBox")
 @onready var shop_menu: ShopMenu = get_node_or_null(^"%ShopMenu")
 @onready var item_menu: ItemMenu = get_node_or_null(^"%ItemMenu")
+## The contextual interact prompt. Made here, not saved in level scenes, so
+## every level (built by tools or by hand) gets the same one.
+var interact_prompt: InteractPrompt
 
 
 func _ready() -> void:
+	interact_prompt = InteractPrompt.new()
+	interact_prompt.name = "InteractPrompt"
+	interact_prompt.player = player
+	add_child(interact_prompt)
 	if GameState.level_path == scene_file_path and GameState.has_return_point:
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false

@@ -217,7 +217,7 @@ street and most props. Still missing, all outside that pack by its README:
 | Ettore behind the wheel | seen through Sergio's window; a label now |
 | Sound effects | horn, door/phone click, receiver bump, dial tone, keys, cart rattle on stairs, zip, phone ring; synthesized placeholders now |
 | Backgrounds at native 640x360 | optional: the 1182x665 halves are scaled down |
-| Coffee pot, Gloria Pizza plate, JHS 194 gym shirt | labelled blocks on the Morales counter and chair |
+| Coffee pot, Gloria Pizza plate, JHS 194 gym shirt | unlabelled coloured blocks on the stove, counter and chair since the 2026-12-20 polish pass (captions now only with F3); not interactive |
 | Boxing lesson | Dad's palms-up pose uses `reach_high`; Sergio's taps are a nudge; a jab pose would help |
 | Street hockey | kids (stick holder, goalie), sticks, ball, goal, a passing car (the sedan tinted now), paired lift/drag of the goal |
 | Morales kitchen, 2002 | the memory reuses the 1990 painting, so Mom's shoes are still on the table; needs an emptier 2002 variant from the same camera |

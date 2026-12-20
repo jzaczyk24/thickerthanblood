@@ -10,6 +10,12 @@ extends RefCounted
 ## 0/1 picks from the crate), shoes (bool), baker (bool), lesson (bool: the
 ## boxing lesson by the stove; dad_again needs it), hockey_goal (bool: score
 ## to end the shift, else wait for the car).
+##
+## With [member walking] on, nothing is placed: every approach is walked with
+## held move actions along a planned route (tests/support/walker.gd), the way
+## a player gets there. A route that can't reach its target is a failure
+## listed in [member walk_misses]; the walk then places the player so the
+## rest of the route still gets checked.
 
 const P := preload("res://src/levels/prologue/prologue_scene.gd")
 
@@ -19,10 +25,51 @@ var on_beat: Callable = func(_name: String) -> void: pass
 ## Every line shown, as "Speaker: text", in order.
 var transcript: PackedStringArray = []
 var failures: PackedStringArray = []
+## Walk every approach with real input instead of placing the player.
+var walking: bool = false
+## Approaches the walk couldn't make on foot (each also a failure).
+var walk_misses: PackedStringArray = []
+## Carry on past a failure (the QA playthrough wants every problem listed).
+var keep_going: bool = false
+var _walker: RefCounted
 
 
 func _init(scene_tree: SceneTree) -> void:
 	tree = scene_tree
+	_walker = (load("res://tests/support/walker.gd") as GDScript).new(scene_tree)
+
+
+## Pixels walked with real input so far (walking mode).
+func distance_walked() -> float:
+	return _walker.get(&"distance_walked")
+
+
+## Gets the player to [param at], on foot when [member walking], and turns
+## them to [param facing]. Returns false if the walk couldn't get there (the
+## player is then placed, and the miss recorded).
+func go_to(at: Vector2, facing: Vector2 = Vector2.ZERO) -> bool:
+	var p: Player = player()
+	if not walking:
+		p.global_position = at
+		if facing != Vector2.ZERO:
+			p.facing = facing
+		p.reset_physics_interpolation()
+		await frames(3)
+		return true
+	var where: String = tree.current_scene.scene_file_path.get_file() if tree.current_scene else "?"
+	var why: String = await _walker.call(&"walk_to", p, at)
+	var ok: bool = why.is_empty()
+	if not ok:
+		walk_misses.append("%s: %s" % [where, why])
+		fail("couldn't walk there: %s: %s" % [where, why])
+		if level() != null and level().player.is_inside_tree():
+			p = player()
+			p.global_position = at
+			p.reset_physics_interpolation()
+			await frames(3)
+	if facing != Vector2.ZERO and level() != null:
+		await _walker.call(&"face", player(), facing)
+	return ok
 
 
 func fail(message: String) -> void:
@@ -154,12 +201,8 @@ func talk(choices: Array = []) -> void:
 ## Faces whatever is at [param target] from [param side] of it and presses
 ## interact. [param half] is half the target's interact area.
 func use(target: Vector2, half: Vector2, side: Vector2 = Vector2.DOWN) -> void:
-	var p: Player = player()
 	var reach: float = absf(side.x) * half.x + absf(side.y) * half.y
-	p.global_position = target + side * (reach + 10.0) + Vector2(0, 8)
-	p.facing = -side
-	p.reset_physics_interpolation()
-	await frames(3)
+	await go_to(target + side * (reach + 10.0) + Vector2(0, 8), -side)
 	await press(&"interact")
 
 
@@ -167,12 +210,9 @@ func use(target: Vector2, half: Vector2, side: Vector2 = Vector2.DOWN) -> void:
 ## movement, until something stops him or his chest is inside its interact
 ## area (point-blank range, QA 2026-12-20), then presses interact.
 func walk_into(target: Vector2, half: Vector2, side: Vector2 = Vector2.DOWN) -> void:
-	var p: Player = player()
 	var reach: float = absf(side.x) * half.x + absf(side.y) * half.y
-	p.global_position = target + side * (reach + 10.0) + Vector2(0, 8)
-	p.facing = -side
-	p.reset_physics_interpolation()
-	await frames(3)
+	await go_to(target + side * (reach + 10.0) + Vector2(0, 8), -side)
+	var p: Player = player()
 	var action: StringName = {Vector2.DOWN: &"move_up", Vector2.UP: &"move_down", Vector2.LEFT: &"move_right",
 			Vector2.RIGHT: &"move_left"}[side]
 	var last: Dictionary = {"at": p.global_position, "still": 0}
@@ -201,11 +241,8 @@ func use_cart(cart: HandTruck) -> void:
 
 ## Puts the player at [param at] (the cart comes along if pushed).
 func place(at: Vector2, facing: Vector2 = Vector2.ZERO) -> void:
-	player().global_position = at
-	if facing != Vector2.ZERO:
-		player().facing = facing
-	player().reset_physics_interpolation()
-	await frames(4)
+	await go_to(at, facing)
+	await frames(1)
 
 
 ## Holds [param action] until [param done] is true or [param max_frames] pass.
@@ -236,7 +273,7 @@ func run(options: Dictionary = {}) -> void:
 	]
 	for step: Callable in steps:
 		await step.call()
-		if not failures.is_empty():
+		if not failures.is_empty() and not keep_going:
 			return
 
 
@@ -358,7 +395,7 @@ func street(options: Dictionary) -> void:
 	if MusicManager.get_current_key() != &"150th_street":
 		fail("150th Street isn't playing when Alex falls in (%s)" % MusicManager.get_current_key())
 	await street_hockey(options)
-	if not failures.is_empty():
+	if not failures.is_empty() and not keep_going:
 		return
 	await use_npc(node("Lou"), Vector2.DOWN)
 	await settle()

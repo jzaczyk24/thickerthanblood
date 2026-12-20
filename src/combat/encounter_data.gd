@@ -25,6 +25,8 @@ extends Resource
 ## for every armed enemy here (a tense standoff +, a schoolyard scrap -).
 @export_range(-100, 100) var escalation: int = 0
 
+@export var backdrop: Texture2D
+
 @export_group("Music")
 ## What plays during the fight: a key from assets/music/v3/cues.json. Empty for
 ## the regular battle cue (MusicConfig.battle_cue); bosses name theirs,

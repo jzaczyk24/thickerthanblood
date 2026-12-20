@@ -71,6 +71,17 @@ func unlock_controls(holder: StringName) -> void:
 ## Interacts with the [Interactable] directly in front of the player, if any.
 ## Returns true if something was interacted with.
 func try_interact() -> bool:
+	var target: Interactable = find_interact_target()
+	if target == null or not target.interact(self):
+		return false
+	interacted.emit(target)
+	return true
+
+
+## The [Interactable] that [method try_interact] would use right now, enabled
+## or not, without using it. The [InteractPrompt] reads this every frame so
+## the prompt and the button always agree.
+func find_interact_target() -> Interactable:
 	_probe.target_position = facing * INTERACT_REACH
 	_probe.force_raycast_update()
 	var target: Interactable = _probe.get_collider() as Interactable
@@ -83,10 +94,7 @@ func try_interact() -> bool:
 		_probe.remove_exception(target)
 		if ahead != null:
 			target = ahead
-	if target == null or not target.interact(self):
-		return false
-	interacted.emit(target)
-	return true
+	return target
 
 
 ## Raw analog/digital movement input in the range [-1, 1] on each axis.

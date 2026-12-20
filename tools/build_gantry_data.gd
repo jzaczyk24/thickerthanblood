@@ -21,6 +21,10 @@ const ENCOUNTERS: String = "res://data/encounters/gantry/"
 const PRESETS: String = "res://data/gantry/presets/"
 const ALIASES: String = "res://assets/portraits/gantry/aliases/"
 const PORTRAITS: String = "res://assets/portraits/gantry/128/"
+## Baked by tools/bake_volkov_battle.gd from James's three phase sheets.
+const BATTLE_FRAMES: String = "res://assets/combat/enemies/volkov/"
+## James's night stage under the gantries (art/queens-battlefields).
+const BACKDROP: String = "res://assets/combat/backgrounds/lic_gantry_final.png"
 const LOADOUTS: String = "res://data/loadouts/"
 const ITEMS: String = "res://data/items/"
 
@@ -224,6 +228,7 @@ func _initialize() -> void:
 	encounter.music_cue = i.music_cue
 	encounter.restore_music_after = false
 	encounter.terms_possible = false
+	encounter.backdrop = load(BACKDROP)
 	_save(encounter, ENCOUNTERS + "volkov.tres")
 
 	_aliases()
@@ -281,6 +286,9 @@ func _phase_character(id_: String, stats: StatBlock, moves: Array[AbilityData], 
 	data.base_fear = fear
 	data.morale = 90
 	data.portrait = load(PORTRAITS + "volkov_battle_00_composed.png")
+	# He wears each movement's wear: composed, roughed up, coming apart.
+	data.battle_frames = load(BATTLE_FRAMES + id_ + "_battle.tres")
+	data.battle_sprite_height = 64
 	_save(data, BOSS + id_ + ".tres")
 	return data
 

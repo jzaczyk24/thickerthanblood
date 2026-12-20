@@ -98,6 +98,7 @@ func start_fight() -> void:
 		rng.randomize()
 	combat = COMBAT.instantiate() as CombatScene
 	combat.turn_delay = turn_delay
+	combat.backdrop = (load(GantrySetup.ENCOUNTER) as EncounterData).backdrop
 	combat.setup([party["volkov"]] as Array[CharacterData], members[0], party["bag"] as Inventory, rng)
 	var allies: Array[CharacterState] = []
 	allies.assign(members.slice(1))
