@@ -53,10 +53,13 @@ const BACK_UP: StringName = &"back_up"
 ## Two of them acted together ([member on] is the partner).
 const COORDINATED: StringName = &"coordinated"
 
+## Someone cut in and pushed back a move he was holding (ADR 0025).
+const CUT_IN: StringName = &"cut_in"
+
 ## The whole vocabulary: the gateway emits nothing else.
 const KINDS: Array[StringName] = [ACTED, CONNECTED, MISSED, EVADED, BLOCKED, RESISTED, COVERED, INTERVENED,
 		REINFORCE_REQUESTED, REINFORCE_ARRIVED, GEAR_USED, GEAR_DESTROYED, GEAR_DENIED, INJURY, IMPAIRED,
-		IMPAIRMENT_REMOVED, RECOVERED, DOWN, BACK_UP, COORDINATED]
+		IMPAIRMENT_REMOVED, RECOVERED, DOWN, BACK_UP, COORDINATED, CUT_IN]
 
 # What a turn looked like ([member about] for ACTED).
 const STRIKE: StringName = &"strike"

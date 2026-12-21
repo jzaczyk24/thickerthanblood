@@ -1736,10 +1736,12 @@ func is_charging(fighter: Combatant) -> bool:
 	return _queued.has(fighter) or (not fighter.is_party() and not fighter.commitment.is_empty())
 
 
-## True while [param fighter] can be punished: staggered, recovering from a
-## heavy commitment, or locked into a charge or a telegraph (Easy Money).
+## True while [param fighter] can be punished (Easy Money): staggered, left
+## open (a broken guard, a blow that failed), or still recovering from a
+## heavy commitment. Not while it merely holds a telegraph: that is the
+## moment to answer it (or Cut the Line), and the opening comes after.
 func is_vulnerable(fighter: Combatant) -> bool:
-	return not fighter.is_out() and (fighter.staggered or timeline.is_recovering(fighter) or is_charging(fighter))
+	return not fighter.is_out() and (fighter.staggered or fighter.exposed or timeline.is_recovering(fighter))
 
 
 ## The charged action [param fighter] is preparing, or null.

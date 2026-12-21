@@ -57,8 +57,8 @@ extends KitData
 ## ...up to this much faster at or below [member fumes_floor_percent] HP.
 @export var fumes_max_percent: int = 20
 @export_range(0, 99) var fumes_floor_percent: int = 20
-## Easy Money: extra damage on an enemy that is staggered, recovering from a
-## heavy commitment, or locked into a charge or a telegraph.
+## Easy Money: extra damage on an enemy that is staggered, left open or
+## recovering from a heavy commitment ([method Battle.is_vulnerable]).
 @export var easy_money_percent: int = 25
 
 @export_group("Skills")

@@ -278,7 +278,7 @@ func test_recovery_work_leaves_the_user_vulnerable_before_the_gauge_fills() -> v
 	heavy.recovery_work = 28
 	fight.use_skill(heavy, fight.enemies[0])
 	assert_true(fight.timeline.is_recovering(darius))
-	assert_true(fight.is_vulnerable(darius))
+	assert_true(fight.is_vulnerable(darius), "recovering is an opening")
 	assert_eq(fight.get_gauge(darius), 0.0)
 	fight.advance(1.0)
 	assert_true(fight.timeline.is_recovering(darius), "still recovering after 14 of 28 work")

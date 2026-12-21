@@ -73,6 +73,9 @@ var last_resort_used: bool = false
 var keeper_marked: int = -1
 ## Someone he marked in III got back up: reconsider them next.
 var back_up: int = -1
+## Target value per unit of belief that someone cuts into his windups (II, III).
+const CUT_IN_PRESSURE: float = 3.0
+
 var phase: int = 0
 ## The last decision's full scoring, for the developer view.
 var last_candidates: Array[Dictionary] = []
@@ -387,6 +390,10 @@ func _target_value(s: VolkovScene.Sighting, model: VolkovBeliefModel) -> float:
 		value += 4.0
 	if s.exposed:
 		value += 3.0
+	# From Movement II he goes after whoever keeps cutting into his windups
+	# (ADR 0025): repeated interruption becomes a pattern he answers.
+	if phase >= 1:
+		value += CUT_IN_PRESSURE * model.weight(h, B.CUTS_IN)
 	return value
 
 

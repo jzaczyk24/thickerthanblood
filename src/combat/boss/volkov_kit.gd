@@ -200,8 +200,10 @@ func _execute(intent: Dictionary) -> BattleAction:
 				return null
 			mind.memory.covers = 0
 			return telegraph(skill, pair[0], notes, pair, vk().mark_window, work if work > 0.0 else TurnTimeline.QUICK)
-	if skill.id == &"volkov_follow_through":
-		# The bonus strike only works on a debuffed target.
+	if skill.id == &"volkov_follow_through" and target != null \
+			and target.statuses.any(func(e: StatusEffect) -> bool: return e.data.harmful):
+		# The bonus strike only works on a debuffed target: checked when it
+		# lands, since on the ATB clock a held move can outlast the debuff.
 		owner.bonus_pending = true
 	return _act(skill.id, target if target != null else (owner if skill.target == AbilityData.Target.SELF else null), notes)
 

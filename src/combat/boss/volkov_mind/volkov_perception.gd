@@ -259,6 +259,9 @@ func _hit(action: BattleAction, hit: BattleAction.Hit, turn_seq: int, out: Array
 	var on: Combatant = hit.target
 	var by: Combatant = hit.source(action)
 	if on == _owner and by != null and by.is_party():
+		if hit.interrupted:
+			# Visible: his held move was pushed back (ADR 0025).
+			_make(VolkovObservation.CUT_IN, handle_of(by), VolkovObservation.SELF, out)
 		var seen: VolkovObservation
 		if hit.missed:
 			seen = _make(VolkovObservation.MISSED, handle_of(by), VolkovObservation.SELF, out)

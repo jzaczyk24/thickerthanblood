@@ -114,8 +114,11 @@ func test_easy_money_pays_on_a_vulnerable_enemy_only() -> void:
 	assert_eq(kit.strike_percent(foe, null, {}), kit.kit().easy_money_percent, "staggered")
 	foe.staggered = false
 	foe.commitment = {"ability": _skill("darius", "deadstock"), "target": darius, "at": 0}
-	assert_eq(kit.strike_percent(foe, null, {}), kit.kit().easy_money_percent, "locked into a telegraph")
+	assert_eq(kit.strike_percent(foe, null, {}), 0, "holding a telegraph is a moment to answer, not to cash in")
 	foe.commitment = {}
+	foe.exposed = true
+	assert_eq(kit.strike_percent(foe, null, {}), kit.kit().easy_money_percent, "left open")
+	foe.exposed = false
 	battle.timeline.finish_turn(foe, 100.0, 30.0)
 	assert_eq(kit.strike_percent(foe, null, {}), kit.kit().easy_money_percent, "recovering from a commitment")
 
