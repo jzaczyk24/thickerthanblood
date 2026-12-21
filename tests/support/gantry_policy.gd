@@ -11,7 +11,7 @@ extends RefCounted
 ## Every command carries a reason. "answer:<what>" marks a deliberate
 ## response to something Volkov showed; anything else is ordinary play. The
 ## harness uses that to tell deliberate counters from incidental ones (an
-## Ankle Breaker picked because it was the strongest hit Dee could afford
+## Ankle Breaker picked because it was the strongest hit Darius could afford
 ## still slows him, but nobody meant it).
 
 enum Style {
@@ -234,10 +234,10 @@ func _answer_marks(battle: Battle, me: Combatant, boss: Combatant) -> BattleActi
 				return _do(battle.use_skill(cover, target), "i_got_you", "answer:cover")
 	var all_covered: bool = aimed.all(func(c: Combatant) -> bool: return covered(battle, c))
 	if aimed.has(me) and not covered(battle, me) and move.power_percent >= 200 and not me.guarding:
-		if style >= Style.COORDINATED and me.state.data.id == &"dee" and not me.has_status(&"you_missed"):
-			var dodge: AbilityData = skill(me, &"dee_you_missed")
+		if style >= Style.COORDINATED and me.state.data.id == &"darius" and not me.has_status(&"you_missed"):
+			var dodge: AbilityData = skill(me, &"darius_you_missed")
 			if dodge != null and battle.why_not(dodge) == "":
-				return _do(battle.use_skill(dodge, me), "dee_you_missed", "answer:dodge")
+				return _do(battle.use_skill(dodge, me), "darius_you_missed", "answer:dodge")
 		return _do(battle.guard(), "guard", "answer:guard_mark")
 	if style < Style.COORDINATED or all_covered or move.power_percent < 200:
 		return null
@@ -289,11 +289,11 @@ func _counter_plan(battle: Battle, me: Combatant, boss: Combatant) -> BattleActi
 				for i: int in buffs.size():
 					if buffs[i].data.id == wanted:
 						return _do(battle.use_skill(steal, boss, i), "hostile_takeover", "answer:steal")
-	if id_ == &"dee" and not boss.has_status(&"slowed"):
+	if id_ == &"darius" and not boss.has_status(&"slowed"):
 		var kit: BossKit = boss.kit as BossKit
-		var slow: AbilityData = skill(me, &"dee_ankle_breaker")
+		var slow: AbilityData = skill(me, &"darius_ankle_breaker")
 		if kit != null and kit.phase < 2 and slow != null and battle.why_not(slow) == "":
-			return _do(battle.use_skill(slow, boss), "dee_ankle_breaker", "answer:slow")
+			return _do(battle.use_skill(slow, boss), "darius_ankle_breaker", "answer:slow")
 	if id_ == &"tina":
 		var worst: Combatant = null
 		for c: Combatant in battle.get_living_party():
@@ -315,7 +315,7 @@ func _counter_plan(battle: Battle, me: Combatant, boss: Combatant) -> BattleActi
 ## Calculated Risk is up: hit him with something it can't counter (an area
 ## swing), or do something useful that isn't a swing.
 func _around_the_stance(battle: Battle, me: Combatant, boss: Combatant) -> BattleAction:
-	for id_: StringName in [&"sergio_enough", &"dee_windmill", &"alex_consider_this_a_warning"]:
+	for id_: StringName in [&"sergio_enough", &"darius_windmill", &"alex_consider_this_a_warning"]:
 		var wide: AbilityData = skill(me, id_)
 		if wide != null and battle.why_not(wide) == "":
 			return _do(battle.use_skill(wide, boss), String(id_), "answer:stance")

@@ -71,10 +71,10 @@ func test_hud_shows_his_state_and_the_window_without_advice() -> void:
 	var hud: BossHud = finale.combat.boss_hud
 	var battle: Battle = finale.combat.battle
 	var boss: Combatant = battle.enemies[0]
-	var dee: Combatant = battle.party[2]
-	boss.add_status(load(ST + "kits/slowed.tres"), dee)
-	boss.commitment = {"ability": (boss.kit as VolkovKit).move(&"volkov_neutralize"), "target": dee,
-			"at": battle.firearms.party_decisions, "need": 2, "marks": [dee] as Array[Combatant]}
+	var darius: Combatant = battle.party[2]
+	boss.add_status(load(ST + "kits/slowed.tres"), darius)
+	boss.commitment = {"ability": (boss.kit as VolkovKit).move(&"volkov_neutralize"), "target": darius,
+			"at": battle.firearms.party_decisions, "need": 2, "marks": [darius] as Array[Combatant]}
 	hud.refresh()
 	assert_true(hud._state.text.contains("Slowed"), hud._state.text)
 	assert_true(hud._intent.text.contains("lands after 2 more party moves"), hud._intent.text)
@@ -112,10 +112,10 @@ func test_a_working_counter_floats_a_word_where_it_happened() -> void:
 	var fight: Battle = GantrySetup.build(GantrySetup.load_preset(&"main_story"), -1, -1).make_battle(1000)
 	fight.start()
 	var kit: VolkovKit = fight.enemies[0].kit as VolkovKit
-	var dee: Combatant = fight.party[2]
-	var blow := BattleAction.new(BattleAction.Kind.SPECIAL, fight.enemies[0], dee)
+	var darius: Combatant = fight.party[2]
+	var blow := BattleAction.new(BattleAction.Kind.SPECIAL, fight.enemies[0], darius)
 	blow.ability = kit.move(&"volkov_exploit")
-	var hit := BattleAction.Hit.new(dee)
+	var hit := BattleAction.Hit.new(darius)
 	hit.damage = 20
 	hit.intercepted_for = fight.party[1]
 	blow.add_hit(hit)
