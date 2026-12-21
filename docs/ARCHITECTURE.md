@@ -142,7 +142,17 @@ note when it's picked up.
   listens to. Branch conditions read story flags. Tool choice (custom vs. an addon)
   is an open question, see ADR 0003.
 - **Combat**: separate scene, entered with an encounter Resource; returns win, lose
-  or flee plus rewards.
+  or flee plus rewards. **Built (ATB, ADR 0025):** `TurnTimeline` is the one ATB
+  clock (work remaining = inverse gauge, SPD = fill rate, quick/standard/heavy =
+  ATB cost; `advance`, `hold`, `start_charge`, recovery). `Battle` owns the rules and
+  the events: enemies act when their gauge fills, party members wait in
+  `ready_party` (`select` switches), charged actions are queued commands that go off
+  by themselves, `interrupt` delays charges and held telegraphs with diminishing
+  returns. `realtime` off (tests, sims) = Wait mode with instant decisions;
+  `CombatScene` turns it on and feeds `advance()` fixed 1/60 s steps scaled by battle
+  speed, frozen during presentations and (Wait mode) open menus. `CombatSettings`
+  (`src/combat/atb/`) keeps mode and speed in `user://settings.cfg`. Balance
+  measurements: `docs/ATB_BALANCE.md`.
 - **Progression and equipment**: stats and items as Resources; derived stats computed
   by plain functions, so they are unit-testable without scenes.
 - **Substories**: a substory is a `QuestData` (id, start condition, stages, reward),

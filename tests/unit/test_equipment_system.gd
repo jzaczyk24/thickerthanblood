@@ -490,9 +490,22 @@ func test_swiss_automatic_powers_alex_calls() -> void:
 		var kit := battle.party[0].kit as AlexKit
 		kit.influence = 6
 		var options: Array[KitOption] = battle.get_signature_options()
+		# Site Clearance is prepared (ADR 0025): wait for the call to land.
+		var landed: Array[BattleAction] = []
+		battle.action_resolved.connect(func(a: BattleAction) -> void:
+			if a.kind == BattleAction.Kind.CALL and landed.is_empty():
+				landed.append(a))
 		for i: int in options.size():
 			if options[i].label.begins_with("Site Clearance"):
-				return battle.use_signature(i, battle.enemies[0]).hits[0].damage
+				battle.use_signature(i, battle.enemies[0])
+				for n: int in 40:
+					if not landed.is_empty() or battle.is_over():
+						break
+					if battle.is_enemy_turn():
+						battle.run_enemy_turn()
+					elif battle.is_player_turn():
+						battle.guard()
+				return landed[0].hits[0].damage if not landed.is_empty() else -1
 		return -1
 	var plain: int = damage.call(false)
 	assert_true(plain > 0, "Site Clearance hit")
