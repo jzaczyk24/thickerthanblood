@@ -7,7 +7,7 @@ extends BossKitData
 
 @export_group("I · Just Business")
 ## Contingency Plan restores this percent of the current bar.
-@export var contingency_percent: int = 20
+@export var contingency_percent: int = 15
 ## He attempts it every this many personal actions while injured.
 @export var contingency_every: int = 3
 ## SP Suppression drains.
@@ -17,7 +17,7 @@ extends BossKitData
 @export var disruption_percent: int = 5
 ## What Contingency Plan still restores however disrupted he is (he's a
 ## professional: a plan B always exists), in percent of the bar.
-@export var contingency_floor_percent: int = 10
+@export var contingency_floor_percent: int = 5
 @export_group("II · Collateral Damage")
 ## Field Dressing heals this percent of the bar, once per phase.
 @export var field_dressing_percent: int = 8
@@ -44,7 +44,7 @@ extends BossKitData
 ## Safe and other prevent-tagged statuses), in percent.
 @export var prepared_percent: int = 25
 ## Work a slow adds to his next turn when it lands (once between his turns).
-@export var off_balance_work: float = 20.0
+@export var off_balance_work: float = 10.0
 ## Work added when a committed blow fails (missed, dodged, guarded, taken by
 ## someone stepping in): he overextends, and is exposed as well.
 @export var overextend_work: float = 35.0
