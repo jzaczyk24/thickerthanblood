@@ -12,7 +12,7 @@ _Last updated: 2026-12-21 (ATB migration)._
 |---|---|---|
 | #45 | Gantry Plaza balance pass (Volkov), report in `docs/GANTRY_BALANCE.md` on its branch | Open. **Do not merge until James has played the encounter.** |
 | #46 | Rename Dee to Darius everywhere | Open, ready for James's review |
-| ATB PR (`claude/project-thread-lomiw6`) | Combat moves to an ATB clock (ADR 0025): Wait/Active, gauges, charges, interruptions, Darius/Alex/Tina/Sergio ATB mechanics, Volkov reads interruptions; sims in `docs/ATB_BALANCE.md` | Open. **Do not merge until James has played it** (build `builds/2026-12-21-atb/`). |
+| #50 (`claude/project-thread-lomiw6`) | Combat moves to an ATB clock (ADR 0025): Wait/Active, gauges, charges, interruptions, Darius/Alex/Tina/Sergio ATB mechanics, Volkov reads interruptions; sims in `docs/ATB_BALANCE.md` | Open. **Do not merge until James has played it** (build `builds/2026-12-21-atb/`). |
 
 ## Waiting on James
 
@@ -33,7 +33,7 @@ _Last updated: 2026-12-21 (ATB migration)._
   authority `docs/COMBAT_DESIGN.md`. Progression, economy, side stories, challenges:
   ADRs 0017-0020. Interact prompt: ADR 0024.
 - Losing a fight is game over, back to the title.
-- James writes all dialogue; placeholders elsewhere. "Dee" is now "Darius".
+- James writes all dialogue; placeholders elsewhere. "Darius" is now "Darius".
 
 ## Next steps
 

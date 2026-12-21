@@ -11,7 +11,7 @@ extends RefCounted
 ## Every command carries a reason. "answer:<what>" marks a deliberate
 ## response to something Volkov showed; anything else is ordinary play. The
 ## harness uses that to tell deliberate counters from incidental ones (an
-## Ankle Breaker picked because it was the strongest hit Dee could afford
+## Ankle Breaker picked because it was the strongest hit Darius could afford
 ## still slows him, but nobody meant it).
 
 enum Style {
