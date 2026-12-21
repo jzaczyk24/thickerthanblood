@@ -35,7 +35,7 @@ classes by type in them.
 
 - Never invent or change narrative content, characters or approved design. James writes all
   dialogue; use lines marked PLACEHOLDER. Fictional brands only.
-- The party member formerly "Darius" is "Darius" everywhere.
+- The party member formerly "Dee" is "Darius" everywhere.
 - Never modify James's art or music assets; placeholders only where art is missing.
 - Avoid extra dependencies and addons.
 - One task per branch and pull request; validate (tests pass) before committing. PRs stack
