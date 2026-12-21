@@ -685,6 +685,8 @@ Volkov expects the four to exhaust themselves. He spends his best turns maintain
 
 **First tuning pass.** Show Contingency Plan one action ahead. He attempts it every third personal action while injured. Between heals, prioritize missing defense, then regeneration, then suppression of the strongest threat. Let regeneration tick for 2% at the end of each of his turns while active. Avoid back-to-back dispels. Every buff costs him an action.
 
+**Balance pass (2026-12-20, implementation note).** Each disruption the party lands on him between heals (a buff taken, a fresh slow, a stagger, a stun) takes 5% off the next Contingency Plan, down to 5%; the cadence and the 15% stay as written. A fresh slow costs him a little ground once between his turns. Details and numbers: docs/GANTRY_BALANCE.md.
+
 **Worked example.** With a 10,000 HP bar and three active regeneration ticks, he can recover 2,100 per cycle. A party dealing 1,800 sees him climb back to full. At 2,700 it gains 600. Stealing regeneration or breaking his defense improves that margin immediately. A concentrated burst can finish him before the heal.
 
 **Routes.** Protect Darius until Everything Must Go lands. Set up Alex’s high-level boxer or construction call. Build late-game Sergio for coverage and stagger. Let Tina remove damage penalties and feed SP. Each primary route should clear independently with competent support. No mandatory summon or postgame grind.
@@ -709,6 +711,8 @@ The moment the party proves it can hurt him, Volkov takes away time. **Three or 
 
 **Sequence.** Show Initiative and its projected queue before it lands. If unopposed, prioritize Disorientation, then Interruption on the next party actor, then Exploit or Follow Through. Re-evaluate at each action. On a clean target the bonus strike fails. Cap uninterrupted actions at four including bonuses. Bring the nearest living party member forward at the cap and expire any outstanding bonus. Never cancel the only remaining response window.
 
+**Balance pass (2026-12-20, implementation note).** II hits harder (ATK 18, Follow Through and Exploit around double) so that ignoring Disorientation and Interruption costs HP and knockouts, and he values striking an opening more while his Initiative runs. docs/GANTRY_BALANCE.md.
+
 **Answers.** Alex can steal Initiative or advance an ally. Ankle Breaker actually slows Volkov. Tina can reserve Keep Moving, cleanse with Walk It Off or advance a teammate with On Your Feet. Boxer Sergio can contest the queue. Hard stun resistance must never invalidate speed control. Preview all changes before commitment.
 
 ### III · His Father’s Son
@@ -730,6 +734,8 @@ No healing, buff maintenance or status rotation. The first time he looks at Tina
 Mix single-target pressure with area attacks. Use a visible two-person warning when the party relies on interception. Show every affected portrait for a group hit. Allow at least one party decision after marking a lethal attack. Leave recovery after Last Resort. Keep the danger high without consecutive unavoidable party wipes.
 
 **His Father’s Son.** Sergio automatically gains fear and intimidation immunity, increased accuracy, stronger interception and SP recovery on a committed style change, once per normal turn. His shoulders settle. His hands lower. I Got You can save Tina, who can then save Darius. Guard and Scene Safe remain essential when the whole party is targeted.
+
+**Balance pass (2026-12-20, implementation note).** Commitments got heavier and so did their consequences: an announced blow nobody answered lets him press with a bonus action (never after Last Resort); one that was answered overextends him (open, next turn later). Stepping in front of his blow leaves him open in every movement, and a hit on someone Tina already protected brings her turn forward. He learns who braces for his blows and marks someone else. docs/GANTRY_BALANCE.md.
 
 **Victory.** Any party member can finish any bar. If Tina is the last person standing, Knock It Off can end the fight. Never reset Volkov to 1 HP to give Sergio a scripted hit. Resolve the encounter separately from Volkov’s ultimate fate.
 

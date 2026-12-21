@@ -1,5 +1,9 @@
 # Combat evaluation (polish pass, 2026-12-20)
 
+> The Gantry numbers here predate the balance pass and came from GantryBot, which the balance
+> pass found contaminated (it answered threats even with answers off). For Gantry, read
+> docs/GANTRY_BALANCE.md instead. The street-fight numbers still stand.
+
 Report only. Nothing was rebalanced. Every number below comes from the real `Battle` rules and
 enemy AI, run by `tests/smoke/combat_eval.gd` (seeded, repeatable) or from the walked playthrough
 (`tests/smoke/qa_playthrough.gd`), which plays the first street fight through the actual combat

@@ -97,7 +97,10 @@ fed the same history with the same seed, every decision and every belief is iden
 ## Beliefs
 
 Hypotheses about a person: threat, sturdy, healer, caller, guardian, evasive, predictable, spending,
-disruptable, support role, gear help (about one visible piece), partner (about one teammate).
+disruptable, support role, gear help (about one visible piece), partner (about one teammate),
+braces (takes his blows on the guard; balance pass 2026-12-20: in III a marked blow at someone he
+believes braces is worth less, so he goes where the answers aren't; a big clean hit on them counts
+against it).
 
 - **Strength** = support / (support + against + 1). **Confidence** = w/(w+3) x |support-against|/w.
   Neither reaches 1. **Weight** (what he acts on) = strength x (0.5 + 0.5 x confidence).
@@ -176,9 +179,11 @@ movement's own bar from ADR 0021, never inflated. A retry starts clean
 
 ## Readability for the player
 
-No numbers. The player reads him through what he does and says: "Volkov notices Tina is back up.",
+No belief numbers. The player reads him through what he does and says: "Volkov notices Tina is back up.",
 the marked target on telegraphs, Crack Shot naming the piece, "If it lands: ..." for Initiative,
 "Next: Contingency Plan." one action ahead, and the composure and portrait beats from ADR 0021.
+Since the balance pass the HUD also counts an announced move's window in party moves and shows
+what's on him; those are field facts, not his beliefs (docs/GANTRY_BALANCE.md).
 
 ## Developer instrumentation
 
