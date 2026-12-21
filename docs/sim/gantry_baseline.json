@@ -1,0 +1,728 @@
+{
+ "aggressive": {
+  "counters": {
+   "slow": {
+    "deliberate": 0,
+    "incidental": 835
+   }
+  },
+  "fights": 500,
+  "ko_median": 2,
+  "landings": {
+   "kill_zone|unanswered": {
+    "damage": 32010,
+    "kos": 58,
+    "n": 211
+   },
+   "last_resort|unanswered": {
+    "damage": 55667,
+    "kos": 227,
+    "n": 249
+   },
+   "neutralize|unanswered": {
+    "damage": 39102,
+    "kos": 296,
+    "n": 1281
+   }
+  },
+  "movement_1_median": 68,
+  "movement_2_median": 38,
+  "movement_3_median": 46,
+  "starved_percent": 33.1773599986678,
+  "turns_median": 150,
+  "volkov_1": {
+   "contingency_plan": 1265,
+   "defensive_posture": 1530,
+   "divide_and_conquer": 92,
+   "professional_courtesy": 290,
+   "second_opinion": 603,
+   "suppression": 598
+  },
+  "volkov_2": {
+   "disorientation": 2077,
+   "exploit": 1,
+   "field_dressing": 499,
+   "initiative": 981,
+   "initiative (announce)": 1127,
+   "interruption": 1441
+  },
+  "volkov_3": {
+   "breakthrough": 344,
+   "disorientation": 15,
+   "follow_up": 4,
+   "interruption": 7,
+   "kill_zone": 211,
+   "kill_zone (announce)": 212,
+   "last_resort": 249,
+   "last_resort (announce)": 393,
+   "neutralize": 1281,
+   "neutralize (announce)": 1350
+  },
+  "win_percent": 97.6,
+  "wins": 488
+ },
+ "basic": {
+  "counters": {},
+  "fights": 500,
+  "ko_median": 1,
+  "landings": {
+   "kill_zone|unanswered": {
+    "damage": 40353,
+    "kos": 27,
+    "n": 264
+   },
+   "last_resort|unanswered": {
+    "damage": 59646,
+    "kos": 246,
+    "n": 260
+   },
+   "neutralize|unanswered": {
+    "damage": 47575,
+    "kos": 324,
+    "n": 1311
+   }
+  },
+  "movement_1_median": 79,
+  "movement_2_median": 38,
+  "movement_3_median": 44,
+  "starved_percent": 0.166496670066599,
+  "turns_median": 164,
+  "volkov_1": {
+   "contingency_plan": 1569,
+   "defensive_posture": 1814,
+   "second_opinion": 565,
+   "suppression": 1276
+  },
+  "volkov_2": {
+   "disorientation": 2146,
+   "field_dressing": 500,
+   "initiative": 1022,
+   "initiative (announce)": 1168,
+   "interruption": 1570
+  },
+  "volkov_3": {
+   "breakthrough": 355,
+   "disorientation": 7,
+   "follow_up": 2,
+   "interruption": 8,
+   "kill_zone": 264,
+   "kill_zone (announce)": 266,
+   "last_resort": 260,
+   "last_resort (announce)": 402,
+   "neutralize": 1311,
+   "neutralize (announce)": 1358
+  },
+  "win_percent": 90.4,
+  "wins": 452
+ },
+ "bot_off": {
+  "counters": {
+   "guard_vs_announced": {
+    "deliberate": 0,
+    "incidental": 1141
+   }
+  },
+  "fights": 500,
+  "ko_median": 2,
+  "landings": {
+   "kill_zone|incidental": {
+    "damage": 10029,
+    "kos": 8,
+    "n": 78
+   },
+   "kill_zone|unanswered": {
+    "damage": 22994,
+    "kos": 14,
+    "n": 154
+   },
+   "last_resort|incidental": {
+    "damage": 27752,
+    "kos": 125,
+    "n": 138
+   },
+   "last_resort|unanswered": {
+    "damage": 42588,
+    "kos": 205,
+    "n": 191
+   },
+   "neutralize|incidental": {
+    "damage": 5224,
+    "kos": 38,
+    "n": 144
+   },
+   "neutralize|unanswered": {
+    "damage": 53442,
+    "kos": 305,
+    "n": 1303
+   }
+  },
+  "movement_1_median": 83,
+  "movement_2_median": 45,
+  "movement_3_median": 49,
+  "starved_percent": 27.4295092172092,
+  "turns_median": 179,
+  "volkov_1": {
+   "contingency_plan": 1804,
+   "defensive_posture": 2158,
+   "divide_and_conquer": 175,
+   "second_opinion": 811,
+   "suppression": 1018
+  },
+  "volkov_2": {
+   "disorientation": 2950,
+   "exploit": 3,
+   "field_dressing": 498,
+   "follow_through": 2,
+   "initiative": 1315,
+   "initiative (announce)": 1433,
+   "interruption": 2010,
+   "pressure": 171
+  },
+  "volkov_3": {
+   "breakthrough": 498,
+   "disorientation": 10,
+   "follow_up": 7,
+   "interruption": 9,
+   "kill_zone": 232,
+   "kill_zone (announce)": 233,
+   "last_resort": 329,
+   "last_resort (announce)": 448,
+   "neutralize": 1447,
+   "neutralize (announce)": 1518
+  },
+  "win_percent": 90.6,
+  "wins": 453
+ },
+ "bot_on": {
+  "counters": {
+   "guard_vs_announced": {
+    "deliberate": 0,
+    "incidental": 1852
+   },
+   "intercept": {
+    "deliberate": 0,
+    "incidental": 79
+   },
+   "shield": {
+    "deliberate": 0,
+    "incidental": 467
+   },
+   "slow": {
+    "deliberate": 0,
+    "incidental": 5479
+   },
+   "steal:initiative": {
+    "deliberate": 0,
+    "incidental": 484
+   },
+   "steal:posture": {
+    "deliberate": 0,
+    "incidental": 1770
+   },
+   "steal:second_opinion": {
+    "deliberate": 0,
+    "incidental": 59
+   }
+  },
+  "fights": 500,
+  "ko_median": 1,
+  "landings": {
+   "crossfire|unanswered": {
+    "damage": 104,
+    "kos": 0,
+    "n": 1
+   },
+   "kill_zone|incidental": {
+    "damage": 24943,
+    "kos": 2,
+    "n": 189
+   },
+   "kill_zone|unanswered": {
+    "damage": 10135,
+    "kos": 1,
+    "n": 65
+   },
+   "last_resort|incidental": {
+    "damage": 68594,
+    "kos": 160,
+    "n": 342
+   },
+   "last_resort|unanswered": {
+    "damage": 7767,
+    "kos": 23,
+    "n": 32
+   },
+   "neutralize|incidental": {
+    "damage": 11321,
+    "kos": 46,
+    "n": 251
+   },
+   "neutralize|unanswered": {
+    "damage": 40140,
+    "kos": 164,
+    "n": 979
+   }
+  },
+  "movement_1_median": 83,
+  "movement_2_median": 52,
+  "movement_3_median": 52,
+  "starved_percent": 27.6068780564758,
+  "turns_median": 188,
+  "volkov_1": {
+   "contingency_plan": 1679,
+   "defensive_posture": 2407,
+   "divide_and_conquer": 44,
+   "professional_courtesy": 1065,
+   "second_opinion": 202,
+   "suppression": 292
+  },
+  "volkov_2": {
+   "disorientation": 2556,
+   "field_dressing": 494,
+   "initiative": 1438,
+   "initiative (announce)": 1605,
+   "interruption": 1592,
+   "no_time": 81,
+   "pressure": 110
+  },
+  "volkov_3": {
+   "breakthrough": 356,
+   "crossfire": 1,
+   "crossfire (announce)": 1,
+   "disorientation": 18,
+   "follow_up": 2,
+   "interruption": 12,
+   "kill_zone": 254,
+   "kill_zone (announce)": 254,
+   "last_resort": 374,
+   "last_resort (announce)": 431,
+   "neutralize": 1230,
+   "neutralize (announce)": 1292
+  },
+  "win_percent": 95.2,
+  "wins": 476
+ },
+ "busiest": {
+  "counters": {
+   "guard_vs_announced": {
+    "deliberate": 221,
+    "incidental": 2
+   },
+   "shield": {
+    "deliberate": 364,
+    "incidental": 0
+   }
+  },
+  "fights": 500,
+  "ko_median": 1,
+  "landings": {
+   "kill_zone|answered": {
+    "damage": 9184,
+    "kos": 0,
+    "n": 64
+   },
+   "kill_zone|incidental": {
+    "damage": 10493,
+    "kos": 18,
+    "n": 72
+   },
+   "kill_zone|unanswered": {
+    "damage": 19297,
+    "kos": 12,
+    "n": 125
+   },
+   "last_resort|answered": {
+    "damage": 40284,
+    "kos": 146,
+    "n": 199
+   },
+   "last_resort|incidental": {
+    "damage": 950,
+    "kos": 5,
+    "n": 5
+   },
+   "last_resort|unanswered": {
+    "damage": 7672,
+    "kos": 39,
+    "n": 37
+   },
+   "neutralize|answered": {
+    "damage": 17347,
+    "kos": 61,
+    "n": 435
+   },
+   "neutralize|incidental": {
+    "damage": 1562,
+    "kos": 0,
+    "n": 34
+   },
+   "neutralize|unanswered": {
+    "damage": 32662,
+    "kos": 233,
+    "n": 861
+   }
+  },
+  "movement_1_median": 79,
+  "movement_2_median": 38,
+  "movement_3_median": 44,
+  "starved_percent": 0.225506261557196,
+  "turns_median": 164,
+  "volkov_1": {
+   "contingency_plan": 1569,
+   "defensive_posture": 1814,
+   "second_opinion": 565,
+   "suppression": 1276
+  },
+  "volkov_2": {
+   "disorientation": 2146,
+   "field_dressing": 500,
+   "initiative": 1022,
+   "initiative (announce)": 1168,
+   "interruption": 1570
+  },
+  "volkov_3": {
+   "breakthrough": 319,
+   "disorientation": 7,
+   "follow_up": 13,
+   "interruption": 8,
+   "kill_zone": 261,
+   "kill_zone (announce)": 264,
+   "last_resort": 241,
+   "last_resort (announce)": 401,
+   "neutralize": 1330,
+   "neutralize (announce)": 1371
+  },
+  "win_percent": 92.6,
+  "wins": 463
+ },
+ "competent": {
+  "counters": {
+   "guard_vs_announced": {
+    "deliberate": 2593,
+    "incidental": 796
+   },
+   "intercept": {
+    "deliberate": 96,
+    "incidental": 0
+   },
+   "shield": {
+    "deliberate": 529,
+    "incidental": 0
+   },
+   "slow": {
+    "deliberate": 0,
+    "incidental": 3351
+   }
+  },
+  "fights": 500,
+  "ko_median": 0,
+  "landings": {
+   "crossfire|answered": {
+    "damage": 87,
+    "kos": 0,
+    "n": 1
+   },
+   "crossfire|unanswered": {
+    "damage": 103,
+    "kos": 0,
+    "n": 1
+   },
+   "kill_zone|answered": {
+    "damage": 27936,
+    "kos": 1,
+    "n": 213
+   },
+   "kill_zone|incidental": {
+    "damage": 5776,
+    "kos": 1,
+    "n": 46
+   },
+   "kill_zone|unanswered": {
+    "damage": 13354,
+    "kos": 4,
+    "n": 88
+   },
+   "last_resort|answered": {
+    "damage": 65923,
+    "kos": 132,
+    "n": 423
+   },
+   "neutralize|answered": {
+    "damage": 32342,
+    "kos": 154,
+    "n": 939
+   },
+   "neutralize|incidental": {
+    "damage": 4785,
+    "kos": 4,
+    "n": 112
+   },
+   "neutralize|unanswered": {
+    "damage": 13438,
+    "kos": 58,
+    "n": 273
+   }
+  },
+  "movement_1_median": 87,
+  "movement_2_median": 46,
+  "movement_3_median": 54,
+  "starved_percent": 28.3245293954922,
+  "turns_median": 188,
+  "volkov_1": {
+   "contingency_plan": 1755,
+   "defensive_posture": 1923,
+   "divide_and_conquer": 82,
+   "professional_courtesy": 1065,
+   "second_opinion": 552,
+   "suppression": 506
+  },
+  "volkov_2": {
+   "disorientation": 2850,
+   "exploit": 1,
+   "field_dressing": 498,
+   "initiative": 1240,
+   "initiative (announce)": 1375,
+   "interruption": 1871,
+   "pressure": 154
+  },
+  "volkov_3": {
+   "breakthrough": 343,
+   "crossfire": 2,
+   "crossfire (announce)": 2,
+   "disorientation": 17,
+   "follow_up": 2,
+   "interruption": 5,
+   "kill_zone": 347,
+   "kill_zone (announce)": 351,
+   "last_resort": 423,
+   "last_resort (announce)": 423,
+   "neutralize": 1324,
+   "neutralize (announce)": 1380,
+   "pressure": 1
+  },
+  "win_percent": 96.6,
+  "wins": 483
+ },
+ "coordinated": {
+  "counters": {
+   "guard_vs_announced": {
+    "deliberate": 2292,
+    "incidental": 689
+   },
+   "intercept": {
+    "deliberate": 112,
+    "incidental": 0
+   },
+   "restore_sp": {
+    "deliberate": 3786,
+    "incidental": 0
+   },
+   "shield": {
+    "deliberate": 669,
+    "incidental": 0
+   },
+   "slow": {
+    "deliberate": 3523,
+    "incidental": 3037
+   },
+   "steal:initiative": {
+    "deliberate": 485,
+    "incidental": 0
+   },
+   "steal:posture": {
+    "deliberate": 789,
+    "incidental": 0
+   }
+  },
+  "fights": 500,
+  "ko_median": 0,
+  "landings": {
+   "crossfire|answered": {
+    "damage": 39,
+    "kos": 0,
+    "n": 1
+   },
+   "kill_zone|answered": {
+    "damage": 20975,
+    "kos": 0,
+    "n": 156
+   },
+   "kill_zone|incidental": {
+    "damage": 15736,
+    "kos": 1,
+    "n": 118
+   },
+   "kill_zone|unanswered": {
+    "damage": 10924,
+    "kos": 0,
+    "n": 71
+   },
+   "last_resort|answered": {
+    "damage": 63516,
+    "kos": 96,
+    "n": 416
+   },
+   "neutralize|answered": {
+    "damage": 30793,
+    "kos": 88,
+    "n": 935
+   },
+   "neutralize|incidental": {
+    "damage": 1893,
+    "kos": 1,
+    "n": 41
+   },
+   "neutralize|unanswered": {
+    "damage": 6093,
+    "kos": 19,
+    "n": 118
+   }
+  },
+  "movement_1_median": 49,
+  "movement_2_median": 42,
+  "movement_3_median": 50,
+  "starved_percent": 19.6913344224686,
+  "turns_median": 142,
+  "volkov_1": {
+   "contingency_plan": 742,
+   "defensive_posture": 956,
+   "professional_courtesy": 1112,
+   "second_opinion": 1,
+   "suppression": 5
+  },
+  "volkov_2": {
+   "disorientation": 1654,
+   "field_dressing": 482,
+   "initiative": 1119,
+   "initiative (announce)": 1310,
+   "interruption": 1003,
+   "no_time": 64,
+   "pressure": 49
+  },
+  "volkov_3": {
+   "breakthrough": 190,
+   "crossfire": 1,
+   "crossfire (announce)": 1,
+   "disorientation": 18,
+   "follow_up": 12,
+   "interruption": 6,
+   "kill_zone": 345,
+   "kill_zone (announce)": 345,
+   "last_resort": 416,
+   "last_resort (announce)": 416,
+   "neutralize": 1094,
+   "neutralize (announce)": 1126,
+   "pressure": 1
+  },
+  "win_percent": 97.4,
+  "wins": 487
+ },
+ "optimized": {
+  "counters": {
+   "guard_vs_announced": {
+    "deliberate": 873,
+    "incidental": 232
+   },
+   "intercept": {
+    "deliberate": 88,
+    "incidental": 0
+   },
+   "restore_sp": {
+    "deliberate": 1770,
+    "incidental": 0
+   },
+   "shield": {
+    "deliberate": 188,
+    "incidental": 0
+   },
+   "slow": {
+    "deliberate": 1017,
+    "incidental": 1068
+   },
+   "steal:initiative": {
+    "deliberate": 140,
+    "incidental": 0
+   },
+   "steal:posture": {
+    "deliberate": 141,
+    "incidental": 0
+   },
+   "steal:second_opinion": {
+    "deliberate": 6,
+    "incidental": 0
+   }
+  },
+  "fights": 500,
+  "ko_median": 0,
+  "landings": {
+   "kill_zone|answered": {
+    "damage": 3398,
+    "kos": 0,
+    "n": 24
+   },
+   "kill_zone|incidental": {
+    "damage": 904,
+    "kos": 1,
+    "n": 6
+   },
+   "kill_zone|unanswered": {
+    "damage": 4699,
+    "kos": 2,
+    "n": 27
+   },
+   "last_resort|answered": {
+    "damage": 27281,
+    "kos": 15,
+    "n": 161
+   },
+   "neutralize|answered": {
+    "damage": 19439,
+    "kos": 1,
+    "n": 388
+   },
+   "neutralize|incidental": {
+    "damage": 271,
+    "kos": 0,
+    "n": 5
+   },
+   "neutralize|unanswered": {
+    "damage": 7975,
+    "kos": 4,
+    "n": 96
+   }
+  },
+  "movement_1_median": 14,
+  "movement_2_median": 15,
+  "movement_3_median": 24,
+  "starved_percent": 11.7784407834998,
+  "turns_median": 53,
+  "volkov_1": {
+   "contingency_plan": 41,
+   "defensive_posture": 277,
+   "professional_courtesy": 281,
+   "second_opinion": 8,
+   "suppression": 3
+  },
+  "volkov_2": {
+   "disorientation": 131,
+   "field_dressing": 168,
+   "initiative": 315,
+   "initiative (announce)": 563,
+   "interruption": 41,
+   "isolation": 20,
+   "no_time": 16,
+   "pressure": 1
+  },
+  "volkov_3": {
+   "breakthrough": 15,
+   "kill_zone": 57,
+   "kill_zone (announce)": 61,
+   "last_resort": 161,
+   "last_resort (announce)": 192,
+   "neutralize": 489,
+   "neutralize (announce)": 536
+  },
+  "win_percent": 100.0,
+  "wins": 500
+ }
+}

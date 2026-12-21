@@ -31,9 +31,45 @@ func _run() -> void:
 		for n: int in 90:
 			await get_tree().process_frame
 		await _shot(NAMES[i])
+		if i == 0 or i == 2:
+			_readable(finale.combat, i)
+			for n: int in 6:
+				await get_tree().process_frame
+			await _shot(NAMES[i] + "_readability")
 		finale.queue_free()
 		await get_tree().process_frame
 	get_tree().quit(0)
+
+
+## Staged mid-fight state for the readability screens (balance pass,
+## 2026-12-20): full status names on the party rows, what's on Volkov, a
+## disrupted plan (I) or an announced, marked blow with its window (III),
+## and the "Open" and "Ready" words a counter floats.
+func _readable(combat: CombatScene, movement: int) -> void:
+	var battle: Battle = combat.battle
+	var boss: Combatant = battle.enemies[0]
+	var kit: VolkovKit = boss.kit as VolkovKit
+	var dee: Combatant = battle.party[2]
+	var tina: Combatant = battle.party[3]
+	var st: String = "res://data/statuses/"
+	battle.party[0].add_status(load(st + "gantry/volkov_disoriented.tres"), boss)
+	battle.party[0].add_status(load(st + "gantry/volkov_pressured.tres"), boss)
+	battle.party[1].add_status(load(st + "kits/scene_safe.tres"), tina)
+	battle.party[1].add_status(load(st + "kits/family_business.tres"), battle.party[1])
+	dee.add_status(load(st + "kits/you_missed.tres"), dee)
+	dee.add_status(load(st + "kits/scene_safe.tres"), tina)
+	dee.add_status(load(st + "kits/sharp.tres"), dee)
+	boss.add_status(load(st + "kits/slowed.tres"), dee)
+	boss.exposed = true
+	if movement == 0:
+		kit.disruptions = 2
+	else:
+		boss.commitment = {"ability": kit.move(&"volkov_neutralize"), "target": dee,
+				"at": battle.firearms.party_decisions, "need": 2, "marks": [dee] as Array[Combatant]}
+	combat._refresh()
+	combat.boss_hud.refresh()
+	combat._popup(boss, "Open", CombatScene.FIELD_NOTE_COLOR)
+	combat._popup(tina, "Ready", CombatScene.FIELD_NOTE_COLOR)
 
 
 func _shot(name: String) -> void:

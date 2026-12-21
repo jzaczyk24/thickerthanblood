@@ -1,41 +1,39 @@
 [gd_resource type="Resource" script_class="CharacterData" format=3]
 
-[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/volkov/volkov_ii_battle.tres" id="90_battle"]
-[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_r3opd"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_ywkg6"]
-[ext_resource type="Texture2D" path="res://assets/portraits/gantry/128/volkov_battle_00_composed.png" id="3_tic63"]
-[ext_resource type="Script" path="res://src/stats/character_data.gd" id="4_7402m"]
-[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="5_6gyja"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_exploit.tres" id="6_oedhc"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_initiative.tres" id="7_jqeco"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_interruption.tres" id="8_1adp7"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_disorientation.tres" id="9_0apxe"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_follow_through.tres" id="10_85oqu"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_isolation.tres" id="11_j1cig"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_pressure.tres" id="12_n75m4"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_no_time.tres" id="13_q1iuf"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_field_dressing.tres" id="14_sypv8"]
-[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_crack_shot.tres" id="15_qmr86"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_ywkg6"]
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/volkov/volkov_ii_battle.tres" id="2_tic63"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="3_7402m"]
+[ext_resource type="Texture2D" path="res://assets/portraits/gantry/128/volkov_battle_00_composed.png" id="4_6gyja"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="5_oedhc"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="6_jqeco"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_exploit.tres" id="7_1adp7"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_initiative.tres" id="8_0apxe"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_interruption.tres" id="9_85oqu"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_disorientation.tres" id="10_j1cig"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_follow_through.tres" id="11_n75m4"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_isolation.tres" id="12_q1iuf"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_pressure.tres" id="13_sypv8"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_no_time.tres" id="14_qmr86"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_field_dressing.tres" id="15_qmctq"]
+[ext_resource type="Resource" path="res://data/abilities/volkov/volkov_crack_shot.tres" id="16_6cw22"]
 
-[sub_resource type="Resource" id="Resource_qmctq"]
-script = ExtResource("1_r3opd")
+[sub_resource type="Resource" id="Resource_c4lhd"]
+script = ExtResource("1_ywkg6")
 max_health = 200
 max_stamina = 99
-attack = 12
+attack = 18
 defense = 12
 speed = 20
 technique = 17
 luck = 12
 
 [resource]
-script = ExtResource("4_7402m")
-battle_frames = ExtResource("90_battle")
-battle_sprite_height = 64
+script = ExtResource("5_oedhc")
 id = &"volkov_ii"
 display_name = "Volkov"
-base_stats = SubResource("Resource_qmctq")
-special = ExtResource("6_oedhc")
-skills = Array[ExtResource("5_6gyja")]([ExtResource("6_oedhc"), ExtResource("7_jqeco"), ExtResource("8_1adp7"), ExtResource("9_0apxe"), ExtResource("10_85oqu"), ExtResource("11_j1cig"), ExtResource("12_n75m4"), ExtResource("13_q1iuf"), ExtResource("14_sypv8"), ExtResource("15_qmr86")])
+base_stats = SubResource("Resource_c4lhd")
+special = ExtResource("7_1adp7")
+skills = Array[ExtResource("6_jqeco")]([ExtResource("7_1adp7"), ExtResource("8_0apxe"), ExtResource("9_85oqu"), ExtResource("10_j1cig"), ExtResource("11_n75m4"), ExtResource("12_q1iuf"), ExtResource("13_sypv8"), ExtResource("14_qmr86"), ExtResource("15_qmctq"), ExtResource("16_6cw22")])
 is_boss = true
 carries_handgun = true
 draw_trigger = &"decisive"
@@ -46,4 +44,6 @@ ignores_morale = true
 intelligence_tier = 6
 archetype = &"mastermind"
 traits = Array[StringName]([&"never_surrenders"])
-portrait = ExtResource("3_tic63")
+portrait = ExtResource("4_6gyja")
+battle_frames = ExtResource("2_tic63")
+battle_sprite_height = 64

@@ -10,4 +10,4 @@ display_name = "Follow Through"
 description = "An immediate bonus strike against a debuffed target. Fails on a clean one."
 weight = 0
 tags = Array[StringName]([&"strike"])
-power_percent = 110
+power_percent = 200

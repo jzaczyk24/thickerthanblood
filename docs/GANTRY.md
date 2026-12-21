@@ -37,7 +37,7 @@ one full turn, phase lines played. Party HP, SP, statuses, knockouts and items c
 | | I. Just Business | II. Collateral Damage | III. His Father's Son |
 |---|---|---|---|
 | HP | 240 | 200 | 300 |
-| ATK / DEF / SPD / TEC | 9 / 17 / 12 / 20 | 12 / 12 / 20 / 17 | 22 / 12 / 17 / 15 |
+| ATK / DEF / SPD / TEC | 9 / 17 / 12 / 20 | 18 / 12 / 20 / 17 | 28 / 12 / 17 / 15 |
 | Music | I (loops bars 5-12, leaves through 13-16 into II) | II | III (loops 17-24, cadence from 25 on victory) |
 | Lethal | Never: party HP floors at 1 against him | Yes | Yes |
 
@@ -58,8 +58,14 @@ Contingency Plan every third action once he's hurt, always announced one action 
 7. Calculated Risk, after two or more single physical hits on him (drops his guard: punish it).
 8. Dismissal.
 
-**Counterplay:** strip or outlast Posture, keep SP topped up against Suppression, spread damage so
-Calculated Risk opens. **Stall:** an underleveled party that goes 10 cycles without real progress
+Contingency Plan restores 15% of the bar, less 5% for each disruption the party landed on him
+since the last one (a buff taken, a fresh slow, a stagger, a stun), never below 5%; the HUD shows
+"plan disrupted xN" and the plan says what it bought him. Suppression can be covered (I Got You
+takes the drain). A fresh slow costs him 10 work once between his turns ("loses his footing").
+Balance pass 2026-12-20, docs/GANTRY_BALANCE.md.
+
+**Counterplay:** strip or outlast Posture, disrupt the plan before it comes round (steal a buff,
+slow him), keep SP topped up against Suppression, spread damage so Calculated Risk opens. **Stall:** an underleveled party that goes 10 cycles without real progress
 gets the stall report (keep fighting / retry from the pre-fight save / return to Queens).
 
 ### II. Collateral Damage
@@ -70,8 +76,10 @@ gets the stall report (keep fighting / retry from the pre-fight save / return to
 - **Field Dressing** once, below 50% (his only heal of the fight, 8%).
 - **Isolation** every fourth action while the party has bonds (turns off duos).
 - **No Time** only while more than one member stands.
-- **Exploit** a target with two or more harmful statuses (+25% per status).
-- **Follow Through** sets a bonus action; a miss clears it.
+- **Exploit** (220) a target with two or more harmful statuses (+25% per status).
+- **Follow Through** (200) on anyone with a harmful status; sets a bonus action; a miss clears it.
+- **Disorientation** 140, **Interruption** 120. While his Initiative runs he values striking an
+  opening higher (he presses the tempo he has).
 - **Pressure** on frequent guarders (halves SP gained from Guard and attacks).
 - Untreated, he runs three or four actions in a row, never five: at `max_streak` the bonus is cleared
   and the soonest party member gets a turn in ("X gets a turn in.").
@@ -87,9 +95,15 @@ when Pressured, revive fast (his staged line on Tina's first revive).
   docs/VOLKOV_MIND.md).
 - Targets by believed value (keeper, threat, caller, looks badly hurt, exposed) less respect for
   believed evasion. A locked target that falls before the blow lands turns him on another ("turns on X").
-- **Neutralize** (380, heavy, telegraphed): the big lethal one. Answer with I Got You, guard, or kill
-  him first.
-- **Kill Zone** (190, all) on even actions, never two area moves back to back.
+- **Neutralize** (420, heavy, telegraphed, two party decisions to answer it): the big lethal one.
+  Answer with I Got You, guard, a dodge, or kill him first.
+- **Kill Zone** (230, all) on even actions, never two area moves back to back.
+- **Last Resort** 330.
+- **Commitment and consequences** (balance pass): an announced blow nobody answered lands clean and
+  he presses on (a bonus action, never after Last Resort); one that's answered (missed, dodged,
+  guarded, covered, or the party was already shielded against a wide one) overextends him: he's
+  open and his next turn comes 35 work later. He learns who braces (the BRACES belief) and marks
+  someone else.
 - **Last Resort** below 34%: waits until every living member has acted (it's a full party telegraph).
 - **Follow-Up** on someone who went critical earlier; **Crossfire** after two covers (hits through
   the protector); **Breakthrough** against guarders (bypasses 50% of guard).
@@ -111,9 +125,20 @@ Eight beats across the fight follow his health, each with a portrait frame (neut
 veal) and staging lines played as cut-ins. III ends with the PLACEHOLDER Russian shout. The HUD cuts
 to Alex's portrait for 1.2 s before the smile beat.
 
+## Every movement: openings (balance pass, 2026-12-20)
+
+- Stepping in front of his blow leaves him open (the next hit on him gets the exposed bonus).
+- A hit on someone Tina already protected (Scene Safe, I've Seen Worse, Second Wind) brings her next
+  turn 15 work forward ("Tina was ready for it"); her preventive care also takes 25% off his
+  offensive moves on that person.
+- All of it is in VolkovKit and follows from what happened on the field. His decisions never read it.
+
 ## The boss HUD
 
-Three bars (independent, labelled I/II/III), movement title, intent in words, two portraits
+Three bars (independent, labelled I/II/III), movement title, intent in words with when it lands
+("lands after 2 more party moves"), what's on him (his statuses, "plan disrupted xN" in I), OPEN on
+his name while he's exposed, a floating word where a counter worked (Open, Off balance, Ready, Plan
+off, Presses), full status names under each party row, two portraits
 (Volkov left, the speaker right), staging line, party marks as "TARGET" / "ALL" in words (no color
 needed), stall panel. Music follows the phase: section loops hold a long movement, I jumps to its
 last four bars to lead into II, victory jumps to III's bar 25 cadence, defeat cancels transitions.
@@ -146,11 +171,11 @@ them. Rows about other systems are covered by those passes' tests (firearms, equ
 Not automated: "player understanding after each loss", remapped controls, adjustable text and
 skipped animations (no settings menu exists yet). The duo and four-person finish rows wait on duos.
 
-## Bot results (GantryBot, seeds 1000+)
+## Simulation results
 
-main_story with answers 12/12 wins; without answers 12/12, about half with knockouts; all_bonds
-8/8; endgame 6/6. Fights run roughly 150-280 turns. The bot is crude, so treat this as "winnable",
-not as a difficulty reading.
+See docs/GANTRY_BALANCE.md (five play policies, 500 paired seeds, before and after the balance
+pass). GantryBot is kept for the older tests that drive single turns; winnability tests use the
+sim policies (tests/support/gantry_policy.gd).
 
 ## Placeholders
 

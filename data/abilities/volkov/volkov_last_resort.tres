@@ -11,5 +11,5 @@ description = "A devastating party attack after a full, visible preparation wind
 target = 1
 weight = 2
 tags = Array[StringName]([&"strike"])
-power_percent = 280
+power_percent = 330
 counterable = false

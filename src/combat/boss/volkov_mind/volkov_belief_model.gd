@@ -30,9 +30,11 @@ const SUPPORT_ROLE: StringName = &"support_role"
 const GEAR_HELP: StringName = &"gear_help"
 ## Works with a partner (detail: the partner's handle).
 const PARTNER: StringName = &"partner"
+## Braces for his blows: takes them on the guard instead of eating them.
+const BRACES: StringName = &"braces"
 
 const HYPOTHESES: Array[StringName] = [THREAT, STURDY, HEALER, CALLER, GUARDIAN, EVASIVE, PREDICTABLE,
-		SPENDING, DISRUPTABLE, SUPPORT_ROLE, GEAR_HELP, PARTNER]
+		SPENDING, DISRUPTABLE, SUPPORT_ROLE, GEAR_HELP, PARTNER, BRACES]
 
 ## How much older evidence still counts after each of his turns.
 const FADE: float = 0.94
