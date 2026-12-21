@@ -10,17 +10,21 @@ _Last updated: 2026-12-21._
 
 | PR | What | State |
 |---|---|---|
-| #45 | Gantry Plaza balance pass (Volkov), report in `docs/GANTRY_BALANCE.md` on its branch | Open. **Do not merge until James has played the encounter.** |
-| #46 | Rename Darius to Darius everywhere | Open, ready for James's review |
-| this PR | Resource-efficient agent configuration (`.claude/`, this file) | Open, operational only |
+| #49 | Save and load, one slot, Continue on the title (tasks 20, 21) | Open |
+| #50 | Combat on an ATB clock (Wait/Active) | Open. **Do not merge until James has played it.** |
+| #51 | Multi-agent engineering integration (Antigravity, Claude, ChatGPT) | Open |
+| #52 | Substory #01, Pinche Gato (task 19); stacked on #49 | Open |
+| this PR | Agent docs for Sonnet 5.6 and Opus 5.6 | Open, operational only |
+
+Recently merged: #45 (Gantry balance), #46 (Dee renamed Darius), #47 (resource policy), #48.
 
 ## Waiting on James
 
-- Gantry balance (PR 45): Movement I length for coordinated play, what exactly "Busiest
-  Woman in Queens" requires, HUD window count.
+- Play the ATB build (#50).
+- Gantry balance (merged in #45): Movement I length for coordinated play, what exactly
+  "Busiest Woman in Queens" requires, HUD window count.
 - Combat evaluation (`docs/COMBAT_EVALUATION.md`): Movement I length, counterplay barely
   moving win rate, status abbreviations clipping. Findings only; no rebalancing without him.
-- Milestone 0.1 task 19 (the substory) needs his NPCs and dialogue.
 - macOS distribution/signing (before 0.1 task 22).
 
 ## Important decisions (pointers)
@@ -29,14 +33,13 @@ _Last updated: 2026-12-21._
   authority `docs/COMBAT_DESIGN.md`. Progression, economy, side stories, challenges:
   ADRs 0017-0020. Interact prompt: ADR 0024.
 - Losing a fight is game over, back to the title.
-- James writes all dialogue; placeholders elsewhere. "Darius" is now "Darius".
+- James writes all dialogue; placeholders elsewhere. "Dee" is now "Darius".
 
 ## Next steps
 
-- Milestone 0.1 tasks without a status in `docs/MILESTONE_0_1.md`: 13 pause menu,
-  18 quests, 19 substory (needs James), 20 save/load, 21 title Continue, 22 desktop
-  export, 23 slice polish. Some table statuses there still say "in review" for work that
-  has since merged.
+- Milestone 0.1: tasks 19-21 are in open PRs (#49, #52). Without a status in
+  `docs/MILESTONE_0_1.md`: 13 pause menu, 18 quests, 22 desktop export, 23 slice polish.
+  Some table statuses there still say "in review" for work that has since merged.
 - Milestone 0.2 combat foundation steps 1-7 are done (`docs/MILESTONE_0_2.md`).
 
 ## Known gotchas
