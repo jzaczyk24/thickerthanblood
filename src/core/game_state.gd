@@ -63,6 +63,9 @@ var has_return_point: bool = false
 ## Tallies from the last fight (items used, counters landed, turns), for
 ## challenge rules. Set by the combat scene before finish_encounter.
 var last_battle: Dictionary = {}
+## A dialogue file for the level to play on arrival after a first win
+## ([member EncounterData.after_dialogue]); the level clears it.
+var after_fight_dialogue: String = ""
 
 var _flags: Dictionary[StringName, Variant] = {}
 ## Relationship arcs and Sergio's training (ADR 0017), kept in the flags
@@ -115,6 +118,7 @@ func reset() -> void:
 	Challenges.pending = PackedStringArray()
 	Challenges.requested = &""
 	last_battle = {}
+	after_fight_dialogue = ""
 	money = STARTING_MONEY
 	player = _new_player()
 	inventory.clear()
@@ -259,6 +263,7 @@ func finish_encounter(won: bool) -> String:
 			for item: ItemData in foe.drops:
 				party.acquire(item)
 		set_flag(fight.get_won_flag())
+		after_fight_dialogue = fight.after_dialogue
 	# Shared fights build every bond present.
 	var ids: Array[StringName] = []
 	for member: CharacterState in party.members:

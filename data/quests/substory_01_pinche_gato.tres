@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = &"substory_01_pinche_gato"
+title = "Pinche Gato"
+neighborhood = "Whitestone"
+giver = "Mrs. Russo"
+objectives = Array[String](["Find Pippo.", "Find Pippo.", "Find Pippo.", "How do you bribe a cat...", "How do you bribe a cat...", "Get Pippo home."])
+achievement = &"jrpg_tings"

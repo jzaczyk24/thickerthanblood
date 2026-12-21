@@ -1,0 +1,11 @@
+# Substory #01: Pinche Gato. Following victory (Scene 3). Played by the level
+# the player comes back to (EncounterData.after_dialogue). Script is James's, verbatim.
+
+== start
+Man 1: They're imported from Japan, asshole!
+Sergio: Same ones came stock on my 180 S, dipshit.
+~ do sfx_meow
+Another meow.
+~ set pg_after_fight_seen
+~ set quest_substory_01_pinche_gato = 3
+-> END

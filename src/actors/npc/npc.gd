@@ -144,6 +144,12 @@ func _on_dialogue_closed() -> void:
 		var player: Node2D = scene.get_node_or_null(^"%Player") as Node2D if scene != null else null
 		if Challenges.begin_requested(get_tree(), player):
 			_notes = PackedStringArray()
+	# ~ do pinche_gato_fight: the street fight starts once the talking is done.
+	if WorldEvents.requested_fight != null and is_inside_tree():
+		var arena: Node = get_tree().current_scene
+		var fighter: Node2D = arena.get_node_or_null(^"%Player") as Node2D if arena != null else null
+		if WorldEvents.begin_requested_fight(get_tree(), fighter):
+			_notes = PackedStringArray()
 	last_notes = _notes
 	_notes = PackedStringArray()
 	if not last_notes.is_empty():

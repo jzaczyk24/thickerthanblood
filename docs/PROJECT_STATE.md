@@ -12,6 +12,7 @@ _Last updated: 2026-12-21._
 |---|---|---|
 | #45 | Gantry Plaza balance pass (Volkov), report in `docs/GANTRY_BALANCE.md` on its branch | Open. **Do not merge until James has played the encounter.** |
 | #46 | Rename Darius to Darius everywhere | Open, ready for James's review |
+| substory PR | Substory #01 Pinche Gato (task 19), stacked on #49, ADR 0026 | Open. **Do not merge until James has played it.** |
 | this PR | Resource-efficient agent configuration (`.claude/`, this file) | Open, operational only |
 
 ## Waiting on James
@@ -20,7 +21,7 @@ _Last updated: 2026-12-21._
   Woman in Queens" requires, HUD window count.
 - Combat evaluation (`docs/COMBAT_EVALUATION.md`): Movement I length, counterplay barely
   moving win rate, status abbreviations clipping. Findings only; no rebalancing without him.
-- Milestone 0.1 task 19 (the substory) needs his NPCs and dialogue.
+- Substory #01 review: play it start to finish. Open naming questions: script says "12th Avenue" (built as 12th Road), "Jimmy's Pizza" and "Corpodega" (built on the existing pizzeria and bodega).
 - macOS distribution/signing (before 0.1 task 22).
 
 ## Important decisions (pointers)

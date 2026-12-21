@@ -1,0 +1,22 @@
+# Substory #01: Pinche Gato. The man outside Jimmy's Pizza (Scene 2).
+# Script is James's, verbatim. PLACEHOLDER lines cover other moments.
+
+== start
+[if quest_substory_01_pinche_gato = 1] -> scene_2
+Man: PLACEHOLDER: Nice day.
+-> END
+
+== scene_2
+Sergio: Hey man, you see an orange kitten around here?
+Man: How orange?
+Sergio: I don't know, man, orange.
+Man: Like a bright orange or a burnt orange?
+Sergio: It's a cat, not a fucking paint sample.
+Man: Relax, man. Anyway, yeah, I saw an orange kitten. Ran off that way.
+He gestures down the street.
+Sergio: Thanks.
+Man: You know, my sister has a cat.
+Sergio starts walking away.
+Man: Little asshole doesn't even use the litter box anymore.
+~ set quest_substory_01_pinche_gato = 2
+-> END

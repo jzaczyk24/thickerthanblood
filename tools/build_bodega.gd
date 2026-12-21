@@ -112,6 +112,13 @@ func _initialize() -> void:
 	var counter_guy: Node2D = Parts.add_npc(root, world, "Clerk", Vector2(3.5 * TILE, 6 * TILE - 8), COUNTER_DIALOGUE, box, 32.0)
 	counter_guy.set(&"shop", load(SHOP))
 	counter_guy.set(&"shop_menu", shop_menu)
+	# Substory #01, Pinche Gato (Scene 5): the clerk has the tuna.
+	var marker := Node2D.new()
+	marker.set_script(load("res://src/world/neighborhood/quest_marker.gd"))
+	marker.name = "QuestMarker"
+	marker.set(&"quest_id", &"substory_01_pinche_gato")
+	marker.set(&"stages", [4] as Array[int])
+	Parts.own(root, counter_guy, marker)
 
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)

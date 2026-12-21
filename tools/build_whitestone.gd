@@ -29,6 +29,15 @@ const BARBER: String = DIR + "barber_shop.tscn"
 const ELECTRONICS: String = DIR + "electronics_shop.tscn"
 const APARTMENT: String = DIR + "morales_apartment.tscn"
 const LIFE: String = DIR + "150th_street_life.tscn"
+const TWELFTH: String = DIR + "12th_road.tscn"
+const TWELFTH_DATA: String = "res://tools/data/12th_road_blockout.json"
+const TWELFTH_ART: String = DIR + "12th_road_art.tscn"
+const PET_SCRIPT: String = "res://src/world/neighborhood/pet.gd"
+const MEOW_SCRIPT: String = "res://src/world/neighborhood/pinche_gato_meow.gd"
+const CAST_SCRIPT: String = "res://src/world/neighborhood/street_cast.gd"
+const KITTEN: String = "res://assets/placeholder/props/kitten.png"
+const PG_QUEST: StringName = &"substory_01_pinche_gato"
+const PG_STAGE_FLAG: StringName = &"quest_substory_01_pinche_gato"
 const STREET_150TH: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
 const STREET_150TH_WIDTH: float = 64 * 32
 const WEST_DATA: String = "res://tools/data/14th_ave_west_blockout.json"
@@ -90,6 +99,7 @@ func _initialize() -> void:
 	_barber()
 	_electronics()
 	_apartment()
+	_twelfth_road()
 	_life_150th()
 	quit(0 if _ok else 1)
 
@@ -239,12 +249,13 @@ func _callback(anchor: Vector2) -> void:
 	Parts.own(_root, node, point)
 
 
-func _street(root_name: String, data_path: String, art_path: String, is_east: bool) -> Dictionary:
+func _street(root_name: String, data_path: String, art_path: String, is_east: bool, script_path: String = STREET_SCRIPT) -> Dictionary:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(data_path))
 	var size: Vector2i = _size(data)
-	_begin(root_name, STREET_SCRIPT, size)
+	_begin(root_name, script_path, size)
 	_root.set(&"music_cue", &"150th_street")
-	_root.set(&"is_east", is_east)
+	if script_path == STREET_SCRIPT:
+		_root.set(&"is_east", is_east)
 	var tile_set: TileSet = load("res://assets/placeholder/tiles/street_tiles.tres")
 	var ground: TileMapLayer = _root.get_node(^"Ground")
 	var rows: Array = data["ground"]
@@ -283,6 +294,62 @@ func _shop_door(door_name: String, cell: Vector2i, level: String, spawn_id: Stri
 	Parts.add_door(_root, _world, door_name, Rect2(cell.x * TILE + 4.0, wall_bottom, TILE - 8.0, 4.0), level, &"entrance")
 	Parts.add_spawn(_root, _world, spawn_id, Vector2(cell.x * TILE + TILE / 2.0, wall_bottom + 24.0), Vector2.DOWN)
 	_street_prop(door_name + "Art", "modules/door.png", Vector2(cell.x * TILE + TILE / 2.0, wall_bottom), Vector2i(18, 76), 0.0)
+
+
+## 12th Road, 149th to 150th Street: Substory #01, Pinche Gato (Scenes 1, 3,
+## 4 and 6). Mrs. Russo's house on the north side, a driveway with a parked
+## car on the south. The east edge walks onto 150th Street's 12th Road.
+func _twelfth_road() -> void:
+	var data: Dictionary = _street("WhitestoneTwelfthRoad", TWELFTH_DATA, TWELFTH_ART, false, ROOM_SCRIPT)
+	var size: Vector2i = _size(data)
+	var right: float = size.x * TILE
+	_edge_exit("To150thSt", right - EDGE_DEPTH, &"from_12th_west")
+	var arrive := Vector2(right - 56.0, 10 * TILE + 16.0)
+	Parts.add_spawn(_root, _world, &"from_150th", arrive, Vector2.LEFT)
+	_player.position = arrive
+	_world.get_node(^"Alex").position = arrive + Vector2(40, 0)
+
+	# Mrs. Russo, in front of her house, and Pippo's spot beside her once he is home.
+	var house: Vector2 = _cell_base(_spot(data, "russo_house"))
+	var russo: Node2D = _npc("MrsRusso", house + Vector2(0, -4), D + "pinche_gato_russo.txt", 0, "PLACEHOLDER Mrs. Russo")
+	_marker(russo, PG_QUEST, [0, 6])
+	var pippo_home: Node2D = _pet("PippoHome", house + Vector2(44, -2), D + "pinche_gato_pippo_home.txt", "Pet")
+	_gate(pippo_home, &"pg_rescued", &"")
+
+	# The driveway: the parked car, the two men, the old man, and Pippo under it.
+	var car_base: Vector2 = _cell_base(_spot(data, "driveway_car"))
+	_car("DrivewayCar", car_base, false, "parked car (stock rims)")
+	var men: Vector2 = car_base
+	var man1: Node2D = _npc("ToughGuy1", men + Vector2(-92, -26), D + "pinche_gato_driveway.txt", 6, "PLACEHOLDER tough guy (Man 1)")
+	var man2: Node2D = _npc("ToughGuy2", men + Vector2(92, -26), D + "pinche_gato_driveway.txt", 2, "PLACEHOLDER tough guy (Man 2)")
+	for man: Node2D in [man1, man2]:
+		_marker(man, PG_QUEST, [2])
+		_gate_value(man, PG_STAGE_FLAG, "2")
+	var old_man: Node2D = _npc("OldMan", _cell_base(_spot(data, "driveway_old_man")) + Vector2(0, -4), D + "pinche_gato_old_man.txt", 4, "PLACEHOLDER old man")
+	_gate(old_man, &"pg_after_fight_seen", &"")
+	var pippo: Node2D = _pet("PippoUnderTheCar", car_base + Vector2(-30, 12), D + "pinche_gato_pippo.txt", "Check")
+	_gate(pippo, &"pg_after_fight_seen", &"pg_rescued")
+	var pippo_marker := Node2D.new()
+	pippo_marker.set_script(load(MARKER_SCRIPT))
+	pippo_marker.name = "QuestMarker"
+	pippo_marker.set(&"quest_id", PG_QUEST)
+	pippo_marker.set(&"stages", [3, 5] as Array[int])
+	pippo_marker.set(&"height", 20.0)
+	Parts.own(_root, pippo, pippo_marker)
+
+	# A meow as Sergio walks past, once, while he is on the pizza man's lead.
+	var meow := Area2D.new()
+	meow.set_script(load(MEOW_SCRIPT))
+	meow.name = "MeowZone"
+	meow.position = Vector2(car_base.x, 21 * TILE)
+	Parts.own(_root, _world, meow)
+	_box_shape(meow, Rect2(-176, -96, 352, 192))
+
+	# Street dressing.
+	_street_prop("Mailbox1", "props/mailbox.png", Vector2(60 * TILE, 10 * TILE + 26), Vector2i(16, 46), 8.0)
+	_street_prop("Mums1", "props/mums.png", Vector2(62 * TILE, 9 * TILE + 24), Vector2i(14, 28), 0.0)
+	_street_prop("Flag1", "props/flag.png", Vector2(66 * TILE + 8, 9 * TILE + 6), Vector2i(4, 52), 0.0)
+	_save(TWELFTH)
 
 
 # ---- rooms ---------------------------------------------------------------------------
@@ -367,10 +434,26 @@ func _life_150th() -> void:
 	var height: float = (AVENUE_ROWS_HERE.y - AVENUE_ROWS_HERE.x + 1) * TILE
 	Parts.add_door(_root, _root, "To14thAveWest", Rect2(0, top, EDGE_DEPTH, height), WEST, &"from_150th")
 	Parts.add_door(_root, _root, "To14thAveEast", Rect2(STREET_150TH_WIDTH - EDGE_DEPTH, top, EDGE_DEPTH, height), EAST, &"from_150th")
+	# 12th Road runs out of the map's west edge (rows 4-13) to its own map.
+	Parts.add_door(_root, _root, "To12thRoadWest", Rect2(0, 4 * TILE, EDGE_DEPTH, 10 * TILE), TWELFTH, &"from_150th")
+	Parts.add_spawn(_root, _root, &"from_12th_west", Vector2(56.0, 7 * TILE + 16.0), Vector2.RIGHT)
 	# On the road: a bike rack stands on the west end of the kerb.
 	var avenue_y: float = (61 * TILE) + 16.0
 	Parts.add_spawn(_root, _root, &"from_14th_west", Vector2(56.0, avenue_y), Vector2.RIGHT)
 	Parts.add_spawn(_root, _root, &"from_14th_east", Vector2(STREET_150TH_WIDTH - 56.0, avenue_y), Vector2.LEFT)
+
+	# Substory #01 (Scene 2): the man eating a slice outside Jimmy's Pizza,
+	# the pizzeria on this sidewalk. Only there once Mrs. Russo has asked.
+	var cast := Node2D.new()
+	cast.set_script(load(CAST_SCRIPT))
+	cast.name = "PincheGatoCast"
+	cast.y_sort_enabled = true
+	Parts.own(_root, _root, cast)
+	_world = cast
+	var slice_man: Node2D = _npc("PizzaMan", Vector2(910, 1736), D + "pinche_gato_pizza_man.txt", 4, "PLACEHOLDER man with a slice")
+	_marker(slice_man, PG_QUEST, [1])
+	_gate(slice_man, PG_STAGE_FLAG, &"")
+	_world = _root
 
 	# The 150th Street stop south of 14th Avenue (OSM bus stop at 912, 2520).
 	var stop := Node2D.new()
@@ -499,6 +582,30 @@ func _gate(node: Node, show_if: StringName, hide_if: StringName, live: bool = tr
 	gate.set(&"hide_if", hide_if)
 	gate.set(&"live", live)
 	Parts.own(_root, node, gate)
+
+
+## Shown only while [param flag] equals [param value] (as text).
+func _gate_value(node: Node, flag: StringName, value: String) -> void:
+	var gate := Node.new()
+	gate.set_script(load(GATE_SCRIPT))
+	gate.name = "FlagGate"
+	gate.set(&"show_if", flag)
+	gate.set(&"show_if_value", value)
+	Parts.own(_root, node, gate)
+
+
+## A small animal that talks through the level's box (Pippo).
+func _pet(pet_name: String, at: Vector2, dialogue: String, verb: String) -> Node2D:
+	var pet := Node2D.new()
+	pet.set_script(load(PET_SCRIPT))
+	pet.name = pet_name
+	pet.position = at
+	pet.set(&"dialogue_path", dialogue)
+	pet.set(&"texture", load(KITTEN))
+	pet.set(&"verb", verb)
+	Parts.own(_root, _world, pet)
+	pet.set(&"dialogue_box", _box)
+	return pet
 
 
 func _chatter(chat_name: String, rect: Rect2, speakers: Array[Node2D], lines: PackedStringArray) -> void:

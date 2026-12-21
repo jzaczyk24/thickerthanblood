@@ -1,69 +1,122 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/world/door.gd" id="1_ik6b5"]
-[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="2_pjv5s"]
-[ext_resource type="Script" path="res://src/world/neighborhood/q14_stop.gd" id="3_ebct7"]
-[ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="4_y0xpo"]
-[ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="5_yg8kc"]
-[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="6_apls2"]
-[ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="7_2mjj6"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="8_4s1gk"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="1_ebct7"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="2_y0xpo"]
+[ext_resource type="Script" path="res://src/world/neighborhood/street_cast.gd" id="3_yg8kc"]
+[ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="4_apls2"]
+[ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="5_2mjj6"]
+[ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="6_4s1gk"]
+[ext_resource type="Script" path="res://src/world/neighborhood/q14_stop.gd" id="7_ljddi"]
+[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="8_8h220"]
+[ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="9_gwsfo"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="10_hwk16"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ljddi"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pr1xn"]
 size = Vector2(12, 416)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8h220"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qfkh"]
 size = Vector2(12, 416)
 
-[node name="WhitestoneLife" type="Node2D" unique_id=1255765931]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_af26x"]
+size = Vector2(12, 320)
+
+[node name="WhitestoneLife" type="Node2D" unique_id=1246243262]
 y_sort_enabled = true
 
-[node name="To14thAveWest" type="Area2D" parent="." unique_id=124475268]
+[node name="To14thAveWest" type="Area2D" parent="." unique_id=2127727976]
 position = Vector2(6, 2032)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("1_ik6b5")
+script = ExtResource("1_ebct7")
 target_level = "res://src/levels/whitestone/14th_ave_west.tscn"
 target_spawn = &"from_150th"
 
-[node name="Shape" type="CollisionShape2D" parent="To14thAveWest" unique_id=1132388006]
-shape = SubResource("RectangleShape2D_ljddi")
+[node name="Shape" type="CollisionShape2D" parent="To14thAveWest" unique_id=512694646]
+shape = SubResource("RectangleShape2D_pr1xn")
 
-[node name="To14thAveEast" type="Area2D" parent="." unique_id=2599762]
+[node name="To14thAveEast" type="Area2D" parent="." unique_id=1724073811]
 position = Vector2(2042, 2032)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("1_ik6b5")
+script = ExtResource("1_ebct7")
 target_level = "res://src/levels/whitestone/14th_ave_east.tscn"
 target_spawn = &"from_150th"
 
-[node name="Shape" type="CollisionShape2D" parent="To14thAveEast" unique_id=885300682]
-shape = SubResource("RectangleShape2D_8h220")
+[node name="Shape" type="CollisionShape2D" parent="To14thAveEast" unique_id=1005421877]
+shape = SubResource("RectangleShape2D_6qfkh")
 
-[node name="Spawn_from_14th_west" type="Marker2D" parent="." unique_id=1958390093]
+[node name="To12thRoadWest" type="Area2D" parent="." unique_id=77558220]
+position = Vector2(6, 288)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_ebct7")
+target_level = "res://src/levels/whitestone/12th_road.tscn"
+target_spawn = &"from_150th"
+
+[node name="Shape" type="CollisionShape2D" parent="To12thRoadWest" unique_id=1424964925]
+shape = SubResource("RectangleShape2D_af26x")
+
+[node name="Spawn_from_12th_west" type="Marker2D" parent="." unique_id=290572347]
+position = Vector2(56, 240)
+script = ExtResource("2_y0xpo")
+id = &"from_12th_west"
+facing = Vector2(1, 0)
+
+[node name="Spawn_from_14th_west" type="Marker2D" parent="." unique_id=1688470195]
 position = Vector2(56, 1968)
-script = ExtResource("2_pjv5s")
+script = ExtResource("2_y0xpo")
 id = &"from_14th_west"
 facing = Vector2(1, 0)
 
-[node name="Spawn_from_14th_east" type="Marker2D" parent="." unique_id=1467658332]
+[node name="Spawn_from_14th_east" type="Marker2D" parent="." unique_id=2091230232]
 position = Vector2(1992, 1968)
-script = ExtResource("2_pjv5s")
+script = ExtResource("2_y0xpo")
 id = &"from_14th_east"
 facing = Vector2(-1, 0)
 
-[node name="Q14Stop" type="Node2D" parent="." unique_id=447076640]
+[node name="PincheGatoCast" type="Node2D" parent="." unique_id=41509913]
 y_sort_enabled = true
-script = ExtResource("3_ebct7")
+script = ExtResource("3_yg8kc")
 
-[node name="Q14Woman" parent="Q14Stop" unique_id=1682105927 instance=ExtResource("4_y0xpo")]
+[node name="PizzaMan" parent="PincheGatoCast" unique_id=1699991371 instance=ExtResource("4_apls2")]
+position = Vector2(910, 1736)
+dialogue_path = "res://data/dialogue/pinche_gato_pizza_man.txt"
+start_facing = 4
+
+[node name="DebugName" type="Label" parent="PincheGatoCast/PizzaMan" unique_id=808577454 groups=["debug_only"]]
+z_index = 50
+offset_left = -60.0
+offset_top = -64.0
+offset_right = 181.0
+offset_bottom = -41.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "PLACEHOLDER man with a slice"
+horizontal_alignment = 1
+
+[node name="QuestMarker" type="Node2D" parent="PincheGatoCast/PizzaMan" unique_id=878949300]
+script = ExtResource("5_2mjj6")
+quest_id = &"substory_01_pinche_gato"
+stages = Array[int]([1])
+
+[node name="FlagGate" type="Node" parent="PincheGatoCast/PizzaMan" unique_id=337270291]
+script = ExtResource("6_4s1gk")
+show_if = &"quest_substory_01_pinche_gato"
+
+[node name="Q14Stop" type="Node2D" parent="." unique_id=847478975]
+y_sort_enabled = true
+script = ExtResource("7_ljddi")
+
+[node name="Q14Woman" parent="Q14Stop" unique_id=1894954603 instance=ExtResource("4_apls2")]
 position = Vector2(870, 2548)
 dialogue_path = "res://data/dialogue/whitestone_q14_woman.txt"
 start_facing = 0
 
-[node name="DebugName" type="Label" parent="Q14Stop/Q14Woman" unique_id=137194090 groups=["debug_only"]]
+[node name="DebugName" type="Label" parent="Q14Stop/Q14Woman" unique_id=499809920 groups=["debug_only"]]
 z_index = 50
 offset_left = -60.0
 offset_top = -64.0
@@ -75,15 +128,15 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER older woman"
 horizontal_alignment = 1
 
-[node name="FlagGate" type="Node" parent="Q14Stop/Q14Woman" unique_id=1527475670]
-script = ExtResource("5_yg8kc")
+[node name="FlagGate" type="Node" parent="Q14Stop/Q14Woman" unique_id=1564453110]
+script = ExtResource("6_4s1gk")
 hide_if = &"amb_q14_lift_ready"
 live = false
 
-[node name="Q14WomansCar" parent="Q14Stop" unique_id=1379557971 instance=ExtResource("6_apls2")]
+[node name="Q14WomansCar" parent="Q14Stop" unique_id=822619984 instance=ExtResource("8_8h220")]
 unique_name_in_owner = true
 position = Vector2(990, 2700)
-script = ExtResource("7_2mjj6")
+script = ExtResource("9_gwsfo")
 label_text = ""
 solid = true
 interactive = false
@@ -95,21 +148,21 @@ size = Vector2(120, 56)
 footprint_height = 56.0
 color = Color(0, 0, 0, 0)
 
-[node name="Art" type="Sprite2D" parent="Q14Stop/Q14WomansCar" unique_id=1301422562]
+[node name="Art" type="Sprite2D" parent="Q14Stop/Q14WomansCar" unique_id=2091181485]
 position = Vector2(0, -30)
 rotation = -1.5707964
-texture = ExtResource("8_4s1gk")
+texture = ExtResource("10_hwk16")
 
-[node name="FlagGate" type="Node" parent="Q14Stop/Q14WomansCar" unique_id=1040464333]
-script = ExtResource("5_yg8kc")
+[node name="FlagGate" type="Node" parent="Q14Stop/Q14WomansCar" unique_id=852174217]
+script = ExtResource("6_4s1gk")
 show_if = &"amb_q14_lift_ready"
 
-[node name="Q14WomanInCar" parent="Q14Stop" unique_id=1751797500 instance=ExtResource("4_y0xpo")]
+[node name="Q14WomanInCar" parent="Q14Stop" unique_id=1772073568 instance=ExtResource("4_apls2")]
 position = Vector2(870, 2690)
 dialogue_path = "res://data/dialogue/whitestone_q14_woman.txt"
 dialogue_section = &"lift"
 
-[node name="DebugName" type="Label" parent="Q14Stop/Q14WomanInCar" unique_id=69495273 groups=["debug_only"]]
+[node name="DebugName" type="Label" parent="Q14Stop/Q14WomanInCar" unique_id=129889500 groups=["debug_only"]]
 z_index = 50
 offset_left = -60.0
 offset_top = -64.0
@@ -121,6 +174,6 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER older woman (in her car)"
 horizontal_alignment = 1
 
-[node name="FlagGate" type="Node" parent="Q14Stop/Q14WomanInCar" unique_id=2064786597]
-script = ExtResource("5_yg8kc")
+[node name="FlagGate" type="Node" parent="Q14Stop/Q14WomanInCar" unique_id=2047027759]
+script = ExtResource("6_4s1gk")
 show_if = &"amb_q14_lift_ready"

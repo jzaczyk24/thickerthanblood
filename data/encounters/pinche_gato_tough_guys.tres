@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="1_enc"]
+[ext_resource type="Resource" path="res://data/enemies/tough_guy_a.tres" id="2_a"]
+[ext_resource type="Resource" path="res://data/enemies/tough_guy_b.tres" id="3_b"]
+
+[resource]
+script = ExtResource("1_enc")
+id = &"pinche_gato_tough_guys"
+enemies = Array[Resource]([ExtResource("2_a"), ExtResource("3_b")])
+solo = true
+escalation = -60
+after_dialogue = "res://data/dialogue/pinche_gato_after_fight.txt"

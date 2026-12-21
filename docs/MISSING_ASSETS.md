@@ -37,3 +37,10 @@ Volkov's three phase sheets (baked by `tools/bake_volkov_battle.gd`).
 NPC sprites and portraits for the side-story cast, storefronts and interiors
 (deli, barber, electronics shop, bakery, Morales apartment), props, vehicles,
 item icons and sounds: see WHITESTONE.md.
+
+## Substory #01 Pinche Gato
+
+Placeholders to replace: Pippo (orange kitten sprite `assets/placeholder/props/kitten.png`),
+the meow, hiss and purr sounds (`assets/placeholder/sfx/`, synthesised), the parked car
+(stock sedan prop), the two Tough Guys and the pizza-place man (generic NPC sprites), and
+portraits for Mrs. Russo, the old man and the tough guys.

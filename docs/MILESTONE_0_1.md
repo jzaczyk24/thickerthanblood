@@ -153,7 +153,7 @@ the slice's price and healing, and the street encounter's enemy.
 | # | Task | Depends on | Done when | Status |
 |---|---|---|---|---|
 | 18 | Quests: `QuestData` (stages, start condition, reward), quest progress in `GameState`, a minimal quest log in the pause menu | 5, 13 | Unit tests: start, advance, complete, reward once. | |
-| 19 | The substory: James's NPCs, dialogue and encounter wired together on the street | 9, 14, 17, 18 | Manual: play it start to finish. Test: scripted run reaches completion. **Needs James.** | |
+| 19 | The substory: James's NPCs, dialogue and encounter wired together on the street | 9, 14, 17, 18 | Manual: play it start to finish. Test: scripted run reaches completion. **Needs James.** | In review: Substory #01 Pinche Gato (ADR 0026, `tests/unit/test_pinche_gato.gd`) |
 | 20 | Save and load, one slot: location, position, health, stamina, money, inventory, equipment, flags, quest stages | 5, 12, 18 | Round-trip test compares the full state; a corrupt or missing file is handled. | **Done, in review** (`SaveGame`, ADR 0025; item menu "Save game" row) |
 | 21 | Title screen: New Game, Continue (only if a save exists), Quit | 20 | Manual: both paths start correctly. | **Done, in review** (Continue row first on the title, only when a save exists) |
 | 22 | Desktop export: Windows and macOS presets and a documented build command; builds launch and reach the title screen | 21 | Manual: run both builds. See limitations on macOS signing. | |

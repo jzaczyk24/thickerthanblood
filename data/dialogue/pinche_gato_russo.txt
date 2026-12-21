@@ -1,0 +1,53 @@
+# Substory #01: Pinche Gato. Mrs. Russo, 12th Road (Scenes 1 and 6).
+# The script is James's, approved verbatim (Milestone 0.1, Task 19). Lines marked
+# PLACEHOLDER are not in the script: they only cover talking to her at a moment
+# the script doesn't, so no conversation is ever empty. Replace them as you like.
+# Quest flag: quest_substory_01_pinche_gato (1 find Pippo ... 6 get Pippo home).
+
+== start
+[if quest_substory_01_pinche_gato_done] -> after
+[if quest_substory_01_pinche_gato = 6] -> homecoming
+[if quest_substory_01_pinche_gato] -> waiting
+-> scene_1
+
+== scene_1
+Mrs. Russo: Oh, Sergio, thank God! Have you seen my cat???
+Sergio: You got a cat?
+Mrs. Russo: Yeah, I adopted him last week. He's just a baby. He got out this morning when I went to go get my garbage cans.
+Sergio: What's the little guy look like?
+Mrs. Russo: Um... orange?
+Sergio: Anything else for me to work with?
+Mrs. Russo: Yes, he's such a handsome little guy.
+Sergio: ...gotcha. I'll keep an eye out.
+Mrs. Russo: Oh, his name is Pippo.
+Sergio: Pippo. Got it.
+~ set quest_substory_01_pinche_gato = 1
+SUBSTORY #01 OBJECTIVE: Find Pippo.
+-> END
+
+== waiting
+Mrs. Russo: PLACEHOLDER: Please, find Pippo.
+-> END
+
+== homecoming
+Mrs. Russo: Pippo!!!!
+~ do sfx_meow
+Pippo meows.
+Mrs. Russo: My pretty little boy, you must have been so scared.
+Sergio: (Looks at his scratched-up hand) He did OK.
+Mrs. Russo: Sergio, wait here, I need to get my purse.
+Sergio: No, seriously, don't worry about it. I'm just glad he's safe.
+Mrs. Russo: Then at least stay for lunch.
+Sergio: Thanks, but really, I'm good.
+Mrs. Russo: Sergio...
+Sergio: ...whatcha making?
+~ do pinche_gato_lunch
+HP AND SP FULLY RESTORED
+~ do title_card_substory_complete
+SUBSTORY COMPLETE
+~ do quest_done_substory_01_pinche_gato
+-> END
+
+== after
+Mrs. Russo: PLACEHOLDER: Hello, Sergio.
+-> END

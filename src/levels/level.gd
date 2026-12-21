@@ -28,6 +28,8 @@ func _ready() -> void:
 	interact_prompt.name = "InteractPrompt"
 	interact_prompt.player = player
 	add_child(interact_prompt)
+	# Announces achievements wherever they unlock.
+	add_child(AchievementToast.new())
 	if GameState.level_path == scene_file_path and GameState.has_return_point:
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false
@@ -44,6 +46,19 @@ func _ready() -> void:
 	elif not scene_file_path.is_empty():
 		GameState.set_location(scene_file_path, &"")
 	MusicManager.play_area(music_cue)
+	_play_after_fight.call_deferred()
+
+
+## The lines that follow a first win (EncounterData.after_dialogue), once the
+## level is up. Does nothing when there are none or this level has no box.
+func _play_after_fight() -> void:
+	var path: String = GameState.after_fight_dialogue
+	if path.is_empty() or dialogue_box == null or dialogue_box.is_open():
+		return
+	GameState.after_fight_dialogue = ""
+	var lines: DialogueScript = DialogueScript.load_file(path)
+	if lines != null:
+		dialogue_box.play(lines)
 
 
 func find_spawn(id: StringName) -> SpawnPoint:

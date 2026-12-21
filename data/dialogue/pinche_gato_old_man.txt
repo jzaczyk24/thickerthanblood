@@ -1,0 +1,7 @@
+# Substory #01: Pinche Gato. The old man by the driveway. His one scripted
+# conversation is inside pinche_gato_pippo.txt (Scene 4); this is only what he
+# says if you talk to him on his own. PLACEHOLDER: replace as you like.
+
+== start
+Old Man: PLACEHOLDER: Nice day for it.
+-> END

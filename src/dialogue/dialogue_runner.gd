@@ -17,6 +17,7 @@ var _section: StringName = &""
 var _index: int = 0
 var _running: bool = false
 var _open_options: Array[Dictionary] = []
+var _held: bool = false
 
 
 func _init(dialogue_script: DialogueScript, game_state: GameStateNode) -> void:
@@ -45,9 +46,27 @@ func start(section: StringName = DialogueScript.START) -> void:
 	advance()
 
 
-## Moves past the current line. Does nothing while a menu is open.
+## Called by a handler of [signal event_raised] to stop the runner before its
+## next step (a title card, a pause): nothing more is shown until
+## [method release]. Only meaningful while an event is being raised.
+func hold() -> void:
+	_held = true
+
+
+## Lets a held runner carry on with the next step.
+func release() -> void:
+	if _held:
+		_held = false
+		advance()
+
+
+func is_held() -> bool:
+	return _held
+
+
+## Moves past the current line. Does nothing while a menu is open or held.
 func advance() -> void:
-	if not _running or is_waiting_for_choice():
+	if not _running or is_waiting_for_choice() or _held:
 		return
 	while _running:
 		var steps: Array = dialogue.sections[_section]
@@ -79,6 +98,8 @@ func advance() -> void:
 				state.clear_flag(step["flag"])
 			DialogueScript.Kind.EVENT:
 				event_raised.emit(step["name"])
+				if _held:
+					return
 			DialogueScript.Kind.GOTO:
 				_jump(step["target"])
 

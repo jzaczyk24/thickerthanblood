@@ -14,7 +14,7 @@ extends ListMenu
 
 signal used(item: ItemData)
 
-enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS, CHALLENGES }
+enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS, CHALLENGES, KEY_ITEMS }
 
 var mode: Mode = Mode.MAIN
 ## Whose equipment is showing (index into the party).
@@ -102,6 +102,8 @@ func _show_main() -> void:
 		_rows.append(null)
 	options.append("Valuables (%d)" % GameState.inventory.get_valuables().size())
 	_rows.append("valuables")
+	options.append("Key Items (%d)" % GameState.inventory.get_key_items().size())
+	_rows.append("key_items")
 	if get_party().members.size() > 1:
 		options.append("Equipment: %s  (pick to switch)" % m.data.display_name)
 		_rows.append("member")
@@ -230,6 +232,26 @@ func show_valuables() -> void:
 	_update_footer()
 
 
+## The Key Items category: story items, with their descriptions. They do
+## nothing here: a quest event uses them and takes them back.
+func show_key_items() -> void:
+	mode = Mode.KEY_ITEMS
+	_rows.clear()
+	var options := PackedStringArray()
+	var bag: Inventory = GameState.inventory
+	for item: ItemData in bag.get_key_items():
+		var count: int = bag.get_count(item)
+		options.append(item.display_name if count == 1 else "%s   x%d" % [item.display_name, count])
+		_rows.append(item)
+	if _rows.is_empty():
+		options.append("(nothing)")
+		_rows.append(null)
+	options.append("Back")
+	_rows.append("back")
+	show_list("Key Items", options, "")
+	_update_footer()
+
+
 ## The tracked side stories (ADR 0019): what each one wants next. Ambient
 ## discoveries never show up here.
 func show_quests() -> void:
@@ -323,6 +345,11 @@ func _update_footer() -> void:
 				var why: String = Challenges.why_locked(challenge.id)
 				if not Challenges.is_done(challenge.id) and why != "":
 					text += "\n" + why
+		Mode.KEY_ITEMS:
+			text = "Needed for the story. They can't be sold, thrown out or used here."
+			if row is ItemData:
+				var key: ItemData = row
+				text = "%s\n%s" % [key.display_name, key.description]
 		Mode.VALUABLES:
 			text = "Only good for flipping at a buyer."
 			if row is ValuableData:
@@ -347,7 +374,7 @@ func _on_pick(index: int) -> void:
 			_pick_look(index)
 		Mode.VALUABLES:
 			_pick_valuable(index)
-		Mode.QUESTS, Mode.CHALLENGES:
+		Mode.QUESTS, Mode.CHALLENGES, Mode.KEY_ITEMS:
 			if _rows[index] is String:
 				_back()
 
@@ -397,6 +424,9 @@ func _pick_main(index: int) -> void:
 		return
 	if row is String and row == "valuables":
 		show_valuables()
+		return
+	if row is String and row == "key_items":
+		show_key_items()
 		return
 	if row is String and row == "quests":
 		show_quests()

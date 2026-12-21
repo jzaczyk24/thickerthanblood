@@ -237,7 +237,7 @@ func test_quest_log_tracks_quests_not_jokes() -> void:
 	for quest: QuestData in Quests.get_all():
 		if quest.neighborhood == "Whitestone" and quest.id != &"sergio_personal_story":
 			ids.append(quest.id)
-	assert_eq(ids, [&"barbers_story", &"communion_money", &"lawn_chair_summit"] as Array[StringName])
+	assert_eq(ids, [&"barbers_story", &"communion_money", &"lawn_chair_summit", &"substory_01_pinche_gato"] as Array[StringName])
 	for flag: StringName in GameState.get_flags():
 		assert_true(not String(flag).begins_with("achievement"), "no achievement for %s" % flag)
 
