@@ -53,6 +53,9 @@ var firearm: StringName = &""
 var free_draws: Array[Combatant] = []
 ## Extra lines for the message box: meter changes, Tina's orders, Heat.
 var notes: PackedStringArray = []
+## Short words to float over someone on the field, so a counter that worked
+## is visible where it happened: {"on": Combatant, "text": String}.
+var field_notes: Array[Dictionary] = []
 ## Portrait cut-ins to play, in order: {"speaker": String, "portrait":
 ## Texture2D or null, "text": String}. An empty speaker is a stage banner.
 var cut_ins: Array[Dictionary] = []

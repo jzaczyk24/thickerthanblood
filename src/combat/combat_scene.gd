@@ -63,6 +63,11 @@ const QUEUE_SLOT := Vector2(44, 44)
 const QUEUE_GAP: int = 4
 const PORTRAIT_SIZE := Vector2(32, 32)
 ## Where party members stand, by slot; enemies stack on the left.
+## Status names under each party row.
+const STATUS_COLOR := Color(0.78, 0.84, 1.0)
+const STATUS_WIDTH: float = 236.0
+## Words that show a counter worked (Open, Off balance, Ready).
+const FIELD_NOTE_COLOR := Color(1.0, 0.85, 0.35)
 const PARTY_SPOTS: Array[Vector2] = [Vector2(470, 150), Vector2(530, 182), Vector2(458, 214), Vector2(518, 246)]
 
 ## Seconds each action's message stays up before the next turn. Tests set 0.
@@ -955,9 +960,34 @@ func _on_action(action: BattleAction) -> void:
 			_popup(hit.target, "+%d" % (hit.healed if hit.healed > 0 else hit.stamina), Color(0.5, 1, 0.5))
 		if hit.departed:
 			_sprites[hit.target].visible = false
+	_float_field_notes(action)
 	_present(action)
 	_pose_action(action)
 	_just_acted = true
+
+
+## Full status names, in the order they landed: what the party row shows.
+func status_line(member: Combatant) -> String:
+	var names := PackedStringArray()
+	for effect: StatusEffect in member.statuses:
+		names.append(effect.data.display_name.trim_prefix("PLACEHOLDER "))
+	return ", ".join(names)
+
+
+## A counter that worked floats a word over whoever it changed (Open, Off
+## balance, Ready, Plan off), after the damage numbers, so the player can
+## see what their decision did. It names the effect, never the answer.
+func _float_field_notes(action: BattleAction) -> void:
+	for i: int in action.field_notes.size():
+		var note: Dictionary = action.field_notes[i]
+		var on: Combatant = note.get("on") as Combatant
+		if on == null or not _sprites.has(on):
+			continue
+		if turn_delay <= 0.0:
+			_popup(on, String(note["text"]), FIELD_NOTE_COLOR, 12.0 * i)
+		else:
+			get_tree().create_timer(0.35 + 0.25 * i).timeout.connect(
+					_popup.bind(on, String(note["text"]), FIELD_NOTE_COLOR, 0.0))
 
 
 ## Held battle poses from the party sheets:
@@ -1276,8 +1306,7 @@ func _refresh() -> void:
 		(row["sp"] as ProgressBar).max_value = s.get_max_stamina()
 		(row["sp"] as ProgressBar).value = s.stamina
 		var tags := PackedStringArray()
-		for effect: StatusEffect in member.statuses:
-			tags.append(effect.data.display_name.trim_prefix("PLACEHOLDER ").left(4))
+		(row["statuses"] as Label).text = status_line(member)
 		if member.guarding:
 			tags.append("Grd")
 		if member.tab_target != null:
@@ -1293,7 +1322,7 @@ func _refresh() -> void:
 		watch.visible = protector != null
 		watch.texture = protector.state.data.portrait if protector != null else null
 		if protector != null:
-			tags.append("<%s" % protector.get_display_name().left(4))
+			tags.append("<%s" % protector.get_display_name())
 		(row["numbers"] as Label).text = "HP %d/%d  SP %d/%d  %s" % [s.health, s.get_max_health(),
 				s.stamina, s.get_max_stamina(), " ".join(tags)]
 		(row["name"] as Label).add_theme_color_override(&"font_color",
@@ -1314,7 +1343,8 @@ func _refresh() -> void:
 			var label: Label = _enemy_names[enemy]
 			var base: String = _initials(enemy) if battle.enemies.size() > 1 else enemy.get_display_name()
 			label.text = base + ("  GUN" if enemy.in_hand == &"handgun" else "") \
-					+ ("  !" if not enemy.commitment.is_empty() else "") + ("  ?" if enemy.wavering else "")
+					+ ("  !" if not enemy.commitment.is_empty() else "") + ("  ?" if enemy.wavering else "") \
+					+ ("  OPEN" if enemy.exposed and not enemy.is_out() else "")
 		_sprites[enemy].modulate.a = 0.35 if enemy.is_out() else 1.0
 	if _escalation_label != null and battle.firearms != null:
 		var line: String = battle.firearms.describe()
@@ -1381,10 +1411,12 @@ func _flash(target: Combatant, hurt: bool) -> void:
 	tween.tween_property(sprite, ^"modulate", base, 0.2)
 
 
-func _popup(target: Combatant, text: String, color: Color) -> void:
+func _popup(target: Combatant, text: String, color: Color, raise: float = 0.0) -> void:
+	if not is_inside_tree() or not _sprites.has(target):
+		return
 	var label := _label(color)
 	label.text = text
-	label.position = _sprites[target].position + Vector2(-8, -_sprite_height(target) - 16)
+	label.position = _sprites[target].position + Vector2(-8, -_sprite_height(target) - 16 - raise)
 	add_child(label)
 	var tween: Tween = create_tween()
 	tween.tween_property(label, ^"position:y", label.position.y - 16, 0.6)
@@ -1477,14 +1509,16 @@ func _build() -> void:
 	_cursor.visible = false
 	add_child(_cursor)
 
-	var bottom := _panel(Vector2(8, 264), Vector2(624, 90))
+	# 100 tall (was 90 from 264): each party row now has a second line for
+	# full status names.
+	var bottom := _panel(Vector2(8, 255), Vector2(624, 100))
 	add_child(bottom)
 	var columns := HBoxContainer.new()
 	columns.add_theme_constant_override(&"separation", 12)
 	bottom.add_child(columns)
 	var left := VBoxContainer.new()
-	left.add_theme_constant_override(&"separation", 1)
-	left.custom_minimum_size = Vector2(350, 0)
+	left.add_theme_constant_override(&"separation", 0)
+	left.custom_minimum_size = Vector2(370, 0)
 	columns.add_child(left)
 	for member: Combatant in battle.party:
 		var line := HBoxContainer.new()
@@ -1492,16 +1526,16 @@ func _build() -> void:
 		left.add_child(line)
 		var name_label := _label(PARTY_COLOR)
 		name_label.text = member.get_display_name()
-		name_label.custom_minimum_size = Vector2(72, 0)
+		name_label.custom_minimum_size = Vector2(60, 0)
 		name_label.clip_text = true
 		line.add_child(name_label)
 		var bars := VBoxContainer.new()
 		bars.add_theme_constant_override(&"separation", 1)
 		bars.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		line.add_child(bars)
-		var hp := _bar(HEALTH_COLOR, Vector2(60, 4))
+		var hp := _bar(HEALTH_COLOR, Vector2(52, 4))
 		bars.add_child(hp)
-		var sp := _bar(STAMINA_COLOR, Vector2(60, 3))
+		var sp := _bar(STAMINA_COLOR, Vector2(52, 3))
 		bars.add_child(sp)
 		# Ettore's Watch: the wearer's face beside the ally they'll cover.
 		var watch := TextureRect.new()
@@ -1512,10 +1546,24 @@ func _build() -> void:
 		watch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		watch.visible = false
 		line.add_child(watch)
+		var right := VBoxContainer.new()
+		right.add_theme_constant_override(&"separation", -4)
+		right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(right)
 		var numbers := _label(Color.WHITE)
 		numbers.add_theme_font_size_override(&"font_size", 10)
-		line.add_child(numbers)
-		_party_rows[member] = {"name": name_label, "hp": hp, "sp": sp, "numbers": numbers, "watch": watch}
+		right.add_child(numbers)
+		# Statuses by their full names on their own line (balance pass,
+		# 2026-12-20: four-letter cuts were unreadable). Only an overlong
+		# list is cut, with an ellipsis.
+		var statuses := _label(STATUS_COLOR)
+		statuses.add_theme_font_size_override(&"font_size", 8)
+		statuses.clip_text = true
+		statuses.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		statuses.custom_minimum_size = Vector2(STATUS_WIDTH, 0)
+		right.add_child(statuses)
+		_party_rows[member] = {"name": name_label, "hp": hp, "sp": sp, "numbers": numbers, "watch": watch,
+				"statuses": statuses}
 
 	_menu_box = VBoxContainer.new()
 	_menu_box.add_theme_constant_override(&"separation", 0)
@@ -1535,7 +1583,7 @@ func _build() -> void:
 func _build_effects() -> void:
 	_escalation_label = _label(Color(0.7, 0.75, 0.8))
 	_escalation_label.add_theme_font_size_override(&"font_size", SMALL_FONT)
-	_escalation_label.position = Vector2(8, 246)
+	_escalation_label.position = Vector2(8, 237)
 	add_child(_escalation_label)
 	_mind_panel = PanelContainer.new()
 	var shade := StyleBoxFlat.new()

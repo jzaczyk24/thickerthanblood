@@ -241,6 +241,7 @@ func _contingency_plan() -> BattleAction:
 	if disruptions > 0:
 		action.notes.append("%s's plan is off: %s." % [owner.get_display_name(),
 				"it only buys him %d%%" % percent])
+		action.field_notes.append({"on": owner, "text": "Plan off"})
 	disruptions = 0
 	action.add_hit(hit)
 	action.amount = hit.healed
@@ -529,7 +530,8 @@ func _openings(action: BattleAction) -> void:
 		if slowed and not was_slowed and not _off_balance and battle.timeline.has(owner):
 			_off_balance = true
 			battle.shift_turn(owner, vk().off_balance_work)
-			action.notes.append("%s loses his footing." % owner.get_display_name())
+			action.notes.append("%s loses his footing: his next turn comes later." % owner.get_display_name())
+			action.field_notes.append({"on": owner, "text": "Off balance"})
 
 
 func _his_blow(action: BattleAction) -> void:
@@ -568,13 +570,17 @@ func _his_blow(action: BattleAction) -> void:
 			and action.ability.id != &"volkov_last_resort" and not owner.next_is_bonus:
 		owner.bonus_pending = true
 		action.notes.append("%s presses the advantage." % owner.get_display_name())
+		action.field_notes.append({"on": owner, "text": "Presses"})
 	if stepped_in or failed:
 		owner.exposed = true
-		action.notes.append("%s overcommits: he's open." % owner.get_display_name())
+		action.notes.append("%s overcommits: he's open%s." % [owner.get_display_name(),
+				", and his next turn comes later" if failed else ""])
+		action.field_notes.append({"on": owner, "text": "Open"})
 	var tina: Combatant = _tina()
 	if protected_by_tina and tina != null and not tina.is_out() and battle.timeline.has(tina):
 		battle.shift_turn(tina, -vk().anticipation_work)
-		action.notes.append("%s was ready for it." % tina.get_display_name())
+		action.notes.append("%s was ready for it: her turn comes sooner." % tina.get_display_name())
+		action.field_notes.append({"on": tina, "text": "Ready"})
 
 
 ## III: His Father's Son stays with Sergio (back on after a revive) and pays

@@ -32,6 +32,8 @@ var _bars: Array[ProgressBar] = []
 var _bar_labels: Array[Label] = []
 var _title: Label
 var _intent: Label
+## What's on him right now: his statuses, an opening, a disrupted plan.
+var _state: Label
 var _staging: Label
 var _left: TextureRect
 var _right: TextureRect
@@ -95,6 +97,9 @@ func _build() -> void:
 	_intent = _label(ALERT, 9)
 	_intent.position = Vector2(x, 122)
 	add_child(_intent)
+	_state = _label(Color(0.85, 0.88, 1.0), 8)
+	_state.position = Vector2(x, 134)
+	add_child(_state)
 	_left = _portrait(Vector2(300, 88))
 	_right = _portrait(Vector2(384, 88))
 	_right.flip_h = false
@@ -177,13 +182,43 @@ func refresh() -> void:
 	if vk != null and not kit.owner.commitment.is_empty() \
 			and (kit.owner.commitment["ability"] as AbilityData).id == &"volkov_initiative":
 		intent += ". If it lands: " + vk.projected_names()
+	if intent != "" and not kit.owner.commitment.is_empty():
+		intent += " " + timing_text()
 	_intent.text = ("! " + intent) if intent != "" else ""
+	_state.text = state_text()
 	var marked: Array[Combatant] = kit.marked()
 	var area: bool = not kit.owner.commitment.is_empty() and marked.is_empty() \
 			and (kit.owner.commitment["ability"] as AbilityData).target == AbilityData.Target.ALL_ENEMIES
 	for member: Combatant in _marks:
 		_marks[member].visible = not member.is_out() and (marked.has(member) or area)
 		_marks[member].text = "TARGET" if marked.has(member) else "ALL"
+
+
+## When an announced move can land, counted in party moves (the window the
+## party has to answer it). Says when, never what to do about it.
+func timing_text() -> String:
+	var c: Dictionary = kit.owner.commitment
+	if c.is_empty() or combat == null or combat.battle == null or combat.battle.firearms == null:
+		return ""
+	var left: int = int(c.get("at", 0)) + int(c.get("need", 0)) - combat.battle.firearms.party_decisions
+	if left <= 0:
+		return "(lands on his next turn)"
+	return "(lands after %d more party move%s)" % [left, "" if left == 1 else "s"]
+
+
+## The visible state of the boss: statuses by full name and (Volkov, I)
+## how disrupted his Contingency Plan is. An opening shows on his name.
+func state_text() -> String:
+	var parts := PackedStringArray()
+	var names := PackedStringArray()
+	for effect: StatusEffect in kit.owner.statuses:
+		names.append(effect.data.display_name.trim_prefix("PLACEHOLDER "))
+	if not names.is_empty():
+		parts.append("On him: " + ", ".join(names))
+	var vk: VolkovKit = kit as VolkovKit
+	if vk != null and kit.phase == 0 and vk.disruptions > 0:
+		parts.append("plan disrupted x%d" % vk.disruptions)
+	return "  ·  ".join(parts)
 
 
 func show_staging(lines: PackedStringArray) -> void:
