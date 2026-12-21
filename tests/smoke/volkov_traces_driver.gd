@@ -64,7 +64,7 @@ func _ready() -> void:
 ## Darius spends his turn on Juke whenever he has the Heat and isn't set already.
 func _maybe_juke(fight: Battle) -> bool:
 	var me: Combatant = fight.get_current_actor()
-	if me.state.data.id != &"dee":
+	if me.state.data.id != &"darius":
 		return false
-	var dee: DeeKit = me.kit as DeeKit
-	return dee != null and dee.why_not_juke() == "" and fight.use_signature(1) != null
+	var darius: DariusKit = me.kit as DariusKit
+	return darius != null and darius.why_not_juke() == "" and fight.use_signature(1) != null

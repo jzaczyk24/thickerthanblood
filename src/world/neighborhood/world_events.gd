@@ -24,7 +24,7 @@ const Q14_VISITS_BEFORE_LIFT: int = 3
 ## Flags that only code sets, which dialogue may still read. The dialogue
 ## tests accept these (and any quest_ flag) without a matching ~ set.
 const CODE_FLAGS: Array[StringName] = [
-	&"summit_has_coffee", &"has_missing_delivery", &"has_dees_stock",
+	&"summit_has_coffee", &"has_missing_delivery", &"has_darius_stock",
 	&"amb_q14_line", &"amb_q14_visits", &"amb_q14_lift_ready", &"barber_heard_this_visit",
 	&"whitestone_car_parked_east", QuestEvents.OVERNIGHT,
 ]

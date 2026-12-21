@@ -44,7 +44,7 @@ func show_sell() -> void:
 
 
 ## Asks to confirm selling [param basket] (item -> count) with the full
-## breakdown: base value, Dee's bonus, total.
+## breakdown: base value, Darius's bonus, total.
 func confirm_valuables(basket: Dictionary) -> void:
 	_basket = basket
 	_refresh()
@@ -103,7 +103,7 @@ func _shelves() -> Array[ItemData]:
 	return _shop.get_stock(GameState.progression.wholesale_items())
 
 
-## Dee's storefront opens with the story (its flag).
+## Darius's storefront opens with the story (its flag).
 func is_open_now() -> bool:
 	return _shop.requires_flag == &"" or GameState.is_flag_set(_shop.requires_flag)
 
@@ -115,7 +115,7 @@ func _on_pick(index: int) -> void:
 	if not _basket.is_empty():
 		if index == 0:
 			var q: Dictionary = Resale.sell(_basket, _shop, GameState)
-			set_message("Sold for %s (%s of it Dee's bonus)." % [ShopData.format_money(q["total"]),
+			set_message("Sold for %s (%s of it Darius's bonus)." % [ShopData.format_money(q["total"]),
 					ShopData.format_money(q["bonus"])] if not q.is_empty() else "They won't take that.")
 		_basket = {}
 		_refresh()

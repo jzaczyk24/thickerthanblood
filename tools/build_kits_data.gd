@@ -24,16 +24,16 @@ var _st: Dictionary = {}
 
 
 func _initialize() -> void:
-	for dir: String in [STATUSES, CONTACTS, ABILITIES + "sergio", ABILITIES + "alex", ABILITIES + "dee", ABILITIES + "tina"]:
+	for dir: String in [STATUSES, CONTACTS, ABILITIES + "sergio", ABILITIES + "alex", ABILITIES + "darius", ABILITIES + "tina"]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	_statuses()
 	var sergio: Array[AbilityData] = _skills("sergio", _sergio_skills())
 	var alex: Array[AbilityData] = _skills("alex", _alex_skills())
-	var dee: Array[AbilityData] = _skills("dee", _dee_skills())
+	var darius: Array[AbilityData] = _skills("darius", _darius_skills())
 	var tina: Array[AbilityData] = _skills("tina", _tina_skills())
 	_attach("player", sergio, _sergio_kit())
 	_attach("alex", alex, _alex_kit())
-	_attach("dee", dee, _dee_kit())
+	_attach("darius", darius, _darius_kit())
 	_attach("tina", tina, _tina_kit())
 	print("kit data written")
 	quit()
@@ -145,7 +145,7 @@ func _alex_skills() -> Array:
 	]
 
 
-func _dee_skills() -> Array:
+func _darius_skills() -> Array:
 	var T := AbilityData.Target
 	var W := AbilityData.Weight
 	return [
@@ -324,17 +324,17 @@ func _alex_kit() -> AlexKitData:
 	return load(KITS + "alex.tres")
 
 
-func _dee_kit() -> DeeKitData:
-	var kit := DeeKitData.new()
-	kit.id = &"dee"
+func _darius_kit() -> DariusKitData:
+	var kit := DariusKitData.new()
+	kit.id = &"darius"
 	kit.signature_name = "Heat"
 	kit.ultimate_name = "Everything Must Go"
 	kit.ultimate_description = "Spend the streak: every move he's got, then the scuff."
-	kit.hot_portrait = load(FRIENDS + "dee_2002_grin.png")
-	kit.scuff_portrait = load(FRIENDS + "dee_2002_angry.png")
+	kit.hot_portrait = load(FRIENDS + "darius_2002_grin.png")
+	kit.scuff_portrait = load(FRIENDS + "darius_2002_angry.png")
 	kit.juke_status = _st["juked"]
-	_save(kit, KITS + "dee.tres")
-	return load(KITS + "dee.tres")
+	_save(kit, KITS + "darius.tres")
+	return load(KITS + "darius.tres")
 
 
 func _tina_kit() -> TinaKitData:

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ProgressionEventData" format=3]
+
+[ext_resource type="Script" path="res://src/progression/progression_event_data.gd" id="1_gkp3n"]
+
+[resource]
+script = ExtResource("1_gkp3n")
+id = &"meal_alex_darius"
+display_name = "PLACEHOLDER shared meal (alex_darius)"
+repeatable = true
+bond_points = Dictionary[StringName, int]({
+&"alex_darius": 10
+})

@@ -54,7 +54,7 @@ var skip_next: bool = false
 ## Five Finger Discount already lifted this fighter's item.
 var stolen_from: bool = false
 ## Put It on My Tab: this fighter's next ordinary damaging action against
-## [member tab_target] is a guaranteed critical; [member tab_from] is Dee.
+## [member tab_target] is a guaranteed critical; [member tab_from] is Darius.
 var tab_target: Combatant = null
 var tab_from: Combatant = null
 ## Firearms (ADR 0015): what's in this fighter's hand (&"" holstered,

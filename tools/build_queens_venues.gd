@@ -79,13 +79,13 @@ func _jackson_heights_restaurant() -> void:
 	_save(VENUES + "jackson_heights_restaurant.tscn")
 
 
-## Jamaica: Dee's storefront (Paid in Full) and the Jamaica teacher.
+## Jamaica: Darius's storefront (Paid in Full) and the Jamaica teacher.
 func _jamaica_storefront() -> void:
 	var size := Vector2i(16, 12)
 	_venue("JamaicaStorefront", size, &"sutphin", STOREFRONT_SCRIPT)
 	_block("EmptyShelves", Vector2(4 * TILE, 3 * TILE + 24), Vector2(5 * TILE, 20), 30.0, Color(0.45, 0.45, 0.5))
-	var dee: Node2D = _npc("Dee", Vector2(6 * TILE, 5 * TILE), D + "queens_dee_storefront.txt", 0, "PLACEHOLDER Dee (stand-in figure)")
-	_marker(dee, &"paid_in_full", [0, 5])
+	var darius: Node2D = _npc("Darius", Vector2(6 * TILE, 5 * TILE), D + "queens_darius_storefront.txt", 0, "PLACEHOLDER Darius (stand-in figure)")
+	_marker(darius, &"paid_in_full", [0, 5])
 	var tenant: Node2D = _npc("NextTenant", Vector2(8 * TILE, 5 * TILE), "", 0, "PLACEHOLDER next tenant")
 	var gate := Node.new()
 	gate.set_script(load(GATE_SCRIPT))
@@ -94,7 +94,7 @@ func _jamaica_storefront() -> void:
 	gate.set(&"show_if_value", "5")
 	Parts.own(_root, tenant, gate)
 	_npc("Teacher", Vector2(13 * TILE, 4 * TILE), D + "queens_jamaica_teacher.txt", 0, "PLACEHOLDER Jamaica teacher")
-	# The morning after: four boxes on the floor and Dee's truck out front.
+	# The morning after: four boxes on the floor and Darius's truck out front.
 	var haul := Node2D.new()
 	haul.set_script(load(HAUL_SCRIPT))
 	haul.name = "BoxHaul"
@@ -104,12 +104,12 @@ func _jamaica_storefront() -> void:
 	_world = haul
 	for i: int in 4:
 		_prop("Box%d" % (i + 1), Rect2(Vector2((2 + i * 1.5) * TILE, 8 * TILE), Vector2(24, 20)), BOX, "box", true, true)
-	_prop("Truck", Rect2(Vector2(11 * TILE, 8 * TILE), Vector2(3 * TILE, 40)), Color(0.85, 0.85, 0.85), "Dee's truck", true, true)
+	_prop("Truck", Rect2(Vector2(11 * TILE, 8 * TILE), Vector2(3 * TILE, 40)), Color(0.85, 0.85, 0.85), "Darius's truck", true, true)
 	_world = world
 	_save(VENUES + "jamaica_storefront.tscn")
 
 
-## Long Island City: the warehouse tenants (The Walking Stick), Dee's stock
+## Long Island City: the warehouse tenants (The Walking Stick), Darius's stock
 ## (Paid in Full) and the LIC teacher.
 func _lic_warehouse() -> void:
 	var size := Vector2i(18, 12)
@@ -120,9 +120,9 @@ func _lic_warehouse() -> void:
 	for n: int in range(1, 4):
 		_npc("TenantMove%d" % n, Vector2((2 + n * 3) * TILE, 8 * TILE), D + "queens_lic_tenant_move_%d.txt" % n, 0,
 				"PLACEHOLDER tenant moving out %d" % n)
-	_loot("DeesStock", Vector2(15 * TILE, 4 * TILE), &"dees_stock_pickup", "Dee's stock",
-			["res://data/items/quest/dees_stock.tres"])
-	var stock: Node = _world.get_node(^"DeesStock")
+	_loot("DariusStock", Vector2(15 * TILE, 4 * TILE), &"darius_stock_pickup", "Darius's stock",
+			["res://data/items/quest/darius_stock.tres"])
+	var stock: Node = _world.get_node(^"DariusStock")
 	var gate := Node.new()
 	gate.set_script(load(GATE_SCRIPT))
 	gate.name = "FlagGate"

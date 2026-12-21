@@ -13,9 +13,9 @@ speed = 2
 script = ExtResource("3_tb3cl")
 effect = &"heat_on_crit"
 display_name = "Jamaica Avenue Exclusive"
-description = "Dee earns one additional Heat on a critical, capped at five."
+description = "Darius earns one additional Heat on a critical, capped at five."
 amount = 1
-benefits = Array[StringName]([&"dee"])
+benefits = Array[StringName]([&"darius"])
 affects = "Heat"
 
 [resource]

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_q1pfs"]
 [ext_resource type="Resource" path="res://data/loadouts/sergio_street_brawler.tres" id="2_g404j"]
 [ext_resource type="Resource" path="res://data/loadouts/alex_underboss.tres" id="3_5yet8"]
-[ext_resource type="Resource" path="res://data/loadouts/dee_glass_cannon.tres" id="4_rrqwy"]
+[ext_resource type="Resource" path="res://data/loadouts/darius_glass_cannon.tres" id="4_rrqwy"]
 [ext_resource type="Resource" path="res://data/loadouts/tina_combat_medic.tres" id="5_nt541"]
 [ext_resource type="Script" path="res://src/combat/boss/gantry_preset.gd" id="6_5dyup"]
 
@@ -15,7 +15,7 @@ description = "Starts in III at 10% with only Tina, to finish on a counter with 
 members = Array[StringName]([&"tina"])
 loadouts = Dictionary[StringName, ExtResource("1_q1pfs")]({
 &"alex": ExtResource("3_5yet8"),
-&"dee": ExtResource("4_rrqwy"),
+&"darius": ExtResource("4_rrqwy"),
 &"player": ExtResource("2_g404j"),
 &"tina": ExtResource("5_nt541")
 })

@@ -24,13 +24,13 @@ without touching individual scenes.
   gives every present pair a little (shared fights).
 - Rewards: flags and items are granted when earned; everything else is read at fight start by
   `Progression.prepare_kit`, which returns a per-fight copy of the kit (Tina's charges and
-  Stabilize, Dee's Heat and openings, Alex's network, call strength, Influence and Everybody Eats,
+  Stabilize, Darius's Heat and openings, Alex's network, call strength, Influence and Everybody Eats,
   Sergio's style ranks and completed neighborhoods). Sergio's teachers add skills to his Combatant
-  for the fight. Dee's wholesale discount and stock apply in shops.
+  for the fight. Darius's wholesale discount and stock apply in shops.
 - Pair attacks (src/combat/duos.gd): unlocked at arc rank 2. They spend the initiator's turn,
   delay the partner by 35, need both able to act, once per pair per fight; the Team command
   previews both costs. Thicker Than Blood: all six arcs complete, all four conscious with
-  ultimates ready, empties all four meters; Alex calls backup, Tina prepares the crew, Dee opens,
+  ultimates ready, empties all four meters; Alex calls backup, Tina prepares the crew, Darius opens,
   Sergio finishes; full party recovery and very heavy damage.
 - Relationship menu (src/ui/relationship_menu.gd) from the item menu's last row: arcs, ranks,
   points, every reward earned or pending, pair attacks, training trees, Thicker Than Blood.
@@ -40,6 +40,6 @@ without touching individual scenes.
 ## Consequences
 
 - Thresholds, which rank grants what, reward numbers and texts are PLACEHOLDER for James. Alex's
-  "basic favor" is read as Family Business and Dee's counters as You Missed (flagged).
+  "basic favor" is read as Family Business and Darius's counters as You Missed (flagged).
 - Not built: layered musical motifs for Thicker Than Blood (no stems), boss phase boundaries,
   relationship-based Panic recovery, real meal and side-story scenes (they fire the events).

@@ -69,7 +69,7 @@ func _clothing() -> void:
 	_piece(d, "tactical_trousers", "Tactical trousers", K.BOTTOM, PLACEHOLDER, 5000, {"defense": 2, "speed": 1})
 	_piece(d, "white_uptowns", "White Uptowns", K.FOOTWEAR, PLACEHOLDER, 8000, {"speed": 2})
 	_piece(d, "italian_loafers", "Italian loafers", K.FOOTWEAR, PLACEHOLDER, 40000, {"speed": 1, "luck": 1})
-	# Dee's Fresh Out the Box reads premium_sneakers.
+	# Darius's Fresh Out the Box reads premium_sneakers.
 	_piece(d, "basketball_sneakers", "Basketball sneakers", K.FOOTWEAR, PLACEHOLDER, 12000, {"speed": 3},
 			{"tags": [&"premium_sneakers"]})
 	_piece(d, "duty_boots", "Duty boots", K.FOOTWEAR, PLACEHOLDER, 7000, {"defense": 1, "speed": 1})
@@ -145,10 +145,10 @@ func _heirlooms() -> void:
 		_passive(&"full_influence", "Signet Ring", "Alex starts at full Influence.", 1, {"affects": "Influence"}),
 		_passive(&"terms_odds", "Signet Ring", "Better odds when terms are possible.", 1,
 				{"affects": "The Sit-Down", "dormant_reason": "The Sit-Down always works when terms are possible; there are no odds to improve yet."})]}))
-	_piece(d, "dees_first_chain", "Dee’s First Chain", K.ACCESSORY, PLACEHOLDER, 0, {},
-			_with(keep, {"allowed": [&"dee"], "passives": [
-		_passive(&"keep_half_heat", "Dee’s First Chain",
-				"Dee keeps half his Heat on a clean hit, rounded down. Spending Heat still empties the meter.", 1,
+	_piece(d, "darius_first_chain", "Darius’s First Chain", K.ACCESSORY, PLACEHOLDER, 0, {},
+			_with(keep, {"allowed": [&"darius"], "passives": [
+		_passive(&"keep_half_heat", "Darius’s First Chain",
+				"Darius keeps half his Heat on a clean hit, rounded down. Spending Heat still empties the meter.", 1,
 				{"affects": "Heat"})]}))
 	_piece(d, "tinas_first_responder_badge", "Tina’s First Responder Badge", K.ACCESSORY, PLACEHOLDER, 0, {},
 			_with(keep, {"allowed": [&"tina"], "passives": [
@@ -200,8 +200,8 @@ func _neighborhood() -> void:
 	_piece(d, "jamaica_avenue_exclusive", "Jamaica Avenue Exclusive", K.FOOTWEAR, PLACEHOLDER, 15000,
 			{"speed": 2}, _with(grail, {"passives": [
 		_passive(&"heat_on_crit", "Jamaica Avenue Exclusive",
-				"Dee earns one additional Heat on a critical, capped at five.", 1,
-				{"benefits": [&"dee"], "affects": "Heat"})]}))
+				"Darius earns one additional Heat on a critical, capped at five.", 1,
+				{"benefits": [&"darius"], "affects": "Heat"})]}))
 	_piece(d, "local_79_work_boots", "Local 79 Work Boots", K.FOOTWEAR, PLACEHOLDER, 11000, {"defense": 2},
 			_with(grail, {"passives": [
 		_passive(&"steady_footing", "Local 79", "Resist all knockback, stagger and turn delay.", 1,
@@ -217,7 +217,7 @@ func _loadouts() -> void:
 			"cargo_pants", "white_uptowns", "morales_family_rosary", "ettores_watch"])
 	_loadout("alex_underboss", "Alex · The Underboss", &"alex", ["", "italian_suit_jacket",
 			"tailored_trousers", "italian_loafers", "swiss_automatic", "two_way_pager"])
-	_loadout("dee_glass_cannon", "Dee · Glass Cannon", &"dee", ["durag", "throwback_jersey", "baggy_denim",
+	_loadout("darius_glass_cannon", "Darius · Glass Cannon", &"darius", ["durag", "throwback_jersey", "baggy_denim",
 			"basketball_sneakers", "diamond_studs", "lucky_metrocard"])
 	_loadout("tina_combat_medic", "Tina · Combat Medic", &"tina", ["ems_cap", "ems_duty_jacket",
 			"tactical_trousers", "duty_boots", "ems_trauma_shears", "rosary"])

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_b3y6h"]
 [ext_resource type="Resource" path="res://data/loadouts/sergio_street_brawler.tres" id="2_xbjcv"]
 [ext_resource type="Resource" path="res://data/loadouts/alex_underboss.tres" id="3_d7u88"]
-[ext_resource type="Resource" path="res://data/loadouts/dee_glass_cannon.tres" id="4_b7rcr"]
+[ext_resource type="Resource" path="res://data/loadouts/darius_glass_cannon.tres" id="4_b7rcr"]
 [ext_resource type="Resource" path="res://data/loadouts/tina_combat_medic.tres" id="5_eed8p"]
 [ext_resource type="Script" path="res://src/combat/boss/gantry_preset.gd" id="6_bnu47"]
 
@@ -14,7 +14,7 @@ display_name = "Start in II"
 description = "The baseline party straight into Collateral Damage."
 loadouts = Dictionary[StringName, ExtResource("1_b3y6h")]({
 &"alex": ExtResource("3_d7u88"),
-&"dee": ExtResource("4_b7rcr"),
+&"darius": ExtResource("4_b7rcr"),
 &"player": ExtResource("2_xbjcv"),
 &"tina": ExtResource("5_eed8p")
 })

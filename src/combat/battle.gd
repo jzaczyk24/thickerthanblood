@@ -23,7 +23,7 @@ signal ended(outcome: Outcome)
 
 enum Outcome { ONGOING, VICTORY, DEFEAT, ESCAPED }
 
-## Active party slots (Sergio, Alex, Dee, Tina).
+## Active party slots (Sergio, Alex, Darius, Tina).
 const MAX_PARTY: int = 4
 ## Damage varies by up to this percentage either way.
 const DAMAGE_VARIANCE_PERCENT: int = 10
@@ -893,7 +893,7 @@ static func hit_chance(by: Combatant, on: Combatant) -> int:
 
 
 ## Chance, 0-100, that [param by] hits [param on] after [param on]'s
-## evasion points (Boxer style, Dee at Heat 4).
+## evasion points (Boxer style, Darius at Heat 4).
 static func hit_odds(by: Combatant, on: Combatant) -> int:
 	var evasion: int = on.get_points(&"evasion")
 	var base: int = mini(hit_chance(by, on) + by.get_points(&"accuracy"), MAX_HIT_CHANCE)
@@ -904,7 +904,7 @@ static func hit_odds(by: Combatant, on: Combatant) -> int:
 
 ## Chance, 0-100, of a critical from [param by] with [param ability]:
 ## half LCK plus the move's bonus (capped), then crit points from statuses
-## and kits (Dee's Heat) on top.
+## and kits (Darius's Heat) on top.
 static func crit_chance(by: Combatant, ability: AbilityData) -> int:
 	var bonus: int = ability.crit_bonus if ability != null else 0
 	return clampi(clampi(by.get_stat(&"luck") / 2 + bonus, 0, MAX_CRIT_CHANCE) + by.get_points(&"crit"), 0, 100)
@@ -931,7 +931,7 @@ func _run_attack(by: Combatant, target: Combatant, notes: PackedStringArray = []
 	return _finish(action, attack_recovery(by))
 
 
-## A kit's version of the basic attack (Dee's extra hit at Heat 3, style
+## A kit's version of the basic attack (Darius's extra hit at Heat 3, style
 ## stagger), or null for the plain one.
 func _basic_attack(by: Combatant) -> AbilityData:
 	if by.kit == null and not by.is_party():
@@ -1333,7 +1333,7 @@ func _tick_dread(actor: Combatant, action: BattleAction) -> void:
 	action.notes.append("You knew this was coming.")
 
 
-## Put It on My Tab: Dee spends three Heat; [param ally] moves up and their
+## Put It on My Tab: Darius spends three Heat; [param ally] moves up and their
 ## next ordinary damaging action against the chosen enemy (index
 ## [param pick] into the living enemies) is a guaranteed critical.
 func _put_on_my_tab(action: BattleAction, by: Combatant, ally: Combatant, pick: int) -> void:

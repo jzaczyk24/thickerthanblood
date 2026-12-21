@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_j4bu7"]
 [ext_resource type="Resource" path="res://data/loadouts/sergio_street_brawler.tres" id="2_hv7da"]
 [ext_resource type="Resource" path="res://data/loadouts/alex_underboss.tres" id="3_w24hh"]
-[ext_resource type="Resource" path="res://data/loadouts/dee_glass_cannon.tres" id="4_n7wcq"]
+[ext_resource type="Resource" path="res://data/loadouts/darius_glass_cannon.tres" id="4_n7wcq"]
 [ext_resource type="Resource" path="res://data/loadouts/tina_combat_medic.tres" id="5_r4ty6"]
 [ext_resource type="Script" path="res://src/combat/boss/gantry_preset.gd" id="6_yeyik"]
 
@@ -14,7 +14,7 @@ display_name = "Main story, Sergio wears the watch"
 description = "The baseline with Ettore's Watch on Sergio."
 loadouts = Dictionary[StringName, ExtResource("1_j4bu7")]({
 &"alex": ExtResource("3_w24hh"),
-&"dee": ExtResource("4_n7wcq"),
+&"darius": ExtResource("4_n7wcq"),
 &"player": ExtResource("2_hv7da"),
 &"tina": ExtResource("5_r4ty6")
 })

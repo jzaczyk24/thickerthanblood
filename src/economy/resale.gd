@@ -2,8 +2,8 @@ class_name Resale
 extends RefCounted
 ## Flipping Valuables for cash (docs/QUEENS_DEEP_CUTS.md, "Electronics";
 ## ADR 0018). A buyer ([ShopData] with [member ShopData.buys]) pays the
-## base value plus Dee's relationship bonus, chosen once per sale: the best
-## rate unlocked at that buyer. Family's 50% comes through Dee's wholesale
+## base value plus Darius's relationship bonus, chosen once per sale: the best
+## rate unlocked at that buyer. Family's 50% comes through Darius's wholesale
 ## network, so only a buyer on it ([member ShopData.wholesale_network], his
 ## storefront) pays it; others top out at Trusted. The bonus is worked out on
 ## the whole basket and rounded down to whole dollars once.
@@ -11,12 +11,12 @@ extends RefCounted
 const TIERS: Array[String] = ["Stranger", "Acquaintance", "Friend", "Trusted", "Family"]
 const BONUS: Array[int] = [0, 10, 20, 30, 50]
 ## The arc that sets the tier.
-const DEE_BOND: StringName = &"sergio_dee"
+const DARIUS_BOND: StringName = &"sergio_darius"
 
 
-## Dee relationship tier, 0 (Stranger) to 4 (Family): his arc with Sergio.
+## Darius relationship tier, 0 (Stranger) to 4 (Family): his arc with Sergio.
 static func tier(progression: Progression) -> int:
-	return clampi(progression.rank(DEE_BOND), 0, TIERS.size() - 1) if progression != null else 0
+	return clampi(progression.rank(DARIUS_BOND), 0, TIERS.size() - 1) if progression != null else 0
 
 
 ## The best bonus [param shop] pays at today's tier.
@@ -59,9 +59,9 @@ static func quote(basket: Dictionary, percent: int) -> Dictionary:
 			"percent": percent, "lines": lines}
 
 
-## The confirmation text: base value, the extra cash Dee secured, total.
+## The confirmation text: base value, the extra cash Darius secured, total.
 static func describe(q: Dictionary, progression: Progression) -> String:
-	return "Base value %s\nDee's bonus (%s, %d%%) %s\nTotal %s" % [ShopData.format_money(q["base"]),
+	return "Base value %s\nDarius's bonus (%s, %d%%) %s\nTotal %s" % [ShopData.format_money(q["base"]),
 			TIERS[tier(progression)], q["percent"], ShopData.format_money(q["bonus"]),
 			ShopData.format_money(q["total"])]
 

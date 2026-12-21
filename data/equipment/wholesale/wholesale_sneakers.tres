@@ -16,6 +16,6 @@ modifiers = SubResource("Resource_ouvik")
 tags = Array[StringName]([&"premium_sneakers"])
 id = &"wholesale_sneakers"
 display_name = "PLACEHOLDER wholesale sneakers"
-description = "PLACEHOLDER: only through Dee's wholesale connections."
+description = "PLACEHOLDER: only through Darius's wholesale connections."
 price = 12000
 usable_in_combat = false

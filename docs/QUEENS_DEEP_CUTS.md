@@ -34,7 +34,7 @@ In 2002 use the same camera and the same curb. This time the brothers are in the
 
 **The forbidden room.** Inspect the formal couch. *You have defeated considerably more dangerous men than the woman who would kill you for sitting here.*
 
-**The stereo.** One speaker didn’t work. It was a loose wire. Keep the $50 secondhand stereo playable in Sergio’s room. When Dee finally learns why Sergio kept it, give him the stack of tapes to straighten. No resale prompt.
+**The stereo.** One speaker didn’t work. It was a loose wire. Keep the $50 secondhand stereo playable in Sergio’s room. When Darius finally learns why Sergio kept it, give him the stack of tapes to straighten. No resale prompt.
 
 ## Flushing
 
@@ -57,15 +57,15 @@ Open **Get soup dumplings** as an optional lunch stop. Never interrupt a chase f
 > I got a lamb shank braisin’ while I’m out here misbehavin’<br>
 > My mother put my plate away, I told her save the gravy.
 
-> **Dee**  That kid’s actually nice.
+> **Darius**  That kid’s actually nice.
 >
 > **Sergio**  What’s his name?
 >
-> **Dee**  Fuck if I know.
+> **Darius**  Fuck if I know.
 
 Next visit he’s arguing about how to cook lamb. Keep him unnamed. No marker, portrait unlock or knowing wink.
 
-**Everybody Beats the Whiz.** A clerk is selling the future of DVD beneath a wall of rear-projection TVs. Dee mutters wholesale prices as you move down the aisle. Inspect a detachable stereo faceplate in the glove compartment outside. Keep the [anti-skip accessory](COMBAT_DESIGN.md#neighborhood-gear) distinct from the ordinary CD player.
+**Everybody Beats the Whiz.** A clerk is selling the future of DVD beneath a wall of rear-projection TVs. Darius mutters wholesale prices as you move down the aisle. Inspect a detachable stereo faceplate in the glove compartment outside. Keep the [anti-skip accessory](COMBAT_DESIGN.md#neighborhood-gear) distinct from the ordinary CD player.
 
 **The RKO.** Use the closed theater at Northern and Main as a landmark. An old man describes the lobby in enough detail that Alex lets him finish. Save a fictional interior for an optional exploration pass.
 
@@ -89,13 +89,13 @@ Next visit he’s arguing about how to cook lamb. Keep him unnamed. No marker, p
 
 **The satellite dish.** One family wants Olympiacos. The neighbor supports Panathinaikos. Alex arrives with handwritten terms for shared access and conducts the meeting like a sit-down. The first demand concerns who holds the remote.
 
-**Coconuts.** Give the brothers a memory of buying records around Broadway and Steinway, near The Wiz. In the music shop, pick up a Backstreet Boys CD with Dee present.
+**Coconuts.** Give the brothers a memory of buying records around Broadway and Steinway, near The Wiz. In the music shop, pick up a Backstreet Boys CD with Darius present.
 
-> **Dee**  That’s for somebody, right?
+> **Darius**  That’s for somebody, right?
 >
 > **Sergio**  Yeah.
 >
-> **Dee**  Who?
+> **Darius**  Who?
 >
 > **Sergio**  Mind your fucking business.
 
@@ -103,17 +103,17 @@ Next visit he’s arguing about how to cook lamb. Keep him unnamed. No marker, p
 
 ## Jamaica
 
-**The Colosseum.** Give the mall an indoor circuit of jewelers, sneaker dealers, airbrush artists, mixtapes, electronics, independent labels and watches with ambitious claims about Switzerland. Everybody quotes Dee a different price. Some go up.
+**The Colosseum.** Give the mall an indoor circuit of jewelers, sneaker dealers, airbrush artists, mixtapes, electronics, independent labels and watches with ambitious claims about Switzerland. Everybody quotes Darius a different price. Some go up.
 
-**100% Genuine.** Dee teaches Sergio to check stitching, labels, boxes, color and smell. The final test is the pair on Dee’s feet. Fake. “Nobody’s perfect. Especially when the real ones cost four hundred fucking dollars.” Reward the [watch](COMBAT_DESIGN.md#neighborhood-gear).
+**100% Genuine.** Darius teaches Sergio to check stitching, labels, boxes, color and smell. The final test is the pair on Darius’s feet. Fake. “Nobody’s perfect. Especially when the real ones cost four hundred fucking dollars.” Reward the [watch](COMBAT_DESIGN.md#neighborhood-gear).
 
 **The hottest mixtape in Queens.** The DJ starts his introduction. Explosion. “EXCLUSIVE!” Airhorn. “QUEENS GET THE…” The beat finally drops. He rewinds it. Play the whole gag once. Let the next visit get to the song.
 
-**The record counter.** In a shop inspired by VP Records, let Dee spend a quiet stretch arguing over two versions of a dancehall riddim. When the clerk puts the other one on, Dee mouths every word.
+**The record counter.** In a shop inspired by VP Records, let Darius spend a quiet stretch arguing over two versions of a dancehall riddim. When the clerk puts the other one on, Darius mouths every word.
 
 ### Fell Off a Truck
 
-Park box trucks along the curb. Some doors are shut. Some are open on empty cargo bays. A few have a reachable box. With Dee along, preview the contents before committing. An open truck can also bring the driver back for a confrontation. Persist each emptied box across street transitions and saves.
+Park box trucks along the curb. Some doors are shut. Some are open on empty cargo bays. A few have a reachable box. With Darius along, preview the contents before committing. An open truck can also bring the driver back for a confrontation. Persist each emptied box across street transitions and saves.
 
 | Find | Examples |
 | --- | --- |
@@ -125,11 +125,11 @@ Park box trucks along the curb. Some doors are shut. Some are open on empty carg
 
 > **Alex**  Did you just steal that?
 >
-> **Dee**  Fell off a truck.
+> **Darius**  Fell off a truck.
 >
 > **Alex**  I watched you climb into the truck.
 >
-> **Dee**  And?
+> **Darius**  And?
 
 One DiStefano truck has a separate interaction when Alex is present. Check ownership before awarding loot.
 
@@ -139,7 +139,7 @@ One DiStefano truck has a separate interaction when Alex is present. Check owner
 >
 > **Alex**  Put it back.
 
-**Achievement unlocked · Embezzlement.** Leave the box where it was. Keep Dee’s moving truck and the tenants’ belongings out of the loot pool.
+**Achievement unlocked · Embezzlement.** Leave the box where it was. Keep Darius’s moving truck and the tenants’ belongings out of the loot pool.
 
 ## Long Island City
 
@@ -167,24 +167,24 @@ Rotate details by location. Leave room for the street score and for the player t
 
 [Valuables catalog with base prices, rarity and inspection copy](data/valuables.json)
 
-Electronics in **Valuables** have exactly one use. Flip them for cash. No equipment, crafting, combat effects, repairs, weight or appraisal. A broken laptop stays broken. Award these from Jamaica trucks, enemy drops, side stories, warehouse searches, hidden containers, tournament prizes and Dee’s theft skills. Never give extra drops for firing a gun.
+Electronics in **Valuables** have exactly one use. Flip them for cash. No equipment, crafting, combat effects, repairs, weight or appraisal. A broken laptop stays broken. Award these from Jamaica trucks, enemy drops, side stories, warehouse searches, hidden containers, tournament prizes and Darius’s theft skills. Never give extra drops for firing a gun.
 
-| Dee relationship | Resale bonus |
+| Darius relationship | Resale bonus |
 | --- | ---: |
 | Stranger | 0% |
 | Acquaintance | 10% |
 | Friend | 20% |
 | Trusted | 30% |
-| Family | 50% through Dee’s wholesale network |
+| Family | 50% through Darius’s wholesale network |
 
-Commercial neighborhoods get a buyer. Use the best unlocked rate once. Dee’s Jamaica storefront offers the full wholesale rate at Family. Show base value, the extra cash Dee secured, and total cash before confirmation. For the first economy test, round the bonus down to whole dollars once on the basket. A $1,500 Titanium Laptop and a $75 Broken Titanium Laptop together pay $1,575 at Stranger and $2,362 at Family.
+Commercial neighborhoods get a buyer. Use the best unlocked rate once. Darius’s Jamaica storefront offers the full wholesale rate at Family. Show base value, the extra cash Darius secured, and total cash before confirmation. For the first economy test, round the bonus down to whole dollars once on the basket. A $1,500 Titanium Laptop and a $75 Broken Titanium Laptop together pay $1,575 at Stranger and $2,362 at Family.
 
 **Sell All Valuables** filters by category. Keep the $0 DVD Rewinder unless the player explicitly discards it. Never sell equipped gear, keepsakes, quest goods or Sergio’s stereo. Verify that a Car Stereo sells while the Secondhand Stereo in Malba stays put.
 
-**First broken laptop inspection with Dee**
+**First broken laptop inspection with Darius**
 
-> **Dee**  Why’s the screen pointing the other way?
+> **Darius**  Why’s the screen pointing the other way?
 >
 > **Sergio**  Convertible.
 >
-> **Dee**  Motherfucker.
+> **Darius**  Motherfucker.

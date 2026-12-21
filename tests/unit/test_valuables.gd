@@ -1,6 +1,6 @@
 extends TestCase
 ## The Valuables economy (docs/QUEENS_DEEP_CUTS.md, "Electronics", "Fell
-## Off a Truck"; ADR 0018): the catalog, resale with Dee's bonus, Sell All,
+## Off a Truck"; ADR 0018): the catalog, resale with Darius's bonus, Sell All,
 ## buyers and shop templates, persistent loot, drops, theft and rewards,
 ## and Sergio's stereo, which never sells.
 
@@ -9,7 +9,7 @@ const DIR: String = "res://data/valuables/"
 const STEREO: ItemData = preload("res://data/keepsakes/secondhand_stereo.tres")
 const PAWNSHOP: ShopData = preload("res://data/shops/templates/pawnshop.tres")
 const ELECTRONICS: ShopData = preload("res://data/shops/templates/electronics.tres")
-const STOREFRONT: ShopData = preload("res://data/shops/templates/dee_storefront.tres")
+const STOREFRONT: ShopData = preload("res://data/shops/templates/darius_storefront.tres")
 const JEWELRY: ShopData = preload("res://data/shops/templates/jewelry.tres")
 const PlayerScene: PackedScene = preload("res://src/actors/player/player.tscn")
 
@@ -26,8 +26,8 @@ func _v(id_: String) -> ValuableData:
 	return load(DIR + id_ + ".tres") as ValuableData
 
 
-func _add_dee() -> void:
-	GameState.party.add_member(CharacterState.new(load("res://data/characters/dee.tres")))
+func _add_darius() -> void:
+	GameState.party.add_member(CharacterState.new(load("res://data/characters/darius.tres")))
 
 
 func _catalog() -> Array:
@@ -79,7 +79,7 @@ func test_documented_example_stranger_and_family() -> void:
 	var basket: Dictionary = {_v("titanium_laptop"): 1, _v("broken_titanium_laptop"): 1}
 	var p: Progression = GameState.progression
 	assert_eq(Resale.quote(basket, Resale.bonus_percent(p, STOREFRONT))["total"], 157500, "$1,575 at Stranger")
-	p.set_rank(&"sergio_dee", 4)
+	p.set_rank(&"sergio_darius", 4)
 	var q: Dictionary = Resale.quote(basket, Resale.bonus_percent(p, STOREFRONT))
 	assert_eq(q["base"], 157500)
 	assert_eq(q["bonus"], 78700, "bonus rounded down to whole dollars once")
@@ -90,10 +90,10 @@ func test_tier_bonuses() -> void:
 	var p: Progression = GameState.progression
 	var expected: Array[int] = [0, 10, 20, 30, 50]
 	for rank: int in 5:
-		p.set_rank(&"sergio_dee", rank)
+		p.set_rank(&"sergio_darius", rank)
 		assert_eq(Resale.tier(p), rank)
 		assert_eq(Resale.bonus_percent(p, STOREFRONT), expected[rank], Resale.TIERS[rank])
-	assert_eq(Resale.bonus_percent(p, PAWNSHOP), 30, "Family's 50% only through Dee's network")
+	assert_eq(Resale.bonus_percent(p, PAWNSHOP), 30, "Family's 50% only through Darius's network")
 
 
 func test_bonus_rounds_once_on_the_basket() -> void:
@@ -158,7 +158,7 @@ func test_buyers_and_non_buyers() -> void:
 
 
 func test_shop_templates() -> void:
-	for t: String in ["sporting_goods", "sneakers", "jewelry", "electronics", "pawnshop", "dee_storefront"]:
+	for t: String in ["sporting_goods", "sneakers", "jewelry", "electronics", "pawnshop", "darius_storefront"]:
 		var shop: ShopData = load("res://data/shops/templates/%s.tres" % t)
 		assert_true(shop != null and not shop.stock.is_empty(), t)
 		assert_eq(String(shop.template), t)
@@ -166,7 +166,7 @@ func test_shop_templates() -> void:
 	var sporting: ShopData = load("res://data/shops/templates/sporting_goods.tres")
 	for item: ItemData in sporting.stock:
 		assert_true(not "/grails/" in item.resource_path, "no grails in %s" % item.id)
-	assert_true(STOREFRONT.wholesale_network and STOREFRONT.requires_flag == &"dee_storefront_open")
+	assert_true(STOREFRONT.wholesale_network and STOREFRONT.requires_flag == &"darius_storefront_open")
 
 
 func test_storefront_needs_its_flag() -> void:
@@ -175,14 +175,14 @@ func test_storefront_needs_its_flag() -> void:
 	menu.open(STOREFRONT)
 	assert_true(not menu.is_open_now())
 	assert_eq(menu.get_options(), PackedStringArray(["Leave"]))
-	GameState.set_flag(&"dee_storefront_open")
+	GameState.set_flag(&"darius_storefront_open")
 	menu.open(STOREFRONT)
 	assert_true(menu.is_open_now() and menu.get_options().size() > 1)
 
 
 func test_shop_menu_confirmation_breakdown() -> void:
-	GameState.progression.set_rank(&"sergio_dee", 4)
-	GameState.set_flag(&"dee_storefront_open")
+	GameState.progression.set_rank(&"sergio_darius", 4)
+	GameState.set_flag(&"darius_storefront_open")
 	GameState.inventory.add(_v("titanium_laptop"))
 	GameState.inventory.add(_v("broken_titanium_laptop"))
 	GameState.inventory.add(STEREO)
@@ -195,7 +195,7 @@ func test_shop_menu_confirmation_breakdown() -> void:
 	menu._on_pick(0)
 	var text: String = menu.get_breakdown()
 	assert_true("Base value $1575.00" in text, text)
-	assert_true("Dee's bonus (Family, 50%) $787.00" in text, text)
+	assert_true("Darius's bonus (Family, 50%) $787.00" in text, text)
 	assert_true("Total $2362.00" in text, text)
 	assert_eq(GameState.money, money, "nothing sold before confirming")
 	menu._on_pick(0)
@@ -251,9 +251,9 @@ func test_truck_box_counts_and_empties() -> void:
 	assert_eq(GameState.inventory.get_count(_v("minidisc")), 12)
 
 
-func test_dee_previews_first() -> void:
+func test_darius_previews_first() -> void:
 	var box := _box([_v("car_stereo")] as Array[ItemData])
-	box.present_override = [&"sergio", &"dee"]
+	box.present_override = [&"sergio", &"darius"]
 	assert_eq(box.interact().size(), 0)
 	assert_true("Car Stereo" in box.last_notes[0])
 	assert_true(not GameState.inventory.has(_v("car_stereo")))
@@ -261,12 +261,12 @@ func test_dee_previews_first() -> void:
 	assert_true(GameState.inventory.has(_v("car_stereo")))
 
 
-func test_truck_banter_once_with_dee_and_alex() -> void:
+func test_truck_banter_once_with_darius_and_alex() -> void:
 	var box := _box([_v("car_stereo")] as Array[ItemData])
-	box.present_override = [&"sergio", &"dee", &"alex"]
+	box.present_override = [&"sergio", &"darius", &"alex"]
 	box.interact()
 	box.interact()
-	assert_true(box.last_lines.begins_with("ALEX: Did you just steal that?\nDEE: Fell off a truck."))
+	assert_true(box.last_lines.begins_with("ALEX: Did you just steal that?\nDARIUS: Fell off a truck."))
 
 
 func test_distefano_truck_with_alex() -> void:
@@ -331,14 +331,14 @@ func test_theft_takes_a_valuable() -> void:
 	foe_data.steal_item = _v("portable_dvd")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2002
-	var dee := CharacterState.new(load("res://data/characters/dee.tres"))
-	var battle := Battle.new(dee, [CharacterState.new(foe_data)] as Array[CharacterState], GameState.inventory, rng)
+	var darius := CharacterState.new(load("res://data/characters/darius.tres"))
+	var battle := Battle.new(darius, [CharacterState.new(foe_data)] as Array[CharacterState], GameState.inventory, rng)
 	battle.start()
 	for i: int in 20:
 		if battle.get_current_actor() == battle.party[0]:
 			break
 		battle.run_enemy_turn()
-	var lift: BattleAction = battle.use_skill(load("res://data/abilities/dee/five_finger_discount.tres"), battle.enemies[0])
+	var lift: BattleAction = battle.use_skill(load("res://data/abilities/darius/five_finger_discount.tres"), battle.enemies[0])
 	assert_eq(lift.hits[0].stolen, _v("portable_dvd"))
 	assert_eq(GameState.inventory.get_valuables().size(), 1)
 
@@ -378,13 +378,13 @@ func test_item_menu_valuables_category() -> void:
 	assert_true(not GameState.inventory.has(_v("cd_player")), "second pick discards")
 
 
-func test_broken_laptop_with_dee_once() -> void:
-	_add_dee()
+func test_broken_laptop_with_darius_once() -> void:
+	_add_darius()
 	var menu := ItemMenu.new()
 	scratch.add_child(menu)
 	GameState.inventory.add(_v("broken_titanium_laptop"))
 	menu.open()
 	menu.show_valuables()
-	assert_eq(menu.last_lines, "DEE: Why’s the screen pointing the other way?\nSERGIO: Convertible.\nDEE: Motherfucker.\n")
+	assert_eq(menu.last_lines, "DARIUS: Why’s the screen pointing the other way?\nSERGIO: Convertible.\nDARIUS: Motherfucker.\n")
 	assert_true(GameState.is_flag_set(ItemMenu.LAPTOP_FLAG))
 	assert_true(DialogueScript.parse("== start\n" + menu.last_lines).is_valid())

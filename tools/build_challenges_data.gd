@@ -146,12 +146,12 @@ func _initialize() -> void:
 
 func _weapon_stories() -> void:
 	var stock := ItemData.new()
-	stock.id = &"dees_stock"
-	stock.display_name = "PLACEHOLDER Dee's stock"
+	stock.id = &"darius_stock"
+	stock.display_name = "PLACEHOLDER Darius's stock"
 	stock.description = PLACEHOLDER
 	stock.quest_item = true
 	stock.usable_in_combat = false
-	_save(stock, QUEST_ITEMS + "dees_stock.tres")
+	_save(stock, QUEST_ITEMS + "darius_stock.tres")
 
 	var stick := _quest(&"the_walking_stick", "The Walking Stick", "Long Island City", "PLACEHOLDER older tenant", [
 		"PLACEHOLDER objective: help the tenant mark the missing businesses on the relocation plan.",
@@ -161,15 +161,15 @@ func _weapon_stories() -> void:
 	stick.reward_items = [load(PERSONAL + "the_walking_stick.tres") as ItemData]
 	_save(stick, stick.resource_path)
 
-	var gloves := _quest(&"paid_in_full", "Paid in Full", "Jamaica", "Dee", [
-		"PLACEHOLDER objective: secure Dee's Jamaica storefront.",
-		"PLACEHOLDER objective: get Dee's stock out of LIC.",
+	var gloves := _quest(&"paid_in_full", "Paid in Full", "Jamaica", "Darius", [
+		"PLACEHOLDER objective: secure Darius's Jamaica storefront.",
+		"PLACEHOLDER objective: get Darius's stock out of LIC.",
 		"PLACEHOLDER objective: come back the next morning.",
 		"PLACEHOLDER objective: load the next tenant's boxes (4).",
 		"PLACEHOLDER objective: settle up with the next tenant.",
 	])
 	gloves.reward_items = [load(PERSONAL + "paid_in_full.tres") as ItemData]
-	gloves.set_flags = [&"dee_storefront_open"]
+	gloves.set_flags = [&"darius_storefront_open"]
 	_save(gloves, gloves.resource_path)
 
 	# Tina's and Sergio's personal stories aren't written yet: one

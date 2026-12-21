@@ -60,8 +60,8 @@ func act(battle: Battle) -> BattleAction:
 		var steal: AbilityData = _skill(me, &"alex_hostile_takeover")
 		if steal != null and battle.why_not(steal) == "":
 			return _note("steal", battle.use_skill(steal, boss))
-	if answers and id_ == &"dee" and kit != null and kit.phase == 1 and not boss.has_status(&"slowed"):
-		var slow: AbilityData = _skill(me, &"dee_ankle_breaker")
+	if answers and id_ == &"darius" and kit != null and kit.phase == 1 and not boss.has_status(&"slowed"):
+		var slow: AbilityData = _skill(me, &"darius_ankle_breaker")
 		if slow != null and battle.why_not(slow) == "":
 			return _note("slow", battle.use_skill(slow, boss))
 	if heals and me.state.health * 100 < me.state.get_max_health() * 30 and not battle.party.any(

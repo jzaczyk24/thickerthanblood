@@ -1,12 +1,12 @@
 extends TestCase
 ## The four character kits (docs/COMBAT_DESIGN.md, ADR 0012): Sergio's
 ## styles and Made in Queens, Alex's Influence, phonebook and Everybody
-## Eats, Dee's Heat and Everything Must Go, Tina's Triage, standing orders
+## Eats, Darius's Heat and Everything Must Go, Tina's Triage, standing orders
 ## and Golden Hour. Headless and seeded.
 
 const SERGIO: String = "res://data/characters/player.tres"
 const ALEX: String = "res://data/characters/alex.tres"
-const DEE: String = "res://data/characters/dee.tres"
+const DARIUS: String = "res://data/characters/darius.tres"
 const TINA: String = "res://data/characters/tina.tres"
 const KIT_ST: String = "res://data/statuses/kits/"
 
@@ -294,7 +294,7 @@ func test_tow_removes_a_foe_but_only_hurts_a_boss() -> void:
 	assert_true(not on_boss.hits[0].departed and on_boss.hits[0].damage > 0, "heavy damage instead")
 
 
-# ---- Dee ------------------------------------------------------------------
+# ---- Darius ------------------------------------------------------------------
 
 func _hit(action: BattleAction, on: Combatant, by: Combatant = null) -> BattleAction.Hit:
 	var hit := BattleAction.Hit.new(on)
@@ -304,114 +304,114 @@ func _hit(action: BattleAction, on: Combatant, by: Combatant = null) -> BattleAc
 
 
 func test_heat_rules() -> void:
-	var battle := _battle([_member(DEE), _member(SERGIO)] as Array[CharacterState], [_foe(900)] as Array[CharacterState])
-	var dee: Combatant = battle.party[0]
+	var battle := _battle([_member(DARIUS), _member(SERGIO)] as Array[CharacterState], [_foe(900)] as Array[CharacterState])
+	var darius: Combatant = battle.party[0]
 	var foe: Combatant = battle.enemies[0]
-	var kit := dee.kit as DeeKit
-	var mine := BattleAction.new(BattleAction.Kind.ATTACK, dee, foe)
+	var kit := darius.kit as DariusKit
+	var mine := BattleAction.new(BattleAction.Kind.ATTACK, darius, foe)
 	_hit(mine, foe).damage = 10
 	kit.on_action(mine)
 	assert_eq(kit.heat, 1, "a successful attack")
-	var crit := BattleAction.new(BattleAction.Kind.ATTACK, dee, foe)
+	var crit := BattleAction.new(BattleAction.Kind.ATTACK, darius, foe)
 	var h := _hit(crit, foe)
 	h.damage = 10
 	h.critical = true
 	kit.on_action(crit)
 	assert_eq(kit.heat, 3, "a critical adds one extra")
-	var dodge := BattleAction.new(BattleAction.Kind.ATTACK, foe, dee)
-	var d := _hit(dodge, dee)
+	var dodge := BattleAction.new(BattleAction.Kind.ATTACK, foe, darius)
+	var d := _hit(dodge, darius)
 	d.missed = true
-	_hit(dodge, foe, dee).damage = 5
+	_hit(dodge, foe, darius).damage = 5
 	dodge.hits[1].counter = true
 	kit.on_action(dodge)
 	assert_eq(kit.heat, 5, "dodge and counter: one each")
 	kit.on_action(mine)
 	assert_eq(kit.heat, 5, "capped at five")
-	var guarded := BattleAction.new(BattleAction.Kind.ATTACK, foe, dee)
-	var g := _hit(guarded, dee)
+	var guarded := BattleAction.new(BattleAction.Kind.ATTACK, foe, darius)
+	var g := _hit(guarded, darius)
 	g.damage = 5
 	g.guarded = true
 	kit.on_action(guarded)
 	assert_eq(kit.heat, 4, "guarded damage costs one")
-	var tick := BattleAction.new(BattleAction.Kind.GUARD, dee, dee)
+	var tick := BattleAction.new(BattleAction.Kind.GUARD, darius, darius)
 	tick.tick_damage = 9
 	kit.on_action(tick)
 	assert_eq(kit.heat, 4, "damage over time leaves it alone")
-	var covered := BattleAction.new(BattleAction.Kind.ATTACK, foe, dee)
+	var covered := BattleAction.new(BattleAction.Kind.ATTACK, foe, darius)
 	var c := _hit(covered, battle.party[1])
 	c.damage = 20
-	c.intercepted_for = dee
+	c.intercepted_for = darius
 	kit.on_action(covered)
 	assert_eq(kit.heat, 4, "an interception protects the streak")
-	var clean := BattleAction.new(BattleAction.Kind.ATTACK, foe, dee)
-	_hit(clean, dee).damage = 5
+	var clean := BattleAction.new(BattleAction.Kind.ATTACK, foe, darius)
+	_hit(clean, darius).damage = 5
 	kit.on_action(clean)
 	assert_eq(kit.heat, 0, "a clean hit resets it")
 
 
 func test_heat_tiers_add_up() -> void:
-	var battle := _battle([_member(DEE)] as Array[CharacterState], [_foe(900)] as Array[CharacterState])
-	var dee: Combatant = battle.party[0]
-	var kit := dee.kit as DeeKit
-	var base_speed: int = dee.get_speed()
+	var battle := _battle([_member(DARIUS)] as Array[CharacterState], [_foe(900)] as Array[CharacterState])
+	var darius: Combatant = battle.party[0]
+	var kit := darius.kit as DariusKit
+	var base_speed: int = darius.get_speed()
 	kit.heat = 1
-	assert_eq(dee.get_speed(), base_speed + base_speed * 10 / 100, "1: +10% SPD")
-	assert_eq(dee.get_points(&"crit"), 0)
+	assert_eq(darius.get_speed(), base_speed + base_speed * 10 / 100, "1: +10% SPD")
+	assert_eq(darius.get_points(&"crit"), 0)
 	kit.heat = 2
-	assert_eq(dee.get_points(&"crit"), 15, "2: +15 crit")
+	assert_eq(darius.get_points(&"crit"), 15, "2: +15 crit")
 	assert_eq(kit.basic_attack_hits(), 1)
 	kit.heat = 3
 	assert_eq(kit.basic_attack_hits(), 2, "3: an extra basic hit")
-	assert_eq(dee.get_points(&"evasion"), 0)
+	assert_eq(darius.get_points(&"evasion"), 0)
 	kit.heat = 4
-	assert_eq(dee.get_points(&"evasion"), 25, "4: evasion")
-	assert_eq(dee.get_points(&"counter"), 25, "4: counters")
+	assert_eq(darius.get_points(&"evasion"), 25, "4: evasion")
+	assert_eq(darius.get_points(&"counter"), 25, "4: counters")
 	assert_eq(kit.damage_percent(null, true), 0)
 	assert_true(not kit.ultimate_ready())
 	kit.heat = 5
 	assert_eq(kit.damage_percent(null, true), 20, "5: damage")
 	assert_true(kit.ultimate_ready(), "5: ultimate")
-	assert_eq(dee.get_points(&"crit"), 15, "earlier tiers still count")
+	assert_eq(darius.get_points(&"crit"), 15, "earlier tiers still count")
 
 
 func test_first_come_first_served() -> void:
-	var battle := _battle([_member(DEE), _member(SERGIO)] as Array[CharacterState], [_foe(900)] as Array[CharacterState])
-	assert_eq(battle.get_current_actor(), battle.party[0], "Dee opens")
+	var battle := _battle([_member(DARIUS), _member(SERGIO)] as Array[CharacterState], [_foe(900)] as Array[CharacterState])
+	assert_eq(battle.get_current_actor(), battle.party[0], "Darius opens")
 
 
 func test_fresh_out_the_box() -> void:
-	var dee_state: CharacterState = _member(DEE)
-	var battle := _battle([dee_state] as Array[CharacterState], [_foe(900)] as Array[CharacterState])
+	var darius_state: CharacterState = _member(DARIUS)
+	var battle := _battle([darius_state] as Array[CharacterState], [_foe(900)] as Array[CharacterState])
 	var before: int = battle.party[0].get_speed()
-	dee_state.equip(load("res://data/equipment/dev/premium_sneakers.tres"))
+	darius_state.equip(load("res://data/equipment/dev/premium_sneakers.tres"))
 	assert_true(battle.party[0].get_speed() > before, "premium sneakers")
 
 
 func test_double_or_nothing_pays() -> void:
-	var battle := _battle([_member(DEE, func(k: KitData) -> void: (k as DeeKitData).double_chance = 100)]
+	var battle := _battle([_member(DARIUS, func(k: KitData) -> void: (k as DariusKitData).double_chance = 100)]
 			as Array[CharacterState], [_foe(900, 1, 30)] as Array[CharacterState])
-	var dee: Combatant = battle.party[0]
-	assert_true(_turn_of(battle, dee))
-	battle.use_skill(_skill("dee", "double_or_nothing"))
-	assert_eq(battle.get_current_actor(), dee, "bonus action right away")
-	assert_true(dee.on_bonus_turn)
-	dee.state.stamina = dee.state.get_max_stamina()
-	var again: BattleAction = battle.use_skill(_skill("dee", "double_or_nothing"))
+	var darius: Combatant = battle.party[0]
+	assert_true(_turn_of(battle, darius))
+	battle.use_skill(_skill("darius", "double_or_nothing"))
+	assert_eq(battle.get_current_actor(), darius, "bonus action right away")
+	assert_true(darius.on_bonus_turn)
+	darius.state.stamina = darius.state.get_max_stamina()
+	var again: BattleAction = battle.use_skill(_skill("darius", "double_or_nothing"))
 	assert_true(again.bonus)
 	assert_true(again.notes[0].contains("can't grant another"), "no bonus from a bonus")
-	assert_true(battle.get_current_actor() != dee or not dee.on_bonus_turn)
+	assert_true(battle.get_current_actor() != darius or not darius.on_bonus_turn)
 
 
 func test_double_or_nothing_costs_a_turn() -> void:
-	var battle := _battle([_member(DEE, func(k: KitData) -> void: (k as DeeKitData).double_chance = 0)]
+	var battle := _battle([_member(DARIUS, func(k: KitData) -> void: (k as DariusKitData).double_chance = 0)]
 			as Array[CharacterState], [_foe(900)] as Array[CharacterState])
-	var dee: Combatant = battle.party[0]
+	var darius: Combatant = battle.party[0]
 	var lost: Array[BattleAction] = []
 	battle.action_resolved.connect(func(a: BattleAction) -> void:
 		if a.kind == BattleAction.Kind.LOST_TURN:
 			lost.append(a))
-	assert_true(_turn_of(battle, dee))
-	battle.use_skill(_skill("dee", "double_or_nothing"))
+	assert_true(_turn_of(battle, darius))
+	battle.use_skill(_skill("darius", "double_or_nothing"))
 	for i: int in 10:
 		if not lost.is_empty():
 			break
@@ -420,38 +420,38 @@ func test_double_or_nothing_costs_a_turn() -> void:
 		else:
 			battle.run_enemy_turn()
 	assert_eq(lost.size(), 1, "his next turn is lost")
-	assert_eq(lost[0].actor, dee)
+	assert_eq(lost[0].actor, darius)
 
 
 func test_final_sale_and_run_it_back() -> void:
-	var battle := _battle([_member(DEE, func(k: KitData) -> void: (k as DeeKitData).start_heat = 3)]
+	var battle := _battle([_member(DARIUS, func(k: KitData) -> void: (k as DariusKitData).start_heat = 3)]
 			as Array[CharacterState], [_foe(5000)] as Array[CharacterState])
-	var dee: Combatant = battle.party[0]
-	var kit := dee.kit as DeeKit
-	assert_true(_turn_of(battle, dee))
-	dee.state.stamina = dee.state.get_max_stamina()
-	assert_eq(battle.why_not(_skill("dee", "run_it_back")), "Nothing to run back yet.")
-	battle.use_skill(_skill("dee", "check_your_pockets"), battle.enemies[0])
-	assert_eq(kit.last_skill.id, &"dee_check_your_pockets")
-	assert_true(_turn_of(battle, dee))
-	dee.state.stamina = dee.state.get_max_stamina()
+	var darius: Combatant = battle.party[0]
+	var kit := darius.kit as DariusKit
+	assert_true(_turn_of(battle, darius))
+	darius.state.stamina = darius.state.get_max_stamina()
+	assert_eq(battle.why_not(_skill("darius", "run_it_back")), "Nothing to run back yet.")
+	battle.use_skill(_skill("darius", "check_your_pockets"), battle.enemies[0])
+	assert_eq(kit.last_skill.id, &"darius_check_your_pockets")
+	assert_true(_turn_of(battle, darius))
+	darius.state.stamina = darius.state.get_max_stamina()
 	var heat: int = kit.heat
-	var sale: BattleAction = battle.use_skill(_skill("dee", "final_sale"), battle.enemies[0])
+	var sale: BattleAction = battle.use_skill(_skill("darius", "final_sale"), battle.enemies[0])
 	assert_eq(sale.hits[0].parts.size(), heat + 1, "more Heat, more hits")
 	assert_eq(kit.heat, 0, "cashed out")
-	assert_eq(kit.last_skill.id, &"dee_check_your_pockets", "finishers aren't remembered")
-	assert_true(_turn_of(battle, dee))
-	dee.state.stamina = dee.state.get_max_stamina()
-	var back: BattleAction = battle.use_skill(_skill("dee", "run_it_back"), battle.enemies[0])
+	assert_eq(kit.last_skill.id, &"darius_check_your_pockets", "finishers aren't remembered")
+	assert_true(_turn_of(battle, darius))
+	darius.state.stamina = darius.state.get_max_stamina()
+	var back: BattleAction = battle.use_skill(_skill("darius", "run_it_back"), battle.enemies[0])
 	assert_eq(back.hits[0].parts.size(), 5, "Check Your Pockets again")
 	assert_true(back.notes[0].contains("195%"), "at increased power")
 
 
 func test_everything_must_go() -> void:
-	var battle := _battle([_member(DEE, func(k: KitData) -> void: (k as DeeKitData).start_heat = 5), _member(SERGIO)]
+	var battle := _battle([_member(DARIUS, func(k: KitData) -> void: (k as DariusKitData).start_heat = 5), _member(SERGIO)]
 			as Array[CharacterState], [_foe(9000), _foe(9000)] as Array[CharacterState])
-	var dee: Combatant = battle.party[0]
-	assert_true(_turn_of(battle, dee))
+	var darius: Combatant = battle.party[0]
+	assert_true(_turn_of(battle, darius))
 	var emg: BattleAction = battle.use_ultimate(battle.enemies[0])
 	assert_eq(emg.cut_ins[0]["text"], "Hold this.", "the chain to Sergio")
 	assert_eq(emg.cut_ins[emg.cut_ins.size() - 1]["text"], "Oh, you motherfucker.")
@@ -459,29 +459,29 @@ func test_everything_must_go() -> void:
 	assert_true(last.critical, "the scuff is always a critical")
 	assert_eq(last.target, battle.enemies[0])
 	assert_true(emg.hits.any(func(h: BattleAction.Hit) -> bool: return h.target == battle.enemies[1]), "spare hits spread")
-	assert_eq((dee.kit as DeeKit).heat, 0)
+	assert_eq((darius.kit as DariusKit).heat, 0)
 
 
 func test_everything_must_go_with_sergio_down() -> void:
 	var sergio: CharacterState = _member(SERGIO)
-	var battle := _battle([_member(DEE, func(k: KitData) -> void: (k as DeeKitData).start_heat = 5), sergio]
+	var battle := _battle([_member(DARIUS, func(k: KitData) -> void: (k as DariusKitData).start_heat = 5), sergio]
 			as Array[CharacterState], [_foe(9000)] as Array[CharacterState])
 	sergio.take_damage(sergio.health)
 	assert_true(_turn_of(battle, battle.party[0]))
 	var emg: BattleAction = battle.use_ultimate(battle.enemies[0])
 	assert_eq(emg.cut_ins.size(), 1, "no handoff, just the scuff")
-	assert_true(emg.notes.has("Dee pockets the chain himself."))
+	assert_true(emg.notes.has("Darius pockets the chain himself."))
 	assert_true(emg.hits.all(func(h: BattleAction.Hit) -> bool: return h.target == battle.enemies[0]), "a lone enemy takes it all")
 
 
 func test_limited_release_opening_turn() -> void:
-	var release: AbilityData = _skill("dee", "limited_release")
-	var battle := _battle([_member(DEE)] as Array[CharacterState], [_foe(9000)] as Array[CharacterState])
-	var dee: Combatant = battle.party[0]
-	assert_true(_turn_of(battle, dee))
+	var release: AbilityData = _skill("darius", "limited_release")
+	var battle := _battle([_member(DARIUS)] as Array[CharacterState], [_foe(9000)] as Array[CharacterState])
+	var darius: Combatant = battle.party[0]
+	assert_true(_turn_of(battle, darius))
 	var first: int = battle.use_skill(release, battle.enemies[0]).hits[0].damage
-	assert_true(_turn_of(battle, dee))
-	dee.state.stamina = dee.state.get_max_stamina()
+	assert_true(_turn_of(battle, darius))
+	darius.state.stamina = darius.state.get_max_stamina()
 	var later: int = battle.use_skill(release, battle.enemies[0]).hits[0].damage
 	assert_true(first > later * 2, "exceptional on his opening turn (%d vs %d)" % [first, later])
 
@@ -489,26 +489,26 @@ func test_limited_release_opening_turn() -> void:
 func test_steal_once_per_target() -> void:
 	var foe: CharacterState = _foe(900)
 	foe.data.steal_item = load("res://data/items/chips.tres")
-	var battle := _battle([_member(DEE)] as Array[CharacterState], [foe] as Array[CharacterState])
-	var dee: Combatant = battle.party[0]
-	assert_true(_turn_of(battle, dee))
-	var lift: BattleAction = battle.use_skill(_skill("dee", "five_finger_discount"), battle.enemies[0])
+	var battle := _battle([_member(DARIUS)] as Array[CharacterState], [foe] as Array[CharacterState])
+	var darius: Combatant = battle.party[0]
+	assert_true(_turn_of(battle, darius))
+	var lift: BattleAction = battle.use_skill(_skill("darius", "five_finger_discount"), battle.enemies[0])
 	assert_eq(lift.hits[0].stolen.id, &"chips")
 	assert_eq(inventory.get_count(foe.data.steal_item), 1)
-	assert_true(_turn_of(battle, dee))
-	assert_eq(battle.use_skill(_skill("dee", "five_finger_discount"), battle.enemies[0]).hits[0].stolen, null, "once")
+	assert_true(_turn_of(battle, darius))
+	assert_eq(battle.use_skill(_skill("darius", "five_finger_discount"), battle.enemies[0]).hits[0].stolen, null, "once")
 
 
 func test_you_missed_dodges_and_counters() -> void:
-	var battle := _battle([_member(DEE)] as Array[CharacterState], [_foe(900, 5, 14)] as Array[CharacterState])
-	var dee: Combatant = battle.party[0]
-	assert_true(_turn_of(battle, dee))
-	battle.use_skill(_skill("dee", "you_missed"))
+	var battle := _battle([_member(DARIUS)] as Array[CharacterState], [_foe(900, 5, 14)] as Array[CharacterState])
+	var darius: Combatant = battle.party[0]
+	assert_true(_turn_of(battle, darius))
+	battle.use_skill(_skill("darius", "you_missed"))
 	assert_true(_turn_of(battle, battle.enemies[0]))
 	var swing: BattleAction = battle.run_enemy_turn()
 	assert_true(swing.hits[0].auto_dodged)
 	assert_true(swing.hits.size() == 2 and swing.hits[1].counter, "counters")
-	assert_true(not dee.has_status(&"you_missed"), "used up")
+	assert_true(not darius.has_status(&"you_missed"), "used up")
 
 
 func test_no_refunds_finishes_regulars_only() -> void:
@@ -517,14 +517,14 @@ func test_no_refunds_finishes_regulars_only() -> void:
 	var boss: CharacterState = _foe(1000)
 	boss.data.is_boss = true
 	boss.take_damage(750)
-	var battle := _battle([_member(DEE)] as Array[CharacterState], [weak, boss] as Array[CharacterState])
-	var dee: Combatant = battle.party[0]
-	assert_true(_turn_of(battle, dee))
-	assert_true(battle.use_skill(_skill("dee", "no_refunds"), battle.enemies[0]).hits[0].executed)
+	var battle := _battle([_member(DARIUS)] as Array[CharacterState], [weak, boss] as Array[CharacterState])
+	var darius: Combatant = battle.party[0]
+	assert_true(_turn_of(battle, darius))
+	assert_true(battle.use_skill(_skill("darius", "no_refunds"), battle.enemies[0]).hits[0].executed)
 	assert_true(battle.enemies[0].is_out())
-	assert_true(_turn_of(battle, dee))
-	dee.state.stamina = dee.state.get_max_stamina()
-	var on_boss: BattleAction = battle.use_skill(_skill("dee", "no_refunds"), battle.enemies[1])
+	assert_true(_turn_of(battle, darius))
+	darius.state.stamina = darius.state.get_max_stamina()
+	var on_boss: BattleAction = battle.use_skill(_skill("darius", "no_refunds"), battle.enemies[1])
 	assert_true(not on_boss.hits[0].executed and not battle.enemies[1].is_out(), "heavy damage, no finish")
 
 
@@ -768,7 +768,7 @@ func test_knock_it_off_counters_with_a_stun_chance() -> void:
 # ---- reaching everything ----------------------------------------------------
 
 func test_every_documented_ability_is_in_the_kits() -> void:
-	var expected: Dictionary[String, int] = {SERGIO: 10, ALEX: 10, DEE: 12, TINA: 12}
+	var expected: Dictionary[String, int] = {SERGIO: 10, ALEX: 10, DARIUS: 12, TINA: 12}
 	for path: String in expected:
 		var data: CharacterData = load(path)
 		assert_eq(data.skills.size(), expected[path], "%s skills" % data.display_name)

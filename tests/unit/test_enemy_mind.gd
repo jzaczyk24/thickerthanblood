@@ -395,7 +395,7 @@ func test_representative_encounters_for_every_tier() -> void:
 		var members: Array[CharacterState] = [
 			CharacterState.new(load("res://data/characters/player.tres")),
 			CharacterState.new(load("res://data/characters/alex.tres")),
-			CharacterState.new(load("res://data/characters/dee.tres")),
+			CharacterState.new(load("res://data/characters/darius.tres")),
 			CharacterState.new(load("res://data/characters/tina.tres")),
 		]
 		var battle := _battle(members, foes)

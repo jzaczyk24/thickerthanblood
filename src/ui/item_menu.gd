@@ -28,10 +28,10 @@ var _items: Array[ItemData] = []
 var _rows: Array = []
 ## The valuable picked once in VALUABLES mode: picked again, it's discarded.
 var _discarding: ItemData
-## First Broken Titanium Laptop inspection with Dee in the party, verbatim
+## First Broken Titanium Laptop inspection with Darius in the party, verbatim
 ## from docs/QUEENS_DEEP_CUTS.md. Played once (flag).
-const LAPTOP_FLAG: StringName = &"seen_broken_laptop_with_dee"
-const LAPTOP_LINES: String = "DEE: Why’s the screen pointing the other way?\nSERGIO: Convertible.\nDEE: Motherfucker.\n"
+const LAPTOP_FLAG: StringName = &"seen_broken_laptop_with_darius"
+const LAPTOP_LINES: String = "DARIUS: Why’s the screen pointing the other way?\nSERGIO: Convertible.\nDARIUS: Motherfucker.\n"
 ## The last scene played here (for tests); shown in the level's dialogue box.
 var last_lines: String = ""
 
@@ -366,11 +366,11 @@ func _pick_valuable(index: int) -> void:
 	set_message(("Threw out: %s" % item.display_name) if thrown else "%s can't be thrown out." % item.display_name)
 
 
-## Dee looks at the broken laptop the first time it's inspected with him
+## Darius looks at the broken laptop the first time it's inspected with him
 ## in the party.
 func _maybe_laptop_scene(item: ValuableData) -> void:
 	if item.id != &"broken_titanium_laptop" or GameState.is_flag_set(LAPTOP_FLAG) \
-			or get_party().get_member(&"dee") == null:
+			or get_party().get_member(&"darius") == null:
 		return
 	GameState.set_flag(LAPTOP_FLAG)
 	last_lines = LAPTOP_LINES

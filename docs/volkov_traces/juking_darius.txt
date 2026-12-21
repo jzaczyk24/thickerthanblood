@@ -22,11 +22,11 @@ Last 173 trace entries (saw / belief changes / options / choice):
 > volkov_defensive_posture -> himself  (my guard is down)
       70.0 volkov_defensive_posture -> himself: my guard is down
       60.0 volkov_second_opinion -> himself: no regeneration running
-      50.9 volkov_suppression -> Dee: threat 0.43, not spent (looks winded)
+      50.9 volkov_suppression -> Darius: threat 0.43, not spent (looks winded)
       48.2 volkov_assessment -> -: what I don't know: 0.93
       46.1 volkov_suppression -> Tina: threat 0.27, not spent (looks fresh)
       45.0 volkov_calculated_risk -> himself: 3 blows since my last stance
-      43.7 volkov_divide_and_conquer -> Dee: top two threats 0.78
+      43.7 volkov_divide_and_conquer -> Darius: top two threats 0.78
       38.0 volkov_suppression -> Alex: threat 0.00, not spent (looks fresh)
   saw #8 t6 acted who=p1 on=Volkov hinder form3
   saw #9 t7 acted who=p2 on=Volkov technique form4
@@ -52,10 +52,10 @@ Last 173 trace entries (saw / belief changes / options / choice):
       60.0 volkov_second_opinion -> himself: no regeneration running
       50.2 volkov_suppression -> Tina: threat 0.41, not spent (looks fresh)
       47.6 volkov_assessment -> -: what I don't know: 0.90
-      47.3 volkov_divide_and_conquer -> Dee: top two threats 1.02
+      47.3 volkov_divide_and_conquer -> Darius: top two threats 1.02
       45.0 volkov_calculated_risk -> himself: 6 blows since my last stance
       38.0 volkov_suppression -> Alex: threat 0.00, not spent (looks fresh)
-      25.3 volkov_dismissal -> Dee: threat 0.61
+      25.3 volkov_dismissal -> Darius: threat 0.61
   saw #16 t12 acted who=p3 on=Volkov strike
   saw #17 t12 connected who=p3 on=Volkov strike size 1
       p3 support_role -0.35 (went on the attack) conf 0.28->0.34
@@ -122,7 +122,7 @@ Last 173 trace entries (saw / belief changes / options / choice):
       70.0 volkov_defensive_posture -> himself: my guard is down
       60.0 volkov_second_opinion -> himself: no regeneration running
       56.3 volkov_suppression -> Tina: threat 0.61, not spent (looks fresh)
-      52.4 volkov_divide_and_conquer -> Dee: top two threats 1.36
+      52.4 volkov_divide_and_conquer -> Darius: top two threats 1.36
       49.0 volkov_suppression -> Alex: threat 0.37, not spent (looks winded)
       45.9 volkov_assessment -> -: what I don't know: 0.83
       45.0 volkov_calculated_risk -> himself: 17 blows since my last stance
@@ -156,10 +156,10 @@ Last 173 trace entries (saw / belief changes / options / choice):
       p3 support_role -0.30 (hits like a lead) conf 0.56->0.58
 > volkov_defensive_posture -> himself  (my guard is down)
       70.0 volkov_defensive_posture -> himself: my guard is down
-      61.9 volkov_suppression -> Dee: threat 0.80, not spent (looks winded)
+      61.9 volkov_suppression -> Darius: threat 0.80, not spent (looks winded)
       60.0 volkov_second_opinion -> himself: no regeneration running
       58.4 volkov_suppression -> Tina: threat 0.68, not spent (looks fresh)
-      54.1 volkov_divide_and_conquer -> Dee: top two threats 1.47
+      54.1 volkov_divide_and_conquer -> Darius: top two threats 1.47
       52.3 volkov_suppression -> Sergio: threat 0.48, not spent (looks winded)
       52.1 volkov_suppression -> Alex: threat 0.47, not spent (looks fresh)
       45.4 volkov_assessment -> -: what I don't know: 0.82
@@ -244,11 +244,11 @@ Last 173 trace entries (saw / belief changes / options / choice):
       p0 support_role -0.30 (hits like a lead) conf 0.56->0.58
 > volkov_defensive_posture -> himself  (my guard is down)
       70.0 volkov_defensive_posture -> himself: my guard is down
-      63.0 volkov_suppression -> Dee: threat 0.83, not spent (looks winded)
+      63.0 volkov_suppression -> Darius: threat 0.83, not spent (looks winded)
       60.7 volkov_suppression -> Tina: threat 0.76, not spent (looks fresh)
       60.0 volkov_second_opinion -> himself: no regeneration running
       57.4 volkov_suppression -> Sergio: threat 0.65, not spent (looks winded)
-      55.8 volkov_divide_and_conquer -> Dee: top two threats 1.59
+      55.8 volkov_divide_and_conquer -> Darius: top two threats 1.59
       55.6 volkov_suppression -> Alex: threat 0.59, not spent (looks winded)
       45.0 volkov_calculated_risk -> himself: 36 blows since my last stance
   saw #82 t54 acted who=p3 on=Volkov strike
@@ -283,10 +283,10 @@ Last 173 trace entries (saw / belief changes / options / choice):
 > volkov_professional_courtesy -> himself  (clear what they put on me)
       80.0 volkov_professional_courtesy -> himself: clear what they put on me
       70.0 volkov_defensive_posture -> himself: my guard is down
-      63.2 volkov_suppression -> Dee: threat 0.84, not spent (looks winded)
+      63.2 volkov_suppression -> Darius: threat 0.84, not spent (looks winded)
       61.4 volkov_suppression -> Tina: threat 0.78, not spent (looks fresh)
       60.0 volkov_second_opinion -> himself: no regeneration running
-      56.3 volkov_divide_and_conquer -> Dee: top two threats 1.62
+      56.3 volkov_divide_and_conquer -> Darius: top two threats 1.62
       45.0 volkov_calculated_risk -> himself: 41 blows since my last stance
       44.4 volkov_assessment -> -: what I don't know: 0.78
   saw #94 t62 acted who=p3 on=Volkov strike
@@ -353,7 +353,7 @@ Last 173 trace entries (saw / belief changes / options / choice):
       62.1 volkov_suppression -> Tina: threat 0.80, not spent (looks fresh)
       60.0 volkov_second_opinion -> himself: no regeneration running
       57.4 volkov_suppression -> Alex: threat 0.65, not spent (looks winded)
-      57.0 volkov_divide_and_conquer -> Dee: top two threats 1.67
+      57.0 volkov_divide_and_conquer -> Darius: top two threats 1.67
       45.0 volkov_calculated_risk -> himself: 52 blows since my last stance
       44.0 volkov_assessment -> -: what I don't know: 0.76
   saw #116 t75 acted who=p0 on=p0 guard
@@ -508,15 +508,15 @@ Last 173 trace entries (saw / belief changes / options / choice):
       p0 support_role -0.35 (went on the attack) conf 0.66->0.67
       p0 threat +0.80 (landed on me) conf 0.69->0.71
       p0 support_role -0.30 (hits like a lead) conf 0.67->0.68
-> volkov_disorientation -> Dee  (expect Dee next (75%))
-      63.8 volkov_disorientation -> Dee: expect Dee next (75%)
-      55.0 volkov_interruption -> Dee: expect Dee next, shook it off before 0.00
+> volkov_disorientation -> Darius  (expect Darius next (75%))
+      63.8 volkov_disorientation -> Darius: expect Darius next (75%)
+      55.0 volkov_interruption -> Darius: expect Darius next, shook it off before 0.00
       50.0 volkov_no_time -> Sergio: visibly set up
       50.0 volkov_no_time -> Alex: visibly set up
-      50.0 volkov_no_time -> Dee: visibly set up
+      50.0 volkov_no_time -> Darius: visibly set up
       50.0 volkov_no_time -> Tina: visibly set up
       42.0 volkov_pressure -> Sergio: guards a lot (2)
-      42.0 volkov_pressure -> Dee: guards a lot (7)
+      42.0 volkov_pressure -> Darius: guards a lot (7)
   saw #173 t114 evaded who=p2 on=Volkov technique
   saw #174 t114 connected who=p2 on=Volkov technique size 2
       p2 evasive +1.00 (got out of the way on purpose) conf 0.00->0.25
@@ -527,26 +527,26 @@ Last 173 trace entries (saw / belief changes / options / choice):
       p1 support_role -0.35 (went on the attack) conf 0.62->0.64
       p1 threat +0.80 (landed on me) conf 0.68->0.70
       p1 support_role -0.30 (hits like a lead) conf 0.64->0.65
-> volkov_interruption -> Dee  (expect Dee next, shook it off before 0.00)
-      55.0 volkov_interruption -> Dee: expect Dee next, shook it off before 0.00
+> volkov_interruption -> Darius  (expect Darius next, shook it off before 0.00)
+      55.0 volkov_interruption -> Darius: expect Darius next, shook it off before 0.00
       50.0 volkov_no_time -> Sergio: visibly set up
       50.0 volkov_no_time -> Alex: visibly set up
-      50.0 volkov_no_time -> Dee: visibly set up
+      50.0 volkov_no_time -> Darius: visibly set up
       50.0 volkov_no_time -> Tina: visibly set up
       42.0 volkov_pressure -> Sergio: guards a lot (2)
-      42.0 volkov_pressure -> Dee: guards a lot (7)
-      29.1 volkov_exploit -> Dee: fallback, expects them to slip it -7.8, test whether that was luck +8
+      42.0 volkov_pressure -> Darius: guards a lot (7)
+      29.1 volkov_exploit -> Darius: fallback, expects them to slip it -7.8, test whether that was luck +8
   saw #177 t116 missed who=Volkov on=p2 technique
       p2 evasive +0.25 (my blow went wide) conf 0.24->0.28
   saw #178 t117 acted who=p2 on=p2
-> volkov_disorientation -> Dee  (expect Dee next (75%))
-      63.8 volkov_disorientation -> Dee: expect Dee next (75%)
+> volkov_disorientation -> Darius  (expect Darius next (75%))
+      63.8 volkov_disorientation -> Darius: expect Darius next (75%)
       50.0 volkov_no_time -> Sergio: visibly set up
       50.0 volkov_no_time -> Alex: visibly set up
       50.0 volkov_no_time -> Tina: visibly set up
       42.0 volkov_pressure -> Sergio: guards a lot (2)
-      42.0 volkov_pressure -> Dee: guards a lot (7)
-      28.2 volkov_exploit -> Dee: fallback, expects them to slip it -8.7, test whether that was luck +8
+      42.0 volkov_pressure -> Darius: guards a lot (7)
+      28.2 volkov_exploit -> Darius: fallback, expects them to slip it -8.7, test whether that was luck +8
       27.8 volkov_exploit -> Tina: fallback
   saw #179 t118 evaded who=p2 on=Volkov technique
   saw #180 t118 connected who=p2 on=Volkov technique size 2
@@ -558,13 +558,13 @@ Last 173 trace entries (saw / belief changes / options / choice):
       p3 support_role -0.35 (went on the attack) conf 0.55->0.56
       p3 threat +0.80 (landed on me) conf 0.73->0.75
       p3 support_role -0.30 (hits like a lead) conf 0.56->0.57
-> volkov_interruption -> Dee  (expect Dee next, shook it off before 0.00)
-      50.0 volkov_interruption -> Dee: expect Dee next, shook it off before 0.00
+> volkov_interruption -> Darius  (expect Darius next, shook it off before 0.00)
+      50.0 volkov_interruption -> Darius: expect Darius next, shook it off before 0.00
       50.0 volkov_no_time -> Sergio: visibly set up
       50.0 volkov_no_time -> Alex: visibly set up
       50.0 volkov_no_time -> Tina: visibly set up
       42.0 volkov_pressure -> Sergio: guards a lot (2)
-      42.0 volkov_pressure -> Dee: guards a lot (7)
+      42.0 volkov_pressure -> Darius: guards a lot (7)
       27.9 volkov_exploit -> Tina: fallback
       27.2 volkov_exploit -> Alex: fallback
   saw #183 t120 connected who=Volkov on=p2 technique size 1 CONTRADICTS
@@ -608,8 +608,8 @@ Last 173 trace entries (saw / belief changes / options / choice):
       p3 support_role -0.35 (went on the attack) conf 0.59->0.60
       p3 threat +0.80 (landed on me) conf 0.76->0.77
       p3 support_role -0.30 (hits like a lead) conf 0.60->0.61
-> volkov_neutralize -> Dee  (first mark: biggest threat (no keeper seen), Dee)
-     100.0 volkov_neutralize -> Dee: first mark: biggest threat (no keeper seen), Dee
+> volkov_neutralize -> Darius  (first mark: biggest threat (no keeper seen), Darius)
+     100.0 volkov_neutralize -> Darius: first mark: biggest threat (no keeper seen), Darius
   saw #200 t131 acted who=p2 on=Volkov technique form5
   saw #201 t131 connected who=p2 on=Volkov technique size 1
       p2 support_role -0.35 (went on the attack) conf 0.81->0.81
@@ -660,7 +660,7 @@ Last 173 trace entries (saw / belief changes / options / choice):
       p3 support_role -0.30 (hits like a lead) conf 0.65->0.66
 > volkov_kill_zone -> -  (alternate with a wide swing)
       50.0 volkov_kill_zone -> -: alternate with a wide swing
-      35.4 volkov_breakthrough -> Dee: fallback, expects them to slip it -5.5, test whether that was luck +8
+      35.4 volkov_breakthrough -> Darius: fallback, expects them to slip it -5.5, test whether that was luck +8
       32.5 volkov_breakthrough -> Tina: fallback
       31.9 volkov_breakthrough -> Sergio: fallback
       31.7 volkov_breakthrough -> Alex: fallback
@@ -728,7 +728,7 @@ Last 173 trace entries (saw / belief changes / options / choice):
       39.4 volkov_breakthrough -> Tina: fallback
       32.0 volkov_breakthrough -> Sergio: fallback
       31.9 volkov_breakthrough -> Alex: fallback
-      26.7 volkov_breakthrough -> Dee: fallback, expects them to slip it -6.3
+      26.7 volkov_breakthrough -> Darius: fallback, expects them to slip it -6.3
   saw #248 t157 acted who=p0 on=Volkov strike
   saw #249 t157 connected who=p0 on=Volkov strike size 1
       p0 support_role -0.35 (went on the attack) conf 0.69->0.70
@@ -799,15 +799,15 @@ Last 173 trace entries (saw / belief changes / options / choice):
       p2 support_role -0.30 (hits like a lead) conf 0.85->0.85
 
 Beliefs at the end:
-Dee: threat  strength 0.95, confidence 0.88 [understood]  for 46 [247, 251, 263, 267, 271, 274], against 2 [218, 257]  or: a lucky one
+Darius: threat  strength 0.95, confidence 0.88 [understood]  for 46 [247, 251, 263, 267, 271, 274], against 2 [218, 257]  or: a lucky one
 Tina: threat  strength 0.92, confidence 0.80 [understood]  for 29 [204, 211, 220, 243, 253, 265], against 0 []  or: a lucky one
 Sergio: threat  strength 0.90, confidence 0.75 [understood]  for 19 [188, 196, 214, 237, 249, 261], against 1 [39]  or: a lucky one
 Alex: threat  strength 0.88, confidence 0.72 [understood]  for 18 [186, 194, 216, 234, 245, 259], against 1 [209]  or: a lucky one
-Dee: evasive  strength 0.70, confidence 0.43 [observed]  for 5 [173, 177, 179, 205, 225], against 1 [183]  or: a trained reflex; a trick he pays for; he's reading my windup; luck  unknown: what it costs, how often, how long it lasts, what sets it off
+Darius: evasive  strength 0.70, confidence 0.43 [observed]  for 5 [173, 177, 179, 205, 225], against 1 [183]  or: a trained reflex; a trick he pays for; he's reading my windup; luck  unknown: what it costs, how often, how long it lasts, what sets it off
 Tina: healer  strength 0.62, confidence 0.35 [observed]  for 2 [231, 255], against 0 []  unknown: how much is left in the tank, how much it takes
-Dee: sturdy  strength 0.53, confidence 0.28 [observed]  for 9 [79, 93, 136, 170, 183, 212], against 0 []
+Darius: sturdy  strength 0.53, confidence 0.28 [observed]  for 9 [79, 93, 136, 170, 183, 212], against 0 []
 Tina: guardian  strength 0.53, confidence 0.27 [observed]  for 1 [255], against 0 []  or: standing orders; instinct; she was simply close  unknown: how many more times, what it costs, what makes her step in
-Dee: predictable  strength 0.52, confidence 0.19 [observed]  for 5 [127, 133, 163, 168, 270], against 7 [18, 42, 73, 87, 104, 140]
+Darius: predictable  strength 0.52, confidence 0.19 [observed]  for 5 [127, 133, 163, 168, 270], against 7 [18, 42, 73, 87, 104, 140]
 Sergio: sturdy  strength 0.33, confidence 0.08 [observed]  for 4 [46, 116, 202, 268], against 1 [223]
 Tina: support_role  strength 0.18, confidence 0.50 [understood]  for 5 [135, 165, 230, 231, 269], against 58 [242, 243, 252, 253, 264, 265]
 Alex: predictable  strength 0.17, confidence 0.06 [observed]  for 1 [22], against 0 []
@@ -816,7 +816,7 @@ Tina: sturdy  strength 0.00, confidence 0.20 [observed]  for 0 [], against 2 [22
 Sergio: predictable  strength 0.00, confidence 0.19 [observed]  for 0 [], against 3 [71, 148, 236]
 Alex: support_role  strength 0.00, confidence 0.71 [understood]  for 0 [], against 37 [233, 234, 244, 245, 258, 259]
 Sergio: support_role  strength 0.00, confidence 0.72 [understood]  for 0 [], against 39 [236, 237, 248, 249, 260, 261]
-Dee: support_role  strength 0.00, confidence 0.85 [understood]  for 0 [], against 91 [266, 267, 270, 271, 273, 274]
+Darius: support_role  strength 0.00, confidence 0.85 [understood]  for 0 [], against 91 [266, 267, 270, 271, 273, 274]
 
 Withheld by the gateway (last entries):
 t163: move identity withheld (form 7)

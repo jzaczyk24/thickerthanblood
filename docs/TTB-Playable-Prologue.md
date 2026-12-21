@@ -101,23 +101,23 @@ Playable script and Claude handoff  •  Draft for James Zaczyk
 
 ### 3  /  Three fifty-eight
 
-*Wheel the cart to the stoop of Dee’s aunt’s house. Dee is fourteen, in a teal and yellow windbreaker. He’s got one foot on a shoebox full of tapes. No introduction or music change. The clock always reads 3:58 when the boys arrive.*
+*Wheel the cart to the stoop of Darius’s aunt’s house. Darius is fourteen, in a teal and yellow windbreaker. He’s got one foot on a shoebox full of tapes. No introduction or music change. The clock always reads 3:58 when the boys arrive.*
 
-**Dee**   You got the fifty?
+**Darius**   You got the fifty?
 
 **Sergio**   You got the stereo?
 
-**Dee**   I told you about the speaker, right?
+**Darius**   I told you about the speaker, right?
 
 **Alex**   He’s heartbroken about it.
 
-**Dee**   You want the tapes too?
+**Darius**   You want the tapes too?
 
 **Sergio**   How much?
 
-**Dee**   Free. My aunt wants this shit out of her house.
+**Darius**   Free. My aunt wants this shit out of her house.
 
-*Sergio hands Dee the fifty. Dee tucks the shoebox between the speakers. Give control back at the cart.*
+*Sergio hands Darius the fifty. Darius tucks the shoebox between the speakers. Give control back at the cart.*
 
 *Load the stereo. Walk it back to the bakery where Ettore has pulled up. The speakers fill the back seat. The cart won’t fit. Let the player try the trunk.*
 

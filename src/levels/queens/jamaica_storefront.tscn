@@ -98,13 +98,13 @@ size = Vector2(160, 20)
 footprint_height = 30.0
 color = Color(0.45, 0.45, 0.5, 1)
 
-[node name="Dee" parent="World" unique_id=1965584527 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_aflf2")]
+[node name="Darius" parent="World" unique_id=1965584527 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_aflf2")]
 position = Vector2(192, 160)
-dialogue_path = "res://data/dialogue/queens_dee_storefront.txt"
+dialogue_path = "res://data/dialogue/queens_darius_storefront.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
 
-[node name="DebugName" type="Label" parent="World/Dee" unique_id=1514094401 groups=["debug_only"]]
+[node name="DebugName" type="Label" parent="World/Darius" unique_id=1514094401 groups=["debug_only"]]
 z_index = 50
 offset_left = -60.0
 offset_top = -64.0
@@ -113,10 +113,10 @@ offset_bottom = -41.0
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
-text = "PLACEHOLDER Dee (stand-in figure)"
+text = "PLACEHOLDER Darius (stand-in figure)"
 horizontal_alignment = 1
 
-[node name="QuestMarker" type="Node2D" parent="World/Dee" unique_id=2019833154]
+[node name="QuestMarker" type="Node2D" parent="World/Darius" unique_id=2019833154]
 script = ExtResource("9_lxmuk")
 quest_id = &"paid_in_full"
 stages = Array[int]([0, 5])
@@ -229,7 +229,7 @@ color = Color(0.62, 0.48, 0.3, 1)
 unique_name_in_owner = true
 position = Vector2(400, 296)
 script = ExtResource("12_jbiiv")
-label_text = "Dee's truck"
+label_text = "Darius's truck"
 solid = true
 interactive = true
 reach = Vector2(40, 40)

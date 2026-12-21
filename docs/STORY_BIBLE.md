@@ -275,41 +275,41 @@ Keep the restaurant offscreen. Hold the shooter’s identity until after the pla
 
 ## The rest of the party
 
-### Darius “Dee” Campbell · 26 · Jamaica, Queens
+### Darius Campbell · 26 · Jamaica, Queens
 
 *Working name. His part in [Before Eleven](TTB-Playable-Prologue.md) is settled.*
 
-At fourteen, Dee sold Sergio a stereo on his aunt’s stoop in Whitestone. Fifty dollars, one dead speaker, a shoebox of tapes thrown in because his aunt wanted them gone. He warned Sergio about the speaker twice. He’ll remember that part.
+At fourteen, Darius sold Sergio a stereo on his aunt’s stoop in Whitestone. Fifty dollars, one dead speaker, a shoebox of tapes thrown in because his aunt wanted them gone. He warned Sergio about the speaker twice. He’ll remember that part.
 
 In 2002 he’s a Jamaican American reseller with a corner of the Long Island City warehouse, wholesale accounts and about six months to go before he can open his own store in Jamaica. Sneakers, electronics, imported clothes, promo CDs. Ask him for a size he doesn’t carry and he can tell you who has it, what they paid and when they go to lunch. He drives a champagne Lexus GS300. Cornrows, diamond studs, a rope chain, a throwback jersey over a white tee. Immaculate sneakers.
 
-**Jamaica, twelve years later.** Let Dee recognize Sergio first.
+**Jamaica, twelve years later.** Let Darius recognize Sergio first.
 
-> **Dee**  Hold up. Whitestone? You bought a stereo off me.
+> **Darius**  Hold up. Whitestone? You bought a stereo off me.
 >
 > **Sergio**  …Holy shit.
 >
-> **Dee**  Whatever happened to that thing?
+> **Darius**  Whatever happened to that thing?
 >
 > **Sergio**  Still got it.
 >
-> **Dee**  You ever fix that speaker?
+> **Darius**  You ever fix that speaker?
 >
 > **Sergio**  Loose wire.
 >
-> *Hold on Dee.*
+> *Hold on Darius.*
 >
-> **Dee**  Motherfucker.
+> **Darius**  Motherfucker.
 
-Leave it funny. Much later Dee sees the stereo hooked up in Malba. He offers to get Sergio something better at cost. That’s when he learns what happened the night Sergio bought it. Give him something to do with his hands while he takes that in. He straightens the stack of tapes.
+Leave it funny. Much later Darius sees the stereo hooked up in Malba. He offers to get Sergio something better at cost. That’s when he learns what happened the night Sergio bought it. Give him something to do with his hands while he takes that in. He straightens the stack of tapes.
 
-**What keeps him here.** Eviction puts his entire opening budget at risk. Alex wants receipts. Dee has them, down to the last pair, and can show Alex exactly how much a week without deliveries costs. Let them work out a deal together that gets Dee his storefront and his stock out safely. The next morning he shows up with a truck to move somebody else.
+**What keeps him here.** Eviction puts his entire opening budget at risk. Alex wants receipts. Darius has them, down to the last pair, and can show Alex exactly how much a week without deliveries costs. Let them work out a deal together that gets Darius his storefront and his stock out safely. The next morning he shows up with a truck to move somebody else.
 
 ### Christina “Tina” Markou · 29 · Astoria, Queens
 
 Tina is a Greek American EMT and a core member of Sergio and Alex’s high school friend group. She knew both boys before the restaurant shooting, attended Sergio’s parents’ funeral and stayed in touch afterward. Her family owns Jupiter Diner; see Sergio’s character foundation above. Ettore fed her at his table and slipped her an embarrassing amount of graduation money. She’s also taken people he’s done business with to the hospital.
 
-Dark curls tied back, a little gold Orthodox cross, a green zip sweatshirt off duty. Her Civic’s check engine light has been on long enough for Dee to start asking after it by name. She remembers which of her elderly regulars has a cat and who has a spare key to feed it.
+Dark curls tied back, a little gold Orthodox cross, a green zip sweatshirt off duty. Her Civic’s check engine light has been on long enough for Darius to start asking after it by name. She remembers which of her elderly regulars has a cat and who has a spare key to feed it.
 
 She was on duty on September 11. She gets to decide what she talks about and when. Keep the details out of flashbacks.
 
@@ -329,21 +329,21 @@ She takes the floor plan back from Alex. Now she wants to see every address on t
 
 ### Sunday at Sergio’s · Late game
 
-Dee and Tina have spent half the night giving each other shit. It’s three in the morning at a diner and everybody’s gone quiet.
+Darius and Tina have spent half the night giving each other shit. It’s three in the morning at a diner and everybody’s gone quiet.
 
-> **Dee**  Yo, serious question. When this is over, are we still gonna hang out?
+> **Darius**  Yo, serious question. When this is over, are we still gonna hang out?
 >
 > **Tina**  What?
 >
-> **Dee**  Like, when nobody’s trying to kill us. We still doing this?
+> **Darius**  Like, when nobody’s trying to kill us. We still doing this?
 >
 > **Alex**  You asking us to be your friends?
 >
-> **Dee**  Man, fuck you.
+> **Darius**  Man, fuck you.
 >
 > **Sergio**  Sunday.
 >
-> **Dee**  What?
+> **Darius**  What?
 >
 > **Sergio**  My place. Giants are playing at one.
 >
@@ -363,16 +363,16 @@ Dee and Tina have spent half the night giving each other shit. It’s three in t
 | --- | --- | --- |
 | The adviser | Fully customizable protagonist | The player builds him to fill any role and can mix skills across roles. |
 | The Don’s son | Summoner | **Call for Backup** lets him pick a contact who comes through for the crew. |
-| Dee | Glass cannon | Exceptional speed and heavy damage. Low HP and vitality make getting caught expensive. |
+| Darius | Glass cannon | Exceptional speed and heavy damage. Low HP and vitality make getting caught expensive. |
 | Tina | Medic | Restores HP and gives allies temporary status buffs. |
 
-**Skills to try.** Dee opens with Limited Release for heavy first-turn damage. Double or Nothing stakes his next turn on a second hit. His contacts unlock wholesale gear. Tina’s Triage lets her set standing orders between turns, Stay With Me revives a fallen teammate and Scene Safe raises party defense. She can cover Dee when he takes a chance.
+**Skills to try.** Darius opens with Limited Release for heavy first-turn damage. Double or Nothing stakes his next turn on a second hit. His contacts unlock wholesale gear. Tina’s Triage lets her set standing orders between turns, Stay With Me revives a fallen teammate and Scene Safe raises party defense. She can cover Darius when he takes a chance.
 
 ### Can the adviser learn everything?
 
-**Open proposal.** Finish every side story and he can do everything. Let the player earn it one relationship at a time. Tina teaches him to patch somebody up. Dee teaches him how to get the jump on somebody. Eventually people who used to ask for his brother will take his call directly.
+**Open proposal.** Finish every side story and he can do everything. Let the player earn it one relationship at a time. Tina teaches him to patch somebody up. Darius teaches him how to get the jump on somebody. Eventually people who used to ask for his brother will take his call directly.
 
-**Balance idea to test.** Give him the whole list and one turn to spend. If Dee’s about to go down, the adviser can patch him up or finish the fight. Bring Tina and he can count on somebody else to keep Dee standing while he takes his shot.
+**Balance idea to test.** Give him the whole list and one turn to spend. If Darius’s about to go down, the adviser can patch him up or finish the fight. Bring Tina and he can count on somebody else to keep Darius standing while he takes his shot.
 
 ### Who picks up?
 
@@ -407,7 +407,7 @@ This gives the player a concrete job early on. Find out what it would take to mo
 
 **Street hockey.** In 1990 Sergio and Alex haul the goal aside for a passing car. In 2002 frame the same curb from the same spot. The boys are in the car. Let “GAME ON!” follow them down the block.
 
-**The stereo and the shop.** Dee can get a price for practically any [electronics the party finds](QUEENS_DEEP_CUTS.md#electronics). What he learns in Malba is why Sergio kept the one thing Dee would have replaced for him.
+**The stereo and the shop.** Darius can get a price for practically any [electronics the party finds](QUEENS_DEEP_CUTS.md#electronics). What he learns in Malba is why Sergio kept the one thing Darius would have replaced for him.
 
 **Established map.** Seven playable areas. Keep the order of the streets and the turns people use to give directions. Shorten the walk between them where it helps. The brothers start out in northeastern Queens with a whole neighborhood looking out for them. At the western edge of the borough, they have to decide what all of it was worth.
 
@@ -475,7 +475,7 @@ The social center of the game. Jazz rap in the vein of A Tribe Called Quest. Ale
 
 Compress the approach from the Van Wyck most aggressively. Save the space for the central shopping streets, buses pulling in, vendors working the curb and crowds spilling around them. Give the drums the blunt force of Dizzee Rascal’s “Fix Up, Look Sharp,” with room to experiment with drill rhythms in the score.
 
-[Fell Off a Truck](QUEENS_DEEP_CUTS.md#fell-off-a-truck) gives Dee a reason to look into the backs of parked trucks and Alex a reason to ask whose truck it is. Keep the truck Dee brings back to move his neighbors separate.
+[Fell Off a Truck](QUEENS_DEEP_CUTS.md#fell-off-a-truck) gives Darius a reason to look into the backs of parked trucks and Alex a reason to ask whose truck it is. Keep the truck Darius brings back to move his neighbors separate.
 
 **Scene pitch.** A vendor asks the brothers to watch his table for five minutes. His regulars know the prices. Alex doesn’t. By the time the guy gets back, one of the customers is running the table.
 
@@ -501,7 +501,7 @@ Let the industrial beat give way to trip-hop in the vein of Massive Attack and T
 
 **Autumn 1990.** Both boys are sixteen. Twelve years later they’re twenty-eight. Keep Volkov out of the playable prologue. The player learns what happened when Sergio does.
 
-**Saturday afternoon.** You and your best friend need to get a $50 secondhand stereo home before fourteen-year-old Dee leaves his aunt’s house at four. Your father said you could borrow the hand truck. Your mother reminds you that he lent it to somebody three weeks ago.
+**Saturday afternoon.** You and your best friend need to get a $50 secondhand stereo home before fourteen-year-old Darius leaves his aunt’s house at four. Your father said you could borrow the hand truck. Your mother reminds you that he lent it to somebody three weeks ago.
 
 Go find it. The guy who borrowed it has a refrigerator sitting on it and nobody to help him get it upstairs. Your friend looks at you. He knows exactly what you’re about to volunteer him for.
 
