@@ -150,7 +150,7 @@ func _darius_skills() -> Array:
 	var W := AbilityData.Weight
 	return [
 		["ankle_breaker", "Ankle Breaker", 4, T.ENEMY, W.QUICK, 90, "Quick crossover and sweep, lowers SPD.",
-				{"tags": [&"sweep", &"kick"], "statuses": ["slowed"], "status_chance": 80}],
+				{"tags": [&"sweep", &"kick"], "statuses": ["slowed"], "status_chance": 80, "interrupt_work": 40}],
 		["five_finger_discount", "Five Finger Discount", 6, T.ENEMY, W.STANDARD, 80, "Strike and steal once per target.",
 				{"tags": [&"strike"], "steal": true}],
 		["limited_release", "Limited Release", 8, T.ENEMY, W.STANDARD, 110, "Exceptional damage on his opening turn.",
@@ -190,14 +190,14 @@ func _tina_skills() -> Array:
 		["take_five", "Take Five", 12, T.OTHER_ALLY, W.STANDARD, 0, "Restore another ally's SP.", {"restore_stamina": 15}],
 		["knock_it_off", "Knock It Off", 8, T.SELF, W.QUICK, 0, "Physical counter with stun chance.",
 				{"statuses": ["knock_it_off"]}],
-		["stay_with_me", "Stay With Me", 20, T.FALLEN_ALLY, W.HEAVY, 0, "Revive one ally.", {"revive_percent": 50}],
+		["stay_with_me", "Stay With Me", 20, T.FALLEN_ALLY, W.HEAVY, 0, "Revive one ally.", {"revive_percent": 50, "charge_work": 20}],
 		["ive_seen_worse", "I've Seen Worse", 16, T.ALL_ALLIES, W.STANDARD, 0, "Prevent fear and intimidation.",
 				{"statuses": ["steady"]}],
 		["on_your_feet", "On Your Feet", 20, T.ALLY, W.STANDARD, 0, "Heal and advance one living ally.",
 				{"heal_percent": 30, "shift_work": -35}],
 		["all_clear", "All Clear", 24, T.ALL_ALLIES, W.STANDARD, 0, "Cleanse the entire party.", {"cleanse": true}],
 		["mass_casualty", "Mass Casualty", 30, T.ALL_ALLIES, W.HEAVY, 0, "Group heal scaled to missing HP.",
-				{"heal_missing_percent": 50}],
+				{"heal_missing_percent": 50, "charge_work": 25}],
 	]
 
 
@@ -277,9 +277,9 @@ func _alex_kit() -> AlexKitData:
 	for row: Array in [
 		# id, contact, call, target, weight, power, description, extra, cost, cooldown
 		["site_clearance", "DiStefano Construction", "Site Clearance", T.ALL_ENEMIES, W.STANDARD, 170,
-				"Heavy area damage.", {"tags": [&"call", &"blunt"]}, 3, 4],
+				"Heavy area damage.", {"tags": [&"call", &"blunt"], "charge_work": 30}, 3, 4],
 		["alternate_side_parking", "Tow truck operator", "Alternate Side Parking", T.ENEMY, W.STANDARD, 250,
-				"Remove one ordinary foe.", {"tags": [&"call"], "remove_foe": true}, 3, 4],
+				"Remove one ordinary foe.", {"tags": [&"call"], "remove_foe": true, "charge_work": 25}, 3, 4],
 		["on_the_house", "Astoria diner owner", "On the House", T.ALL_ALLIES, W.STANDARD, 0,
 				"Party HP and SP recovery.", {"heal_percent": 30, "restore_stamina": 10}, 2, 3],
 		["technical_difficulties", "Flushing electronics dealer", "Technical Difficulties", T.ENEMY, W.STANDARD, 0,
@@ -287,7 +287,7 @@ func _alex_kit() -> AlexKitData:
 		["bulk_pickup", "Whitestone sanitation crew", "Bulk Pickup", T.ALL_ENEMIES, W.STANDARD, 100,
 				"Area damage and knockdown.", {"tags": [&"call", &"blunt"], "stagger_chance": 50}, 2, 3],
 		["still_got_it", "Retired boxer", "Still Got It", T.ENEMY, W.STANDARD, 350,
-				"Extreme single-target damage.", {"tags": [&"call", &"strike"]}, 3, 4],
+				"Extreme single-target damage.", {"tags": [&"call", &"strike"], "charge_work": 30}, 3, 4],
 		["sound_check", "Local DJ", "Sound Check", T.ALL_ALLIES, W.STANDARD, 0,
 				"Party speed and critical boost.", {"statuses": ["sound_check"]}, 2, 3],
 		["pending_litigation", "Personal injury attorney", "Pending Litigation", T.ALL_ENEMIES, W.STANDARD, 0,

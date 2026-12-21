@@ -111,7 +111,44 @@ func resolve_skill(ability: AbilityData) -> AbilityData:
 	return ability
 
 
+## Running on Fumes (ADR 0025): faster ATB the lower his HP, capped, and
+## only below the threshold. Never heals, never prevents a knockout.
+func atb_rate_percent() -> int:
+	var max_health: int = owner.state.get_max_health()
+	if owner.is_out() or max_health <= 0:
+		return 0
+	var percent: int = owner.state.health * 100 / max_health
+	var top: int = kit().fumes_threshold_percent
+	if percent >= top:
+		return 0
+	var floor_: int = mini(kit().fumes_floor_percent, top - 1)
+	if percent <= floor_:
+		return kit().fumes_max_percent
+	return kit().fumes_max_percent * (top - percent) / (top - floor_)
+
+
+## Easy Money (ADR 0025): more damage on an enemy that is vulnerable now.
+func strike_percent(on: Combatant, _ability: AbilityData, _opts: Dictionary) -> int:
+	if on != null and on.is_enemy_of(owner) and battle.is_vulnerable(on):
+		return kit().easy_money_percent
+	return 0
+
+
+## Always Be Closing (ADR 0025): a knockout by his own action brings his
+## next turn closer, once per action. Bounded: it can't make him ready at
+## once, and a bonus action can't grant another.
+func _always_be_closing(action: BattleAction) -> void:
+	if action.actor != owner or owner.is_out() or not action.is_normal():
+		return
+	if not action.knocked_out.any(func(c: Combatant) -> bool: return c.is_enemy_of(owner)):
+		return
+	var moved: float = battle.shift_turn(owner, -float(kit().closing_refund_work))
+	if moved < 0.0:
+		action.notes.append("Always Be Closing: %s is right back." % owner.get_display_name())
+
+
 func on_action(action: BattleAction) -> void:
+	_always_be_closing(action)
 	if action.kind == BattleAction.Kind.ULTIMATE and action.actor == owner:
 		return
 	if action.actor == owner and action.ability != null and action.ability.effect == &"final_sale":

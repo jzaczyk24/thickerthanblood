@@ -513,7 +513,7 @@ func use_skill(ability: AbilityData, target: Combatant = null, pick: int = 0) ->
 	if ability.is_single_target() and not get_targets(ability).has(target):
 		return null
 	var charged: BattleAction = _charge(ability, target,
-			func() -> BattleAction: return use_skill(ability, target, pick))
+			func(on: Combatant) -> BattleAction: return use_skill(ability, on, pick))
 	if charged != null:
 		return charged
 	return _run_skill(_current, ability, target, {"pick": pick})
@@ -555,7 +555,7 @@ func use_signature(index: int, target: Combatant = null) -> BattleAction:
 		return null
 	if option.ability != null:
 		var charged: BattleAction = _charge(option.ability, target,
-				func() -> BattleAction: return use_signature(index, target))
+				func(on: Combatant) -> BattleAction: return use_signature(index, on))
 		if charged != null:
 			return charged
 	return _current.kit.use_signature(index, target)
@@ -1283,6 +1283,9 @@ func _maybe_counter(action: BattleAction, by: Combatant, on: Combatant, ability:
 
 ## On-hit effects against an enemy that's still standing.
 func _after_hit(by: Combatant, on: Combatant, ability: AbilityData, hit: BattleAction.Hit) -> void:
+	if ability.interrupt_work > 0 and not hit.counter:
+		# Cut the Line (ADR 0025): delays a charge or a held telegraph.
+		interrupt(on, float(ability.interrupt_work), hit)
 	if ability.guard_break:
 		on.guarding = false
 		on.exposed = true
@@ -1755,8 +1758,10 @@ func charge_of(by: Combatant, ability: AbilityData) -> float:
 
 
 ## If [param ability] charges, the current party member starts preparing it
-## (their turn ends, [param run] goes off when the charge is done) and the
-## announcement is returned. Null if it doesn't charge.
+## (their turn ends; [param run], the same command as
+## [code]func(target: Combatant) -> BattleAction[/code], goes off when the
+## charge is done) and the announcement is returned. Null if it doesn't
+## charge.
 func _charge(ability: AbilityData, target: Combatant, run: Callable) -> BattleAction:
 	if _running_queued or _current == null or not _current.is_party():
 		return null
@@ -1789,24 +1794,18 @@ func _release(actor: Combatant) -> void:
 	timeline.begin(actor)
 	_snapshot_health()
 	_running_queued = true
-	var done: BattleAction = (queued["run"] as Callable).call()
+	var run: Callable = queued["run"]
+	var done: BattleAction = run.call(queued.get("target") as Combatant)
 	if done == null and queued.get("target") != null:
-		var ability: AbilityData = queued["ability"]
-		var fallback: Array[Combatant] = get_targets(ability)
+		var fallback: Array[Combatant] = get_targets(queued["ability"] as AbilityData)
 		if not fallback.is_empty():
-			queued["target"] = fallback[0]
-			done = _retarget(actor, queued)
+			done = run.call(fallback[0])
 	_running_queued = false
 	if done == null and not is_over():
 		# Nothing left to do it to: the turn comes back.
 		_current = null
 		_make_ready(actor, false)
 	charge_changed.emit(actor)
-
-
-func _retarget(_actor: Combatant, queued: Dictionary) -> BattleAction:
-	var ability: AbilityData = queued["ability"]
-	return _run_skill(_current, ability, queued["target"], {}) if why_not(ability) == "" else null
 
 
 ## Delays [param on]'s charged action or telegraphed move by up to

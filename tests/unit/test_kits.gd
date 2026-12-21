@@ -277,6 +277,31 @@ func test_sit_down_needs_terms_and_no_boss() -> void:
 	assert_eq(second.why_not(sit), "No terms possible here.", "bosses never take terms")
 
 
+## Runs [param command] for [param by]. A charged move (ADR 0025) goes off
+## once its charge runs out: steps the fight (enemies act, other members
+## guard) until it lands and returns what landed; anything else is returned
+## as it is.
+func _landed(battle: Battle, by: Combatant, command: Callable) -> BattleAction:
+	var out: Array[BattleAction] = []
+	var grab := func(a: BattleAction) -> void:
+		if a.actor == by and a.kind != BattleAction.Kind.CHARGE and out.is_empty():
+			out.append(a)
+	battle.action_resolved.connect(grab)
+	var started: BattleAction = command.call()
+	if started == null or started.kind != BattleAction.Kind.CHARGE:
+		battle.action_resolved.disconnect(grab)
+		return started
+	var guard: int = 0
+	while out.is_empty() and not battle.is_over() and guard < 50:
+		guard += 1
+		if battle.is_enemy_turn():
+			battle.run_enemy_turn()
+		elif battle.is_player_turn():
+			battle.guard()
+	battle.action_resolved.disconnect(grab)
+	return out[0] if not out.is_empty() else null
+
+
 func test_tow_removes_a_foe_but_only_hurts_a_boss() -> void:
 	var boss: CharacterState = _foe(2000)
 	boss.data.is_boss = true
@@ -284,13 +309,13 @@ func test_tow_removes_a_foe_but_only_hurts_a_boss() -> void:
 			as Array[CharacterState], [_foe(900), boss] as Array[CharacterState])
 	var alex: Combatant = battle.party[0]
 	assert_true(_turn_of(battle, alex))
-	var tow: BattleAction = battle.use_signature(1, battle.enemies[0])
+	var tow: BattleAction = _landed(battle, alex, func() -> BattleAction: return battle.use_signature(1, battle.enemies[0]))
 	assert_true(tow.hits[0].departed and battle.enemies[0].is_out(), "towed")
 	assert_true(not tow.knocked_out.has(battle.enemies[0]), "removed, not knocked out")
 	assert_true(_turn_of(battle, alex))
 	(alex.kit as AlexKit).cooldowns.clear()
 	(alex.kit as AlexKit).influence = 6
-	var on_boss: BattleAction = battle.use_signature(1, battle.enemies[1])
+	var on_boss: BattleAction = _landed(battle, alex, func() -> BattleAction: return battle.use_signature(1, battle.enemies[1]))
 	assert_true(not on_boss.hits[0].departed and on_boss.hits[0].damage > 0, "heavy damage instead")
 
 

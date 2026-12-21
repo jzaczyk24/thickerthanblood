@@ -15,3 +15,4 @@ tags = Array[StringName]([&"sweep", &"kick"])
 power_percent = 90
 statuses = Array[ExtResource("2_up7wa")]([ExtResource("3_bs6ql")])
 status_chance = 80
+interrupt_work = 40
