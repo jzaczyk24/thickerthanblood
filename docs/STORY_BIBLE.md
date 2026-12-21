@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.11 · James Zaczyk**
+**Story bible · Draft 0.12 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -74,6 +74,40 @@ He’s good at figuring out what somebody can afford to give up. He can get a gu
 He keeps making himself useful to a man who already considers him a son. When the Don dies, he loses the one person who could have told him to knock it off and made him believe it.
 
 **Voice.** Precise when he’s working. Funny when he’s cornered. When he’s really hurt, he starts taking care of logistics. At the funeral home he knows how many cars they need and has no idea where he’s supposed to sit.
+
+#### Sergio Morales · Character foundation (2026-12-20)
+
+**Established canon.** Sergio is sixteen in 1990 and twenty-eight in 2002. He grew up in a financially comfortable, upper-middle-class Whitestone household. His father was an engineer and his mother a teacher. Both were educated professionals and innocent bystanders in the restaurant tragedy. His father's engineering specialty and employer remain open; structural engineering at DiStefano Construction is a possibility only if it serves the story without compromising their innocence.
+
+**School and friendship.** Sergio, Alex and Christina “Tina” Markou attended the same coeducational Catholic high school, a fictional approximation of St. Francis Prep. They were genuine friends and core members of the same friend group. Tina's family owns the thriving Jupiter Diner. These are comfortable Queens kids who understand the value of work and how to fight for things. The school name, exact graduation dates and any adolescent romantic feelings remain open.
+
+**After the restaurant.** Alex was the decisive catalyst for Ettore taking Sergio in. His position was essentially that Sergio would live with them or Alex would go live with Sergio, but Sergio could not be alone. Exact dialogue is unwritten. Ettore had multiple reasons for taking him in; the friendship came first. Tina attended the funeral, stayed in touch and worried that Sergio would eventually enter the life. Her family fed him for free at Jupiter for much longer than he was comfortable accepting.
+
+**Education and ambition.** As a teenager Sergio considered many different careers, changing his mind every few months. He wanted to earn good money but was not attached to a particular profession. He attended Queens College (CUNY), regularly passing through downtown Flushing on his commute from Whitestone/Malba. That exposure helped develop his adaptability and ability to operate across different communities. He dropped out because he felt he was learning more from observing Ettore and increasingly Alex. His major and dates are open. His intellectual and physical capabilities could plausibly have supported a demanding military special operations career in an alternate life; this is a characterization benchmark, not actual military service.
+
+**Entering the life.** Ettore emphatically did not want Sergio to enter organized crime. Sergio chose it out of a sense of obligation to Ettore and Alex for taking him in. His educated upbringing, observations of Jackson Heights and Corona, experience with Ettore and understanding of how things actually get done inform his pragmatic morality. He sees the business less as a necessary evil than as frequently the best of bad options. He is neither motivated by a lack of alternatives nor required to repay an explicit debt. Preserve the established first-favor pitch and his role as adviser; the exact timing and mechanism of his entry remain open.
+
+**Personality and voice.** Competent, observant, resourceful, exceptionally difficult to read at a poker table. Black cat energy: reserved and guarded until he lets someone in, dry and sarcastic, fiercely loyal. Much more comfortable solving other people's problems than his own. His reserve is not a lack of social competence. Preserve the established tendency to handle logistics when emotionally hurt.
+
+**Money and independent identity.** By 2002, personal hustles, inheritance and Ettore looking after him have left Sergio doing very well financially. He goes out enough to be known in his own right, not merely as a DiStefano asset. He appreciates nice things on his own terms. He has learned restraint and stability from his biological parents, alongside the understanding that wealth cannot be taken with him. He saves with the expectation that he will eventually figure out what he is saving for. Exact assets, income and living arrangements remain open.
+
+**Style and car.** A car enthusiast, driving a yellow Integra Type-R analogue (fictionalized vehicle design). His preferred clothing is premium period-appropriate streetwear, chosen for fit and fabric quality. A $200 hoodie or $300 pair of jeans is entirely defensible to him, though he has given up explaining this to Alex. Almost always wears immaculate white Uptowns (Air Force 1s). Preserve the established cargo pants/hoodie silhouette. Use fictionalized product names where appropriate for implementation.
+
+**Tina.** She knew him before the tragedy and remained his friend afterward. Her concern about his involvement in the life predates any established romance. She has seen the alternatives available to him and the choices he made. Their shared history should inform adult familiarity, banter and trust rather than treating them as strangers meeting for the first time. Exact romantic progression is open.
+
+**Viktor.** Sergio could have become another Viktor under different circumstances. Their shared intellectual and physical aptitude, adaptability and composure form a thematic parallel, not identical histories. Preserve Viktor's existing biography and the established Gantry resolution.
+
+#### Working interpretations and writing guidance (not additional locked canon)
+
+- Sergio may confuse gratitude with debt and usefulness with belonging. Alex chose him as a brother before Sergio entered the business; whether Alex recognizes the extent of Sergio's perceived obligation remains open.
+- Ettore's opposition makes Sergio's decision potentially tragic: in trying to repay him, Sergio may have ignored what Ettore wanted for him.
+- Tina's family's free meals offer a mundane way to show affection and Sergio's discomfort accepting help he cannot immediately repay.
+- His relationships may be what distinguish him from Viktor. Do not reduce the contrast to innate goodness versus evil or overwrite established antagonist motivations.
+- Sergio has achieved financial security and practical competence but may not know what he wants when nobody needs anything from him. This is a proposed internal arc, not a mandated ending.
+- His biological parents' influence remains alongside Ettore's, rather than being replaced by his adoption.
+- NPCs can know Sergio through school, college, cars, shops, neighborhood friendships or personal favors independently of the organization. Specific NPCs and scenes remain pitches.
+- Dialogue should distinguish his professional precision from relaxed sarcasm with trusted friends. Do not turn reserve into constant brooding.
+- Proposed Alex/Sergio fashion banter, exact lines, additional character perspectives and specific flashbacks are not locked dialogue.
 
 ### The first favor · Scene pitch from the missing years
 
@@ -273,7 +307,7 @@ Leave it funny. Much later Dee sees the stereo hooked up in Malba. He offers to 
 
 ### Christina “Tina” Markou · 29 · Astoria, Queens
 
-Tina is a Greek American EMT and an old high school friend of Alex’s. She knew both boys before the restaurant shooting. Ettore fed her at his table and slipped her an embarrassing amount of graduation money. She’s also taken people he’s done business with to the hospital.
+Tina is a Greek American EMT and a core member of Sergio and Alex’s high school friend group. She knew both boys before the restaurant shooting, attended Sergio’s parents’ funeral and stayed in touch afterward. Her family owns Jupiter Diner; see Sergio’s character foundation above. Ettore fed her at his table and slipped her an embarrassing amount of graduation money. She’s also taken people he’s done business with to the hospital.
 
 Dark curls tied back, a little gold Orthodox cross, a green zip sweatshirt off duty. Her Civic’s check engine light has been on long enough for Dee to start asking after it by name. She remembers which of her elderly regulars has a cat and who has a spare key to feed it.
 
