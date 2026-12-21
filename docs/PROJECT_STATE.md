@@ -33,9 +33,10 @@ _Last updated: 2026-12-21._
 
 ## Next steps
 
-- Milestone 0.1 tasks without a status in `docs/MILESTONE_0_1.md`: 13 pause menu,
-  18 quests, 19 substory (needs James), 20 save/load, 21 title Continue, 22 desktop
-  export, 23 slice polish. Some table statuses there still say "in review" for work that
+- Milestone 0.1 tasks without a status in `docs/MILESTONE_0_1.md`: 13 pause menu and
+  18 quests (the item menu already shows stats, gear, quests, challenges and relationships;
+  only a formal close-out is left), 19 substory (needs James), 22 desktop export, 23 slice
+  polish. 20 save/load and 21 title Continue are in review (ADR 0025). Some table statuses there still say "in review" for work that
   has since merged.
 - Milestone 0.2 combat foundation steps 1-7 are done (`docs/MILESTONE_0_2.md`).
 

@@ -335,9 +335,9 @@ func test_item_menu_opens_relationships() -> void:
 	var menu := ItemMenu.new()
 	scratch.add_child(menu)
 	menu.open()
-	var last: int = menu.get_options().size() - 1
-	assert_eq(menu.get_options()[last], "Relationships...")
-	menu._on_pick(last)
+	var row: int = Array(menu.get_options()).find("Relationships...")
+	assert_true(row >= 0, "a Relationships row")
+	menu._on_pick(row)
 	assert_true(menu.relationships != null and menu.relationships.is_open(), "relationship menu open")
 
 

@@ -5,6 +5,8 @@ const ART := preload("res://assets/title/gantry.png")
 const TITLE := preload("res://assets/title/cinzel_title.png")
 ## Debug builds add developer shortcuts past the prologue (see [method choose]).
 const OPTIONS: PackedStringArray = ["NEW GAME", "QUIT"]
+## Shown first when a save exists (task 21).
+const CONTINUE_OPTION: String = "CONTINUE"
 const DEV_OPTIONS: PackedStringArray = ["DEV: 2002 STREET", "DEV: 2002 KITCHEN", "DEV: COMBAT LAB",
 		"DEV: HIS FATHER'S HANDS", "DEV: GANTRY PLAZA"]
 const COMBAT_LAB: String = "res://src/debug/combat_lab.tscn"
@@ -21,18 +23,26 @@ const DEBUG_TOP: int = 236
 const DEBUG_MAIN_STEP: int = 20
 const DEBUG_STEP: int = 16
 const DEV_SIZE: int = 9
+## With a save the Continue row goes above New Game and Quit, which stay
+## where they were in release builds. Debug builds shift everything up to
+## fit the extra row, with a slightly tighter step.
+const DEBUG_SAVE_TOP: int = 228
+const DEBUG_SAVE_MAIN_STEP: int = 17
 ## Left edge of a row's hover and click area, and its width.
 const ROW_LEFT: int = 39
 const ROW_WIDTH: int = 190
 var _selected: int = 0
 var _options: PackedStringArray = OPTIONS
+## The rows that are not developer shortcuts: 2, or 3 with a Continue row.
+var _main_count: int = OPTIONS.size()
+## What each row does, by row.
+var _actions: Array[StringName] = [&"new", &"quit"]
 var _guard := PressGuard.new()
 var _time: float = 0.0
 
 
 func _ready() -> void:
-	if OS.is_debug_build():
-		_options = OPTIONS + DEV_OPTIONS
+	_build_rows(SaveGame.exists(), OS.is_debug_build())
 	_guard.arm(&"interact")
 	# Across the River, through the music system (MusicConfig.title_cue), so
 	# New Game crossfades into the street and a Return to Title cue finishes
@@ -40,6 +50,21 @@ func _ready() -> void:
 	MusicManager.play_title()
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.55)
+
+
+## Lays out the rows: Continue first only if there is a save, developer
+## shortcuts last in debug builds.
+func _build_rows(has_save: bool, debug: bool) -> void:
+	_options = OPTIONS.duplicate()
+	_actions = [&"new", &"quit"]
+	if has_save:
+		_options.insert(0, CONTINUE_OPTION)
+		_actions.insert(0, &"continue")
+	_main_count = _options.size()
+	_selected = 0
+	if debug:
+		_options.append_array(DEV_OPTIONS)
+		_actions.append_array([&"dev_street", &"dev_kitchen", &"dev_lab", &"dev_hands", &"dev_gantry"])
 
 
 func _process(delta: float) -> void:
@@ -76,16 +101,20 @@ func _draw() -> void:
 ## clicks alike: {"baseline": int, "size": int (font), "rect": Rect2 (the
 ## hover and click area, rows touching but never overlapping)}.
 func row_layout(index: int) -> Dictionary:
-	var debug: bool = _options.size() > OPTIONS.size()
-	var main_step: int = DEBUG_MAIN_STEP if debug else RELEASE_STEP
-	var top: int = DEBUG_TOP if debug else RELEASE_TOP
-	var main: int = mini(index, OPTIONS.size())
-	var baseline: int = top + main * main_step + maxi(0, index - OPTIONS.size()) * DEBUG_STEP
-	if index >= OPTIONS.size():
+	var debug: bool = _options.size() > _main_count
+	var saved: bool = _main_count > OPTIONS.size()
+	var main_step: int = RELEASE_STEP
+	var top: int = RELEASE_TOP - (RELEASE_STEP if saved else 0)
+	if debug:
+		main_step = DEBUG_SAVE_MAIN_STEP if saved else DEBUG_MAIN_STEP
+		top = DEBUG_SAVE_TOP if saved else DEBUG_TOP
+	var main: int = mini(index, _main_count)
+	var baseline: int = top + main * main_step + maxi(0, index - _main_count) * DEBUG_STEP
+	if index >= _main_count:
 		# The first dev row sits a dev step below Quit, not a main step.
 		baseline -= main_step - DEBUG_STEP
-	var size_: int = MAIN_SIZE if index < OPTIONS.size() else DEV_SIZE
-	var step: int = main_step if index < OPTIONS.size() else DEBUG_STEP
+	var size_: int = MAIN_SIZE if index < _main_count else DEV_SIZE
+	var step: int = main_step if index < _main_count else DEBUG_STEP
 	var height: float = float(step)
 	# Text sits mostly above its baseline: each area ends a little below its
 	# baseline and runs one step up, so neighbouring rows touch exactly.
@@ -130,33 +159,49 @@ func get_selected() -> int:
 	return _selected
 
 
-## 0 starts a new game (the 1990 prologue), 1 quits. In debug builds, 2
-## skips to the 2002 walkaround on 150th Street, 3 to the 2002 kitchen and
-## 4 to the combat lab, 5 to the His Father's Hands memory and 6 to the
-## Gantry Plaza lab (phase selector and presets).
+## Does what row [param index] says. Without a save: 0 starts a new game (the
+## 1990 prologue), 1 quits. With one, a Continue row comes first and the rest
+## move down a row. In debug builds the developer shortcuts follow: the 2002
+## walkaround on 150th Street, the 2002 kitchen, the combat lab, the His
+## Father's Hands memory and the Gantry Plaza lab (phase selector and presets).
 func choose(index: int) -> void:
-	match index:
-		0:
+	if index < 0 or index >= _actions.size():
+		return
+	match _actions[index]:
+		&"continue":
+			continue_game()
+		&"new":
 			GameState.reset()
 			get_tree().change_scene_to_file.call_deferred(GameState.NEW_GAME_LEVEL)
-		1:
+		&"quit":
 			get_tree().quit()
-		2:
+		&"dev_street":
 			GameState.reset()
 			get_tree().change_scene_to_file.call_deferred(GameState.FIRST_LEVEL)
-		3:
+		&"dev_kitchen":
 			GameState.reset()
 			GameState.set_flag(PrologueScene.STAGE_FLAG, "2002")
 			GameState.set_location(PrologueScene.MALBA_HOUSE, &"back_step")
 			get_tree().change_scene_to_file.call_deferred(PrologueScene.MALBA_HOUSE)
-		4:
+		&"dev_lab":
 			if OS.is_debug_build():
 				get_tree().change_scene_to_file.call_deferred(COMBAT_LAB)
-		5:
+		&"dev_hands":
 			if OS.is_debug_build():
 				GameState.reset()
 				DevUnlocks.ready_fathers_hands_memory()
 				FathersHandsMemory.visit(get_tree())
-		6:
+		&"dev_gantry":
 			if OS.is_debug_build():
 				get_tree().change_scene_to_file.call_deferred(GANTRY_LAB)
+
+
+## Loads the saved game and walks back into the level where it was saved.
+## A save that has gone bad since the menu opened falls back to the plain
+## two-row menu.
+func continue_game() -> void:
+	if not SaveGame.restore(GameState, SaveGame.read()):
+		GameState.reset()
+		_build_rows(false, OS.is_debug_build())
+		return
+	get_tree().change_scene_to_file.call_deferred(GameState.level_path)

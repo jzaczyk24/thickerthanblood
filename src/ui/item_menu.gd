@@ -115,6 +115,8 @@ func _show_main() -> void:
 	_rows.append("challenges")
 	options.append("Relationships...")
 	_rows.append("relationships")
+	options.append("Save game")
+	_rows.append("save")
 	show_list("Items", options, _stats_text(m))
 	_update_footer()
 
@@ -390,6 +392,9 @@ func _pick_main(index: int) -> void:
 	if row is String and row == "relationships":
 		open_relationships()
 		return
+	if row is String and row == "save":
+		save_game()
+		return
 	if row is String and row == "valuables":
 		show_valuables()
 		return
@@ -432,6 +437,20 @@ func _pick_main(index: int) -> void:
 	else:
 		set_message("Not needed right now.")
 	_reopen()
+
+
+## Writes the one save slot with the player standing where they are now
+## (task 20). Not while a fight is in progress or with nobody on the map.
+func save_game() -> bool:
+	if GameState.encounter != null or not is_instance_valid(player) or GameState.level_path.is_empty():
+		set_message("Can't save here.")
+		return false
+	var data: Dictionary = SaveGame.snapshot(GameState, player.global_position, player.facing)
+	if SaveGame.write(data):
+		set_message("Game saved.")
+		return true
+	set_message("Couldn't save the game.")
+	return false
 
 
 func _pick_slot(index: int) -> void:

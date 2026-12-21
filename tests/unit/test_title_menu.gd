@@ -6,7 +6,14 @@ extends TestCase
 const SCENE: String = "res://src/ui/title_screen.tscn"
 
 
+var _old_save_path: String
+
+
 func before_each() -> void:
+	# These tests lay out the menu without a save, whatever is on this machine.
+	_old_save_path = SaveGame.path
+	SaveGame.path = "user://test_title_no_save.json"
+	SaveGame.delete()
 	GameState.reset()
 
 
@@ -18,6 +25,7 @@ func after_each() -> void:
 		tree.current_scene = null
 	MusicManager.stop(0.0)
 	GameState.reset()
+	SaveGame.path = _old_save_path
 
 
 func _title() -> TitleScreen:
@@ -147,3 +155,86 @@ func test_each_dev_row_opens_its_scene() -> void:
 		var title: TitleScreen = await _await_scene(SCENE) as TitleScreen
 		title.choose(index)
 		assert_true(await _await_scene(expected[index]) != null, "row %d opens %s" % [index, expected[index]])
+
+
+# ---- Continue (task 21) --------------------------------------------------------
+
+
+func _write_save(money: int = 4321) -> void:
+	GameState.reset()
+	GameState.money = money
+	GameState.set_flag(&"saved_for_continue")
+	GameState.set_location(GameState.FIRST_LEVEL, &"")
+	assert_true(SaveGame.write(SaveGame.snapshot(GameState, Vector2(912, 2560), Vector2.LEFT)), "save written")
+	GameState.reset()
+
+
+func test_no_save_means_no_continue_row() -> void:
+	var title: TitleScreen = await _title()
+	assert_eq(title._main_count, 2)
+	assert_true(not "CONTINUE" in title._options)
+	assert_eq(title.get_selected(), 0)
+
+
+func test_a_save_adds_continue_first_and_everything_still_fits() -> void:
+	_write_save()
+	var title: TitleScreen = await _title()
+	assert_eq(title._options[0], "CONTINUE")
+	assert_eq(title._options[1], "NEW GAME")
+	assert_eq(title.get_selected(), 0, "the cursor starts on Continue")
+	var font: Font = title.get_theme_default_font()
+	for i: int in title._options.size():
+		var row: Dictionary = title.row_layout(i)
+		var rect: Rect2 = row["rect"]
+		assert_true(int(row["baseline"]) + font.get_descent(row["size"]) <= 360 - 4, "row %d inside the bottom edge" % i)
+		assert_true(int(row["baseline"]) - font.get_ascent(row["size"]) >= 62 + 148, "row %d below the title lettering" % i)
+		assert_true(rect.has_point(Vector2(70, int(row["baseline"]) - font.get_ascent(row["size"]) / 2.0)), "area covers row %d" % i)
+		if i > 0:
+			var above: Rect2 = title.row_layout(i - 1)["rect"]
+			assert_true(is_equal_approx(above.end.y, rect.position.y), "rows %d and %d touch" % [i - 1, i])
+
+
+func test_release_with_a_save_keeps_new_game_and_quit_where_they_were() -> void:
+	_write_save()
+	var title: TitleScreen = await _title()
+	title._build_rows(true, false)
+	assert_eq(title.row_layout(0)["baseline"], 230)
+	assert_eq(title.row_layout(1)["baseline"], 256)
+	assert_eq(title.row_layout(2)["baseline"], 282)
+
+
+func test_new_game_row_still_starts_a_new_game_with_a_save() -> void:
+	_write_save()
+	tree.change_scene_to_file(SCENE)
+	var title: TitleScreen = await _await_scene(SCENE) as TitleScreen
+	title.choose(1)
+	assert_true(await _await_scene(GameState.NEW_GAME_LEVEL) != null, "the prologue")
+	assert_eq(GameState.money, GameStateNode.STARTING_MONEY, "fresh state")
+	assert_true(not GameState.is_flag_set(&"saved_for_continue"))
+
+
+func test_continue_loads_the_save_and_enters_its_level() -> void:
+	_write_save()
+	tree.change_scene_to_file(SCENE)
+	var title: TitleScreen = await _await_scene(SCENE) as TitleScreen
+	title.choose(0)
+	var level: Node = await _await_scene(GameState.FIRST_LEVEL)
+	assert_true(level != null, "back on 150th Street")
+	assert_eq(GameState.money, 4321)
+	assert_true(GameState.is_flag_set(&"saved_for_continue"))
+	var player: Player = (level as Level).player
+	assert_vec_almost_eq(player.global_position, Vector2(912, 2560), 1.0)
+	assert_eq(player.facing, Vector2.LEFT)
+
+
+func test_continue_with_a_save_that_went_bad_falls_back_to_the_plain_menu() -> void:
+	_write_save()
+	var title: TitleScreen = await _title()
+	assert_eq(title._options[0], "CONTINUE")
+	var file: FileAccess = FileAccess.open(SaveGame.path, FileAccess.WRITE)
+	file.store_string("garbage")
+	file.close()
+	title.choose(0)
+	assert_eq(title._options[0], "NEW GAME", "Continue is gone")
+	assert_eq(title._main_count, 2)
+	assert_eq(title.get_selected(), 0)
