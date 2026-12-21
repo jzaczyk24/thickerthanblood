@@ -280,3 +280,29 @@ func test_sergios_style_and_efficiency_statuses_change_what_his_actions_cost() -
 	battle.guard()
 	assert_almost_eq(battle.timeline.get_work(sergio), (100.0 + kit.recovery_extra()) * 0.8, 0.001,
 			"a more efficient economy, not a stat")
+
+
+# ---- Movement III: Sergio steadies, Volkov overcommits ------------------------
+
+func test_his_fathers_son_makes_sergios_turns_come_back_sooner() -> void:
+	var composure: StatusData = load("res://data/statuses/gantry/his_fathers_son.tres")
+	assert_true(composure.recovery_percent < 0, "a more efficient economy, not raw stats")
+	assert_true(composure.permanent)
+
+
+func test_in_iii_his_heavy_blows_leave_him_recovering() -> void:
+	var fight: Battle = GantrySetup.build(GantrySetup.load_preset(&"phase_iii"), -1, -1).make_battle(1000)
+	fight.start()
+	var kit := fight.enemies[0].kit as VolkovKit
+	assert_eq(kit.phase, 2)
+	var heavy := BattleAction.new(BattleAction.Kind.SPECIAL, fight.enemies[0], fight.party[0])
+	heavy.ability = kit.move(&"volkov_neutralize")
+	assert_almost_eq(kit.recovering_extra(heavy), kit.vk().iii_recovery_work, 0.001)
+	heavy.ability = kit.move(&"volkov_pressure")
+	assert_eq(kit.recovering_extra(heavy), 0.0, "quick moves recover cleanly")
+	var held := BattleAction.new(BattleAction.Kind.WINDUP, fight.enemies[0], fight.party[0])
+	held.ability = kit.move(&"volkov_neutralize")
+	assert_eq(kit.recovering_extra(held), 0.0, "announcing it costs nothing")
+	kit.phase = 1
+	heavy.ability = kit.move(&"volkov_neutralize")
+	assert_eq(kit.recovering_extra(heavy), 0.0, "in control before III")

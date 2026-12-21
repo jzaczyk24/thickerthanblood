@@ -170,6 +170,12 @@ func recovery_extra() -> float:
 	return 0.0
 
 
+## Extra recovering work after [param _action] (ADR 0025), on top of the
+## move's own: the user stays open with an empty gauge.
+func recovering_extra(_action: BattleAction) -> float:
+	return 0.0
+
+
 ## Percent added to (or taken off) the charge work of [param _ability]
 ## (ADR 0025).
 func charge_percent(_ability: AbilityData) -> int:

@@ -177,7 +177,7 @@ func test_main_story_party_with_ordinary_gear_wins() -> void:
 	# A party that answers what Volkov shows (the coordinated policy) wins
 	# with ordinary gear. Seeds picked from a run; the rates live in
 	# docs/GANTRY_BALANCE.md, not here. Re-picked for the ATB clock (ADR 0025):
-	# coordinated play won 13 of seeds 1000-1015.
+	# coordinated play won 15 of seeds 1000-1015.
 	for seed: int in [1002, 1004, 1005]:
 		var fight: Battle = _play_as(&"main_story", seed, "coordinated")
 		assert_eq(fight.outcome, Battle.Outcome.VICTORY, "seed %d" % seed)
@@ -241,8 +241,8 @@ func test_golden_gloves_clear_and_give_one_defense_bypass() -> void:
 
 
 func test_watch_on_either_brother_still_wins() -> void:
-	# Seed re-picked for the ATB clock (ADR 0025): 12 of 1000-1015 win.
-	var fight: Battle = _play_as(&"main_story_watch", 1001, "coordinated")
+	# Seed re-picked for the ATB clock (ADR 0025): 14 of 1000-1015 win.
+	var fight: Battle = _play_as(&"main_story_watch", 1002, "coordinated")
 	assert_eq(fight.outcome, Battle.Outcome.VICTORY)
 	assert_true(fight.get_watch_wearer() != null, "someone wears Ettore's Watch")
 

@@ -65,9 +65,9 @@ func _initialize() -> void:
 	var isolated := _status("volkov_isolated", "Isolated", true, 2, {"tags": [&"isolation"] as Array[StringName]},
 			"No pair attacks while anyone is isolated.")
 	var composure := _status("his_fathers_son", "His Father's Son", false, 1, {"permanent": true,
-			"accuracy_points": 15, "immune_tags": [&"fear", &"intimidation"] as Array[StringName],
+			"accuracy_points": 15, "recovery_percent": -15, "immune_tags": [&"fear", &"intimidation"] as Array[StringName],
 			"tags": [&"composure"] as Array[StringName]},
-			"His shoulders settle. His hands lower. Immune to fear and intimidation, more accurate, takes less when he steps in, and SP back for a committed style change once a turn.")
+			"His shoulders settle. His hands lower. Immune to fear and intimidation, more accurate, takes less when he steps in, and SP back for a committed style change once a turn. His turns come back sooner.")
 
 	# ---- I · Just Business ----
 	var moves: Dictionary[StringName, AbilityData] = {}

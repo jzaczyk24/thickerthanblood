@@ -1654,6 +1654,8 @@ func _end_turn(actor: Combatant, recovery: float, action: BattleAction) -> void:
 		var recovering: float = float(action.ability.recovery_work) if action.ability != null \
 				and action.kind in [BattleAction.Kind.ATTACK, BattleAction.Kind.SPECIAL,
 				BattleAction.Kind.CALL, BattleAction.Kind.ULTIMATE] else 0.0
+		if actor.kit != null:
+			recovering += actor.kit.recovering_extra(action)
 		timeline.finish_turn(actor, recovery, recovering)
 
 

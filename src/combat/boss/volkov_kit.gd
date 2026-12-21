@@ -428,6 +428,14 @@ func _crossfire(skill: AbilityData, marks: Array) -> BattleAction:
 	return battle.finish(action, skill.get_recovery())
 
 
+## III: a heavy blow leaves him recovering, open (ADR 0025).
+func recovering_extra(action: BattleAction) -> float:
+	if phase == 2 and action.ability != null and action.ability.is_offensive() \
+			and action.ability.weight == AbilityData.Weight.HEAVY and action.kind != BattleAction.Kind.WINDUP:
+		return vk().iii_recovery_work
+	return 0.0
+
+
 func recovery_extra() -> float:
 	var owed: float = _recovery_owed
 	_recovery_owed = 0.0
