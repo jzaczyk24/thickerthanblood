@@ -8,15 +8,31 @@ Follow root `AGENTS.md` for all project facts, non-negotiable rules, commands, a
 
 ## Resource & Model Routing
 
-Apply James's standing resource policy (`.claude/rules/resource-management.md`) using Antigravity capabilities. Use the least expensive capable model and escalate only when justified:
+Apply James's standing resource policy (`.claude/rules/resource-management.md`) using Antigravity capabilities. Optimize for completed, validated engineering work rather than model sophistication.
 
-| Policy tier (from `.claude/rules/resource-management.md`) | Work | Antigravity guidance |
-|---|---|---|
-| Fast / low-cost (`Haiku` equivalent) | Read-only discovery, mechanical doc edits | Lightest/fastest model; keep responses concise |
-| Default balanced (`Sonnet` equivalent) | Routine implementation, UI, data integration, QA/review | Default model for standard assignments |
-| High reasoning (`Opus` equivalent) | ATB/timeline, combat scheduling, Volkov mind, boss architecture, save-state integrity, hard systemic debugging | Escalate only when justified; de-escalate once design is settled |
+**Helium Medium is the default engineering workhorse for Thicker Than Blood.** Use it for:
+- Coordination
+- Implementation
+- Testing
+- Documentation
+- Repository maintenance
+- Routine debugging
 
-- Do not retry a failing approach on a lower-capability model more than once; escalate instead.
+**Escalate to a more capable model only when:**
+- A task presents significant architectural complexity.
+- A defect remains unresolved after focused investigation.
+- Implementation involves substantial cross-system dependencies.
+- A change carries significant regression risk.
+- The current model demonstrates a concrete capability limitation.
+
+**Escalation & efficiency rules:**
+- Do not escalate merely because an assignment is lengthy.
+- Decompose complex assignments into independently verifiable units before escalating.
+- Delegate deterministic operations to scripts and existing tooling wherever possible.
+- Once an escalated problem is resolved, return subsequent routine work to Helium Medium.
+- Document the reason for significant model escalations (e.g., in the PR body or handoff note).
+- Do not require James to manually approve routine model selection unless additional financial expenditure is involved.
+- Use a lighter/faster model when clearly sufficient for simple read-only discovery or trivial mechanical edits.
 - No telemetry is assumed across providers. Follow explicit resource-constrained modes (`status:resource-constrained`) when James reports usage pressure.
 
 ## Subagents & Context
