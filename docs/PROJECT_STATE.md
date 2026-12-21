@@ -11,7 +11,7 @@ _Last updated: 2026-12-21._
 | PR | What | State |
 |---|---|---|
 | #45 | Gantry Plaza balance pass (Volkov), report in `docs/GANTRY_BALANCE.md` on its branch | Open. **Do not merge until James has played the encounter.** |
-| #46 | Rename Dee to Darius everywhere | Open, ready for James's review |
+| #46 | Rename Darius to Darius everywhere | Open, ready for James's review |
 | this PR | Resource-efficient agent configuration (`.claude/`, this file) | Open, operational only |
 
 ## Waiting on James
@@ -29,7 +29,7 @@ _Last updated: 2026-12-21._
   authority `docs/COMBAT_DESIGN.md`. Progression, economy, side stories, challenges:
   ADRs 0017-0020. Interact prompt: ADR 0024.
 - Losing a fight is game over, back to the title.
-- James writes all dialogue; placeholders elsewhere. "Dee" is now "Darius".
+- James writes all dialogue; placeholders elsewhere. "Darius" is now "Darius".
 
 ## Next steps
 

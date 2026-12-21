@@ -140,12 +140,12 @@ func test_a_fresh_slow_costs_him_ground_once_between_his_turns() -> void:
 	assert_true(_until_turn(fight, _member(fight, &"player")), "Sergio's turn")
 	var kit: VolkovKit = _kit(fight)
 	var before: float = fight.timeline.get_work(boss)
-	var first: BattleAction = _party_hit(fight, _member(fight, &"dee"), true)
+	var first: BattleAction = _party_hit(fight, _member(fight, &"darius"), true)
 	kit.on_action(first)
 	assert_true(" ".join(first.notes).contains("loses his footing"))
 	var later: float = fight.timeline.get_work(boss)
 	assert_true(later > before, "his turn moved back (%.0f -> %.0f)" % [before, later])
-	var second: BattleAction = _party_hit(fight, _member(fight, &"dee"), true)
+	var second: BattleAction = _party_hit(fight, _member(fight, &"darius"), true)
 	kit.on_action(second)
 	assert_true(not " ".join(second.notes).contains("loses his footing"), "no chain: once until he acts")
 	assert_eq(fight.timeline.get_work(boss), later)
@@ -155,10 +155,10 @@ func test_refreshing_a_slow_he_is_already_under_costs_nothing() -> void:
 	var fight: Battle = _battle(&"main_story")
 	var boss: Combatant = _boss(fight)
 	assert_true(_until_turn(fight, _member(fight, &"player")), "Sergio's turn")
-	boss.add_status(SLOWED, _member(fight, &"dee"))
+	boss.add_status(SLOWED, _member(fight, &"darius"))
 	var kit: VolkovKit = _kit(fight)
 	kit.on_action(_party_hit(fight, _member(fight, &"player")))  # he was slowed before this action
-	var again: BattleAction = _party_hit(fight, _member(fight, &"dee"), true)
+	var again: BattleAction = _party_hit(fight, _member(fight, &"darius"), true)
 	kit.on_action(again)
 	assert_true(not (" ".join(again.notes).contains("loses his footing")))
 
@@ -181,7 +181,7 @@ func test_an_answered_announced_blow_pushes_his_next_turn_back() -> void:
 	assert_true(_until_turn(fight, _member(fight, &"player")), "Sergio's turn")
 	var kit: VolkovKit = _kit(fight)
 	var before: float = fight.timeline.get_work(_boss(fight))
-	var blow: BattleAction = _his_blow(fight, &"volkov_neutralize", _member(fight, &"dee"), {"guarded": true})
+	var blow: BattleAction = _his_blow(fight, &"volkov_neutralize", _member(fight, &"darius"), {"guarded": true})
 	kit._landing = true
 	kit.on_action(blow)
 	kit._landing = false
@@ -194,7 +194,7 @@ func test_an_unanswered_announced_blow_in_iii_lets_him_press() -> void:
 	var fight: Battle = _battle(&"main_story", 1000, 2)
 	var kit: VolkovKit = _kit(fight)
 	assert_eq(kit.phase, 2)
-	var blow: BattleAction = _his_blow(fight, &"volkov_neutralize", _member(fight, &"dee"))
+	var blow: BattleAction = _his_blow(fight, &"volkov_neutralize", _member(fight, &"darius"))
 	kit._landing = true
 	kit.on_action(blow)
 	kit._landing = false
@@ -205,7 +205,7 @@ func test_an_unanswered_announced_blow_in_iii_lets_him_press() -> void:
 func test_last_resort_never_earns_a_press() -> void:
 	var fight: Battle = _battle(&"main_story", 1000, 2)
 	var kit: VolkovKit = _kit(fight)
-	var blow: BattleAction = _his_blow(fight, &"volkov_last_resort", _member(fight, &"dee"))
+	var blow: BattleAction = _his_blow(fight, &"volkov_last_resort", _member(fight, &"darius"))
 	kit._landing = true
 	kit.on_action(blow)
 	kit._landing = false
@@ -214,7 +214,7 @@ func test_last_resort_never_earns_a_press() -> void:
 
 func test_an_unannounced_blow_never_presses_or_overextends() -> void:
 	var fight: Battle = _battle(&"main_story", 1000, 2)
-	var blow: BattleAction = _his_blow(fight, &"volkov_breakthrough", _member(fight, &"dee"), {"guarded": true})
+	var blow: BattleAction = _his_blow(fight, &"volkov_breakthrough", _member(fight, &"darius"), {"guarded": true})
 	_kit(fight).on_action(blow)
 	assert_true(not (_boss(fight).bonus_pending))
 	assert_true(not (" ".join(blow.notes).contains("overcommits")))
@@ -226,11 +226,11 @@ func test_a_hit_on_someone_tina_already_protected_brings_her_turn_forward() -> v
 	var fight: Battle = _battle(&"main_story")
 	assert_true(_until_turn(fight, _member(fight, &"player")), "Sergio's turn")
 	var tina: Combatant = _member(fight, &"tina")
-	var dee: Combatant = _member(fight, &"dee")
-	dee.add_status(SCENE_SAFE, tina)
+	var darius: Combatant = _member(fight, &"darius")
+	darius.add_status(SCENE_SAFE, tina)
 	fight.shift_turn(tina, 60.0)  # room to come forward
 	var before: float = fight.timeline.get_work(tina)
-	var blow: BattleAction = _his_blow(fight, &"volkov_exploit", dee)
+	var blow: BattleAction = _his_blow(fight, &"volkov_exploit", darius)
 	_kit(fight).on_action(blow)
 	assert_true(fight.timeline.get_work(tina) < before, "she was ready for it")
 	assert_true(" ".join(blow.notes).contains("was ready for it"))
@@ -239,11 +239,11 @@ func test_a_hit_on_someone_tina_already_protected_brings_her_turn_forward() -> v
 func test_her_preparation_blunts_his_offensive_moves() -> void:
 	var fight: Battle = _battle(&"main_story")
 	var kit: VolkovKit = _kit(fight)
-	var dee: Combatant = _member(fight, &"dee")
+	var darius: Combatant = _member(fight, &"darius")
 	var skill: AbilityData = kit.move(&"volkov_exploit")
-	var plain: int = kit.strike_percent(dee, skill, {})
-	dee.add_status(SCENE_SAFE, _member(fight, &"tina"))
-	assert_eq(kit.strike_percent(dee, skill, {}), plain - kit.vk().prepared_percent)
+	var plain: int = kit.strike_percent(darius, skill, {})
+	darius.add_status(SCENE_SAFE, _member(fight, &"tina"))
+	assert_eq(kit.strike_percent(darius, skill, {}), plain - kit.vk().prepared_percent)
 
 
 func test_marked_blows_give_two_party_decisions_to_answer() -> void:
