@@ -7,7 +7,7 @@ extends CombatKit
 ## applies ([method CharacterState.get_passive]). Ettore's Watch's automatic
 ## interception lives in [Battle], next to deliberate cover.
 ##
-## Character-kit passives (Signet Ring, The International, Dee's First
+## Character-kit passives (Signet Ring, The International, Darius's First
 ## Chain, Jamaica Avenue Exclusive, First Responder Badge) are read by those
 ## kits through [method Combatant.passive_amount].
 

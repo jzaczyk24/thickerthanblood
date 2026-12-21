@@ -3,7 +3,7 @@ extends RefCounted
 ## What the 1990 prologue leaves behind for the rest of the game: where the
 ## hand truck and the stereo ended up, the family's things Sergio saw or
 ## took, the boxing lesson and the street hockey game. Later content (the
-## 2002 street hockey callback, Gloria's Ghost, the hall closet, Dee and
+## 2002 street hockey callback, Gloria's Ghost, the hall closet, Darius and
 ## the stereo, His Father's Hands) reads these instead of the prologue's
 ## internal pro_* flags, which can change with the staging.
 ##

@@ -7,7 +7,7 @@ extends TestCase
 
 const SERGIO: String = "res://data/characters/player.tres"
 const ALEX: String = "res://data/characters/alex.tres"
-const DEE: String = "res://data/characters/dee.tres"
+const DARIUS: String = "res://data/characters/darius.tres"
 const TINA: String = "res://data/characters/tina.tres"
 const LAB: PackedScene = preload("res://src/debug/combat_lab.tscn")
 
@@ -105,17 +105,17 @@ func test_restrictions_by_character() -> void:
 	var watch: EquipmentData = _item("ettores_watch")
 	assert_eq(_member(SERGIO).why_cannot_wear(watch), "")
 	assert_eq(_member(ALEX).why_cannot_wear(watch), "")
-	assert_true(_member(DEE).why_cannot_wear(watch).begins_with("Only Sergio or Alex"))
+	assert_true(_member(DARIUS).why_cannot_wear(watch).begins_with("Only Sergio or Alex"))
 	assert_true(_member(TINA).equip(watch) == null and _member(TINA).get_worn().is_empty(), "refused, nothing worn")
-	assert_true(_member(ALEX).why_cannot_wear(_item("dees_first_chain")) != "", "personal pieces stay with their owners")
-	assert_eq(_member(DEE).why_cannot_wear(_item("dees_first_chain")), "")
+	assert_true(_member(ALEX).why_cannot_wear(_item("darius_first_chain")) != "", "personal pieces stay with their owners")
+	assert_eq(_member(DARIUS).why_cannot_wear(_item("darius_first_chain")), "")
 	var knife := EquipmentData.new()
 	knife.id = &"test_knife"
 	knife.display_name = "Test knife"
 	knife.kind = EquipmentData.Kind.WEAPON
 	knife.family = EquipmentData.Family.BLADE
 	assert_true(_member(TINA).why_cannot_wear(knife).contains("won't use"), "Tina refuses lethal blades")
-	assert_eq(_member(DEE).why_cannot_wear(knife), "")
+	assert_eq(_member(DARIUS).why_cannot_wear(knife), "")
 	var gun := EquipmentData.new()
 	gun.id = &"test_gun"
 	gun.kind = EquipmentData.Kind.HOLSTER
@@ -178,7 +178,7 @@ func test_unsellable_and_bulk_sales() -> void:
 	assert_eq(bag.sell_all_of_kind(EquipmentData.Kind.ACCESSORY), chain.price / 2 * 2, "bulk sale skips 100% Genuine and the watch")
 	assert_eq(bag.get_count(genuine), 1)
 	assert_eq(bag.sell(genuine), 1200, "worth $12")
-	for id_: String in ["morales_family_rosary", "ettores_signet_ring", "dees_first_chain", "tinas_first_responder_badge"]:
+	for id_: String in ["morales_family_rosary", "ettores_signet_ring", "darius_first_chain", "tinas_first_responder_badge"]:
 		assert_true(not _item(id_).sellable and _item(id_).unique, "%s stays" % id_)
 
 
@@ -186,8 +186,8 @@ func test_watch_transfers_between_fights_only() -> void:
 	var party := Party.new()
 	var sergio: CharacterState = _member(SERGIO)
 	var alex: CharacterState = _member(ALEX)
-	var dee: CharacterState = _member(DEE)
-	for m: CharacterState in [sergio, alex, dee]:
+	var darius: CharacterState = _member(DARIUS)
+	for m: CharacterState in [sergio, alex, darius]:
 		party.add_member(m)
 	var watch: EquipmentData = _item("ettores_watch")
 	party.acquire(watch)
@@ -196,7 +196,7 @@ func test_watch_transfers_between_fights_only() -> void:
 	assert_eq(party.get_wearer(watch), alex, "Alex has it now")
 	assert_eq(sergio.find_slot(watch), -1)
 	assert_eq(party.inventory.get_count(watch), 0, "never duplicated")
-	assert_true(not party.transfer(watch, dee), "only the brothers")
+	assert_true(not party.transfer(watch, darius), "only the brothers")
 	party.locked = true
 	assert_eq(party.why_cannot_equip(sergio, watch), "Not during a fight.")
 	assert_true(not party.transfer(watch, sergio))
@@ -237,7 +237,7 @@ func test_cosmetic_looks_are_independent_of_stats() -> void:
 	assert_eq(sergio.get_stats().defense, before.defense, "stats come from the hoodie")
 	assert_true(party.set_look(sergio, EquipmentData.Slot.TOP, null))
 	assert_eq(sergio.get_look(EquipmentData.Slot.TOP), hoodie)
-	assert_true(not party.set_look(_member(DEE), EquipmentData.Slot.ACCESSORY_1, _item("ettores_watch")))
+	assert_true(not party.set_look(_member(DARIUS), EquipmentData.Slot.ACCESSORY_1, _item("ettores_watch")))
 
 
 func test_migrates_the_three_slot_prototype() -> void:
@@ -307,7 +307,7 @@ func test_comparison_shows_stats_passives_and_turn_order() -> void:
 	assert_true(swiss.describe_passives()[0].contains("no use to Sergio"), "says who benefits")
 	var for_alex := EquipmentComparison.make(alex, EquipmentData.Slot.ACCESSORY_1, _item("swiss_automatic"), party)
 	assert_true(for_alex.describe_passives()[0].contains("Alex's calls"), "and which actions")
-	var blocked := EquipmentComparison.make(_member(DEE), EquipmentData.Slot.ACCESSORY_1, _item("ettores_watch"))
+	var blocked := EquipmentComparison.make(_member(DARIUS), EquipmentData.Slot.ACCESSORY_1, _item("ettores_watch"))
 	assert_true(blocked.blocked != "")
 	var empty := EquipmentComparison.make(alex, EquipmentData.Slot.FOOTWEAR, null, party)
 	assert_eq(empty.describe_stats().size(), 0, "previewing an empty slot")
@@ -327,7 +327,7 @@ func test_every_documented_piece_and_loadout() -> void:
 	for name_: String in ["Digital Shock Watch", "Swiss Automatic", "Gold Cuban Link", "Mirrored Aviators",
 			"EMS Trauma Shears", "Lucky MetroCard", "Diamond Studs", "Rosary", "Two-Way Pager",
 			"Knicks Championship Ring (1973)", "Ettore’s Watch", "Morales Family Rosary", "Ettore’s Signet Ring",
-			"Dee’s First Chain", "Tina’s First Responder Badge", "JHS 194 Gym Shirt", "Forty Seconds of Anti-Skip",
+			"Darius’s First Chain", "Tina’s First Responder Badge", "JHS 194 Gym Shirt", "Forty Seconds of Anti-Skip",
 			"The International", "100% Genuine", "Whitestone Athletic Club Jacket", "King of Main Street",
 			"Last Train Home", "The Golden Gloves", "Jamaica Avenue Exclusive", "Local 79 Work Boots"]:
 		assert_true(EquipmentCatalog.get_all().any(func(e: EquipmentData) -> bool: return e.display_name == name_),
@@ -335,7 +335,7 @@ func test_every_documented_piece_and_loadout() -> void:
 	var expected: Dictionary[StringName, Array] = {
 		&"player": ["Black fitted", "Heavyweight hoodie", "Cargo pants", "White Uptowns", "Digital Shock Watch", "Gold Cuban Link"],
 		&"alex": ["Italian suit jacket", "Tailored trousers", "Italian loafers", "Swiss Automatic", "Two-Way Pager"],
-		&"dee": ["Durag", "Throwback jersey", "Baggy denim", "Basketball sneakers", "Diamond Studs", "Lucky MetroCard"],
+		&"darius": ["Durag", "Throwback jersey", "Baggy denim", "Basketball sneakers", "Diamond Studs", "Lucky MetroCard"],
 		&"tina": ["EMS cap", "EMS duty jacket", "Tactical trousers", "Duty boots", "EMS Trauma Shears", "Rosary"],
 	}
 	for who: StringName in expected:
@@ -347,7 +347,7 @@ func test_every_documented_piece_and_loadout() -> void:
 				names.append(loadout.slots[value].display_name)
 		assert_eq(names, expected[who], "%s's sample loadout" % who)
 	var party := Party.new()
-	for path: String in [SERGIO, ALEX, DEE, TINA]:
+	for path: String in [SERGIO, ALEX, DARIUS, TINA]:
 		var m: CharacterState = _member(path)
 		party.add_member(m)
 		for loadout: LoadoutData in EquipmentCatalog.get_loadouts(m.data.id):
@@ -390,11 +390,11 @@ func test_golden_gloves_count_as_unarmed_bypass_and_streak() -> void:
 
 
 func test_diamond_studs_and_cuban_link() -> void:
-	var dee: CharacterState = _member(DEE)
-	dee.equip(_item("diamond_studs"))
+	var darius: CharacterState = _member(DARIUS)
+	darius.equip(_item("diamond_studs"))
 	var sergio: CharacterState = _member(SERGIO)
 	sergio.equip(_item("gold_cuban_link"))
-	var battle := _battle([sergio, dee] as Array[CharacterState], [_foe(999)] as Array[CharacterState])
+	var battle := _battle([sergio, darius] as Array[CharacterState], [_foe(999)] as Array[CharacterState])
 	assert_eq(battle.party[1].get_points(&"crit"), 10, "+10 crit points")
 	assert_eq(battle.party[0].gear.threat_bonus(), 2)
 	var picks: Dictionary = {}
@@ -516,12 +516,12 @@ func test_signet_ring_and_the_international() -> void:
 	assert_eq(kit.cost_of_call(contact), contact.influence_cost, "then full price")
 
 
-func test_dee_first_chain_and_jamaica_exclusive() -> void:
-	var dee: CharacterState = _member(DEE)
-	dee.equip(_item("dees_first_chain"))
-	dee.equip(_item("jamaica_avenue_exclusive"))
-	var battle := _battle([dee] as Array[CharacterState], [_foe(999, 10, 1)] as Array[CharacterState])
-	var kit := battle.party[0].kit as DeeKit
+func test_darius_first_chain_and_jamaica_exclusive() -> void:
+	var darius: CharacterState = _member(DARIUS)
+	darius.equip(_item("darius_first_chain"))
+	darius.equip(_item("jamaica_avenue_exclusive"))
+	var battle := _battle([darius] as Array[CharacterState], [_foe(999, 10, 1)] as Array[CharacterState])
+	var kit := battle.party[0].kit as DariusKit
 	kit.heat = 5
 	var clean := BattleAction.new(BattleAction.Kind.ATTACK, battle.enemies[0], battle.party[0])
 	var hit := BattleAction.Hit.new(battle.party[0])
@@ -634,14 +634,14 @@ func test_dormant_passives_say_so() -> void:
 
 # ---- Ettore's Watch -------------------------------------------------------
 
-## Sergio wears the watch; Dee at [param dee_health] HP; a foe that hits for
+## Sergio wears the watch; Darius at [param darius_health] HP; a foe that hits for
 ## about 10.
-func _watch_fight(dee_health: int, extra: Array[CharacterState] = []) -> Battle:
+func _watch_fight(darius_health: int, extra: Array[CharacterState] = []) -> Battle:
 	var sergio: CharacterState = _member(SERGIO)
 	sergio.equip(_item("ettores_watch"))
-	var dee: CharacterState = _member(DEE)
-	dee.take_damage(dee.health - dee_health)
-	var members: Array[CharacterState] = [sergio, dee]
+	var darius: CharacterState = _member(DARIUS)
+	darius.take_damage(darius.health - darius_health)
+	var members: Array[CharacterState] = [sergio, darius]
 	members.append_array(extra)
 	return _battle(members, [_foe(999, 12, 8)] as Array[CharacterState])
 
@@ -649,76 +649,76 @@ func _watch_fight(dee_health: int, extra: Array[CharacterState] = []) -> Battle:
 func test_watch_marks_an_ally_who_drops_below_a_quarter() -> void:
 	var battle := _watch_fight(20)
 	var sergio: Combatant = battle.party[0]
-	var dee: Combatant = battle.party[1]
-	var drop: BattleAction = _enemy_hits(battle, dee)
-	assert_true(dee.state.health * 4 < dee.state.get_max_health(), "below 25%")
-	assert_eq(battle.get_watch_protector(dee), sergio, "Sergio's promise")
-	assert_true(drop.notes.has("Sergio will take the next hit on Dee."))
-	var dee_health: int = dee.state.health
-	var next: BattleAction = _enemy_hits(battle, dee)
+	var darius: Combatant = battle.party[1]
+	var drop: BattleAction = _enemy_hits(battle, darius)
+	assert_true(darius.state.health * 4 < darius.state.get_max_health(), "below 25%")
+	assert_eq(battle.get_watch_protector(darius), sergio, "Sergio's promise")
+	assert_true(drop.notes.has("Sergio will take the next hit on Darius."))
+	var darius_health: int = darius.state.health
+	var next: BattleAction = _enemy_hits(battle, darius)
 	assert_eq(next.hits[0].target, sergio, "Sergio takes it")
-	assert_true(next.hits[0].by_watch and next.hits[0].intercepted_for == dee)
-	assert_eq(dee.state.health, dee_health, "Dee untouched")
-	assert_eq(battle.get_watch_protector(dee), null, "spent")
-	var again: BattleAction = _enemy_hits(battle, dee)
-	assert_eq(again.hits[0].target, dee, "staying low doesn't renew it")
+	assert_true(next.hits[0].by_watch and next.hits[0].intercepted_for == darius)
+	assert_eq(darius.state.health, darius_health, "Darius untouched")
+	assert_eq(battle.get_watch_protector(darius), null, "spent")
+	var again: BattleAction = _enemy_hits(battle, darius)
+	assert_eq(again.hits[0].target, darius, "staying low doesn't renew it")
 
 
 func test_watch_mark_is_spent_even_on_a_dodge() -> void:
 	var battle := _watch_fight(20)
 	var sergio: Combatant = battle.party[0]
-	var dee: Combatant = battle.party[1]
-	_enemy_hits(battle, dee)
+	var darius: Combatant = battle.party[1]
+	_enemy_hits(battle, darius)
 	sergio.add_status(load("res://data/statuses/kits/you_missed.tres"), sergio)
-	var dodge: BattleAction = _enemy_hits(battle, dee)
+	var dodge: BattleAction = _enemy_hits(battle, darius)
 	assert_eq(dodge.hits[0].target, sergio)
 	assert_true(dodge.hits[0].missed, "Sergio slips it")
-	assert_eq(battle.get_watch_protector(dee), null, "still spent")
+	assert_eq(battle.get_watch_protector(darius), null, "still spent")
 
 
 func test_deliberate_cover_first_leaves_the_watch_ready() -> void:
 	var battle := _watch_fight(20, [_member(ALEX)] as Array[CharacterState])
-	var dee: Combatant = battle.party[1]
+	var darius: Combatant = battle.party[1]
 	var alex: Combatant = battle.party[2]
-	_enemy_hits(battle, dee)
+	_enemy_hits(battle, darius)
 	assert_true(_turn_of(battle, battle.enemies[0]))
-	alex.covering = dee
-	assert_eq(battle.predict_interceptor(dee), alex, "one chosen protector shown")
-	battle.enemies[0].forced_target = dee
+	alex.covering = darius
+	assert_eq(battle.predict_interceptor(darius), alex, "one chosen protector shown")
+	battle.enemies[0].forced_target = darius
 	var covered: BattleAction = battle.run_enemy_turn()
 	assert_eq(covered.hits[0].target, alex, "I Got You resolves first")
 	assert_true(not covered.hits[0].by_watch)
-	assert_eq(battle.get_watch_protector(dee), battle.party[0], "the watch is still ready")
+	assert_eq(battle.get_watch_protector(darius), battle.party[0], "the watch is still ready")
 
 
 func test_group_damage_bypasses_the_watch() -> void:
 	var battle := _watch_fight(20)
-	var dee: Combatant = battle.party[1]
-	_enemy_hits(battle, dee)
+	var darius: Combatant = battle.party[1]
+	_enemy_hits(battle, darius)
 	var sweep: AbilityData = load("res://data/abilities/dev/sweep.tres")
 	var foe: Combatant = battle.enemies[0]
 	assert_true(_turn_of(battle, foe))
 	var action: BattleAction = battle._run_skill(foe, sweep, null)
-	assert_true(action.hits.any(func(h: BattleAction.Hit) -> bool: return h.target == dee and not h.by_watch), "Dee takes the sweep")
-	assert_true(battle.get_watch_protector(dee) != null or dee.is_out(), "the mark isn't spent")
+	assert_true(action.hits.any(func(h: BattleAction.Hit) -> bool: return h.target == darius and not h.by_watch), "Darius takes the sweep")
+	assert_true(battle.get_watch_protector(darius) != null or darius.is_out(), "the mark isn't spent")
 
 
 func test_watch_mark_clears_on_knockout() -> void:
 	var battle := _watch_fight(20)
 	var sergio: Combatant = battle.party[0]
-	var dee: Combatant = battle.party[1]
-	_enemy_hits(battle, dee)
-	assert_eq(battle.get_watch_protector(dee), sergio)
+	var darius: Combatant = battle.party[1]
+	_enemy_hits(battle, darius)
+	assert_eq(battle.get_watch_protector(darius), sergio)
 	sergio.state.take_damage(sergio.state.health)
-	battle._collect_knockouts(BattleAction.new(BattleAction.Kind.GUARD, dee, dee))
-	assert_eq(battle.get_watch_protector(dee), null, "the wearer went down")
+	battle._collect_knockouts(BattleAction.new(BattleAction.Kind.GUARD, darius, darius))
+	assert_eq(battle.get_watch_protector(darius), null, "the wearer went down")
 	assert_eq(battle.get_watch_wearer(), null)
 
 
 func test_watch_and_triage_stabilize_keeps_the_promise() -> void:
 	var battle := _watch_fight(20, [_member(TINA)] as Array[CharacterState])
-	var dee: Combatant = battle.party[1]
-	var action: BattleAction = _enemy_hits(battle, dee)
+	var darius: Combatant = battle.party[1]
+	var action: BattleAction = _enemy_hits(battle, darius)
 	var watch_note: int = -1
 	var stabilize_note: int = -1
 	for i: int in action.notes.size():
@@ -727,34 +727,34 @@ func test_watch_and_triage_stabilize_keeps_the_promise() -> void:
 		if action.notes[i].begins_with("Stabilize"):
 			stabilize_note = i
 	assert_true(watch_note >= 0 and stabilize_note > watch_note, "marked before Stabilize")
-	assert_true(dee.state.health * 4 >= dee.state.get_max_health(), "Tina patched Dee up")
-	assert_eq(battle.get_watch_protector(dee), battle.party[0], "the promise still stands")
-	var next: BattleAction = _enemy_hits(battle, dee)
+	assert_true(darius.state.health * 4 >= darius.state.get_max_health(), "Tina patched Darius up")
+	assert_eq(battle.get_watch_protector(darius), battle.party[0], "the promise still stands")
+	var next: BattleAction = _enemy_hits(battle, darius)
 	assert_eq(next.hits[0].target, battle.party[0])
 
 
 func test_watch_after_emergency_response() -> void:
 	var battle := _watch_fight(20, [_member(TINA)] as Array[CharacterState])
-	var dee: Combatant = battle.party[1]
+	var darius: Combatant = battle.party[1]
 	var foe: Combatant = battle.enemies[0]
 	foe.state.data.base_stats.attack = 200
-	_enemy_hits(battle, dee)
-	assert_true(not dee.is_out(), "Emergency Response kept Dee up")
-	assert_eq(battle.get_watch_protector(dee), battle.party[0], "marked after fatal protection")
+	_enemy_hits(battle, darius)
+	assert_true(not darius.is_out(), "Emergency Response kept Darius up")
+	assert_eq(battle.get_watch_protector(darius), battle.party[0], "marked after fatal protection")
 
 
 func test_watch_transfers_to_alex_and_alex_covers() -> void:
 	var party := Party.new()
 	var sergio: CharacterState = _member(SERGIO)
 	var alex: CharacterState = _member(ALEX)
-	var dee: CharacterState = _member(DEE)
-	for m: CharacterState in [sergio, alex, dee]:
+	var darius: CharacterState = _member(DARIUS)
+	for m: CharacterState in [sergio, alex, darius]:
 		party.add_member(m)
 	party.acquire(_item("ettores_watch"))
 	party.equip(sergio, _item("ettores_watch"))
 	party.transfer(_item("ettores_watch"), alex)
-	dee.take_damage(dee.health - 20)
-	var battle := _battle([sergio, alex, dee] as Array[CharacterState], [_foe(999, 12, 1)] as Array[CharacterState])
+	darius.take_damage(darius.health - 20)
+	var battle := _battle([sergio, alex, darius] as Array[CharacterState], [_foe(999, 12, 1)] as Array[CharacterState])
 	assert_eq(battle.get_watch_wearer(), battle.party[1], "Alex wears it")
 	_enemy_hits(battle, battle.party[2])
 	assert_eq(battle.get_watch_protector(battle.party[2]), battle.party[1])
@@ -789,7 +789,7 @@ func test_lab_loadouts_extra_piece_and_watch() -> void:
 	assert_eq(party.get_wearer(EquipmentCatalog.find(&"ettores_watch")), party.members[1], "Alex wears the watch")
 	assert_eq(party.members[2].get_equipped(EquipmentData.Slot.HEADGEAR).display_name, "Durag")
 	assert_eq(party.members[3].get_equipped(EquipmentData.Slot.ACCESSORY_2), EquipmentCatalog.find(&"tinas_first_responder_badge"))
-	assert_true(not pieces.has(EquipmentCatalog.find(&"dees_first_chain")), "Tina's list has only what she can wear")
+	assert_true(not pieces.has(EquipmentCatalog.find(&"darius_first_chain")), "Tina's list has only what she can wear")
 	assert_true(not party.members[1].get_passives().is_empty(), "Alex's passives go into the fight")
 	assert_true(combat != null)
 	lab.free()

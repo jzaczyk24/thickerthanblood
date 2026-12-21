@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_0pknw"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_xpwvw"]
+
+[resource]
+script = ExtResource("1_0pknw")
+id = &"darius_check_your_pockets"
+display_name = "Check Your Pockets"
+description = "Fast multi-hit flurry."
+stamina_cost = 8
+weight = 0
+tags = Array[StringName]([&"strike"])
+power_percent = 130
+hits = 5

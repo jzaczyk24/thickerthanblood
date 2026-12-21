@@ -8,10 +8,10 @@ id = &"crew_dinner"
 display_name = "PLACEHOLDER whole crew dinner"
 repeatable = true
 bond_points = Dictionary[StringName, int]({
-&"alex_dee": 5,
+&"alex_darius": 5,
 &"alex_tina": 5,
-&"dee_tina": 5,
+&"darius_tina": 5,
 &"sergio_alex": 5,
-&"sergio_dee": 5,
+&"sergio_darius": 5,
 &"sergio_tina": 5
 })

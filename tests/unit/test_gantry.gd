@@ -243,15 +243,15 @@ func test_breaking_a_bar_hands_off_once_and_keeps_the_party() -> void:
 	var fight: Battle = _battle(&"main_story")
 	var kit: VolkovKit = _kit(fight)
 	var bot := GantryBot.new()
-	_until_turn(fight, bot, _member(fight, &"dee"))
-	var dee: Combatant = _member(fight, &"dee")
-	dee.state.health = 30
+	_until_turn(fight, bot, _member(fight, &"darius"))
+	var darius: Combatant = _member(fight, &"darius")
+	darius.state.health = 30
 	var hp: Dictionary = {}
 	for c: Combatant in fight.party:
 		hp[c] = c.state.stamina
 	_boss(fight).add_status(load("res://data/statuses/gantry/volkov_second_opinion.tres"), _boss(fight))
 	_boss(fight).bonus_pending = true
-	var changes: int = _break_bar(fight, dee)
+	var changes: int = _break_bar(fight, darius)
 	assert_eq(changes, 1, "one transition")
 	assert_eq(kit.phase, 1)
 	var boss: Combatant = _boss(fight)
@@ -260,15 +260,15 @@ func test_breaking_a_bar_hands_off_once_and_keeps_the_party() -> void:
 	assert_true(boss.get_buffs().is_empty(), "regeneration and boss buffs cleared")
 	assert_true(not boss.bonus_pending and not boss.next_is_bonus, "queued bonus actions cleared")
 	assert_true(boss.commitment.is_empty(), "nothing queued from the old phase")
-	assert_eq(dee.state.health, 30, "party HP kept")
+	assert_eq(darius.state.health, 30, "party HP kept")
 	assert_true(fight.get_turn_order()[0].is_party(), "a party decision comes before his next move")
 
 
 func test_a_counter_can_cross_a_bar_once() -> void:
 	var fight: Battle = _battle(&"main_story")
 	var kit: VolkovKit = _kit(fight)
-	var dee: Combatant = _member(fight, &"dee")
-	dee.add_status(load("res://data/statuses/kits/you_missed.tres"), dee)
+	var darius: Combatant = _member(fight, &"darius")
+	darius.add_status(load("res://data/statuses/kits/you_missed.tres"), darius)
 	var changes: Array[int] = []
 	kit.phase_changed.connect(func(i: int) -> void: changes.append(i))
 	var bot := GantryBot.new()
@@ -277,8 +277,8 @@ func test_a_counter_can_cross_a_bar_once() -> void:
 			break
 		_until_boss(fight, bot)
 		_boss(fight).state.health = 1
-		dee.add_status(load("res://data/statuses/kits/you_missed.tres"), dee)
-		_boss(fight).forced_target = dee
+		darius.add_status(load("res://data/statuses/kits/you_missed.tres"), darius)
+		_boss(fight).forced_target = darius
 		fight.run_enemy_turn()
 	assert_eq(changes.size(), 1, "one transition from a counter on his own turn")
 	assert_true(not _boss(fight).is_out(), "still in the fight")
@@ -324,7 +324,7 @@ func test_i_never_knocks_anyone_out() -> void:
 
 
 func test_darius_alex_and_sergio_can_each_clear_i() -> void:
-	for id_: StringName in [&"dee", &"alex", &"player"]:
+	for id_: StringName in [&"darius", &"alex", &"player"]:
 		var fight: Battle = _battle(&"main_story", 1000)
 		assert_eq(_break_bar(fight, _member(fight, id_)), 1, "%s broke the first bar" % id_)
 		assert_eq(_kit(fight).phase, 1, "%s took it into II" % id_)
@@ -482,7 +482,7 @@ func test_iii_marks_who_he_saw_keeping_them_going_and_i_got_you_takes_it() -> vo
 	var tina: Combatant = _member(fight, &"tina")
 	var sergio: Combatant = _member(fight, &"player")
 	var bot := GantryBot.new()
-	_tina_treats(fight, _member(fight, &"dee"))
+	_tina_treats(fight, _member(fight, &"darius"))
 	_tina_treats(fight, _member(fight, &"alex"))
 	_until_boss(fight, bot)
 	fight.run_enemy_turn()
@@ -544,7 +544,7 @@ func test_iii_notices_tina_back_up() -> void:
 func test_iii_targets_follow_beliefs_and_leave_out_the_fallen() -> void:
 	var fight: Battle = _battle(&"phase_iii")
 	var kit: VolkovKit = _kit(fight)
-	_tina_treats(fight, _member(fight, &"dee"))
+	_tina_treats(fight, _member(fight, &"darius"))
 	var view: VolkovScene = kit.perception.scene()
 	var tina: Combatant = _member(fight, &"tina")
 	assert_eq(kit.mind.decision._best_target(view, kit.mind.beliefs), tina.slot, "the one keeping them going")
@@ -630,7 +630,7 @@ func test_composure_not_before_iii() -> void:
 
 
 func test_every_member_can_land_the_last_hit() -> void:
-	for id_: StringName in [&"player", &"alex", &"dee", &"tina"]:
+	for id_: StringName in [&"player", &"alex", &"darius", &"tina"]:
 		var fight: Battle = _battle(&"phase_iii", 1000, 2, 1)
 		var who: Combatant = _member(fight, id_)
 		var bot := GantryBot.new()
@@ -692,9 +692,9 @@ func test_escalation_state_persists_across_movements() -> void:
 	var fight: Battle = _battle(&"main_story")
 	var kit: VolkovKit = _kit(fight)
 	var before: int = fight.firearms.state
-	var dee: Combatant = _member(fight, &"dee")
-	_break_bar(fight, dee)
-	_break_bar(fight, dee)
+	var darius: Combatant = _member(fight, &"darius")
+	_break_bar(fight, darius)
+	_break_bar(fight, darius)
 	assert_eq(kit.phase, 2)
 	assert_eq(kit.phase_log.size(), 3, "each movement recorded")
 	assert_eq(fight.firearms.state, before, "the handoff never rolls escalation")
@@ -779,11 +779,11 @@ func test_staging_lines_play_at_the_handoffs() -> void:
 	fight.action_resolved.connect(func(a: BattleAction) -> void:
 		for c: Dictionary in a.cut_ins:
 			lines.append(("%s: %s" % [c["speaker"], c["text"]]) if c["speaker"] != "" else String(c["text"])))
-	var dee: Combatant = _member(fight, &"dee")
-	_break_bar(fight, dee)
+	var darius: Combatant = _member(fight, &"darius")
+	_break_bar(fight, darius)
 	assert_true(lines.has("Volkov checks the blood on his hand, wipes it off and straightens his tie."), str(lines))
 	assert_true(lines.has("ALEX: Sergio."), "Alex calls his name as II starts")
-	_break_bar(fight, dee)
+	_break_bar(fight, darius)
 	assert_true(lines.has("His eyes stay on her."), "with Tina in the party")
 
 

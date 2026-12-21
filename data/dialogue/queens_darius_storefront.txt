@@ -1,0 +1,57 @@
+# Paid in Full (COMBAT_DESIGN.md, "Darius · Paid in Full"). The exchange at the
+# end of == invoice is verbatim; the rest is PLACEHOLDER. The next morning
+# is the next visit to the storefront (JamaicaStorefront); the boxes are a
+# short playable stretch (BoxHaul).
+
+== start
+[if quest_paid_in_full_done] -> after
+[if quest_paid_in_full = 5] -> invoice
+[if quest_paid_in_full = 4] -> loading
+[if quest_paid_in_full = 3] -> overnight
+[if quest_paid_in_full = 2] -> stock
+[if quest_paid_in_full = 1] -> secure
+DARIUS: PLACEHOLDER: the empty storefront.
+* PLACEHOLDER: help Darius with the store. -> begin
+* PLACEHOLDER: not now. -> END
+
+== begin
+~ set quest_paid_in_full = 1
+-> secure
+
+== secure
+PLACEHOLDER narration. The storefront is secured.
+~ set quest_paid_in_full = 2
+DARIUS: PLACEHOLDER: his stock is still in LIC.
+-> END
+
+== stock
+~ do check_darius_stock
+[if has_darius_stock] -> hand_over
+DARIUS: PLACEHOLDER: the stock is at the LIC warehouse.
+-> END
+
+== hand_over
+DARIUS: PLACEHOLDER: come back in the morning.
+~ do hand_over_darius_stock
+-> END
+
+== overnight
+DARIUS: PLACEHOLDER: come back in the morning.
+-> END
+
+== loading
+DARIUS: PLACEHOLDER: the next tenant's boxes go on the truck.
+-> END
+
+== invoice
+NEXT TENANT: PLACEHOLDER: offers to pay.
+PLACEHOLDER narration. Darius checks the invoice, writes PAID IN FULL across the bottom and hands it back.
+PLACEHOLDER narration. The gloves are the first thing he puts on the shelf in his empty store.
+SERGIO: You gonna sell those?
+DARIUS: You see a price on ’em?
+~ do quest_done_paid_in_full
+-> END
+
+== after
+DARIUS: PLACEHOLDER.
+-> END

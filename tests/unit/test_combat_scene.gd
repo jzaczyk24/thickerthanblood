@@ -193,7 +193,7 @@ func test_turn_order_strip_shows_eight_upcoming_actions() -> void:
 func test_four_party_members_and_several_enemies() -> void:
 	var lead := CharacterState.new(load("res://data/characters/player.tres"))
 	var allies: Array[CharacterState] = []
-	for id: String in ["alex", "dee", "tina"]:
+	for id: String in ["alex", "darius", "tina"]:
 		allies.append(CharacterState.new(load("res://data/characters/%s.tres" % id)))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3

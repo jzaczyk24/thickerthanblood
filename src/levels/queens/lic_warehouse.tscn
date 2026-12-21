@@ -12,7 +12,7 @@
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="10_iycwf"]
 [ext_resource type="PackedScene" path="res://src/world/props/loot_container.tscn" id="11_pyy8x"]
 [ext_resource type="Script" path="res://src/items/item_data.gd" id="12_7icsc"]
-[ext_resource type="Resource" path="res://data/items/quest/dees_stock.tres" id="13_2qwt4"]
+[ext_resource type="Resource" path="res://data/items/quest/darius_stock.tres" id="13_2qwt4"]
 [ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="14_n4u1i"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="15_fv5r4"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="16_quluk"]
@@ -186,16 +186,16 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER tenant moving out 3"
 horizontal_alignment = 1
 
-[node name="DeesStock" parent="World" unique_id=820002049 instance=ExtResource("11_pyy8x")]
+[node name="DariusStock" parent="World" unique_id=820002049 instance=ExtResource("11_pyy8x")]
 position = Vector2(480, 128)
-loot_id = &"dees_stock_pickup"
+loot_id = &"darius_stock_pickup"
 contents = Array[ExtResource("12_7icsc")]([ExtResource("13_2qwt4")])
-label_text = "Dee's stock"
+label_text = "Darius's stock"
 size = Vector2(28, 28)
 footprint_height = 16.0
 color = Color(0.5, 0.36, 0.24, 1)
 
-[node name="FlagGate" type="Node" parent="World/DeesStock" unique_id=2084042230]
+[node name="FlagGate" type="Node" parent="World/DariusStock" unique_id=2084042230]
 script = ExtResource("14_n4u1i")
 show_if = &"quest_paid_in_full"
 show_if_value = "2"

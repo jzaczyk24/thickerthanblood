@@ -19,7 +19,7 @@ extends Resource
 ## [member item] once), &"wholesale_discount" ([member amount] percent off at
 ## shops), &"wholesale_item" ([member item] stocked by equipment shops).
 @export var kind: StringName = &""
-## Character id the reward is for (&"player", &"alex", &"dee", &"tina").
+## Character id the reward is for (&"player", &"alex", &"darius", &"tina").
 @export var character: StringName = &""
 @export var field: StringName = &""
 @export var amount: int = 0

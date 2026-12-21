@@ -22,7 +22,7 @@ record; supersede it with a new one and update its status line.
 | [0015](0015-firearms.md) | Firearm escalation lives in one Firearms object owned by Battle | Accepted |
 | [0016](0016-enemy-intelligence.md) | Enemy intelligence is a scoring mind owned by Battle | Accepted |
 | [0017](0017-relationships-and-progression.md) | Relationship and character progression live in story flags, read through Progression | Accepted |
-| [0018](0018-valuables-economy.md) | Valuables are their own item category, sold through Resale with Dee's bonus | Accepted |
+| [0018](0018-valuables-economy.md) | Valuables are their own item category, sold through Resale with Darius's bonus | Accepted |
 | [0019](0019-side-stories-and-ambient-discoveries.md) | Tracked side stories are QuestData over one flag; ambient discoveries are only flags | Accepted |
 | [0020](0020-optional-challenges.md) | Optional challenges are ChallengeData over story flags; mastery is won in a bout | Accepted |
 | [0021](0021-multi-phase-bosses.md) | Multi-phase bosses are a BossKit over per-phase character data | Accepted |

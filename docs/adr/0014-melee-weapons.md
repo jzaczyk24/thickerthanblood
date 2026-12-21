@@ -24,7 +24,7 @@ and development needs a way to unlock them without playing the stories.
   C120 D140; stagger S30 A20 B10 C0 D0. `Family.UNARMED` was appended to the enum so saved
   values keep their meaning.
 - **Proficiency** applies when the character favors the family
-  (`CharacterData.favored_families`: Alex one-handed blunt and handguns; Dee unarmed, fist
+  (`CharacterData.favored_families`: Alex one-handed blunt and handguns; Darius unarmed, fist
   and blades; Tina defensive, one-handed blunt, improvised and the Taser) or has mastered it
   (`CharacterState.masteries`, Sergio, who can learn every family).
 - **Weapons** are `EquipmentData` of kind `WEAPON` with optional basic-attack overrides
@@ -47,7 +47,7 @@ and development needs a way to unlock them without playing the stories.
 - **Developer unlocks** (`src/debug/dev_unlocks.gd`, debug builds only) set the same flags
   and use the same `Party.acquire`. The combat lab's "Saved game" rows drive them, and the
   lab's Sergio uses the saved game's masteries and His Father's Hands.
-- **Kit hooks** for the personal weapons: Dee's `spend_for_tab` (Put It on My Tab: exactly
+- **Kit hooks** for the personal weapons: Darius's `spend_for_tab` (Put It on My Tab: exactly
   three Heat, no Heat from the handoff, the lost bonuses in `skill_note`), Sergio's second
   Made in Queens mark, Alex's I'm Here award and named contact, Tina's Triage charge on an
   incapacitation and SP on a disarm. `CombatKit.victory_note` and

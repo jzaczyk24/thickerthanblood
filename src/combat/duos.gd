@@ -10,17 +10,17 @@ extends RefCounted
 ## conscious and every ultimate ready, and empties all four meters.
 
 const PARTNER_DELAY: float = 35.0
-const CREW: Array[StringName] = [&"player", &"alex", &"dee", &"tina"]
+const CREW: Array[StringName] = [&"player", &"alex", &"darius", &"tina"]
 const GOT_YOUR_BACK_COUNTER: String = "res://data/statuses/kits/knock_it_off.tres"
 const PROTECTION: String = "res://data/statuses/kits/golden_hour.tres"
 ## The four parts, in order (the design's sequence, as stage banners).
-const TTB_BEATS: PackedStringArray = ["Alex calls backup.", "Tina prepares the crew.", "Dee opens.", "Sergio finishes."]
+const TTB_BEATS: PackedStringArray = ["Alex calls backup.", "Tina prepares the crew.", "Darius opens.", "Sergio finishes."]
 const TTB_OPEN_POWER: int = 300
 const TTB_FINISH_POWER: int = 1200
 const TTB_NAME: String = "Thicker Than Blood"
 ## Frequent Flyer's exchange, as written in the design.
 const FLYER_LINES: Array[Array] = [["Tina", "I’m not taking you to the hospital again."],
-	["Dee", "You say that every time."], ["Tina", "AND YET."]]
+	["Darius", "You say that every time."], ["Tina", "AND YET."]]
 
 
 static func _id(c: Combatant) -> StringName:
@@ -98,7 +98,7 @@ static func use(battle: Battle, bond_id: StringName, target: Combatant = null) -
 	action.set_meta(&"duo_partner", partner)
 	action.notes.append("%s and %s: %s." % [actor.get_display_name(), partner.get_display_name(), move.display_name])
 	var sergio: Combatant = _member(battle, &"player")
-	var dee: Combatant = _member(battle, &"dee")
+	var darius: Combatant = _member(battle, &"darius")
 	var tina: Combatant = _member(battle, &"tina")
 	match move.effect:
 		&"since_90":
@@ -132,13 +132,13 @@ static func use(battle: Battle, bond_id: StringName, target: Combatant = null) -
 		&"frequent_flyer":
 			for line: Array in FLYER_LINES:
 				action.cut_ins.append(CombatKit.cut_in(line[0], null, line[1]))
-			battle.strike(action, dee, target, move)
-			# Lasts until Dee's next action: one more than the tick at the end of this turn.
+			battle.strike(action, darius, target, move)
+			# Lasts until Darius's next action: one more than the tick at the end of this turn.
 			var cover: StatusData = (load(PROTECTION) as StatusData).duplicate() as StatusData
 			cover.duration += 1
-			if not dee.is_out():
-				dee.add_status(cover, tina)
-				action.notes.append("%s keeps an eye on %s." % [tina.get_display_name(), dee.get_display_name()])
+			if not darius.is_out():
+				darius.add_status(cover, tina)
+				action.notes.append("%s keeps an eye on %s." % [tina.get_display_name(), darius.get_display_name()])
 	var delay: float = battle.shift_turn(partner, PARTNER_DELAY)
 	action.notes.append("%s is delayed (%d)." % [partner.get_display_name(), roundi(delay)])
 	return battle.finish(action, move.get_recovery())
@@ -166,7 +166,7 @@ static func ttb_why_not(battle: Battle) -> String:
 
 
 ## The four-person finish on [param target]: Alex calls backup, Tina
-## prepares the crew, Dee opens, Sergio finishes. Empties all four meters.
+## prepares the crew, Darius opens, Sergio finishes. Empties all four meters.
 static func use_ttb(battle: Battle, target: Combatant = null) -> BattleAction:
 	if ttb_why_not(battle) != "":
 		return null
@@ -199,10 +199,10 @@ static func use_ttb(battle: Battle, target: Combatant = null) -> BattleAction:
 		hit.healed = battle.heal(ally, ally.state.get_max_health())
 		hit.stamina = ally.state.restore_stamina(ally.state.get_max_stamina())
 		action.add_hit(hit)
-	var dee: Combatant = _member(battle, &"dee")
+	var darius: Combatant = _member(battle, &"darius")
 	for foe: Combatant in foes:
 		if not foe.is_out():
-			battle.strike(action, dee, foe, open, {"never_miss": true})
+			battle.strike(action, darius, foe, open, {"never_miss": true})
 	if not target.is_out():
 		battle.strike(action, _member(battle, &"player"), target, finish, {"never_miss": true, "force_crit": true})
 	return battle.finish(action, TurnTimeline.HEAVY)

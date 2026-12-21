@@ -9,7 +9,7 @@ favor is added anywhere.
 
 [Playable script](TTB-Playable-Prologue.md)
 
-At 3:58, fourteen-year-old Dee sells Sergio the stereo for $50 at his aunt’s house. Keep the Seller node and cart flags. The street sprite is a stand-in. Dialogue uses the 1990 row of Dee’s portrait sheet, baked to `assets/portraits/party/128/dee_1990_*.png` by `tools/bake_party_portraits.gd`.
+At 3:58, fourteen-year-old Darius sells Sergio the stereo for $50 at his aunt’s house. Keep the Seller node and cart flags. The street sprite is a stand-in. Dialogue uses the 1990 row of Darius’s portrait sheet, baked to `assets/portraits/party/128/darius_1990_*.png` by `tools/bake_party_portraits.gd`.
 
 ## Where things are
 
@@ -176,7 +176,7 @@ self-contained scene that can be tested on its own.
   plates show their cutout over Sergio's head; socks are still a label.
 - **1990 street** is one painted 1600x480 strip. Lou now starts beside the
   refrigerator (442, 246) so it doesn't cover him while he speaks. The 3:58
-  clock shows only from Dee’s beat on (after the fridge is up). The
+  clock shows only from Darius’s beat on (after the fridge is up). The
   cart left in the bakery shows small and dimmed through the west window.
   "Speakers in the back seat" has no art, so the sedan looks the same
   before and after loading.

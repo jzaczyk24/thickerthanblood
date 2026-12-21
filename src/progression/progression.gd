@@ -22,9 +22,9 @@ const BONDS_DIR: String = "res://data/progression/bonds/"
 const TRAINING_DIR: String = "res://data/progression/training/"
 const EVENTS_DIR: String = "res://data/progression/events/"
 ## The design's six pairs, in menu order.
-const BOND_IDS: Array[StringName] = [&"sergio_alex", &"sergio_dee", &"sergio_tina", &"alex_dee", &"alex_tina", &"dee_tina"]
+const BOND_IDS: Array[StringName] = [&"sergio_alex", &"sergio_darius", &"sergio_tina", &"alex_darius", &"alex_tina", &"darius_tina"]
 const TRAINING_IDS: Array[StringName] = [&"whitestone", &"flushing", &"jamaica", &"jackson_heights", &"astoria", &"lic"]
-const CREW: Array[StringName] = [&"player", &"alex", &"dee", &"tina"]
+const CREW: Array[StringName] = [&"player", &"alex", &"darius", &"tina"]
 ## Points every present pair gets for winning a fight together.
 const SHARED_FIGHT_POINTS: int = 2
 ## Contacts that answer from the start; the rest come through the network.
@@ -330,12 +330,12 @@ func _sum(kind: StringName, character: StringName = &"", field: StringName = &""
 	return total
 
 
-## Percent off at shops from Dee's wholesale connections.
+## Percent off at shops from Darius's wholesale connections.
 func wholesale_discount() -> int:
 	return clampi(_sum(&"wholesale_discount"), 0, 50)
 
 
-## Equipment Dee's connections get onto the shelves.
+## Equipment Darius's connections get onto the shelves.
 func wholesale_items() -> Array[ItemData]:
 	var out: Array[ItemData] = []
 	for reward: RewardData in earned():

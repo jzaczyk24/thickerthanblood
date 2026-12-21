@@ -3,7 +3,7 @@ extends Control
 ## Development-only combat testing scene (debug builds: title menu
 ## "DEV: COMBAT LAB"). Pick up to four party members and any mix of enemies,
 ## set up each character's kit (Sergio's styles and neighborhoods, Alex's
-## phonebook, Dee's sneakers, Tina's reserve) and everyone's equipment (a
+## phonebook, Darius's sneakers, Tina's reserve) and everyone's equipment (a
 ## sample loadout, one extra piece of any kind, who wears Ettore's Watch),
 ## then fight. Every kit skill,
 ## signature option and ultimate can be reached from here; "Meters start
@@ -22,7 +22,7 @@ const TITLE_SCENE: String = "res://src/ui/title_screen.tscn"
 ## Party members in slot order. Sergio is the 0.1 street character.
 const PARTY: Array[String] = [
 	"res://data/characters/player.tres", "res://data/characters/alex.tres",
-	"res://data/characters/dee.tres", "res://data/characters/tina.tres",
+	"res://data/characters/darius.tres", "res://data/characters/tina.tres",
 ]
 const ENEMIES: Array[String] = [
 	"res://data/enemies/placeholder_enemy.tres", "res://data/enemies/dev/punk.tres",
@@ -68,7 +68,7 @@ var neighborhoods: int = 0
 var phonebook: Array[StringName] = []
 var after_funeral: bool = false
 var relationship: int = 100
-var dee_sneakers: bool = false
+var darius_sneakers: bool = false
 var tina_reserve: int = 0
 ## Every ultimate ready on turn one.
 var meters_full: bool = false
@@ -288,7 +288,7 @@ func _dress(group: Party, state: CharacterState, i: int) -> void:
 		if not group.owns(piece) or (not piece.unique and not group.inventory.has(piece)):
 			group.acquire(piece)
 		group.equip(state, piece, at)
-	if i == 2 and dee_sneakers:
+	if i == 2 and darius_sneakers:
 		if not group.inventory.has(load(SNEAKERS)):
 			group.acquire(load(SNEAKERS))
 		group.equip(state, load(SNEAKERS))
@@ -350,8 +350,8 @@ func _for_fight(data: CharacterData) -> CharacterData:
 		kit.after_funeral = after_funeral
 		kit.relationship_percent = relationship
 		kit.start_influence = kit.max_influence if meters_full else kit.start_influence
-	elif copy.kit is DeeKitData:
-		var kit: DeeKitData = copy.kit
+	elif copy.kit is DariusKitData:
+		var kit: DariusKitData = copy.kit
 		kit.start_heat = kit.max_heat if meters_full else 0
 	elif copy.kit is TinaKitData:
 		var kit: TinaKitData = copy.kit
@@ -388,7 +388,7 @@ func _step(index: int, step: int) -> void:
 			var at: int = RELATIONSHIP_STEPS.find(relationship)
 			relationship = RELATIONSHIP_STEPS[wrapi(at + step, 0, RELATIONSHIP_STEPS.size())]
 		"sneakers":
-			dee_sneakers = not dee_sneakers
+			darius_sneakers = not darius_sneakers
 		"reserve":
 			tina_reserve = wrapi(tina_reserve + step, 0, 4)
 		"full":
@@ -512,7 +512,7 @@ func _redraw() -> void:
 	if not contacts.is_empty():
 		_add("funeral", 0, "  Alex after the funeral: %s" % _yes(after_funeral))
 		_add("relationship", 0, "  Alex relationship (Everybody Eats): %d%%" % relationship)
-	_add("sneakers", 0, "  Dee wears premium sneakers: %s" % _yes(dee_sneakers))
+	_add("sneakers", 0, "  Darius wears premium sneakers: %s" % _yes(darius_sneakers))
 	_add("reserve", 0, "  Tina reserve for Emergency Response: %d" % tina_reserve)
 	for i: int in PARTY.size():
 		var who: String = _party_data[i].display_name

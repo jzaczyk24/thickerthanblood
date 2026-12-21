@@ -5,7 +5,7 @@ extends SceneTree
 ## and inspection copy exactly as the catalog has them), Sergio's
 ## secondhand stereo as a keepsake that can never be sold, and the shop
 ## templates (sporting goods, sneakers, jewelry, electronics, pawnshop,
-## Dee's storefront).
+## Darius's storefront).
 ##
 ##   godot --headless --path . -s res://tools/build_combat_lab_data.gd
 ##   godot --headless --path . -s res://tools/build_kits_data.gd
@@ -23,8 +23,8 @@ const CATALOG: String = "res://docs/data/valuables.json"
 const VALUABLES: String = "res://data/valuables/"
 const KEEPSAKES: String = "res://data/keepsakes/"
 const TEMPLATES: String = "res://data/shops/templates/"
-## Story flag that opens Dee's storefront (set by a future quest).
-const STOREFRONT_FLAG: StringName = &"dee_storefront_open"
+## Story flag that opens Darius's storefront (set by a future quest).
+const STOREFRONT_FLAG: StringName = &"darius_storefront_open"
 
 
 func _initialize() -> void:
@@ -74,11 +74,11 @@ func _initialize() -> void:
 		eq + "accessories/two_way_pager.tres", eq + "accessories/digital_shock_watch.tres"], [&"electronics"])
 	_shop(&"pawnshop", "PLACEHOLDER pawnshop", [
 		eq + "accessories/swiss_automatic.tres", eq + "weapons/ordinary/boombox.tres"], [&"electronics"])
-	var dee: ShopData = _shop(&"dee_storefront", "PLACEHOLDER Dee's storefront", [
+	var darius: ShopData = _shop(&"darius_storefront", "PLACEHOLDER Darius's storefront", [
 		eq + "wholesale/wholesale_sneakers.tres", eq + "clothing/white_uptowns.tres"], [&"electronics"], false)
-	dee.wholesale_network = true
-	dee.requires_flag = STOREFRONT_FLAG
-	_save(dee, TEMPLATES + "dee_storefront.tres")
+	darius.wholesale_network = true
+	darius.requires_flag = STOREFRONT_FLAG
+	_save(darius, TEMPLATES + "darius_storefront.tres")
 	print("valuables: %d items, 1 keepsake, 6 shop templates" % (parsed as Array).size())
 	quit()
 

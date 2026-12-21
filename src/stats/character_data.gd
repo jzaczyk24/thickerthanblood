@@ -15,7 +15,7 @@ extends Resource
 ## later). Empty means just [member special].
 @export var skills: Array[AbilityData] = []
 
-## Combat kit (Sergio's styles, Alex's phonebook, Dee's Heat, Tina's Triage);
+## Combat kit (Sergio's styles, Alex's phonebook, Darius's Heat, Tina's Triage);
 ## null for none.
 @export var kit: KitData
 ## Bosses resist removal, seals and instant knockouts.

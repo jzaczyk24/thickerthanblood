@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_hq6ld"]
+[ext_resource type="Script" path="res://src/combat/status_data.gd" id="2_68ioa"]
+
+[resource]
+script = ExtResource("1_hq6ld")
+id = &"darius_no_refunds"
+display_name = "No Refunds"
+description = "Finish a weakened regular enemy. Heavy damage against bosses."
+stamina_cost = 20
+tags = Array[StringName]([&"strike", &"finisher"])
+power_percent = 220
+execute_below_percent = 30

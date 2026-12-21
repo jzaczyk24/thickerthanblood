@@ -31,7 +31,7 @@ sets. Firearms come later.
   yet: it shows in menus and never applies.
 - In combat a `GearKit` (a `CombatKit`) carries a fighter's passives. `Battle.get_kits()`
   lists gear before character kits, so the Rosary resolves before Emergency Response.
-  Passives that change a character kit's rules (Signet Ring, The International, Dee's
+  Passives that change a character kit's rules (Signet Ring, The International, Darius's
   First Chain, Jamaica Avenue Exclusive, First Responder Badge) are read by that kit
   through `Combatant.passive_amount`.
 - Ettore's Watch: `base_stat_percent` raises base stats by 10% before other equipment

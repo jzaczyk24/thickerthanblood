@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/items/loadout_data.gd" id="1_sqsp6"]
 [ext_resource type="Resource" path="res://data/loadouts/sergio_street_brawler.tres" id="2_6p6p5"]
 [ext_resource type="Resource" path="res://data/loadouts/alex_underboss.tres" id="3_dn7b0"]
-[ext_resource type="Resource" path="res://data/loadouts/dee_glass_cannon.tres" id="4_kcmrv"]
+[ext_resource type="Resource" path="res://data/loadouts/darius_glass_cannon.tres" id="4_kcmrv"]
 [ext_resource type="Resource" path="res://data/loadouts/tina_combat_medic.tres" id="5_vnoxt"]
 [ext_resource type="Script" path="res://src/combat/boss/gantry_preset.gd" id="6_3quj8"]
 
@@ -14,7 +14,7 @@ display_name = "All six bonds, developed contacts"
 description = "The baseline at the same level with every bond at its top rank. Boss parameters are identical."
 loadouts = Dictionary[StringName, ExtResource("1_sqsp6")]({
 &"alex": ExtResource("3_dn7b0"),
-&"dee": ExtResource("4_kcmrv"),
+&"darius": ExtResource("4_kcmrv"),
 &"player": ExtResource("2_6p6p5"),
 &"tina": ExtResource("5_vnoxt")
 })

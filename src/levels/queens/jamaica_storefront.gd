@@ -1,8 +1,8 @@
 class_name JamaicaStorefront
 extends NeighborhoodLevel
-## Dee's Jamaica storefront (Paid in Full, ADR 0020). Handing over his stock
+## Darius's Jamaica storefront (Paid in Full, ADR 0020). Handing over his stock
 ## sets [constant QuestEvents.OVERNIGHT]; the next visit is "the next
-## morning": Dee's truck is already there and the boxes are out ([BoxHaul]).
+## morning": Darius's truck is already there and the boxes are out ([BoxHaul]).
 
 
 func _ready() -> void:

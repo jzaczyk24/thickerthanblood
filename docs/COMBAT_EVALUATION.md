@@ -68,7 +68,7 @@ report; every underleveled fight did (40 of 40), which is what that preset exist
    placeholder with two moves, so enemy decision-making can't be judged here.
 
 6. **Character differentiation shows in what each member does.** *Simulated.* Across the Gantry
-   sims Dee's skills are the most-used non-attacks (Catch a Brick, Ankle Breaker, Check Your
+   sims Darius's skills are the most-used non-attacks (Catch a Brick, Ankle Breaker, Check Your
    Pockets), Tina spends her turns on First Aid and shields, Alex on Non-Negotiable and steals,
    Sergio on One-Two and Bell Ringer. Plain Attack is still about half of all party commands,
    which suggests SP runs short often. Not judged by a person.

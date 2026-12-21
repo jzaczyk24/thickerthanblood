@@ -662,7 +662,7 @@ func _show_team() -> void:
 ## The cost line and forecast for a Team option.
 func _team_preview(option: Dictionary, target: Combatant) -> Array[Combatant]:
 	if option.has("ttb"):
-		_show_message("%s: every meter spent. Alex calls backup, Tina prepares the crew, Dee opens, Sergio finishes. %s"
+		_show_message("%s: every meter spent. Alex calls backup, Tina prepares the crew, Darius opens, Sergio finishes. %s"
 				% [Duos.TTB_NAME, option["why"]])
 		return battle.preview_turn_order(TurnTimeline.HEAVY)
 	var move: AbilityData = option["ability"]

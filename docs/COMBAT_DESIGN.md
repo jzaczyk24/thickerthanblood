@@ -67,7 +67,7 @@ Use existing health, stamina, attack, defense and speed as HP, SP, STR, VIT and 
 | Darius | D | C | A | D | S | A | S |
 | Tina | B | S | C | B | B | S | C |
 
-Clothes, shoes and accessories modify these baselines. Show a queue preview when changing speed gear. Leave room for a defensive Dee build or an aggressive Tina. All four can land the winning hit.
+Clothes, shoes and accessories modify these baselines. Show a queue preview when changing speed gear. Leave room for a defensive Darius build or an aggressive Tina. All four can land the winning hit.
 
 ## Equipment
 
@@ -97,7 +97,7 @@ Give the brothers **one** watch after Ettore’s death. Put it in shared invento
 - **Timing to playtest.** Mark the ally after fatal protection and before Stabilize. If Tina patches them up, the promise still stands. Allow one pending interception per ally. Remaining at low HP cannot renew it. Clear it on either participant’s knockout or at battle end.
 - Resolve deliberate cover such as I Got You first. If it takes the hit, leave the watch ready. Otherwise consume the mark once for the entire incoming action, even on a dodge. Never redirect twice. Group damage and damage over time bypass cover without spending it.
 
-**Gantry example.** Alex wears it. Dee drops to 22%. Tina spends a charge on Stabilize. Volkov marks Dee for Neutralize. Alex will take it, so Sergio can spend his turn covering Tina. Give the watch to Sergio instead and he can protect Dee while Alex spends both accessory slots on his contacts.
+**Gantry example.** Alex wears it. Darius drops to 22%. Tina spends a charge on Stabilize. Volkov marks Darius for Neutralize. Alex will take it, so Sergio can spend his turn covering Tina. Give the watch to Sergio instead and he can protect Darius while Alex spends both accessory slots on his contacts.
 
 Keep Made in Queens available regardless of equipment. The player should never have to take his father’s watch off Alex to use Sergio’s ultimate.
 
@@ -124,7 +124,7 @@ Treat the numbers as first playtest values. Show the affected actions in the com
 | --- | --- | --- | --- | --- | --- |
 | Sergio · Street Brawler | Black fitted | Heavyweight hoodie | Cargo pants | White Uptowns | Digital Shock Watch and Gold Cuban Link |
 | Alex · The Underboss | Empty | Italian suit jacket | Tailored trousers | Italian loafers | Swiss Automatic and Two-Way Pager |
-| Dee · Glass Cannon | Durag | Throwback jersey | Baggy denim | Basketball sneakers | Diamond Studs and Lucky MetroCard |
+| Darius · Glass Cannon | Durag | Throwback jersey | Baggy denim | Basketball sneakers | Diamond Studs and Lucky MetroCard |
 | Tina · Combat Medic | EMS cap | EMS duty jacket | Tactical trousers | Duty boots | EMS Trauma Shears and Rosary |
 
 ## Grail items
@@ -137,7 +137,7 @@ These are optional reward pitches. Keep the story clearable without them. See [E
 | --- | --- | --- |
 | Morales Family Rosary | Sergio revisits the apartment. He remembers his mother’s hands on the worn beads. | Sergio survives a fatal hit at 1 HP once per battle and recovers all SP. Shares the ordinary Rosary’s save. |
 | Ettore’s Signet Ring | Alex settles his father’s outstanding obligations around Queens. The initials inside are almost illegible. | Alex starts at full Influence and has better odds when terms are possible. |
-| Dee’s First Chain | Dee’s relationship arc. It’s gold plated. He’s had the money to replace it for years. | Dee keeps half his Heat on a clean hit, rounded down. Spending Heat still empties the meter. |
+| Darius’s First Chain | Darius’s relationship arc. It’s gold plated. He’s had the money to replace it for years. | Darius keeps half his Heat on a clean hit, rounded down. Spending Heat still empties the meter. |
 | Tina’s First Responder Badge | Tina’s relationship arc. She remembers every name from that shift. | Tina’s first Emergency Response each battle costs no charges, even if she starts the emergency at zero. |
 
 ### Around Queens
@@ -148,7 +148,7 @@ These are optional reward pitches. Keep the story clearable without them. See [E
 | Flushing | King of Main Street | Recover SP when stripping an enemy buff. |
 | Jackson Heights | Last Train Home | Advance the wearer’s turn when a teammate falls. |
 | Astoria | The Golden Gloves | Equip in Weapon. Counts as unarmed and ignores 30% of defense. |
-| Jamaica | Jamaica Avenue Exclusive | Dee earns one additional Heat on a critical, capped at five. |
+| Jamaica | Jamaica Avenue Exclusive | Darius earns one additional Heat on a critical, capped at five. |
 | LIC | Local 79 Work Boots | Resist all knockback, stagger and turn delay. |
 
 ### Collectibles
@@ -181,7 +181,7 @@ The weapon slot sets the rhythm of a fight. Compare recovery in the queue, show 
 | Defensive | C | B | A | Interception and incapacitation |
 | Improvised | Varies | Varies | Varies | Item-specific tricks |
 
-Use quick recovery for bare-handed basics, standard for the nightstick and heavy for the sledgehammer. Explicit skill timing wins. Sergio can learn every family. Alex favors one-handed blunt weapons and handguns. Dee favors unarmed, fist weapons and blades. Tina uses defensive gear, batons and suitable improvised items. She refuses lethal blades and firearms. Personal weapons stay with their owners.
+Use quick recovery for bare-handed basics, standard for the nightstick and heavy for the sledgehammer. Explicit skill timing wins. Sergio can learn every family. Alex favors one-handed blunt weapons and handguns. Darius favors unarmed, fist weapons and blades. Tina uses defensive gear, batons and suitable improvised items. She refuses lethal blades and firearms. Personal weapons stay with their owners.
 
 ### Ordinary finds
 
@@ -253,7 +253,7 @@ Finish the waterfront construction story. Massive STR, severe SPD penalty and he
 
 *An imported Italian straight razor with a mother-of-pearl handle. The barber who owned it shaved three generations of the same families.*
 
-Finish the barber’s story. Keep the shop open for gossip and side leads. Criticals inflict Bleeding and raise evasion until the wielder’s next turn. Hitting an already bleeding target advances the wielder once per action. Dee can ride the extra tempo as long as he protects his Heat.
+Finish the barber’s story. Keep the shop open for gossip and side leads. Criticals inflict Bleeding and raise evasion until the wielder’s next turn. Hitting an already bleeding target advances the wielder once per action. Darius can ride the extra tempo as long as he protects his Heat.
 
 **The Sunday Gravy · Jackson Heights · Improvised**
 
@@ -305,19 +305,19 @@ He spends a turn he could have used to make a call. At full Influence he still h
 
 **Everybody Eats.** Alex sets the cane against the wall and takes the heavy end of a table as the crew arrives. The phone rings in his pocket. Somebody else picks it up.
 
-#### Dee · Paid in Full
+#### Darius · Paid in Full
 
-*Gray work gloves. Black rubber palms. A strip of masking tape across each wrist says DEE in somebody else’s handwriting.*
+*Gray work gloves. Black rubber palms. A strip of masking tape across each wrist says DARIUS in somebody else’s handwriting.*
 
-**Fist weapons · Dee only.** Secure his Jamaica storefront and get his stock out of LIC. Come back the next morning. Dee’s truck is already there. Spend a short playable stretch loading the next tenant’s boxes. The tenant offers to pay him. Dee checks the invoice, writes PAID IN FULL across the bottom and hands it back. The gloves are the first thing he puts on the shelf in his empty store.
+**Fist weapons · Darius only.** Secure his Jamaica storefront and get his stock out of LIC. Come back the next morning. Darius’s truck is already there. Spend a short playable stretch loading the next tenant’s boxes. The tenant offers to pay him. Darius checks the invoice, writes PAID IN FULL across the bottom and hands it back. The gloves are the first thing he puts on the shelf in his empty store.
 
 > **Sergio**  You gonna sell those?
 >
-> **Dee**  You see a price on ’em?
+> **Darius**  You see a price on ’em?
 
-**Put It on My Tab.** At three or more Heat, spend exactly three to advance another standing ally by 35 work and give their next ordinary damaging action a guaranteed critical against one chosen target. Quick recovery for Dee. Show both queue changes and the Heat bonuses he’ll lose before confirmation. No self-target, stacking, bonus action or Heat gain from the handoff. Expire after the recipient’s next normal turn, even if they Guard. Exclude guns, calls, counters and ultimates.
+**Put It on My Tab.** At three or more Heat, spend exactly three to advance another standing ally by 35 work and give their next ordinary damaging action a guaranteed critical against one chosen target. Quick recovery for Darius. Show both queue changes and the Heat bonuses he’ll lose before confirmation. No self-target, stacking, bonus action or Heat gain from the handoff. Expire after the recipient’s next normal turn, even if they Guard. Exclude guns, calls, counters and ultimates.
 
-At five Heat he can keep dancing, cash out Everything Must Go or drop to two so Tina moves ahead of a lethal attack. She can use the turn to heal and let the critical expire. Dee’s First Chain never refunds voluntary spending. The gloves count as unarmed for the Digital Shock Watch.
+At five Heat he can keep dancing, cash out Everything Must Go or drop to two so Tina moves ahead of a lethal attack. She can use the turn to heal and let the critical expire. Darius’s First Chain never refunds voluntary spending. The gloves count as unarmed for the Digital Shock Watch.
 
 **Everything Must Go.** Keep the chain handoff and scuffed sneaker. Before the beat drops, he tightens the tape with his teeth. The first time through, let the player see his name.
 
@@ -370,7 +370,7 @@ Volkov ignores morale effects. Drawing against him still spends the encounter’
 | Professional hitman | Sees a vulnerable target and a favorable queue. |
 | Volkov | Sees a decisive advantage. He can leave his gun holstered even when threatened. |
 
-Sergio can disarm, intercept or incapacitate. Alex can intimidate, call backup or move an ally up the queue. Dee can finish the threat. Tina can make the shooter drop the weapon. Drawing in response costs a turn while the other side is ready to fire.
+Sergio can disarm, intercept or incapacitate. Alex can intimidate, call backup or move an ally up the queue. Darius can finish the threat. Tina can make the shooter drop the weapon. Drawing in response costs a turn while the other side is ready to fire.
 
 **Flushing playtest.** Five opponents, one bat, two concealed handguns. Sergio draws. Two unarmed opponents flee. Tina has 30% HP. Play out holstering and facing three, dropping the bat carrier and facing two ready guns, or picking off a suspected shooter and leaving the bat in play. Repeat with the enemy drawing first and with Resolve.
 
@@ -422,7 +422,7 @@ When Alex offers Tina a handgun, give her the last word on what she carries.
 
 Pick one available voice per beat. Leave room for the weapon sound.
 
-| Beat | Alex | Dee | Tina |
+| Beat | Alex | Darius | Tina |
 | --- | --- | --- | --- |
 | Sergio draws | You sure about this? | Oh, we doin’ THAT now? | Sergio. Think. |
 | Sergio fires | Everybody get down! | FUCK! | Who’s hit?! |
@@ -451,7 +451,7 @@ Pick one available voice per beat. Leave room for the weapon sound.
 | Handle It | 20 | Guaranteed critical on a staggered target. |
 | Say Goodnight | 28 | Massive single-target damage with heavy recovery. |
 
-**Teachers.** Alex teaches a basic favor, Dee theft and counters, Tina emergency first aid. A retired Astoria boxer teaches advanced counters, a Flushing bouncer crowd control, a Whitestone mechanic improvised weapons and a Jackson Heights restaurant owner better use of food. Sergio can collect the full conventional toolkit. He still has one turn, and the others retain their exclusive meters, reactions and ultimates.
+**Teachers.** Alex teaches a basic favor, Darius theft and counters, Tina emergency first aid. A retired Astoria boxer teaches advanced counters, a Flushing bouncer crowd control, a Whitestone mechanic improvised weapons and a Jackson Heights restaurant owner better use of food. Sergio can collect the full conventional toolkit. He still has one turn, and the others retain their exclusive meters, reactions and ultimates.
 
 **Made in Queens.** Fill four marks through exploiting a weakness, intercepting an attack or landing a skill in a different style from the previous action. Maximum one mark per action except for the interception bonus from His Father’s Hands. Sergio adjusts his watch. A base strike finds the weakest resistance. Each completed neighborhood tree adds a hit and a backdrop, in order from Whitestone through Flushing, Jamaica, Jackson Heights, Astoria and LIC. Finish with the watch, paying off Alex’s brass-knuckles joke. Usable with zero trees completed.
 
@@ -489,9 +489,9 @@ Before the funeral, Alex opens with “It’s me. My father needs a favor.” Ke
 
 **Everybody Eats.** At six Influence, Alex says “Yeah. Everybody.” Spend the meter. Run the equipped roster in sequence, including cooling contacts. Combine their contributions into one area attack, party heal and stat boost, scaled by relationship progress. Clear cooldowns. No Influence from this action. End on a convoy blocking both ends of the street. Allow repeat animation skips.
 
-## Darius “Dee” Campbell
+## Darius Campbell
 
-**Heat Check.** A clean hit against Dee resets Heat. Guarded damage removes one level. Damage over time leaves it alone. A successful attack, dodge or counter adds one, a critical adds one extra, capped at five. Resolve per action. Intercepting a hit protects his streak. Each level adds to previous bonuses.
+**Heat Check.** A clean hit against Darius resets Heat. Guarded damage removes one level. Damage over time leaves it alone. A successful attack, dodge or counter adds one, a critical adds one extra, capped at five. Resolve per action. Intercepting a hit protects his streak. Each level adds to previous bonuses.
 
 | Heat | Effect | Sprite direction |
 | ---: | --- | --- |
@@ -521,7 +521,7 @@ Mix blacktop crossovers, breaking and short street-fighting combinations. Sell c
 
 **Passives.** First Come, First Served improves opening initiative. Friends and Family lowers participating vendors’ prices. Sold Out improves rare drops. Fresh Out the Box boosts speed in premium sneakers.
 
-**Everything Must Go.** At five Heat, spend the streak. Music cuts. Dee hands Sergio his chain. “Hold this.” If Sergio is down, Dee pockets it himself. The beat drops. Draw choreography from unlocked moves while keeping total power stable. Concentrate on the selected enemy and spread spare hits among other foes. A lone boss takes the entire sequence. Dee straightens his jersey, sees the scuff and looks down.
+**Everything Must Go.** At five Heat, spend the streak. Music cuts. Darius hands Sergio his chain. “Hold this.” If Sergio is down, Darius pockets it himself. The beat drops. Draw choreography from unlocked moves while keeping total power stable. Concentrate on the selected enemy and spread spare hits among other foes. A lone boss takes the entire sequence. Darius straightens his jersey, sees the scuff and looks down.
 
 > Oh, you motherfucker.
 
@@ -568,19 +568,19 @@ Build all six bonds through meals, optional conversations, shared fights and sid
 | Pair | Move | Payoff |
 | --- | --- | --- |
 | Sergio and Alex | Since ’90 | Synchronized physical combination. |
-| Sergio and Dee | Loose Wire | Improvised strike, stun and heavy stagger. |
+| Sergio and Darius | Loose Wire | Improvised strike, stun and heavy stagger. |
 | Sergio and Tina | Got Your Back | Intercept, counter and heal. |
-| Alex and Dee | Supply and Demand | Summoned attack with extra damage and loot. |
+| Alex and Darius | Supply and Demand | Summoned attack with extra damage and loot. |
 | Alex and Tina | Old Friends | Party recovery and initiative advance. |
-| Dee and Tina | Frequent Flyer | A reckless combo covered by Tina’s protection. |
+| Darius and Tina | Frequent Flyer | A reckless combo covered by Tina’s protection. |
 
 > **Tina**  I’m not taking you to the hospital again.
 >
-> **Dee**  You say that every time.
+> **Darius**  You say that every time.
 >
 > **Tina**  AND YET.
 
-**Thicker Than Blood.** Complete all six arcs. All four must be conscious with ultimates ready. Consume all four meters on one command. Alex calls backup, Tina prepares the crew, Dee opens, Sergio finishes. Layer all four musical motifs. Overwhelming damage and party recovery. Optional completionist reward. Respect phase boundaries and restore the current score afterward.
+**Thicker Than Blood.** Complete all six arcs. All four must be conscious with ultimates ready. Consume all four meters on one command. Alex calls backup, Tina prepares the crew, Darius opens, Sergio finishes. Layer all four musical motifs. Overwhelming damage and party recovery. Optional completionist reward. Respect phase boundaries and restore the current score afterward.
 
 ## Teach the counters before Gantry
 

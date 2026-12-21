@@ -70,7 +70,7 @@ func test_every_ultimate_through_the_menus() -> void:
 		await tree.process_frame
 	assert_eq(used.size(), 4, "all four ultimates")
 	var log: PackedStringArray = combat.get_cut_in_log()
-	for line: String in ["Sergio adjusts his watch.", "Alex: Yeah. Everybody.", "Dee: Oh, you motherfucker.",
+	for line: String in ["Sergio adjusts his watch.", "Alex: Yeah. Everybody.", "Darius: Oh, you motherfucker.",
 			"Tina: Everybody look at me. We're going home."]:
 		assert_true(log.has(line), "cut-in: %s" % line)
 	lab.free()

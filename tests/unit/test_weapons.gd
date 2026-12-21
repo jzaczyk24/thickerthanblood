@@ -6,7 +6,7 @@ extends TestCase
 
 const SERGIO: String = "res://data/characters/player.tres"
 const ALEX: String = "res://data/characters/alex.tres"
-const DEE: String = "res://data/characters/dee.tres"
+const DARIUS: String = "res://data/characters/darius.tres"
 const TINA: String = "res://data/characters/tina.tres"
 const F := EquipmentData.Family
 
@@ -122,7 +122,7 @@ func test_authored_descriptions_are_verbatim() -> void:
 		"fold_the_world": "A “souvenir” from the Elks Lodge from the night Taz declared himself FTW champion.",
 		"his_fathers_hands": "He taught you more than you realized.",
 		"the_walking_stick": "Black walnut. A brass ferrule. Somebody’s put a rubber tip on it so it won’t mark up the good floors.",
-		"paid_in_full": "Gray work gloves. Black rubber palms. A strip of masking tape across each wrist says DEE in somebody else’s handwriting.",
+		"paid_in_full": "Gray work gloves. Black rubber palms. A strip of masking tape across each wrist says DARIUS in somebody else’s handwriting.",
 		"night_shift": "A battered six-cell flashlight. The initials of half a dozen EMTs are scratched into the casing. They used to pass it to whoever was going out next.",
 	}
 	for id_: String in lines:
@@ -144,8 +144,8 @@ func test_restrictions_and_personal_owners() -> void:
 # ---- proficiency and His Father's Hands -------------------------------------
 
 func test_proficiency_by_favor_and_mastery() -> void:
-	var dee := CharacterState.new(load(DEE))
-	assert_true(dee.is_proficient(F.UNARMED) and dee.is_proficient(F.FIST) and dee.is_proficient(F.BLADE))
+	var darius := CharacterState.new(load(DARIUS))
+	assert_true(darius.is_proficient(F.UNARMED) and darius.is_proficient(F.FIST) and darius.is_proficient(F.BLADE))
 	var sergio: CharacterState = GameState.player
 	assert_true(not sergio.is_proficient(F.BLADE), "Sergio learns families, none to start")
 	GameState.set_flag(GameStateNode.mastery_flag(F.BLADE))
@@ -347,13 +347,13 @@ func test_sunday_gravy_doubles_food() -> void:
 # ---- personal weapons ---------------------------------------------------------
 
 func test_put_it_on_my_tab() -> void:
-	var dee := _member(DEE, func(k: KitData) -> void: (k as DeeKitData).start_heat = 5)
-	dee.equip(_item("paid_in_full"))
-	assert_true(dee.is_unarmed(), "the gloves count as unarmed")
+	var darius := _member(DARIUS, func(k: KitData) -> void: (k as DariusKitData).start_heat = 5)
+	darius.equip(_item("paid_in_full"))
+	assert_true(darius.is_unarmed(), "the gloves count as unarmed")
 	var tina := _member(TINA)
-	var battle := _battle([dee, tina] as Array[CharacterState], [_foe(99999, 1, 1)] as Array[CharacterState])
+	var battle := _battle([darius, tina] as Array[CharacterState], [_foe(99999, 1, 1)] as Array[CharacterState])
 	var me: Combatant = battle.party[0]
-	var kit := me.kit as DeeKit
+	var kit := me.kit as DariusKit
 	assert_true(_turn_of(battle, me))
 	kit.heat = 5
 	var tab: AbilityData = _skill_named(me, &"put_it_on_my_tab")
@@ -419,12 +419,12 @@ func test_night_shift_guard_cover_and_stun_recharge() -> void:
 
 
 func test_paid_in_full_tape_note_and_name_once() -> void:
-	var dee := _member(DEE, func(k: KitData) -> void: (k as DeeKitData).start_heat = 5)
-	dee.equip(_item("paid_in_full"))
-	var battle := _battle([dee] as Array[CharacterState], [_foe(99999)] as Array[CharacterState])
+	var darius := _member(DARIUS, func(k: KitData) -> void: (k as DariusKitData).start_heat = 5)
+	darius.equip(_item("paid_in_full"))
+	var battle := _battle([darius] as Array[CharacterState], [_foe(99999)] as Array[CharacterState])
 	var me: Combatant = battle.party[0]
 	assert_true(_turn_of(battle, me))
-	(me.kit as DeeKit).heat = 5
+	(me.kit as DariusKit).heat = 5
 	var action: BattleAction = battle.use_ultimate(battle.enemies[0])
 	assert_true(action.notes.has("Before the beat drops, he tightens the tape with his teeth."))
 	assert_true(action.callouts.has(me.get_display_name().to_upper()), "the first time, his name")

@@ -9,7 +9,7 @@ extends Resource
 @export var display_name: String = ""
 @export_multiline var description: String = ""
 ## Party character ids in slot order (player first when present).
-@export var members: Array[StringName] = [&"player", &"alex", &"dee", &"tina"]
+@export var members: Array[StringName] = [&"player", &"alex", &"darius", &"tina"]
 ## A loadout per character id (none: nothing worn).
 @export var loadouts: Dictionary[StringName, LoadoutData] = {}
 ## Extra pieces per character id, put on after the loadout (a melee weapon,

@@ -319,14 +319,14 @@ func test_escape_only_when_allowed() -> void:
 
 
 func test_party_member_aptitudes() -> void:
-	var dee: CharacterData = load("res://data/characters/dee.tres")
+	var darius: CharacterData = load("res://data/characters/darius.tres")
 	var tina: CharacterData = load("res://data/characters/tina.tres")
 	var alex: CharacterData = load("res://data/characters/alex.tres")
 	var sergio: CharacterData = load("res://data/characters/player.tres")
-	assert_true(dee.base_stats.speed > sergio.base_stats.speed and dee.base_stats.speed > tina.base_stats.speed, "Dee S speed")
-	assert_true(dee.base_stats.max_health < tina.base_stats.max_health, "Dee D HP")
+	assert_true(darius.base_stats.speed > sergio.base_stats.speed and darius.base_stats.speed > tina.base_stats.speed, "Darius S speed")
+	assert_true(darius.base_stats.max_health < tina.base_stats.max_health, "Darius D HP")
 	assert_true(tina.base_stats.max_stamina > alex.base_stats.max_stamina, "Tina S SP")
 	assert_true(tina.base_stats.technique > sergio.base_stats.technique, "Tina S TEC")
 	assert_true(alex.base_stats.speed < sergio.base_stats.speed, "Alex C SPD")
-	for data: CharacterData in [dee, tina, alex, sergio]:
+	for data: CharacterData in [darius, tina, alex, sergio]:
 		assert_true(data.portrait != null, "%s has a portrait" % data.display_name)

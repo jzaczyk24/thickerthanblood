@@ -18,7 +18,7 @@ const ITEMS: String = "res://data/items/"
 
 ## Aptitude letter -> value, per stat, anchored on Sergio's 0.1 numbers
 ## (HP 100, SP 30, STR 12, VIT 8, SPD 10): his A and B grades map to those.
-## SP C is 28 so Dee can afford Run It Back (28 SP) at full.
+## SP C is 28 so Darius can afford Run It Back (28 SP) at full.
 const SCALE: Dictionary[String, Dictionary] = {
 	"hp": {"S": 115, "A": 100, "B": 90, "C": 80, "D": 65},
 	"sp": {"S": 45, "A": 36, "B": 30, "C": 28, "D": 18},
@@ -32,7 +32,7 @@ const SCALE: Dictionary[String, Dictionary] = {
 const APTITUDE: Dictionary[String, String] = {
 	"sergio": "ABAABBB",
 	"alex": "AABBCBB",
-	"dee": "DCADSAS",
+	"darius": "DCADSAS",
 	"tina": "BSCBBSC",
 }
 
@@ -50,7 +50,7 @@ func _initialize() -> void:
 	revive.description = "PLACEHOLDER: brings a fallen ally back with 30 HP. Combat lab only."
 	revive.revive_health = 30
 	_save(revive, ITEMS + "dev_revive.tres")
-	# Dee's Fresh Out the Box reads this tag.
+	# Darius's Fresh Out the Box reads this tag.
 	var sneakers := EquipmentData.new()
 	sneakers.id = &"dev_premium_sneakers"
 	sneakers.display_name = "PLACEHOLDER premium sneakers"
@@ -78,7 +78,7 @@ func _party() -> void:
 	# his TEC and LCK come from here, written by hand into that file.
 	var looks: Dictionary[String, Array] = {
 		"alex": ["Alex", "res://assets/portraits/brothers/64/heir_neutral.png", "res://assets/characters/alex/alex_frames.tres", 64],
-		"dee": ["Dee", "res://assets/portraits/party/64/dee_2002_neutral.png", "res://assets/combat/party/dee_battle.tres", 64],
+		"darius": ["Darius", "res://assets/portraits/party/64/darius_2002_neutral.png", "res://assets/combat/party/darius_battle.tres", 64],
 		"tina": ["Tina", "res://assets/portraits/party/64/tina_ems_focused.png", "res://assets/combat/party/tina_battle.tres", 64],
 	}
 	for id: String in looks:

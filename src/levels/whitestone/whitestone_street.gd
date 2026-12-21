@@ -22,7 +22,7 @@ const DRIVE_PROMPT: String = """== start
 * PLACEHOLDER: Jackson Heights (the restaurant). -> jackson_heights_restaurant
 * PLACEHOLDER: more... -> queens_more
 == queens_more
-* PLACEHOLDER: Jamaica (Dee's storefront). -> jamaica_storefront
+* PLACEHOLDER: Jamaica (Darius's storefront). -> jamaica_storefront
 * PLACEHOLDER: Long Island City (the warehouse). -> lic_warehouse
 * PLACEHOLDER: the EMS station. -> ems_station
 * PLACEHOLDER: the underground wrestling card. -> underground_venue
