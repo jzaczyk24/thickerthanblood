@@ -83,7 +83,7 @@ Knockouts per fight (share of fights with none / four or more):
 Revives: coordinated needs none in 73% of fights (91% before), basic needs one or more in 44%.
 Darius goes down most for everyone (highest evasion, lowest HP; he soaks Neutralize).
 
-SP: coordinated spends Dee 229 / Sergio 104 / Alex 102 / Tina 86 per fight and is short of SP for
+SP: coordinated spends Darius 229 / Sergio 104 / Alex 102 / Tina 86 per fight and is short of SP for
 its cheapest skill on 20% of turns (Take Five fed 6.3 times a fight). Aggressive is short on 33%.
 
 Counters per fight, coordinated (deliberate / incidental): guarding an announced move 4.5 / 1.5,

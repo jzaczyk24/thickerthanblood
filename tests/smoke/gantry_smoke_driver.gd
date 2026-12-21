@@ -49,23 +49,23 @@ func _readable(combat: CombatScene, movement: int) -> void:
 	var battle: Battle = combat.battle
 	var boss: Combatant = battle.enemies[0]
 	var kit: VolkovKit = boss.kit as VolkovKit
-	var dee: Combatant = battle.party[2]
+	var darius: Combatant = battle.party[2]
 	var tina: Combatant = battle.party[3]
 	var st: String = "res://data/statuses/"
 	battle.party[0].add_status(load(st + "gantry/volkov_disoriented.tres"), boss)
 	battle.party[0].add_status(load(st + "gantry/volkov_pressured.tres"), boss)
 	battle.party[1].add_status(load(st + "kits/scene_safe.tres"), tina)
 	battle.party[1].add_status(load(st + "kits/family_business.tres"), battle.party[1])
-	dee.add_status(load(st + "kits/you_missed.tres"), dee)
-	dee.add_status(load(st + "kits/scene_safe.tres"), tina)
-	dee.add_status(load(st + "kits/sharp.tres"), dee)
-	boss.add_status(load(st + "kits/slowed.tres"), dee)
+	darius.add_status(load(st + "kits/you_missed.tres"), darius)
+	darius.add_status(load(st + "kits/scene_safe.tres"), tina)
+	darius.add_status(load(st + "kits/sharp.tres"), darius)
+	boss.add_status(load(st + "kits/slowed.tres"), darius)
 	boss.exposed = true
 	if movement == 0:
 		kit.disruptions = 2
 	else:
-		boss.commitment = {"ability": kit.move(&"volkov_neutralize"), "target": dee,
-				"at": battle.firearms.party_decisions, "need": 2, "marks": [dee] as Array[Combatant]}
+		boss.commitment = {"ability": kit.move(&"volkov_neutralize"), "target": darius,
+				"at": battle.firearms.party_decisions, "need": 2, "marks": [darius] as Array[Combatant]}
 	combat._refresh()
 	combat.boss_hud.refresh()
 	combat._popup(boss, "Open", CombatScene.FIELD_NOTE_COLOR)
