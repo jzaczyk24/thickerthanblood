@@ -39,9 +39,12 @@ func _scene(player: CharacterState, enemies: Array[CharacterData]) -> CombatScen
 
 func _wait_for(combat: CombatScene, wanted: CombatScene.Mode, frames: int = 60) -> bool:
 	for i: int in frames:
+		# No real time passes in tests: run the ATB clock to its next stop.
+		combat.fast_forward()
 		if combat.mode == wanted:
 			return true
 		await tree.process_frame
+	combat.fast_forward()
 	return combat.mode == wanted
 
 
