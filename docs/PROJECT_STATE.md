@@ -10,9 +10,10 @@ _Last updated: 2026-12-21._
 
 | PR | What | State |
 |---|---|---|
-| #45 | Gantry Plaza balance pass (Volkov), report in `docs/GANTRY_BALANCE.md` on its branch | Open. **Do not merge until James has played the encounter.** |
-| #46 | Rename Darius to Darius everywhere | Open, ready for James's review |
-| this PR | Resource-efficient agent configuration (`.claude/`, this file) | Open, operational only |
+| #49 | Save and load, one slot, with Continue on the title (tasks 20, 21) | Open (`task-20-save-load`, author: Claude Code) |
+| `antigravity/multi-agent-integration` | Assignment 001: multi-agent engineering integration (`AGENTS.md`, `.agents/`, `.github/`, `docs/engineering/`) | Open, operational/docs only |
+
+_Recently merged:_ #45 (Gantry balance), #46 (Dee → Darius rename), #47 (Claude resource-efficient agent config), #48 (Gantry sims/tests rename update).
 
 ## Waiting on James
 
