@@ -314,7 +314,7 @@ func _presets() -> void:
 	var ordinary: Dictionary[StringName, LoadoutData] = {
 		&"player": load(LOADOUTS + "sergio_street_brawler.tres"),
 		&"alex": load(LOADOUTS + "alex_underboss.tres"),
-		&"dee": load(LOADOUTS + "dee_glass_cannon.tres"),
+		&"darius": load(LOADOUTS + "darius_glass_cannon.tres"),
 		&"tina": load(LOADOUTS + "tina_combat_medic.tres"),
 	}
 	var bag: Dictionary[String, int] = {
@@ -343,7 +343,7 @@ func _presets() -> void:
 	_preset("endgame", "Endgame comparison",
 			"Sergio's Gantry loadout with His Father's Hands, rank 3 styles, all bonds. For comparison only.",
 			{&"player": load(LOADOUTS + "sergio_gantry.tres"), &"alex": ordinary[&"alex"],
-				&"dee": ordinary[&"dee"], &"tina": ordinary[&"tina"]}, bag,
+				&"darius": ordinary[&"darius"], &"tina": ordinary[&"tina"]}, bag,
 			{"all_bonds": true, "sergio_rank": 3, "neighborhoods": 6, "fathers_hands": true})
 
 

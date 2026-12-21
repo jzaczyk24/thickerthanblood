@@ -5,7 +5,7 @@ extends TestCase
 ## Thicker Than Blood, the relationship menu and the developer controls.
 
 const CREW: Array[String] = ["res://data/characters/player.tres", "res://data/characters/alex.tres",
-	"res://data/characters/dee.tres", "res://data/characters/tina.tres"]
+	"res://data/characters/darius.tres", "res://data/characters/tina.tres"]
 
 var inventory: Inventory
 var rng: RandomNumberGenerator
@@ -123,14 +123,14 @@ func test_shared_fights_build_every_present_pair() -> void:
 	p.on_shared_fight(present)
 	assert_eq(p.points(&"sergio_alex"), Progression.SHARED_FIGHT_POINTS)
 	assert_eq(p.points(&"alex_tina"), Progression.SHARED_FIGHT_POINTS)
-	assert_eq(p.points(&"sergio_dee"), 0, "Dee wasn't there")
+	assert_eq(p.points(&"sergio_darius"), 0, "Darius wasn't there")
 
 
 func test_arc_completion_caps_points() -> void:
 	var p := Progression.in_memory()
-	p.add_points(&"dee_tina", 500)
-	assert_true(p.is_complete(&"dee_tina"))
-	assert_eq(p.points(&"dee_tina"), 100)
+	p.add_points(&"darius_tina", 500)
+	assert_true(p.is_complete(&"darius_tina"))
+	assert_eq(p.points(&"darius_tina"), 100)
 	assert_true(not p.all_complete())
 	for bond: BondData in Progression.get_bonds():
 		p.add_points(bond.id, 100)
@@ -145,7 +145,7 @@ func test_alex_network_grows_and_contacts_get_stronger() -> void:
 	var start: AlexKitData = p.prepare_kit(&"alex", alex) as AlexKitData
 	assert_eq(start.contacts.size(), Progression.STARTING_CONTACTS.size(), "six answer at first")
 	p.set_rank(&"sergio_alex", 3)
-	p.set_rank(&"alex_dee", 3)
+	p.set_rank(&"alex_darius", 3)
 	var grown: AlexKitData = p.prepare_kit(&"alex", alex) as AlexKitData
 	var ids: Array[StringName] = []
 	for c: ContactData in grown.contacts:
@@ -158,8 +158,8 @@ func test_alex_network_grows_and_contacts_get_stronger() -> void:
 	assert_eq(alex.contacts.size(), 10, "the authored kit is untouched")
 
 
-func test_dee_wholesale_discount_stock_and_chain() -> void:
-	GameState.progression.set_rank(&"sergio_dee", 4)
+func test_darius_wholesale_discount_stock_and_chain() -> void:
+	GameState.progression.set_rank(&"sergio_darius", 4)
 	assert_eq(GameState.progression.wholesale_discount(), 10)
 	var shop: ShopData = load("res://data/shops/clothing_shop.tres") if ResourceLoader.exists("res://data/shops/clothing_shop.tres") else null
 	if shop == null:
@@ -175,9 +175,9 @@ func test_dee_wholesale_discount_stock_and_chain() -> void:
 	var before: int = GameState.money
 	assert_true(shop.buy(sneakers, GameState))
 	assert_eq(before - GameState.money, sneakers.price * 90 / 100, "paid the wholesale price")
-	assert_true(GameState.party.owns(load("res://data/equipment/heirlooms/dees_first_chain.tres")), "Dee's First Chain")
-	var dee: DeeKitData = GameState.progression.prepare_kit(&"dee", (load(CREW[2]) as CharacterData).kit) as DeeKitData
-	assert_eq(dee.start_heat, 1)
+	assert_true(GameState.party.owns(load("res://data/equipment/heirlooms/darius_first_chain.tres")), "Darius's First Chain")
+	var darius: DariusKitData = GameState.progression.prepare_kit(&"darius", (load(CREW[2]) as CharacterData).kit) as DariusKitData
+	assert_eq(darius.start_heat, 1)
 
 
 func test_tina_medical_training_and_taser() -> void:
@@ -194,7 +194,7 @@ func test_tina_medical_training_and_taser() -> void:
 func test_sergio_inherits_skills_from_the_crew() -> void:
 	var p := Progression.in_memory()
 	p.set_rank(&"sergio_alex", 2)
-	p.set_rank(&"sergio_dee", 3)
+	p.set_rank(&"sergio_darius", 3)
 	p.set_rank(&"sergio_tina", 2)
 	var names: Array[String] = []
 	for skill: AbilityData in p.learned_skills(&"player"):
@@ -244,8 +244,8 @@ func test_pair_attacks_unlock_cost_and_once_per_fight() -> void:
 	assert_true(battle.timeline.get_work(alex) > work, "partner delayed")
 	assert_true(_until(battle, sergio))
 	assert_eq(Duos.why_not(battle, Progression.find_bond(&"sergio_alex")), "Already used this fight.")
-	_crew(battle, &"dee").incapacitated_turns = 2
-	assert_eq(Duos.why_not(battle, Progression.find_bond(&"sergio_dee")), "Dee can't act.")
+	_crew(battle, &"darius").incapacitated_turns = 2
+	assert_eq(Duos.why_not(battle, Progression.find_bond(&"sergio_darius")), "Darius can't act.")
 	battle.duos_disabled = true
 	assert_true(Duos.why_not(battle, Progression.find_bond(&"sergio_tina")).begins_with("Isolated"))
 
@@ -253,12 +253,12 @@ func test_pair_attacks_unlock_cost_and_once_per_fight() -> void:
 func test_each_pair_attack_payoff() -> void:
 	var battle := _crew_battle(_ranked(2), 2)
 	var sergio: Combatant = _crew(battle, &"player")
-	var dee: Combatant = _crew(battle, &"dee")
+	var darius: Combatant = _crew(battle, &"darius")
 	var tina: Combatant = _crew(battle, &"tina")
 	var alex: Combatant = _crew(battle, &"alex")
 	var foe: Combatant = battle.enemies[0]
 	assert_true(_until(battle, sergio))
-	var wire: BattleAction = battle.use_duo(&"sergio_dee", foe)
+	var wire: BattleAction = battle.use_duo(&"sergio_darius", foe)
 	assert_true(wire.hits[0].staggered and foe.is_stunned(), "Loose Wire: stun and heavy stagger")
 	assert_true(_until(battle, sergio))
 	tina.state.take_damage(40)
@@ -267,7 +267,7 @@ func test_each_pair_attack_payoff() -> void:
 	assert_eq(sergio.covering, tina, "and Sergio intercepts")
 	assert_true(sergio.has_status(&"knock_it_off"), "and counters")
 	assert_true(_until(battle, alex))
-	var loot: BattleAction = battle.use_duo(&"alex_dee", battle.enemies[1])
+	var loot: BattleAction = battle.use_duo(&"alex_darius", battle.enemies[1])
 	assert_true(loot.hits[0].stolen != null, "Supply and Demand: loot")
 	assert_true(_until(battle, alex))
 	sergio.state.take_damage(30)
@@ -276,9 +276,9 @@ func test_each_pair_attack_payoff() -> void:
 			"Old Friends: party recovery")
 	assert_true(friends.hits.any(func(h: BattleAction.Hit) -> bool: return h.target == sergio and h.work_shift < 0),
 			"and initiative advance")
-	assert_true(_until(battle, dee))
-	var flyer: BattleAction = battle.use_duo(&"dee_tina", foe if not foe.is_out() else battle.enemies[1])
-	assert_true(dee.has_status(&"golden_hour"), "Frequent Flyer: Tina's protection")
+	assert_true(_until(battle, darius))
+	var flyer: BattleAction = battle.use_duo(&"darius_tina", foe if not foe.is_out() else battle.enemies[1])
+	assert_true(darius.has_status(&"golden_hour"), "Frequent Flyer: Tina's protection")
 	assert_eq(flyer.cut_ins[2]["text"], "AND YET.", "the design's exchange")
 
 
@@ -294,7 +294,7 @@ func test_thicker_than_blood_needs_everything_and_spends_all_four_meters() -> vo
 	assert_true(battle.why_no_thicker_than_blood().ends_with("ultimate isn't ready."))
 	(sergio.kit as SergioKit).marks = 4
 	(_crew(battle, &"alex").kit as AlexKit).influence = 6
-	(_crew(battle, &"dee").kit as DeeKit).heat = 5
+	(_crew(battle, &"darius").kit as DariusKit).heat = 5
 	(_crew(battle, &"tina").kit as TinaKit).golden = 5
 	_crew(battle, &"tina").state.take_damage(50)
 	assert_eq(battle.why_no_thicker_than_blood(), "")
@@ -302,7 +302,7 @@ func test_thicker_than_blood_needs_everything_and_spends_all_four_meters() -> vo
 	var before: int = foe.state.health
 	var action: BattleAction = battle.use_thicker_than_blood(foe)
 	assert_eq(action.title, "Thicker Than Blood")
-	assert_eq(action.cut_ins.size(), 4, "Alex, Tina, Dee, Sergio")
+	assert_eq(action.cut_ins.size(), 4, "Alex, Tina, Darius, Sergio")
 	assert_true(before - foe.state.health >= 150, "overwhelming damage (%d)" % (before - foe.state.health))
 	var tina: Combatant = _crew(battle, &"tina")
 	assert_eq(tina.state.health, tina.state.get_max_health(), "party recovery")
@@ -353,5 +353,5 @@ func test_developer_controls_reach_every_tier() -> void:
 	assert_eq(GameState.progression.neighborhoods_completed(), 6)
 	assert_true(DevUnlocks.set_all_progression(false))
 	assert_eq(GameState.progression.neighborhoods_completed(), 0)
-	assert_true(not DevUnlocks.trigger_event(&"favor_dee_tina").is_empty())
-	assert_eq(GameState.progression.points(&"dee_tina"), 20)
+	assert_true(not DevUnlocks.trigger_event(&"favor_darius_tina").is_empty())
+	assert_eq(GameState.progression.points(&"darius_tina"), 20)

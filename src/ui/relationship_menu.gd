@@ -88,7 +88,7 @@ func describe(index: int) -> String:
 		lines.append("Lessons from teachers across Queens. Pick to see each tree.")
 	elif row is String and row == "ttb":
 		lines.append("All four conscious with ultimates ready: one command spends every meter.")
-		lines.append("Alex calls backup, Tina prepares the crew, Dee opens, Sergio finishes.")
+		lines.append("Alex calls backup, Tina prepares the crew, Darius opens, Sergio finishes.")
 		var done: int = Progression.get_bonds().filter(func(b: BondData) -> bool: return p.is_complete(b.id)).size()
 		lines.append("Arcs complete: %d/%d" % [done, Progression.BOND_IDS.size()])
 	return "\n".join(lines)

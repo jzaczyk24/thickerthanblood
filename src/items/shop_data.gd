@@ -8,14 +8,14 @@ extends Resource
 ## Item id -> price in cents, where it differs from the item's own price.
 @export var price_overrides: Dictionary[StringName, int] = {}
 ## Valuables categories this shop buys (pawnshop, electronics reseller,
-## Dee's storefront; ADR 0018). Empty: it doesn't buy Valuables.
+## Darius's storefront; ADR 0018). Empty: it doesn't buy Valuables.
 @export var buys: Array[StringName] = []
-## On Dee's wholesale network: pays the Family rate (his storefront).
+## On Darius's wholesale network: pays the Family rate (his storefront).
 @export var wholesale_network: bool = false
-## Open only once this story flag is set (Dee's eventual storefront).
+## Open only once this story flag is set (Darius's eventual storefront).
 @export var requires_flag: StringName = &""
 ## Which template it was made from: &"sporting_goods", &"sneakers",
-## &"jewelry", &"electronics", &"pawnshop", &"dee_storefront", or &"".
+## &"jewelry", &"electronics", &"pawnshop", &"darius_storefront", or &"".
 @export var template: StringName = &""
 
 
@@ -23,7 +23,7 @@ func price_of(item: ItemData) -> int:
 	return price_overrides.get(item.id, item.price)
 
 
-## The price after [param discount_percent] off (Dee's wholesale
+## The price after [param discount_percent] off (Darius's wholesale
 ## connections, ADR 0017).
 func price_for(item: ItemData, discount_percent: int) -> int:
 	return price_of(item) * (100 - clampi(discount_percent, 0, 100)) / 100

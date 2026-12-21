@@ -102,8 +102,8 @@ func test_full_prologue_come_up_take_tape_stay_at_sink() -> void:
 	assert_eq(PrologueMemory.recall(PrologueMemory.HAND_TRUCK), "ettore_trunk")
 	assert_eq(PrologueMemory.recall(PrologueMemory.GOOD_TAPE), "taken")
 	assert_true(lines.has("Ettore: Yes."))
-	assert_true(lines.count("Dee: You got the fifty?") == 1)
-	assert_true(lines.has("Dee: I told you about the speaker, right?"))
+	assert_true(lines.count("Darius: You got the fifty?") == 1)
+	assert_true(lines.has("Darius: I told you about the speaker, right?"))
 	var at: int = lines.find("Dad: Where is it?")
 	assert_true(at != -1 and at + 1 < lines.size() and lines[at + 1] == "…", "the empty beat on the phone (%s)" % ", ".join(lines.slice(maxi(at, 0), at + 3)))
 

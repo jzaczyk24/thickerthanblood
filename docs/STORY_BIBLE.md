@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.11 · James Zaczyk**
+**Story bible · Draft 0.12 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -74,6 +74,40 @@ He’s good at figuring out what somebody can afford to give up. He can get a gu
 He keeps making himself useful to a man who already considers him a son. When the Don dies, he loses the one person who could have told him to knock it off and made him believe it.
 
 **Voice.** Precise when he’s working. Funny when he’s cornered. When he’s really hurt, he starts taking care of logistics. At the funeral home he knows how many cars they need and has no idea where he’s supposed to sit.
+
+#### Sergio Morales · Character foundation (2026-12-20)
+
+**Established canon.** Sergio is sixteen in 1990 and twenty-eight in 2002. He grew up in a financially comfortable, upper-middle-class Whitestone household. His father was an engineer and his mother a teacher. Both were educated professionals and innocent bystanders in the restaurant tragedy. His father's engineering specialty and employer remain open; structural engineering at DiStefano Construction is a possibility only if it serves the story without compromising their innocence.
+
+**School and friendship.** Sergio, Alex and Christina “Tina” Markou attended the same coeducational Catholic high school, a fictional approximation of St. Francis Prep. They were genuine friends and core members of the same friend group. Tina's family owns the thriving Jupiter Diner. These are comfortable Queens kids who understand the value of work and how to fight for things. The school name, exact graduation dates and any adolescent romantic feelings remain open.
+
+**After the restaurant.** Alex was the decisive catalyst for Ettore taking Sergio in. His position was essentially that Sergio would live with them or Alex would go live with Sergio, but Sergio could not be alone. Exact dialogue is unwritten. Ettore had multiple reasons for taking him in; the friendship came first. Tina attended the funeral, stayed in touch and worried that Sergio would eventually enter the life. Her family fed him for free at Jupiter for much longer than he was comfortable accepting.
+
+**Education and ambition.** As a teenager Sergio considered many different careers, changing his mind every few months. He wanted to earn good money but was not attached to a particular profession. He attended Queens College (CUNY), regularly passing through downtown Flushing on his commute from Whitestone/Malba. That exposure helped develop his adaptability and ability to operate across different communities. He dropped out because he felt he was learning more from observing Ettore and increasingly Alex. His major and dates are open. His intellectual and physical capabilities could plausibly have supported a demanding military special operations career in an alternate life; this is a characterization benchmark, not actual military service.
+
+**Entering the life.** Ettore emphatically did not want Sergio to enter organized crime. Sergio chose it out of a sense of obligation to Ettore and Alex for taking him in. His educated upbringing, observations of Jackson Heights and Corona, experience with Ettore and understanding of how things actually get done inform his pragmatic morality. He sees the business less as a necessary evil than as frequently the best of bad options. He is neither motivated by a lack of alternatives nor required to repay an explicit debt. Preserve the established first-favor pitch and his role as adviser; the exact timing and mechanism of his entry remain open.
+
+**Personality and voice.** Competent, observant, resourceful, exceptionally difficult to read at a poker table. Black cat energy: reserved and guarded until he lets someone in, dry and sarcastic, fiercely loyal. Much more comfortable solving other people's problems than his own. His reserve is not a lack of social competence. Preserve the established tendency to handle logistics when emotionally hurt.
+
+**Money and independent identity.** By 2002, personal hustles, inheritance and Ettore looking after him have left Sergio doing very well financially. He goes out enough to be known in his own right, not merely as a DiStefano asset. He appreciates nice things on his own terms. He has learned restraint and stability from his biological parents, alongside the understanding that wealth cannot be taken with him. He saves with the expectation that he will eventually figure out what he is saving for. Exact assets, income and living arrangements remain open.
+
+**Style and car.** A car enthusiast, driving a yellow Integra Type-R analogue (fictionalized vehicle design). His preferred clothing is premium period-appropriate streetwear, chosen for fit and fabric quality. A $200 hoodie or $300 pair of jeans is entirely defensible to him, though he has given up explaining this to Alex. Almost always wears immaculate white Uptowns (Air Force 1s). Preserve the established cargo pants/hoodie silhouette. Use fictionalized product names where appropriate for implementation.
+
+**Tina.** She knew him before the tragedy and remained his friend afterward. Her concern about his involvement in the life predates any established romance. She has seen the alternatives available to him and the choices he made. Their shared history should inform adult familiarity, banter and trust rather than treating them as strangers meeting for the first time. Exact romantic progression is open.
+
+**Viktor.** Sergio could have become another Viktor under different circumstances. Their shared intellectual and physical aptitude, adaptability and composure form a thematic parallel, not identical histories. Preserve Viktor's existing biography and the established Gantry resolution.
+
+#### Working interpretations and writing guidance (not additional locked canon)
+
+- Sergio may confuse gratitude with debt and usefulness with belonging. Alex chose him as a brother before Sergio entered the business; whether Alex recognizes the extent of Sergio's perceived obligation remains open.
+- Ettore's opposition makes Sergio's decision potentially tragic: in trying to repay him, Sergio may have ignored what Ettore wanted for him.
+- Tina's family's free meals offer a mundane way to show affection and Sergio's discomfort accepting help he cannot immediately repay.
+- His relationships may be what distinguish him from Viktor. Do not reduce the contrast to innate goodness versus evil or overwrite established antagonist motivations.
+- Sergio has achieved financial security and practical competence but may not know what he wants when nobody needs anything from him. This is a proposed internal arc, not a mandated ending.
+- His biological parents' influence remains alongside Ettore's, rather than being replaced by his adoption.
+- NPCs can know Sergio through school, college, cars, shops, neighborhood friendships or personal favors independently of the organization. Specific NPCs and scenes remain pitches.
+- Dialogue should distinguish his professional precision from relaxed sarcasm with trusted friends. Do not turn reserve into constant brooding.
+- Proposed Alex/Sergio fashion banter, exact lines, additional character perspectives and specific flashbacks are not locked dialogue.
 
 ### The first favor · Scene pitch from the missing years
 
@@ -241,41 +275,41 @@ Keep the restaurant offscreen. Hold the shooter’s identity until after the pla
 
 ## The rest of the party
 
-### Darius “Dee” Campbell · 26 · Jamaica, Queens
+### Darius Campbell · 26 · Jamaica, Queens
 
 *Working name. His part in [Before Eleven](TTB-Playable-Prologue.md) is settled.*
 
-At fourteen, Dee sold Sergio a stereo on his aunt’s stoop in Whitestone. Fifty dollars, one dead speaker, a shoebox of tapes thrown in because his aunt wanted them gone. He warned Sergio about the speaker twice. He’ll remember that part.
+At fourteen, Darius sold Sergio a stereo on his aunt’s stoop in Whitestone. Fifty dollars, one dead speaker, a shoebox of tapes thrown in because his aunt wanted them gone. He warned Sergio about the speaker twice. He’ll remember that part.
 
 In 2002 he’s a Jamaican American reseller with a corner of the Long Island City warehouse, wholesale accounts and about six months to go before he can open his own store in Jamaica. Sneakers, electronics, imported clothes, promo CDs. Ask him for a size he doesn’t carry and he can tell you who has it, what they paid and when they go to lunch. He drives a champagne Lexus GS300. Cornrows, diamond studs, a rope chain, a throwback jersey over a white tee. Immaculate sneakers.
 
-**Jamaica, twelve years later.** Let Dee recognize Sergio first.
+**Jamaica, twelve years later.** Let Darius recognize Sergio first.
 
-> **Dee**  Hold up. Whitestone? You bought a stereo off me.
+> **Darius**  Hold up. Whitestone? You bought a stereo off me.
 >
 > **Sergio**  …Holy shit.
 >
-> **Dee**  Whatever happened to that thing?
+> **Darius**  Whatever happened to that thing?
 >
 > **Sergio**  Still got it.
 >
-> **Dee**  You ever fix that speaker?
+> **Darius**  You ever fix that speaker?
 >
 > **Sergio**  Loose wire.
 >
-> *Hold on Dee.*
+> *Hold on Darius.*
 >
-> **Dee**  Motherfucker.
+> **Darius**  Motherfucker.
 
-Leave it funny. Much later Dee sees the stereo hooked up in Malba. He offers to get Sergio something better at cost. That’s when he learns what happened the night Sergio bought it. Give him something to do with his hands while he takes that in. He straightens the stack of tapes.
+Leave it funny. Much later Darius sees the stereo hooked up in Malba. He offers to get Sergio something better at cost. That’s when he learns what happened the night Sergio bought it. Give him something to do with his hands while he takes that in. He straightens the stack of tapes.
 
-**What keeps him here.** Eviction puts his entire opening budget at risk. Alex wants receipts. Dee has them, down to the last pair, and can show Alex exactly how much a week without deliveries costs. Let them work out a deal together that gets Dee his storefront and his stock out safely. The next morning he shows up with a truck to move somebody else.
+**What keeps him here.** Eviction puts his entire opening budget at risk. Alex wants receipts. Darius has them, down to the last pair, and can show Alex exactly how much a week without deliveries costs. Let them work out a deal together that gets Darius his storefront and his stock out safely. The next morning he shows up with a truck to move somebody else.
 
 ### Christina “Tina” Markou · 29 · Astoria, Queens
 
-Tina is a Greek American EMT and an old high school friend of Alex’s. She knew both boys before the restaurant shooting. Ettore fed her at his table and slipped her an embarrassing amount of graduation money. She’s also taken people he’s done business with to the hospital.
+Tina is a Greek American EMT and a core member of Sergio and Alex’s high school friend group. She knew both boys before the restaurant shooting, attended Sergio’s parents’ funeral and stayed in touch afterward. Her family owns Jupiter Diner; see Sergio’s character foundation above. Ettore fed her at his table and slipped her an embarrassing amount of graduation money. She’s also taken people he’s done business with to the hospital.
 
-Dark curls tied back, a little gold Orthodox cross, a green zip sweatshirt off duty. Her Civic’s check engine light has been on long enough for Dee to start asking after it by name. She remembers which of her elderly regulars has a cat and who has a spare key to feed it.
+Dark curls tied back, a little gold Orthodox cross, a green zip sweatshirt off duty. Her Civic’s check engine light has been on long enough for Darius to start asking after it by name. She remembers which of her elderly regulars has a cat and who has a spare key to feed it.
 
 She was on duty on September 11. She gets to decide what she talks about and when. Keep the details out of flashbacks.
 
@@ -295,21 +329,21 @@ She takes the floor plan back from Alex. Now she wants to see every address on t
 
 ### Sunday at Sergio’s · Late game
 
-Dee and Tina have spent half the night giving each other shit. It’s three in the morning at a diner and everybody’s gone quiet.
+Darius and Tina have spent half the night giving each other shit. It’s three in the morning at a diner and everybody’s gone quiet.
 
-> **Dee**  Yo, serious question. When this is over, are we still gonna hang out?
+> **Darius**  Yo, serious question. When this is over, are we still gonna hang out?
 >
 > **Tina**  What?
 >
-> **Dee**  Like, when nobody’s trying to kill us. We still doing this?
+> **Darius**  Like, when nobody’s trying to kill us. We still doing this?
 >
 > **Alex**  You asking us to be your friends?
 >
-> **Dee**  Man, fuck you.
+> **Darius**  Man, fuck you.
 >
 > **Sergio**  Sunday.
 >
-> **Dee**  What?
+> **Darius**  What?
 >
 > **Sergio**  My place. Giants are playing at one.
 >
@@ -329,16 +363,16 @@ Dee and Tina have spent half the night giving each other shit. It’s three in t
 | --- | --- | --- |
 | The adviser | Fully customizable protagonist | The player builds him to fill any role and can mix skills across roles. |
 | The Don’s son | Summoner | **Call for Backup** lets him pick a contact who comes through for the crew. |
-| Dee | Glass cannon | Exceptional speed and heavy damage. Low HP and vitality make getting caught expensive. |
+| Darius | Glass cannon | Exceptional speed and heavy damage. Low HP and vitality make getting caught expensive. |
 | Tina | Medic | Restores HP and gives allies temporary status buffs. |
 
-**Skills to try.** Dee opens with Limited Release for heavy first-turn damage. Double or Nothing stakes his next turn on a second hit. His contacts unlock wholesale gear. Tina’s Triage lets her set standing orders between turns, Stay With Me revives a fallen teammate and Scene Safe raises party defense. She can cover Dee when he takes a chance.
+**Skills to try.** Darius opens with Limited Release for heavy first-turn damage. Double or Nothing stakes his next turn on a second hit. His contacts unlock wholesale gear. Tina’s Triage lets her set standing orders between turns, Stay With Me revives a fallen teammate and Scene Safe raises party defense. She can cover Darius when he takes a chance.
 
 ### Can the adviser learn everything?
 
-**Open proposal.** Finish every side story and he can do everything. Let the player earn it one relationship at a time. Tina teaches him to patch somebody up. Dee teaches him how to get the jump on somebody. Eventually people who used to ask for his brother will take his call directly.
+**Open proposal.** Finish every side story and he can do everything. Let the player earn it one relationship at a time. Tina teaches him to patch somebody up. Darius teaches him how to get the jump on somebody. Eventually people who used to ask for his brother will take his call directly.
 
-**Balance idea to test.** Give him the whole list and one turn to spend. If Dee’s about to go down, the adviser can patch him up or finish the fight. Bring Tina and he can count on somebody else to keep Dee standing while he takes his shot.
+**Balance idea to test.** Give him the whole list and one turn to spend. If Darius’s about to go down, the adviser can patch him up or finish the fight. Bring Tina and he can count on somebody else to keep Darius standing while he takes his shot.
 
 ### Who picks up?
 
@@ -373,7 +407,7 @@ This gives the player a concrete job early on. Find out what it would take to mo
 
 **Street hockey.** In 1990 Sergio and Alex haul the goal aside for a passing car. In 2002 frame the same curb from the same spot. The boys are in the car. Let “GAME ON!” follow them down the block.
 
-**The stereo and the shop.** Dee can get a price for practically any [electronics the party finds](QUEENS_DEEP_CUTS.md#electronics). What he learns in Malba is why Sergio kept the one thing Dee would have replaced for him.
+**The stereo and the shop.** Darius can get a price for practically any [electronics the party finds](QUEENS_DEEP_CUTS.md#electronics). What he learns in Malba is why Sergio kept the one thing Darius would have replaced for him.
 
 **Established map.** Seven playable areas. Keep the order of the streets and the turns people use to give directions. Shorten the walk between them where it helps. The brothers start out in northeastern Queens with a whole neighborhood looking out for them. At the western edge of the borough, they have to decide what all of it was worth.
 
@@ -441,7 +475,7 @@ The social center of the game. Jazz rap in the vein of A Tribe Called Quest. Ale
 
 Compress the approach from the Van Wyck most aggressively. Save the space for the central shopping streets, buses pulling in, vendors working the curb and crowds spilling around them. Give the drums the blunt force of Dizzee Rascal’s “Fix Up, Look Sharp,” with room to experiment with drill rhythms in the score.
 
-[Fell Off a Truck](QUEENS_DEEP_CUTS.md#fell-off-a-truck) gives Dee a reason to look into the backs of parked trucks and Alex a reason to ask whose truck it is. Keep the truck Dee brings back to move his neighbors separate.
+[Fell Off a Truck](QUEENS_DEEP_CUTS.md#fell-off-a-truck) gives Darius a reason to look into the backs of parked trucks and Alex a reason to ask whose truck it is. Keep the truck Darius brings back to move his neighbors separate.
 
 **Scene pitch.** A vendor asks the brothers to watch his table for five minutes. His regulars know the prices. Alex doesn’t. By the time the guy gets back, one of the customers is running the table.
 
@@ -467,7 +501,7 @@ Let the industrial beat give way to trip-hop in the vein of Massive Attack and T
 
 **Autumn 1990.** Both boys are sixteen. Twelve years later they’re twenty-eight. Keep Volkov out of the playable prologue. The player learns what happened when Sergio does.
 
-**Saturday afternoon.** You and your best friend need to get a $50 secondhand stereo home before fourteen-year-old Dee leaves his aunt’s house at four. Your father said you could borrow the hand truck. Your mother reminds you that he lent it to somebody three weeks ago.
+**Saturday afternoon.** You and your best friend need to get a $50 secondhand stereo home before fourteen-year-old Darius leaves his aunt’s house at four. Your father said you could borrow the hand truck. Your mother reminds you that he lent it to somebody three weeks ago.
 
 Go find it. The guy who borrowed it has a refrigerator sitting on it and nobody to help him get it upstairs. Your friend looks at you. He knows exactly what you’re about to volunteer him for.
 

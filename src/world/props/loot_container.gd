@@ -6,10 +6,10 @@ extends StoryProp
 ## through [method GameStateNode.award_loot], so an emptied box stays empty
 ## across area transitions, saves and reloads.
 ##
-## With Dee in the party, the first interaction previews the contents and a
+## With Darius in the party, the first interaction previews the contents and a
 ## second one commits. A truck owned by the DiStefanos, with Alex present,
 ## gives nothing: Alex makes Sergio put it back (Achievement: Embezzlement).
-## Dee's moving truck and the tenants' belongings are marked [member
+## Darius's moving truck and the tenants' belongings are marked [member
 ## excluded] and never enter the loot pool. An open truck can bring its
 ## driver back for a fight. Place it as loot_container.tscn.
 
@@ -25,7 +25,7 @@ signal looted(lines: PackedStringArray)
 @export var is_truck: bool = false
 ## Whose truck: &"distefano" checks ownership with Alex present.
 @export var owner_family: StringName = &""
-## Out of the loot pool (Dee's moving truck, the tenants' belongings).
+## Out of the loot pool (Darius's moving truck, the tenants' belongings).
 @export var excluded: bool = false
 ## A truck driver who may come back for a confrontation once it's looted.
 @export var confrontation: EncounterData
@@ -36,7 +36,7 @@ const EMBEZZLEMENT_FLAG: StringName = &"achievement_embezzlement"
 ## Verbatim from docs/QUEENS_DEEP_CUTS.md.
 const OWNERSHIP_LINES: String = "ALEX: That’s ours.\nSERGIO: Oh.\nALEX: Put it back.\n"
 const TRUCK_BANTER_FLAG: StringName = &"seen_fell_off_a_truck"
-const TRUCK_BANTER: String = "ALEX: Did you just steal that?\nDEE: Fell off a truck.\nALEX: I watched you climb into the truck.\nDEE: And?\n"
+const TRUCK_BANTER: String = "ALEX: Did you just steal that?\nDARIUS: Fell off a truck.\nALEX: I watched you climb into the truck.\nDARIUS: And?\n"
 
 ## Who's along, for tests and scripted scenes. Empty: the party, plus Alex
 ## when he's following on the street.
@@ -90,16 +90,16 @@ func interact() -> PackedStringArray:
 		last_notes.append("Achievement unlocked · Embezzlement")
 		_play(OWNERSHIP_LINES)
 		return PackedStringArray()
-	if is_present(&"dee") and not _previewed:
+	if is_present(&"darius") and not _previewed:
 		_previewed = true
-		last_notes.append("Preview with Dee · " + ", ".join(describe_contents()) + ". Check again to take it.")
+		last_notes.append("Preview with Darius · " + ", ".join(describe_contents()) + ". Check again to take it.")
 		_say(last_notes)
 		return PackedStringArray()
 	var found: PackedStringArray = GameState.award_loot(loot_id, contents, counts)
 	last_notes = found
 	_refresh_label()
 	looted.emit(found)
-	if is_truck and is_present(&"dee") and is_present(&"alex") and not GameState.is_flag_set(TRUCK_BANTER_FLAG):
+	if is_truck and is_present(&"darius") and is_present(&"alex") and not GameState.is_flag_set(TRUCK_BANTER_FLAG):
 		GameState.set_flag(TRUCK_BANTER_FLAG)
 		_play(TRUCK_BANTER)
 	else:

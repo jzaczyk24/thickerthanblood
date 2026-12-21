@@ -45,7 +45,7 @@ func _initialize() -> void:
 	var sneakers: EquipmentData = (load("res://data/equipment/clothing/basketball_sneakers.tres") as EquipmentData).duplicate() as EquipmentData
 	sneakers.id = &"wholesale_sneakers"
 	sneakers.display_name = "PLACEHOLDER wholesale sneakers"
-	sneakers.description = "PLACEHOLDER: only through Dee's wholesale connections."
+	sneakers.description = "PLACEHOLDER: only through Darius's wholesale connections."
 	if not sneakers.tags.has(&"premium_sneakers"):
 		var tags: Array[StringName] = sneakers.tags.duplicate()
 		tags.append(&"premium_sneakers")
@@ -53,9 +53,9 @@ func _initialize() -> void:
 	_save(sneakers, WHOLESALE + "wholesale_sneakers.tres")
 	var first_aid: AbilityData = load("res://data/abilities/tina/first_aid.tres")
 	var favor: AbilityData = load("res://data/abilities/alex/family_business.tres")
-	var theft: AbilityData = load("res://data/abilities/dee/five_finger_discount.tres")
-	var counters: AbilityData = load("res://data/abilities/dee/you_missed.tres")
-	var chain: ItemData = load("res://data/equipment/heirlooms/dees_first_chain.tres")
+	var theft: AbilityData = load("res://data/abilities/darius/five_finger_discount.tres")
+	var counters: AbilityData = load("res://data/abilities/darius/you_missed.tres")
+	var chain: ItemData = load("res://data/equipment/heirlooms/darius_first_chain.tres")
 	var badge: ItemData = load("res://data/equipment/heirlooms/tinas_first_responder_badge.tres")
 	# Sergio and the person he spends time with: their character-specific
 	# rewards ("What the player learns over dinner") plus what they teach him.
@@ -68,14 +68,14 @@ func _initialize() -> void:
 		_r("sa_contact_sanitation", 4, &"contact", "Network: Whitestone sanitation crew answers", &"alex", {"contact_id": &"bulk_pickup"}),
 		_r("sa_everybody", 4, &"kit", "Everybody Eats +25% (relationship progress)", &"alex", {"field": &"relationship_percent", "amount": 25}),
 	])
-	_bond("sergio_dee", "Sergio & Dee", &"player", &"dee", [
-		_r("sd_wholesale", 1, &"wholesale_discount", "Wholesale connections: 10% off at shops", &"dee", {"amount": 10}),
+	_bond("sergio_darius", "Sergio & Darius", &"player", &"darius", [
+		_r("sd_wholesale", 1, &"wholesale_discount", "Wholesale connections: 10% off at shops", &"darius", {"amount": 10}),
 		_r("sd_duo", 2, &"duo", "Pair attack: Loose Wire", &"", {"ability": duo["loose_wire"]}),
 		_r("sd_teach_theft", 2, &"teach", "Sergio learns theft (Five Finger Discount)", &"player", {"ability": theft}),
-		_r("sd_stock", 3, &"wholesale_item", "Equipment access: wholesale sneakers in stock", &"dee", {"item": sneakers}),
+		_r("sd_stock", 3, &"wholesale_item", "Equipment access: wholesale sneakers in stock", &"darius", {"item": sneakers}),
 		_r("sd_teach_counters", 3, &"teach", "Sergio learns counters (You Missed)", &"player", {"ability": counters}),
-		_r("sd_heat", 4, &"kit", "Protect the Heat: Dee starts at Heat 1", &"dee", {"field": &"start_heat", "amount": 1}),
-		_r("sd_chain", 4, &"item", "Dee’s First Chain", &"dee", {"item": chain}),
+		_r("sd_heat", 4, &"kit", "Protect the Heat: Darius starts at Heat 1", &"darius", {"field": &"start_heat", "amount": 1}),
+		_r("sd_chain", 4, &"item", "Darius’s First Chain", &"darius", {"item": chain}),
 	])
 	_bond("sergio_tina", "Sergio & Tina", &"player", &"tina", [
 		_r("st_stabilize", 1, &"kit", "Medical training: Stabilize heals +10%", &"tina", {"field": &"stabilize_heal_percent", "amount": 10}),
@@ -87,8 +87,8 @@ func _initialize() -> void:
 		_r("st_items", 4, &"kit", "Professional Courtesy: healing items +15%", &"tina", {"field": &"item_bonus_percent", "amount": 15}),
 		_r("st_badge", 4, &"item", "Tina’s First Responder Badge", &"tina", {"item": badge}),
 	])
-	_bond("alex_dee", "Alex & Dee", &"alex", &"dee", [
-		_r("ad_receipts", 1, &"wholesale_discount", "Receipts: another 5% off at shops", &"dee", {"amount": 5}),
+	_bond("alex_darius", "Alex & Darius", &"alex", &"darius", [
+		_r("ad_receipts", 1, &"wholesale_discount", "Receipts: another 5% off at shops", &"darius", {"amount": 5}),
 		_r("ad_duo", 2, &"duo", "Pair attack: Supply and Demand", &"", {"ability": duo["supply_and_demand"]}),
 		_r("ad_contact_electronics", 3, &"contact", "Network: Flushing electronics dealer answers", &"alex", {"contact_id": &"technical_difficulties"}),
 		_r("ad_everybody", 4, &"kit", "Everybody Eats +15%", &"alex", {"field": &"relationship_percent", "amount": 15}),
@@ -99,10 +99,10 @@ func _initialize() -> void:
 		_r("at_contact_attorney", 3, &"contact", "Network: Personal injury attorney answers", &"alex", {"contact_id": &"pending_litigation"}),
 		_r("at_everybody", 4, &"kit", "Everybody Eats +10%", &"alex", {"field": &"relationship_percent", "amount": 10}),
 	])
-	_bond("dee_tina", "Dee & Tina", &"dee", &"tina", [
+	_bond("darius_tina", "Darius & Tina", &"darius", &"tina", [
 		_r("dt_stabilize", 1, &"kit", "Stabilize heals +5%", &"tina", {"field": &"stabilize_heal_percent", "amount": 5}),
 		_r("dt_duo", 2, &"duo", "Pair attack: Frequent Flyer", &"", {"ability": duo["frequent_flyer"]}),
-		_r("dt_opening", 3, &"kit", "Safer openings: First Come, First Served +15", &"dee", {"field": &"opening_advance", "amount": 15}),
+		_r("dt_opening", 3, &"kit", "Safer openings: First Come, First Served +15", &"darius", {"field": &"opening_advance", "amount": 15}),
 		_r("dt_threshold", 4, &"kit", "Stabilize triggers below 30%", &"tina", {"field": &"stabilize_threshold", "amount": 5}),
 	])
 	# Sergio's neighborhood trees, in Made in Queens order. Styles: 0 Brawler,
@@ -120,12 +120,12 @@ func _initialize() -> void:
 	_tree("lic", "LIC", "PLACEHOLDER LIC teacher", [
 		_r("tr_lic", 0, &"style_rank", "Enforcer style rank +1 more", &"player", {"index": 2, "amount": 1})])
 	# Reusable events. Quests fire these by id.
-	for bond_id: String in ["sergio_alex", "sergio_dee", "sergio_tina", "alex_dee", "alex_tina", "dee_tina"]:
+	for bond_id: String in ["sergio_alex", "sergio_darius", "sergio_tina", "alex_darius", "alex_tina", "darius_tina"]:
 		_event("meal_" + bond_id, "PLACEHOLDER shared meal (%s)" % bond_id, true, {StringName(bond_id): 10}, {})
 		_event("favor_" + bond_id, "PLACEHOLDER favor (%s)" % bond_id, false, {StringName(bond_id): 20}, {})
 		_event("side_story_" + bond_id, "PLACEHOLDER side story (%s)" % bond_id, false, {StringName(bond_id): 40}, {})
-	_event("crew_dinner", "PLACEHOLDER whole crew dinner", true, {&"sergio_alex": 5, &"sergio_dee": 5,
-			&"sergio_tina": 5, &"alex_dee": 5, &"alex_tina": 5, &"dee_tina": 5}, {})
+	_event("crew_dinner", "PLACEHOLDER whole crew dinner", true, {&"sergio_alex": 5, &"sergio_darius": 5,
+			&"sergio_tina": 5, &"alex_darius": 5, &"alex_tina": 5, &"darius_tina": 5}, {})
 	for tree_id: String in ["whitestone", "flushing", "jamaica", "jackson_heights", "astoria", "lic"]:
 		_event("lesson_" + tree_id, "PLACEHOLDER lesson (%s)" % tree_id, true, {}, {StringName(tree_id): 1})
 	print("progression data written")

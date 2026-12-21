@@ -1,7 +1,7 @@
 class_name QuestEvents
 extends RefCounted
 ## [code]~ do[/code] events for the personal weapon stories (ADR 0020):
-## the Walking Stick's tenant moves and Dee's stock for Paid in Full.
+## the Walking Stick's tenant moves and Darius's stock for Paid in Full.
 ## [WorldEvents] forwards the events named here.
 
 const WALKING_STICK: StringName = &"the_walking_stick"
@@ -9,14 +9,14 @@ const WALKING_STICK: StringName = &"the_walking_stick"
 const TENANT_MOVES: int = 3
 const TENANT_MOVE: String = "walking_stick_move_"
 const PAID_IN_FULL: StringName = &"paid_in_full"
-const DEES_STOCK: String = "res://data/items/quest/dees_stock.tres"
+const DARIUS_STOCK: String = "res://data/items/quest/darius_stock.tres"
 ## Set when the stock reaches the storefront; the next visit is "the next
 ## morning" ([JamaicaStorefront]).
 const OVERNIGHT: StringName = &"paid_in_full_overnight"
 
 
 static func handles(name: String) -> bool:
-	return name.begins_with(TENANT_MOVE) or name in ["check_dees_stock", "hand_over_dees_stock"]
+	return name.begins_with(TENANT_MOVE) or name in ["check_darius_stock", "hand_over_darius_stock"]
 
 
 static func tenant_move_flag(n: int) -> StringName:
@@ -42,14 +42,14 @@ static func handle(name: String) -> PackedStringArray:
 		if tenant_moves_done() >= TENANT_MOVES:
 			Quests.advance(WALKING_STICK, 3)
 		return notes
-	var stock: ItemData = load(DEES_STOCK)
+	var stock: ItemData = load(DARIUS_STOCK)
 	match name:
-		"check_dees_stock":
-			GameState.set_flag(&"has_dees_stock", GameState.inventory.has(stock))
-		"hand_over_dees_stock":
+		"check_darius_stock":
+			GameState.set_flag(&"has_darius_stock", GameState.inventory.has(stock))
+		"hand_over_darius_stock":
 			if Quests.stage(PAID_IN_FULL) == 2 and GameState.inventory.remove(stock):
 				notes.append("Handed over %s." % stock.display_name)
 				Quests.advance(PAID_IN_FULL, 3)
 				GameState.set_flag(OVERNIGHT)
-			GameState.set_flag(&"has_dees_stock", false)
+			GameState.set_flag(&"has_darius_stock", false)
 	return notes

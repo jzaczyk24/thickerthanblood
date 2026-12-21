@@ -1,48 +1,48 @@
 {
-  "dee_1990_neutral": {
-    "sheet": "dee",
+  "darius_1990_neutral": {
+    "sheet": "darius",
     "frame": 0,
     "columns": 4,
     "facing": "right"
   },
-  "dee_1990_smirk": {
-    "sheet": "dee",
+  "darius_1990_smirk": {
+    "sheet": "darius",
     "frame": 1,
     "columns": 4,
     "facing": "right"
   },
-  "dee_1990_question": {
-    "sheet": "dee",
+  "darius_1990_question": {
+    "sheet": "darius",
     "frame": 2,
     "columns": 4,
     "facing": "right"
   },
-  "dee_1990_worried": {
-    "sheet": "dee",
+  "darius_1990_worried": {
+    "sheet": "darius",
     "frame": 3,
     "columns": 4,
     "facing": "right"
   },
-  "dee_2002_neutral": {
-    "sheet": "dee",
+  "darius_2002_neutral": {
+    "sheet": "darius",
     "frame": 4,
     "columns": 4,
     "facing": "right"
   },
-  "dee_2002_grin": {
-    "sheet": "dee",
+  "darius_2002_grin": {
+    "sheet": "darius",
     "frame": 5,
     "columns": 4,
     "facing": "right"
   },
-  "dee_2002_disbelief": {
-    "sheet": "dee",
+  "darius_2002_disbelief": {
+    "sheet": "darius",
     "frame": 6,
     "columns": 4,
     "facing": "right"
   },
-  "dee_2002_angry": {
-    "sheet": "dee",
+  "darius_2002_angry": {
+    "sheet": "darius",
     "frame": 7,
     "columns": 4,
     "facing": "right"

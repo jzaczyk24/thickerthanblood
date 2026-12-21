@@ -5,13 +5,13 @@ Status: Accepted (2026-12-19)
 ## Context
 
 James asked for all four kits from `docs/COMBAT_DESIGN.md`: Sergio's styles and Made in
-Queens, Alex's Influence and phonebook, Dee's Heat, Tina's Triage and standing orders,
+Queens, Alex's Influence and phonebook, Darius's Heat, Tina's Triage and standing orders,
 and their ultimates. The design says to keep every number in data. ADR 0011 already put
 the shared rules in `Battle` with moves as `AbilityData`.
 
 ## Decision
 
-- A **kit** is a `KitData` resource (`SergioKitData`, `AlexKitData`, `DeeKitData`,
+- A **kit** is a `KitData` resource (`SergioKitData`, `AlexKitData`, `DariusKitData`,
   `TinaKitData`, with `StyleData` and `ContactData`) attached to a `CharacterData`. It holds
   the tuning and the documented lines. `tools/build_kits_data.gd` writes them.
 - When a fight starts, `Battle` asks each kit for a `CombatKit`, the object that tracks

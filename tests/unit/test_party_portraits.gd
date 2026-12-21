@@ -1,11 +1,11 @@
 extends TestCase
-## Dee and Tina's dialogue portraits (tools/bake_party_portraits.gd), with the
+## Darius and Tina's dialogue portraits (tools/bake_party_portraits.gd), with the
 ## expression names James gave on 2026-12-18.
 
 const DIR: String = "res://assets/portraits/party/"
 const IDS: Array[String] = [
-	"dee_1990_neutral", "dee_1990_smirk", "dee_1990_question", "dee_1990_worried",
-	"dee_2002_neutral", "dee_2002_grin", "dee_2002_disbelief", "dee_2002_angry",
+	"darius_1990_neutral", "darius_1990_smirk", "darius_1990_question", "darius_1990_worried",
+	"darius_2002_neutral", "darius_2002_grin", "darius_2002_disbelief", "darius_2002_angry",
 	"tina_civilian_neutral", "tina_civilian_smirk", "tina_civilian_laugh", "tina_civilian_sad",
 	"tina_ems_focused", "tina_ems_command", "tina_ems_reassuring", "tina_ems_exhausted",
 ]
@@ -36,11 +36,11 @@ func test_index_lists_every_expression() -> void:
 	assert_eq((index as Dictionary).size(), IDS.size())
 
 
-func test_prologue_dee_uses_the_128_set() -> void:
+func test_prologue_darius_uses_the_128_set() -> void:
 	var box: DialogueBox = (load("res://src/ui/dialogue_box.tscn") as PackedScene).instantiate()
-	box.portraits = {"dee": DIR + "128/dee_1990_"}
+	box.portraits = {"darius": DIR + "128/darius_1990_"}
 	tree.root.add_child(box)
-	var texture: Texture2D = box.find_portrait("Dee", "question")
+	var texture: Texture2D = box.find_portrait("Darius", "question")
 	assert_true(texture != null)
-	assert_eq(texture.resource_path, DIR + "128/dee_1990_question.png")
+	assert_eq(texture.resource_path, DIR + "128/darius_1990_question.png")
 	box.free()

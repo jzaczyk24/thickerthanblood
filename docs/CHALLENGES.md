@@ -20,8 +20,8 @@ neighborhood the docs don't give).
 | Underground wrestling card | Promoter (ladder and rematches), the champion |
 | Flushing club | Bouncer (lessons, mastery bout) |
 | Jackson Heights restaurant | Owner (lessons, mastery bout) |
-| Jamaica storefront | Dee (Paid in Full), the next tenant, PLACEHOLDER Jamaica teacher |
-| LIC warehouse | Older tenant and three moving tenants (The Walking Stick), Dee's stock, PLACEHOLDER LIC teacher |
+| Jamaica storefront | Darius (Paid in Full), the next tenant, PLACEHOLDER Jamaica teacher |
+| LIC warehouse | Older tenant and three moving tenants (The Walking Stick), Darius's stock, PLACEHOLDER LIC teacher |
 | EMS station | Tina's partner (Night Shift) |
 
 ## Challenges
@@ -64,10 +64,10 @@ Tracked side stories (ADR 0019), shown under "Side stories".
 
 - **The Walking Stick (Alex).** Help the older tenant with the relocation plan (he lends Alex the
   cane), finish three tenant moves, go back for the keys. The exchange is verbatim.
-- **Paid in Full (Dee).** Secure the storefront, pick up Dee's stock at the LIC warehouse, bring
-  it back. The next visit is the next morning: Dee's truck is out front and four boxes go on it
-  (pick a box up, use the truck). The next tenant offers to pay; Sergio and Dee's lines are
-  verbatim. Sets `dee_storefront_open`.
+- **Paid in Full (Darius).** Secure the storefront, pick up Darius's stock at the LIC warehouse, bring
+  it back. The next visit is the next morning: Darius's truck is out front and four boxes go on it
+  (pick a box up, use the truck). The next tenant offers to pay; Sergio and Darius's lines are
+  verbatim. Sets `darius_storefront_open`.
 - **Night Shift (Tina).** Tina's partner at the EMS station hands her the light when her personal
   story ends. Sets `completed_tina_personal_story`.
 - **His Father's Hands (Sergio).** Master all six disciplines (each mastery bout), finish Sergio's
@@ -95,4 +95,4 @@ Tracked side stories (ADR 0019), shown under "Side stories".
 
 48x64 overworld sprites for everyone above; the boxing gym, club, restaurant, storefront,
 warehouse, wrestling venue and EMS station interiors; battle sprites and portraits for the boxer,
-sparring partner, wrestlers, champion and mastery opponents; Dee's truck and the boxes.
+sparring partner, wrestlers, champion and mastery opponents; Darius's truck and the boxes.

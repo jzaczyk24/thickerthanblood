@@ -383,8 +383,8 @@ func _personal() -> void:
 	_weapon(d, "paid_in_full", "Paid in Full", F.FIST, 0, 4, [
 		_passive(&"ultimate_note", "Paid in Full", "Before the beat drops, he tightens the tape with his teeth.", 0,
 				{"limit": 1, "affects": "Everything Must Go"})],
-			_with(mine, {"allowed": [&"dee"], "unarmed": true, "tracks": true, "skills": ["put_it_on_my_tab"],
-				"text": "Gray work gloves. Black rubber palms. A strip of masking tape across each wrist says DEE in somebody else’s handwriting."}))
+			_with(mine, {"allowed": [&"darius"], "unarmed": true, "tracks": true, "skills": ["put_it_on_my_tab"],
+				"text": "Gray work gloves. Black rubber palms. A strip of masking tape across each wrist says DARIUS in somebody else’s handwriting."}))
 	_weapon(d, "night_shift", "Night Shift", F.DEFENSIVE, 0, 3, [
 		_passive(&"guard_cover", "Night Shift",
 				"Guard can cover one chosen ally against the next interceptable hit before Tina’s next normal turn.", 1,
@@ -404,14 +404,14 @@ func _personal() -> void:
 # ---- who favors what --------------------------------------------------------
 
 ## "Sergio can learn every family. Alex favors one-handed blunt weapons and
-## handguns. Dee favors unarmed, fist weapons and blades. Tina uses
+## handguns. Darius favors unarmed, fist weapons and blades. Tina uses
 ## defensive gear, batons and suitable improvised items. She refuses lethal
 ## blades and firearms."
 func _favored() -> void:
 	var table: Dictionary[String, Array] = {
 		"player": [[], []],
 		"alex": [[F.ONE_HANDED_BLUNT, F.HANDGUN], []],
-		"dee": [[F.UNARMED, F.FIST, F.BLADE], []],
+		"darius": [[F.UNARMED, F.FIST, F.BLADE], []],
 		"tina": [[F.DEFENSIVE, F.ONE_HANDED_BLUNT, F.IMPROVISED, F.TASER], [F.BLADE, F.HANDGUN]],
 	}
 	for id_: String in table:

@@ -5,7 +5,7 @@ extends TestCase
 
 const SERGIO: String = "res://data/characters/player.tres"
 const ALEX: String = "res://data/characters/alex.tres"
-const DEE: String = "res://data/characters/dee.tres"
+const DARIUS: String = "res://data/characters/darius.tres"
 const TINA: String = "res://data/characters/tina.tres"
 const ROUNDS: String = "res://data/items/handgun_rounds.tres"
 const CARTRIDGES: String = "res://data/items/taser_cartridge.tres"

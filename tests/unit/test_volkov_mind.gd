@@ -18,7 +18,7 @@ const MIND_CLASSES: Array[String] = ["VolkovMind", "VolkovMemory", "VolkovBelief
 ## Names the mind's code must never use (only the gateway touches the engine).
 const FORBIDDEN: Array[String] = ["Battle", "BattleAction", "Combatant", "CharacterState", "CharacterData",
 		"GameState", "Party", "Inventory", "EquipmentData", "ItemData", "StatusEffect", "StatusData", "AbilityData",
-		"CombatKit", "DeeKit", "TinaKit", "Firearms", "TurnTimeline", "MusicManager", "ResourceLoader", "Engine",
+		"CombatKit", "DariusKit", "TinaKit", "Firearms", "TurnTimeline", "MusicManager", "ResourceLoader", "Engine",
 		"get_tree", "get_node", "load(", "VolkovPerception", "VolkovKit"]
 
 var _seq: int = 10000
@@ -283,11 +283,11 @@ func test_concealed_handgun_and_unseen_statuses_stay_out_of_the_scene() -> void:
 	var setup: GantrySetup = _setup(&"phase_ii")
 	var fight: Battle = setup.make_battle(1000)
 	fight.start()
-	var dee: Combatant = _member(fight, &"dee")
+	var darius: Combatant = _member(fight, &"darius")
 	var sergio: Combatant = _member(fight, &"player")
 	sergio.state.equip(load("res://data/equipment/holster/the_gentlemans_45.tres"), EquipmentData.Slot.HOLSTER)
-	(dee.kit as DeeKit).heat = 3
-	dee.add_status((dee.kit as DeeKit).kit().juke_status, dee)  # Juke readied
+	(darius.kit as DariusKit).heat = 3
+	darius.add_status((darius.kit as DariusKit).kit().juke_status, darius)  # Juke readied
 	var view: VolkovScene = _kit(fight).perception.scene()
 	var text: String = _scene_text(view)
 	assert_true(not text.contains("Gentleman"), "a holstered gun is concealed")
@@ -351,24 +351,24 @@ func test_identical_observations_different_hidden_state_same_decisions() -> void
 		pb.state.stamina = pb.state.get_max_stamina() * 60 / 100
 		for skill: AbilityData in pb.get_skills():
 			pb.cooldowns[skill.id] = 3
-	(_member(a, &"dee").kit as DeeKit).heat = 0
-	var dee_b: DeeKit = _member(b, &"dee").kit as DeeKit
-	dee_b.heat = 3
-	_member(b, &"dee").add_status(dee_b.kit().juke_status, _member(b, &"dee"))  # Juke readied: unseen
+	(_member(a, &"darius").kit as DariusKit).heat = 0
+	var darius_b: DariusKit = _member(b, &"darius").kit as DariusKit
+	darius_b.heat = 3
+	_member(b, &"darius").add_status(darius_b.kit().juke_status, _member(b, &"darius"))  # Juke readied: unseen
 	(_member(b, &"tina").kit as TinaKit).charges = 0
 	(_member(a, &"tina").kit as TinaKit).charges = 9
 	var ka: VolkovKit = _kit(a)
 	var kb: VolkovKit = _kit(b)
 	assert_eq(_scene_text(kb.perception.scene()), _scene_text(ka.perception.scene()), "he sees the same room")
-	var dee: int = _member(a, &"dee").slot
+	var darius: int = _member(a, &"darius").slot
 	var alex: int = _member(a, &"alex").slot
 	var tina: int = _member(a, &"tina").slot
 	var history: Array = [
 		[_obs(O.ACTED, alex, -2, O.STRIKE, {"form": 1}), _obs(O.CONNECTED, alex, -2, O.STRIKE, {"magnitude": 2})],
-		[_obs(O.EVADED, dee, -2, O.TECHNIQUE)],
+		[_obs(O.EVADED, darius, -2, O.TECHNIQUE)],
 		[_obs(O.ACTED, tina, alex, O.TREATMENT, {"form": 2}), _obs(O.RECOVERED, tina, alex, &"", {"magnitude": 1})],
-		[_obs(O.ACTED, dee, -2, O.STRIKE), _obs(O.CONNECTED, dee, -2, O.STRIKE, {"magnitude": 1})],
-		[_obs(O.COVERED, tina, dee, O.TECHNIQUE)],
+		[_obs(O.ACTED, darius, -2, O.STRIKE), _obs(O.CONNECTED, darius, -2, O.STRIKE, {"magnitude": 1})],
+		[_obs(O.COVERED, tina, darius, O.TECHNIQUE)],
 	]
 	for step: Array in history:
 		_feed(ka.mind, step)
@@ -411,15 +411,15 @@ func test_one_evasion_is_observed_never_understood() -> void:
 func test_repeated_evasions_become_understood_and_change_his_choices() -> void:
 	var fight: Battle = _battle(&"phase_ii")
 	var kit: VolkovKit = _kit(fight)
-	var dee: Combatant = _member(fight, &"dee")
+	var darius: Combatant = _member(fight, &"darius")
 	var view: VolkovScene = kit.perception.scene()
-	var before: float = kit.mind.decision._strike_option(VolkovDecision.EXPLOIT, view.sighting(dee.slot),
+	var before: float = kit.mind.decision._strike_option(VolkovDecision.EXPLOIT, view.sighting(darius.slot),
 			kit.mind.beliefs, 40.0, [])["utility"]
 	for i: int in 4:
-		_feed(kit.mind, [_obs(O.EVADED, dee.slot, -2, O.TECHNIQUE)])
-	var belief: VolkovBelief = kit.mind.beliefs.peek(dee.slot, B.EVASIVE)
+		_feed(kit.mind, [_obs(O.EVADED, darius.slot, -2, O.TECHNIQUE)])
+	var belief: VolkovBelief = kit.mind.beliefs.peek(darius.slot, B.EVASIVE)
 	assert_eq(belief.state(), "understood")
-	var after: float = kit.mind.decision._strike_option(VolkovDecision.EXPLOIT, view.sighting(dee.slot),
+	var after: float = kit.mind.decision._strike_option(VolkovDecision.EXPLOIT, view.sighting(darius.slot),
 			kit.mind.beliefs, 40.0, [])["utility"]
 	assert_true(after < before, "a single strike at Darius is worth less once he believes Darius slips them")
 
@@ -427,10 +427,10 @@ func test_repeated_evasions_become_understood_and_change_his_choices() -> void:
 func test_an_observed_but_unsure_evasion_invites_a_test() -> void:
 	var fight: Battle = _battle(&"phase_ii")
 	var kit: VolkovKit = _kit(fight)
-	var dee: Combatant = _member(fight, &"dee")
-	_feed(kit.mind, [_obs(O.EVADED, dee.slot, -2, O.TECHNIQUE)])
+	var darius: Combatant = _member(fight, &"darius")
+	_feed(kit.mind, [_obs(O.EVADED, darius.slot, -2, O.TECHNIQUE)])
 	var option: Dictionary = kit.mind.decision._strike_option(VolkovDecision.EXPLOIT,
-			kit.perception.scene().sighting(dee.slot), kit.mind.beliefs, 40.0, [])
+			kit.perception.scene().sighting(darius.slot), kit.mind.beliefs, 40.0, [])
 	assert_true(" ".join(option["why"]).contains("test whether that was luck"), "he probes a hypothesis")
 
 
@@ -521,26 +521,26 @@ func test_calling_with_a_worn_device_is_seen_as_gear_used() -> void:
 func test_juke_still_evades_however_sure_he_is() -> void:
 	var fight: Battle = _battle(&"phase_ii")
 	var kit: VolkovKit = _kit(fight)
-	var dee: Combatant = _member(fight, &"dee")
-	var dk: DeeKit = dee.kit as DeeKit
+	var darius: Combatant = _member(fight, &"darius")
+	var dk: DariusKit = darius.kit as DariusKit
 	for i: int in 6:
-		_feed(kit.mind, [_obs(O.EVADED, dee.slot, -2, O.TECHNIQUE)])
-	assert_eq(kit.mind.beliefs.peek(dee.slot, B.EVASIVE).state(), "understood")
-	assert_true(_until_turn(fight, dee))
+		_feed(kit.mind, [_obs(O.EVADED, darius.slot, -2, O.TECHNIQUE)])
+	assert_eq(kit.mind.beliefs.peek(darius.slot, B.EVASIVE).state(), "understood")
+	assert_true(_until_turn(fight, darius))
 	dk.heat = 2
 	assert_true(fight.use_signature(1) != null, "Juke readied")
 	assert_eq(dk.heat, 1, "it spends one Heat")
 	assert_true(_until_boss(fight, GantryBot.new()))
 	var seen_before: int = kit.mind.memory.total
-	var health: int = dee.state.health
-	var action: BattleAction = _volkov_uses(fight, VolkovDecision.EXPLOIT, dee)
-	assert_eq(action.target, dee)
+	var health: int = darius.state.health
+	var action: BattleAction = _volkov_uses(fight, VolkovDecision.EXPLOIT, darius)
+	assert_eq(action.target, darius)
 	assert_true(action.hits[0].missed and action.hits[0].auto_dodged, "guaranteed evasion is guaranteed")
-	assert_eq(dee.state.health, health)
-	assert_true(not dee.has_status(&"juked"), "used up")
+	assert_eq(darius.state.health, health)
+	assert_true(not darius.has_status(&"juked"), "used up")
 	var fresh: Array[VolkovObservation] = kit.mind.memory.recent.slice(kit.mind.memory.recent.size()
 			- (kit.mind.memory.total - seen_before))
-	assert_true(fresh.any(func(o: VolkovObservation) -> bool: return o.kind == O.EVADED and o.who == dee.slot),
+	assert_true(fresh.any(func(o: VolkovObservation) -> bool: return o.kind == O.EVADED and o.who == darius.slot),
 			"what he sees: Darius got out of the way")
 	for o: VolkovObservation in fresh:
 		assert_true(not o.describe().to_lower().contains("heat") and not o.describe().to_lower().contains("juke"),
@@ -549,9 +549,9 @@ func test_juke_still_evades_however_sure_he_is() -> void:
 
 func test_juke_costs_a_turn_and_one_heat() -> void:
 	var fight: Battle = _battle(&"phase_ii")
-	var dee: Combatant = _member(fight, &"dee")
-	var dk: DeeKit = dee.kit as DeeKit
-	assert_true(_until_turn(fight, dee))
+	var darius: Combatant = _member(fight, &"darius")
+	var dk: DariusKit = darius.kit as DariusKit
+	assert_true(_until_turn(fight, darius))
 	dk.heat = 0
 	assert_true(not fight.get_signature_options()[1].enabled, "no Heat, no Juke")
 	dk.heat = 3
@@ -561,16 +561,16 @@ func test_juke_costs_a_turn_and_one_heat() -> void:
 	var action: BattleAction = fight.use_signature(1)
 	assert_eq(action.kind, BattleAction.Kind.SPECIAL)
 	assert_eq(dk.heat, 2, "one Heat")
-	assert_true(fight.get_current_actor() != dee and fight.turn_count > turns, "his turn is over")
-	assert_true(dee.has_status(&"juked"))
+	assert_true(fight.get_current_actor() != darius and fight.turn_count > turns, "his turn is over")
+	assert_true(darius.has_status(&"juked"))
 
 
 func test_juke_is_learned_only_by_watching_it() -> void:
 	var fight: Battle = _battle(&"phase_ii")
 	var kit: VolkovKit = _kit(fight)
-	var dee: Combatant = _member(fight, &"dee")
-	assert_true(_until_turn(fight, dee))
-	(dee.kit as DeeKit).heat = 2
+	var darius: Combatant = _member(fight, &"darius")
+	assert_true(_until_turn(fight, darius))
+	(darius.kit as DariusKit).heat = 2
 	var seen_before: int = kit.mind.memory.total
 	fight.use_signature(1)
 	var fresh: Array[VolkovObservation] = kit.mind.memory.recent.slice(kit.mind.memory.recent.size()
@@ -578,17 +578,17 @@ func test_juke_is_learned_only_by_watching_it() -> void:
 	assert_eq(fresh.size(), 1, "he sees Darius spend a turn")
 	assert_eq(fresh[0].kind, O.ACTED)
 	assert_eq(fresh[0].about, &"", "with nothing to show for it")
-	assert_eq(kit.mind.beliefs.peek(dee.slot, B.EVASIVE), null, "and learns nothing about evasion from it")
+	assert_eq(kit.mind.beliefs.peek(darius.slot, B.EVASIVE), null, "and learns nothing about evasion from it")
 
 
 func test_tina_still_steps_in_however_much_he_expects_it() -> void:
 	var fight: Battle = _battle(&"phase_iii")
 	var kit: VolkovKit = _kit(fight)
 	var tina: Combatant = _member(fight, &"tina")
-	var dee: Combatant = _member(fight, &"dee")
+	var darius: Combatant = _member(fight, &"darius")
 	var tk: TinaKit = tina.kit as TinaKit
 	for i: int in 5:
-		_feed(kit.mind, [_obs(O.INTERVENED, tina.slot, dee.slot)])
+		_feed(kit.mind, [_obs(O.INTERVENED, tina.slot, darius.slot)])
 	assert_true(kit.mind.decision.keeper(kit.mind.beliefs, tina.slot) > 0.5, "he's sure she steps in")
 	assert_true(_until_boss(fight, GantryBot.new()))
 	tk.charges = 9
@@ -597,15 +597,15 @@ func test_tina_still_steps_in_however_much_he_expects_it() -> void:
 	var seen_before: int = kit.mind.memory.total
 	var action: BattleAction = null
 	for attempt: int in 20:
-		dee.state.health = 1
-		action = _volkov_uses(fight, VolkovDecision.BREAKTHROUGH, dee)
+		darius.state.health = 1
+		action = _volkov_uses(fight, VolkovDecision.BREAKTHROUGH, darius)
 		if action != null and not action.hits[0].missed:
 			break
 		assert_true(_until_boss(fight, GantryBot.new()))
 	var hit: BattleAction.Hit = action.hits[0]
 	assert_true(not hit.missed, "it landed")
 	assert_eq(hit.saved_by, tina, "Emergency Response works exactly as written")
-	assert_true(not dee.is_out())
+	assert_true(not darius.is_out())
 	var fresh: Array[VolkovObservation] = kit.mind.memory.recent.slice(kit.mind.memory.recent.size()
 			- (kit.mind.memory.total - seen_before))
 	assert_true(fresh.any(func(o: VolkovObservation) -> bool: return o.kind == O.INTERVENED and o.who == tina.slot),
@@ -639,14 +639,14 @@ func test_crack_shot_never_misses_hits_lightly_and_disables_the_piece_for_the_fi
 
 
 func test_juke_still_takes_crack_shot() -> void:
-	var fight: Battle = _wearing(&"phase_ii", {&"dee": "res://data/equipment/accessories/two_way_pager.tres"})
-	var dee: Combatant = _member(fight, &"dee")
+	var fight: Battle = _wearing(&"phase_ii", {&"darius": "res://data/equipment/accessories/two_way_pager.tres"})
+	var darius: Combatant = _member(fight, &"darius")
 	var pager: EquipmentData = load("res://data/equipment/accessories/two_way_pager.tres")
 	assert_true(_until_boss(fight, GantryBot.new()))
-	dee.add_status((dee.kit as DeeKit).kit().juke_status, dee)
-	var action: BattleAction = _volkov_uses(fight, VolkovDecision.CRACK_SHOT, dee, pager.display_name)
+	darius.add_status((darius.kit as DariusKit).kit().juke_status, darius)
+	var action: BattleAction = _volkov_uses(fight, VolkovDecision.CRACK_SHOT, darius, pager.display_name)
 	assert_true(action.hits[0].auto_dodged, "Darius's guarantee covers the next attack, whatever it is")
-	assert_eq(dee.state.get_equipped(EquipmentData.Slot.ACCESSORY_2), pager)
+	assert_eq(darius.state.get_equipped(EquipmentData.Slot.ACCESSORY_2), pager)
 
 
 ## James: "it's not a save. it's her usual skillset pre-empting and denying
@@ -689,11 +689,11 @@ func test_without_her_care_or_with_her_down_crack_shot_takes_the_piece() -> void
 func test_memory_and_beliefs_carry_through_the_handoffs() -> void:
 	var fight: Battle = _battle(&"main_story", 1000)
 	var kit: VolkovKit = _kit(fight)
-	var dee: Combatant = _member(fight, &"dee")
+	var darius: Combatant = _member(fight, &"darius")
 	for i: int in 3:
-		_feed(kit.mind, [_obs(O.EVADED, dee.slot, -2, O.TECHNIQUE)])
+		_feed(kit.mind, [_obs(O.EVADED, darius.slot, -2, O.TECHNIQUE)])
 	var seen: int = kit.mind.memory.total
-	var belief: VolkovBelief = kit.mind.beliefs.peek(dee.slot, B.EVASIVE)
+	var belief: VolkovBelief = kit.mind.beliefs.peek(darius.slot, B.EVASIVE)
 	var hp_before: int = 0
 	var bot := GantryBot.new()
 	for n: int in 400:
@@ -707,7 +707,7 @@ func test_memory_and_beliefs_carry_through_the_handoffs() -> void:
 	assert_eq(kit.phase, 1, "into II")
 	assert_eq(kit.mind.decision.phase, 1)
 	assert_true(kit.mind.memory.total >= seen, "nothing forgotten")
-	assert_eq(kit.mind.beliefs.peek(dee.slot, B.EVASIVE), belief, "the same belief, carried over")
+	assert_eq(kit.mind.beliefs.peek(darius.slot, B.EVASIVE), belief, "the same belief, carried over")
 	assert_true(kit.mind.trace.any(func(e: Dictionary) -> bool: return e["kind"] == "phase"), "the handoff is in the trace")
 	assert_eq(_boss(fight).state.health, _boss(fight).state.get_max_health(), "II's bar, not an inflated one")
 	assert_eq(hp_before, 0)
@@ -751,7 +751,7 @@ func test_iii_first_look_follows_the_party_he_watched() -> void:
 	var medic: VolkovKit = _after(&"phase_iii", func(f: Battle, k: VolkovKit) -> void:
 		var t: int = _member(f, &"tina").slot
 		for i: int in 3:
-			_feed(k.mind, [_obs(O.INTERVENED, t, _member(f, &"dee").slot)]))
+			_feed(k.mind, [_obs(O.INTERVENED, t, _member(f, &"darius").slot)]))
 	assert_eq(_first_mark(medic), _member(medic.battle, &"tina").slot, "Tina's interventions draw it to her")
 	var summoner: VolkovKit = _after(&"phase_iii", func(f: Battle, k: VolkovKit) -> void:
 		var a: int = _member(f, &"alex").slot
@@ -767,10 +767,10 @@ func test_iii_first_look_follows_the_party_he_watched() -> void:
 
 func test_ii_answers_differ_by_strategy() -> void:
 	var evasive: VolkovKit = _after(&"phase_ii", func(f: Battle, k: VolkovKit) -> void:
-		var d: int = _member(f, &"dee").slot
+		var d: int = _member(f, &"darius").slot
 		for i: int in 5:
 			_feed(k.mind, [_obs(O.EVADED, d, -2, O.TECHNIQUE)]))
-	var d: int = _member(evasive.battle, &"dee").slot
+	var d: int = _member(evasive.battle, &"darius").slot
 	var view: VolkovScene = evasive.perception.scene()
 	var plain: VolkovKit = _after(&"phase_ii", func(_f: Battle, _k: VolkovKit) -> void: pass)
 	var s_evasive: float = evasive.mind.decision._strike_option(VolkovDecision.EXPLOIT, view.sighting(d),

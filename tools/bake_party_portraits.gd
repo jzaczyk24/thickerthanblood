@@ -1,5 +1,5 @@
 extends SceneTree
-## Bakes James's Dee and Tina portrait sheets (assets/portraits/party/source,
+## Bakes James's Darius and Tina portrait sheets (assets/portraits/party/source,
 ## 4 x 2 sheets read left to right, top to bottom) into the dialogue portrait
 ## pipeline: one transparent PNG per expression at 128 x 128 and 64 x 64 in
 ## assets/portraits/party/{128,64}/, plus index.json (same shape as
@@ -20,9 +20,9 @@ const COLUMNS: int = 4
 const ROWS: int = 2
 ## Sheet name -> expression ids, row-major (James, 2026-12-18).
 const SHEETS: Dictionary[String, Array] = {
-	"dee": [
-		"dee_1990_neutral", "dee_1990_smirk", "dee_1990_question", "dee_1990_worried",
-		"dee_2002_neutral", "dee_2002_grin", "dee_2002_disbelief", "dee_2002_angry",
+	"darius": [
+		"darius_1990_neutral", "darius_1990_smirk", "darius_1990_question", "darius_1990_worried",
+		"darius_2002_neutral", "darius_2002_grin", "darius_2002_disbelief", "darius_2002_angry",
 	],
 	"tina": [
 		"tina_civilian_neutral", "tina_civilian_smirk", "tina_civilian_laugh", "tina_civilian_sad",

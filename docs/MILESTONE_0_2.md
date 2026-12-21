@@ -28,7 +28,7 @@ development combat lab, no kits. See ADR 0011.
 - **Combat lab**: debug builds, title menu "DEV: COMBAT LAB" (`src/debug/combat_lab.tscn`).
   Tick party members, set enemy counts with left/right, toggle Escape, start. Each fight
   uses a fixed seed that goes up by one, so a fight can be replayed.
-- **Data**: `tools/build_combat_lab_data.gd` writes Alex, Dee and Tina from the aptitude
+- **Data**: `tools/build_combat_lab_data.gd` writes Alex, Darius and Tina from the aptitude
   table and the PLACEHOLDER lab skills, statuses, enemies and revive item.
 - **Tests**: `test_combat_rules.gd`, `test_turn_timeline.gd`, `test_combat_lab.gd`, and
   the party, preview and four-member cases in `test_battle.gd` and `test_combat_scene.gd`.
@@ -47,7 +47,7 @@ James asked for all four kits exactly as documented. See ADR 0012.
   award per action), ten contacts with six equipped, costs 1-3 and cooldowns 2-4 Alex
   turns, the documented call lines, Everybody Eats, all ten skills including Hostile
   Takeover (pick the buff) and The Sit-Down (needs `EncounterData.terms_possible`).
-- **Dee**: Heat 0-5 with every rule and cumulative tier, First Come First Served, Fresh
+- **Darius**: Heat 0-5 with every rule and cumulative tier, First Come First Served, Fresh
   Out the Box, all twelve skills including Double or Nothing (bonus action or a lost turn,
   no bonus from a bonus), Final Sale and Run It Back, Everything Must Go with the chain
   handoff (or pocketed if Sergio is down) and the always-critical scuff.
@@ -58,7 +58,7 @@ James asked for all four kits exactly as documented. See ADR 0012.
   backdrops, Everything Must Go move callouts, flashes, the colour drain, two blocks for
   the convoy, meters in the party panel.
 - **Lab**: kit rows for Sergio's style, rank and neighborhoods, Alex's ten contacts (six
-  at a time), the funeral flag and relationship, Dee's sneakers, Tina's reserve, "meters
+  at a time), the funeral flag and relationship, Darius's sneakers, Tina's reserve, "meters
   start full", terms possible, the shared test skills, a PLACEHOLDER boss, and enemies with
   weaknesses and items to steal.
 - **Data**: `tools/build_kits_data.gd` writes the skills, statuses, contacts and kits and
@@ -142,7 +142,7 @@ James asked for the complete melee weapon system from COMBAT_DESIGN.md. See ADR 
 
 ## Relationship and progression pass (James, 2026-12-19)
 
-- Six arcs, rewards, Sergio's teachers and neighborhood trees, Alex's network, Dee's wholesale,
+- Six arcs, rewards, Sergio's teachers and neighborhood trees, Alex's network, Darius's wholesale,
   Tina's medical training, six pair attacks and Thicker Than Blood per ADR 0017.
 - Data from `tools/build_progression_data.gd` (after build_ai_data). Quests fire events by id.
 - Relationship menu from the item menu; lab rows for every arc, tree and event.
@@ -150,7 +150,7 @@ James asked for the complete melee weapon system from COMBAT_DESIGN.md. See ADR 
 
 ## Valuables economy pass (James, 2026-12-19)
 
-- All 18 catalog items from docs/data/valuables.json, a Valuables category, Resale with Dee's bonus,
+- All 18 catalog items from docs/data/valuables.json, a Valuables category, Resale with Darius's bonus,
   Sell All with a confirmation breakdown, buyers and six shop templates, persistent loot containers
   and truck cargo, drops, theft and event rewards per ADR 0018. The stereo never sells.
 - Data from `tools/build_valuables_data.gd` (after build_progression_data).

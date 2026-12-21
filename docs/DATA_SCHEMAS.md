@@ -134,10 +134,10 @@ minus the target's evasion points (not below 25); critical chance `LCK/2 + bonus
 
 `SergioKitData` (styles as `StyleData`, ranks, neighborhoods, Made in Queens),
 `AlexKitData` (contacts as `ContactData` in `data/kits/contacts/`, six equipped,
-Influence rules, call lines, Everybody Eats), `DeeKitData` (Heat tiers, passives,
+Influence rules, call lines, Everybody Eats), `DariusKitData` (Heat tiers, passives,
 Everything Must Go), `TinaKitData` (charges, orders, passives, Golden Hour).
 Attached to `CharacterData.kit`; written by `tools/build_kits_data.gd`. See ADR
-0012. Kit skills are in `data/abilities/{sergio,alex,dee,tina}/`, kit statuses
+0012. Kit skills are in `data/abilities/{sergio,alex,darius,tina}/`, kit statuses
 in `data/statuses/kits/`.
 
 ### StatusData — `data/statuses/` (built, 0.2)
@@ -229,6 +229,6 @@ choices, set, clear, do, jump), each with an optional flag condition.
 - `CharacterData.drops`: given once per encounter on the first win.
 - `LootContainer`: loot_id, contents, counts, is_truck, owner_family, excluded, confrontation,
   confrontation_chance.
-- Flags: looted_<id>, achievement_embezzlement, seen_fell_off_a_truck, seen_broken_laptop_with_dee,
-  dee_storefront_open.
+- Flags: looted_<id>, achievement_embezzlement, seen_fell_off_a_truck, seen_broken_laptop_with_darius,
+  darius_storefront_open.
 

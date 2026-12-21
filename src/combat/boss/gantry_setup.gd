@@ -12,7 +12,7 @@ const PRESETS: String = "res://data/gantry/presets/"
 const WATCH: String = "res://data/equipment/heirlooms/ettores_watch.tres"
 const CHARACTERS: Dictionary[StringName, String] = {
 	&"player": "res://data/characters/player.tres", &"alex": "res://data/characters/alex.tres",
-	&"dee": "res://data/characters/dee.tres", &"tina": "res://data/characters/tina.tres",
+	&"darius": "res://data/characters/darius.tres", &"tina": "res://data/characters/tina.tres",
 }
 ## Preset ids in the order the lab lists them.
 const ORDER: Array[StringName] = [&"main_story", &"main_story_watch", &"all_bonds", &"underleveled",

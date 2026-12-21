@@ -15,7 +15,7 @@ const GRAVY: EquipmentData = preload("res://data/equipment/weapons/grails/the_su
 const STICK: EquipmentData = preload("res://data/equipment/weapons/personal/the_walking_stick.tres")
 const PAID: EquipmentData = preload("res://data/equipment/weapons/personal/paid_in_full.tres")
 const LIGHT: EquipmentData = preload("res://data/equipment/weapons/personal/night_shift.tres")
-const STOCK: ItemData = preload("res://data/items/quest/dees_stock.tres")
+const STOCK: ItemData = preload("res://data/items/quest/darius_stock.tres")
 const BAT: EquipmentData = preload("res://data/equipment/weapons/ordinary/wooden_baseball_bat.tres")
 const LOCK: EquipmentData = preload("res://data/equipment/weapons/ordinary/steering_wheel_lock.tres")
 const TREES: Array[StringName] = [&"whitestone", &"flushing", &"jamaica", &"jackson_heights", &"astoria", &"lic"]
@@ -337,12 +337,12 @@ func test_tenant_moves_only_count_during_the_moves() -> void:
 
 
 func test_paid_in_full_takes_a_night_and_a_truck() -> void:
-	_talk("queens_dee_storefront.txt", [0])
+	_talk("queens_darius_storefront.txt", [0])
 	assert_eq(Quests.stage(&"paid_in_full"), 2)
-	_talk("queens_dee_storefront.txt")
+	_talk("queens_darius_storefront.txt")
 	assert_eq(Quests.stage(&"paid_in_full"), 2, "no stock yet")
-	GameState.award_loot(&"dees_stock_pickup", [STOCK])
-	_talk("queens_dee_storefront.txt")
+	GameState.award_loot(&"darius_stock_pickup", [STOCK])
+	_talk("queens_darius_storefront.txt")
 	assert_eq(Quests.stage(&"paid_in_full"), 3)
 	assert_true(not GameState.inventory.has(STOCK))
 	# The next morning: the next visit to the storefront.
@@ -363,11 +363,11 @@ func test_paid_in_full_takes_a_night_and_a_truck() -> void:
 		assert_true(not haul.pick_up(BoxHaul.box_number(box)), "one box at a time")
 		assert_true(haul.load_box())
 	assert_eq(Quests.stage(&"paid_in_full"), 5)
-	var lines: PackedStringArray = _talk("queens_dee_storefront.txt")
+	var lines: PackedStringArray = _talk("queens_darius_storefront.txt")
 	assert_eq(lines[lines.size() - 2], "SERGIO: You gonna sell those?")
-	assert_eq(lines[lines.size() - 1], "DEE: You see a price on ’em?")
+	assert_eq(lines[lines.size() - 1], "DARIUS: You see a price on ’em?")
 	assert_true(GameState.party.owns(PAID))
-	assert_true(GameState.is_flag_set(&"dee_storefront_open"))
+	assert_true(GameState.is_flag_set(&"darius_storefront_open"))
 
 
 func test_night_shift() -> void:

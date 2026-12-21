@@ -109,7 +109,7 @@ func find_slot(item: EquipmentData) -> int:
 	return -1
 
 
-## True if anything worn carries [param tag] (Dee's premium sneakers).
+## True if anything worn carries [param tag] (Darius's premium sneakers).
 func has_equipment_tag(tag: StringName) -> bool:
 	return _equipped.values().any(func(item: EquipmentData) -> bool: return item.tags.has(tag))
 
