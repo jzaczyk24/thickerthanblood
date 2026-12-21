@@ -365,12 +365,40 @@ func clear_one_harmful() -> int:
 
 
 ## End of this fighter's turn: every turn-counted status ticks down; spent
-## ones go. Statuses counted in enemy actions wait for those.
+## ones go. Statuses counted in enemy actions or beats wait for those.
 func tick_statuses() -> void:
 	for effect: StatusEffect in statuses:
-		if effect.data.enemy_actions == 0 and not effect.data.permanent:
+		if effect.data.enemy_actions == 0 and not effect.data.permanent and not effect.data.runs_on_time():
 			effect.turns_left -= 1
 	_drop_spent()
+
+
+## A beat of the ATB clock passed: statuses that run on time tick down
+## (ADR 0025).
+func tick_time_statuses() -> void:
+	var any: bool = false
+	for effect: StatusEffect in statuses:
+		if effect.data.runs_on_time():
+			effect.turns_left -= 1
+			any = true
+	if any:
+		_drop_spent()
+
+
+## How fast this fighter's ATB gauge fills: SPD, then kit modifiers such as
+## Running on Fumes (ADR 0025).
+func get_atb_rate() -> float:
+	var percent: int = kit.atb_rate_percent() if kit != null else 0
+	return float(get_speed()) * (100 + percent) / 100.0
+
+
+## Percent change to the work this fighter refills after acting, from
+## statuses (His Father's Son), at least -50.
+func recovery_percent() -> int:
+	var total: int = 0
+	for effect: StatusEffect in statuses:
+		total += effect.data.recovery_percent
+	return maxi(total, -50)
 
 
 ## An enemy just acted: statuses counted in enemy actions tick down.

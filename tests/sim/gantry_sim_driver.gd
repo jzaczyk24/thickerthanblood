@@ -12,7 +12,7 @@ const DEFAULT_POLICIES: String = "basic,aggressive,competent,coordinated,optimiz
 const PRESET_FOR: Dictionary[String, StringName] = {"basic": &"main_story", "aggressive": &"main_story",
 		"competent": &"main_story", "coordinated": &"main_story", "optimized": &"all_bonds",
 		"bot_on": &"main_story", "bot_off": &"main_story", "busiest": &"main_story"}
-const CREW: Array[StringName] = [&"player", &"alex", &"dee", &"tina"]
+const CREW: Array[StringName] = [&"player", &"alex", &"darius", &"tina"]
 const ANSWERS: PackedStringArray = ["answer:cover", "answer:guard_mark", "answer:shield", "answer:guard_area", "answer:dodge"]
 
 var _out: String = "user://gantry_sim"

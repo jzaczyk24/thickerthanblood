@@ -18,5 +18,5 @@ func _init(status: StatusData, from: Combatant) -> void:
 
 func describe() -> String:
 	var from: String = (" from %s" % source.get_display_name()) if source != null else ""
-	var unit: String = "enemy action" if data.enemy_actions > 0 else "turn"
+	var unit: String = "enemy action" if data.enemy_actions > 0 else ("beat" if data.runs_on_time() else "turn")
 	return "%s%s, %d %s%s" % [data.display_name, from, turns_left, unit, "" if turns_left == 1 else "s"]

@@ -96,6 +96,23 @@ enum Weight { QUICK, STANDARD, HEAVY }
 ## Bring the target's turn to the front (an immediate turn; never a second one).
 @export var immediate: bool = false
 
+@export_group("ATB")
+## Work spent preparing before the move goes off (ADR 0025): the user's
+## turn ends when it's chosen and the move lands when the charge runs out.
+## 0 = at once. For moves worth waiting for, never by default.
+@export var charge_work: int = 0
+## Whether a charge (or an enemy's telegraph of this move) can be delayed
+## by an interruption.
+@export var interruptible: bool = true
+## Breaks an exact tie between charges going off at the same moment.
+@export var priority: int = 0
+## Extra work after the move during which the user is still recovering:
+## gauge empty, vulnerable (Easy Money). 0 = none.
+@export var recovery_work: int = 0
+## Delay this move puts on a target that is charging or holding a
+## telegraph (Cut the Line), before resistance.
+@export var interrupt_work: int = 0
+
 @export_group("Statuses")
 ## Put on the target.
 @export var statuses: Array[StatusData] = []

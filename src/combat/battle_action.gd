@@ -23,6 +23,10 @@ enum Kind {
 	## An enemy announcing a dangerous move it will make next turn, or
 	## holding one until the party has answered (ADR 0016).
 	WINDUP,
+	## A party member starts preparing a charged action (ADR 0025); it goes
+	## off on its own when the charge is done. Not an action of its own for
+	## kits or enemy minds.
+	CHARGE,
 }
 
 var kind: Kind
@@ -118,6 +122,8 @@ class Hit:
 	var statuses_added: Array[StatusData] = []
 	var statuses_removed: int = 0
 	var work_shift: float = 0.0
+	## A charged action or telegraphed move was delayed (ADR 0025).
+	var interrupted: bool = false
 
 	func _init(on: Combatant) -> void:
 		target = on
@@ -148,4 +154,4 @@ func add_hit(hit: Hit) -> Hit:
 ## A normal action: a command the actor chose, not a lost turn or a free
 ## kit choice.
 func is_normal() -> bool:
-	return kind not in [Kind.STUNNED, Kind.LOST_TURN, Kind.FREE, Kind.ESCAPE, Kind.FAILED_ESCAPE]
+	return kind not in [Kind.STUNNED, Kind.LOST_TURN, Kind.FREE, Kind.ESCAPE, Kind.FAILED_ESCAPE, Kind.CHARGE]

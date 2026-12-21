@@ -168,6 +168,10 @@ func observe(action: BattleAction) -> Array[VolkovObservation]:
 	if action.kind == BattleAction.Kind.FREE:
 		_filter("a free choice made off the clock")
 		return out
+	if action.kind == BattleAction.Kind.CHARGE:
+		# He sees it when it lands (ADR 0025); the preparation alone isn't a move.
+		_filter("a charge being prepared")
+		return out
 	_turns += 1
 	if not action.notes.is_empty():
 		_filter("%d message line(s) not read (meters, Influence, Heat, numbers)" % action.notes.size())
