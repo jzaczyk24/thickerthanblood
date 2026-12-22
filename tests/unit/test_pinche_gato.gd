@@ -527,7 +527,7 @@ func test_mrs_russo_still_talks_after_completion() -> void:
 ## never changed on the way (docs/engineering/playtest-02-hp.md).
 func test_health_and_stamina_are_carried_to_the_fight_and_through_continue() -> void:
 	var sergio: CharacterState = _sergio()
-	assert_eq(sergio.health, GameStateNode.STARTING_HEALTH, "New Game's placeholder start")
+	assert_eq(sergio.health, sergio.get_max_health(), "New Game starts at full HP")
 	sergio.take_damage(17)
 	sergio.spend_stamina(9)
 	var health: int = sergio.health

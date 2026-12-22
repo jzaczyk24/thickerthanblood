@@ -117,6 +117,7 @@ func test_item_menu_opens_and_eats() -> void:
 	menu.player = player
 	scratch.add_child(menu)
 	GameState.inventory.add(SLICE)
+	GameState.player.take_damage(40)
 	var before: int = GameState.player.health
 	await physics_frames(2)
 	await _press(&"menu_open")
@@ -146,8 +147,9 @@ func test_full_pizzeria_loop_buy_and_eat() -> void:
 		await tree.process_frame
 	var level: Level = tree.current_scene
 	level.dialogue_box.reveal_speed = 0.0
+	# A new game starts at full HP, so hurt him first: eating has to show.
+	GameState.player.take_damage(40)
 	var start_health: int = GameState.player.health
-	assert_true(start_health < GameState.player.get_max_health(), "starts hurt")
 	Input.action_press(&"move_up")
 	await physics_frames(90)
 	Input.action_release(&"move_up")

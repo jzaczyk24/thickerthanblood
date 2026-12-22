@@ -93,11 +93,10 @@ func test_player_data_loads() -> void:
 	assert_true(data.base_stats.max_health > 0 and data.base_stats.max_stamina > 0, "placeholder stats set")
 
 
-func test_game_state_player_starts_hurt_and_resets() -> void:
+func test_game_state_player_starts_full_and_resets() -> void:
 	var game := GameStateNode.new()
 	scratch.add_child(game)
-	assert_eq(game.player.health, GameStateNode.STARTING_HEALTH, "starts below full")
-	assert_true(not game.player.is_full_health())
-	game.player.heal(100)
+	assert_true(game.player.is_full_health(), "starts at full HP")
+	game.player.take_damage(40)
 	game.reset()
-	assert_eq(game.player.health, GameStateNode.STARTING_HEALTH, "reset restores starting state")
+	assert_true(game.player.is_full_health(), "reset restores starting state")

@@ -272,7 +272,7 @@ func test_same_seed_same_fight() -> void:
 
 
 func test_slice_data_fight_is_winnable() -> void:
-	# Starting at 60 HP like a new game, attacking every turn wins against
+	# Even hurt, at 60 HP, attacking every turn wins against
 	# the placeholder enemy for most seeds; eating a slice makes it safer.
 	var wins: int = 0
 	for s: int in 20:

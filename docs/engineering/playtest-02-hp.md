@@ -46,3 +46,6 @@ before the fight. Food from the shops heals (slice 30, sandwich 40, chips 10, ca
 Nothing was changed. Options: start New Game at full HP (retires the pizzeria-loop
 placeholder; 60 to 100 makes the fight noticeably easier), keep 60, or keep 60 and show
 HP before the fight.
+
+**Decision (James, 2026-12-22):** a new game now starts at full HP. Existing saves keep
+their saved HP. The trace above describes the game before this change.
