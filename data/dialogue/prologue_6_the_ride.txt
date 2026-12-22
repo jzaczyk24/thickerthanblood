@@ -23,6 +23,10 @@ Ettore (neutral): Okay. I’ll be right outside.
 Ettore (neutral): Where do you keep the bags?
 Sergio (downcast): Top shelf.
 
+# Optional: talking to him while Sergio packs. No line of James's fits here.
+== upstairs_talk
+Ettore (neutral): PLACEHOLDER: Take your time.
+
 # The blank tape labeled in Dad's handwriting.
 == good_tape
 Sergio (downcast): That’s my good tape.

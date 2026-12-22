@@ -60,7 +60,7 @@ func test_every_prologue_file_parses_and_every_section_played_exists() -> void:
 		FILES[2]: [&"start", &"trunk", &"borrow", &"counter"],
 		FILES[3]: [&"start", &"farther_away", &"dad", &"beat", &"tomorrow", &"upstairs"],
 		FILES[4]: [&"start", &"crate", &"fifty_bucks", &"case", &"turn_down", &"sit_by_me", &"news", &"stay_up"],
-		FILES[5]: [&"start", &"keys", &"bags", &"good_tape", &"car", &"top_one"],
+		FILES[5]: [&"start", &"keys", &"bags", &"upstairs_talk", &"good_tape", &"car", &"top_one"],
 		FILES[6]: [&"start", &"phone", &"busy", &"apparently", &"chapter"],
 	}
 	for path: String in played:
@@ -604,3 +604,83 @@ func test_the_cart_goes_behind_the_counter_and_comes_back_without_a_word() -> vo
 	assert_true(tree.current_scene != level, "on to Malba")
 	assert_true(not spoke, "silent")
 	_check(walk)
+
+
+func test_talking_to_ettore_upstairs_is_only_talking() -> void:
+	for came_up: bool in [true, false]:
+		GameState.reset()
+		if came_up:
+			GameState.set_flag(&"pro_ride_come_up")
+		_go(P.SERGIO_ROOM, &"packing", &"door")
+		var level: PrologueScene = await _await_scene(P.SERGIO_ROOM)
+		var walk: RefCounted = Walkthrough.new(tree)
+		await walk.call(&"settle")
+		var bag: StoryProp = walk.call(&"node", "Bag")
+		assert_true(not bag.is_interactive(), "nothing to zip yet")
+		if came_up:
+			await walk.call(&"use_npc", walk.call(&"node", "Ettore"), Vector2.UP)
+			var lines: String = "\n".join(await _hear(walk))
+			assert_true(lines.contains("Take your time"), "answers before the bag is packed: " + lines)
+		await walk.call(&"use_prop", walk.call(&"node", "Closet"), Vector2.DOWN)
+		await walk.call(&"settle")
+		await walk.call(&"use_prop", walk.call(&"node", "Drawer"), Vector2.DOWN)
+		await walk.call(&"settle")
+		assert_true(bag.is_interactive(), "ready")
+		assert_eq(bag.interactable.get_prompt_verb(), "Zip up")
+		if came_up:
+			await walk.call(&"use_npc", walk.call(&"node", "Ettore"), Vector2.RIGHT)
+			await _hear(walk)
+			assert_true(not GameState.is_flag_set(&"pro_bag_zipped"), "talking never zips")
+			assert_eq(tree.current_scene.scene_file_path, P.SERGIO_ROOM)
+			assert_eq(bag.label_text, "BAG (ETTORE HOLDS IT OPEN): SHIRTS, SOCKS", "nothing twice")
+		await walk.call(&"use_prop", bag, Vector2.RIGHT if came_up else Vector2.LEFT)
+		assert_true(GameState.is_flag_set(&"pro_bag_zipped"), "zipped at the bag")
+		assert_true(await walk.call(&"reach", P.STREET), "on to the car")
+		_check(walk)
+		tree.current_scene.free()
+		tree.current_scene = null
+		await physics_frames(2)
+
+
+## Playtest 03: a white box beside seated Ettore. The folded laundry is
+## resized after the time cut, which brought its placeholder rectangle back.
+func test_resizing_an_art_backed_prop_keeps_the_placeholder_hidden() -> void:
+	GameState.set_flag(&"pro_turned_up")
+	_go(P.ALEX_ROOM, &"evening", &"door")
+	var level: PrologueScene = await _await_scene(P.ALEX_ROOM)
+	var walk: RefCounted = Walkthrough.new(tree)
+	await walk.call(&"settle")
+	var laundry: StoryProp = walk.call(&"node", "Laundry")
+	var box: CanvasItem = laundry.get_node(^"Visual")
+	assert_true(laundry.art_sprite != null and not box.visible, "art, no rectangle")
+	level.call(&"_sit_down")
+	assert_true(await walk.call(&"until_talking", 30.0), "the time cut")
+	assert_eq(laundry.size, Vector2(30, 14), "resized")
+	assert_true(not box.visible, "still no rectangle")
+	var before: Vector2 = laundry.global_position
+	for i: int in 60 * 30:
+		await tree.physics_frame
+		if tree.current_scene != level:
+			break
+		if level.dialogue_box.is_open():
+			await walk.call(&"talk")
+			continue
+		if laundry.global_position.distance_to((level.get_node(^"%Alex") as Node2D).global_position + Vector2(0, 6)) < 1.0:
+			break
+	assert_true(laundry.global_position != before, "moved onto Alex's lap")
+	assert_true(not box.visible and laundry.art_sprite.is_visible_in_tree())
+
+
+## The same rule for every art-backed prop in the prologue.
+func test_no_art_backed_prop_shows_its_placeholder_after_a_resize() -> void:
+	for path: String in SCENES:
+		var scene: Node = (load(path) as PackedScene).instantiate()
+		scratch.add_child(scene)
+		scene.set_process_mode(Node.PROCESS_MODE_DISABLED)
+		for node: Node in scene.find_children("*", "", true, false):
+			var prop: StoryProp = node as StoryProp
+			if prop == null or prop.art == null:
+				continue
+			prop.size += Vector2.ONE
+			assert_true(not (prop.get_node(^"Visual") as CanvasItem).visible, "%s %s" % [path.get_file(), prop.name])
+		scene.free()

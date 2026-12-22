@@ -6,7 +6,8 @@ extends PrologueScene
 ## Sergio gets the bag himself and Ettore is visible through the window,
 ## behind the wheel. Shirts and socks in either order; the blank tape in
 ## Dad's handwriting can go in the bag or stay on the desk
-## ([code]pro_good_tape_taken[/code] remembers which). Close the zipper.
+## ([code]pro_good_tape_taken[/code] remembers which). Close the zipper at
+## the bag to leave; talking to Ettore is only talking.
 
 @onready var _ettore: Npc = %Ettore
 @onready var _ettore_in_car: StoryProp = %EttoreInCar
@@ -36,7 +37,8 @@ func _begin() -> void:
 	_drawer.used.connect(func(_by: Node2D) -> void: _open_drawer())
 	_tape.used.connect(func(_by: Node2D) -> void: _look_at_tape())
 	_bag.used.connect(func(_by: Node2D) -> void: _close_zipper())
-	_ettore.talked.connect(_close_zipper)
+	_bag.interactable.prompt_verb = "Zip up"
+	_ettore.talked.connect(_talk_to_ettore)
 	await fade_in(1.0)
 	unlock()
 
@@ -60,7 +62,7 @@ func _open_closet() -> void:
 			_ettore.face(Direction8.to_index(player.global_position - _ettore.global_position))
 			pose(_ettore, &"carry", player.global_position.x < _ettore.global_position.x)
 			_shelf_patch.color.a = 1.0
-			_bag.global_position = _ettore.global_position + Vector2(20, 8)
+			_bag.global_position = _ettore.global_position + Vector2(38, 8)
 			_bag.set_label("BAG (ETTORE HOLDS IT OPEN)")
 			_bag.set_present(true)
 			_bag.set_interactive(false)
@@ -68,6 +70,7 @@ func _open_closet() -> void:
 			await wait(0.5)
 			_shelf_patch.color.a = 1.0
 			_bag.set_present(true)
+			_bag.set_interactive(false)
 		_has_bag = true
 		unlock()
 	if not GameState.is_flag_set(&"pro_shirts_packed"):
@@ -115,11 +118,26 @@ func _pack() -> void:
 			inside.append(item[1])
 	var holder: String = "BAG (ETTORE HOLDS IT OPEN)" if _came_up else "BAG"
 	_bag.set_label(holder + ": " + ", ".join(inside))
-	_bag.set_interactive(not _came_up)
+	var ready: bool = is_packed()
+	if ready and not _bag.is_interactive():
+		show_hint(&"zip_up", 4.0)
+	_bag.set_interactive(ready)
 
 
 func is_packed() -> bool:
 	return GameState.is_flag_set(&"pro_shirts_packed") and GameState.is_flag_set(&"pro_socks_packed")
+
+
+## Optional, any time: a short word. Never packs, zips or leaves.
+func _talk_to_ettore() -> void:
+	if is_locked():
+		return
+	lock()
+	await say(&"upstairs_talk")
+	if _came_up and _has_bag:
+		# He's still holding the bag open.
+		pose(_ettore, &"carry", _bag.global_position.x < _ettore.global_position.x)
+	unlock()
 
 
 ## Close the zipper. Cut to the car, still parked.

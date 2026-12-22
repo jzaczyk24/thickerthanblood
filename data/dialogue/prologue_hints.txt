@@ -54,6 +54,9 @@ The stereo goes in Ettore's car.
 == wheel_over
 Wheel the stereo over to the car.
 
+== zip_up
+Packed. Zip up the bag to leave.
+
 == to_bakery
 Take the hand truck into the bakery.
 

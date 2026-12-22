@@ -584,10 +584,7 @@ func packing(options: Dictionary) -> void:
 	on_beat.call("6_packed")
 	if not (flag(&"pro_shirts_packed") and flag(&"pro_socks_packed")):
 		fail("not packed")
-	if options.get("ride", "come_up") == "come_up":
-		await use_npc(node("Ettore"), Vector2.RIGHT)
-	else:
-		await use_prop(node("Bag"), Vector2.LEFT)
+	await use_prop(node("Bag"), Vector2.RIGHT if options.get("ride", "come_up") == "come_up" else Vector2.LEFT)
 
 
 func bakery_stop() -> void:

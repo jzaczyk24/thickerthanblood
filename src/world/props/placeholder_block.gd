@@ -43,7 +43,7 @@ func _apply() -> void:
 	visual.position = Vector2(-size.x / 2.0, -size.y)
 	visual.size = size
 	visual.color = color
-	visual.visible = style.is_empty()
+	visual.visible = _shows_rectangle()
 	queue_redraw()
 
 	var solid_height: float = size.y if footprint_height <= 0.0 else minf(footprint_height, size.y)
@@ -52,6 +52,12 @@ func _apply() -> void:
 	shape.size = Vector2(size.x, solid_height)
 	collision.shape = shape
 	collision.position = Vector2(0.0, -solid_height / 2.0)
+
+
+## Whether the flat rectangle stands in for anything. Real art replaces it,
+## through resizes too ([method _apply] runs on every one).
+func _shows_rectangle() -> bool:
+	return style.is_empty()
 
 
 func _draw() -> void:
