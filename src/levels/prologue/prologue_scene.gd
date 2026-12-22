@@ -186,30 +186,23 @@ func go_to(level: String, spawn: StringName, stage: StringName, fade_seconds: fl
 	get_tree().change_scene_to_file.call_deferred(level)
 
 
-## Shows what Sergio is carrying (a bag, a stack of plates) over his head:
-## James's cutout where there is one, else a labelled box. Empty text
-## clears it.
+## Shows what Sergio is carrying (the bag, the good plates) in his hands,
+## James's cutout. Things with no art yet (socks) just aren't drawn. Empty
+## text clears it.
 func carry(text: String) -> void:
 	var old: Node = player.get_node_or_null(^"Carried")
 	if old != null:
 		old.free()
 	if text.is_empty():
 		return
-	var marker := Node2D.new()
+	var marker := CarriedItem.new(CarriedItem.Hold.FRONT if text == "GOOD PLATES" else CarriedItem.Hold.SIDE)
 	marker.name = "Carried"
-	marker.position = Vector2(0, -70)
 	var art_path: String = CARRIED_ART.get(text, "")
-	if art_path.is_empty():
-		var box := ColorRect.new()
-		box.color = Color(0.9, 0.88, 0.8)
-		box.position = Vector2(-9, -6)
-		box.size = Vector2(18, 8)
-		marker.add_child(box)
-	else:
-		var item := Sprite2D.new()
+	var item := Sprite2D.new()
+	item.name = "Art"
+	if not art_path.is_empty():
 		item.texture = load(art_path)
-		item.offset = Vector2(0, -item.texture.get_height() / 2.0 + 2.0)
-		marker.add_child(item)
+	marker.add_child(item)
 	var label := Label.new()
 	label.text = text
 	label.add_theme_font_size_override(&"font_size", 8)

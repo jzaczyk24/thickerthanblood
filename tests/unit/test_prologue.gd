@@ -180,6 +180,28 @@ func _loop_the_kitchen(walk: RefCounted) -> void:
 	await walk.call(&"settle")
 
 
+## James, playtest 02: a cream bar and a bag floated over Sergio's head. What he
+## carries stays in his hands for every facing, with no stand-in rectangles.
+func test_carried_things_stay_in_his_hands() -> void:
+	_go(P.SERGIO_ROOM, &"packing", &"door")
+	var level: PrologueScene = await _await_scene(P.SERGIO_ROOM)
+	for thing: String in ["SOCKS", "BAG", "GOOD PLATES"]:
+		level.carry("BAG")
+		level.carry(thing)
+		var markers: Array[Node] = level.player.get_children().filter(func(n: Node) -> bool: return n.name.begins_with("Carried"))
+		assert_eq(markers.size(), 1, "%s: one thing carried" % thing)
+		assert_eq(level.get_carried(), thing)
+		assert_true(markers[0].find_children("*", "ColorRect", true, false).is_empty(), "%s: no rectangle" % thing)
+		var marker: CarriedItem = markers[0] as CarriedItem
+		for direction: int in Direction8.COUNT:
+			level.player.facing = Direction8.VECTORS[direction]
+			marker.update()
+			assert_true(marker.position.y > -30.0 and absf(marker.position.x) <= 14.0, "%s facing %d at %s" % [thing, direction, marker.position])
+			assert_eq(marker.show_behind_parent, Direction8.VECTORS[direction].y < -0.5, "%s behind him facing away (%d)" % [thing, direction])
+	level.carry("")
+	assert_true(level.player.get_node_or_null(^"Carried") == null, "put down")
+
+
 func test_new_game_clears_every_prologue_choice() -> void:
 	for flag: StringName in [&"pro_ride_wait", &"pro_good_tape_taken", &"pro_kitchen_choice", &"pro_stage", &"pro_complete"]:
 		GameState.set_flag(flag)
