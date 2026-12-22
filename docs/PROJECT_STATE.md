@@ -29,6 +29,9 @@ _Last updated: 2026-12-22._
 
 ## Important decisions (pointers)
 
+- Playtest 03 (James): Alex fights beside Sergio in the street and driveway fights; driveway
+  enemies retuned halfway between the solo and two-brother fight (attack 13, HP 50). The
+  Adler B32 is Alex's car (2002 driving), the Takeda RZ-180 S is Sergio's.
 - A new game starts at full HP (James, playtest 02).
 - Map scale (James, playtest 02): characters 1.25x, vehicles 1.6x, ADR 0028. Derived N/S walks approved.
 - Playtest 03 (same branch): title drum opening (revert: clear `title_render`), house cue in the 2002 kitchen, 1990 N/S walks, hockey ball outline and ring, map button in every walkable scene. Awaiting James's replay.
