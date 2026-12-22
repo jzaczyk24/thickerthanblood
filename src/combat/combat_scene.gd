@@ -196,8 +196,7 @@ func _ready() -> void:
 		_terms_possible = GameState.encounter.terms_possible
 		_no_items = GameState.encounter.no_items
 		escalation = GameState.encounter.escalation
-		if GameState.encounter.solo:
-			_allies = []
+		_allies = GameState.get_encounter_allies(GameState.encounter)
 		progression = GameState.progression
 		# Equipment stays put until the fight is over.
 		GameState.party.locked = true

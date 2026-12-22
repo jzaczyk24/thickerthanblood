@@ -344,8 +344,10 @@ func test_every_stage_survives_save_and_load() -> void:
 
 # ---- the fight -----------------------------------------------------------------------------
 
-func test_fight_is_solo_and_winnable_with_starting_sergio() -> void:
-	assert_true(FIGHT.solo, "Sergio alone")
+## Alex fights too since playtest 03 (tests/unit/test_brothers_fight_together.gd).
+## Sergio on his own can still win it, so losing Alex early isn't a lost fight.
+func test_fight_is_shared_and_still_winnable_by_starting_sergio_alone() -> void:
+	assert_true(not FIGHT.solo and FIGHT.allies.has(&"alex"), "Sergio and Alex")
 	assert_eq(FIGHT.enemies.size(), 2)
 	var wins: int = 0
 	for s: int in 20:

@@ -1,9 +1,9 @@
 class_name ItemMenu
 extends ListMenu
 ## The party's items and equipment, opened with menu_open while walking.
-## Picking food eats it; picking a carried piece puts it on the chosen
-## member in its usual slot. Below the items: whose equipment is showing
-## (when more than one is in the party), then their eight slots
+## Picking food feeds it to the chosen member; picking a carried piece puts
+## it on them in its usual slot. Below the items: who is chosen (when more
+## than one is in the party; pick to switch), then their eight slots
 ## (docs/COMBAT_DESIGN.md, "Equipment"). Picking a slot lists what could go
 ## there, with a comparison of stats, passives and the party's next turns
 ## for whichever piece is highlighted; it also changes the slot's look.
@@ -105,7 +105,7 @@ func _show_main() -> void:
 	options.append("Key Items (%d)" % GameState.inventory.get_key_items().size())
 	_rows.append("key_items")
 	if get_party().members.size() > 1:
-		options.append("Equipment: %s  (pick to switch)" % m.data.display_name)
+		options.append("Items and gear for: %s  (pick to switch)" % m.data.display_name)
 		_rows.append("member")
 	for value: int in EquipmentData.Slot.values():
 		var at := value as EquipmentData.Slot
@@ -461,7 +461,9 @@ func _pick_main(index: int) -> void:
 	var health_before: int = m.health
 	var stamina_before: int = m.stamina
 	if GameState.inventory.use(item, m):
-		set_message("%s: %s (%s)" % [item.get_use_verb(), item.display_name, ItemData.describe_restored(
+		# With company, say whose it was.
+		var who: String = "%s, " % m.data.display_name if get_party().members.size() > 1 else ""
+		set_message("%s: %s (%s%s)" % [item.get_use_verb(), item.display_name, who, ItemData.describe_restored(
 				m.health - health_before, m.stamina - stamina_before)])
 		used.emit(item)
 	else:

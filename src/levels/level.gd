@@ -63,8 +63,17 @@ func _ready() -> void:
 		arrival.name = "CarArrival"
 		get_node(^"World").add_child(arrival)
 		arrival.play(self)
+	if get_node_or_null(^"World/Alex") is Follower and companion_id() != &"":
+		GameState.join_party(companion_id())
 	MusicManager.play_area(music_cue)
 	_play_after_fight.call_deferred()
+
+
+## Whoever follows Sergio through this level is in the party: their HP, SP,
+## gear and food can be managed from the item menu before they ever fight.
+## Empty where the companion isn't a fighter (the 1990 prologue).
+func companion_id() -> StringName:
+	return &"alex"
 
 
 ## The lines that follow a first win (EncounterData.after_dialogue), once the

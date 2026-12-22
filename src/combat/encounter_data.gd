@@ -16,7 +16,11 @@ extends Resource
 ## A bout, not a street fight (optional challenges): losing sends the
 ## player back to where it started with 1 HP instead of game over.
 @export var friendly: bool = false
-## No backup: only Sergio fights, even when others are in the party.
+## Who fights beside Sergio, by character id (&"alex"), each one commanded
+## by the player like Sergio is. Empty: he fights alone. Their HP and SP are
+## the party's own, so they carry back to the map and into saves.
+@export var allies: Array[StringName] = []
+## No backup: only Sergio fights, whatever [member allies] says.
 @export var solo: bool = false
 ## The Item command is unavailable for the whole fight.
 @export var no_items: bool = false

@@ -14,6 +14,7 @@ signal location_changed(level_path: String, spawn: StringName)
 const PLAYER_DATA: CharacterData = preload("res://data/characters/player.tres")
 const GAME_OVER_SCENE: String = "res://src/ui/game_over.tscn"
 const TITLE_SCENE: String = "res://src/ui/title_screen.tscn"
+const CHARACTER_DIR: String = "res://data/characters/"
 const COMBAT_SCENE: String = "res://src/combat/combat_scene.tscn"
 ## The 2002 walkaround: where the prologue's last door leads, and the
 ## developer shortcut's destination.
@@ -237,6 +238,35 @@ func set_location(new_level_path: String, new_spawn: StringName) -> void:
 	location_changed.emit(level_path, spawn)
 
 
+## Brings [param id] (a file in data/characters/) into the party for good, at
+## full health and stamina, or finds them if they're already in it. Null if
+## there is no such character.
+func join_party(id: StringName) -> CharacterState:
+	var member: CharacterState = party.get_member(id)
+	if member != null:
+		return member
+	var path: String = CHARACTER_DIR + String(id) + ".tres"
+	var character: CharacterData = load(path) as CharacterData if ResourceLoader.exists(path) else null
+	if character == null:
+		return null
+	member = CharacterState.new(character)
+	party.add_member(member)
+	return member
+
+
+## Who fights beside Sergio in [param fight] ([member EncounterData.allies]),
+## as the party's own live states. Nobody in a solo fight.
+func get_encounter_allies(fight: EncounterData) -> Array[CharacterState]:
+	var allies: Array[CharacterState] = []
+	if fight == null or fight.solo:
+		return allies
+	for id: StringName in fight.allies:
+		var member: CharacterState = join_party(id)
+		if member != null and member != player and not allies.has(member):
+			allies.append(member)
+	return allies
+
+
 ## Remembers the fight and where the player is standing in the current
 ## level. The caller then changes to the combat scene.
 func start_encounter(fight: EncounterData, at: Vector2, facing: Vector2) -> void:
@@ -252,17 +282,20 @@ func start_encounter(fight: EncounterData, at: Vector2, facing: Vector2) -> void
 func finish_encounter(won: bool) -> String:
 	var fight: EncounterData = encounter
 	encounter = null
+	var fighters: Array[CharacterState] = [player]
+	fighters.append_array(get_encounter_allies(fight))
 	# Optional challenges keep their own record (wins, rematches, rewards).
 	if fight != null:
 		Challenges.on_encounter_finished(fight, won, last_battle)
 	last_battle = {}
 	if not won and fight != null and fight.friendly:
 		# A bout, not the street: back on your feet where it started.
-		player.health = maxi(player.health, 1)
+		_back_on_their_feet(fighters)
 		return level_path
 	if not won:
 		has_return_point = false
 		return GAME_OVER_SCENE
+	_back_on_their_feet(fighters)
 	if fight != null and not is_flag_set(fight.get_won_flag()):
 		if fight.reward_money > 0:
 			add_money(fight.reward_money)
@@ -274,9 +307,9 @@ func finish_encounter(won: bool) -> String:
 				party.acquire(item)
 		set_flag(fight.get_won_flag())
 		after_fight_dialogue = fight.after_dialogue
-	# Shared fights build every bond present.
+	# Shared fights build the bonds of everyone who fought.
 	var ids: Array[StringName] = []
-	for member: CharacterState in party.members:
+	for member: CharacterState in fighters:
 		ids.append(member.data.id)
 	progression.on_shared_fight(ids)
 	return level_path
@@ -285,8 +318,19 @@ func finish_encounter(won: bool) -> String:
 ## Ends the fight in progress without a result (the party got away): no
 ## reward, no won flag. Returns the scene to go back to.
 func leave_encounter() -> String:
+	var fighters: Array[CharacterState] = [player]
+	fighters.append_array(get_encounter_allies(encounter))
+	_back_on_their_feet(fighters)
 	encounter = null
 	return level_path
+
+
+## Whoever went down while the others finished it walks away with 1 HP:
+## nobody follows on the map, or starts the next fight, knocked out.
+static func _back_on_their_feet(fighters: Array[CharacterState]) -> void:
+	for member: CharacterState in fighters:
+		if member.is_defeated():
+			member.revive(1)
 
 
 static func _new_party(lead: CharacterState, bag: Inventory) -> Party:

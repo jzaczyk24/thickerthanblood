@@ -96,6 +96,11 @@ func _ready() -> void:
 	_start.call_deferred()
 
 
+## 1990: the kid following along isn't in the party yet.
+func companion_id() -> StringName:
+	return &""
+
+
 ## The beat this place is in (see [constant STAGE_FLAG]).
 func get_stage() -> StringName:
 	return StringName(str(GameState.get_flag(STAGE_FLAG, "")))

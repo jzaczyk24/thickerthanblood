@@ -16,8 +16,6 @@ const VERSION: int = 1
 ## Overridable so tests never touch the player's real save.
 static var path: String = "user://save.json"
 
-const _MEMBER_DIR: String = "res://data/characters/"
-
 
 static func exists() -> bool:
 	return not read().is_empty()
@@ -76,13 +74,9 @@ static func restore(state: GameStateNode, data: Dictionary) -> bool:
 	for entry: Variant in saved_members:
 		var saved: Dictionary = entry
 		var id_ := StringName(String(saved["id"]))
-		var member: CharacterState = state.party.get_member(id_)
+		var member: CharacterState = state.join_party(id_)
 		if member == null:
-			var character: CharacterData = load(_MEMBER_DIR + String(id_) + ".tres") as CharacterData
-			if character == null:
-				continue
-			member = CharacterState.new(character)
-			state.party.add_member(member)
+			continue
 		member.loaded_rounds = int(saved.get("loaded_rounds", 0))
 		member.taser_cartridges = int(saved.get("taser_cartridges", 0))
 	state.apply_weapon_progress()

@@ -8,6 +8,6 @@
 script = ExtResource("1_enc")
 id = &"pinche_gato_tough_guys"
 enemies = Array[Resource]([ExtResource("2_a"), ExtResource("3_b")])
-solo = true
+allies = Array[StringName]([&"alex"])
 escalation = -60
 after_dialogue = "res://data/dialogue/pinche_gato_after_fight.txt"
