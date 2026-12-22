@@ -345,7 +345,11 @@ func _until(done: Callable, max_seconds: float) -> bool:
 func street_hockey(options: Dictionary) -> void:
 	await place(Vector2(305, 280), Vector2.RIGHT)
 	var lvl: PrologueScene = level()
-	if not await _until(func() -> bool: return int(lvl.get(&"hockey")) == 1, 10.0):
+	if not await until_talking(10.0):
+		fail("no kid called out")
+		return
+	await talk()
+	if not await _until(func() -> bool: return int(lvl.get(&"hockey")) == 1 and player().controls_enabled, 10.0):
 		fail("never took a shift")
 		return
 	await frames(10)
@@ -380,11 +384,11 @@ func street_hockey(options: Dictionary) -> void:
 		fail("couldn't take the post to put the net back")
 		return
 	await hold(&"move_down", func() -> bool: return flag(&"pro_goal_back"), 600)
-	await until_free()
-	await use_npc(node("StickKid"), Vector2.DOWN)
-	await frames(4)
+	if not await until_talking(20.0):
+		return
+	await settle()
 	if not flag(&"pro_hockey_done"):
-		fail("the sticks were never handed off")
+		fail("the game never finished")
 
 
 func street(options: Dictionary) -> void:

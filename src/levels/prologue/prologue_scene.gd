@@ -36,6 +36,7 @@ const ALEX_ROOM: String = PROLOGUE_DIR + "alex_room.tscn"
 const SERGIO_ROOM: String = PROLOGUE_DIR + "sergio_room.tscn"
 const LOU_LANDING: String = PROLOGUE_DIR + "lou_landing.tscn"
 const BAKERY: String = PROLOGUE_DIR + "bakery.tscn"
+const HINTS: String = "res://data/dialogue/prologue_hints.txt"
 ## Where the hand truck is between scenes: "" (under Lou's fridge), "pushed"
 ## (Sergio has the handles), "lou_stoop", "seller", "bakery".
 const CART_FLAG: StringName = &"pro_cart_at"
@@ -57,6 +58,8 @@ const START: String = MORALES_HOUSE
 var alex: Follower
 ## The hand truck, if this place has it.
 var cart: HandTruck
+## Short on-screen instructions for the current step.
+var hint: StageHint
 var _scripts: Dictionary[String, DialogueScript] = {}
 var _fade_rect: ColorRect
 var _leaving: bool = false
@@ -75,6 +78,11 @@ func _ready() -> void:
 		_dress(player.get_node(^"%Sprite"), CAST_DIR + "sergio_1990_frames.tres")
 		if alex != null:
 			_dress(alex.get_node(^"%Sprite"), CAST_DIR + "alex_1990_frames.tres")
+	hint = StageHint.new()
+	hint.name = "StageHint"
+	hint.prompt = interact_prompt
+	hint.dialogue_box = dialogue_box
+	add_child(hint)
 	var layer := CanvasLayer.new()
 	layer.name = "Fade"
 	layer.layer = 40
@@ -150,6 +158,14 @@ func walk_player_to(point: Vector2, speed: float = 90.0, face_after: Vector2 = V
 		player.scripted_moving = false
 	if face_after != Vector2.ZERO:
 		player.facing = face_after
+
+
+## Shows the hint [param id] from data/dialogue/prologue_hints.txt, for
+## [param seconds] or until cleared when 0.
+func show_hint(id: StringName, seconds: float = 3.0) -> void:
+	if not _scripts.has(HINTS):
+		_scripts[HINTS] = DialogueScript.load_file(HINTS)
+	hint.show_text(str(_scripts[HINTS].sections[id][0]["text"]), seconds)
 
 
 ## Fades out and goes to [param level] at [param spawn], with the shared

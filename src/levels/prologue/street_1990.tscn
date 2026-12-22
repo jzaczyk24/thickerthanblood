@@ -94,6 +94,11 @@ position = Vector2(168, 252)
 position = Vector2(168, 212)
 leader = NodePath("../Player")
 
+[node name="Solid2" parent="World" unique_id=362229358 instance=ExtResource("5_xymvo")]
+position = Vector2(800, 224)
+size = Vector2(1600, 32)
+color = Color(0, 0, 0, 0)
+
 [node name="MoralesHouse" parent="World" unique_id=359020955 instance=ExtResource("5_xymvo")]
 unique_name_in_owner = true
 position = Vector2(164, 224)

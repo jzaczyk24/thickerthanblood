@@ -7,6 +7,8 @@ extends Node2D
 
 signal grabbed(by: Player)
 signal released
+## Interacted with while it can't be taken (see [member examine_verb]).
+signal examined(by: Node2D)
 
 enum Cargo { EMPTY, FRIDGE, STEREO }
 
@@ -36,6 +38,13 @@ enum View { EAST, SOUTH, WEST, NORTH }
 		grabbable = value
 		if _interactable != null:
 			_set_interactable(value and pusher == null)
+## Non-empty offers this verb while the cart can't be taken, so walking up to
+## it is never met with silence.
+@export var examine_verb: String = "":
+	set(value):
+		examine_verb = value
+		if _interactable != null:
+			_set_interactable(grabbable and pusher == null)
 
 var pusher: Player
 var _interactable: Interactable
@@ -69,7 +78,7 @@ func _ready() -> void:
 
 ## The prompt over the cart: Sergio takes the handles.
 func get_prompt_verb() -> String:
-	return "Push"
+	return "Grab hand truck" if grabbable else examine_verb
 
 
 func get_prompt_anchor() -> Vector2:
@@ -141,8 +150,12 @@ func release(at: Vector2) -> void:
 
 
 func _on_interacted(by: Node2D) -> void:
-	if by is Player and grabbable:
+	if not by is Player:
+		return
+	if grabbable:
 		grab(by as Player)
+	elif not examine_verb.is_empty():
+		examined.emit(by)
 
 
 func _update_art() -> void:
@@ -153,5 +166,6 @@ func _update_art() -> void:
 ## Off also takes it off the interact layer, so a cart in Sergio's hands
 ## doesn't stand between him and what he's facing.
 func _set_interactable(value: bool) -> void:
-	_interactable.enabled = value
-	_interactable.collision_layer = Interactable.LAYER_BIT if value else 0
+	var on: bool = value or (not examine_verb.is_empty() and pusher == null and visible)
+	_interactable.enabled = on
+	_interactable.collision_layer = Interactable.LAYER_BIT if on else 0

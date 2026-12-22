@@ -9,6 +9,10 @@ Darius (smirk): You want the tapes too?
 Sergio (neutral): How much?
 Darius (worried): Free. My aunt wants this shit out of her house.
 
+# Trying to go back in before the stereo is collected. (Playtest 01.)
+== home
+Sergio (neutral): Nah, I gotta go pick up the stereo.
+
 # The player tries the trunk.
 == trunk
 Ettore (tease): You can get that in there if one of you walks.

@@ -13,6 +13,7 @@ _Last updated: 2026-12-21._
 | #45 | Gantry Plaza balance pass (Volkov), report in `docs/GANTRY_BALANCE.md` on its branch | Open. **Do not merge until James has played the encounter.** |
 | #46 | Rename Darius to Darius everywhere | Open, ready for James's review |
 | substory PR | Substory #01 Pinche Gato (task 19), stacked on #49, ADR 0026 | Open. **Do not merge until James has played it.** |
+| playtest 01 PR | Whitestone playtest 01: the 1990 errand is legible; stacked on the substory PR | Open. **Do not merge until James has replayed it.** |
 | this PR | Resource-efficient agent configuration (`.claude/`, this file) | Open, operational only |
 
 ## Waiting on James

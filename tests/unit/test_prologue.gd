@@ -288,6 +288,8 @@ func test_point_blank_route_dad_goalpost_lou() -> void:
 	await walk.call(&"settle")
 	await walk.call(&"place", Vector2(305, 280), Vector2.RIGHT)
 	lvl = walk.call(&"level")
+	assert_true(await walk.call(&"until_talking", 10.0), "a kid calls out")
+	await walk.call(&"talk")
 	assert_true(await _until_true(func() -> bool: return int(lvl.get(&"hockey")) == 1, 10.0), "took a shift")
 	assert_true(await walk.call(&"until_talking", 30.0), "CAR!")
 	await walk.call(&"settle")
@@ -305,12 +307,9 @@ func test_point_blank_route_dad_goalpost_lou() -> void:
 			"the second grab works from where he stands")
 	await walk.call(&"hold", &"move_down", func() -> bool: return GameState.is_flag_set(&"pro_goal_back"), 600)
 	assert_true(GameState.is_flag_set(&"pro_goal_back"), "the net is back")
-	await walk.call(&"until_free")
-	await walk.call(&"walk_into", (walk.call(&"node", "StickKid") as Npc).global_position + Vector2(0, -8),
-			Vector2(20, 20), Vector2.DOWN)
-	await walk.call(&"frames", 4)
+	assert_true(await walk.call(&"until_talking", 20.0), "the boys spot the hand truck")
 	await walk.call(&"settle")
-	assert_true(GameState.is_flag_set(&"pro_hockey_done"), "sticks handed off")
+	assert_true(GameState.is_flag_set(&"pro_hockey_done"), "the game finished by itself")
 	# Lou, from the left, walking right up to him.
 	var lou: Npc = walk.call(&"node", "Lou")
 	await walk.call(&"walk_into", lou.global_position + Vector2(0, -8), Vector2(20, 20), Vector2.LEFT)

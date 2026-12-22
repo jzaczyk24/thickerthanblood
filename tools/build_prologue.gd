@@ -96,6 +96,9 @@ func _street() -> bool:
 	art.texture = load(DERIVED + "street_1990.png")
 	art.centered = false
 	Parts.own(_root, _ground, art)
+	# The painted back edge of the sidewalk, end to end, so there is no way
+	# into the yards and trees between the buildings.
+	_solid(Rect2(0, 192, 1600, 32))
 	_prop("MoralesHouse", Rect2(40, 40, 248, 184), CLEAR, "", true)
 	_prop("LouBuilding", Rect2(336, 40, 304, 184), CLEAR, "", true)
 	_zone("LouDoorZone", Rect2(452, 224, 56, 30))
