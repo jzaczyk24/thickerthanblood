@@ -21,6 +21,9 @@ extends Node2D
 ## The contextual interact prompt. Made here, not saved in level scenes, so
 ## every level (built by tools or by hand) gets the same one.
 var interact_prompt: InteractPrompt
+## The neighborhood map, in every level its street table knows
+## ([Neighborhood]); null elsewhere, such as the 1990 prologue.
+var neighborhood_map: NeighborhoodMap
 
 
 func _ready() -> void:
@@ -48,6 +51,12 @@ func _ready() -> void:
 	elif not scene_file_path.is_empty():
 		GameState.set_location(scene_file_path, &"")
 	GameState.seam_crossing = {}
+	var place: Neighborhood = Neighborhood.for_level(scene_file_path)
+	if place != null:
+		neighborhood_map = NeighborhoodMap.new()
+		neighborhood_map.name = "NeighborhoodMap"
+		neighborhood_map.setup(self, place)
+		add_child(neighborhood_map)
 	if GameState.is_flag_set(CarArrival.PENDING):
 		GameState.clear_flag(CarArrival.PENDING)
 		var arrival := CarArrival.new()

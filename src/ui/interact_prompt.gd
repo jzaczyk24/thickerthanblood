@@ -90,15 +90,20 @@ func is_showing() -> bool:
 ## The text on the button cap for the current device.
 func glyph() -> String:
 	if not using_gamepad:
-		return _key_name()
+		return key_name(&"interact")
+	return PAD_GLYPHS[pad_family()]
+
+
+## "playstation", "nintendo" or "xbox" (anything else), for button names.
+static func pad_family() -> String:
 	var pads: Array[int] = Input.get_connected_joypads()
 	var pad_name: String = Input.get_joy_name(pads[0]).to_lower() if not pads.is_empty() else ""
 	if pad_name.begins_with("ps") or " ps" in pad_name or "playstation" in pad_name \
 			or "dualshock" in pad_name or "dualsense" in pad_name or "sony" in pad_name:
-		return PAD_GLYPHS["playstation"]
+		return "playstation"
 	if "nintendo" in pad_name or "switch" in pad_name or "joy-con" in pad_name:
-		return PAD_GLYPHS["nintendo"]
-	return PAD_GLYPHS["xbox"]
+		return "nintendo"
+	return "xbox"
 
 
 ## Shown text, for tests: "E Check".
@@ -133,13 +138,14 @@ func _place(size: Vector2) -> Vector2:
 	return rect.position.round()
 
 
-func _key_name() -> String:
-	for event: InputEvent in InputMap.action_get_events(&"interact"):
+## The first key bound to [param action].
+static func key_name(action: StringName) -> String:
+	for event: InputEvent in InputMap.action_get_events(action):
 		var key: InputEventKey = event as InputEventKey
 		if key != null:
 			var code: Key = key.physical_keycode if key.keycode == KEY_NONE else key.keycode
 			return OS.get_keycode_string(code)
-	return "E"
+	return "?"
 
 
 func _build() -> void:
