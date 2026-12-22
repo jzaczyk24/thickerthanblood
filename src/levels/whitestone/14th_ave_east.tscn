@@ -373,6 +373,7 @@ art_modulate = Color(1, 1, 1, 1)
 size = Vector2(24, 10)
 footprint_height = 10.0
 color = Color(0.55, 0.2, 0.2, 1)
+style = &"lawn_chair"
 
 [node name="LawnChair2" parent="World" unique_id=189830719 instance=ExtResource("13_d5q76")]
 unique_name_in_owner = true
@@ -388,6 +389,7 @@ art_modulate = Color(1, 1, 1, 1)
 size = Vector2(24, 10)
 footprint_height = 10.0
 color = Color(0.55, 0.2, 0.2, 1)
+style = &"lawn_chair"
 
 [node name="LawnChair3" parent="World" unique_id=751395555 instance=ExtResource("13_d5q76")]
 unique_name_in_owner = true
@@ -403,6 +405,7 @@ art_modulate = Color(1, 1, 1, 1)
 size = Vector2(24, 10)
 footprint_height = 10.0
 color = Color(0.55, 0.2, 0.2, 1)
+style = &"lawn_chair"
 
 [node name="SummitChatter" type="Area2D" parent="World" unique_id=246499880]
 position = Vector2(1800, 332)
@@ -593,6 +596,7 @@ art_modulate = Color(1, 1, 1, 1)
 size = Vector2(56, 22)
 footprint_height = 22.0
 color = Color(0.55, 0.2, 0.2, 1)
+style = &"couch"
 
 [node name="NeighborA" parent="World" unique_id=1131132575 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("15_e6ob7")]
 position = Vector2(738, 672)

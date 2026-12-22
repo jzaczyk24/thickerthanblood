@@ -174,7 +174,7 @@ func _east() -> void:
 	var guy2: Node2D = _npc("SummitGuy2", chairs + Vector2(32, -4), D + "whitestone_summit_2.txt", 0, "PLACEHOLDER retired guy")
 	var guy3: Node2D = _npc("SummitGuy3", chairs + Vector2(72, -4), D + "whitestone_summit_3.txt", 0, "PLACEHOLDER retired guy")
 	for i: int in 3:
-		_prop("LawnChair%d" % (i + 1), Rect2(chairs + Vector2(-20 + i * 40, -6), Vector2(24, 10)), FABRIC, "", false)
+		_prop("LawnChair%d" % (i + 1), Rect2(chairs + Vector2(-20 + i * 40, -6), Vector2(24, 10)), FABRIC, "", false).set(&"style", &"lawn_chair")
 	_chatter("SummitChatter", Rect2(chairs + Vector2(-96, -32), Vector2(240, 96)), [guy1, guy2, guy3], [
 		"SummitGuy1: PLACEHOLDER overheard: who came home late.",
 		"SummitGuy2: PLACEHOLDER overheard: who's hiring.",
@@ -203,7 +203,7 @@ func _east() -> void:
 	_gate(driver, &"", &"amb_wrong_whitestone_done", false)
 	var pickup: Vector2 = _cell_base(_spot(data, "bulk_pickup"))
 	_npc("SanitationCrew", pickup + Vector2(0, 4), D + "whitestone_bulk_pickup.txt", 4, "PLACEHOLDER sanitation crew")
-	_prop("CurbCouch", Rect2(pickup + Vector2(24, -18), Vector2(56, 22)), FABRIC, "couch (bulk pickup)", true)
+	_prop("CurbCouch", Rect2(pickup + Vector2(24, -18), Vector2(56, 22)), FABRIC, "couch (bulk pickup)", true).set(&"style", &"couch")
 	var chat: Vector2 = _cell_base(_spot(data, "neighbors_chat"))
 	var n1: Node2D = _npc("NeighborA", chat + Vector2(-14, 4), "", 2, "PLACEHOLDER neighbor")
 	var n2: Node2D = _npc("NeighborB", chat + Vector2(14, 4), "", 6, "PLACEHOLDER neighbor")

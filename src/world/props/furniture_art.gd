@@ -103,6 +103,26 @@ static func draw(on: CanvasItem, style: StringName, rect: Rect2, color: Color) -
 			on.draw_rect(Rect2(mid - 2, rect.position.y, 4, rect.size.y), Color(0.3, 0.18, 0.1))
 			on.draw_rect(Rect2(mid - 8, rect.position.y + 6, 16, 4), Color(0.3, 0.18, 0.1))
 			on.draw_line(Vector2(mid - 9, rect.end.y - 6), Vector2(mid + 9, rect.position.y + 10), Color(0.62, 0.66, 0.3), 2.0)
+		&"lawn_chair":
+			# Aluminium frame, webbed seat and back.
+			on.draw_rect(Rect2(rect.position + Vector2(5, -10), Vector2(rect.size.x - 10, 11)), color.darkened(0.2))
+			on.draw_rect(Rect2(rect.position + Vector2(7, -8), Vector2(rect.size.x - 14, 3)), Color(0.9, 0.9, 0.86))
+			on.draw_rect(Rect2(rect.position + Vector2(2, 0), Vector2(rect.size.x - 4, 5)), color)
+			for x: float in [rect.position.x + 3, rect.end.x - 5]:
+				on.draw_rect(Rect2(x, rect.position.y + 5, 2, rect.size.y - 5), Color(0.75, 0.77, 0.8))
+		&"couch":
+			_box(on, Rect2(rect.position + Vector2(0, -8), Vector2(rect.size.x, 16)), color.darkened(0.15))
+			_box(on, Rect2(rect.position + Vector2(0, 6), Vector2(rect.size.x, rect.size.y - 8)), color)
+			for x: float in [rect.position.x, rect.end.x - 8]:
+				_box(on, Rect2(x, rect.position.y, 8, rect.size.y - 2), color.lightened(0.12))
+			on.draw_rect(Rect2(rect.position + Vector2(rect.size.x / 2.0, 7), Vector2(1, rect.size.y - 10)), color.darkened(0.4))
+		&"bike_rack":
+			for i: int in 3:
+				var x: float = rect.position.x + 3 + i * 7
+				on.draw_rect(Rect2(x, rect.position.y, 2, rect.size.y), color)
+				on.draw_rect(Rect2(x + 3, rect.position.y, 2, rect.size.y), color.darkened(0.3))
+				on.draw_rect(Rect2(x, rect.position.y, 5, 2), color)
+			on.draw_rect(Rect2(rect.position.x, rect.end.y - 2, rect.size.x, 2), color.darkened(0.45))
 		&"partition":
 			_box(on, rect, color)
 			on.draw_rect(Rect2(rect.position, Vector2(rect.size.x, 6)), color.lightened(0.25))

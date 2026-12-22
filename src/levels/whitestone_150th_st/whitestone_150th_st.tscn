@@ -105,12 +105,14 @@ position = Vector2(144, 1912)
 size = Vector2(24, 12)
 footprint_height = 8.0
 color = Color(0.55, 0.55, 0.6, 1)
+style = &"bike_rack"
 
 [node name="BikeRack2" parent="World" unique_id=894149069 instance=ExtResource("7_1rlfu")]
 position = Vector2(496, 1912)
 size = Vector2(24, 12)
 footprint_height = 8.0
 color = Color(0.55, 0.55, 0.6, 1)
+style = &"bike_rack"
 
 [node name="BusStop1" parent="World" unique_id=395876576 instance=ExtResource("8_6d53c")]
 position = Vector2(1157, 1592)

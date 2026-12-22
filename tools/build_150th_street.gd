@@ -136,6 +136,8 @@ func _initialize() -> void:
 		block.size = spec[0]
 		block.footprint_height = spec[1]
 		block.color = spec[2]
+		if kind == "bike_rack":
+			block.style = &"bike_rack"
 		_own(root, world, block)
 
 	_add_bus_stops(root, world)
