@@ -53,7 +53,7 @@ func setup(for_level: Level, neighborhood: Neighborhood) -> void:
 
 func _ready() -> void:
 	layer = 38
-	_page = NeighborhoodMapPage.new()
+	_page = _make_page()
 	_page.name = "Page"
 	_page.map = self
 	_page.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -63,6 +63,15 @@ func _ready() -> void:
 	_guard.arm(&"map_open")
 	if not inside.is_empty():
 		GameState.set_flag(found_flag(inside["id"]))
+
+
+func _make_page() -> NeighborhoodMapPage:
+	return NeighborhoodMapPage.new()
+
+
+## The first opening retires the corner tag's hint.
+func _mark_opened() -> void:
+	GameState.set_flag(OPENED_FLAG)
 
 
 func is_open() -> bool:
@@ -77,7 +86,7 @@ func open() -> void:
 	level.player.lock_controls(LOCK)
 	for action: StringName in CLOSERS:
 		_guard.arm(action)
-	GameState.set_flag(OPENED_FLAG)
+	_mark_opened()
 	_page.visible = true
 	_page.queue_redraw()
 	_tag.visible = false

@@ -24,6 +24,9 @@ var interact_prompt: InteractPrompt
 ## The neighborhood map, in every level its street table knows
 ## ([Neighborhood]); null elsewhere, such as the 1990 prologue.
 var neighborhood_map: NeighborhoodMap
+## The same button everywhere else that can be walked: a page naming the
+## place ([MapAreas]). Null where there is a neighborhood map.
+var area_map: AreaMap
 
 
 func _ready() -> void:
@@ -57,6 +60,11 @@ func _ready() -> void:
 		neighborhood_map.name = "NeighborhoodMap"
 		neighborhood_map.setup(self, place)
 		add_child(neighborhood_map)
+	elif MapAreas.has(scene_file_path):
+		area_map = AreaMap.new()
+		area_map.name = "AreaMap"
+		area_map.setup_area(self)
+		add_child(area_map)
 	if GameState.is_flag_set(CarArrival.PENDING):
 		GameState.clear_flag(CarArrival.PENDING)
 		var arrival := CarArrival.new()

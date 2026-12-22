@@ -31,6 +31,7 @@ _Last updated: 2026-12-22._
 
 - A new game starts at full HP (James, playtest 02).
 - Map scale (James, playtest 02): characters 1.25x, vehicles 1.6x, ADR 0028. Derived N/S walks approved.
+- Playtest 03 (same branch): title drum opening (revert: clear `title_render`), house cue in the 2002 kitchen, 1990 N/S walks, hockey ball outline and ring, map button in every walkable scene. Awaiting James's replay.
 - Engine, rendering, structure: ADRs 0001-0009. Combat: ADRs 0010-0016, 0021-0023,
   authority `docs/COMBAT_DESIGN.md`. Progression, economy, side stories, challenges:
   ADRs 0017-0020. Interact prompt: ADR 0024.

@@ -154,7 +154,7 @@ func _draw_side() -> void:
 	var y: float = 20.0
 	var street: String = map.current_street()
 	if not map.inside.is_empty():
-		street = map.inside["name"]
+		street = "%s (inside)" % map.inside["name"]
 	_text(Vector2(SIDE_X, y), street, NORMAL, TITLE)
 	y += 18.0
 	_player(Vector2(SIDE_X + 6, y - 3), Vector2.UP)
