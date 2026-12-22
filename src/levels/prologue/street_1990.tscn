@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="SpriteFrames" path="res://assets/characters/prologue/goalie_frames.tres" id="hockey_goalie"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/prologue/stick_kid_frames.tres" id="hockey_stick_kid"]
 [ext_resource type="Script" path="res://src/levels/prologue/street_1990.gd" id="1_ydwmd"]
 [ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/street_1990.png" id="2_7w8ac"]
 [ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_h0ddu"]
@@ -378,11 +380,13 @@ size = Vector2(140, 40)
 color = Color(0, 0, 0, 0)
 
 [node name="StickKid" parent="World" unique_id=1665228697 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("10_og1ed")]
+frames = ExtResource("hockey_stick_kid")
 unique_name_in_owner = true
 position = Vector2(450, 296)
 dialogue_box = NodePath("../../DialogueBox")
 
 [node name="Goalie" parent="World" unique_id=319835593 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("10_og1ed")]
+frames = ExtResource("hockey_goalie")
 unique_name_in_owner = true
 position = Vector2(600, 426)
 dialogue_box = NodePath("../../DialogueBox")

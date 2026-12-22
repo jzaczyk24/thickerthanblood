@@ -287,7 +287,7 @@ func _into_the_bakery() -> void:
 ## the kids keep playing at the same spot.
 func _setup_hockey() -> void:
 	for kid: Npc in [_stick_kid, _goalie]:
-		kid.scale = Vector2(0.85, 0.85)
+		kid.scale = Vector2.ONE if kid.frames != null else Vector2(0.85, 0.85)
 	var net := HockeyNet.new()
 	net.name = "Net"
 	net.half_width = FRAMING.post_half_width

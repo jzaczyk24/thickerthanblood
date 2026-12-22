@@ -153,8 +153,8 @@ func _street_hockey() -> void:
 			framing.curb_anchor.y + framing.car_lane_offset_y - 40), Vector2(140, 40)), CLEAR, "", false)
 	_art(car, DERIVED + "props/car.png")
 	car.set(&"art_modulate", Color(0.62, 0.74, 1.0))
-	_npc("StickKid", framing.curb_anchor + framing.stick_kid_offset, "", Direction8.SOUTH)
-	_npc("Goalie", framing.curb_anchor + framing.goalie_offset, "", Direction8.NORTH)
+	_npc("StickKid", framing.curb_anchor + framing.stick_kid_offset, "stick_kid", Direction8.SOUTH)
+	_npc("Goalie", framing.curb_anchor + framing.goalie_offset, "goalie", Direction8.NORTH)
 	var puck := Node2D.new()
 	puck.set_script(load("res://src/world/props/hockey_puck.gd"))
 	puck.name = "Puck"

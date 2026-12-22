@@ -237,7 +237,8 @@ func _callback(anchor: Vector2) -> void:
 	Parts.own(_root, node, goal)
 	for kid_name: String in ["StickKid", "Goalie"]:
 		var kid: Node2D = Parts.add_npc(_root, node, kid_name, Vector2.ZERO, "", _box)
-		_debug_name(kid, "PLACEHOLDER kid")
+		var hockey_cast := "stick_kid" if kid_name == "StickKid" else "goalie"
+		kid.set(&"frames", load("res://assets/characters/prologue/" + hockey_cast + "_frames.tres"))
 	var car := Sprite2D.new()
 	car.name = "Car"
 	car.texture = load(ART + "props/sedan.png")
