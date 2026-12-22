@@ -20,7 +20,7 @@ _Last updated: 2026-12-22._
 ## Waiting on James
 
 - Playtest 02: replay; New Game HP (60/100 today, see `docs/engineering/playtest-02-hp.md`);
-  character and car scale; sidestory scripts; art in `docs/MISSING_ASSETS.md`; bus route numbers.
+  sidestory scripts; art in `docs/MISSING_ASSETS.md`; bus route numbers.
 - Gantry balance (PR 45): Movement I length for coordinated play, what exactly "Busiest
   Woman in Queens" requires, HUD window count.
 - Combat evaluation (`docs/COMBAT_EVALUATION.md`): Movement I length, counterplay barely
@@ -30,6 +30,7 @@ _Last updated: 2026-12-22._
 
 ## Important decisions (pointers)
 
+- Map scale (James, playtest 02): characters 1.25x, vehicles 1.6x, ADR 0028. Derived N/S walks approved.
 - Engine, rendering, structure: ADRs 0001-0009. Combat: ADRs 0010-0016, 0021-0023,
   authority `docs/COMBAT_DESIGN.md`. Progression, economy, side stories, challenges:
   ADRs 0017-0020. Interact prompt: ADR 0024.
