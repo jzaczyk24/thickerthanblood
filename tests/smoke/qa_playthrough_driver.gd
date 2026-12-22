@@ -48,17 +48,20 @@ func _run(other_branch: bool, slice_only: bool = false) -> void:
 	var slice_failures: PackedStringArray = []
 	var slice_notes: PackedStringArray = []
 	if tree.current_scene != null:
-		var slice: RefCounted = (load("res://tests/support/slice_walkthrough.gd") as GDScript).new(tree, walk)
+		# The route's save and Continue must not touch a real save.
+		SaveGame.path = _out.path_join("save.json")
+		var slice: RefCounted = (load("res://tests/support/route_walkthrough.gd") as GDScript).new(tree, walk)
 		slice.set(&"on_beat", func(beat: String) -> void:
 			_note("beat " + beat)
 			await _shot(beat))
 		await slice.call(&"run")
+		await slice.call(&"run_route")
 		slice_failures = slice.get(&"failures")
 		slice_notes = slice.get(&"notes")
 	var report := FileAccess.open(_out.path_join("report.txt"), FileAccess.WRITE)
 	report.store_string("QA playthrough (%s branch), %d s\n\n" % ["wait" if other_branch else "come_up", (Time.get_ticks_msec() - _started) / 1000])
 	report.store_string("TIMELINE\n" + "\n".join(_report))
-	report.store_string("\n\nFREDDY'S AND THE FIRST FIGHT\n" + "\n".join(slice_notes))
+	report.store_string("\n\n150TH STREET AND THE ROUTE\n" + "\n".join(slice_notes))
 	report.store_string("\n\nWALK MISSES (approaches the route couldn't make on foot)\n" + "\n".join(walk.get(&"walk_misses")))
 	report.store_string("\n\nFAILURES\n" + "\n".join(walk.get(&"failures")) + "\n" + "\n".join(slice_failures))
 	report.store_string("\n\nTRANSCRIPT\n" + "\n".join(walk.get(&"transcript")))
