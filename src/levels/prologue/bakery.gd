@@ -8,11 +8,20 @@ extends PrologueScene
 const ONE_FLIGHT: String = "res://data/dialogue/prologue_2_one_flight.txt"
 ## Against the shop window, where Sergio can still get out.
 const WINDOW_SPOT: Vector2 = Vector2(245, 202)
+## The counter runs from x 313 to the right edge of the picture, so the baker
+## comes out past that edge and back along the floor in front of it: these two
+## points are just off screen, behind the counter and in front of it.
+const BEHIND_OFFSTAGE: Vector2 = Vector2(668, 138)
+const FRONT_OFFSTAGE: Vector2 = Vector2(668, 290)
+## Where the floor in front of the counter meets its left end.
+const COUNTER_END: Vector2 = Vector2(296, 282)
 
 @onready var _baker: Npc = %Baker
 @onready var _ettore: Npc = %Ettore
 @onready var _spot: StoryProp = %CounterSpot
 @onready var _door: StoryZone = %DoorZone
+
+var _baker_out: bool = false
 
 
 func _begin() -> void:
@@ -64,9 +73,11 @@ func _pickup() -> void:
 	_ettore.set_present(true)
 	await wait(0.6)
 	await _ettore.walk_to(Vector2(200, 230), 60.0)
-	_baker.walk_to(Vector2(290, 230), 60.0)
+	_baker_comes_out()
 	await wait(1.2)
 	await _ettore.walk_to(Vector2(222, 214), 40.0)
+	while not _baker_out:
+		await get_tree().physics_frame
 	await wait(0.4)
 	# They lift it between them and take it out the door to the trunk.
 	pose(_ettore, &"carry", cart.global_position.x < _ettore.global_position.x, true)
@@ -86,6 +97,17 @@ func _pickup() -> void:
 	PrologueMemory.record(PrologueMemory.HAND_TRUCK, "ettore_trunk")
 	PlaceholderSfx.play(self, &"bump", -10.0)
 	await wait(0.8)
-	await _baker.walk_to(Vector2(400, 270), 50.0)
+	# Back along the front of the counter, never across it.
+	await _baker.walk_to(Vector2(290, 262), 60.0)
+	await _baker.walk_to(Vector2(400, 282), 60.0)
 	await wait(1.0)
 	await go_to(MALBA_HOUSE, &"back_step", &"bag", 1.0)
+
+
+func _baker_comes_out() -> void:
+	await _baker.walk_to(BEHIND_OFFSTAGE, 110.0)
+	_baker.global_position = FRONT_OFFSTAGE
+	_baker.reset_physics_interpolation()
+	await _baker.walk_to(COUNTER_END, 130.0)
+	await _baker.walk_to(Vector2(290, 230), 60.0)
+	_baker_out = true

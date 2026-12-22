@@ -229,6 +229,29 @@ func test_no_placeholder_rectangles_in_the_prologue() -> void:
 		level.free()
 
 
+## James, playtest 02: the baker walked through the counter. Watch both of them,
+## feet on every tick, for the whole silent pickup and his walk back.
+func test_nobody_walks_through_the_bakery_counter() -> void:
+	# The display case's front, as drawn (feet behind it are above y 146).
+	var counter := Rect2(314, 146, 326, 108)
+	_go(P.BAKERY, &"pickup", &"entry")
+	var level: PrologueScene = await _await_scene(P.BAKERY)
+	var through := PackedStringArray()
+	var came_out: bool = false
+	for i: int in 60 * 20:
+		await tree.physics_frame
+		if tree.current_scene != level:
+			break
+		for who: String in ["Baker", "Ettore"]:
+			var npc: Node2D = level.world_node(who) as Node2D
+			if npc.visible and counter.has_point(npc.global_position) and through.size() < 3:
+				through.append("%s at %s" % [who, npc.global_position])
+			came_out = came_out or (who == "Baker" and npc.global_position.distance_to(Vector2(290, 230)) < 2.0)
+	assert_true(through.is_empty(), "through the counter: %s" % ", ".join(through))
+	assert_true(came_out, "the baker came out to the cart")
+	assert_true(tree.current_scene != level, "and the scene moved on to Malba")
+
+
 func test_new_game_clears_every_prologue_choice() -> void:
 	for flag: StringName in [&"pro_ride_wait", &"pro_good_tape_taken", &"pro_kitchen_choice", &"pro_stage", &"pro_complete"]:
 		GameState.set_flag(flag)
