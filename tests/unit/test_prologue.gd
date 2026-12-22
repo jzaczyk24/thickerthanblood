@@ -202,6 +202,18 @@ func test_carried_things_stay_in_his_hands() -> void:
 	assert_true(level.player.get_node_or_null(^"Carried") == null, "put down")
 
 
+## James, playtest 02: the phone cord read as a stray white stripe. It runs
+## unbroken from the wall phone, across the step-over, to under the table.
+func test_the_kitchen_cord_is_connected_at_both_ends() -> void:
+	var kitchen: Node = (load(P.MALBA_HOUSE) as PackedScene).instantiate()
+	var cord: Line2D = kitchen.get_node(^"World/Cord") as Line2D
+	assert_true(cord != null, "a line, not a block")
+	var phone: Node2D = kitchen.get_node(^"World/WallPhone")
+	assert_true(absf(cord.points[0].x - phone.position.x) < 4.0 and cord.points[0].y < phone.position.y, "starts at the phone")
+	assert_true(cord.points[-1].x < 126.0 and cord.points[-1].y > 276.0, "ends under the table")
+	kitchen.free()
+
+
 func test_new_game_clears_every_prologue_choice() -> void:
 	for flag: StringName in [&"pro_ride_wait", &"pro_good_tape_taken", &"pro_kitchen_choice", &"pro_stage", &"pro_complete"]:
 		GameState.set_flag(flag)
