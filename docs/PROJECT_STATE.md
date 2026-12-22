@@ -26,7 +26,8 @@ Recently merged: #45 (Gantry balance), #46 (Dee renamed Darius), #47 (resource p
 - Combat evaluation (`docs/COMBAT_EVALUATION.md`): Movement I length, counterplay barely
   moving win rate, status abbreviations clipping. Findings only; no rebalancing without him.
 - macOS release: `tools/macos/release.sh` exports, signs and notarizes. Needs a Developer ID
-  Application certificate and the Godot 4.8 export templates on the Mac; not yet run end to end.
+  Application certificate, the Godot 4.8 export templates and the `ttb-notary` keychain profile.
+  First full run passed Gatekeeper on 2026-12-21.
 
 ## Important decisions (pointers)
 
