@@ -31,6 +31,7 @@ record; supersede it with a new one and update its status line.
 | [0024](0024-contextual-interact-prompt.md) | Props are found through a contextual interact prompt, not captions | Accepted |
 | [0025](0025-single-save-slot.md) | One save slot, written as typed JSON from the live game state | Accepted |
 | [0026](0026-key-items-title-cards-achievements.md) | Key Items, dialogue title cards, achievements and after-fight dialogue | Accepted |
+| [0027](0027-street-table-seams-and-neighborhood-map.md) | One street table behind Whitestone's maps, seams, signs and neighborhood map | Accepted |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.
