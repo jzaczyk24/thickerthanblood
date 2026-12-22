@@ -106,8 +106,10 @@ static func find_event(id_: StringName) -> ProgressionEventData:
 static func get_events() -> Array[ProgressionEventData]:
 	var out: Array[ProgressionEventData] = []
 	for file: String in DirAccess.get_files_at(EVENTS_DIR):
-		if file.ends_with(".tres"):
-			out.append(load(EVENTS_DIR + file) as ProgressionEventData)
+		# In an export the file is listed as .tres.remap.
+		var name: String = file.trim_suffix(".remap")
+		if name.ends_with(".tres"):
+			out.append(load(EVENTS_DIR + name) as ProgressionEventData)
 	return out
 
 

@@ -25,7 +25,9 @@ Recently merged: #45 (Gantry balance), #46 (Dee renamed Darius), #47 (resource p
   "Busiest Woman in Queens" requires, HUD window count.
 - Combat evaluation (`docs/COMBAT_EVALUATION.md`): Movement I length, counterplay barely
   moving win rate, status abbreviations clipping. Findings only; no rebalancing without him.
-- macOS distribution/signing (before 0.1 task 22).
+- macOS release: `tools/macos/release.sh` exports, signs and notarizes. Needs a Developer ID
+  Application certificate, the Godot 4.8 export templates and the `ttb-notary` keychain profile.
+  First full run passed Gatekeeper on 2026-12-21.
 
 ## Important decisions (pointers)
 
