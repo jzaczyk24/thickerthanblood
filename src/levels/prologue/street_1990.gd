@@ -293,7 +293,10 @@ func _back_down() -> void:
 func _into_the_bakery() -> void:
 	if _owes_the_baker_an_answer():
 		await _baker_asks_for_the_cart()
-		return
+		# He asked at his own door: once answered, carry on inside rather than
+		# leave Sergio standing in the doorway.
+		if not GameState.is_flag_set(&"pro_baker_asked"):
+			return
 	if cart.is_pushed() and cart.cargo != HandTruck.Cargo.EMPTY:
 		show_hint(&"car_first" if cart.cargo == HandTruck.Cargo.STEREO else &"fridge_first")
 		return
