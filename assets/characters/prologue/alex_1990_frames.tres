@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/environment/prologue/before_eleven/cast/alex_1990_sheet.png" id="1_vtynj"]
 [ext_resource type="Texture2D" path="res://assets/environment/prologue/before_eleven/cast/alex_1990_actions.png" id="2_s1uih"]
+[ext_resource type="Texture2D" path="res://assets/characters/derived/alex_1990_walk_ns.png" id="3_s1uih"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3vgdp"]
 atlas = ExtResource("1_vtynj")
@@ -84,20 +85,20 @@ atlas = ExtResource("1_vtynj")
 region = Rect2(192, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y08kx"]
-atlas = ExtResource("1_vtynj")
-region = Rect2(48, 384, 48, 64)
+atlas = ExtResource("3_s1uih")
+region = Rect2(0, 64, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xxa7r"]
-atlas = ExtResource("1_vtynj")
-region = Rect2(96, 384, 48, 64)
+atlas = ExtResource("3_s1uih")
+region = Rect2(48, 64, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m242n"]
-atlas = ExtResource("1_vtynj")
-region = Rect2(144, 384, 48, 64)
+atlas = ExtResource("3_s1uih")
+region = Rect2(96, 64, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0elj"]
-atlas = ExtResource("1_vtynj")
-region = Rect2(192, 384, 48, 64)
+atlas = ExtResource("3_s1uih")
+region = Rect2(144, 64, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qroro"]
 atlas = ExtResource("1_vtynj")
@@ -132,20 +133,20 @@ atlas = ExtResource("1_vtynj")
 region = Rect2(192, 320, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tu3m5"]
-atlas = ExtResource("1_vtynj")
-region = Rect2(48, 128, 48, 64)
+atlas = ExtResource("3_s1uih")
+region = Rect2(0, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n2nkj"]
-atlas = ExtResource("1_vtynj")
-region = Rect2(96, 128, 48, 64)
+atlas = ExtResource("3_s1uih")
+region = Rect2(48, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rfang"]
-atlas = ExtResource("1_vtynj")
-region = Rect2(144, 128, 48, 64)
+atlas = ExtResource("3_s1uih")
+region = Rect2(96, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_crt3i"]
-atlas = ExtResource("1_vtynj")
-region = Rect2(192, 128, 48, 64)
+atlas = ExtResource("3_s1uih")
+region = Rect2(144, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5qv7a"]
 atlas = ExtResource("1_vtynj")

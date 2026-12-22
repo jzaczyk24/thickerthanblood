@@ -72,6 +72,40 @@ func test_derived_walks_alternate_feet() -> void:
 			assert_eq(second.get_used_rect().end.y, 64, "%s row %d keeps a foot on the ground" % [who, row])
 
 
+## Playtest 03: the same for the 1990 boys, over James's Before Eleven sheets
+## (column 0 idle, columns 1-4 walk; rows e, se, s, sw, w, nw, n, ne).
+func test_1990_boys_derive_only_their_north_and_south_walks() -> void:
+	for who: String in ["sergio_1990", "alex_1990"]:
+		var frames: SpriteFrames = load("res://assets/characters/prologue/%s_frames.tres" % who)
+		var sheet_path: String = "res://assets/environment/prologue/before_eleven/cast/%s_sheet.png" % who
+		for direction: int in Direction8.COUNT:
+			for moving: bool in [false, true]:
+				var animation: StringName = DirectionalSprite.animation_name(direction, moving)
+				var derived: bool = animation in [&"walk_n", &"walk_s"]
+				for i: int in frames.get_frame_count(animation):
+					var atlas := frames.get_frame_texture(animation, i) as AtlasTexture
+					assert_eq(atlas.atlas.resource_path, "res://assets/characters/derived/%s_walk_ns.png" % who if derived
+							else sheet_path, "%s %s %d" % [who, animation, i])
+
+
+## Narrower than the idle they come from, feet alternating, one foot always down.
+func test_1990_walks_are_narrow_and_alternate() -> void:
+	for who: String in ["sergio_1990", "alex_1990"]:
+		var sheet: Image = (load("res://assets/characters/derived/%s_walk_ns.png" % who) as Texture2D).get_image()
+		var source: Image = (load("res://assets/environment/prologue/before_eleven/cast/%s_sheet.png" % who) as Texture2D).get_image()
+		for row: int in 2:
+			var idle: Image = source.get_region(Rect2i(0, [2, 6][row] * 64, 48, 64))
+			var frames: Array[Image] = []
+			for i: int in 4:
+				frames.append(sheet.get_region(Rect2i(i * 48, row * 64, 48, 64)))
+				assert_eq(frames[i].get_used_rect().end.y, idle.get_used_rect().end.y, "%s row %d frame %d grounded" % [who, row, i])
+				# Below the knee: the feet stand closer together than in the idle.
+				assert_true(frames[i].get_region(Rect2i(0, 56, 48, 8)).get_used_rect().size.x
+						< idle.get_region(Rect2i(0, 56, 48, 8)).get_used_rect().size.x, "%s row %d frame %d narrow" % [who, row, i])
+				assert_true(frames[i].get_used_rect().size.x <= idle.get_used_rect().size.x, "%s: arms no wider" % who)
+			assert_true(frames[0].get_data() != frames[2].get_data(), "%s row %d alternates" % [who, row])
+
+
 func test_starts_idle_facing_south() -> void:
 	assert_eq(sprite.animation, &"idle_s")
 	assert_true(sprite.is_playing(), "playing")

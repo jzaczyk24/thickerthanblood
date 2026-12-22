@@ -12,6 +12,8 @@ extends SceneTree
 ## object at its suggested display size. After importing them, the second run
 ## writes a SpriteFrames per cast sheet into assets/characters/prologue/.
 ## Everything it writes is derived: rerun it rather than editing the outputs.
+## --frames resets the boys' walk_s and walk_n: run tools/make_walk_ns.gd
+## after it.
 
 const PACK: String = "res://assets/environment/prologue/before_eleven/"
 const OUT: String = "res://assets/environment/prologue/derived/"

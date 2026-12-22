@@ -60,6 +60,7 @@ the project files under `thicker-than-blood/playtest-02/screens/phase3/`.
 | Asset | Size and frames | Now | Reference |
 |---|---|---|---|
 | Brothers' straight north and south walks | 48x64, rows S and N, 4 frames each at 8 fps (narrow stance, elbows in, weight and feet alternating) | Derived from each idle frame by `tools/make_walk_ns.gd`; side and diagonal frames are James's, unchanged | `walk_ns_before_after.gif`, `walk_ns_frame_strip.png` |
+| Sergio and Alex at sixteen (1990): straight north and south walks | 48x64 cells, sheet rows S (row 3) and N (row 7) of `cast/*_1990_sheet.png`, columns 1-4 walk, 8 fps (narrow stance, elbows in, weight and feet alternating) | Derived from each idle frame by `tools/make_walk_ns.gd` (run after `bake_before_eleven.gd --frames`); side and diagonal frames are James's, unchanged | `walk_ns_1990_three_cycles.gif` |
 | 1990 Sergio and Alex map sprites | 48x64, 8 rows x 5 columns, visibly shorter than an adult (about 48 px of figure against 63; 60 against 79 on screen) | Kids' sprites are about as tall as the adults | `scale_characters_home.png` |
 | Characters at native 1.25x | 60x80 cells, same layout (do not upscale) | 48x64 scaled 1.25x in game | `screens/scale/` |
 | 1990 and 2002 sedans at native 1.6x | 1990 side view 266x96; 2002 top view 115x202 canvas (about 197x109 of car) | 166x60 and 72x126 scaled 1.6x | `screens/scale/` |
