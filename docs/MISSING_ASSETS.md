@@ -1,4 +1,4 @@
-# Missing assets and placeholders (as of 2026-12-20)
+# Missing assets and placeholders (as of 2026-12-22)
 
 One list for review. The detailed tables stay where they were:
 [PROLOGUE.md](PROLOGUE.md#missing-art),
@@ -44,3 +44,23 @@ Placeholders to replace: Pippo (orange kitten sprite `assets/placeholder/props/k
 the meow, hiss and purr sounds (`assets/placeholder/sfx/`, synthesised), the parked car
 (stock sedan prop), the two Tough Guys and the pizza-place man (generic NPC sprites), and
 portraits for Mrs. Russo, the old man and the tough guys.
+
+## Playtest 02: art and animation pass (production art needed)
+
+All sheets follow the existing character layout unless noted: 48x64 cells,
+rows E, SE, S, SW, W, NW, N, NE, column 0 idle, columns 1-4 the walk at 8 fps,
+transparent background, feet on the bottom row. Screenshots are 640x360, in
+the project files under `thicker-than-blood/playtest-02/screens/phase3/`.
+
+| Asset | Size and frames | Now | Reference |
+|---|---|---|---|
+| Brothers' straight north and south walks | 48x64, rows S and N, 4 frames each at 8 fps (narrow stance, elbows in, weight and feet alternating) | Derived from each idle frame by `tools/make_walk_ns.gd`; side and diagonal frames are James's, unchanged | `walk_ns_before_after.gif`, `walk_ns_frame_strip.png` |
+| 1990 Sergio and Alex map sprites | 48x64, 8 rows x 5 columns, visibly shorter than an adult (about 48 px of figure against 63) | Kids' sprites are about as tall as the adults (61 px) | `scale_characters_home.png` |
+| Character scale decision | If 1.25x or 1.5x is chosen: redraw at 60x80 or 72x96, do not upscale | 48x64 in game, unchanged | `scale_characters_home.png`, `_shop.png`, `_street.png` |
+| 1990 and 2002 sedans | Side view about 215x80 (1.3x) or 266x96 (1.6x); top view 160x88 or 197x109 | 166x60 and 123x68 | `scale_cars_1990_car.png`, `scale_cars_2002_sedan.png` |
+| 2002 street hockey kids | Two sheets, 48x64, 8 rows x 5 columns, 2002 clothes and sticks | The 1990 sheets, so they do not read as a later generation | `hockey_2002_arrives.png` |
+| Townspeople: Mrs. Russo, Pippo's owner cast (two tough guys, old man, pizza-place man), deli, pizzeria, bodega, clothing and electronics clerks, barber, Q14 woman, mechanic, sanitation crew, three retired guys, two neighbors, communion kid and mother, lost driver, deli regulars | 48x64, 8 rows x 5 columns (idle only is enough for people who never walk); the kid about 48 px tall | 32x48 placeholder figure in twelve colorways | `townspeople_14th_ave_after.png`, `interior_*_after.png` |
+| Interior rooms: pizzeria, bodega, clothing shop, deli, barber, electronics, 2002 Morales apartment | One painted background per room at room size (pizzeria 640x384, bodega and clothing 512x360 approx., Whitestone rooms 384-512 x 320-384), with the doorway bottom center; counters, shelves, racks and tables as separate bottom-anchored cutouts so people sort behind them | Drawn shapes (`src/world/props/interior_shell.gd`, `furniture_art.gd`) | `interior_*_before.png`, `interior_*_after.png` |
+| Street hockey goal | 48x32 front view, one frame (1990 and 2002) | Drawn net (`hockey_net.gd`) | `hockey_1990_play.png`, `hockey_2002_net_to_curb.png` |
+| Lawn chair, curb couch, bike rack | 24x20, 56x30, 24x14, one frame each | Drawn shapes | `townspeople_14th_ave_after.png`, `bulk_pickup_after.png` |
+| Ettore behind the wheel (bedroom window) | 14x12 cutout | Grey block | listed above |
