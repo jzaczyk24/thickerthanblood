@@ -521,3 +521,24 @@ func test_mrs_russo_still_talks_after_completion() -> void:
 	var lines: PackedStringArray = _talk("pinche_gato_russo.txt")
 	assert_true(lines.size() > 0)
 	assert_true(Quests.is_done(QUEST))
+
+
+## James, playtest 02: "I started the fight low." Health is carried exactly,
+## never changed on the way (docs/engineering/playtest-02-hp.md).
+func test_health_and_stamina_are_carried_to_the_fight_and_through_continue() -> void:
+	var sergio: CharacterState = _sergio()
+	assert_eq(sergio.health, GameStateNode.STARTING_HEALTH, "New Game's placeholder start")
+	sergio.take_damage(17)
+	sergio.spend_stamina(9)
+	var health: int = sergio.health
+	var stamina: int = sergio.stamina
+	await _go(GameState.FIRST_LEVEL)
+	await _go("res://src/levels/bodega/bodega.tscn", &"entrance")
+	await _go("res://src/levels/whitestone/12th_road.tscn", &"from_150th")
+	GameState.start_encounter(FIGHT, Vector2.ZERO, Vector2.DOWN)
+	assert_eq([_sergio().health, _sergio().stamina], [health, stamina], "at the fight")
+	GameState.leave_encounter()
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(SaveGame.snapshot(GameState, Vector2.ZERO, Vector2.DOWN)))
+	GameState.reset()
+	assert_true(SaveGame.restore(GameState, saved))
+	assert_eq([_sergio().health, _sergio().stamina], [health, stamina], "after Continue")
