@@ -16,7 +16,7 @@ Ettore (neutral): You want me to come up with you or wait in the car?
 
 == wait_in_car
 ~ set pro_ride_wait
-Ettore (neutral): Okay. I’m right outside.
+Ettore (neutral): Okay. I’ll be right outside.
 
 # Come up with me: at the closet.
 == bags

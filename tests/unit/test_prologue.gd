@@ -120,7 +120,7 @@ func test_full_prologue_wait_in_car_socks_first_leave_tape_follow_alex() -> void
 	assert_eq(GameState.get_flag(&"pro_kitchen_choice"), "follow")
 	assert_true(await _await_scene(GameState.FIRST_LEVEL) != null, "on 150th Street, 2002")
 	var lines: PackedStringArray = walk.get(&"transcript")
-	assert_true(lines.has("Ettore: Okay. I’m right outside."))
+	assert_true(lines.has("Ettore: Okay. I’ll be right outside."))
 	assert_true(lines.has("Sergio: Apparently."))
 	assert_eq(PrologueMemory.recall(PrologueMemory.LESSON), 0, "lesson skipped")
 	assert_true(PrologueMemory.recall(PrologueMemory.STREET_HOCKEY, false), "the shift ends with the car either way")
