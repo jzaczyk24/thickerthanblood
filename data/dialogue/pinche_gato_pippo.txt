@@ -21,6 +21,7 @@ Sergio stands and looks at his hand.
 Sergio: ...pinche gato.
 ~ do title_card_pinche_gato
 Sergio: Fine. We do this the hard way.
+~ do pg_old_man_walks_over
 Old Man: That kitten's been under there all morning.
 Sergio: Almost like he likes it.
 Old Man: (Laughs) Yeah. He yours?

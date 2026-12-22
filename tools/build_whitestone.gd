@@ -31,6 +31,7 @@ const TWELFTH: String = DIR + "12th_road.tscn"
 const TWELFTH_DATA: String = "res://tools/data/12th_road_blockout.json"
 const TWELFTH_ART: String = DIR + "12th_road_art.tscn"
 const PET_SCRIPT: String = "res://src/world/neighborhood/pet.gd"
+const WALK_SCRIPT: String = "res://src/world/neighborhood/walk_on_event.gd"
 const MEOW_SCRIPT: String = "res://src/world/neighborhood/pinche_gato_meow.gd"
 const CAST_SCRIPT: String = "res://src/world/neighborhood/street_cast.gd"
 const KITTEN: String = "res://assets/placeholder/props/kitten.png"
@@ -323,7 +324,10 @@ func _twelfth_road() -> void:
 	var russo: Node2D = _npc("MrsRusso", house + Vector2(0, -4), D + "pinche_gato_russo.txt", 0, "PLACEHOLDER Mrs. Russo")
 	_marker(russo, PG_QUEST, [0, 6])
 	var pippo_home: Node2D = _pet("PippoHome", house + Vector2(44, -2), D + "pinche_gato_pippo_home.txt", "Pet")
-	_gate(pippo_home, &"pg_rescued", &"")
+	# Beside her from the moment he's handed over; completed saves predate that
+	# flag, so the finished quest shows him too.
+	_gate(pippo_home, &"pg_pippo_home", &"")
+	pippo_home.get_node(^"FlagGate").set(&"or_show_if", &"quest_substory_01_pinche_gato_done")
 
 	# The driveway: the parked car, the two men, the old man, and Pippo under it.
 	var car_base: Vector2 = _cell_base(_spot(data, "driveway_car"))
@@ -334,8 +338,17 @@ func _twelfth_road() -> void:
 	for man: Node2D in [man1, man2]:
 		_marker(man, PG_QUEST, [2])
 		_gate_value(man, PG_STAGE_FLAG, "2")
-	var old_man: Node2D = _npc("OldMan", _cell_base(_spot(data, "driveway_old_man")) + Vector2(0, -4), D + "pinche_gato_old_man.txt", 4, "PLACEHOLDER old man")
-	_gate(old_man, &"pg_after_fight_seen", &"")
+	# In the yard at the back of the driveway from the first visit, watching
+	# the car; he walks over when he speaks up (pinche_gato_pippo.txt).
+	var old_man: Node2D = _npc("OldMan", _cell_base(_spot(data, "driveway_old_man")) + Vector2(0, -4), D + "pinche_gato_old_man.txt", 5, "PLACEHOLDER old man")
+	var walk := Node.new()
+	walk.set_script(load(WALK_SCRIPT))
+	walk.name = "WalkOver"
+	walk.set(&"event", &"pg_old_man_walks_over")
+	walk.set(&"to", car_base + Vector2(100, 40))
+	walk.set(&"facing_after", 4)
+	Parts.own(_root, old_man, walk)
+	walk.set(&"dialogue_box", _box)
 	var pippo: Node2D = _pet("PippoUnderTheCar", car_base + Vector2(-30, 12), D + "pinche_gato_pippo.txt", "Check")
 	_gate(pippo, &"pg_after_fight_seen", &"pg_rescued")
 	var pippo_marker := Node2D.new()

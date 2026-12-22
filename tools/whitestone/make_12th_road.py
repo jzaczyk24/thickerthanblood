@@ -56,7 +56,7 @@ def twelfth():
     b.spot("russo_house", 64, base.NORTH_FRONT + 1)
     b.spot("driveway_car", 53, 24)
     b.spot("driveway_men", 53, 22)
-    b.spot("driveway_old_man", 56, base.SOUTH_WALK + 1)
+    b.spot("driveway_old_man", 57, 26)
     return b
 
 

@@ -20,6 +20,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/leather_frames.tres" id="18_85dff"]
 [ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/tracksuit_frames.tres" id="19_4b345"]
 [ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/old_man_frames.tres" id="20_d9874"]
+[ext_resource type="Script" path="res://src/world/neighborhood/walk_on_event.gd" id="21_34860"]
 [ext_resource type="Script" path="res://src/world/neighborhood/pinche_gato_meow.gd" id="17_kt6b6"]
 [ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="18_gltos"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/mailbox.png" id="19_83c3r"]
@@ -172,7 +173,8 @@ verb = "Pet"
 
 [node name="FlagGate" type="Node" parent="World/PippoHome" unique_id=590056664]
 script = ExtResource("13_bkwo2")
-show_if = &"pg_rescued"
+show_if = &"pg_pippo_home"
+or_show_if = &"quest_substory_01_pinche_gato_done"
 
 [node name="DrivewayCar" parent="World" unique_id=1475535332 instance=ExtResource("14_xhdis")]
 unique_name_in_owner = true
@@ -253,10 +255,10 @@ show_if = &"quest_substory_01_pinche_gato"
 show_if_value = "2"
 
 [node name="OldMan" parent="World" unique_id=1178078554 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("9_ddb3w")]
-position = Vector2(1808, 696)
+position = Vector2(1840, 856)
 dialogue_path = "res://data/dialogue/pinche_gato_old_man.txt"
 dialogue_box = NodePath("../../DialogueBox")
-start_facing = 4
+start_facing = 5
 frames = ExtResource("20_d9874")
 
 [node name="DebugName" type="Label" parent="World/OldMan" unique_id=967928186 groups=["debug_only"]]
@@ -271,9 +273,12 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER old man"
 horizontal_alignment = 1
 
-[node name="FlagGate" type="Node" parent="World/OldMan" unique_id=1198383696]
-script = ExtResource("13_bkwo2")
-show_if = &"pg_after_fight_seen"
+[node name="WalkOver" type="Node" parent="World/OldMan" unique_id=686460837 node_paths=PackedStringArray("dialogue_box")]
+script = ExtResource("21_34860")
+dialogue_box = NodePath("../../../DialogueBox")
+event = &"pg_old_man_walks_over"
+to = Vector2(1812, 836)
+facing_after = 4
 
 [node name="PippoUnderTheCar" type="Node2D" parent="World" unique_id=1551836350 node_paths=PackedStringArray("dialogue_box")]
 position = Vector2(1682, 808)

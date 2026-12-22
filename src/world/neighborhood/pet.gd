@@ -56,6 +56,8 @@ func set_present(value: bool) -> void:
 	if interactable != null:
 		interactable.enabled = value
 		interactable.monitorable = value
+		# Also off the interact layer, so a hidden pet can't hide what's behind it.
+		interactable.collision_layer = Interactable.LAYER_BIT if value else 0
 
 
 func talk() -> void:

@@ -430,6 +430,9 @@ func test_twelfth_road_cast_and_gating() -> void:
 	assert_true(not (guys as CanvasItem).visible, "tough guys wait for stage 2")
 	assert_true(not (pippo as CanvasItem).visible, "Pippo hidden at first")
 	assert_true(not (home as CanvasItem).visible, "Pippo not home yet")
+	var old_men: Array[Node] = level.find_children("OldMan*", "Npc", true, false)
+	assert_eq(old_men.size(), 1, "one old man")
+	assert_true((old_men[0] as CanvasItem).visible, "in his yard from the first visit")
 
 
 func test_twelfth_road_at_stage_two_and_three_and_home() -> void:
@@ -450,7 +453,82 @@ func test_twelfth_road_at_stage_two_and_three_and_home() -> void:
 	GameState.set_flag(&"pg_rescued")
 	level = await _go(ROAD, &"from_150th")
 	assert_true(not (level.find_child("PippoUnderTheCar", true, false) as CanvasItem).visible, "Pippo left the car")
-	assert_true((level.find_child("PippoHome", true, false) as CanvasItem).visible, "Pippo at home")
+	_assert_pippo_home(level, false)
+
+
+## Beside Mrs. Russo, or not there at all: nothing to see, pet or bump into.
+func _assert_pippo_home(level: Level, there: bool) -> void:
+	var home: Pet = level.find_child("PippoHome", true, false) as Pet
+	assert_eq(home.visible, there, "Pippo beside Mrs. Russo")
+	assert_eq(home.interactable.enabled, there)
+	assert_eq(home.interactable.collision_layer != 0, there)
+	assert_true(home.find_children("*", "PhysicsBody2D", true, false).is_empty(), "never blocks")
+
+
+## Playtest 03: finding him and giving him back are separate events.
+func test_pippo_appears_at_the_handoff_and_not_before() -> void:
+	_play_to(5)
+	var level: Level = await _go(ROAD, &"from_150th")
+	var car_pippo: CanvasItem = level.find_child("PippoUnderTheCar", true, false) as CanvasItem
+	assert_true(car_pippo.visible, "under the car while he's searched for")
+	_assert_pippo_home(level, false)
+	_talk("pinche_gato_pippo.txt")
+	await physics_frames(2)
+	assert_true(not car_pippo.visible, "walking back: not under the car")
+	_assert_pippo_home(level, false)
+	# Leave and reload between rescue and return.
+	level.free()
+	tree.current_scene = null
+	GameState.set_location(ROAD, &"from_150th")
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(SaveGame.snapshot(GameState, Vector2.ZERO, Vector2.DOWN)))
+	GameState.reset()
+	assert_true(SaveGame.restore(GameState, saved))
+	level = await _go(ROAD, &"from_150th")
+	_assert_pippo_home(level, false)
+	# The reunion: hidden until she has him.
+	var russo: Npc = level.find_child("MrsRusso", true, false) as Npc
+	var home: Pet = level.find_child("PippoHome", true, false) as Pet
+	var seen: Array = []
+	level.dialogue_box.event_raised.connect(func(event_name: StringName) -> void:
+		seen.append(event_name))
+	russo.talk_to(level.player)
+	for i: int in 600:
+		if not level.dialogue_box.is_open():
+			break
+		Input.action_press(&"interact")
+		await physics_frames(2)
+		Input.action_release(&"interact")
+		await physics_frames(2)
+	assert_true(Quests.is_done(QUEST))
+	assert_eq(seen.count(&"pinche_gato_handoff"), 1, "handed over once")
+	_assert_pippo_home(level, true)
+	level.free()
+	tree.current_scene = null
+	level = await _go(ROAD, &"from_150th")
+	_assert_pippo_home(level, true)
+	assert_true(not (level.find_child("PippoUnderTheCar", true, false) as CanvasItem).visible)
+
+
+func test_a_completed_save_from_before_the_handoff_still_shows_pippo() -> void:
+	_play_to(6)
+	_talk("pinche_gato_russo.txt")
+	GameState.clear_flag(&"pg_pippo_home")
+	var level: Level = await _go(ROAD, &"from_150th")
+	_assert_pippo_home(level, true)
+
+
+func test_the_old_man_walks_over_when_he_speaks_up() -> void:
+	_play_to(3)
+	var level: Level = await _go(ROAD, &"from_150th")
+	var old_man: Npc = level.find_child("OldMan", true, false) as Npc
+	var yard: Vector2 = old_man.global_position
+	var walk: WalkOnEvent = old_man.get_node(^"WalkOver")
+	assert_eq(walk.dialogue_box, level.dialogue_box)
+	level.dialogue_box.event_raised.emit(&"pg_old_man_walks_over")
+	for i: int in 180:
+		await tree.physics_frame
+	assert_vec_almost_eq(old_man.global_position, walk.to, 0.5)
+	assert_true(yard.distance_to(walk.to) > 16.0)
 
 
 func test_streets_connect_both_ways() -> void:

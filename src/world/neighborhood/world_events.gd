@@ -95,6 +95,11 @@ static func handle(event: StringName) -> PackedStringArray:
 		"give_can_of_tuna":
 			# Free, and once: the loot flag guards it, not the player's money.
 			notes.append_array(GameState.award_loot(TUNA_LOOT, [load(CAN_OF_TUNA) as ItemData]))
+		"pinche_gato_handoff":
+			# Pippo is in Mrs. Russo's arms: he shows beside her from here on.
+			GameState.set_flag(&"pg_pippo_home")
+		"pg_old_man_walks_over":
+			pass # His WalkOnEvent node does it.
 		"use_can_of_tuna":
 			GameState.inventory.remove(load(CAN_OF_TUNA) as ItemData)
 		"pinche_gato_lunch":
