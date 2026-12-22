@@ -37,6 +37,12 @@ var playing: bool = false
 
 func _ready() -> void:
 	_camera_point.position = FRAMING.camera_center(anchor) - position
+	# The same drawn net as 1990, not the flat bar it was blocked out with.
+	var net := HockeyNet.new()
+	net.name = "Net"
+	net.half_width = FRAMING.post_half_width
+	_goal.add_child(net)
+	(_goal.get_node(^"Visual") as CanvasItem).visible = false
 	_set_scene_visible(false)
 
 

@@ -383,6 +383,15 @@ func test_callback_uses_the_1990_framing_on_the_bakery_curb() -> void:
 
 # ---- the apartment ----------------------------------------------------------------
 
+## Playtest 02: the 2002 net is drawn like 1990's, not a red bar.
+func test_the_callback_goal_is_a_net() -> void:
+	var east: Node = (load("res://src/levels/whitestone/14th_ave_east.tscn") as PackedScene).instantiate()
+	scratch.add_child(east)
+	var goal: Node = east.get_node(^"World/CarCallback/Goal")
+	assert_true(goal.get_node_or_null(^"Net") is HockeyNet, "net")
+	assert_true(not (goal.get_node(^"Visual") as CanvasItem).visible, "no flat rectangle")
+
+
 func test_hall_closet_and_the_palm() -> void:
 	var home: Level = await _go(APARTMENT)
 	var closet: LootContainer = home.get_node(^"World/HallCloset")
