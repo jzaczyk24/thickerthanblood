@@ -33,7 +33,7 @@ func _ready() -> void:
 	if GameState.level_path == scene_file_path and GameState.has_return_point:
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false
-		player.global_position = GameState.return_position
+		player.global_position = _open_ground(GameState.return_position)
 		player.facing = GameState.return_facing
 		player.reset_physics_interpolation()
 		camera.snap_to_target()
@@ -42,10 +42,12 @@ func _ready() -> void:
 		var spawn: SpawnPoint = find_spawn(GameState.spawn)
 		if spawn != null:
 			place_player(spawn)
+			_carry_on_across_seam(spawn)
 		else:
 			push_warning("%s has no spawn point %s" % [scene_file_path, GameState.spawn])
 	elif not scene_file_path.is_empty():
 		GameState.set_location(scene_file_path, &"")
+	GameState.seam_crossing = {}
 	if GameState.is_flag_set(CarArrival.PENDING):
 		GameState.clear_flag(CarArrival.PENDING)
 		var arrival := CarArrival.new()
@@ -74,6 +76,48 @@ func find_spawn(id: StringName) -> SpawnPoint:
 		if spawn != null and spawn.id == id and is_ancestor_of(spawn):
 			return spawn
 	return null
+
+
+## Walked here along a street: same spot on the curb, same heading, and the
+## companion where he was.
+func _carry_on_across_seam(spawn: SpawnPoint) -> void:
+	if GameState.seam_crossing.is_empty():
+		return
+	var at: Vector2 = GameState.seam_crossing[&"position"]
+	if spawn.facing.x != 0.0:
+		at.x = spawn.global_position.x
+	else:
+		at.y = spawn.global_position.y
+	player.global_position = at
+	player.facing = GameState.seam_crossing[&"facing"]
+	player.reset_physics_interpolation()
+	var companion: Follower = get_node_or_null(^"World/Alex") as Follower
+	if companion != null and companion.leader == player:
+		companion.place_at(at + GameState.seam_crossing[&"companion"])
+	camera.snap_to_target()
+
+
+## [param at], or the nearest open tile when the map has changed since (an
+## old save made where a wall now stands).
+func _open_ground(at: Vector2) -> Vector2:
+	var walls: TileMapLayer = get_node_or_null(^"World/Buildings") as TileMapLayer
+	if walls == null or walls.tile_set == null:
+		return at
+	# The feet circle's centre, 8 px above the origin.
+	var home: Vector2i = walls.local_to_map(at + Vector2(0.0, -8.0))
+	if walls.get_cell_source_id(home) == -1:
+		return at
+	var best: Vector2 = at
+	var nearest: float = INF
+	for dy: int in range(-8, 9):
+		for dx: int in range(-8, 9):
+			var cell: Vector2i = home + Vector2i(dx, dy)
+			if walls.get_cell_source_id(cell) == -1 and walls.get_used_rect().has_point(cell):
+				var spot: Vector2 = walls.map_to_local(cell) + Vector2(0.0, 8.0)
+				if spot.distance_to(at) < nearest:
+					nearest = spot.distance_to(at)
+					best = spot
+	return best
 
 
 func place_player(spawn: SpawnPoint) -> void:

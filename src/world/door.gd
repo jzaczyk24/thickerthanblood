@@ -41,4 +41,10 @@ func use() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
+		_before_use(body as Player)
 		use()
+
+
+## For doors that carry something over with the player ([StreetSeam]).
+func _before_use(_player: Player) -> void:
+	pass

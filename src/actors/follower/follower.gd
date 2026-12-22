@@ -64,6 +64,18 @@ func snap_behind_leader() -> void:
 
 
 
+## Puts the follower at [param at], keeping step with where the leader is now
+## (walking from one street map into the next).
+func place_at(at: Vector2) -> void:
+	_facing = leader.facing
+	global_position = at
+	_trail = [at, leader.global_position]
+	_last_leader_position = leader.global_position
+	reset_physics_interpolation()
+	if _sprite != null:
+		_sprite.show_state(_facing_index(), false)
+
+
 ## Turns to face [param direction] (a vector) while standing, for staging
 ## while the follower has no leader.
 func face(direction: Vector2, walking: bool = false) -> void:

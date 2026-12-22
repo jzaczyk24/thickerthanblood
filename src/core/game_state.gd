@@ -60,6 +60,11 @@ var encounter: EncounterData
 var return_position: Vector2 = Vector2.ZERO
 var return_facing: Vector2 = Vector2.DOWN
 var has_return_point: bool = false
+## Set by a [StreetSeam] while one street carries on into the next map:
+## where the player lands there ("position"), which way they were facing
+## ("facing") and where their companion walks, from them ("companion").
+## [Level] uses it once on arrival. Never saved.
+var seam_crossing: Dictionary[StringName, Vector2] = {}
 ## Tallies from the last fight (items used, counters landed, turns), for
 ## challenge rules. Set by the combat scene before finish_encounter.
 var last_battle: Dictionary = {}
@@ -129,6 +134,7 @@ func reset() -> void:
 	spawn = &""
 	encounter = null
 	has_return_point = false
+	seam_crossing = {}
 	money_changed.emit(money)
 
 
