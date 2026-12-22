@@ -47,6 +47,11 @@ portraits for Mrs. Russo, the old man and the tough guys.
 
 ## Playtest 02: art and animation pass (production art needed)
 
+Map scale (ADR 0028): the game now draws people at 1.25x and cars at 1.6x.
+Current 48x64 sheets work as they are but scale unevenly; art drawn at the
+on-screen size (60x80 cells, not upscaled) removes that, and the map scale for
+it would then be 1.0. Screenshots: `thicker-than-blood/playtest-02/screens/scale/`.
+
 All sheets follow the existing character layout unless noted: 48x64 cells,
 rows E, SE, S, SW, W, NW, N, NE, column 0 idle, columns 1-4 the walk at 8 fps,
 transparent background, feet on the bottom row. Screenshots are 640x360, in
@@ -55,9 +60,9 @@ the project files under `thicker-than-blood/playtest-02/screens/phase3/`.
 | Asset | Size and frames | Now | Reference |
 |---|---|---|---|
 | Brothers' straight north and south walks | 48x64, rows S and N, 4 frames each at 8 fps (narrow stance, elbows in, weight and feet alternating) | Derived from each idle frame by `tools/make_walk_ns.gd`; side and diagonal frames are James's, unchanged | `walk_ns_before_after.gif`, `walk_ns_frame_strip.png` |
-| 1990 Sergio and Alex map sprites | 48x64, 8 rows x 5 columns, visibly shorter than an adult (about 48 px of figure against 63) | Kids' sprites are about as tall as the adults (61 px) | `scale_characters_home.png` |
-| Character scale decision | If 1.25x or 1.5x is chosen: redraw at 60x80 or 72x96, do not upscale | 48x64 in game, unchanged | `scale_characters_home.png`, `_shop.png`, `_street.png` |
-| 1990 and 2002 sedans | Side view about 215x80 (1.3x) or 266x96 (1.6x); top view 160x88 or 197x109 | 166x60 and 123x68 | `scale_cars_1990_car.png`, `scale_cars_2002_sedan.png` |
+| 1990 Sergio and Alex map sprites | 48x64, 8 rows x 5 columns, visibly shorter than an adult (about 48 px of figure against 63; 60 against 79 on screen) | Kids' sprites are about as tall as the adults | `scale_characters_home.png` |
+| Characters at native 1.25x | 60x80 cells, same layout (do not upscale) | 48x64 scaled 1.25x in game | `screens/scale/` |
+| 1990 and 2002 sedans at native 1.6x | 1990 side view 266x96; 2002 top view 115x202 canvas (about 197x109 of car) | 166x60 and 72x126 scaled 1.6x | `screens/scale/` |
 | 2002 street hockey kids | Two sheets, 48x64, 8 rows x 5 columns, 2002 clothes and sticks | The 1990 sheets, so they do not read as a later generation | `hockey_2002_arrives.png` |
 | Townspeople: Mrs. Russo, Pippo's owner cast (two tough guys, old man, pizza-place man), deli, pizzeria, bodega, clothing and electronics clerks, barber, Q14 woman, mechanic, sanitation crew, three retired guys, two neighbors, communion kid and mother, lost driver, deli regulars | 48x64, 8 rows x 5 columns (idle only is enough for people who never walk); the kid about 48 px tall | 32x48 placeholder figure in twelve colorways | `townspeople_14th_ave_after.png`, `interior_*_after.png` |
 | Interior rooms: pizzeria, bodega, clothing shop, deli, barber, electronics, 2002 Morales apartment | One painted background per room at room size (pizzeria 640x384, bodega and clothing 512x360 approx., Whitestone rooms 384-512 x 320-384), with the doorway bottom center; counters, shelves, racks and tables as separate bottom-anchored cutouts so people sort behind them | Drawn shapes (`src/world/props/interior_shell.gd`, `furniture_art.gd`) | `interior_*_before.png`, `interior_*_after.png` |
