@@ -41,6 +41,37 @@ func test_frames_have_idle_and_walk_for_every_direction() -> void:
 		assert_eq(FRAMES.get_frame_count(walk), 4, "%s frames" % walk)
 
 
+## Playtest 02: straight north and south are the derived cycle
+## (tools/make_walk_ns.gd); every other row stays James's sheet.
+func test_only_the_straight_north_and_south_walks_are_derived() -> void:
+	for who: String in ["sergio", "alex"]:
+		var frames: SpriteFrames = load("res://assets/characters/%s/%s_frames.tres" % [who, who])
+		for direction: int in Direction8.COUNT:
+			for moving: bool in [false, true]:
+				var animation: StringName = DirectionalSprite.animation_name(direction, moving)
+				var derived: bool = animation in [&"walk_n", &"walk_s"]
+				for i: int in frames.get_frame_count(animation):
+					var atlas := frames.get_frame_texture(animation, i) as AtlasTexture
+					var expected: String = ("res://assets/characters/derived/%s_walk_ns.png" % who if derived
+							else "res://assets/characters/%s/%s_sheet.png" % [who, who])
+					assert_eq(atlas.atlas.resource_path, expected, "%s %s %d" % [who, animation, i])
+					if not derived:
+						var column: int = i + (1 if moving else 0)
+						assert_eq(atlas.region, Rect2(column * 48, direction * 64, 48, 64), "%s %s %d region" % [who, animation, i])
+
+
+## The feet take turns: the two passing frames are different pictures.
+func test_derived_walks_alternate_feet() -> void:
+	for who: String in ["sergio", "alex"]:
+		var sheet: Image = (load("res://assets/characters/derived/%s_walk_ns.png" % who) as Texture2D).get_image()
+		for row: int in 2:
+			var first: Image = sheet.get_region(Rect2i(0, row * 64, 48, 64))
+			var second: Image = sheet.get_region(Rect2i(96, row * 64, 48, 64))
+			assert_true(first.get_data() != second.get_data(), "%s row %d" % [who, row])
+			assert_eq(first.get_used_rect().end.y, 64, "%s row %d keeps a foot on the ground" % [who, row])
+			assert_eq(second.get_used_rect().end.y, 64, "%s row %d keeps a foot on the ground" % [who, row])
+
+
 func test_starts_idle_facing_south() -> void:
 	assert_eq(sprite.animation, &"idle_s")
 	assert_true(sprite.is_playing(), "playing")
