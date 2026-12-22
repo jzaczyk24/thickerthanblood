@@ -134,6 +134,8 @@ func _street() -> bool:
 	_prop("Trunk", Rect2(west, 320, 41, 40), CLEAR, "", true, true, Vector2(60, 110))
 	_prop("CarDoor", Rect2(804, 306, 48, 12), CLEAR, "", false, true, Vector2(56, 40))
 	_npc("Ettore", Vector2(976, 344), "ettore_1990", Direction8.WEST)
+	# In the bakery doorway: hidden until he steps out to ask for the cart.
+	_npc("Baker", Vector2(832, 222), "baker", Direction8.SOUTH)
 	_zone("CarZone", Rect2(west + 10, 262, size.x + 4, 42))
 	# Beside the refrigerator, not behind it: he speaks first.
 	_npc("Lou", Vector2(442, 246), "lou", Direction8.SOUTH)
@@ -200,7 +202,8 @@ func _bakery() -> bool:
 	_solid(Rect2(0, 0, 640, 184))                 # storefront, door, shelves
 	_solid(Rect2(0, 150, 62, 160))                # side table
 	_solid(Rect2(312, 120, 328, 134))             # the display case and counter
-	_spot("CounterSpot", Vector2(245, 202), Vector2(80, 60))
+	# The left end of the display case, where the cart is set down.
+	_spot("CounterSpot", Vector2(296, 262), Vector2(76, 88))
 	_npc("Baker", Vector2(558, 140), "baker", Direction8.SOUTH)
 	_npc("Ettore", Vector2(166, 196), "ettore_1990", Direction8.SOUTH)
 	_cart(Vector2(245, 202), 0)

@@ -54,5 +54,8 @@ The stereo goes in Ettore's car.
 == wheel_over
 Wheel the stereo over to the car.
 
+== to_bakery
+Take the hand truck into the bakery.
+
 == cart_inside
 The hand truck stays at the bakery first.

@@ -18,6 +18,11 @@ const STREET_DIALOGUE: String = "res://data/dialogue/prologue_3_three_fifty_eigh
 const HOCKEY_DIALOGUE: String = "res://data/dialogue/prologue_2_street_hockey.txt"
 ## The shared reference for this shot and its 2002 callback.
 const FRAMING: StreetHockeyFraming = preload("res://data/prologue/street_hockey_framing.tres")
+## The bakery doorway, and where the baker stands to ask for the hand truck:
+## on whichever side of the door Sergio isn't, clear of the cart's way in.
+const BAKER_DOOR: Vector2 = Vector2(832, 222)
+const BAKER_ASKS_WEST: Vector2 = Vector2(780, 240)
+const BAKER_ASKS_EAST: Vector2 = Vector2(884, 240)
 ## Play runs until the first goal or this long, then a car comes.
 const SHIFT_SECONDS: float = 14.0
 ## How fast the two of them drag the goal, px/s.
@@ -50,6 +55,7 @@ const SET_DOWN_RANGE: float = 64.0
 @onready var _lou: Npc = %Lou
 @onready var _seller: Npc = %Seller
 @onready var _ettore: Npc = %Ettore
+@onready var _baker: Npc = %Baker
 @onready var _stereo: StoryProp = %Stereo
 @onready var _clock: StoryProp = %Clock
 @onready var _seller_spot: StoryProp = %SellerSpot
@@ -70,6 +76,8 @@ const SET_DOWN_RANGE: float = 64.0
 @onready var _hockey_camera: Node2D = %HockeyCamera
 @onready var _hockey_zone: StoryZone = %HockeyZone
 
+## True from the moment the baker starts out until his last word.
+var _asking: bool = false
 ## Where the street hockey game is (for tests and the walkthrough).
 var hockey: Hockey = Hockey.OFF
 var goals: int = 0
@@ -98,6 +106,7 @@ func _begin() -> void:
 	_cart_in_window.set_present(get_cart_place() == "bakery")
 	# The 3:58 clock belongs to the seller's beat.
 	_clock.set_present(GameState.is_flag_set(&"pro_fridge_done"))
+	_baker.set_present(false)
 	_place_cart()
 	if GameState.is_flag_set(&"pro_fridge_done"):
 		_lou.global_position = Vector2(440, 250)
@@ -122,6 +131,8 @@ func _begin() -> void:
 	else:
 		await fade_in(0.5)
 		unlock()
+		if _owes_the_baker_an_answer():
+			await _baker_asks_for_the_cart()
 		# A shift left half played (the zone may be behind him by now).
 		if GameState.is_flag_set(&"pro_hockey_sticks") and hockey == Hockey.OFF:
 			_take_a_shift()
@@ -280,6 +291,9 @@ func _back_down() -> void:
 
 ## The bakery door: empty-handed or with the empty cart, not with the stereo.
 func _into_the_bakery() -> void:
+	if _owes_the_baker_an_answer():
+		await _baker_asks_for_the_cart()
+		return
 	if cart.is_pushed() and cart.cargo != HandTruck.Cargo.EMPTY:
 		show_hint(&"car_first" if cart.cargo == HandTruck.Cargo.STEREO else &"fridge_first")
 		return
@@ -660,14 +674,53 @@ func _speakers_in_car() -> void:
 	cart.cargo = HandTruck.Cargo.EMPTY
 	GameState.set_flag(CARGO_FLAG, HandTruck.Cargo.EMPTY)
 	_car.set_label("ETTORE'S CAR (SPEAKERS IN THE BACK SEAT)")
+	await _baker_asks_for_the_cart()
+
+
+## The speakers are loaded and the cart is free, and he hasn't asked yet.
+func _owes_the_baker_an_answer() -> bool:
+	return GameState.is_flag_set(&"pro_speakers_in_car") and not GameState.is_flag_set(&"pro_baker_asked") \
+			and get_cart_place() != "bakery" and cart.is_pushed()
+
+
+## Once: Ettore's line about walking (unless the trunk already got it), then
+## the baker steps outside, asks, and leads the way back in.
+func _baker_asks_for_the_cart() -> void:
+	if _asking or GameState.is_flag_set(&"pro_baker_asked"):
+		return
+	_asking = true
+	lock()
+	_ettore.face(Direction8.to_index(player.global_position - _ettore.global_position))
+	if not GameState.is_flag_set(&"pro_trunk_tried"):
+		await say(&"trunk", STREET_DIALOGUE)
+	lock()
+	var spot: Vector2 = BAKER_ASKS_EAST if player.global_position.x < BAKER_DOOR.x else BAKER_ASKS_WEST
+	_baker.global_position = BAKER_DOOR
+	_baker.reset_physics_interpolation()
+	_baker.set_present(true)
+	PlaceholderSfx.play(self, &"click", -8.0)
+	await _baker.walk_to(spot, 70.0)
+	_baker.face(Direction8.to_index(player.global_position - spot))
+	if alex != null:
+		alex.face(spot - alex.global_position)
+	await say(&"borrow", STREET_DIALOGUE)
+	GameState.set_flag(&"pro_baker_asked")
+	_asking = false
 	unlock()
+	show_hint(&"to_bakery", 4.0)
+	_baker_goes_back_in()
+
+
+func _baker_goes_back_in() -> void:
+	await _baker.walk_to(BAKER_DOOR, 60.0)
+	_baker.set_present(false)
 
 
 func _try_trunk() -> void:
 	if not GameState.is_flag_set(&"pro_speakers_in_car"):
 		show_hint(&"wheel_over")
 		return
-	if not cart.is_pushed():
+	if not cart.is_pushed() or is_locked():
 		return
 	GameState.set_flag(&"pro_trunk_tried")
 	_ettore.face(Direction8.to_index(player.global_position - _ettore.global_position))
@@ -677,6 +730,9 @@ func _try_trunk() -> void:
 ## Get in the car. Fade out the street cue.
 func _get_in_car() -> void:
 	if is_locked():
+		return
+	if _owes_the_baker_an_answer():
+		await _baker_asks_for_the_cart()
 		return
 	if get_cart_place() != "bakery":
 		show_hint(&"cart_inside" if GameState.is_flag_set(&"pro_speakers_in_car") else &"wheel_over")
@@ -697,7 +753,7 @@ func _get_in_car() -> void:
 ## passenger seat. Then the bakery.
 func _bakery_stop() -> void:
 	MusicManager.stop(0.5)
-	for npc: Npc in [_lou, _seller, _ettore, _stick_kid, _goalie]:
+	for npc: Npc in [_lou, _seller, _ettore, _baker, _stick_kid, _goalie]:
 		npc.set_present(false)
 	_hockey_zone.enabled = false
 	for prop: StoryProp in [_goal, _post_west, _post_east, _passing_car]:

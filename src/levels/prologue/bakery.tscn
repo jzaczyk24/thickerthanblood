@@ -98,12 +98,12 @@ color = Color(0, 0, 0, 0)
 
 [node name="CounterSpot" parent="World" unique_id=659951483 instance=ExtResource("5_11u5n")]
 unique_name_in_owner = true
-position = Vector2(245, 202)
+position = Vector2(296, 262)
 script = ExtResource("6_e3dfi")
 label_text = ""
 solid = false
 interactive = true
-reach = Vector2(80, 60)
+reach = Vector2(76, 88)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)

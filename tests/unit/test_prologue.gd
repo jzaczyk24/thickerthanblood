@@ -57,7 +57,7 @@ func test_every_prologue_file_parses_and_every_section_played_exists() -> void:
 	var played: Dictionary[String, Array] = {
 		FILES[0]: [&"start", &"hand_truck", &"mom_hand_truck", &"shoes", &"dad_again"],
 		FILES[1]: [&"start", &"lou", &"lou_alex", &"landing", &"back_down", &"baker"],
-		FILES[2]: [&"start", &"trunk", &"counter"],
+		FILES[2]: [&"start", &"trunk", &"borrow", &"counter"],
 		FILES[3]: [&"start", &"farther_away", &"dad", &"beat", &"tomorrow", &"upstairs"],
 		FILES[4]: [&"start", &"crate", &"fifty_bucks", &"case", &"turn_down", &"sit_by_me", &"news", &"stay_up"],
 		FILES[5]: [&"start", &"keys", &"bags", &"good_tape", &"car", &"top_one"],
@@ -486,3 +486,121 @@ func _until_true(done: Callable, max_seconds: float) -> bool:
 			return true
 		await tree.physics_frame
 	return false
+
+
+# ---- playtest 03: the bakery errand --------------------------------------------
+
+## The street with the stereo on the cart in Sergio's hands.
+func _with_the_stereo_on_the_cart(spawn: StringName = &"lou_stoop") -> PrologueScene:
+	for flag: StringName in [&"pro_alex_met", &"pro_hockey_done", &"pro_lou_met", &"pro_fridge_done",
+			&"pro_cart_at_seller", &"pro_stereo_loaded", &"pro_seller_met"]:
+		GameState.set_flag(flag)
+	GameState.set_flag(P.CART_FLAG, "pushed")
+	GameState.set_flag(P.CARGO_FLAG, HandTruck.Cargo.STEREO)
+	_go(P.STREET, &"street", spawn)
+	return await _await_scene(P.STREET) as PrologueScene
+
+
+## Clicks through, collecting what's said, until the player is free.
+func _hear(walk: RefCounted) -> PackedStringArray:
+	walk.set(&"transcript", PackedStringArray())
+	await walk.call(&"settle")
+	return walk.get(&"transcript")
+
+
+func test_the_baker_asks_for_the_hand_truck_once() -> void:
+	var level: PrologueScene = await _with_the_stereo_on_the_cart()
+	var walk: RefCounted = Walkthrough.new(tree)
+	await walk.call(&"settle")
+	var baker: Npc = level.world_node("Baker") as Npc
+	assert_true(not baker.visible, "inside until the speakers are loaded")
+	await walk.call(&"place", Vector2(840, 284), Vector2.LEFT)
+	var lines: String = "\n".join(await _hear(walk))
+	var order: Array[String] = ["You can get that in there", "Sergio knows the way", "You done with that hand truck",
+			"Why?", "I got a delivery coming", "Where do you want it", "Behind the counter"]
+	var at: int = -1
+	for line: String in order:
+		var found: int = lines.find(line, at + 1)
+		assert_true(found > at, "%s, in order, in:\n%s" % [line, lines])
+		at = found
+	assert_eq(lines.count("You can get that in there"), 1)
+	assert_true(GameState.is_flag_set(&"pro_baker_asked"))
+	assert_true(level.cart.is_pushed() and level.cart.cargo == HandTruck.Cargo.EMPTY, "still in hand, empty")
+	await physics_frames(150)
+	assert_true(not baker.visible, "he led the way back in")
+	# Out of the zone and back: not asked again.
+	await walk.call(&"place", Vector2(1100, 284), Vector2.LEFT)
+	await walk.call(&"place", Vector2(840, 284), Vector2.LEFT)
+	await physics_frames(20)
+	assert_true(not level.dialogue_box.is_open(), "once")
+	# The trunk joke is still there to try.
+	await walk.call(&"use_prop", walk.call(&"node", "Trunk"), Vector2.UP)
+	lines = "\n".join(await _hear(walk))
+	assert_true(lines.contains("Sergio knows the way"), lines)
+	assert_true(not lines.contains("delivery"))
+	_check(walk)
+
+
+func test_heading_for_the_car_door_or_bakery_gets_the_request() -> void:
+	for target: StringName in [&"_get_in_car", &"_into_the_bakery"]:
+		GameState.reset()
+		GameState.set_flag(&"pro_speakers_in_car")
+		var level: PrologueScene = await _with_the_stereo_on_the_cart()
+		var walk: RefCounted = Walkthrough.new(tree)
+		# Asked as soon as the street is up, if it never happened.
+		assert_true(await walk.call(&"until_talking", 10.0), "asked")
+		var lines: String = "\n".join(await _hear(walk))
+		assert_true(lines.contains("Behind the counter"), "%s: %s" % [target, lines])
+		level.call(target)
+		await physics_frames(5)
+		assert_true(not level.dialogue_box.is_open(), "not asked twice")
+		_check(walk)
+		tree.current_scene.free()
+		tree.current_scene = null
+		await physics_frames(2)
+
+
+func test_the_cart_goes_behind_the_counter_and_comes_back_without_a_word() -> void:
+	GameState.set_flag(&"pro_speakers_in_car")
+	GameState.set_flag(&"pro_baker_asked")
+	GameState.set_flag(P.CART_FLAG, "pushed")
+	GameState.set_flag(P.CARGO_FLAG, HandTruck.Cargo.EMPTY)
+	_go(P.BAKERY, &"street", &"entry")
+	var level: PrologueScene = await _await_scene(P.BAKERY)
+	var walk: RefCounted = Walkthrough.new(tree)
+	await walk.call(&"settle")
+	var spot: StoryProp = walk.call(&"node", "CounterSpot")
+	await walk.call(&"place", Vector2(262, 280), Vector2.RIGHT)
+	await physics_frames(5)
+	assert_eq((level.player.find_interact_target()), spot.interactable, "offered at the counter")
+	assert_eq(spot.interactable.get_prompt_verb(), "Set down")
+	await walk.call(&"press", &"interact")
+	var lines: String = "\n".join(await _hear(walk))
+	assert_true(lines.contains("Before eleven") and lines.contains("six hundred loaves"), lines)
+	assert_true(not lines.contains("leave this behind"), "the old request is gone")
+	assert_true(level.cart.global_position.x > 312.0 and level.cart.global_position.y < 146.0, "behind the counter")
+	assert_true(not spot.interactable.enabled, "nothing more to set down")
+	await walk.call(&"press", &"interact")
+	await physics_frames(5)
+	assert_true(not level.dialogue_box.is_open(), "once")
+	# Back out and in again: still behind the counter.
+	tree.current_scene.free()
+	tree.current_scene = null
+	_go(P.BAKERY, &"street", &"entry")
+	level = await _await_scene(P.BAKERY)
+	await physics_frames(5)
+	assert_true(level.cart.visible and level.cart.global_position.y < 146.0 and not level.cart.grabbable)
+	# Next morning: no line, no dialogue box, and the cart goes to the trunk.
+	tree.current_scene.free()
+	tree.current_scene = null
+	_go(P.BAKERY, &"pickup", &"entry")
+	level = await _await_scene(P.BAKERY)
+	var spoke: bool = false
+	for i: int in 60 * 25:
+		await tree.physics_frame
+		if tree.current_scene != level:
+			break
+		spoke = spoke or level.dialogue_box.is_open()
+	assert_true(tree.current_scene != level, "on to Malba")
+	assert_true(not spoke, "silent")
+	_check(walk)

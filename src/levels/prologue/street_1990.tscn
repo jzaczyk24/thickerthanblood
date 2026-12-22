@@ -15,6 +15,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/seller_frames.tres" id="11_djfau"]
 [ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/props/car.png" id="12_iwaku"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/ettore_1990_frames.tres" id="13_op71n"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/prologue/baker_frames.tres" id="14_46bb4"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/lou_frames.tres" id="14_m68ol"]
 [ext_resource type="Script" path="res://src/world/props/hand_truck.gd" id="15_064py"]
 [ext_resource type="Script" path="res://src/world/props/hockey_puck.gd" id="16_dox1k"]
@@ -310,6 +311,12 @@ position = Vector2(976, 344)
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 4
 frames = ExtResource("13_op71n")
+
+[node name="Baker" parent="World" unique_id=569169214 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("10_og1ed")]
+unique_name_in_owner = true
+position = Vector2(832, 222)
+dialogue_box = NodePath("../../DialogueBox")
+frames = ExtResource("14_46bb4")
 
 [node name="Lou" parent="World" unique_id=123474568 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("10_og1ed")]
 unique_name_in_owner = true

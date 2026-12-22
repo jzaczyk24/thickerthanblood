@@ -18,8 +18,15 @@ Sergio (neutral): Nah, I gotta go pick up the stereo.
 Ettore (tease): You can get that in there if one of you walks.
 Alex (smirk): Sergio knows the way.
 
+# Speakers loaded, cart free: the baker steps outside (played after "trunk").
+== borrow
+Baker (deadpan): Sergio! You done with that hand truck?
+Sergio (neutral): Why?
+Baker (amused): I got a delivery coming. Can I borrow it till tomorrow?
+Sergio (neutral): Yeah. Where do you want it?
+Baker (amused): Behind the counter.
+
 # The cart goes behind the bakery counter.
 == counter
-Sergio (neutral): Can I leave this behind the counter till tomorrow?
 Baker (amused): Before eleven. After eleven I’ll have six hundred loaves on it.
 Sergio (neutral): I’ll be here.
