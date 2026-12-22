@@ -20,11 +20,19 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/goalie_frames.tres" id="hockey_goalie"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="16_bbvub"]
 [ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="17_y10e2"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/old_man_frames.tres" id="21_d9874"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="18_is6rs"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/gray_frames.tres" id="23_f047d"]
 [ext_resource type="Script" path="res://src/world/neighborhood/ambient_chatter.gd" id="19_5tsgx"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/mustard_frames.tres" id="25_a6f93"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/child_frames.tres" id="26_649d4"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/woman_frames.tres" id="27_76d89"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/coveralls_frames.tres" id="28_62691"]
 [ext_resource type="PackedScene" path="res://src/world/props/loot_container.tscn" id="20_bbxix"]
 [ext_resource type="Script" path="res://src/items/item_data.gd" id="21_jukwl"]
 [ext_resource type="Resource" path="res://data/equipment/neighborhood/whitestone_athletic_club_jacket.tres" id="22_t57hw"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/tracksuit_frames.tres" id="32_4b345"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/vest_frames.tres" id="33_45557"]
 [ext_resource type="Script" path="res://src/world/neighborhood/car_alarm.gd" id="23_skpo8"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/mums.png" id="24_64r7q"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/flag.png" id="25_nuewt"]
@@ -294,6 +302,7 @@ position = Vector2(1768, 312)
 dialogue_path = "res://data/dialogue/whitestone_summit.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("21_d9874")
 
 [node name="DebugName" type="Label" parent="World/SummitGuy1" unique_id=1106942187 groups=["debug_only"]]
 z_index = 50
@@ -317,6 +326,7 @@ position = Vector2(1808, 312)
 dialogue_path = "res://data/dialogue/whitestone_summit_2.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("23_f047d")
 
 [node name="DebugName" type="Label" parent="World/SummitGuy2" unique_id=2130697295 groups=["debug_only"]]
 z_index = 50
@@ -335,6 +345,7 @@ position = Vector2(1848, 312)
 dialogue_path = "res://data/dialogue/whitestone_summit_3.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("21_d9874")
 
 [node name="DebugName" type="Label" parent="World/SummitGuy3" unique_id=1129586229 groups=["debug_only"]]
 z_index = 50
@@ -410,6 +421,7 @@ position = Vector2(2032, 312)
 dialogue_path = "res://data/dialogue/whitestone_neighbor.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("25_a6f93")
 
 [node name="DebugName" type="Label" parent="World/Neighbor" unique_id=1744026934 groups=["debug_only"]]
 z_index = 50
@@ -452,6 +464,7 @@ position = Vector2(2256, 312)
 dialogue_path = "res://data/dialogue/whitestone_communion_kid.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("26_649d4")
 
 [node name="DebugName" type="Label" parent="World/CommunionKid" unique_id=1964837409 groups=["debug_only"]]
 z_index = 50
@@ -475,6 +488,7 @@ position = Vector2(2320, 312)
 dialogue_path = "res://data/dialogue/whitestone_communion_mother.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("27_76d89")
 
 [node name="DebugName" type="Label" parent="World/CommunionMother" unique_id=518653503 groups=["debug_only"]]
 z_index = 50
@@ -498,6 +512,7 @@ position = Vector2(2480, 312)
 dialogue_path = "res://data/dialogue/whitestone_mechanic.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("28_62691")
 
 [node name="DebugName" type="Label" parent="World/Mechanic" unique_id=133257229 groups=["debug_only"]]
 z_index = 50
@@ -519,12 +534,14 @@ label_text = "PLACEHOLDER coat hook"
 size = Vector2(28, 28)
 footprint_height = 16.0
 color = Color(0.5, 0.36, 0.24, 1)
+style = &"closet"
 
 [node name="LostDriver" parent="World" unique_id=1990968832 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("15_e6ob7")]
 position = Vector2(2544, 672)
 dialogue_path = "res://data/dialogue/whitestone_wrong_whitestone.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 4
+frames = ExtResource("32_4b345")
 
 [node name="DebugName" type="Label" parent="World/LostDriver" unique_id=2040081001 groups=["debug_only"]]
 z_index = 50
@@ -548,6 +565,7 @@ position = Vector2(1904, 672)
 dialogue_path = "res://data/dialogue/whitestone_bulk_pickup.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 4
+frames = ExtResource("33_45557")
 
 [node name="DebugName" type="Label" parent="World/SanitationCrew" unique_id=1233057411 groups=["debug_only"]]
 z_index = 50
@@ -579,6 +597,7 @@ color = Color(0.55, 0.2, 0.2, 1)
 [node name="NeighborA" parent="World" unique_id=1131132575 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("15_e6ob7")]
 position = Vector2(738, 672)
 dialogue_box = NodePath("../../DialogueBox")
+frames = ExtResource("27_76d89")
 
 [node name="DebugName" type="Label" parent="World/NeighborA" unique_id=1749804275 groups=["debug_only"]]
 z_index = 50
@@ -596,6 +615,7 @@ horizontal_alignment = 1
 position = Vector2(766, 672)
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 6
+frames = ExtResource("23_f047d")
 
 [node name="DebugName" type="Label" parent="World/NeighborB" unique_id=425982708 groups=["debug_only"]]
 z_index = 50

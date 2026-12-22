@@ -69,10 +69,13 @@ func _initialize() -> void:
 			elif y == SIZE.y - 1 and x not in DOOR_COLUMNS:
 				walls.set_cell(cell, SOURCE, WALL_TOP)
 
+	Parts.add_interior_shell(root, walls, Vector2(SIZE * TILE), DOOR_COLUMNS[0] * TILE,
+			InteriorShell.Floor.TILE_CHECK, Color(0.86, 0.82, 0.74), Color(0.72, 0.36, 0.3))
+
 	var block_scene: PackedScene = load("res://src/world/props/placeholder_block.tscn")
-	_add_block(root, world, block_scene, "Counter", Vector2(SIZE.x * TILE / 2.0, 5 * TILE), Vector2(12 * TILE, 40), 32.0, COUNTER_COLOR)
-	_add_block(root, world, block_scene, "Table1", Vector2(4 * TILE, 8.5 * TILE), Vector2(48, 32), 24.0, TABLE_COLOR)
-	_add_block(root, world, block_scene, "Table2", Vector2(16 * TILE, 8.5 * TILE), Vector2(48, 32), 24.0, TABLE_COLOR)
+	_add_block(root, world, block_scene, "Counter", Vector2(SIZE.x * TILE / 2.0, 5 * TILE), Vector2(12 * TILE, 40), 32.0, COUNTER_COLOR, &"pizza_counter")
+	_add_block(root, world, block_scene, "Table1", Vector2(4 * TILE, 8.5 * TILE), Vector2(48, 32), 24.0, TABLE_COLOR, &"cafe_table")
+	_add_block(root, world, block_scene, "Table2", Vector2(16 * TILE, 8.5 * TILE), Vector2(48, 32), 24.0, TABLE_COLOR, &"cafe_table")
 
 	# Exit: a strip at the bottom of the doorway; the arrival spawn sits above it.
 	var door_left: float = DOOR_COLUMNS[0] * TILE
@@ -105,6 +108,7 @@ func _initialize() -> void:
 	var shop_menu: CanvasLayer = Parts.add_menus(root, player)
 	# Behind the counter; the talk area reaches over it to the customer side.
 	var counter_guy: Node2D = Parts.add_npc(root, world, "CounterGuy", Vector2(SIZE.x * TILE / 2.0, 4 * TILE - 8), COUNTER_DIALOGUE, box, 32.0)
+	counter_guy.set(&"frames", load("res://assets/placeholder/characters/npc/apron_frames.tres"))
 	counter_guy.set(&"shop", load(SHOP))
 	counter_guy.set(&"shop_menu", shop_menu)
 
@@ -117,11 +121,12 @@ func _initialize() -> void:
 	quit(0 if err == OK else 1)
 
 
-func _add_block(root: Node, parent: Node, scene: PackedScene, block_name: String, at: Vector2, size: Vector2, footprint: float, color: Color) -> void:
+func _add_block(root: Node, parent: Node, scene: PackedScene, block_name: String, at: Vector2, size: Vector2, footprint: float, color: Color, style: StringName = &"") -> void:
 	var block: PlaceholderBlock = scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	block.name = block_name
 	block.position = at
 	block.size = size
 	block.footprint_height = footprint
 	block.color = color
+	block.style = style
 	Parts.own(root, parent, block)

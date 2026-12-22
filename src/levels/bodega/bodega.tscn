@@ -9,7 +9,9 @@
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="7_txshj"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_p0tkv"]
 [ext_resource type="Resource" path="res://data/shops/bodega.tres" id="9_5m36o"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/mustard_frames.tres" id="10_a6f93"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="10_rauea"]
+[ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="12_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="11_4dmca"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="12_xnad4"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="13_rejb5"]
@@ -59,6 +61,7 @@ shape = SubResource("WorldBoundaryShape2D_4h0jp")
 y_sort_enabled = true
 
 [node name="Buildings" type="TileMapLayer" parent="World" unique_id=786741119]
+self_modulate = Color(1, 1, 1, 0)
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAMAAAAAAABAAYAAAANAAAAAAABAAYAAAAOAAAAAAABAAYAAAAPAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAMAAEAAAABAAYAAAANAAEAAAABAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAMAAIAAAABAAYAAAANAAIAAAABAAYAAAAOAAIAAAACAAYAAAAPAAIAAAABAAYAAAAAAAMAAAAAAAYAAAAPAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAAPAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAAPAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAAPAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAAPAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAAPAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAAPAAkAAAAAAAYAAAAAAAoAAAAAAAYAAAAPAAoAAAAAAAYAAAAAAAsAAAAAAAYAAAABAAsAAAAAAAYAAAACAAsAAAAAAAYAAAADAAsAAAAAAAYAAAAEAAsAAAAAAAYAAAAFAAsAAAAAAAYAAAAGAAsAAAAAAAYAAAAJAAsAAAAAAAYAAAAKAAsAAAAAAAYAAAALAAsAAAAAAAYAAAAMAAsAAAAAAAYAAAANAAsAAAAAAAYAAAAOAAsAAAAAAAYAAAAPAAsAAAAAAAYAAAA=")
 tile_set = ExtResource("2_q4xlu")
@@ -68,30 +71,35 @@ position = Vector2(112, 224)
 size = Vector2(160, 32)
 footprint_height = 24.0
 color = Color(0.55, 0.35, 0.2, 1)
+style = &"counter"
 
 [node name="Cooler" parent="World" unique_id=166801553 instance=ExtResource("3_h5mkh")]
 position = Vector2(352, 120)
 size = Vector2(256, 24)
 footprint_height = 24.0
 color = Color(0.55, 0.7, 0.8, 1)
+style = &"cooler"
 
 [node name="Shelf1" parent="World" unique_id=106543893 instance=ExtResource("3_h5mkh")]
 position = Vector2(304, 256)
 size = Vector2(24, 96)
 footprint_height = 96.0
 color = Color(0.7, 0.66, 0.55, 1)
+style = &"shelf"
 
 [node name="Shelf2" parent="World" unique_id=1544081668 instance=ExtResource("3_h5mkh")]
 position = Vector2(368, 256)
 size = Vector2(24, 96)
 footprint_height = 96.0
 color = Color(0.7, 0.66, 0.55, 1)
+style = &"shelf"
 
 [node name="Shelf3" parent="World" unique_id=1808612236 instance=ExtResource("3_h5mkh")]
 position = Vector2(432, 256)
 size = Vector2(24, 96)
 footprint_height = 96.0
 color = Color(0.7, 0.66, 0.55, 1)
+style = &"shelf"
 
 [node name="ExitDoor" type="Area2D" parent="World" unique_id=1755760400]
 position = Vector2(256, 378)
@@ -126,11 +134,21 @@ dialogue_box = NodePath("../../DialogueBox")
 shop = ExtResource("9_5m36o")
 shop_menu = NodePath("../../ShopMenu")
 talk_reach = 32.0
+frames = ExtResource("10_a6f93")
 
 [node name="QuestMarker" type="Node2D" parent="World/Clerk" unique_id=204863822]
 script = ExtResource("10_rauea")
 quest_id = &"substory_01_pinche_gato"
 stages = Array[int]([4])
+
+[node name="Shell" type="Node2D" parent="." unique_id=683590492]
+z_index = -9
+script = ExtResource("12_a68ee")
+size = Vector2(512, 384)
+door_left = 224.0
+floor_style = 2
+floor_color = Color(0.66, 0.66, 0.6, 1)
+wall_color = Color(0.75, 0.68, 0.45, 1)
 
 [node name="GameCamera" parent="." unique_id=1239565562 node_paths=PackedStringArray("target") instance=ExtResource("11_4dmca")]
 unique_name_in_owner = true

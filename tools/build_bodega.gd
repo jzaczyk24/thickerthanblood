@@ -72,12 +72,15 @@ func _initialize() -> void:
 			elif y == SIZE.y - 1 and x not in DOOR_COLUMNS:
 				walls.set_cell(cell, SOURCE, WALL_TOP)
 
+	Parts.add_interior_shell(root, walls, Vector2(SIZE * TILE), DOOR_COLUMNS[0] * TILE,
+			InteriorShell.Floor.LINOLEUM, Color(0.66, 0.66, 0.6), Color(0.75, 0.68, 0.45))
+
 	var block_scene: PackedScene = load("res://src/world/props/placeholder_block.tscn")
 	# Counter on the left, the clerk behind it, customers in front.
-	_add_block(root, world, block_scene, "Counter", Vector2(3.5 * TILE, 7 * TILE), Vector2(5 * TILE, 32), 24.0, COUNTER_COLOR)
-	_add_block(root, world, block_scene, "Cooler", Vector2(11 * TILE, BACK_WALL_ROWS * TILE + 24), Vector2(8 * TILE, 24), 24.0, COOLER_COLOR)
+	_add_block(root, world, block_scene, "Counter", Vector2(3.5 * TILE, 7 * TILE), Vector2(5 * TILE, 32), 24.0, COUNTER_COLOR, &"counter")
+	_add_block(root, world, block_scene, "Cooler", Vector2(11 * TILE, BACK_WALL_ROWS * TILE + 24), Vector2(8 * TILE, 24), 24.0, COOLER_COLOR, &"cooler")
 	for i: int in 3:
-		_add_block(root, world, block_scene, "Shelf%d" % (i + 1), Vector2((9.5 + i * 2.0) * TILE, 8 * TILE), Vector2(24, 3 * TILE), 3 * TILE, SHELF_COLOR)
+		_add_block(root, world, block_scene, "Shelf%d" % (i + 1), Vector2((9.5 + i * 2.0) * TILE, 8 * TILE), Vector2(24, 3 * TILE), 3 * TILE, SHELF_COLOR, &"shelf")
 
 	# Exit: a strip at the bottom of the doorway; the arrival spawn sits above it.
 	var door_left: float = DOOR_COLUMNS[0] * TILE
@@ -110,6 +113,7 @@ func _initialize() -> void:
 	var shop_menu: CanvasLayer = Parts.add_menus(root, player)
 	# Behind the counter; the talk area reaches over it to the customer side.
 	var counter_guy: Node2D = Parts.add_npc(root, world, "Clerk", Vector2(3.5 * TILE, 6 * TILE - 8), COUNTER_DIALOGUE, box, 32.0)
+	counter_guy.set(&"frames", load("res://assets/placeholder/characters/npc/mustard_frames.tres"))
 	counter_guy.set(&"shop", load(SHOP))
 	counter_guy.set(&"shop_menu", shop_menu)
 	# Substory #01, Pinche Gato (Scene 5): the clerk has the tuna.
@@ -129,11 +133,12 @@ func _initialize() -> void:
 	quit(0 if err == OK else 1)
 
 
-func _add_block(root: Node, parent: Node, scene: PackedScene, block_name: String, at: Vector2, size: Vector2, footprint: float, color: Color) -> void:
+func _add_block(root: Node, parent: Node, scene: PackedScene, block_name: String, at: Vector2, size: Vector2, footprint: float, color: Color, style: StringName = &"") -> void:
 	var block: PlaceholderBlock = scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	block.name = block_name
 	block.position = at
 	block.size = size
 	block.footprint_height = footprint
 	block.color = color
+	block.style = style
 	Parts.own(root, parent, block)

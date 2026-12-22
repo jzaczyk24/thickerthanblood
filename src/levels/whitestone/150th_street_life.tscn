@@ -4,9 +4,11 @@
 [ext_resource type="Script" path="res://src/world/spawn_point.gd" id="2_y0xpo"]
 [ext_resource type="Script" path="res://src/world/neighborhood/street_cast.gd" id="3_yg8kc"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="4_apls2"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/mustard_frames.tres" id="5_a6f93"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="5_2mjj6"]
 [ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="6_4s1gk"]
 [ext_resource type="Script" path="res://src/world/neighborhood/q14_stop.gd" id="7_ljddi"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/old_woman_frames.tres" id="9_a450a"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="8_8h220"]
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="9_gwsfo"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="10_hwk16"]
@@ -137,6 +139,7 @@ script = ExtResource("3_yg8kc")
 position = Vector2(910, 1736)
 dialogue_path = "res://data/dialogue/pinche_gato_pizza_man.txt"
 start_facing = 4
+frames = ExtResource("5_a6f93")
 
 [node name="DebugName" type="Label" parent="PincheGatoCast/PizzaMan" unique_id=808577454 groups=["debug_only"]]
 z_index = 50
@@ -167,6 +170,7 @@ script = ExtResource("7_ljddi")
 position = Vector2(870, 2548)
 dialogue_path = "res://data/dialogue/whitestone_q14_woman.txt"
 start_facing = 0
+frames = ExtResource("9_a450a")
 
 [node name="DebugName" type="Label" parent="Q14Stop/Q14Woman" unique_id=499809920 groups=["debug_only"]]
 z_index = 50
@@ -213,6 +217,7 @@ show_if = &"amb_q14_lift_ready"
 position = Vector2(870, 2690)
 dialogue_path = "res://data/dialogue/whitestone_q14_woman.txt"
 dialogue_section = &"lift"
+frames = ExtResource("9_a450a")
 
 [node name="DebugName" type="Label" parent="Q14Stop/Q14WomanInCar" unique_id=129889500 groups=["debug_only"]]
 z_index = 50

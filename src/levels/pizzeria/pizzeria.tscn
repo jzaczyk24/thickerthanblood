@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="7_stn5h"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_vis2f"]
 [ext_resource type="Resource" path="res://data/shops/pizzeria.tres" id="9_y4en2"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/apron_frames.tres" id="10_c80c6"]
+[ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="11_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_8eeik"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_j6de6"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="12_ruwow"]
@@ -58,6 +60,7 @@ shape = SubResource("WorldBoundaryShape2D_75gcv")
 y_sort_enabled = true
 
 [node name="Buildings" type="TileMapLayer" parent="World" unique_id=1867136352]
+self_modulate = Color(1, 1, 1, 0)
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAMAAAAAAABAAYAAAANAAAAAAABAAYAAAAOAAAAAAABAAYAAAAPAAAAAAABAAYAAAAQAAAAAAABAAYAAAARAAAAAAABAAYAAAASAAAAAAABAAYAAAATAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAMAAEAAAABAAYAAAANAAEAAAABAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAQAAEAAAABAAYAAAARAAEAAAABAAYAAAASAAEAAAABAAYAAAATAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAMAAIAAAABAAYAAAANAAIAAAABAAYAAAAOAAIAAAACAAYAAAAPAAIAAAABAAYAAAAQAAIAAAABAAYAAAARAAIAAAABAAYAAAASAAIAAAACAAYAAAATAAIAAAABAAYAAAAAAAMAAAAAAAYAAAATAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAATAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAATAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAATAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAATAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAATAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAATAAkAAAAAAAYAAAAAAAoAAAAAAAYAAAATAAoAAAAAAAYAAAAAAAsAAAAAAAYAAAABAAsAAAAAAAYAAAACAAsAAAAAAAYAAAADAAsAAAAAAAYAAAAEAAsAAAAAAAYAAAAFAAsAAAAAAAYAAAAGAAsAAAAAAAYAAAAHAAsAAAAAAAYAAAAIAAsAAAAAAAYAAAALAAsAAAAAAAYAAAAMAAsAAAAAAAYAAAANAAsAAAAAAAYAAAAOAAsAAAAAAAYAAAAPAAsAAAAAAAYAAAAQAAsAAAAAAAYAAAARAAsAAAAAAAYAAAASAAsAAAAAAAYAAAATAAsAAAAAAAYAAAA=")
 tile_set = ExtResource("2_qaer8")
@@ -67,18 +70,21 @@ position = Vector2(320, 160)
 size = Vector2(384, 40)
 footprint_height = 32.0
 color = Color(0.55, 0.35, 0.2, 1)
+style = &"pizza_counter"
 
 [node name="Table1" parent="World" unique_id=84258593 instance=ExtResource("3_wlfsy")]
 position = Vector2(128, 272)
 size = Vector2(48, 32)
 footprint_height = 24.0
 color = Color(0.75, 0.7, 0.6, 1)
+style = &"cafe_table"
 
 [node name="Table2" parent="World" unique_id=186806136 instance=ExtResource("3_wlfsy")]
 position = Vector2(512, 272)
 size = Vector2(48, 32)
 footprint_height = 24.0
 color = Color(0.75, 0.7, 0.6, 1)
+style = &"cafe_table"
 
 [node name="ExitDoor" type="Area2D" parent="World" unique_id=973029289]
 position = Vector2(320, 378)
@@ -113,6 +119,15 @@ dialogue_box = NodePath("../../DialogueBox")
 shop = ExtResource("9_y4en2")
 shop_menu = NodePath("../../ShopMenu")
 talk_reach = 32.0
+frames = ExtResource("10_c80c6")
+
+[node name="Shell" type="Node2D" parent="." unique_id=534170331]
+z_index = -9
+script = ExtResource("11_a68ee")
+size = Vector2(640, 384)
+door_left = 288.0
+floor_color = Color(0.86, 0.82, 0.74, 1)
+wall_color = Color(0.72, 0.36, 0.3, 1)
 
 [node name="GameCamera" parent="." unique_id=516970869 node_paths=PackedStringArray("target") instance=ExtResource("10_8eeik")]
 unique_name_in_owner = true

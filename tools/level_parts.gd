@@ -242,3 +242,20 @@ static func add_npc(root: Node, parent: Node, npc_name: String, at: Vector2, dia
 	npc.set(&"dialogue_box", box)
 	npc.set(&"talk_reach", talk_reach)
 	return npc
+
+
+## The drawn floor, walls and door of a placeholder interior, over the tile
+## walls (which go transparent and keep the collision).
+static func add_interior_shell(root: Node, walls: TileMapLayer, size: Vector2, door_left: float,
+		floor_style: int, floor_color: Color, wall_color: Color) -> void:
+	walls.self_modulate = Color(1, 1, 1, 0)
+	var shell := Node2D.new()
+	shell.set_script(load("res://src/world/props/interior_shell.gd"))
+	shell.name = "Shell"
+	shell.z_index = -9
+	shell.set(&"size", size)
+	shell.set(&"door_left", door_left)
+	shell.set(&"floor_style", floor_style)
+	shell.set(&"floor_color", floor_color)
+	shell.set(&"wall_color", wall_color)
+	own(root, root, shell)

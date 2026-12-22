@@ -56,6 +56,22 @@ const BLOCK_SCENE: String = "res://src/world/props/placeholder_block.tscn"
 const PROP_SCENE: String = "res://src/world/props/street_prop.tscn"
 const LOOT_SCENE: String = "res://src/world/props/loot_container.tscn"
 const D: String = "res://data/dialogue/"
+## Floor style (InteriorShell.Floor), floor and wall colour of each room.
+const ROOM_LOOKS: Dictionary = {
+	"WhitestoneDeli": [2, Color(0.74, 0.72, 0.66), Color(0.5, 0.64, 0.56)],
+	"WhitestoneBarber": [0, Color(0.82, 0.8, 0.76), Color(0.45, 0.55, 0.66)],
+	"WhitestoneElectronics": [2, Color(0.56, 0.56, 0.6), Color(0.62, 0.6, 0.52)],
+	"MoralesApartment2002": [1, Color(0.6, 0.44, 0.3), Color(0.78, 0.7, 0.56)],
+}
+## Which stand-in (tools/make_placeholder_character.gd) each townsperson wears.
+const NPC_LOOKS: Dictionary = {
+	"DeliRegular1": "gray", "DeliRegular2": "mustard", "SummitGuy1": "old_man", "SummitGuy2": "gray",
+	"SummitGuy3": "old_man", "Neighbor": "mustard", "CommunionKid": "child", "CommunionMother": "woman",
+	"Mechanic": "coveralls", "LostDriver": "tracksuit", "SanitationCrew": "vest", "NeighborA": "woman",
+	"NeighborB": "gray", "MrsRusso": "widow", "ToughGuy1": "leather", "ToughGuy2": "tracksuit",
+	"OldMan": "old_man", "Counter": "apron", "Barber": "apron", "Clerk": "coveralls", "PizzaMan": "mustard",
+	"Q14Woman": "old_woman", "Q14WomanInCar": "old_woman",
+}
 const ART: String = "res://assets/environment/whitestone/"
 const FRAMING: String = "res://data/prologue/street_hockey_framing.tres"
 
@@ -379,9 +395,9 @@ func _parked_north_south(car_name: String, at: Vector2, side: float) -> void:
 func _deli() -> void:
 	var size := Vector2i(14, 10)
 	_room("WhitestoneDeli", size, WEST, &"deli_front")
-	_block("CounterTop", Vector2(4 * TILE, 6 * TILE), Vector2(6 * TILE, 32), 24.0, WOOD)
-	_block("DeliCase", Vector2(10.5 * TILE, 3 * TILE + 24), Vector2(5 * TILE, 24), 24.0, Color(0.75, 0.85, 0.9))
-	_prop("CoffeeUrn", Rect2(Vector2(1.5 * TILE, 5 * TILE - 30), Vector2(20, 30)), STEEL, "coffee urn", true)
+	_block("CounterTop", Vector2(4 * TILE, 6 * TILE), Vector2(6 * TILE, 32), 24.0, WOOD, &"counter")
+	_block("DeliCase", Vector2(10.5 * TILE, 3 * TILE + 24), Vector2(5 * TILE, 24), 24.0, Color(0.75, 0.85, 0.9), &"deli_case")
+	_prop("CoffeeUrn", Rect2(Vector2(1.5 * TILE, 5 * TILE - 30), Vector2(20, 30)), STEEL, "coffee urn", true).set(&"style", &"urn")
 	var counter: Node2D = _npc("Counter", Vector2(4 * TILE, 5 * TILE - 8), D + "whitestone_deli_counter.txt", 0, "PLACEHOLDER counter guy", 32.0)
 	counter.set(&"shop", load("res://data/shops/whitestone_deli.tres"))
 	counter.set(&"shop_menu", _shop_menu)
@@ -394,8 +410,8 @@ func _barber() -> void:
 	var visit: Array[StringName] = [&"barber_heard_this_visit"]
 	_root.set(&"visit_flags", visit)
 	for i: int in 3:
-		_block("Chair%d" % (i + 1), Vector2((3 + i * 3) * TILE, 5 * TILE), Vector2(28, 28), 20.0, FABRIC)
-	_block("Mirror", Vector2(6 * TILE, 3 * TILE + 8), Vector2(9 * TILE, 8), 8.0, Color(0.8, 0.9, 0.95))
+		_block("Chair%d" % (i + 1), Vector2((3 + i * 3) * TILE, 5 * TILE), Vector2(28, 28), 20.0, FABRIC, &"barber_chair")
+	_block("Mirror", Vector2(6 * TILE, 3 * TILE + 8), Vector2(9 * TILE, 8), 8.0, Color(0.8, 0.9, 0.95), &"mirror")
 	var barber: Node2D = _npc("Barber", Vector2(4 * TILE, 5 * TILE + 8), D + "whitestone_barber.txt", 0, "PLACEHOLDER barber")
 	_marker(barber, &"barbers_story", [0, 1, 2])
 	_save(BARBER)
@@ -404,8 +420,8 @@ func _barber() -> void:
 func _electronics() -> void:
 	var size := Vector2i(12, 10)
 	_room("WhitestoneElectronics", size, WEST, &"electronics_front")
-	_block("CounterTop", Vector2(4 * TILE, 6 * TILE), Vector2(6 * TILE, 32), 24.0, WOOD)
-	_block("Shelves", Vector2(9.5 * TILE, 3 * TILE + 24), Vector2(4 * TILE, 24), 24.0, Color(0.4, 0.4, 0.45))
+	_block("CounterTop", Vector2(4 * TILE, 6 * TILE), Vector2(6 * TILE, 32), 24.0, WOOD, &"counter")
+	_block("Shelves", Vector2(9.5 * TILE, 3 * TILE + 24), Vector2(4 * TILE, 24), 24.0, Color(0.4, 0.4, 0.45), &"tv_shelf")
 	var clerk: Node2D = _npc("Clerk", Vector2(4 * TILE, 5 * TILE - 8), D + "whitestone_electronics_clerk.txt", 0, "PLACEHOLDER clerk", 32.0)
 	clerk.set(&"shop", load("res://data/shops/templates/electronics.tres"))
 	clerk.set(&"shop_menu", _shop_menu)
@@ -419,10 +435,10 @@ func _electronics() -> void:
 func _apartment() -> void:
 	var size := Vector2i(16, 12)
 	_room("MoralesApartment2002", size, EAST, &"apartment_front", APARTMENT_SCRIPT)
-	_block("KitchenCounter", Vector2(12 * TILE, 3 * TILE + 24), Vector2(6 * TILE, 24), 24.0, Color(0.85, 0.85, 0.82))
-	_block("KitchenTable", Vector2(11 * TILE, 7 * TILE), Vector2(3 * TILE, 40), 30.0, WOOD)
-	_block("HallWall", Vector2(6.5 * TILE, 7 * TILE), Vector2(16, 4 * TILE), 4 * TILE, Color(0.55, 0.5, 0.45))
-	_prop("TV", Rect2(Vector2(14.2 * TILE, 5 * TILE), Vector2(28, 24)), Color(0.15, 0.15, 0.2), "TV", true, true)
+	_block("KitchenCounter", Vector2(12 * TILE, 3 * TILE + 24), Vector2(6 * TILE, 24), 24.0, Color(0.85, 0.85, 0.82), &"cabinets")
+	_block("KitchenTable", Vector2(11 * TILE, 7 * TILE), Vector2(3 * TILE, 40), 30.0, WOOD, &"table")
+	_block("HallWall", Vector2(6.5 * TILE, 7 * TILE), Vector2(16, 4 * TILE), 4 * TILE, Color(0.55, 0.5, 0.45), &"partition")
+	_prop("TV", Rect2(Vector2(14.2 * TILE, 5 * TILE), Vector2(32, 24)), Color(0.15, 0.15, 0.2), "TV", true, true).set(&"style", &"tv_shelf")
 	_loot("HallCloset", Vector2(2 * TILE, 4 * TILE), &"morales_hall_closet", "hall closet", [
 		"res://data/equipment/neighborhood/jhs_194_gym_shirt.tres",
 		"res://data/equipment/neighborhood/plastic_couch_cover.tres",
@@ -545,6 +561,8 @@ func _room(root_name: String, size: Vector2i, street: String, street_spawn: Stri
 				walls.set_cell(cell, SOURCE, WALL_TOP)
 	var door_left: float = door_columns[0] * TILE
 	var bottom: float = size.y * TILE
+	var look: Array = ROOM_LOOKS[root_name]
+	Parts.add_interior_shell(_root, walls, Vector2(size * TILE), door_left, look[0], look[1], look[2])
 	Parts.add_door(_root, _world, "ExitDoor", Rect2(door_left, bottom - 12.0, 2 * TILE, 12.0), street, street_spawn)
 	var spawn_at := Vector2(door_left + TILE, bottom - 32.0)
 	Parts.add_spawn(_root, _world, &"entrance", spawn_at, Vector2.UP)
@@ -556,6 +574,8 @@ func _room(root_name: String, size: Vector2i, street: String, street_spawn: Stri
 func _npc(npc_name: String, at: Vector2, dialogue: String, facing: int, debug_name: String, reach: float = 0.0) -> Node2D:
 	var npc: Node2D = Parts.add_npc(_root, _world, npc_name, at, dialogue, _box, reach)
 	npc.set(&"start_facing", facing)
+	if NPC_LOOKS.has(npc_name):
+		npc.set(&"frames", load("res://assets/placeholder/characters/npc/%s_frames.tres" % NPC_LOOKS[npc_name]))
 	_debug_name(npc, debug_name)
 	return npc
 
@@ -654,13 +674,14 @@ func _zone(zone_name: String, rect: Rect2) -> void:
 	_box_shape(zone, Rect2(-rect.size / 2.0, rect.size))
 
 
-func _block(block_name: String, at: Vector2, size: Vector2, footprint: float, color: Color) -> void:
+func _block(block_name: String, at: Vector2, size: Vector2, footprint: float, color: Color, style: StringName = &"") -> void:
 	var block: PlaceholderBlock = (load(BLOCK_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	block.name = block_name
 	block.position = at
 	block.size = size
 	block.footprint_height = footprint
 	block.color = color
+	block.style = style
 	Parts.own(_root, _world, block)
 
 
@@ -706,6 +727,7 @@ func _loot(loot_name: String, at: Vector2, loot_id: StringName, label: String, i
 	for path: String in items:
 		contents.append(load(path) as ItemData)
 	box.set(&"contents", contents)
+	box.set(&"style", &"crucifix" if loot_name == "Crucifix" else &"closet")
 	Parts.own(_root, _world, box)
 
 

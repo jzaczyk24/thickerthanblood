@@ -24,6 +24,13 @@ extends StaticBody2D
 		color = value
 		_apply()
 
+## Furniture to draw in place of the flat rectangle (see [FurnitureArt]).
+## Empty keeps the rectangle.
+@export var style: StringName = &"":
+	set(value):
+		style = value
+		_apply()
+
 
 func _ready() -> void:
 	_apply()
@@ -36,6 +43,8 @@ func _apply() -> void:
 	visual.position = Vector2(-size.x / 2.0, -size.y)
 	visual.size = size
 	visual.color = color
+	visual.visible = style.is_empty()
+	queue_redraw()
 
 	var solid_height: float = size.y if footprint_height <= 0.0 else minf(footprint_height, size.y)
 	var collision: CollisionShape2D = $Collision
@@ -43,6 +52,11 @@ func _apply() -> void:
 	shape.size = Vector2(size.x, solid_height)
 	collision.shape = shape
 	collision.position = Vector2(0.0, -solid_height / 2.0)
+
+
+func _draw() -> void:
+	if not style.is_empty():
+		FurnitureArt.draw(self, style, Rect2(-size.x / 2.0, -size.y, size.x, size.y), color)
 
 
 ## Where an [InteractPrompt] for this block sits: just above its top edge.

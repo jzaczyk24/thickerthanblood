@@ -21,6 +21,8 @@
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/flag.png" id="18_lr6e3"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/mailbox.png" id="19_a1a4i"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="20_utmq2"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/gray_frames.tres" id="22_f047d"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/mustard_frames.tres" id="23_a6f93"]
 [ext_resource type="Script" path="res://src/world/neighborhood/ambient_chatter.gd" id="21_74yyq"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="22_tsenm"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="23_fp4ws"]
@@ -314,6 +316,7 @@ texture = ExtResource("13_p7xt7")
 [node name="DeliRegular1" parent="World" unique_id=474414002 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("20_utmq2")]
 position = Vector2(1088, 340)
 dialogue_box = NodePath("../../DialogueBox")
+frames = ExtResource("22_f047d")
 
 [node name="DebugName" type="Label" parent="World/DeliRegular1" unique_id=765909730 groups=["debug_only"]]
 z_index = 50
@@ -331,6 +334,7 @@ horizontal_alignment = 1
 position = Vector2(1128, 340)
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 6
+frames = ExtResource("23_a6f93")
 
 [node name="DebugName" type="Label" parent="World/DeliRegular2" unique_id=962314215 groups=["debug_only"]]
 z_index = 50
