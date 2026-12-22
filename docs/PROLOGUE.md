@@ -219,7 +219,8 @@ self-contained scene that can be tested on its own.
   are synthesized placeholders (`src/audio/placeholder_sfx.gd`).
 - **Music**: 150th Street on meeting Alex, fades when getting in the car;
   the two tapes play Cash Only and Sutphin; Under My Roof at the dresser in
-  the return home. Cue keys are in `prologue_scene.gd` and the directors.
+  the return home, cut at the keys, and again under the 2002 kitchen, carrying into
+  the drive until Whitestone's cue crossfades in. Cue keys are in `prologue_scene.gd` and the directors.
 
 ## Missing art
 

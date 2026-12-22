@@ -255,6 +255,14 @@ func get_players() -> Array[AudioStreamPlayer]:
 	return players
 
 
+## The file played for [param cue]: the manifest's render, except that the title
+## cue uses [member MusicConfig.title_render] when one is set.
+func get_render_path(cue: MusicCue) -> String:
+	if cue.key == config.title_cue and not config.title_render.is_empty():
+		return config.title_render
+	return cue.path
+
+
 ## Linear volume of the current cue's player (0 to 1, before the bus).
 func get_current_gain() -> float:
 	var channel: Channel = _current_channel()
@@ -725,9 +733,10 @@ func _switch(cue: MusicCue, fade_in: float, volume_db: float, from_position: flo
 
 
 func _start(channel: Channel, cue: MusicCue, from_position: float, target: float, fade_in: float) -> void:
-	var stream: AudioStream = load(cue.path) as AudioStream
+	var path: String = get_render_path(cue)
+	var stream: AudioStream = load(path) as AudioStream
 	if stream == null:
-		push_error("Music: couldn't load %s" % cue.path)
+		push_error("Music: couldn't load %s" % path)
 		return
 	if from_position == RESUME:
 		from_position = float(_positions.get(cue.key, 0.0))

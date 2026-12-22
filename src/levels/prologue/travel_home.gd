@@ -28,7 +28,7 @@ var _fade: ColorRect
 
 
 func _ready() -> void:
-	MusicManager.stop(0.6)
+	# The house cue carries into the drive; Whitestone crossfades from it.
 	var layer := CanvasLayer.new()
 	layer.layer = 40
 	add_child(layer)

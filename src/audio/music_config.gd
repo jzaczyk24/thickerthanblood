@@ -12,6 +12,10 @@ extends Resource
 ## How much quieter the title plays than gameplay, in dB (James's -7, set
 ## for the title screen when it played Across the River).
 @export var title_volume_db: float = -7.0
+## A different render for the title cue, played in place of the manifest's.
+## The default has a drum pulse from the first bar, derived from James's master
+## by tools/audio/make_title_alt.py. Clear it to play James's own opening.
+@export_file("*.ogg") var title_render: String = "res://assets/music/derived/17-Before-Eleven-drum-opening.ogg"
 ## Regular fights, unless the encounter names its own.
 @export var battle_cue: StringName = &"on_sight"
 ## For boss encounters to name; not chosen automatically.

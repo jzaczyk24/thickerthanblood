@@ -17,6 +17,9 @@ extends PrologueScene
 
 const RIDE: String = "res://data/dialogue/prologue_6_the_ride.txt"
 const LATER: String = "res://data/dialogue/prologue_7_twelve_years.txt"
+## The established Malba cue, cue 06 (not the Game Over piano).
+const HOUSE_CUE: StringName = &"under_my_roof"
+const HOUSE_CUE_FADE: float = 2.5
 const ADULT_ALEX: String = "res://assets/characters/alex/alex_frames.tres"
 ## The painted mirror's glass; the nearest Sergio can stand to it (the counter
 ## run's floor line and his feet); and where his feet show in the glass there.
@@ -215,7 +218,9 @@ func _bag() -> void:
 # --- 7 / Twelve years later ------------------------------------------------------------------------------
 
 func _twelve_years_later() -> void:
+	# The keys were the cut; the house cue comes in under them.
 	MusicManager.stop(0.0)
+	MusicManager.play(HOUSE_CUE, HOUSE_CUE_FADE)
 	# Ettore has his own 2002 art.
 	var ettore_2002: SpriteFrames = load(CAST_DIR + "ettore_2002_frames.tres")
 	_ettore.frames = ettore_2002
