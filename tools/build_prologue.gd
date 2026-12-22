@@ -45,6 +45,8 @@ var _block_scene: PackedScene
 const DI_STEFANO_TABLE: Array[Vector2] = [Vector2(0, 198), Vector2(7, 197), Vector2(11, 193), Vector2(18, 192), Vector2(27, 195), Vector2(30, 200), Vector2(36, 197), Vector2(45, 200), Vector2(51, 208), Vector2(50, 220), Vector2(45, 221), Vector2(45, 227), Vector2(38, 229), Vector2(38, 235), Vector2(36, 243), Vector2(48, 243), Vector2(50, 226), Vector2(58, 219), Vector2(70, 216), Vector2(88, 216), Vector2(99, 223), Vector2(104, 230), Vector2(105, 240), Vector2(102, 252), Vector2(100, 256), Vector2(101, 258), Vector2(97, 268), Vector2(91, 276), Vector2(87, 281), Vector2(73, 289), Vector2(0, 292)]
 const DI_STEFANO_NEAR_CHAIR: Array[Vector2] = [Vector2(90, 285), Vector2(91, 275), Vector2(98, 262), Vector2(109, 256), Vector2(119, 254), Vector2(127, 258), Vector2(123, 272), Vector2(118, 292), Vector2(114, 315), Vector2(116, 323), Vector2(110, 330), Vector2(119, 360), Vector2(108, 360), Vector2(102, 336), Vector2(70, 338), Vector2(55, 360), Vector2(38, 360), Vector2(42, 332), Vector2(39, 326), Vector2(42, 318), Vector2(63, 308), Vector2(90, 308)]
 const MORALES_LEFT_CHAIR: Array[Vector2] = [Vector2(468, 202), Vector2(473, 197), Vector2(492, 193), Vector2(499, 197), Vector2(501, 212), Vector2(494, 217), Vector2(496, 235), Vector2(497, 254), Vector2(507, 253), Vector2(524, 275), Vector2(528, 280), Vector2(498, 284), Vector2(494, 335), Vector2(488, 335), Vector2(490, 288), Vector2(482, 277), Vector2(475, 314), Vector2(467, 315), Vector2(473, 280), Vector2(479, 270), Vector2(475, 250)]
+const BAKERY_CASE: Array[Vector2] = [Vector2(316, 144), Vector2(322, 131), Vector2(333, 124), Vector2(350, 119),
+	Vector2(362, 126), Vector2(376, 138), Vector2(640, 139), Vector2(640, 200), Vector2(316, 200)]
 
 
 func _initialize() -> void:
@@ -206,6 +208,7 @@ func _bakery() -> bool:
 	_solid(Rect2(0, 0, 640, 184))                 # storefront, door, shelves
 	_solid(Rect2(0, 150, 62, 160))                # side table
 	_solid(Rect2(312, 120, 328, 142))             # the display case and counter
+	_foreground("ForeCase", "whitestone", 0, 200.0, BAKERY_CASE)
 	# The left end of the display case, where the cart is set down.
 	_spot("CounterSpot", Vector2(296, 262), Vector2(76, 88))
 	_npc("Baker", Vector2(558, 140), "baker", Direction8.SOUTH)

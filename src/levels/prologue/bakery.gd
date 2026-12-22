@@ -6,8 +6,10 @@ extends PrologueScene
 ## to the trunk. Sergio stays in the car. No dialogue.
 
 const ONE_FLIGHT: String = "res://data/dialogue/prologue_2_one_flight.txt"
-## Where the cart waits overnight: behind the display case.
-const BEHIND_SPOT: Vector2 = Vector2(372, 142)
+## Where the cart waits overnight: behind the display case, its wheels hidden
+## by the case. The baker's own floor line back there is BEHIND_ROW.
+const BEHIND_SPOT: Vector2 = Vector2(372, 154)
+const BEHIND_ROW: float = 142.0
 ## Where Ettore and the baker take hold of it, against the shop window.
 const WINDOW_SPOT: Vector2 = Vector2(245, 202)
 ## The counter runs from x 313 to the right edge of the picture, so the baker
@@ -67,7 +69,7 @@ func _leave_the_cart() -> void:
 	set_cart_place("bakery", HandTruck.Cargo.EMPTY)
 	PrologueMemory.record(PrologueMemory.HAND_TRUCK, "bakery")
 	GameState.set_flag(&"pro_cart_at_bakery")
-	await _baker.walk_to(BEHIND_SPOT + Vector2(48, 0), 130.0)
+	await _baker.walk_to(Vector2(BEHIND_SPOT.x + 48.0, BEHIND_ROW), 130.0)
 	_baker.face(Direction8.to_index(player.global_position - _baker.global_position))
 	await say(&"counter")
 	lock()
@@ -77,6 +79,8 @@ func _leave_the_cart() -> void:
 	over.tween_method(func(t: float) -> void:
 			cart.global_position = from.lerp(BEHIND_SPOT, t) + Vector2(0, -48.0 * sin(PI * t)), 0.0, 1.0, 0.7)
 	await over.finished
+	# Stood up the way it will be found, handle showing over the case.
+	cart.view = HandTruck.View.SOUTH
 	cart.reset_physics_interpolation()
 	PlaceholderSfx.play(self, &"bump", -12.0)
 	unlock()
@@ -139,7 +143,7 @@ func _pickup() -> void:
 
 func _baker_comes_out() -> void:
 	# Round behind the counter for the cart, and out the long way with it.
-	await _baker.walk_to(BEHIND_SPOT + Vector2(HandTruck.PUSH_DISTANCE, 0), 130.0)
+	await _baker.walk_to(Vector2(BEHIND_SPOT.x + HandTruck.PUSH_DISTANCE, BEHIND_ROW), 130.0)
 	_baker.face(Direction8.WEST)
 	_baker_pushes = true
 	await _baker.walk_to(BEHIND_OFFSTAGE, 130.0)

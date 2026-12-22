@@ -575,7 +575,7 @@ func test_the_cart_goes_behind_the_counter_and_comes_back_without_a_word() -> vo
 	var lines: String = "\n".join(await _hear(walk))
 	assert_true(lines.contains("Before eleven") and lines.contains("six hundred loaves"), lines)
 	assert_true(not lines.contains("leave this behind"), "the old request is gone")
-	assert_true(level.cart.global_position.x > 312.0 and level.cart.global_position.y < 146.0, "behind the counter")
+	assert_true(level.cart.global_position.x > 312.0 and level.cart.global_position.y < 160.0, "behind the counter")
 	assert_true(not spot.interactable.enabled, "nothing more to set down")
 	await walk.call(&"press", &"interact")
 	await physics_frames(5)
@@ -586,7 +586,7 @@ func test_the_cart_goes_behind_the_counter_and_comes_back_without_a_word() -> vo
 	_go(P.BAKERY, &"street", &"entry")
 	level = await _await_scene(P.BAKERY)
 	await physics_frames(5)
-	assert_true(level.cart.visible and level.cart.global_position.y < 146.0 and not level.cart.grabbable)
+	assert_true(level.cart.visible and level.cart.global_position.y < 160.0 and not level.cart.grabbable)
 	# Next morning: no line, no dialogue box, and the cart goes to the trunk.
 	tree.current_scene.free()
 	tree.current_scene = null
@@ -687,7 +687,7 @@ func test_no_art_backed_prop_shows_its_placeholder_after_a_resize() -> void:
 ## get behind is redrawn in front of him, and its feet are solid.
 func test_painted_furniture_covers_whoever_is_behind_it_and_blocks_its_feet() -> void:
 	for entry: Array in [[P.MALBA_HOUSE, "ForeTable", "kitchens"], [P.MALBA_HOUSE, "ForeNearChair", "kitchens"],
-			[P.MORALES_HOUSE, "ForeChair", "kitchens"], [FathersHandsMemory.SCENE, "ForeChair", "kitchens"]]:
+			[P.MORALES_HOUSE, "ForeChair", "kitchens"], [P.BAKERY, "ForeCase", "whitestone"], [FathersHandsMemory.SCENE, "ForeChair", "kitchens"]]:
 		var room: Node = (load(entry[0]) as PackedScene).instantiate()
 		var piece: Polygon2D = room.get_node_or_null(NodePath("World/" + str(entry[1]))) as Polygon2D
 		assert_true(piece != null and (room.get_node(^"World") as Node2D).y_sort_enabled, "%s in the y-sort" % [entry])

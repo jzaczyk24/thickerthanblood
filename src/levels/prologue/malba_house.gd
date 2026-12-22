@@ -18,9 +18,11 @@ extends PrologueScene
 const RIDE: String = "res://data/dialogue/prologue_6_the_ride.txt"
 const LATER: String = "res://data/dialogue/prologue_7_twelve_years.txt"
 const ADULT_ALEX: String = "res://assets/characters/alex/alex_frames.tres"
-## The painted mirror's glass, and the line Sergio is reflected across.
+## The painted mirror's glass; the nearest Sergio can stand to it (the counter
+## run's floor line and his feet); and where his feet show in the glass there.
 const MIRROR_GLASS := Rect2(503, 55, 41, 155)
-const MIRROR_PLANE: float = 228.0
+const MIRROR_NEAR_FEET: float = 266.0
+const MIRROR_NEAR_IMAGE: float = 207.0
 
 @onready var _ettore: Npc = %Ettore
 @onready var _alex: Npc = %Alex
@@ -51,7 +53,7 @@ func _ready() -> void:
 
 
 func _hang_mirror() -> void:
-	var mirror := MirrorReflection.new(player, MIRROR_GLASS, MIRROR_PLANE)
+	var mirror := MirrorReflection.new(player, MIRROR_GLASS, MIRROR_NEAR_FEET, MIRROR_NEAR_IMAGE)
 	mirror.name = "Reflection"
 	$Ground.add_child(mirror)
 

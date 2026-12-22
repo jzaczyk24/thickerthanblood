@@ -96,6 +96,13 @@ position = Vector2(476, 262)
 size = Vector2(328, 142)
 color = Color(0, 0, 0, 0)
 
+[node name="ForeCase" type="Polygon2D" parent="World" unique_id=623632945]
+texture_filter = 2
+position = Vector2(0, 200)
+texture = ExtResource("2_85hhi")
+polygon = PackedVector2Array(316, -56, 322, -69, 333, -76, 350, -81, 362, -74, 376, -62, 640, -61, 640, 0, 316, 0)
+uv = PackedVector2Array(583.6125, 266, 594.6937, 241.98611, 615.00934, 229.05556, 646.40625, 219.81944, 668.5687, 232.75, 694.425, 254.91667, 1182, 256.7639, 1182, 369.44443, 583.6125, 369.44443)
+
 [node name="CounterSpot" parent="World" unique_id=659951483 instance=ExtResource("5_11u5n")]
 unique_name_in_owner = true
 position = Vector2(296, 262)
