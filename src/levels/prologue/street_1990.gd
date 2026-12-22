@@ -314,6 +314,10 @@ func _setup_hockey() -> void:
 	(_goal.get_node(^"Visual") as CanvasItem).visible = false
 	_place_goal(FRAMING.goal_play())
 	_puck.rink = FRAMING.rink_rect()
+	_puck.net = net
+	_puck.occluders = [player, _goalie, _stick_kid] as Array[Node2D]
+	if alex != null:
+		_puck.occluders.append(alex)
 	_puck.drop(FRAMING.goal_play() + FRAMING.faceoff_offset)
 	_passing_car.visible = false
 	_post_west.set_interactive(false)
