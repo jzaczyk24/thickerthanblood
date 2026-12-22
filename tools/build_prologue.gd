@@ -40,6 +40,13 @@ var _box: Node
 var _block_scene: PackedScene
 
 
+## Furniture in the painted rooms that actors can get behind, traced from the
+## backgrounds in room coordinates. Cut from the art itself, never a copy of it.
+const DI_STEFANO_TABLE: Array[Vector2] = [Vector2(0, 198), Vector2(7, 197), Vector2(11, 193), Vector2(18, 192), Vector2(27, 195), Vector2(30, 200), Vector2(36, 197), Vector2(45, 200), Vector2(51, 208), Vector2(50, 220), Vector2(45, 221), Vector2(45, 227), Vector2(38, 229), Vector2(38, 235), Vector2(36, 243), Vector2(48, 243), Vector2(50, 226), Vector2(58, 219), Vector2(70, 216), Vector2(88, 216), Vector2(99, 223), Vector2(104, 230), Vector2(105, 240), Vector2(102, 252), Vector2(100, 256), Vector2(101, 258), Vector2(97, 268), Vector2(91, 276), Vector2(87, 281), Vector2(73, 289), Vector2(0, 292)]
+const DI_STEFANO_NEAR_CHAIR: Array[Vector2] = [Vector2(90, 285), Vector2(91, 275), Vector2(98, 262), Vector2(109, 256), Vector2(119, 254), Vector2(127, 258), Vector2(123, 272), Vector2(118, 292), Vector2(114, 315), Vector2(116, 323), Vector2(110, 330), Vector2(119, 360), Vector2(108, 360), Vector2(102, 336), Vector2(70, 338), Vector2(55, 360), Vector2(38, 360), Vector2(42, 332), Vector2(39, 326), Vector2(42, 318), Vector2(63, 308), Vector2(90, 308)]
+const MORALES_LEFT_CHAIR: Array[Vector2] = [Vector2(468, 202), Vector2(473, 197), Vector2(492, 193), Vector2(499, 197), Vector2(501, 212), Vector2(494, 217), Vector2(496, 235), Vector2(497, 254), Vector2(507, 253), Vector2(524, 275), Vector2(528, 280), Vector2(498, 284), Vector2(494, 335), Vector2(488, 335), Vector2(490, 288), Vector2(482, 277), Vector2(475, 314), Vector2(467, 315), Vector2(473, 280), Vector2(479, 270), Vector2(475, 250)]
+
+
 func _initialize() -> void:
 	_block_scene = load("res://src/world/props/placeholder_block.tscn")
 	var ok: bool = true
@@ -67,6 +74,7 @@ func _morales_house() -> bool:
 	_backdrop("kitchens", 0)
 	_solid(Rect2(0, 0, 640, 234))                 # back wall, counters, garage door
 	_solid(Rect2(468, 196, 172, 164))             # table and red chairs
+	_foreground("ForeChair", "kitchens", 0, 320.0, MORALES_LEFT_CHAIR)
 	_art(_prop("Board", Rect2(112, 246, 150, 8), Color(0.82, 0.68, 0.44), "BOARD", true, true, Vector2(170, 44)), PACK + "props/board.png")
 	_art(_prop("Chair1", Rect2(150, 300, 22, 16), WOOD, "CHAIR", true), DERIVED + "props/chair.png")
 	_art(_prop("Chair2", Rect2(262, 300, 22, 16), WOOD, "CHAIR", true), DERIVED + "props/chair.png")
@@ -181,7 +189,7 @@ func _lou_landing() -> bool:
 	_backdrop("whitestone", 1)
 	_solid(Rect2(0, 0, 640, 184))                 # wall, apartment door, window
 	_solid(Rect2(0, 184, 40, 176))                # left wall
-	_solid(Rect2(150, 100, 44, 96))               # banister of the next flight
+	_solid(Rect2(150, 100, 30, 118))              # banister of the next flight and its post
 	_solid(Rect2(486, 196, 154, 164))             # banister around the stairwell
 	_zone("LandingZone", Rect2(160, 184, 326, 100))   # the whole landing in front of the door
 	_zone("TopZone", Rect2(44, 190, 110, 70))
@@ -197,7 +205,7 @@ func _bakery() -> bool:
 	_backdrop("whitestone", 0)
 	_solid(Rect2(0, 0, 640, 184))                 # storefront, door, shelves
 	_solid(Rect2(0, 150, 62, 160))                # side table
-	_solid(Rect2(312, 120, 328, 134))             # the display case and counter
+	_solid(Rect2(312, 120, 328, 142))             # the display case and counter
 	# The left end of the display case, where the cart is set down.
 	_spot("CounterSpot", Vector2(296, 262), Vector2(76, 88))
 	_npc("Baker", Vector2(558, 140), "baker", Direction8.SOUTH)
@@ -217,6 +225,8 @@ func _malba_house() -> bool:
 	_solid(Rect2(0, 0, 572, 248))                 # garden door, phone, counters, mirror
 	_solid(Rect2(572, 0, 68, 228))                # the stairs
 	_solid(Rect2(0, 276, 126, 84))                # breakfast table and chairs
+	_foreground("ForeTable", "kitchens", 1, 276.0, DI_STEFANO_TABLE)
+	_foreground("ForeNearChair", "kitchens", 1, 355.0, DI_STEFANO_NEAR_CHAIR)
 	_overlay("WindowDim", Rect2(240, 52, 156, 70), Color(0.03, 0.04, 0.16, 0.7))
 	_overlay("WornPaint", Rect2(126, 58, 38, 36), Color(1, 0.97, 0.9, 0.3))
 	_art(_prop("Keys", Rect2(140, 76, 10, 9), Color(0.9, 0.78, 0.3), "", false), DERIVED + "props/keys.png")
@@ -245,6 +255,8 @@ func _alex_room() -> bool:
 	_begin("AlexRoom", "alex_room", ROOM, "prologue_5_left_channel", false, Vector2(299, 311))
 	_backdrop("bedrooms", 0)
 	_solid(Rect2(0, 0, 640, 214))                 # wall, stereo, window, dresser
+	_solid(Rect2(16, 214, 202, 18))               # the stereo cabinet's feet
+	_solid(Rect2(402, 214, 90, 14))               # the dresser's feet
 	_solid(Rect2(10, 212, 60, 50))                # milk crate
 	_solid(Rect2(506, 108, 134, 198))             # bed
 	_solid(Rect2(572, 280, 68, 46))               # folded laundry
@@ -271,6 +283,7 @@ func _sergio_room() -> bool:
 	_backdrop("bedrooms", 1)
 	_solid(Rect2(0, 0, 640, 262))                 # wall, closet, dresser, desk
 	_solid(Rect2(496, 120, 144, 214))             # bed
+	_solid(Rect2(312, 262, 66, 22))               # the desk chair
 	_spot("Closet", Vector2(85, 200), Vector2(110, 220))
 	_spot("Drawer", Vector2(209, 200), Vector2(100, 220))
 	_spot("Tape", Vector2(389, 200), Vector2(60, 220))
@@ -294,6 +307,8 @@ func _fathers_hands_memory() -> bool:
 	# The memory: a warm tint over the kitchen and a labelled armchair until
 	# there's living room art (docs/PROLOGUE.md, missing art).
 	_overlay("MemoryTint", Rect2(0, 0, 640, 360), Color(0.58, 0.38, 0.16, 0.5))
+	# The same tint over the chair cut out in front.
+	_foreground("ForeChair", "kitchens", 0, 320.0, MORALES_LEFT_CHAIR, Color(0.58, 0.38, 0.16, 0.5))
 	_prop("Armchair", Rect2(270, 272, 64, 24), Color(0.45, 0.22, 0.2), "ARMCHAIR (LIVING ROOM STAND-IN)", false)
 	_npc("Father", Vector2(296, 300), "dad", Direction8.SOUTH)
 	_npc("YoungSergio", Vector2(330, 326), "sergio_1990", Direction8.WEST)
@@ -355,6 +370,33 @@ func _backdrop(sheet: String, half: int) -> void:
 	art.scale = ROOM / SHEET_ROOM
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	Parts.own(_root, _ground, art)
+
+
+## A piece of the painted room redrawn above actors: whoever stands behind it
+## (feet above [param sort_y]) is hidden by it. [param points] are room
+## coordinates, textured from the backdrop sheet itself. [param tint] repeats
+## a wash laid over the room.
+func _foreground(piece_name: String, sheet: String, half: int, sort_y: float, points: Array[Vector2],
+		tint: Color = Color(0, 0, 0, 0)) -> void:
+	var piece := Polygon2D.new()
+	piece.name = piece_name
+	piece.position = Vector2(0, sort_y)
+	piece.texture = load(ENV + sheet + ".png")
+	piece.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var local := PackedVector2Array()
+	var uv := PackedVector2Array()
+	for point: Vector2 in points:
+		local.append(point - piece.position)
+		uv.append(point * (SHEET_ROOM / ROOM) + Vector2(0, half * SHEET_ROOM.y))
+	piece.polygon = local
+	piece.uv = uv
+	Parts.own(_root, _world, piece)
+	if tint.a > 0.0:
+		var wash := Polygon2D.new()
+		wash.name = "Wash"
+		wash.polygon = local
+		wash.color = tint
+		Parts.own(_root, piece, wash)
 
 
 ## An invisible solid block (a wall, a bed) in a painted room.

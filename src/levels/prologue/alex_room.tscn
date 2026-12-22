@@ -91,16 +91,26 @@ size = Vector2(640, 214)
 color = Color(0, 0, 0, 0)
 
 [node name="Solid2" parent="World" unique_id=2051456215 instance=ExtResource("4_u8fa0")]
+position = Vector2(117, 232)
+size = Vector2(202, 18)
+color = Color(0, 0, 0, 0)
+
+[node name="Solid3" parent="World" unique_id=273528271 instance=ExtResource("4_u8fa0")]
+position = Vector2(447, 228)
+size = Vector2(90, 14)
+color = Color(0, 0, 0, 0)
+
+[node name="Solid4" parent="World" unique_id=1376091651 instance=ExtResource("4_u8fa0")]
 position = Vector2(40, 262)
 size = Vector2(60, 50)
 color = Color(0, 0, 0, 0)
 
-[node name="Solid3" parent="World" unique_id=273528271 instance=ExtResource("4_u8fa0")]
+[node name="Solid5" parent="World" unique_id=627631947 instance=ExtResource("4_u8fa0")]
 position = Vector2(573, 306)
 size = Vector2(134, 198)
 color = Color(0, 0, 0, 0)
 
-[node name="Solid4" parent="World" unique_id=1376091651 instance=ExtResource("4_u8fa0")]
+[node name="Solid6" parent="World" unique_id=1030595012 instance=ExtResource("4_u8fa0")]
 position = Vector2(606, 326)
 size = Vector2(68, 46)
 color = Color(0, 0, 0, 0)

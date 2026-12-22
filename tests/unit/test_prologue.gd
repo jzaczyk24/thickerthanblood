@@ -681,3 +681,26 @@ func test_no_art_backed_prop_shows_its_placeholder_after_a_resize() -> void:
 			prop.size += Vector2.ONE
 			assert_true(not (prop.get_node(^"Visual") as CanvasItem).visible, "%s %s" % [path.get_file(), prop.name])
 		scene.free()
+
+
+## Playtest 03: Sergio seemed to stand on the kitchen table. Furniture he can
+## get behind is redrawn in front of him, and its feet are solid.
+func test_painted_furniture_covers_whoever_is_behind_it_and_blocks_its_feet() -> void:
+	for entry: Array in [[P.MALBA_HOUSE, "ForeTable", "kitchens"], [P.MALBA_HOUSE, "ForeNearChair", "kitchens"],
+			[P.MORALES_HOUSE, "ForeChair", "kitchens"], [FathersHandsMemory.SCENE, "ForeChair", "kitchens"]]:
+		var room: Node = (load(entry[0]) as PackedScene).instantiate()
+		var piece: Polygon2D = room.get_node_or_null(NodePath("World/" + str(entry[1]))) as Polygon2D
+		assert_true(piece != null and (room.get_node(^"World") as Node2D).y_sort_enabled, "%s in the y-sort" % [entry])
+		if piece != null:
+			assert_true(piece.texture.resource_path.ends_with("%s.png" % entry[2]), "cut from the backdrop, no copy")
+		room.free()
+	for entry: Array in [[P.MALBA_HOUSE, [Vector2(60, 310), Vector2(110, 290)]], [P.ALEX_ROOM, [Vector2(100, 222), Vector2(440, 220)]],
+			[P.SERGIO_ROOM, [Vector2(345, 275)]], [P.BAKERY, [Vector2(400, 258)]]]:
+		var room: Node2D = (load(entry[0]) as PackedScene).instantiate()
+		for point: Vector2 in entry[1]:
+			var blocked: bool = false
+			for node: Node in room.find_children("Solid*", "StaticBody2D", true, false):
+				var block: PlaceholderBlock = node as PlaceholderBlock
+				blocked = blocked or Rect2(block.position - Vector2(block.size.x / 2.0, block.size.y), block.size).has_point(point)
+			assert_true(blocked, "%s solid at %s" % [(entry[0] as String).get_file(), point])
+		room.free()
