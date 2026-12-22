@@ -44,8 +44,8 @@ func test_street_draws_the_painting_not_the_blockout() -> void:
 			assert_true(not visual.visible or visual.color.a == 0.0, "%s still draws its block" % prop.name)
 	var car: StoryProp = street.get_node(^"%Car")
 	assert_true(car.art_sprite != null, "the sedan has no art")
-	# Drawn from (734, 301), across the old trunk and car blocks.
-	assert_vec_almost_eq(car.global_position + car.art_sprite.position, Vector2(734, 301))
+	# Drawn at MapScale.VEHICLE about the old sedan's middle and wheel line.
+	assert_vec_almost_eq(car.global_position + car.art_sprite.position, Vector2(684.2, 265), 0.1)
 
 
 func test_lou_stands_beside_the_refrigerator() -> void:

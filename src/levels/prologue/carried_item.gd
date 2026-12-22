@@ -26,6 +26,8 @@ func _init(how: Hold = Hold.SIDE) -> void:
 
 
 func _ready() -> void:
+	# The hands move with the scaled sprite, and the thing grows with them.
+	scale = Vector2.ONE * MapScale.CHARACTER
 	_player = get_parent() as Player
 	_sprite = _player.get_node(^"%Sprite") as AnimatedSprite2D
 	update()
@@ -41,6 +43,6 @@ func update() -> void:
 	# The walk cycle's passing frames dip a pixel.
 	if String(_sprite.animation).begins_with("walk_") and _sprite.frame % 2 == 1:
 		at.y += 1.0
-	position = at
+	position = at * MapScale.CHARACTER
 	# Facing away, his body is between the camera and what he holds.
 	show_behind_parent = direction in [Direction8.NORTH_WEST, Direction8.NORTH, Direction8.NORTH_EAST]

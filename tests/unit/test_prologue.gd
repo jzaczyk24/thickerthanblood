@@ -196,7 +196,7 @@ func test_carried_things_stay_in_his_hands() -> void:
 		for direction: int in Direction8.COUNT:
 			level.player.facing = Direction8.VECTORS[direction]
 			marker.update()
-			assert_true(marker.position.y > -30.0 and absf(marker.position.x) <= 14.0, "%s facing %d at %s" % [thing, direction, marker.position])
+			assert_true(marker.position.y > -30.0 * MapScale.CHARACTER and absf(marker.position.x) <= 14.0 * MapScale.CHARACTER, "%s facing %d at %s" % [thing, direction, marker.position])
 			assert_eq(marker.show_behind_parent, Direction8.VECTORS[direction].y < -0.5, "%s behind him facing away (%d)" % [thing, direction])
 	level.carry("")
 	assert_true(level.player.get_node_or_null(^"Carried") == null, "put down")

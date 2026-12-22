@@ -1662,6 +1662,7 @@ func _sprite(at: Vector2, facing: int, tint: Color, frames: SpriteFrames = null,
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = frames if frames != null else FRAMES
 	sprite.set_script(SPRITE_SCRIPT)
+	sprite.set(&"map_scaled", false)
 	sprite.position = at
 	var h: int = height if frames != null else 48
 	sprite.offset = Vector2(0, -h / 2.0)

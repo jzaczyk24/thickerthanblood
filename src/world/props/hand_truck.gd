@@ -13,7 +13,7 @@ signal examined(by: Node2D)
 enum Cargo { EMPTY, FRIDGE, STEREO }
 
 ## How far in front of the player's feet the cart rides.
-const PUSH_DISTANCE: float = 22.0
+const PUSH_DISTANCE: float = 22.0 * MapScale.CHARACTER
 ## The player walks slower with the handles in their hands.
 const PUSH_SPEED: float = 110.0
 ## James's Before Eleven turns: 48 x 80 cells, wheels at (24, 80). Columns
@@ -71,7 +71,8 @@ func _ready() -> void:
 	atlas.atlas = TURNS
 	_art.texture = atlas
 	_art.centered = false
-	_art.position = Vector2(-CELL.x / 2.0, -CELL.y)
+	_art.scale = Vector2.ONE * MapScale.CHARACTER
+	_art.position = Vector2(-CELL.x / 2.0, -CELL.y) * MapScale.CHARACTER
 	add_child(_art)
 	_update_art()
 
@@ -82,7 +83,7 @@ func get_prompt_verb() -> String:
 
 
 func get_prompt_anchor() -> Vector2:
-	return global_position + Vector2(0.0, -CELL.y + 8.0)
+	return global_position + Vector2(0.0, -CELL.y * MapScale.CHARACTER + 8.0)
 
 
 func _physics_process(_delta: float) -> void:

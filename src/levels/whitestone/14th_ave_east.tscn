@@ -264,28 +264,30 @@ frames = ExtResource("hockey_goalie")
 [node name="Car" type="Sprite2D" parent="World/CarCallback" unique_id=1860797871]
 z_index = 1
 rotation = -1.5707964
+scale = Vector2(1.6, 1.6)
 texture = ExtResource("16_bbvub")
 
 [node name="CameraPoint" type="Marker2D" parent="World/CarCallback" unique_id=921755052]
 
 [node name="DiStefanoCar" parent="World" unique_id=1341090705 instance=ExtResource("13_d5q76")]
 unique_name_in_owner = true
-position = Vector2(1600, 444)
+position = Vector2(1600, 477.6)
 script = ExtResource("14_vdqfl")
 label_text = "the brothers' car"
 solid = true
 interactive = true
-reach = Vector2(150, 110)
+reach = Vector2(220, 160)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(120, 56)
-footprint_height = 56.0
+size = Vector2(192, 89.6)
+footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
 [node name="Art" type="Sprite2D" parent="World/DiStefanoCar" unique_id=604854082]
-position = Vector2(0, -30)
+position = Vector2(0, -48)
 rotation = -1.5707964
+scale = Vector2(1.6, 1.6)
 texture = ExtResource("16_bbvub")
 
 [node name="FlagGate" type="Node" parent="World/DiStefanoCar" unique_id=1651918968]
@@ -651,22 +653,23 @@ shape = SubResource("RectangleShape2D_t84ih")
 
 [node name="AlarmCar" parent="World" unique_id=1359911228 instance=ExtResource("13_d5q76")]
 unique_name_in_owner = true
-position = Vector2(992, 604)
+position = Vector2(992, 637.6)
 script = ExtResource("14_vdqfl")
 label_text = ""
 solid = true
 interactive = false
-reach = Vector2(150, 110)
+reach = Vector2(220, 160)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(120, 56)
-footprint_height = 56.0
+size = Vector2(192, 89.6)
+footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
 [node name="Art" type="Sprite2D" parent="World/AlarmCar" unique_id=1428208463]
-position = Vector2(0, -30)
+position = Vector2(0, -48)
 rotation = -1.5707964
+scale = Vector2(1.6, 1.6)
 texture = ExtResource("16_bbvub")
 
 [node name="Alarm" type="Area2D" parent="World/AlarmCar" unique_id=2133819235]
@@ -697,22 +700,23 @@ footprint_radius = 8.0
 
 [node name="ParkedCar1" parent="World" unique_id=1101000445 instance=ExtResource("13_d5q76")]
 unique_name_in_owner = true
-position = Vector2(2176, 604)
+position = Vector2(2176, 637.6)
 script = ExtResource("14_vdqfl")
 label_text = ""
 solid = true
 interactive = false
-reach = Vector2(150, 110)
+reach = Vector2(220, 160)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(120, 56)
-footprint_height = 56.0
+size = Vector2(192, 89.6)
+footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
 [node name="Art" type="Sprite2D" parent="World/ParkedCar1" unique_id=1523882105]
-position = Vector2(0, -30)
+position = Vector2(0, -48)
 rotation = -1.5707964
+scale = Vector2(1.6, 1.6)
 texture = ExtResource("16_bbvub")
 
 [node name="GameCamera" parent="." unique_id=1400626157 node_paths=PackedStringArray("target") instance=ExtResource("27_touuf")]

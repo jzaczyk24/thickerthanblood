@@ -29,6 +29,9 @@ const SELLER_CART: Vector2 = Vector2(1268, 268)
 const CAR_AT_HOUSE: float = -600.0
 ## Where the passing car waits, from the curb anchor: in frame, short of the net.
 const CAR_STOP_OFFSET_X: float = -200.0
+## How far below the framing's lane the 1990 car drives, so that at
+## [constant MapScale.VEHICLE] its roof stays clear of the goal at the curb.
+const CAR_LANE_DROP: float = 20.0
 ## Where Sergio and Alex start their shift, from the curb anchor.
 const SHIFT_SPOT: Vector2 = Vector2(-70, 44)
 const ALEX_SHIFT_SPOT: Vector2 = Vector2(-110, 90)
@@ -304,8 +307,9 @@ func _setup_hockey() -> void:
 	_post_west.used.connect(func(_by: Node2D) -> void: _grab_post(-1.0))
 	_post_east.used.connect(func(_by: Node2D) -> void: _grab_post(1.0))
 	# The car reads as a full-size sedan beside the kids (playtest 01).
-	_passing_car.art_sprite.position = Vector2(-104, -75)
-	_passing_car.art_sprite.scale = Vector2(1.25, 1.25)
+	var car_size: Vector2 = _passing_car.art_sprite.texture.get_size() * MapScale.VEHICLE
+	_passing_car.art_sprite.position = Vector2(-car_size.x / 2.0, -car_size.y)
+	_passing_car.art_sprite.scale = Vector2.ONE * MapScale.VEHICLE
 	# A game that got the net back before the sticks were handed off.
 	if GameState.is_flag_set(&"pro_goal_back"):
 		_complete_hockey()
@@ -443,7 +447,7 @@ func _car_coming() -> void:
 	_puck.velocity = Vector2.ZERO
 	hint.clear()
 	_passing_car.global_position = Vector2(FRAMING.curb_anchor.x + FRAMING.car_wait_offset_x - 40.0,
-			FRAMING.curb_anchor.y + FRAMING.car_lane_offset_y)
+			FRAMING.curb_anchor.y + FRAMING.car_lane_offset_y + CAR_LANE_DROP)
 	_passing_car.reset_physics_interpolation()
 	_passing_car.visible = true
 	PlaceholderSfx.play(self, &"engine", -10.0)

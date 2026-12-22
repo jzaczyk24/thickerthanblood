@@ -255,6 +255,7 @@ func _callback(anchor: Vector2) -> void:
 	car.name = "Car"
 	car.texture = load(ART + "props/sedan.png")
 	car.rotation = -PI / 2.0
+	car.scale = Vector2.ONE * MapScale.VEHICLE
 	car.z_index = 1
 	Parts.own(_root, node, car)
 	var point := Marker2D.new()
@@ -322,10 +323,10 @@ func _twelfth_road() -> void:
 
 	# The driveway: the parked car, the two men, the old man, and Pippo under it.
 	var car_base: Vector2 = _cell_base(_spot(data, "driveway_car"))
-	_car("DrivewayCar", car_base, false, "parked car (stock rims)")
+	_car("DrivewayCar", car_base, false, "parked car (stock rims)", false)
 	var men: Vector2 = car_base
-	var man1: Node2D = _npc("ToughGuy1", men + Vector2(-92, -26), D + "pinche_gato_driveway.txt", 6, "PLACEHOLDER tough guy (Man 1)")
-	var man2: Node2D = _npc("ToughGuy2", men + Vector2(92, -26), D + "pinche_gato_driveway.txt", 2, "PLACEHOLDER tough guy (Man 2)")
+	var man1: Node2D = _npc("ToughGuy1", men + Vector2(-126, -26), D + "pinche_gato_driveway.txt", 6, "PLACEHOLDER tough guy (Man 1)")
+	var man2: Node2D = _npc("ToughGuy2", men + Vector2(126, -26), D + "pinche_gato_driveway.txt", 2, "PLACEHOLDER tough guy (Man 2)")
 	for man: Node2D in [man1, man2]:
 		_marker(man, PG_QUEST, [2])
 		_gate_value(man, PG_STAGE_FLAG, "2")
@@ -386,11 +387,15 @@ func _connector(root_name: String, map_id: String, start: Vector2) -> void:
 ## James's sedan as drawn, parked along a north-south street, hugging the
 ## kerb on [param side] (1 east, -1 west).
 func _parked_north_south(car_name: String, at: Vector2, side: float) -> void:
-	var car: Node2D = _prop(car_name, Rect2(at + Vector2(-32 - side * 18.0, -112), Vector2(64, 112)), INVISIBLE, "", true)
+	# The footprint and the art grow together, keeping the kerb edge.
+	var footprint: Vector2 = Vector2(64, 112) * MapScale.VEHICLE
+	var middle: float = at.x + side * 18.0 - side * 36.0 * MapScale.VEHICLE
+	var car: Node2D = _prop(car_name, Rect2(Vector2(middle - footprint.x / 2.0, at.y - footprint.y), footprint), INVISIBLE, "", true)
 	var sprite := Sprite2D.new()
 	sprite.name = "Art"
 	sprite.texture = load(ART + "props/sedan.png")
-	sprite.position = Vector2(0, -60)
+	sprite.position = Vector2(0, -60) * MapScale.VEHICLE
+	sprite.scale = Vector2.ONE * MapScale.VEHICLE
 	Parts.own(_root, car, sprite)
 
 
@@ -705,15 +710,22 @@ func _prop(prop_name: String, rect: Rect2, color: Color, label: String, solid: b
 	return block
 
 
-## A car parked along 14th Avenue: James's sedan, turned to face east.
-func _car(car_name: String, base: Vector2, interactive: bool, label: String) -> Node2D:
-	var car: Node2D = _prop(car_name, Rect2(base - Vector2(60, 56), Vector2(120, 56)), INVISIBLE, label, true, interactive)
-	car.set(&"reach", Vector2(150, 110))
+## A car parked along 14th Avenue: James's sedan, turned to face east. At the
+## kerb it stands lower than [param base] by what it grew (MapScale.VEHICLE),
+## so it spreads into the road and leaves the sidewalk as wide as it was; in a
+## driveway ([param kerb] false) it grows back up the drive instead.
+func _car(car_name: String, base: Vector2, interactive: bool, label: String, kerb: bool = true) -> Node2D:
+	if kerb:
+		base.y += 56.0 * (MapScale.VEHICLE - 1.0)
+	var footprint: Vector2 = Vector2(120, 56) * MapScale.VEHICLE
+	var car: Node2D = _prop(car_name, Rect2(base - Vector2(footprint.x / 2.0, footprint.y), footprint), INVISIBLE, label, true, interactive)
+	car.set(&"reach", Vector2(220, 160))
 	var sprite := Sprite2D.new()
 	sprite.name = "Art"
 	sprite.texture = load(ART + "props/sedan.png")
 	sprite.rotation = -PI / 2.0
-	sprite.position = Vector2(0, -30)
+	sprite.position = Vector2(0, -30) * MapScale.VEHICLE
+	sprite.scale = Vector2.ONE * MapScale.VEHICLE
 	Parts.own(_root, car, sprite)
 	return car
 

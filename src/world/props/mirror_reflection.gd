@@ -62,6 +62,7 @@ func update() -> void:
 	_body.centered = _sprite.centered
 	_body.offset = _sprite.offset
 	_body.position = at + _sprite.position
+	_body.scale = _sprite.scale
 	# Head on, his left is still on the left of the glass.
 	_body.flip_h = reflect(direction) in [Direction8.NORTH, Direction8.SOUTH]
 	var carried: CarriedItem = _player.get_node_or_null(^"Carried") as CarriedItem
@@ -70,8 +71,8 @@ func update() -> void:
 	if not _item.visible:
 		return
 	_item.texture = art.texture
-	_item.scale = art.scale
-	_item.position = at + carried.position + art.position
+	_item.scale = art.scale * carried.scale
+	_item.position = at + carried.position + art.position * carried.scale
 	# Facing the camera, his body hides it from the mirror.
 	var behind: bool = direction in [Direction8.SOUTH_EAST, Direction8.SOUTH, Direction8.SOUTH_WEST]
 	move_child(_item, 0 if behind else 1)

@@ -181,21 +181,22 @@ script = ExtResource("15_5h5sf")
 label_text = "parked car (stock rims)"
 solid = true
 interactive = false
-reach = Vector2(150, 110)
+reach = Vector2(220, 160)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(120, 56)
-footprint_height = 56.0
+size = Vector2(192, 89.6)
+footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
 [node name="Art" type="Sprite2D" parent="World/DrivewayCar" unique_id=1868727887]
-position = Vector2(0, -30)
+position = Vector2(0, -48)
 rotation = -1.5707964
+scale = Vector2(1.6, 1.6)
 texture = ExtResource("16_lskso")
 
 [node name="ToughGuy1" parent="World" unique_id=1795628473 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("9_ddb3w")]
-position = Vector2(1620, 770)
+position = Vector2(1586, 770)
 dialogue_path = "res://data/dialogue/pinche_gato_driveway.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 6
@@ -224,7 +225,7 @@ show_if = &"quest_substory_01_pinche_gato"
 show_if_value = "2"
 
 [node name="ToughGuy2" parent="World" unique_id=981757977 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("9_ddb3w")]
-position = Vector2(1804, 770)
+position = Vector2(1838, 770)
 dialogue_path = "res://data/dialogue/pinche_gato_driveway.txt"
 dialogue_box = NodePath("../../DialogueBox")
 frames = ExtResource("19_4b345")

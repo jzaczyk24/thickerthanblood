@@ -67,7 +67,7 @@ func get_prompt_anchor() -> Vector2:
 		var frame: Texture2D = _sprite.sprite_frames.get_frame_texture(_sprite.animation, 0)
 		if frame != null:
 			height = frame.get_height()
-	return _sprite.global_position + Vector2(0.0, _sprite.offset.y - height / 2.0)
+	return _sprite.global_position + Vector2(0.0, (_sprite.offset.y - height / 2.0) * _sprite.scale.y)
 
 
 func face(direction: int) -> void:

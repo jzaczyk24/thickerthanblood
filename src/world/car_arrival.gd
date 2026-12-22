@@ -11,7 +11,7 @@ signal finished
 const PENDING: StringName = &"arrive_by_car"
 const CAR_ART: String = "res://assets/environment/whitestone/props/sedan.png"
 ## The road's lane, east of the sidewalk the brothers start on.
-const LANE_OFFSET: float = 84.0
+const LANE_OFFSET: float = 96.0
 const APPROACH: float = 320.0
 
 ## True while the car is on screen.
@@ -29,6 +29,7 @@ func play(level: Level) -> void:
 	var car := Sprite2D.new()
 	car.name = "Car"
 	car.texture = load(CAR_ART)
+	car.scale = Vector2.ONE * MapScale.VEHICLE
 	add_child(car)
 	var stop: Vector2 = player.global_position + Vector2(LANE_OFFSET, -24.0)
 	# Southbound in the near lane; the art's nose already points south.

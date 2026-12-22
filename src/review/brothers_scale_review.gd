@@ -70,6 +70,7 @@ func _ready() -> void:
 	_baseline.name = "BaselinePlaceholder"
 	_baseline.sprite_frames = PLAYER_FRAMES
 	_baseline.set_script(SPRITE_SCRIPT)
+	_baseline.set(&"map_scaled", false)
 	_baseline.offset = Vector2(0, -24)
 	_baseline.position = SERGIO_FEET
 	world.add_child(_baseline)

@@ -27,7 +27,8 @@ func _ready() -> void:
 	sprite.texture = texture
 	sprite.centered = false
 	if texture != null:
-		sprite.position = Vector2(-texture.get_width() / 2.0, -texture.get_height())
+		sprite.scale = Vector2.ONE * MapScale.CHARACTER
+		sprite.position = Vector2(-texture.get_width() / 2.0, -texture.get_height()) * MapScale.CHARACTER
 	add_child(sprite)
 	interactable = Interactable.new()
 	interactable.name = "Interactable"
@@ -46,7 +47,7 @@ func get_prompt_verb() -> String:
 
 
 func get_prompt_anchor() -> Vector2:
-	return global_position + Vector2(0.0, -(texture.get_height() if texture != null else 16.0) - 8.0)
+	return global_position + Vector2(0.0, -(texture.get_height() if texture != null else 16.0) * MapScale.CHARACTER - 8.0)
 
 
 ## Called by [FlagGate].

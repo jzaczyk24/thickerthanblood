@@ -5,7 +5,7 @@ extends Node2D
 ## has no collision or interaction. Alex follows Sergio (James, 2026-12-17).
 
 ## How far back along the leader's path to walk, in pixels.
-@export var follow_distance: float = 40.0
+@export var follow_distance: float = 40.0 * MapScale.CHARACTER
 ## A jump bigger than this in one physics tick is a teleport (a door, a
 ## return from a fight): the follower snaps behind instead of walking.
 @export var teleport_distance: float = 80.0

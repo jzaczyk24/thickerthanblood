@@ -62,7 +62,7 @@ func _play() -> void:
 ## Shot 1: the two of them walk down to the car and get in.
 func _get_in() -> Node2D:
 	shot = &"leaving"
-	var stage: Node2D = _stage(LAWN, Rect2(0, 210, 640, 90), DRIVEWAY)
+	var stage: Node2D = _stage(LAWN, Rect2(0, 200, 640, 110), DRIVEWAY)
 	var car: Sprite2D = _car(Vector2(330, 250))
 	stage.add_child(car)
 	for i: int in BROTHERS.size():
@@ -70,6 +70,7 @@ func _get_in() -> Node2D:
 		brother.sprite_frames = load(BROTHERS[i])
 		brother.position = Vector2(130.0 + i * 34.0, 196.0 + i * 8.0)
 		brother.offset = Vector2(0, -32)
+		brother.scale = Vector2.ONE * MapScale.CHARACTER
 		brother.play(&"walk_e")
 		stage.add_child(brother)
 	return stage
@@ -78,7 +79,7 @@ func _get_in() -> Node2D:
 ## Shot 2: a few seconds of road.
 func _road() -> void:
 	shot = &"road"
-	var stage: Node2D = _stage(LAWN, Rect2(0, 130, 640, 130), ROAD)
+	var stage: Node2D = _stage(LAWN, Rect2(0, 130, 640, 150), ROAD)
 	var dashes := Node2D.new()
 	stage.add_child(dashes)
 	for i: int in 12:
@@ -87,7 +88,7 @@ func _road() -> void:
 		dash.width = 3.0
 		dash.default_color = LANE_PAINT
 		dashes.add_child(dash)
-	stage.add_child(_car(Vector2(280, 230)))
+	stage.add_child(_car(Vector2(280, 220)))
 	create_tween().tween_property(dashes, ^"position:x", -240.0, 1.4)
 	PlaceholderSfx.play(self, &"engine", -10.0)
 	await _fade_to(0.0)
@@ -114,6 +115,7 @@ func _car(at: Vector2) -> Sprite2D:
 	car.name = "Car"
 	car.texture = load(CAR_ART)
 	car.rotation = -PI / 2.0
+	car.scale = Vector2.ONE * MapScale.VEHICLE
 	car.position = at
 	return car
 

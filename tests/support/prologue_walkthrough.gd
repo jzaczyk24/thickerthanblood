@@ -418,7 +418,7 @@ func street(options: Dictionary) -> void:
 	cart = node("HandTruck")
 	await use_cart(cart)
 	if options.get("baker", true):
-		await push_into(Vector2(832, 300), P.BAKERY)
+		await push_into(Vector2(832, 290), P.BAKERY)
 		await settle()
 		if not flag(&"pro_baker_joke"):
 			fail("no word from the baker")
@@ -442,7 +442,7 @@ func street(options: Dictionary) -> void:
 	await settle()
 	if not flag(&"pro_trunk_tried"):
 		fail("didn't try the trunk")
-	await push_into(Vector2(832, 300), P.BAKERY)
+	await push_into(Vector2(832, 290), P.BAKERY)
 	await settle()
 	await use_prop(node("CounterSpot"), Vector2.DOWN)
 	await settle()

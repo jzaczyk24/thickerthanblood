@@ -191,22 +191,23 @@ live = false
 
 [node name="Q14WomansCar" parent="Q14Stop" unique_id=822619984 instance=ExtResource("8_8h220")]
 unique_name_in_owner = true
-position = Vector2(990, 2700)
+position = Vector2(990, 2733.6)
 script = ExtResource("9_gwsfo")
 label_text = ""
 solid = true
 interactive = false
-reach = Vector2(150, 110)
+reach = Vector2(220, 160)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(120, 56)
-footprint_height = 56.0
+size = Vector2(192, 89.6)
+footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
 [node name="Art" type="Sprite2D" parent="Q14Stop/Q14WomansCar" unique_id=2091181485]
-position = Vector2(0, -30)
+position = Vector2(0, -48)
 rotation = -1.5707964
+scale = Vector2(1.6, 1.6)
 texture = ExtResource("10_hwk16")
 
 [node name="FlagGate" type="Node" parent="Q14Stop/Q14WomansCar" unique_id=852174217]

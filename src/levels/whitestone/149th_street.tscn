@@ -126,7 +126,7 @@ facing = Vector2(0, -1)
 
 [node name="ParkedCar" parent="World" unique_id=1474691978 instance=ExtResource("9_db2e3")]
 unique_name_in_owner = true
-position = Vector2(670, 416)
+position = Vector2(648.4, 416)
 script = ExtResource("10_2d5c3")
 label_text = ""
 solid = true
@@ -135,12 +135,13 @@ reach = Vector2(40, 40)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(64, 112)
-footprint_height = 112.0
+size = Vector2(102.4, 179.2)
+footprint_height = 179.2
 color = Color(0, 0, 0, 0)
 
 [node name="Art" type="Sprite2D" parent="World/ParkedCar" unique_id=1973623264]
-position = Vector2(0, -60)
+position = Vector2(0, -96)
+scale = Vector2(1.6, 1.6)
 texture = ExtResource("11_b8a1e")
 
 [node name="Mailbox1" parent="World" unique_id=1381232211 instance=ExtResource("12_6d53c")]

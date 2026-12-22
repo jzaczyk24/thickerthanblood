@@ -213,22 +213,23 @@ base = Vector2i(18, 76)
 
 [node name="DiStefanoCar" parent="World" unique_id=51913610 instance=ExtResource("11_5074i")]
 unique_name_in_owner = true
-position = Vector2(2112, 444)
+position = Vector2(2112, 477.6)
 script = ExtResource("12_7tb8t")
 label_text = "the brothers' car"
 solid = true
 interactive = true
-reach = Vector2(150, 110)
+reach = Vector2(220, 160)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(120, 56)
-footprint_height = 56.0
+size = Vector2(192, 89.6)
+footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
 [node name="Art" type="Sprite2D" parent="World/DiStefanoCar" unique_id=1227801429]
-position = Vector2(0, -30)
+position = Vector2(0, -48)
 rotation = -1.5707964
+scale = Vector2(1.6, 1.6)
 texture = ExtResource("13_p7xt7")
 
 [node name="FlagGate" type="Node" parent="World/DiStefanoCar" unique_id=126546244]
@@ -275,42 +276,44 @@ footprint_radius = 8.0
 
 [node name="ParkedCar1" parent="World" unique_id=1024540660 instance=ExtResource("11_5074i")]
 unique_name_in_owner = true
-position = Vector2(960, 604)
+position = Vector2(960, 637.6)
 script = ExtResource("12_7tb8t")
 label_text = ""
 solid = true
 interactive = false
-reach = Vector2(150, 110)
+reach = Vector2(220, 160)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(120, 56)
-footprint_height = 56.0
+size = Vector2(192, 89.6)
+footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
 [node name="Art" type="Sprite2D" parent="World/ParkedCar1" unique_id=1822411123]
-position = Vector2(0, -30)
+position = Vector2(0, -48)
 rotation = -1.5707964
+scale = Vector2(1.6, 1.6)
 texture = ExtResource("13_p7xt7")
 
 [node name="ParkedCar2" parent="World" unique_id=942954106 instance=ExtResource("11_5074i")]
 unique_name_in_owner = true
-position = Vector2(2560, 604)
+position = Vector2(2560, 637.6)
 script = ExtResource("12_7tb8t")
 label_text = ""
 solid = true
 interactive = false
-reach = Vector2(150, 110)
+reach = Vector2(220, 160)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(120, 56)
-footprint_height = 56.0
+size = Vector2(192, 89.6)
+footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
 [node name="Art" type="Sprite2D" parent="World/ParkedCar2" unique_id=451000213]
-position = Vector2(0, -30)
+position = Vector2(0, -48)
 rotation = -1.5707964
+scale = Vector2(1.6, 1.6)
 texture = ExtResource("13_p7xt7")
 
 [node name="DeliRegular1" parent="World" unique_id=474414002 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("20_utmq2")]

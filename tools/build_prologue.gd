@@ -125,13 +125,16 @@ func _street() -> bool:
 	_art(_prop("Stereo", Rect2(1356, 236, 36, 22), CLEAR, "", true, true, Vector2(56, 56)), DERIVED + "props/stereo.png")
 	_prop("SellerSpot", Rect2(1240, 240, 56, 36), CLEAR, "", false, true, Vector2(72, 72))
 	_npc("Seller", Vector2(1312, 222), "seller", Direction8.SOUTH)
-	# The sedan spans the old trunk and car blocks, from (734, 301).
-	var car: Node2D = _prop("Car", Rect2(760, 320, 140, 40), CLEAR, "", true)
-	_art(car, DERIVED + "props/car.png", Rect2(734, 301, 166, 60))
-	_prop("Trunk", Rect2(734, 320, 26, 40), CLEAR, "", true, true, Vector2(60, 100))
-	_prop("CarDoor", Rect2(800, 306, 48, 12), CLEAR, "", false, true, Vector2(56, 40))
-	_npc("Ettore", Vector2(922, 344), "ettore_1990", Direction8.WEST)
-	_zone("CarZone", Rect2(744, 262, 170, 42))
+	# The sedan, standing where the old trunk and car blocks did: middle x 817,
+	# wheels on y 361, at MapScale.VEHICLE.
+	var size: Vector2 = Vector2(166, 60) * MapScale.VEHICLE
+	var west: float = 817.0 - size.x / 2.0
+	var car: Node2D = _prop("Car", Rect2(west + 41, 320, size.x - 41, 40), CLEAR, "", true)
+	_art(car, DERIVED + "props/car.png", Rect2(Vector2(west, 361 - size.y), size))
+	_prop("Trunk", Rect2(west, 320, 41, 40), CLEAR, "", true, true, Vector2(60, 110))
+	_prop("CarDoor", Rect2(804, 306, 48, 12), CLEAR, "", false, true, Vector2(56, 40))
+	_npc("Ettore", Vector2(976, 344), "ettore_1990", Direction8.WEST)
+	_zone("CarZone", Rect2(west + 10, 262, size.x + 4, 42))
 	# Beside the refrigerator, not behind it: he speaks first.
 	_npc("Lou", Vector2(442, 246), "lou", Direction8.SOUTH)
 	_cart(Vector2(480, 268), 1)
@@ -201,7 +204,8 @@ func _bakery() -> bool:
 	_npc("Baker", Vector2(558, 140), "baker", Direction8.SOUTH)
 	_npc("Ettore", Vector2(166, 196), "ettore_1990", Direction8.SOUTH)
 	_cart(Vector2(245, 202), 0)
-	_zone("DoorZone", Rect2(136, 184, 60, 40))
+	# Short of the entry spawn by the reach of a pushed cart (MapScale).
+	_zone("DoorZone", Rect2(136, 184, 60, 36))
 	_spawn(&"entry", Vector2(166, 266), Vector2.DOWN)
 	return _save("bakery")
 
