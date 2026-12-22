@@ -24,9 +24,6 @@ const GROUND_TILES: Dictionary[String, Vector2i] = {
 	"c": Vector2i(0, 8), "d": Vector2i(3, 8),
 }
 
-## Street furniture: size in px, solid footprint height, colour.
-## Props the player can interact with (placeholder, no content yet).
-const INTERACTIVE_PROPS: Array[String] = ["bus_stop"]
 ## Extra reach around a prop's footprint for its Interactable.
 const INTERACT_MARGIN: float = 8.0
 
@@ -66,12 +63,14 @@ const FREDDYS_CORNER: String = "res://src/levels/whitestone_150th_st/freddys_cor
 ## corner draws above it.
 const STREET_ART: String = "res://src/levels/whitestone_150th_st/street_art.tscn"
 ## Whitestone beyond the street (tools/build_whitestone.gd): the Q14 stop and
-## the walk-offs onto 14th Avenue at both ends. Run that builder first.
+## the seams where its streets carry on into the next maps. Run that builder first.
 const WHITESTONE_LIFE: String = "res://src/levels/whitestone/150th_street_life.tscn"
+const BUS_STOP_SCRIPT: String = "res://src/world/props/bus_stop.gd"
 const COVERED_LAYER_SCRIPT: String = "res://src/world/covered_tile_layer.gd"
 
+## Street furniture without art yet: size in px, solid footprint height,
+## colour. Bus stops are poles with signs, placed from the street table.
 const PROPS: Dictionary[String, Array] = {
-	"bus_stop": [Vector2(8, 48), 8.0, Color(0.2, 0.45, 0.8)],
 	"traffic_signal": [Vector2(6, 60), 6.0, Color(0.25, 0.3, 0.25)],
 	"bike_rack": [Vector2(24, 12), 8.0, Color(0.55, 0.55, 0.6)],
 	"mailbox": [Vector2(16, 24), 12.0, Color(0.2, 0.3, 0.6)],
@@ -127,6 +126,8 @@ func _initialize() -> void:
 	var counts: Dictionary[String, int] = {}
 	for prop: Dictionary in data["props"]:
 		var kind: String = prop["kind"]
+		if kind == "bus_stop":
+			continue
 		var spec: Array = PROPS[kind]
 		counts[kind] = counts.get(kind, 0) + 1
 		var block: PlaceholderBlock = block_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
@@ -136,9 +137,8 @@ func _initialize() -> void:
 		block.footprint_height = spec[1]
 		block.color = spec[2]
 		_own(root, world, block)
-		if kind in INTERACTIVE_PROPS:
-			_add_interactable(root, block, spec[0].x, spec[1])
 
+	_add_bus_stops(root, world)
 	_add_pizzeria_door(root, world, solids)
 	_add_bodega_door(root, world)
 	_add_east_door(root, world, CLOTHING_SHOP_DOOR_CELL, "ClothingShopDoor", CLOTHING_SHOP_LEVEL, &"clothing_shop_front")
@@ -219,6 +219,28 @@ func _building_rect(data: Dictionary, osm_id: int) -> Rect2i:
 			return Rect2i(int(b[0]), int(b[1]), int(b[2]) - int(b[0]) + 1, int(b[3]) - int(b[1]) + 1)
 	push_error("no building %d in the blockout" % osm_id)
 	return Rect2i()
+
+
+## The bus stop poles, from the street table, on the kerb side of their cell
+## so the one-tile sidewalk stays open. BusStop1 is the northernmost.
+func _add_bus_stops(root: Node, world: Node) -> void:
+	var hood: Neighborhood = load(Parts.NEIGHBORHOOD)
+	var count: int = 0
+	for stop: Dictionary in hood.bus_stops:
+		if stop["map"] != "150th":
+			continue
+		count += 1
+		var pole: Node2D = (load("res://src/world/props/street_prop.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+		pole.set_script(load(BUS_STOP_SCRIPT))
+		pole.name = "BusStop%d" % count
+		var kerb: Dictionary = {"east": 27.0, "west": 5.0, "south": 16.0}
+		pole.position = Vector2((stop["cell"] as Vector2i) * TILE) + Vector2(kerb[stop["side"]] as float, 24.0)
+		pole.set(&"texture", load("res://assets/placeholder/props/bus_stop.png"))
+		pole.set(&"base", Vector2i(12, 84))
+		pole.set(&"footprint_radius", 3.0)
+		pole.set(&"routes", stop["routes"])
+		_own(root, world, pole)
+		_add_interactable(root, pole, 8.0, 8.0)
 
 
 ## An Interactable covering the prop's solid footprint plus a margin.

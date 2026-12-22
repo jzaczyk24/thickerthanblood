@@ -1,16 +1,14 @@
 extends SceneTree
 ## Builds Whitestone beyond 150th Street (docs/levels/WHITESTONE.md):
 ##
-##   python3 tools/whitestone/make_14th_ave.py
-##   godot --headless --path . -s res://tools/build_street_art.gd -- res://tools/data/14th_ave_west_blockout.json res://src/levels/whitestone/14th_ave_west_art.tscn 37,9 47,9 56,9
-##   godot --headless --path . -s res://tools/build_street_art.gd -- res://tools/data/14th_ave_east_blockout.json res://src/levels/whitestone/14th_ave_east_art.tscn 15,9
+##   tools/build_whitestone_all.sh          (every step, in order)
 ##   godot --headless --path . -s res://tools/build_whitestone.gd
-##   godot --headless --path . -s res://tools/build_150th_street.gd
 ##
 ## Writes src/levels/whitestone/: 14th Avenue west (149th St to 150th St)
 ## and east (150th St to Clintonville St), the deli, the barber shop, the
-## electronics shop, the 2002 Morales apartment, and 150th_street_life.tscn
-## (the Q14 stop and the walk-offs onto 14th Avenue), which
+## electronics shop, the 2002 Morales apartment, 12th Road, the four
+## connecting streets, and 150th_street_life.tscn (the Q14 stop and the
+## seams onto the neighboring maps), which
 ## tools/build_150th_street.gd instances into the 150th Street level.
 ## Derived scenes: re-run rather than edit by hand.
 ##
@@ -38,8 +36,6 @@ const CAST_SCRIPT: String = "res://src/world/neighborhood/street_cast.gd"
 const KITTEN: String = "res://assets/placeholder/props/kitten.png"
 const PG_QUEST: StringName = &"substory_01_pinche_gato"
 const PG_STAGE_FLAG: StringName = &"quest_substory_01_pinche_gato"
-const STREET_150TH: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
-const STREET_150TH_WIDTH: float = 64 * 32
 const WEST_DATA: String = "res://tools/data/14th_ave_west_blockout.json"
 const EAST_DATA: String = "res://tools/data/14th_ave_east_blockout.json"
 const WEST_ART: String = DIR + "14th_ave_west_art.tscn"
@@ -69,12 +65,6 @@ const GROUND_TILES: Dictionary[String, Vector2i] = {
 	"L": Vector2i(2, 5), "v": Vector2i(3, 5), "z": Vector2i(4, 5), "p": Vector2i(5, 5),
 	"c": Vector2i(0, 8), "d": Vector2i(3, 8),
 }
-## The walk-off onto 14th Avenue spans these rows of each map (both
-## sidewalks, kerbs and road). 14th Avenue is rows 11-19 here and 59-67 on
-## 150th Street.
-const AVENUE_ROWS_HERE := Vector2i(9, 21)
-const AVENUE_OFFSET_150TH: int = 48
-const EDGE_DEPTH: float = 12.0
 const FLOOR: Vector2i = Vector2i(0, 8)
 const WALL_TOP: Vector2i = Vector2i(0, 6)
 const WALL: Vector2i = Vector2i(1, 6)
@@ -84,6 +74,7 @@ const STEEL: Color = Color(0.6, 0.62, 0.66)
 const FABRIC: Color = Color(0.55, 0.2, 0.2)
 const INVISIBLE: Color = Color(0, 0, 0, 0)
 
+var _hood: Neighborhood = load(Parts.NEIGHBORHOOD)
 var _root: Node2D
 var _world: Node2D
 var _box: CanvasLayer
@@ -100,6 +91,10 @@ func _initialize() -> void:
 	_electronics()
 	_apartment()
 	_twelfth_road()
+	_connector("Whitestone149thSt", "149th", Vector2(14 * TILE, 12 * TILE))
+	_connector("WhitestoneClintonvilleSt", "clintonville", Vector2(34 * TILE, 12 * TILE))
+	_connector("WhitestoneTwelfthRoadEast", "12th_east", Vector2(56.0, 10 * TILE + 16.0))
+	_connector("WhitestoneFourteenthRoad", "14th_road", Vector2(56.0, 53 * TILE + 16.0))
 	_life_150th()
 	quit(0 if _ok else 1)
 
@@ -110,9 +105,7 @@ func _west() -> void:
 	var data: Dictionary = _street("WhitestoneWest", WEST_DATA, WEST_ART, false)
 	var size: Vector2i = _size(data)
 	var right: float = size.x * TILE
-	# East edge: onto 150th Street's west end of 14th Avenue.
-	_edge_exit("To150thSt", right - EDGE_DEPTH, &"from_14th_west")
-	Parts.add_spawn(_root, _world, &"from_150th", Vector2(right - 56.0, 10 * TILE + 16.0), Vector2.LEFT)
+	Parts.add_seams(_root, _world, "14th_west")
 	_shop_door("DeliDoor", _spot(data, "deli_door"), DELI, &"deli_front")
 	_shop_door("BarberDoor", _spot(data, "barber_door"), BARBER, &"barber_front")
 	_shop_door("ElectronicsDoor", _spot(data, "electronics_door"), ELECTRONICS, &"electronics_front")
@@ -144,8 +137,7 @@ func _west() -> void:
 
 func _east() -> void:
 	var data: Dictionary = _street("WhitestoneEast", EAST_DATA, EAST_ART, true)
-	_edge_exit("To150thSt", 0.0, &"from_14th_east")
-	Parts.add_spawn(_root, _world, &"from_150th", Vector2(56.0, 10 * TILE + 16.0), Vector2.RIGHT)
+	Parts.add_seams(_root, _world, "14th_east")
 	_player.position = Vector2(56.0, 10 * TILE + 16.0)
 	_shop_door("ApartmentDoor", _spot(data, "apartment_door"), APARTMENT, &"apartment_front")
 
@@ -281,14 +273,6 @@ func _street(root_name: String, data_path: String, art_path: String, is_east: bo
 	return data
 
 
-## A walk-off along 14th Avenue at [param x] (a thin strip down the map's
-## edge) to the 150th Street level.
-func _edge_exit(door_name: String, x: float, target_spawn: StringName) -> void:
-	var top: float = AVENUE_ROWS_HERE.x * TILE
-	var height: float = (AVENUE_ROWS_HERE.y - AVENUE_ROWS_HERE.x + 1) * TILE
-	Parts.add_door(_root, _world, door_name, Rect2(x, top, EDGE_DEPTH, height), STREET_150TH, target_spawn)
-
-
 ## A door in a south-facing front at [param cell]: walk up into it.
 func _shop_door(door_name: String, cell: Vector2i, level: String, spawn_id: StringName) -> void:
 	var wall_bottom: float = (cell.y + 1) * TILE
@@ -304,9 +288,8 @@ func _twelfth_road() -> void:
 	var data: Dictionary = _street("WhitestoneTwelfthRoad", TWELFTH_DATA, TWELFTH_ART, false, ROOM_SCRIPT)
 	var size: Vector2i = _size(data)
 	var right: float = size.x * TILE
-	_edge_exit("To150thSt", right - EDGE_DEPTH, &"from_12th_west")
+	Parts.add_seams(_root, _world, "12th_west")
 	var arrive := Vector2(right - 56.0, 10 * TILE + 16.0)
-	Parts.add_spawn(_root, _world, &"from_150th", arrive, Vector2.LEFT)
 	_player.position = arrive
 	_world.get_node(^"Alex").position = arrive + Vector2(40, 0)
 
@@ -351,6 +334,44 @@ func _twelfth_road() -> void:
 	_street_prop("Mums1", "props/mums.png", Vector2(62 * TILE, 9 * TILE + 24), Vector2i(14, 28), 0.0)
 	_street_prop("Flag1", "props/flag.png", Vector2(66 * TILE + 8, 9 * TILE + 6), Vector2i(4, 52), 0.0)
 	_save(TWELFTH)
+
+
+## A street that joins the main maps, all from its blockout: ground,
+## houses, seams and the odd parked car. Nobody on it yet.
+func _connector(root_name: String, map_id: String, start: Vector2) -> void:
+	var entry: Dictionary = _hood.maps[map_id]
+	var blockout: String = entry["blockout"]
+	var data: Dictionary = _street(root_name, "res://tools/data/%s_blockout.json" % blockout, DIR + blockout + "_art.tscn", false, ROOM_SCRIPT)
+	Parts.add_seams(_root, _world, map_id)
+	_player.position = start
+	_world.get_node(^"Alex").position = start + Vector2(0, -40)
+	var spots: Dictionary = data["spots"]
+	for spot: String in spots:
+		var cell: Vector2i = _spot(data, spot)
+		if spot.begins_with("parked_car"):
+			# Along the kerb: nose in line with whichever street it's on.
+			if map_id in ["149th", "clintonville"]:
+				_parked_north_south(spot.to_pascal_case(), Vector2(cell * TILE) + Vector2(16, 0), 1.0 if map_id == "149th" else -1.0)
+			else:
+				_car(spot.to_pascal_case(), Vector2(cell.x * TILE, cell.y * TILE + 28), false, "")
+		elif spot == "mailbox":
+			_street_prop("Mailbox1", "props/mailbox.png", Vector2(cell * TILE) + Vector2(16, 26), Vector2i(16, 46), 8.0)
+		elif spot == "mums":
+			_street_prop("Mums1", "props/mums.png", Vector2(cell * TILE) + Vector2(16, 24), Vector2i(14, 28), 0.0)
+		elif spot == "flag":
+			_street_prop("Flag1", "props/flag.png", Vector2(cell * TILE) + Vector2(8, 6), Vector2i(4, 52), 0.0)
+	_save(entry["scene"] as String)
+
+
+## James's sedan as drawn, parked along a north-south street, hugging the
+## kerb on [param side] (1 east, -1 west).
+func _parked_north_south(car_name: String, at: Vector2, side: float) -> void:
+	var car: Node2D = _prop(car_name, Rect2(at + Vector2(-32 - side * 18.0, -112), Vector2(64, 112)), INVISIBLE, "", true)
+	var sprite := Sprite2D.new()
+	sprite.name = "Art"
+	sprite.texture = load(ART + "props/sedan.png")
+	sprite.position = Vector2(0, -60)
+	Parts.own(_root, car, sprite)
 
 
 # ---- rooms ---------------------------------------------------------------------------
@@ -423,7 +444,7 @@ func _apartment() -> void:
 
 # ---- 150th Street --------------------------------------------------------------------
 
-## The Q14 stop and the two walk-offs onto 14th Avenue, instanced into the
+## The Q14 stop and the seams onto the neighboring maps, instanced into the
 ## 150th Street level by tools/build_150th_street.gd.
 func _life_150th() -> void:
 	_root = Node2D.new()
@@ -431,17 +452,7 @@ func _life_150th() -> void:
 	_root.y_sort_enabled = true
 	_world = _root
 	_box = null
-	var top: float = (AVENUE_ROWS_HERE.x + AVENUE_OFFSET_150TH) * TILE
-	var height: float = (AVENUE_ROWS_HERE.y - AVENUE_ROWS_HERE.x + 1) * TILE
-	Parts.add_door(_root, _root, "To14thAveWest", Rect2(0, top, EDGE_DEPTH, height), WEST, &"from_150th")
-	Parts.add_door(_root, _root, "To14thAveEast", Rect2(STREET_150TH_WIDTH - EDGE_DEPTH, top, EDGE_DEPTH, height), EAST, &"from_150th")
-	# 12th Road runs out of the map's west edge (rows 4-13) to its own map.
-	Parts.add_door(_root, _root, "To12thRoadWest", Rect2(0, 4 * TILE, EDGE_DEPTH, 10 * TILE), TWELFTH, &"from_150th")
-	Parts.add_spawn(_root, _root, &"from_12th_west", Vector2(56.0, 7 * TILE + 16.0), Vector2.RIGHT)
-	# On the road: a bike rack stands on the west end of the kerb.
-	var avenue_y: float = (61 * TILE) + 16.0
-	Parts.add_spawn(_root, _root, &"from_14th_west", Vector2(56.0, avenue_y), Vector2.RIGHT)
-	Parts.add_spawn(_root, _root, &"from_14th_east", Vector2(STREET_150TH_WIDTH - 56.0, avenue_y), Vector2.LEFT)
+	Parts.add_seams(_root, _root, "150th")
 
 	# Substory #01 (Scene 2): the man eating a slice outside Jimmy's Pizza,
 	# the pizzeria on this sidewalk. Only there once Mrs. Russo has asked.

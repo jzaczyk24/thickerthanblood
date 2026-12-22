@@ -7,6 +7,15 @@ extends RefCounted
 
 const DOOR_SCRIPT: String = "res://src/world/door.gd"
 const SPAWN_SCRIPT: String = "res://src/world/spawn_point.gd"
+const SEAM_SCRIPT: String = "res://src/world/street_seam.gd"
+const LAMP_SIGN_SCRIPT: String = "res://src/world/props/lamp_sign.gd"
+const NEIGHBORHOOD: String = "res://data/neighborhoods/whitestone.tres"
+const TILE: int = 32
+## A seam's trigger strip along the map edge, and how far in from the edge
+## people come out of one, clear of the trigger there (feet are a circle of
+## radius 10 centred 8 above the origin).
+const SEAM_DEPTH: float = 12.0
+const SEAM_INSET: float = 56.0
 const ENCOUNTER_SCRIPT: String = "res://src/world/encounter_trigger.gd"
 
 
@@ -16,9 +25,9 @@ static func own(root: Node, parent: Node, child: Node) -> void:
 
 
 ## A walk-in [Door] covering [param rect] (level pixels).
-static func add_door(root: Node, parent: Node, door_name: String, rect: Rect2, target_level: String, target_spawn: StringName) -> Area2D:
+static func add_door(root: Node, parent: Node, door_name: String, rect: Rect2, target_level: String, target_spawn: StringName, script_path: String = DOOR_SCRIPT) -> Area2D:
 	var door := Area2D.new()
-	door.set_script(load(DOOR_SCRIPT))
+	door.set_script(load(script_path))
 	door.name = door_name
 	door.position = rect.get_center()
 	door.set(&"target_level", target_level)
@@ -31,6 +40,108 @@ static func add_door(root: Node, parent: Node, door_name: String, rect: Rect2, t
 	shape.shape = box
 	own(root, door, shape)
 	return door
+
+
+## Every way out of map [param map_id] onto the next one, and where people
+## coming the other way step in. All from the street table (ADR 0027).
+static func add_seams(root: Node, parent: Node, map_id: String) -> void:
+	var hood: Neighborhood = load(NEIGHBORHOOD)
+	var size: Vector2 = Vector2(hood.maps[map_id]["size"] as Vector2i) * TILE
+	for seam: Dictionary in hood.seams:
+		if seam["map"] != map_id:
+			continue
+		var to: String = seam["to"]
+		var edge: String = seam["edge"]
+		var east_west: bool = edge == "left" or edge == "right"
+		var span: Vector2i = seam["span"]
+		var here: Vector2 = hood.map_origin(map_id)
+		var there: Vector2 = hood.map_origin(to)
+		var low: float = (span.x - (here.y if east_west else here.x)) * TILE
+		var length: float = (span.y - span.x + 1) * TILE
+		var rect := Rect2(0.0, low, SEAM_DEPTH, length) if east_west else Rect2(low, 0.0, length, SEAM_DEPTH)
+		var inward := Vector2.RIGHT if east_west else Vector2.DOWN
+		if edge == "right":
+			rect.position.x = size.x - SEAM_DEPTH
+			inward = Vector2.LEFT
+		elif edge == "bottom":
+			rect.position.y = size.y - SEAM_DEPTH
+			inward = Vector2.UP
+		var door: Area2D = add_door(root, parent, "To_%s_by_%s" % [to, seam["street"]], rect,
+				hood.maps[to]["scene"] as String, seam_spawn_id(hood, map_id, to, seam["street"] as String), SEAM_SCRIPT)
+		door.set(&"map_offset", (here - there) * TILE)
+		door.set(&"runs_east_west", east_west)
+		var arrive: Vector2 = Vector2(_open_span(hood, to, edge, span)) * TILE
+		door.set(&"open_range", arrive + (Vector2(20.0, -4.0) if east_west else Vector2(12.0, -12.0)))
+		var at: Vector2 = rect.get_center()
+		if east_west:
+			at.x = SEAM_INSET if edge == "left" else size.x - SEAM_INSET
+			at.y = low + 2.5 * TILE - 16.0
+		else:
+			at.y = SEAM_INSET if edge == "top" else size.y - SEAM_INSET
+			at.x = low + 16.0
+		add_spawn(root, parent, seam_spawn_id(hood, to, map_id, seam["street"] as String), at, inward)
+
+
+## The cells people leaving by [param edge] can arrive on in map [param to],
+## start and end (exclusive) in its own tiles. A sidewalk can be narrower on
+## the far side, so cells built on there are left out.
+static func _open_span(hood: Neighborhood, to: String, edge: String, span: Vector2i) -> Vector2i:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/data/%s_blockout.json" % hood.maps[to]["blockout"]))
+	var solid: Dictionary[Vector2i, bool] = {}
+	for entry: Array in data["solids"]:
+		solid[Vector2i(int(entry[0]), int(entry[1]))] = true
+	var origin := Vector2i(hood.map_origin(to))
+	var size: Vector2i = hood.maps[to]["size"]
+	var east_west: bool = edge == "left" or edge == "right"
+	var offset: int = origin.y if east_west else origin.x
+	var built_on: Callable = func(along: int) -> bool:
+		for depth: int in 3:
+			var cell := Vector2i(depth, along) if east_west else Vector2i(along, depth)
+			if edge == "left":
+				cell.x = size.x - 1 - depth
+			elif edge == "top":
+				cell.y = size.y - 1 - depth
+			if solid.has(cell):
+				return true
+		return false
+	var first: int = span.x - offset
+	var last: int = span.y - offset
+	while first < last and built_on.call(first):
+		first += 1
+	while last > first and built_on.call(last):
+		last -= 1
+	return Vector2i(first, last + 1)
+
+
+## The spawn in [param to] for people arriving from [param from]:
+## "from_150th", with the street added when two streets join the same maps.
+static func seam_spawn_id(hood: Neighborhood, from: String, to: String, street: String) -> StringName:
+	var joins: int = 0
+	for seam: Dictionary in hood.seams:
+		if seam["map"] == from and seam["to"] == to:
+			joins += 1
+	return StringName("from_" + from + ("_" + street if joins > 1 else ""))
+
+
+## Puts the names of the streets meeting at shared tile [param at] on
+## [param lamp].
+static func add_lamp_sign(root: Node, lamp: Node2D, hood: Neighborhood, at: Vector2) -> void:
+	var up: String = ""
+	var across: String = ""
+	for street: Dictionary in hood.streets_at(at):
+		if Neighborhood.runs_north_south(street):
+			up = street["sign"] if up == "" else up
+		else:
+			across = street["sign"] if across == "" else across
+	if up == "":
+		up = across
+		across = ""
+	var blades := Node2D.new()
+	blades.set_script(load(LAMP_SIGN_SCRIPT))
+	blades.name = "Sign"
+	blades.set(&"left_text", up)
+	blades.set(&"right_text", across)
+	own(root, lamp, blades)
 
 
 ## A walk-in EncounterTrigger at [param at] with a [param size] touch area.

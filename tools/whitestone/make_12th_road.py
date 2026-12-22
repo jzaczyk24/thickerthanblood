@@ -27,10 +27,11 @@ NORTH_FRONT, SOUTH_FRONT = base.NORTH_FRONT, base.SOUTH_FRONT
 
 
 def twelfth():
-    b = base.Block("twelfth_road", "12th Road, Whitestone: 149th Street to the 150th Street level. "
+    b = base.Block("12th_west", "12th Road, Whitestone: 149th Street to the 150th Street level. "
                    "Authored by tools/whitestone/make_12th_road.py; street order and spacing from OpenStreetMap.")
-    b.avenue()
-    b.side_street(15, "149th St")
+    # 12th Road starts at 149th Street (OpenStreetMap): a T, no road west of it.
+    b.avenue(15)
+    b.side_street(15, "149th St", west=False)
     b.labels.append({"x": 60, "y": 15, "kind": "street", "name": "12th Rd"})
     # West of 149th Street: the edge of the neighborhood.
     b.building("House W1", 2, 10, "residential_b")

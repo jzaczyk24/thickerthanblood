@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/world/door.gd" id="1_ebct7"]
+[ext_resource type="Script" path="res://src/world/street_seam.gd" id="1_36a82"]
 [ext_resource type="Script" path="res://src/world/spawn_point.gd" id="2_y0xpo"]
 [ext_resource type="Script" path="res://src/world/neighborhood/street_cast.gd" id="3_yg8kc"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="4_apls2"]
@@ -11,71 +11,123 @@
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="9_gwsfo"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="10_hwk16"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pr1xn"]
-size = Vector2(12, 416)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d53f2"]
+size = Vector2(12, 352)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qfkh"]
-size = Vector2(12, 416)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0a0f4"]
+size = Vector2(12, 352)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_af26x"]
-size = Vector2(12, 320)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e9f83"]
+size = Vector2(12, 352)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e99b9"]
+size = Vector2(12, 352)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_34b04"]
+size = Vector2(12, 352)
 
 [node name="WhitestoneLife" type="Node2D" unique_id=1246243262]
 y_sort_enabled = true
 
-[node name="To14thAveWest" type="Area2D" parent="." unique_id=2127727976]
-position = Vector2(6, 2032)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("1_ebct7")
-target_level = "res://src/levels/whitestone/14th_ave_west.tscn"
-target_spawn = &"from_150th"
-
-[node name="Shape" type="CollisionShape2D" parent="To14thAveWest" unique_id=512694646]
-shape = SubResource("RectangleShape2D_pr1xn")
-
-[node name="To14thAveEast" type="Area2D" parent="." unique_id=1724073811]
+[node name="To_14th_east_by_14th_ave" type="Area2D" parent="." unique_id=1670108535]
 position = Vector2(2042, 2032)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("1_ebct7")
+script = ExtResource("1_36a82")
+map_offset = Vector2(-2048, -1536)
+open_range = Vector2(340, 668)
 target_level = "res://src/levels/whitestone/14th_ave_east.tscn"
 target_spawn = &"from_150th"
 
-[node name="Shape" type="CollisionShape2D" parent="To14thAveEast" unique_id=1005421877]
-shape = SubResource("RectangleShape2D_6qfkh")
+[node name="Shape" type="CollisionShape2D" parent="To_14th_east_by_14th_ave" unique_id=2077810667]
+shape = SubResource("RectangleShape2D_d53f2")
 
-[node name="To12thRoadWest" type="Area2D" parent="." unique_id=77558220]
-position = Vector2(6, 288)
+[node name="Spawn_from_14th_east" type="Marker2D" parent="." unique_id=2091230232]
+position = Vector2(1992, 1920)
+script = ExtResource("2_y0xpo")
+id = &"from_14th_east"
+facing = Vector2(-1, 0)
+
+[node name="To_12th_east_by_12th_rd" type="Area2D" parent="." unique_id=1833632755]
+position = Vector2(2042, 272)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("1_ebct7")
-target_level = "res://src/levels/whitestone/12th_road.tscn"
+script = ExtResource("1_36a82")
+map_offset = Vector2(-2048, 224)
+open_range = Vector2(340, 668)
+target_level = "res://src/levels/whitestone/12th_road_east.tscn"
 target_spawn = &"from_150th"
 
-[node name="Shape" type="CollisionShape2D" parent="To12thRoadWest" unique_id=1424964925]
-shape = SubResource("RectangleShape2D_af26x")
+[node name="Shape" type="CollisionShape2D" parent="To_12th_east_by_12th_rd" unique_id=455304701]
+shape = SubResource("RectangleShape2D_0a0f4")
 
-[node name="Spawn_from_12th_west" type="Marker2D" parent="." unique_id=290572347]
-position = Vector2(56, 240)
+[node name="Spawn_from_12th_east" type="Marker2D" parent="." unique_id=1458474520]
+position = Vector2(1992, 160)
 script = ExtResource("2_y0xpo")
-id = &"from_12th_west"
-facing = Vector2(1, 0)
+id = &"from_12th_east"
+facing = Vector2(-1, 0)
+
+[node name="To_14th_road_by_14th_rd" type="Area2D" parent="." unique_id=814333246]
+position = Vector2(2042, 4368)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_36a82")
+map_offset = Vector2(-2048, -2496)
+open_range = Vector2(1716, 2044)
+target_level = "res://src/levels/whitestone/14th_road.tscn"
+target_spawn = &"from_150th"
+
+[node name="Shape" type="CollisionShape2D" parent="To_14th_road_by_14th_rd" unique_id=439495957]
+shape = SubResource("RectangleShape2D_e9f83")
+
+[node name="Spawn_from_14th_road" type="Marker2D" parent="." unique_id=45701929]
+position = Vector2(1992, 4256)
+script = ExtResource("2_y0xpo")
+id = &"from_14th_road"
+facing = Vector2(-1, 0)
+
+[node name="To_14th_west_by_14th_ave" type="Area2D" parent="." unique_id=1261039271]
+position = Vector2(6, 2032)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_36a82")
+map_offset = Vector2(3072, -1536)
+open_range = Vector2(340, 668)
+target_level = "res://src/levels/whitestone/14th_ave_west.tscn"
+target_spawn = &"from_150th"
+
+[node name="Shape" type="CollisionShape2D" parent="To_14th_west_by_14th_ave" unique_id=1044847806]
+shape = SubResource("RectangleShape2D_e99b9")
 
 [node name="Spawn_from_14th_west" type="Marker2D" parent="." unique_id=1688470195]
-position = Vector2(56, 1968)
+position = Vector2(56, 1920)
 script = ExtResource("2_y0xpo")
 id = &"from_14th_west"
 facing = Vector2(1, 0)
 
-[node name="Spawn_from_14th_east" type="Marker2D" parent="." unique_id=2091230232]
-position = Vector2(1992, 1968)
+[node name="To_12th_west_by_12th_rd" type="Area2D" parent="." unique_id=97591230]
+position = Vector2(6, 272)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_36a82")
+map_offset = Vector2(3072, 224)
+open_range = Vector2(340, 668)
+target_level = "res://src/levels/whitestone/12th_road.tscn"
+target_spawn = &"from_150th"
+
+[node name="Shape" type="CollisionShape2D" parent="To_12th_west_by_12th_rd" unique_id=1628392848]
+shape = SubResource("RectangleShape2D_34b04")
+
+[node name="Spawn_from_12th_west" type="Marker2D" parent="." unique_id=290572347]
+position = Vector2(56, 160)
 script = ExtResource("2_y0xpo")
-id = &"from_14th_east"
-facing = Vector2(-1, 0)
+id = &"from_12th_west"
+facing = Vector2(1, 0)
 
 [node name="PincheGatoCast" type="Node2D" parent="." unique_id=41509913]
 y_sort_enabled = true

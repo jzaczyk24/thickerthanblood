@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="2_kvnvj"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/shops/freddys_east.png" id="3_cn2ud"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/lamp_150.png" id="4_v0dm3"]
+[ext_resource type="Script" path="res://src/world/props/lamp_sign.gd" id="5_fd7ab"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/mums.png" id="6_d19be"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/hydrant.png" id="5_tvxpj"]
 
 [node name="FreddysCorner" type="Node2D" unique_id=278228809]
@@ -29,6 +31,16 @@ position = Vector2(924, 1912)
 texture = ExtResource("4_v0dm3")
 base = Vector2i(45, 156)
 footprint_radius = 4.0
+
+[node name="Sign" type="Node2D" parent="Lamp" unique_id=1029400086]
+script = ExtResource("5_fd7ab")
+left_text = "150 ST"
+right_text = "14 AVE"
+
+[node name="PlanterMums" parent="." unique_id=1856294934 instance=ExtResource("2_kvnvj")]
+position = Vector2(850, 1829)
+texture = ExtResource("6_d19be")
+base = Vector2i(14, 28)
 
 [node name="Hydrant" parent="." unique_id=96664627 instance=ExtResource("2_kvnvj")]
 position = Vector2(920, 1572)

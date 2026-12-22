@@ -3,7 +3,7 @@ extends SceneTree
 ## OpenStreetMap blockout, using the PR 25 art pack:
 ##
 ##   godot --headless --path . -s res://tools/build_street_art.gd
-##   godot --headless --path . -s res://tools/build_street_art.gd -- <blockout.json> <output.tscn>
+##   godot --headless --path . -s res://tools/build_street_art.gd -- <blockout.json> <output.tscn> [door mat x,y ...]
 ##
 ## With arguments it paints another blockout in the same format (Whitestone's
 ## 14th Avenue, tools/whitestone/make_14th_ave.py). Freddy's corner, the
@@ -23,6 +23,9 @@ extends SceneTree
 const DATA: String = "res://tools/data/150th_street_blockout.json"
 const OUTPUT: String = "res://src/levels/whitestone_150th_st/street_art.tscn"
 const ART: String = "res://assets/environment/whitestone/"
+const Parts := preload("res://tools/level_parts.gd")
+const BARRICADE: String = "res://assets/placeholder/props/barricade.png"
+const ROOF_EDGES: String = "res://assets/placeholder/tiles/roof_edges.tres"
 const PROP_SCENE: String = "res://src/world/props/street_prop.tscn"
 const TILE: int = 32
 const SOURCE: int = 0
@@ -87,10 +90,19 @@ const PALETTES: Dictionary[int, Array] = {
 const OUTBUILDING_ROW: int = 7
 
 const SASH_SIZE := Vector2i(36, 52)
+## Bare wall kept between a window and the end of its wall, and the wall one
+## window needs to itself.
+const WALL_MARGIN: int = 6
+const WINDOW_BAY: int = 64
 const AWNING_WIDTH: int = 192
 
 var _ground: Array = []
 var _solid: Dictionary[Vector2i, Vector2i] = {}
+## Which building (index in the blockout) each building cell belongs to.
+var _owner: Dictionary[Vector2i, int] = {}
+var _barriers: Dictionary[Vector2i, bool] = {}
+var _hood: Neighborhood = load(Parts.NEIGHBORHOOD)
+var _map_id: String = ""
 var _size: Vector2i
 var _taken: Dictionary[Vector2i, bool] = {}
 
@@ -119,7 +131,13 @@ func _initialize() -> void:
 	_size = Vector2i(int(data["size"][0]), int(data["size"][1]))
 	_ground = data["ground"]
 	for entry: Array in data["solids"]:
-		_solid[Vector2i(int(entry[0]), int(entry[1]))] = Vector2i(int(entry[2]), int(entry[3]))
+		var cell := Vector2i(int(entry[0]), int(entry[1]))
+		_solid[cell] = Vector2i(int(entry[2]), int(entry[3]))
+		if int(entry[4]) >= 0:
+			_owner[cell] = int(entry[4])
+	for xy: Array in data["barriers"]:
+		_barriers[Vector2i(int(xy[0]), int(xy[1]))] = true
+	_map_id = _hood.map_id_of_blockout(_data_path.get_file().trim_suffix("_blockout.json"))
 	for prop: Dictionary in data["props"]:
 		_taken[Vector2i(int(float(prop["x"]) / TILE), int(float(prop["y"]) / TILE))] = true
 
@@ -130,6 +148,7 @@ func _initialize() -> void:
 	var paving := _layer(root, "Paving", tile_set, -9)
 	var marks := _layer(root, "SurfaceMarks", tile_set, -8)
 	var structures := _layer(root, "Structures", tile_set, -5)
+	var edges := _layer(root, "RoofEdges", load(ROOF_EDGES) as TileSet, -5)
 	var facades := Node2D.new()
 	facades.name = "Facades"
 	facades.z_index = -4
@@ -140,7 +159,7 @@ func _initialize() -> void:
 	_own(root, root, props)
 
 	_paint_ground(paving, marks)
-	_paint_structures(structures, facades)
+	_paint_structures(structures, edges, facades)
 	_place_props(props)
 
 	var packed := PackedScene.new()
@@ -203,58 +222,57 @@ func _corner_or(atlas: Vector2i, x: int, y: int) -> Vector2i:
 	return atlas
 
 
-func _paint_structures(structures: TileMapLayer, facades: Node2D) -> void:
-	# Lowest cell of each building column: the front wall, facing south.
-	var bottom: Dictionary[Vector2i, bool] = {}
+func _paint_structures(structures: TileMapLayer, edges: TileMapLayer, facades: Node2D) -> void:
 	for cell: Vector2i in _solid:
-		var kind: Vector2i = _solid[cell]
-		if kind.y in PALETTES and kind.x != 0:
-			bottom[cell] = true
+		if _freddys_cells.has_point(cell):
+			continue
+		var atlas: Vector2i
+		if _barriers.has(cell):
+			# The street itself: the barricade standing on it is a prop.
+			atlas = SLABS[0] if _code(cell.x, cell.y) in "sRLBT" else ROADS[0]
+		elif _owner.has(cell):
+			atlas = _building_tile(cell)
+			var open_sides: int = _open_sides(cell, atlas)
+			if open_sides > 0:
+				edges.set_cell(cell, SOURCE, Vector2i(open_sides, 0))
+		else:
+			match _solid[cell]:
+				PARKWAY:
+					atlas = ROAD_BELOW_GRADE
+				RAILING:
+					atlas = COPING
+				POOL:
+					atlas = GLASS
+				_:
+					atlas = HEDGE
+		structures.set_cell(cell, SOURCE, atlas)
+
 	var sash: Texture2D = load(ART + "modules/sash.png")
 	var sash_ac: Texture2D = load(ART + "modules/sash_ac.png")
 	# red_awning.png carries Freddy's name, so other shops get the striped one.
 	var awning: Texture2D = load(ART + "modules/striped_awning.png")
-
-	for cell: Vector2i in _solid:
-		if _freddys_cells.has_point(cell):
-			continue
-		var kind: Vector2i = _solid[cell]
-		var atlas: Vector2i
-		match kind:
-			PARKWAY:
-				atlas = ROAD_BELOW_GRADE
-			WOODS:
-				atlas = HEDGE
-			RAILING:
-				atlas = COPING
-			POOL:
-				atlas = GLASS
-			_:
-				atlas = _building_tile(cell, kind.y, bottom)
-		structures.set_cell(cell, SOURCE, atlas)
-
 	# Windows on homes and offices; shop windows and awnings on shops.
 	var awning_runs: Dictionary[Vector2i, int] = {}
-	for cell: Vector2i in bottom:
-		if _freddys_cells.has_point(cell):
+	for run: Array in _front_runs():
+		var start: Vector2i = run[0]
+		var length: int = run[1]
+		if _is_shop_front(start):
+			awning_runs[start] = length
 			continue
-		var row: int = _solid[cell].y
-		var shop: bool = PALETTES[row][1]
-		if row == OUTBUILDING_ROW:
-			continue
-		if shop and _faces_street(cell):
-			# Start of a run of shop front along this wall line.
-			if not bottom.has(cell + Vector2i.LEFT) or _solid[cell + Vector2i.LEFT].y != row:
-				var length: int = 1
-				while bottom.has(cell + Vector2i(length, 0)) and _solid[cell + Vector2i(length, 0)].y == row:
-					length += 1
-				awning_runs[cell] = length
-		elif not (shop and _faces_street(cell)) and cell.x % 2 == 1 and _has_upper_wall(cell):
+		# As many windows as fit, evenly spaced along this stretch of wall and
+		# always wholly on it.
+		var wall: int = length * TILE
+		var count: int = maxi(wall / WINDOW_BAY, 1)
+		for i: int in count:
+			var texture: Texture2D = sash_ac if (start.x * 3 + start.y + i * 2) % 5 == 0 else sash
+			if texture.get_width() + 2 * WALL_MARGIN > wall:
+				continue
 			var window := Sprite2D.new()
-			window.name = "Window_%d_%d" % [cell.x, cell.y]
-			window.texture = sash_ac if (cell.x * 3 + cell.y) % 5 == 0 else sash
+			window.name = "Window_%d_%d_%d" % [start.x, start.y, i]
+			window.texture = texture
 			window.centered = false
-			window.position = Vector2(cell.x * TILE + (TILE - window.texture.get_width()) / 2.0, (cell.y + 1) * TILE - 4 - SASH_SIZE.y)
+			var centre: int = start.x * TILE + wall * (2 * i + 1) / (2 * count)
+			window.position = Vector2(centre - texture.get_width() / 2, (start.y + 1) * TILE - 4 - SASH_SIZE.y)
 			_own(facades.get_parent(), facades, window)
 	for spec: Array in _side_awnings:
 		var first: Vector2i = spec[1]
@@ -295,31 +313,71 @@ func _faces_street(cell: Vector2i) -> bool:
 	return not c.is_empty() and c in PATH_CODES and not _solid.has(cell + Vector2i.DOWN)
 
 
-func _has_upper_wall(cell: Vector2i) -> bool:
-	return _solid.has(cell + Vector2i.UP) and _solid[cell + Vector2i.UP].y == _solid[cell].y
+## The lowest cell of a building column: its wall, facing south.
+func _is_front(cell: Vector2i) -> bool:
+	return _owner.has(cell) and _owner.get(cell + Vector2i.DOWN, -1) != _owner[cell]
+
+
+func _is_shop_front(cell: Vector2i) -> bool:
+	return PALETTES[_solid[cell].y][1] and _faces_street(cell)
+
+
+## Unbroken stretches of one building's front wall, two storeys high, as
+## [first cell, length]. Where a front steps back, a new stretch starts.
+func _front_runs() -> Array[Array]:
+	var runs: Array[Array] = []
+	for cell: Vector2i in _solid:
+		if not _fronts_two_storeys(cell) or _joins_front(cell + Vector2i.LEFT, cell):
+			continue
+		var length: int = 1
+		while _joins_front(cell + Vector2i(length, 0), cell):
+			length += 1
+		runs.append([cell, length])
+	return runs
+
+
+func _joins_front(cell: Vector2i, first: Vector2i) -> bool:
+	return _fronts_two_storeys(cell) and _owner[cell] == _owner[first] and _is_shop_front(cell) == _is_shop_front(first)
+
+
+func _fronts_two_storeys(cell: Vector2i) -> bool:
+	return _is_front(cell) and not _freddys_cells.has_point(cell) and _solid[cell].y != OUTBUILDING_ROW \
+			and _owner.get(cell + Vector2i.UP, -1) == _owner[cell]
 
 
 ## Front wall at the bottom, a second storey of wall above it, then coping
-## and roof. Shops get glass between brick piers on the ground floor.
-func _building_tile(cell: Vector2i, row: int, bottom: Dictionary[Vector2i, bool]) -> Vector2i:
+## and roof. Shops get glass between brick piers on the ground floor. Counts
+## only this building's own cells, so a neighbor behind never runs into it.
+func _building_tile(cell: Vector2i) -> Vector2i:
+	var row: int = _solid[cell].y
 	var brick: Vector2i = PALETTES[row][0]
-	var shop: bool = PALETTES[row][1]
 	var depth: int = 0
-	while not bottom.has(cell + Vector2i(0, depth)) and _solid.has(cell + Vector2i(0, depth + 1)) \
-			and _solid[cell + Vector2i(0, depth + 1)].y == row:
+	while _owner.get(cell + Vector2i(0, depth + 1), -1) == _owner[cell]:
 		depth += 1
-	if not bottom.has(cell + Vector2i(0, depth)):
-		return ROOF
 	if row == OUTBUILDING_ROW:
 		return brick if depth == 0 else ROOF
 	match depth:
 		0:
-			return GLASS if shop and cell.x % 2 == 1 and _faces_street(cell) else brick
+			return GLASS if _is_shop_front(cell) and cell.x % 2 == 1 else brick
 		1:
 			return brick
 		2:
 			return COPING
 	return ROOF
+
+
+## North 1, east 2, west 4: the sides where this building's roof ends and
+## needs a parapet. Walls only take a line along the top.
+func _open_sides(cell: Vector2i, atlas: Vector2i) -> int:
+	var mask: int = 0
+	if _owner.get(cell + Vector2i.UP, -1) != _owner[cell]:
+		mask |= 1
+	if atlas == ROOF or atlas == COPING:
+		if _owner.get(cell + Vector2i.RIGHT, -1) != _owner[cell]:
+			mask |= 2
+		if _owner.get(cell + Vector2i.LEFT, -1) != _owner[cell]:
+			mask |= 4
+	return mask
 
 
 func _place_props(props: Node2D) -> void:
@@ -328,6 +386,9 @@ func _place_props(props: Node2D) -> void:
 	var lamp: Texture2D = load(ART + "props/lamp_150.png")
 	var hydrant: Texture2D = load(ART + "props/hydrant.png")
 	var maple: Texture2D = load(ART + "props/maple.png")
+	var barricade: Texture2D = load(BARRICADE)
+	for cell: Vector2i in _barriers:
+		_prop(props, scene, counts, "Barricade", barricade, Vector2(cell * TILE) + Vector2(16.0, 30.0), Vector2i(16, 30), 0.0)
 	var lamps: Array[Vector2i] = []
 	for y: int in _size.y:
 		for x: int in _size.x:
@@ -337,11 +398,12 @@ func _place_props(props: Node2D) -> void:
 			var c: String = _code(x, y)
 			if c in "RLBTs" and _is_street_corner(x, y) and not lamps.any(func(other: Vector2i) -> bool: return (other - cell).length_squared() <= 16):
 				lamps.append(cell)
-				# A 150 St lamp on each street corner, at the kerb.
+				# A lamp with its two street names on each corner, at the kerb.
 				var px: float = x * TILE + (28.0 if _is_road(x + 1, y) else 4.0)
 				var py: float = y * TILE + (24.0 if _is_road(x, y + 1) else 10.0)
-				_prop(props, scene, counts, "Lamp", lamp, Vector2(px, py), Vector2i(45, 156), 4.0)
-			elif (c == "R" or c == "L") and y % 14 == 6 and _code(x, y - 1) == c and _code(x, y + 1) == c \
+				var post: Node2D = _prop(props, scene, counts, "Lamp", lamp, Vector2(px, py), Vector2i(45, 156), 4.0)
+				Parts.add_lamp_sign(props.get_parent(), post, _hood, _hood.to_shared(_map_id, Vector2(px, py)))
+			elif (c == "R" or c == "L") and y % 14 == 6 and _code(x, y - 1) == c and _code(x, y + 1) == c and not _by_furniture(cell) \
 					and _is_walk(x + (-1 if c == "R" else 1), y):
 				# Only where the sidewalk is two tiles wide, so the lane stays open.
 				# Hydrants on straight kerb runs, at the kerb edge.
@@ -349,6 +411,11 @@ func _place_props(props: Node2D) -> void:
 				_prop(props, scene, counts, "Hydrant", hydrant, Vector2(hx, y * TILE + 20.0), Vector2i(11, 32), 6.0)
 			elif (c == "." or _solid.get(cell, Vector2i(-1, -1)) == WOODS) and x % 6 == 3 and y % 7 == 3 and _clear_for_tree(x, y):
 				_prop(props, scene, counts, "Maple", maple, Vector2(x * TILE + 16.0, y * TILE + 24.0), Vector2i(72, 166), 8.0)
+
+
+## Something already stands at the kerb within two tiles (a bus stop).
+func _by_furniture(cell: Vector2i) -> bool:
+	return _taken.keys().any(func(other: Vector2i) -> bool: return (other - cell).length_squared() <= 5)
 
 
 ## A real street corner: rounded kerb with straight sidewalk running away
@@ -390,7 +457,7 @@ func _clear_for_tree(x: int, y: int) -> bool:
 	return true
 
 
-func _prop(props: Node2D, scene: PackedScene, counts: Dictionary[String, int], prop_name: String, texture: Texture2D, at: Vector2, base: Vector2i, radius: float) -> void:
+func _prop(props: Node2D, scene: PackedScene, counts: Dictionary[String, int], prop_name: String, texture: Texture2D, at: Vector2, base: Vector2i, radius: float) -> Node2D:
 	counts[prop_name] = counts.get(prop_name, 0) + 1
 	var prop: Node2D = scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	prop.name = "%s%d" % [prop_name, counts[prop_name]]
@@ -399,6 +466,7 @@ func _prop(props: Node2D, scene: PackedScene, counts: Dictionary[String, int], p
 	prop.set(&"base", base)
 	prop.set(&"footprint_radius", radius)
 	_own(props.get_parent(), props, prop)
+	return prop
 
 
 func _layer(root: Node, layer_name: String, tile_set: TileSet, z: int) -> TileMapLayer:
