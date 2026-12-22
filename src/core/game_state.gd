@@ -160,7 +160,15 @@ func get_flag(flag: StringName, default: Variant = false) -> Variant:
 
 ## True if the flag is set to anything other than false, 0 or null.
 func is_flag_set(flag: StringName) -> bool:
-	return bool(_flags.get(flag, false))
+	var value: Variant = _flags.get(flag, false)
+	match typeof(value):
+		TYPE_NIL:
+			return false
+		TYPE_BOOL, TYPE_INT, TYPE_FLOAT:
+			# bool() has no constructor for strings, so they're handled below.
+			return value != 0 if typeof(value) != TYPE_BOOL else value
+		_:
+			return true
 
 
 func set_flag(flag: StringName, value: Variant = true) -> void:

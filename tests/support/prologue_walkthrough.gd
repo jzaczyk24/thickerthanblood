@@ -658,4 +658,6 @@ func twelve_years_later(options: Dictionary) -> void:
 	await tree.create_timer(1.5).timeout
 	on_beat.call("7_chapter_card")
 	await settle()
+	if not options.get("leave", true):
+		return
 	await place(Vector2(118, 264), Vector2.UP)

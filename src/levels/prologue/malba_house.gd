@@ -233,6 +233,8 @@ func _twelve_years_later() -> void:
 	_towel.used.connect(func(_by: Node2D) -> void: _stay_at_sink())
 	_next_room_zone.entered.connect(func(_p: Player) -> void: _follow_alex())
 	_back_door_zone.entered.connect(func(_p: Player) -> void: _out_the_back_door())
+	if GameState.is_flag_set(&"pro_complete"):
+		_after_the_chapter()
 	await fade_in(0.01)
 	unlock()
 
@@ -363,7 +365,11 @@ func _follow_alex() -> void:
 ## End the prologue here: Chapter One, "The Good Plates". Then the back door
 ## leads into the 2002 walkaround after a location cut.
 func _end_prologue() -> void:
+	# Once only: set before the first await, and nothing left to re-trigger.
+	if GameState.is_flag_set(&"pro_complete"):
+		return
 	GameState.set_flag(&"pro_complete")
+	_retire_the_chapter()
 	PrologueMemory.capture()
 	await fade_out(1.2)
 	var card := VBoxContainer.new()
@@ -388,6 +394,34 @@ func _end_prologue() -> void:
 	_back_door_zone.enabled = true
 	await fade_in(1.0)
 	unlock()
+
+
+## Turns off everything that leads to the chapter card.
+func _retire_the_chapter() -> void:
+	_next_room_zone.enabled = false
+	_mirror_zone.enabled = false
+	_towel.set_present(false)
+	for prop: StoryProp in [_cabinet, _by_sink, _hook]:
+		prop.set_interactive(false)
+
+
+## A save made after the chapter card (Continue): the kitchen as it was left,
+## keys hung, plates down, the back door open.
+func _after_the_chapter() -> void:
+	_retire_the_chapter()
+	_keys.set_present(true)
+	_plates.set_present(true)
+	_back_door_zone.enabled = true
+	if str(GameState.get_flag(&"pro_kitchen_choice", "")) == "stay":
+		_plates.set_label("GOOD PLATES (TWO DRY)")
+		_ettore.global_position = Vector2(340, 256)
+		_alex.global_position = Vector2(112, 262)
+	else:
+		_plates.set_label("GOOD PLATES")
+		_alex.global_position = Vector2(632, 320)
+		_alex.face(Direction8.EAST)
+	_ettore.reset_physics_interpolation()
+	_alex.reset_physics_interpolation()
 
 
 ## The chapter card's lines, from the "chapter" section of the script file.

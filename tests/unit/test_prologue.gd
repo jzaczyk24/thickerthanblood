@@ -126,6 +126,60 @@ func test_full_prologue_wait_in_car_socks_first_leave_tape_follow_alex() -> void
 	assert_true(PrologueMemory.recall(PrologueMemory.STREET_HOCKEY, false), "the shift ends with the car either way")
 
 
+## James, playtest 02: Chapter One replayed every time he went back to the
+## lower right of the kitchen. Both endings, five loops, talking to Alex, then
+## a save and Continue: one card, one capture, the back door still open.
+func test_the_chapter_card_plays_exactly_once() -> void:
+	for exit: String in ["follow", "stay"]:
+		GameState.reset()
+		var cards: Array[Node] = []
+		var count := func(node: Node) -> void:
+			if node.name == &"ChapterCard":
+				cards.append(node)
+		tree.node_added.connect(count)
+		var completed: Array = []
+		var record := func(flag: StringName, _value: Variant) -> void:
+			if flag == &"pro_complete":
+				completed.append(true)
+		GameState.flag_changed.connect(record)
+		_go(P.MALBA_HOUSE, &"2002", &"back_step")
+		var walk: RefCounted = Walkthrough.new(tree)
+		await walk.call(&"twelve_years_later", {"exit": exit, "leave": false})
+		_check(walk)
+		for i: int in 5:
+			await _loop_the_kitchen(walk)
+		assert_eq(cards.size(), 1, "%s: one card" % exit)
+		# Save, then Continue into the same kitchen.
+		var saved: Dictionary = SaveGame.snapshot(GameState, Vector2(400, 290), Vector2.LEFT)
+		GameState.reset()
+		assert_true(SaveGame.restore(GameState, saved), "%s: the save restores" % exit)
+		tree.change_scene_to_file(GameState.level_path)
+		await tree.process_frame
+		await walk.call(&"settle")
+		for i: int in 2:
+			await _loop_the_kitchen(walk)
+		assert_eq(cards.size(), 1, "%s: one card after Continue" % exit)
+		assert_eq(completed.size(), 2, "%s: completed once, then restored" % exit)
+		# The way out still works.
+		await walk.call(&"place", Vector2(118, 264), Vector2.UP)
+		assert_true(await _await_scene(GameState.FIRST_LEVEL) != null, "%s: out the back door" % exit)
+		tree.node_added.disconnect(count)
+		GameState.flag_changed.disconnect(record)
+
+
+## Out of the lower right of the kitchen and back, talking to Alex on the way.
+func _loop_the_kitchen(walk: RefCounted) -> void:
+	await walk.call(&"place", Vector2(520, 290), Vector2.RIGHT)
+	await walk.call(&"place", Vector2(628, 300), Vector2.RIGHT)
+	await walk.call(&"settle")
+	var alex: Npc = walk.call(&"node", "Alex")
+	if alex.visible:
+		await walk.call(&"use_npc", alex, Vector2.LEFT)
+		await walk.call(&"settle")
+	await walk.call(&"place", Vector2(400, 290), Vector2.LEFT)
+	await walk.call(&"settle")
+
+
 func test_new_game_clears_every_prologue_choice() -> void:
 	for flag: StringName in [&"pro_ride_wait", &"pro_good_tape_taken", &"pro_kitchen_choice", &"pro_stage", &"pro_complete"]:
 		GameState.set_flag(flag)
