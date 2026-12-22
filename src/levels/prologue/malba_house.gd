@@ -2,7 +2,7 @@ extends PrologueScene
 ## The DiStefano kitchen in Malba: one scene, one fixed camera, four beats.
 ##
 ## [code]evening[/code] (1990, 4 / The kitchen phone): Ettore comes in with
-## groceries, hooks his keys and steps over the cord. Dial home. Alex calls
+## groceries and hooks his keys. Dial home. Alex calls
 ## from upstairs.
 ## [code]morning[/code] (1990, 6 / The ride): a dial tone if you pick up the
 ## phone. Ettore comes down; he takes his keys and asks how to do this.
@@ -13,13 +13,11 @@ extends PrologueScene
 ## The prologue ends on the chapter card; the back door then leads, by car
 ## ([TravelHome]), to 150th Street (GameState.FIRST_LEVEL).
 ##
-## The hook, the cord, the mirror and the sink never move between years.
+## The hook, the wall phone, the mirror and the sink never move between years.
 
 const RIDE: String = "res://data/dialogue/prologue_6_the_ride.txt"
 const LATER: String = "res://data/dialogue/prologue_7_twelve_years.txt"
 const ADULT_ALEX: String = "res://assets/characters/alex/alex_frames.tres"
-## The cord runs along the floor here, between the wall phone and the back door.
-const CORD_X: float = 152.0
 ## The painted mirror's glass, and the line Sergio is reflected across.
 const MIRROR_GLASS := Rect2(503, 55, 41, 155)
 const MIRROR_PLANE: float = 228.0
@@ -92,10 +90,7 @@ func _evening() -> void:
 	_phone.set_interactive(true)
 	_phone.used.connect(func(_by: Node2D) -> void: _call_home())
 	await fade_in(1.0)
-	# Ettore comes in with a bag of groceries, hooks his keys by the door
-	# and steps over the cord without looking.
-	await _ettore.walk_to(Vector2(CORD_X - 18, 264), 60.0)
-	await _step_over_cord(_ettore, Vector2(CORD_X + 4, 264))
+	# Ettore comes in with a bag of groceries and hooks his keys by the door.
 	await _ettore.walk_to(Vector2(145, 262), 60.0)
 	_ettore.face(Direction8.NORTH)
 	await wait(0.3)
@@ -336,7 +331,7 @@ func _stay_at_sink() -> void:
 	await walk_player_to(Vector2(290, 268), 80.0, Vector2.UP)
 	_ettore.face(Direction8.NORTH)
 	# Ettore washes. Sergio dries. On the second plate, Alex comes back
-	# through the kitchen and steps over the phone cord without looking.
+	# through the kitchen.
 	await wait(2.0)
 	_plates.set_label("GOOD PLATES (ONE DRY)")
 	await wait(0.6)
@@ -348,8 +343,6 @@ func _stay_at_sink() -> void:
 
 func _alex_crosses_the_kitchen() -> void:
 	await _alex.walk_to(Vector2(420, 300), 70.0)
-	await _alex.walk_to(Vector2(CORD_X + 20, 266), 70.0)
-	await _step_over_cord(_alex, Vector2(CORD_X - 16, 266))
 	await _alex.walk_to(Vector2(112, 262), 70.0)
 
 
@@ -447,10 +440,3 @@ func _chapter_lines() -> PackedStringArray:
 func _out_the_back_door() -> void:
 	go_to(TravelHome.SCENE, &"", &"done", 1.0)
 
-
-func _step_over_cord(npc: Npc, to: Vector2) -> void:
-	var sprite: Node2D = npc.get_node(^"%Sprite")
-	var hop: Tween = create_tween()
-	hop.tween_property(sprite, ^"position:y", -3.0, 0.15)
-	hop.tween_property(sprite, ^"position:y", 0.0, 0.15)
-	await npc.walk_to(to, 60.0)

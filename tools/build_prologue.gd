@@ -40,10 +40,6 @@ var _box: Node
 var _block_scene: PackedScene
 
 
-const CORD_POINTS: Array[Vector2] = [Vector2(146, 146), Vector2(148, 190), Vector2(147, 236), Vector2(151, 252),
-	Vector2(153, 270), Vector2(152, 290), Vector2(147, 302), Vector2(137, 305), Vector2(124, 299)]
-
-
 func _initialize() -> void:
 	_block_scene = load("res://src/world/props/placeholder_block.tscn")
 	var ok: bool = true
@@ -224,7 +220,6 @@ func _malba_house() -> bool:
 	_overlay("WindowDim", Rect2(240, 52, 156, 70), Color(0.03, 0.04, 0.16, 0.7))
 	_overlay("WornPaint", Rect2(126, 58, 38, 36), Color(1, 0.97, 0.9, 0.3))
 	_art(_prop("Keys", Rect2(140, 76, 10, 9), Color(0.9, 0.78, 0.3), "", false), DERIVED + "props/keys.png")
-	_cord()
 	_spot("KeyHook", Vector2(145, 220), Vector2(40, 80))
 	_spot("WallPhone", Vector2(145, 220), Vector2(40, 80))
 	_spot("BySink", Vector2(319, 230), Vector2(80, 60))
@@ -436,22 +431,6 @@ func _art(prop: Node2D, texture_path: String, rect: Rect2 = Rect2()) -> void:
 	var at: Vector2 = Vector2(-size.x / 2.0, -size.y) if not rect.has_area() else rect.position - prop.position
 	prop.set(&"art", texture)
 	prop.set(&"art_rect", Rect2(at, size))
-
-
-## The kitchen phone's cord: from the wall phone's coil down the wall, across
-## the floor where people step over it, and under the breakfast table.
-func _cord() -> void:
-	var cord := Line2D.new()
-	cord.name = "Cord"
-	cord.z_index = -1
-	cord.points = PackedVector2Array(CORD_POINTS)
-	cord.width = 2.0
-	cord.default_color = Color(0.85, 0.78, 0.62)
-	cord.joint_mode = Line2D.LINE_JOINT_ROUND
-	cord.begin_cap_mode = Line2D.LINE_CAP_ROUND
-	cord.end_cap_mode = Line2D.LINE_CAP_ROUND
-	Parts.own(_root, _world, cord)
-	cord.unique_name_in_owner = true
 
 
 func _zone(zone_name: String, rect: Rect2) -> void:

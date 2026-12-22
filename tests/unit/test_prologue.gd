@@ -202,15 +202,12 @@ func test_carried_things_stay_in_his_hands() -> void:
 	assert_true(level.player.get_node_or_null(^"Carried") == null, "put down")
 
 
-## James, playtest 02: the phone cord read as a stray white stripe. It runs
-## unbroken from the wall phone, across the step-over, to under the table.
-func test_the_kitchen_cord_is_connected_at_both_ends() -> void:
+## Playtest 03: the phone cable is gone, both years; the wall phone stays.
+func test_the_kitchen_has_a_wall_phone_and_no_floor_cable() -> void:
 	var kitchen: Node = (load(P.MALBA_HOUSE) as PackedScene).instantiate()
-	var cord: Line2D = kitchen.get_node(^"World/Cord") as Line2D
-	assert_true(cord != null, "a line, not a block")
-	var phone: Node2D = kitchen.get_node(^"World/WallPhone")
-	assert_true(absf(cord.points[0].x - phone.position.x) < 4.0 and cord.points[0].y < phone.position.y, "starts at the phone")
-	assert_true(cord.points[-1].x < 126.0 and cord.points[-1].y > 276.0, "ends under the table")
+	assert_true(kitchen.get_node_or_null(^"World/Cord") == null)
+	assert_true(kitchen.find_children("*", "Line2D", true, false).is_empty())
+	assert_true(kitchen.get_node_or_null(^"World/WallPhone") != null)
 	kitchen.free()
 
 

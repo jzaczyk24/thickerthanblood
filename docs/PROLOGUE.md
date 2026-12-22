@@ -209,9 +209,9 @@ self-contained scene that can be tested on its own.
   hard right, -14 dB) until both the wire and the volume are fixed; the
   music stops outright when Alex turns it down, and the bus effects are
   removed when the room is left.
-- **The phone cord** runs across the DiStefano kitchen at x 152 (Ettore
-  steps over it). In the "stay" ending Alex crosses the kitchen over it to
-  the next room, which is the right edge of the screen.
+- **No phone cable** (James, playtest 03): the wall phone and the calls stay;
+  the floor cable and the step over it are gone, in both years. This differs
+  from the script's stage direction in TTB-Playable-Prologue.md.
 - **Restaurant stays offscreen**: the story never shows it.
 - **Chapter card** ("Chapter One / The Good Plates") is the narration from
   the script, read from `prologue_7_twelve_years.txt` and shown as a centred title card over black; then the kitchen fades back in and the back door opens onto 2002.
