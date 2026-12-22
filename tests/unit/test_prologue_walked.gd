@@ -76,10 +76,7 @@ func test_whole_prologue_walked_on_foot() -> void:
 	assert_eq((walk.get(&"walk_misses") as PackedStringArray).size(), 0, "every approach made on foot")
 	assert_true(float(walk.call(&"distance_walked")) > 3000.0, "actually walked (%d px)" % walk.call(&"distance_walked"))
 	assert_true(GameState.is_flag_set(&"pro_complete"))
-	for i: int in 400:
-		if tree.current_scene != null and tree.current_scene.scene_file_path == GameState.FIRST_LEVEL:
-			break
-		await tree.process_frame
+	await walk.call(&"reach", GameState.FIRST_LEVEL)
 	assert_eq(tree.current_scene.scene_file_path if tree.current_scene else "", GameState.FIRST_LEVEL, "out onto 150th Street, 2002")
 
 

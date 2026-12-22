@@ -46,6 +46,12 @@ func _ready() -> void:
 			push_warning("%s has no spawn point %s" % [scene_file_path, GameState.spawn])
 	elif not scene_file_path.is_empty():
 		GameState.set_location(scene_file_path, &"")
+	if GameState.is_flag_set(CarArrival.PENDING):
+		GameState.clear_flag(CarArrival.PENDING)
+		var arrival := CarArrival.new()
+		arrival.name = "CarArrival"
+		get_node(^"World").add_child(arrival)
+		arrival.play(self)
 	MusicManager.play_area(music_cue)
 	_play_after_fight.call_deferred()
 

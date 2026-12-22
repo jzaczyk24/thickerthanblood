@@ -10,8 +10,8 @@ extends PrologueScene
 ## Alex's room.
 ## [code]2002[/code] (7 / Twelve years later): hang up your keys, pass Alex
 ## at the mirror, carry the good plates, then dry with Ettore or follow Alex.
-## The prologue ends on the chapter card; the back door then leads to 150th
-## Street (GameState.FIRST_LEVEL).
+## The prologue ends on the chapter card; the back door then leads, by car
+## ([TravelHome]), to 150th Street (GameState.FIRST_LEVEL).
 ##
 ## The hook, the cord, the mirror and the sink never move between years.
 
@@ -435,7 +435,7 @@ func _chapter_lines() -> PackedStringArray:
 
 
 func _out_the_back_door() -> void:
-	go_to(GameState.FIRST_LEVEL, &"", &"done", 1.0)
+	go_to(TravelHome.SCENE, &"", &"done", 1.0)
 
 
 func _step_over_cord(npc: Npc, to: Vector2) -> void:

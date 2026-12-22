@@ -92,7 +92,7 @@ func test_full_prologue_come_up_take_tape_stay_at_sink() -> void:
 	assert_true(GameState.is_flag_set(&"pro_good_tape_taken"), "the good tape went in the bag")
 	assert_eq(GameState.get_flag(&"pro_kitchen_choice"), "stay")
 	assert_true(GameState.is_flag_set(&"pro_complete"))
-	assert_true(await _await_scene(GameState.FIRST_LEVEL) != null, "out the back door onto 150th Street, 2002")
+	assert_true(await walk.call(&"reach", GameState.FIRST_LEVEL), "out the back door onto 150th Street, 2002")
 	var lines: PackedStringArray = walk.get(&"transcript")
 	assert_true(lines.has("Alex: Look me in the eye before you say it."), "lines play as written")
 	assert_true(lines.has("Kid: CAR!") and lines.has("Kid: GAME ON!"), "street hockey on the way")
@@ -118,7 +118,7 @@ func test_full_prologue_wait_in_car_socks_first_leave_tape_follow_alex() -> void
 	assert_true(GameState.is_flag_set(&"pro_ride_wait"))
 	assert_true(not GameState.is_flag_set(&"pro_good_tape_taken"), "the good tape stayed on the desk")
 	assert_eq(GameState.get_flag(&"pro_kitchen_choice"), "follow")
-	assert_true(await _await_scene(GameState.FIRST_LEVEL) != null, "on 150th Street, 2002")
+	assert_true(await walk.call(&"reach", GameState.FIRST_LEVEL), "on 150th Street, 2002")
 	var lines: PackedStringArray = walk.get(&"transcript")
 	assert_true(lines.has("Ettore: Okay. I’ll be right outside."))
 	assert_true(lines.has("Sergio: Apparently."))
@@ -162,7 +162,7 @@ func test_the_chapter_card_plays_exactly_once() -> void:
 		assert_eq(completed.size(), 2, "%s: completed once, then restored" % exit)
 		# The way out still works.
 		await walk.call(&"place", Vector2(118, 264), Vector2.UP)
-		assert_true(await _await_scene(GameState.FIRST_LEVEL) != null, "%s: out the back door" % exit)
+		assert_true(await walk.call(&"reach", GameState.FIRST_LEVEL), "%s: out the back door" % exit)
 		tree.node_added.disconnect(count)
 		GameState.flag_changed.disconnect(record)
 
@@ -250,6 +250,37 @@ func test_nobody_walks_through_the_bakery_counter() -> void:
 	assert_true(through.is_empty(), "through the counter: %s" % ", ".join(through))
 	assert_true(came_out, "the baker came out to the cart")
 	assert_true(tree.current_scene != level, "and the scene moved on to Malba")
+
+
+## James, playtest 02: the back door cut straight to Whitestone. Now the
+## brothers get in the car, the road goes by, and they pull up on 150th.
+func test_the_back_door_drives_to_whitestone() -> void:
+	GameState.set_flag(&"pro_complete")
+	GameState.set_flag(&"pro_kitchen_choice", "follow")
+	_go(P.MALBA_HOUSE, &"2002", &"back_step")
+	var walk: RefCounted = Walkthrough.new(tree)
+	await walk.call(&"arrive", P.MALBA_HOUSE)
+	await walk.call(&"place", Vector2(118, 264), Vector2.UP)
+	assert_true(await walk.call(&"reach", TravelHome.SCENE), "the drive")
+	var seen: Array[StringName] = []
+	while tree.current_scene == null or tree.current_scene.scene_file_path != GameState.FIRST_LEVEL:
+		if tree.current_scene is TravelHome and not (tree.current_scene as TravelHome).shot in seen:
+			seen.append((tree.current_scene as TravelHome).shot)
+		await tree.physics_frame
+	assert_true(&"leaving" in seen and &"road" in seen, "both shots (%s)" % [seen])
+	await walk.call(&"reach", GameState.FIRST_LEVEL)
+	var street: Level = tree.current_scene as Level
+	var arrival: CarArrival = street.get_node_or_null(^"World/CarArrival") as CarArrival
+	if arrival == null:
+		fail("no car pulled up")
+		return
+	assert_true(arrival.playing and not street.player.controls_enabled, "the car is pulling up")
+	await arrival.finished
+	await tree.physics_frame
+	assert_true(street.player.visible and street.player.controls_enabled, "out of the car and free")
+	assert_true(not GameState.is_flag_set(CarArrival.PENDING), "plays once")
+	assert_true(not GameState.is_flag_set(WhitestoneStreet.DRIVE_PENDING), "not the hockey drive")
+	assert_true(not GameState.is_flag_set(CarCallback.SEEN_FLAG), "the callback still waits")
 
 
 func test_new_game_clears_every_prologue_choice() -> void:
