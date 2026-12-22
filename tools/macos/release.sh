@@ -64,7 +64,7 @@ step "Staging $(git -C "$REPO" rev-parse --short HEAD)"
 [ -z "$(git -C "$REPO" status --porcelain)" ] || echo "note: uncommitted changes are not in this build"
 mkdir "$SRC"
 git -C "$REPO" archive HEAD | tar -x -C "$SRC"
-cp "$SRC/tools/macos/export_presets.cfg" "$SRC/export_presets.cfg"
+cp "$SRC/tools/macos/export_presets.macos.cfg" "$SRC/export_presets.cfg"
 # A universal (arm64) export requires ETC2/ASTC to be enabled.
 sed -i '' $'s|^\\[rendering\\]$|[rendering]\\\ntextures/vram_compression/import_etc2_astc=true|' "$SRC/project.godot"
 if [ -n "${GODOT_TEMPLATE:-}" ]; then
