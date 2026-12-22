@@ -13,13 +13,14 @@
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/modules/door.png" id="10_f6nbm"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="11_5074i"]
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="12_7tb8t"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="13_p7xt7"]
+[ext_resource type="Texture2D" path="res://assets/vehicles/2002/alex_coupe_map.png" id="14_77628"]
 [ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="14_5ab53"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/payphone.png" id="15_2mmyo"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/news_box.png" id="16_mw3ly"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/mums.png" id="17_b3eyw"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/flag.png" id="18_lr6e3"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/mailbox.png" id="19_a1a4i"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="13_p7xt7"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="20_utmq2"]
 [ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/gray_frames.tres" id="22_f047d"]
 [ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/mustard_frames.tres" id="23_a6f93"]
@@ -230,7 +231,7 @@ color = Color(0, 0, 0, 0)
 position = Vector2(0, -48)
 rotation = -1.5707964
 scale = Vector2(1.6, 1.6)
-texture = ExtResource("13_p7xt7")
+texture = ExtResource("14_77628")
 
 [node name="FlagGate" type="Node" parent="World/DiStefanoCar" unique_id=126546244]
 script = ExtResource("14_5ab53")

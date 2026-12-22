@@ -5,9 +5,17 @@ extends Node2D
 ## The driveway and road backdrops are PLACEHOLDER until James's art.
 
 const SCENE: String = "res://src/levels/prologue/travel_home.tscn"
-const CAR_ART: String = "res://assets/environment/whitestone/props/sedan.png"
+## Alex's Adler B32 (assets/vehicles/2002/README.md).
+const CAR_ART: String = "res://assets/vehicles/2002/alex_coupe_map.png"
 const BROTHERS: Array[String] = ["res://assets/characters/sergio/sergio_frames.tres",
 	"res://assets/characters/alex/alex_frames.tres"]
+## Where each brother ends up (same order as [constant BROTHERS]), relative
+## to the car: Alex drives, so he takes the left-hand door (north, nose
+## east); Sergio goes round the tail to the passenger door.
+const DOOR_PATHS: Array[Array] = [
+	[Vector2(-130, 62), Vector2(2, 62)],
+	[Vector2(-70, -54), Vector2(14, -54)],
+]
 const DRIVEWAY: Color = Color(0.24, 0.23, 0.25)
 const LAWN: Color = Color(0.16, 0.22, 0.17)
 const ROAD: Color = Color(0.13, 0.13, 0.15)
@@ -36,17 +44,19 @@ func _play() -> void:
 	var stage: Node2D = _get_in()
 	await _fade_to(0.0)
 	var brothers: Array[Node] = stage.find_children("*", "AnimatedSprite2D", true, false)
-	var walk: Tween = create_tween().set_parallel()
+	var car: Node2D = stage.get_node(^"Car") as Node2D
+	var walks: Array[Tween] = []
 	for i: int in brothers.size():
-		var to := Vector2(290.0 + i * 36.0, 246.0)
-		walk.tween_property(brothers[i], ^"position", to, 1.0)
-	await walk.finished
+		var walk: Tween = create_tween()
+		for point: Vector2 in DOOR_PATHS[i]:
+			walk.tween_property(brothers[i], ^"position", car.position + point, 0.5)
+		walks.append(walk)
+	await walks.back().finished
 	for brother: Node in brothers:
 		(brother as CanvasItem).visible = false
 	PlaceholderSfx.play(self, &"bump", -10.0)
 	await _wait(0.35)
 	PlaceholderSfx.play(self, &"engine", -8.0)
-	var car: Node2D = stage.get_node(^"Car") as Node2D
 	var off: Tween = create_tween()
 	off.tween_property(car, ^"position:x", 760.0, 1.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await off.finished
@@ -109,7 +119,7 @@ func _stage(back: Color, strip: Rect2, strip_color: Color) -> Node2D:
 	return stage
 
 
-## The sedan turned side on, nose east (the art's nose points south).
+## Alex's Adler turned side on, nose east (the art's nose points south).
 func _car(at: Vector2) -> Sprite2D:
 	var car := Sprite2D.new()
 	car.name = "Car"

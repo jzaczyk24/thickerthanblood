@@ -9,7 +9,8 @@ signal finished
 
 ## Set by the trip from Malba; the next neighborhood level plays this once.
 const PENDING: StringName = &"arrive_by_car"
-const CAR_ART: String = "res://assets/environment/whitestone/props/sedan.png"
+## Alex's Adler B32 (assets/vehicles/2002/README.md).
+const CAR_ART: String = "res://assets/vehicles/2002/alex_coupe_map.png"
 ## The road's lane, east of the sidewalk the brothers start on.
 const LANE_OFFSET: float = 96.0
 const APPROACH: float = 320.0

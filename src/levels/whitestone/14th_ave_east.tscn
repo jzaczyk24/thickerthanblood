@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="15_e6ob7"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/stick_kid_frames.tres" id="hockey_stick_kid"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/goalie_frames.tres" id="hockey_goalie"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="16_bbvub"]
+[ext_resource type="Texture2D" path="res://assets/vehicles/2002/alex_coupe_map.png" id="19_77628"]
 [ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="17_y10e2"]
 [ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/old_man_frames.tres" id="21_d9874"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="18_is6rs"]
@@ -33,6 +33,7 @@
 [ext_resource type="Resource" path="res://data/equipment/neighborhood/whitestone_athletic_club_jacket.tres" id="22_t57hw"]
 [ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/tracksuit_frames.tres" id="32_4b345"]
 [ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/vest_frames.tres" id="33_45557"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="16_bbvub"]
 [ext_resource type="Script" path="res://src/world/neighborhood/car_alarm.gd" id="23_skpo8"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/mums.png" id="24_64r7q"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/flag.png" id="25_nuewt"]
@@ -265,7 +266,7 @@ frames = ExtResource("hockey_goalie")
 z_index = 1
 rotation = -1.5707964
 scale = Vector2(1.6, 1.6)
-texture = ExtResource("16_bbvub")
+texture = ExtResource("19_77628")
 
 [node name="CameraPoint" type="Marker2D" parent="World/CarCallback" unique_id=921755052]
 
@@ -288,7 +289,7 @@ color = Color(0, 0, 0, 0)
 position = Vector2(0, -48)
 rotation = -1.5707964
 scale = Vector2(1.6, 1.6)
-texture = ExtResource("16_bbvub")
+texture = ExtResource("19_77628")
 
 [node name="FlagGate" type="Node" parent="World/DiStefanoCar" unique_id=1651918968]
 script = ExtResource("17_y10e2")

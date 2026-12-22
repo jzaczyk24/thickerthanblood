@@ -73,6 +73,10 @@ const NPC_LOOKS: Dictionary = {
 	"Q14Woman": "old_woman", "Q14WomanInCar": "old_woman",
 }
 const ART: String = "res://assets/environment/whitestone/"
+## Alex's Adler B32: the brothers' car, parked, driven and arriving. Other
+## drivers (and the car Pippo hides under) keep the generic sedan. Sergio's
+## Takeda stays his own (assets/vehicles/2002/README.md).
+const ALEX_CAR: String = "res://assets/vehicles/2002/alex_coupe_map.png"
 const FRAMING: String = "res://data/prologue/street_hockey_framing.tres"
 
 const GROUND_TILES: Dictionary[String, Vector2i] = {
@@ -128,7 +132,7 @@ func _west() -> void:
 	_player.position = Vector2(right - 56.0, 10 * TILE + 16.0)
 
 	var car_cell: Vector2i = _spot(data, "car")
-	var car: Node2D = _car("DiStefanoCar", Vector2(car_cell * TILE) + Vector2(0, 60), true, "the brothers' car")
+	var car: Node2D = _car("DiStefanoCar", Vector2(car_cell * TILE) + Vector2(0, 60), true, "the brothers' car", true, ALEX_CAR)
 	_gate(car, &"", &"whitestone_car_parked_east")
 	Parts.add_spawn(_root, _world, &"car_west", Vector2(car_cell.x * TILE, 10 * TILE + 16.0), Vector2.DOWN)
 
@@ -163,7 +167,7 @@ func _east() -> void:
 	_callback(Vector2(bakery.x * TILE + 28.0, (bakery.y + 1) * TILE) - (load(FRAMING) as StreetHockeyFraming).landmark_offset)
 
 	var car_cell: Vector2i = _spot(data, "car")
-	var car: Node2D = _car("DiStefanoCar", Vector2(car_cell * TILE) + Vector2(0, 60), true, "the brothers' car")
+	var car: Node2D = _car("DiStefanoCar", Vector2(car_cell * TILE) + Vector2(0, 60), true, "the brothers' car", true, ALEX_CAR)
 	_gate(car, &"whitestone_car_parked_east", &"")
 	Parts.add_spawn(_root, _world, &"car_east", Vector2(car_cell.x * TILE, 10 * TILE + 16.0), Vector2.DOWN)
 
@@ -253,7 +257,7 @@ func _callback(anchor: Vector2) -> void:
 		kid.set(&"frames", load("res://assets/characters/prologue/" + hockey_cast + "_frames.tres"))
 	var car := Sprite2D.new()
 	car.name = "Car"
-	car.texture = load(ART + "props/sedan.png")
+	car.texture = load(ALEX_CAR)
 	car.rotation = -PI / 2.0
 	car.scale = Vector2.ONE * MapScale.VEHICLE
 	car.z_index = 1
@@ -710,11 +714,13 @@ func _prop(prop_name: String, rect: Rect2, color: Color, label: String, solid: b
 	return block
 
 
-## A car parked along 14th Avenue: James's sedan, turned to face east. At the
+## A car parked along 14th Avenue: [param texture] (James's sedan unless
+## it's the brothers'), turned to face east. At the
 ## kerb it stands lower than [param base] by what it grew (MapScale.VEHICLE),
 ## so it spreads into the road and leaves the sidewalk as wide as it was; in a
 ## driveway ([param kerb] false) it grows back up the drive instead.
-func _car(car_name: String, base: Vector2, interactive: bool, label: String, kerb: bool = true) -> Node2D:
+func _car(car_name: String, base: Vector2, interactive: bool, label: String, kerb: bool = true,
+		texture: String = ART + "props/sedan.png") -> Node2D:
 	if kerb:
 		base.y += 56.0 * (MapScale.VEHICLE - 1.0)
 	var footprint: Vector2 = Vector2(120, 56) * MapScale.VEHICLE
@@ -722,7 +728,7 @@ func _car(car_name: String, base: Vector2, interactive: bool, label: String, ker
 	car.set(&"reach", Vector2(220, 160))
 	var sprite := Sprite2D.new()
 	sprite.name = "Art"
-	sprite.texture = load(ART + "props/sedan.png")
+	sprite.texture = load(texture)
 	sprite.rotation = -PI / 2.0
 	sprite.position = Vector2(0, -30) * MapScale.VEHICLE
 	sprite.scale = Vector2.ONE * MapScale.VEHICLE
