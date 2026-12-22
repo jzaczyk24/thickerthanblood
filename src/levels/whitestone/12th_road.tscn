@@ -255,7 +255,7 @@ show_if = &"quest_substory_01_pinche_gato"
 show_if_value = "2"
 
 [node name="OldMan" parent="World" unique_id=1178078554 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("9_ddb3w")]
-position = Vector2(1840, 856)
+position = Vector2(1840, 824)
 dialogue_path = "res://data/dialogue/pinche_gato_old_man.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 5
@@ -277,7 +277,7 @@ horizontal_alignment = 1
 script = ExtResource("21_34860")
 dialogue_box = NodePath("../../../DialogueBox")
 event = &"pg_old_man_walks_over"
-to = Vector2(1812, 836)
+to = Vector2(1776, 840)
 facing_after = 4
 
 [node name="PippoUnderTheCar" type="Node2D" parent="World" unique_id=1551836350 node_paths=PackedStringArray("dialogue_box")]

@@ -345,7 +345,7 @@ func _twelfth_road() -> void:
 	walk.set_script(load(WALK_SCRIPT))
 	walk.name = "WalkOver"
 	walk.set(&"event", &"pg_old_man_walks_over")
-	walk.set(&"to", car_base + Vector2(100, 40))
+	walk.set(&"to", car_base + Vector2(64, 44))
 	walk.set(&"facing_after", 4)
 	Parts.own(_root, old_man, walk)
 	walk.set(&"dialogue_box", _box)
