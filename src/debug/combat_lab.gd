@@ -123,8 +123,8 @@ func _ready() -> void:
 	for path: String in ENEMIES:
 		_enemy_data.append(load(path))
 	for file: String in DirAccess.get_files_at(SKILL_DIR):
-		if file.ends_with(".tres"):
-			_skills.append(load(SKILL_DIR + file))
+		if file.trim_suffix(".remap").ends_with(".tres"):
+			_skills.append(load(SKILL_DIR + file.trim_suffix(".remap")))
 	var alex_kit: AlexKitData = _party_data[1].kit as AlexKitData
 	if alex_kit != null:
 		phonebook = alex_kit.equipped.duplicate()

@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.12 · James Zaczyk**
+**Story bible · Draft 0.13 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -63,7 +63,7 @@ Viktor Volkov, the man across the table in 2002, personally shot and killed both
 - **Queens in 2002 is the point of view.** New York still has its soul. It’s trying to figure out what that soul is. The Twin Towers are gone. One World Trade Center has yet to rise.
 - **The game is a 16-bit-style crime JRPG.** Three-quarter overhead exploration, turn-based fights with timed inputs, and food and drink that restore health. Restaurants, bodegas and carts all matter. Clothing bonuses and equipment remain open.
 
-The adviser is Sergio Morales. His brother is Allesandro “Alex” DiStefano. Their father is Ettore DiStefano. The playable boundaries in “Queens on foot” are established. Scene ideas and traversal times remain pitches.
+The adviser is Sergio Morales. His brother is Alessandro “Alex” DiStefano. Their father is Ettore DiStefano. The playable boundaries in “Queens on foot” are established. Scene ideas and traversal times remain pitches.
 
 ## The brothers
 
@@ -99,7 +99,7 @@ He keeps making himself useful to a man who already considers him a son. When th
 
 #### Working interpretations and writing guidance (not additional locked canon)
 
-- Sergio may confuse gratitude with debt and usefulness with belonging. Alex chose him as a brother before Sergio entered the business; whether Alex recognizes the extent of Sergio's perceived obligation remains open.
+- Sergio may confuse gratitude with debt and usefulness with belonging. Alex chose him as a brother before Sergio entered the business; Alex recognizes and hates Sergio's perceived obligation (see Alex's foundation below).
 - Ettore's opposition makes Sergio's decision potentially tragic: in trying to repay him, Sergio may have ignored what Ettore wanted for him.
 - Tina's family's free meals offer a mundane way to show affection and Sergio's discomfort accepting help he cannot immediately repay.
 - His relationships may be what distinguish him from Viktor. Do not reduce the contrast to innate goodness versus evil or overwrite established antagonist motivations.
@@ -157,11 +157,51 @@ He’s the only person in the organization who remembers what his brother was li
 
 **Voice.** He asks blunt questions in private. In public he’s started borrowing his father’s expressions. His brother notices the first time he gets one wrong.
 
+#### Alessandro DiStefano · Character foundation (2026-12-20)
+
+**Established canon.** Naturally popular and a natural organizer in high school, above average academically and athletically without being exceptional. Often talked Sergio out of trouble. Ettore's identity, occupation and source of wealth were an open secret at their fictional Catholic high school.
+
+**Education and succession.** Studied business administration in college (institution open), interned and spent summers in the family office learning both legitimate and criminal operations. Succession was assumed as Ettore's only biological son. He is capable and good at the work, but worries about filling his father's shoes. Obligation, rather than a freely chosen career, drives him.
+
+**Sergio.** Alex hates Sergio's perceived debt and fears he will get himself killed repaying something he never owed. Initially offended, he eventually understood that Sergio's upbringing and determination made his choice almost inevitable. He no longer expects to argue him out of it.
+
+**Personal life.** Clubs, nightlife and parties; whether he genuinely prefers that lifestyle or feels expected to enjoy it remains ambiguous. He does well romantically and genuinely wants a wife, children and a white-picket-fence life someday, but has not decided when. Predetermined obligations are burdensome but also simplify choices. Nobody has really asked him what he wants.
+
+**Blind spot.** A people pleaser driven not by a need for approval but by awareness of the consequences of failure. Both sides of the business support many households. His anxiety is rational; devotion may compromise his ability to lead. Creative reference: Fredo Corleone but competent, not an instruction to reproduce that character or his plot.
+
+**Violence.** Prefers not to fight but can hold his own. Will readily call in favors and family support to stack the odds in his favor.
+
+**Tina.** Very close, sibling-like friends independent of Sergio. Both come from Southern European American families several generations removed from immigration, with established family businesses. Alex is delighted by Sergio and Tina's romance and expresses affection through liberal teasing.
+
+**Writing guidance, not locked scenes.** Alex's network and organizing ability inform his Summoner identity. His devotion may lead to overcommitment or difficult decisions being delayed; exact manifestations and succession arc remain open. He wants everyone to be okay, not merely to like him. His fear of losing Sergio should inform their post-Ettore relationship. Exact banter, dating history and prior lethal violence remain open.
+
 ### The Don · Their father
 
 Give him a pleasure, a petty grievance and a standing commitment to each son before the midpoint. Let him be wrong about something small for three chapters. The player should know precisely what kind of pain in the ass they’re going to miss.
 
 His most consequential mistake might be assuming the boys know what he meant when he called them both his sons. He never had to explain what that meant for the business. They do.
+
+#### Ettore DiStefano · Character foundation (2026-12-20)
+
+**Established canon.** Seventy in 2002 (born circa 1932), raised working class in Manhattan's Little Italy. Learned to hustle during wartime scarcity as a child. Founded DiStefano Construction himself. Neighbors began approaching the savvy businessman for help; some problems could not be solved within the law. After crossing that boundary, he came to prioritize food on the plate over how it got there. His legitimate and criminal businesses are equally important, each informing the other.
+
+**Reputation and code.** Loved by those who work for him, respected for competence and refusal to waste soldiers' lives, feared for his response to treachery. Capable of ruthless conduct, including against his own associates. Criminal activity involving children (up to high-school age) is prohibited; one associate attempted to distribute drugs through a school and was the first and last. Exact consequences are unspecified. Uninvolved civilians and family members outside the life are off limits; participating family members are not exempt. A vulnerable rival organization is fair game, but a good tenant who falls on hard times should be accommodated. Sergio recognizes that Ettore has rules and sticks to them. These rules do not absolve his criminal conduct.
+
+**The Morales family.** Sergio's parents knew Ettore's occupation and regarded him as a family man who takes care of his family. A tacit understanding kept the children outside the business until Alex formally entered it. By then Sergio was an adult making his own choices. Ettore strongly opposed Sergio's entry. No explicit pact or employment relationship is established.
+
+**Home and pleasures.** Gardening, cooking and bocce at Francis Lewis Park. Malba represents everything he lacked growing up: space, peace, quiet and above all plenty. It symbolizes having made it and being able to provide for loved ones, not merely professional status.
+
+**His sons.** Proud of Alex as a dutiful, devoted, competent son; fears that devotion will impair his leadership when succession comes. Proud of Sergio's lack of entitlement and understanding that respect is earned and can be lost quickly. Worries that both missed the lesson of moderation and take their virtues to extremes. He knows he will not live forever and that his death may be sudden.
+
+**Future.** Wants to retire, cook, play bocce and play with his grandchildren. Knows he may never get that chance.
+
+#### Giulia DiStefano · Character foundation (2026-12-20)
+
+**Established canon.** Ettore's wife and the backbone of the household. Their relationship predates his wealth and Malba home. Openly affectionate, traditional Italian marriage without toxic dynamics: he provides and enables the home, she runs it. Her recipes are closely guarded; she has no problem chasing him out of the kitchen with a wooden spoon. Ettore half-jokingly calls her the only person he fears.
+
+Giulia knows what Ettore does and what he has done. Attends church weekly to pray for his soul, understands the source of their prosperity, hates that Alex is heir apparent but sees no alternative. Loves Sergio as a son and is the first to accept his choice to join the business, not because she approves but because she recognizes he will do it regardless of Ettore's or Alex's blessing.
+
+**Writing guidance, not locked scenes.** Establish the family through ordinary domestic interactions, cooking, gardening and bocce. Malba should feel like a lived-in family home, not a display of criminal power. Giulia's recipe book item, domestic banter, retirement conversations and post-death environmental details are pitches. The wider Queens community relationship, precise succession arrangements, Giulia's own history and post-midpoint arc remain open. A proposed thematic thread is that love should give you a life, not cost you one; the sons need moderation rather than abandonment of their virtues.
 
 #### What Ettore leaves behind
 
@@ -211,7 +251,7 @@ Back in the kitchen, Sergio tries the combination from his father’s side. Two 
 
 **His Father’s Hands** appears when the player next inspects Sergio’s empty weapon slot. *He taught you more than you realized.*
 
-At Gantry he can carry his mother’s rosary, wear Ettore’s watch and fight with the hands his father taught him to use. All three of his parents are with him. Leave his holster empty if the player chose to. No equipment check, special ending or line explaining the combination. Alex can still be the son who wears the watch.
+At Gantry he can carry his mother’s rosary, wear Ettore’s watch and fight with the hands his father taught him to use. The keepsakes evoke his biological parents and Ettore; Giulia remains an important parental figure in his life. Leave his holster empty if the player chose to. No equipment check, special ending or line explaining the combination. Alex can still be the son who wears the watch.
 
 [Combat rules for His Father’s Hands](COMBAT_DESIGN.md#sergio--his-fathers-hands)
 
