@@ -324,6 +324,8 @@ stages = Array[int]([1, 2])
 [node name="SummitGuy2" parent="World" unique_id=1524601782 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("15_e6ob7")]
 position = Vector2(1808, 312)
 dialogue_path = "res://data/dialogue/whitestone_summit_2.txt"
+group_quest = &"lawn_chair_summit"
+group_dialogue_path = "res://data/dialogue/whitestone_summit.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
 frames = ExtResource("23_f047d")
@@ -343,6 +345,8 @@ horizontal_alignment = 1
 [node name="SummitGuy3" parent="World" unique_id=123064248 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("15_e6ob7")]
 position = Vector2(1848, 312)
 dialogue_path = "res://data/dialogue/whitestone_summit_3.txt"
+group_quest = &"lawn_chair_summit"
+group_dialogue_path = "res://data/dialogue/whitestone_summit.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
 frames = ExtResource("21_d9874")

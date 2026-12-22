@@ -173,6 +173,10 @@ func _east() -> void:
 	_marker(guy1, &"lawn_chair_summit", [1, 2])
 	var guy2: Node2D = _npc("SummitGuy2", chairs + Vector2(32, -4), D + "whitestone_summit_2.txt", 0, "PLACEHOLDER retired guy")
 	var guy3: Node2D = _npc("SummitGuy3", chairs + Vector2(72, -4), D + "whitestone_summit_3.txt", 0, "PLACEHOLDER retired guy")
+	# Any of the three leads into the one group conversation once it's on.
+	for member: Node2D in [guy2, guy3]:
+		member.set(&"group_quest", &"lawn_chair_summit")
+		member.set(&"group_dialogue_path", D + "whitestone_summit.txt")
 	for i: int in 3:
 		_prop("LawnChair%d" % (i + 1), Rect2(chairs + Vector2(-20 + i * 40, -6), Vector2(24, 10)), FABRIC, "", false).set(&"style", &"lawn_chair")
 	_chatter("SummitChatter", Rect2(chairs + Vector2(-96, -32), Vector2(240, 96)), [guy1, guy2, guy3], [

@@ -9,6 +9,10 @@ signal talked
 ## A file in data/dialogue/, in James's plain-text format.
 @export_file("*.txt") var dialogue_path: String = ""
 @export var dialogue_section: StringName = DialogueScript.START
+## A conversation this character shares with others (the lawn chair summit):
+## while [member group_quest] is active they lead into it instead of their own.
+@export var group_quest: StringName = &""
+@export_file("*.txt") var group_dialogue_path: String = ""
 ## Wired by the level (call down): the box this NPC talks through.
 @export var dialogue_box: DialogueBox
 ## What this NPC sells, if anything. "~ do open_shop" in their dialogue
@@ -73,14 +77,15 @@ func face(direction: int) -> void:
 
 ## Turns toward [param target] and starts this NPC's conversation.
 func talk_to(target: Node2D) -> void:
-	if dialogue_path.is_empty():
+	var path: String = current_dialogue_path()
+	if path.is_empty():
 		# A story scene's director decides what talking to them does.
 		face(Direction8.to_index(target.global_position - global_position))
 		talked.emit()
 		return
 	if dialogue_box == null or dialogue_box.is_open():
 		return
-	var dialogue: DialogueScript = DialogueScript.load_file(dialogue_path)
+	var dialogue: DialogueScript = DialogueScript.load_file(path)
 	if not dialogue.is_valid():
 		push_error("\n".join(dialogue.errors))
 		return
@@ -90,6 +95,13 @@ func talk_to(target: Node2D) -> void:
 	dialogue_box.closed.connect(_on_dialogue_closed, CONNECT_ONE_SHOT)
 	talked.emit()
 	dialogue_box.play(dialogue, dialogue_section)
+
+
+## The file a talk would play now: the shared one while it applies.
+func current_dialogue_path() -> String:
+	if group_quest != &"" and not group_dialogue_path.is_empty() and Quests.is_active(group_quest):
+		return group_dialogue_path
+	return dialogue_path
 
 
 ## Walks to [param point] at [param speed] px/s with the walk cycle, facing
