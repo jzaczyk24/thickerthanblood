@@ -32,6 +32,7 @@ const TWELFTH_DATA: String = "res://tools/data/12th_road_blockout.json"
 const TWELFTH_ART: String = DIR + "12th_road_art.tscn"
 const PET_SCRIPT: String = "res://src/world/neighborhood/pet.gd"
 const WALK_SCRIPT: String = "res://src/world/neighborhood/walk_on_event.gd"
+const WALK_OFF_SCRIPT: String = "res://src/world/neighborhood/pizza_walk_off.gd"
 const MEOW_SCRIPT: String = "res://src/world/neighborhood/pinche_gato_meow.gd"
 const CAST_SCRIPT: String = "res://src/world/neighborhood/street_cast.gd"
 const KITTEN: String = "res://assets/placeholder/props/kitten.png"
@@ -507,6 +508,10 @@ func _life_150th() -> void:
 	var slice_man: Node2D = _npc("PizzaMan", Vector2(910, 1736), D + "pinche_gato_pizza_man.txt", 4, "PLACEHOLDER man with a slice")
 	_marker(slice_man, PG_QUEST, [1])
 	_gate(slice_man, PG_STAGE_FLAG, &"")
+	var walk_off := Node.new()
+	walk_off.set_script(load(WALK_OFF_SCRIPT))
+	walk_off.name = "WalkOff"
+	Parts.own(_root, slice_man, walk_off)
 	_world = _root
 
 	# The 150th Street stop south of 14th Avenue (OSM bus stop at 912, 2520).

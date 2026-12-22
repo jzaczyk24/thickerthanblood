@@ -28,6 +28,8 @@ const GLASS: Color = Color(0.6, 0.8, 0.9, 0.35)
 const WOOD: Color = Color(0.5, 0.36, 0.24)
 const APPLIANCE: Color = Color(0.85, 0.85, 0.82)
 const ROOM: Vector2 = Vector2(640, 360)
+## How far the Morales board's art rides above its base, resting.
+const BOARD_LIFT: float = 42.0
 const ENV: String = "res://assets/environment/prologue/"
 ## James's sheets are vertical pairs of 1182 x 665 rooms.
 const SHEET_ROOM: Vector2 = Vector2(1182, 665)
@@ -77,9 +79,12 @@ func _morales_house() -> bool:
 	_solid(Rect2(0, 0, 640, 234))                 # back wall, counters, garage door
 	_solid(Rect2(468, 196, 172, 164))             # table and red chairs
 	_foreground("ForeChair", "kitchens", 0, 320.0, MORALES_LEFT_CHAIR)
-	_art(_prop("Board", Rect2(112, 246, 150, 8), Color(0.82, 0.68, 0.44), "BOARD", true, true, Vector2(170, 44)), PACK + "props/board.png")
-	_art(_prop("Chair1", Rect2(150, 300, 22, 16), WOOD, "CHAIR", true), DERIVED + "props/chair.png")
-	_art(_prop("Chair2", Rect2(262, 300, 22, 16), WOOD, "CHAIR", true), DERIVED + "props/chair.png")
+	# The board rides above its base, at hand height and then on the chairs'
+	# seats; morales_house.gd moves the art, not the base, between the two.
+	var board: Node2D = _prop("Board", Rect2(97, 246, 180, 8), Color(0.82, 0.68, 0.44), "BOARD", true, true, Vector2(200, 44))
+	_art(board, PACK + "props/board.png", Rect2(board.position + Vector2(-90, -BOARD_LIFT), Vector2(180, 14)))
+	_art(_prop("Chair1", Rect2(144, 300, 26, 16), WOOD, "CHAIR", true), DERIVED + "props/chair.png")
+	_art(_prop("Chair2", Rect2(264, 300, 26, 16), WOOD, "CHAIR", true), DERIVED + "props/chair.png")
 	_spot("Shoes", Vector2(567, 250), Vector2(260, 100))
 	# Labelled stand-ins until there's art (docs/PROLOGUE.md, missing art).
 	_prop("Coffee", Rect2(512, 132, 18, 12), CLEAR, "COFFEE", false)
@@ -90,7 +95,14 @@ func _morales_house() -> bool:
 	_zone("YardZone", Rect2(30, 234, 250, 50))
 	_zone("GarageZone", Rect2(40, 234, 100, 16))
 	_zone("MomZone", Rect2(150, 234, 130, 126))
-	_zone("FrontDoorZone", Rect2(180, 350, 260, 10))
+	# The way out, drawn: the painting has none, and the garage door reads as one.
+	var exit := Node2D.new()
+	exit.set_script(load("res://src/world/props/exit_cue.gd"))
+	exit.name = "FrontDoor"
+	exit.position = Vector2(320, ROOM.y)
+	Parts.own(_root, _root, exit)
+	exit.unique_name_in_owner = true
+	_zone("FrontDoorZone", Rect2(272, 336, 96, 24))   # the mat and sill
 	_spawn(&"kitchen", Vector2(290, 315), Vector2.LEFT)
 	return _save("morales_house")
 
@@ -235,11 +247,13 @@ func _malba_house() -> bool:
 	_art(_prop("Keys", Rect2(140, 76, 10, 9), Color(0.9, 0.78, 0.3), "", false), DERIVED + "props/keys.png")
 	_spot("KeyHook", Vector2(145, 220), Vector2(40, 80))
 	_spot("WallPhone", Vector2(145, 220), Vector2(40, 80))
-	_spot("BySink", Vector2(319, 230), Vector2(80, 60))
+	_spot("BySink", Vector2(384, 232), Vector2(56, 60))
 	_spot("Cabinet", Vector2(422, 230), Vector2(80, 60))
 	_art(_prop("Groceries", Rect2(196, 238, 26, 14), Color(0.75, 0.6, 0.4), "GROCERIES", false), DERIVED + "props/groceries.png")
-	_art(_prop("Plates", Rect2(300, 238, 22, 8), Color(0.95, 0.95, 0.95), "", false), DERIVED + "props/plates.png")
-	_art(_prop("Towel", Rect2(286, 252, 16, 8), Color(0.85, 0.3, 0.3), "TOWEL", false, true, Vector2(40, 48)), DERIVED + "props/towel.png")
+	# On the painted countertop, right of the sink: above the cabinet fronts.
+	var plates: Node2D = _prop("Plates", Rect2(371, 155, 22, 6), Color(0.95, 0.95, 0.95), "", false)
+	_art(plates, DERIVED + "props/plates.png", Rect2(plates.position + Vector2(-15, -19), Vector2(30, 19)))
+	_art(_prop("Towel", Rect2(358, 252, 16, 8), Color(0.85, 0.3, 0.3), "TOWEL", false, true, Vector2(40, 48)), DERIVED + "props/towel.png")
 	_zone("StairsZone", Rect2(588, 228, 52, 30))
 	_zone("MirrorZone", Rect2(490, 248, 70, 40))
 	_zone("NextRoomZone", Rect2(622, 268, 18, 92))
@@ -269,12 +283,12 @@ func _alex_room() -> bool:
 	_spot("Crate", Vector2(40, 236), Vector2(80, 80))
 	_spot("CassetteCase", Vector2(200, 215), Vector2(60, 60))
 	_spot("Dresser", Vector2(447, 215), Vector2(90, 60))
-	_spot("Bed", Vector2(500, 262), Vector2(60, 60))
-	_art(_prop("Laundry", Rect2(540, 226, 40, 14), Color(0.95, 0.95, 0.9), "LAUNDRY", false), DERIVED + "props/laundry.png")
+	# The foot of the bed, where the three of them sit.
+	_spot("Bed", Vector2(556, 304), Vector2(80, 40))
+	_art(_prop("Laundry", Rect2(586, 224, 40, 14), Color(0.95, 0.95, 0.9), "LAUNDRY", false), DERIVED + "props/laundry.png")
 	_prop("TopDrawer", Rect2(420, 132, 58, 16), CLEAR, "TOP DRAWER (EMPTY)", false)
 	_npc("Alex", Vector2(300, 262), "alex_1990", Direction8.SOUTH)
 	_npc("Ettore", Vector2(300, 372), "ettore_1990", Direction8.NORTH)
-	_zone("DresserZone", Rect2(380, 214, 140, 80))
 	_spawn(&"door", Vector2(299, 311), Vector2.UP)
 	return _save("alex_room")
 

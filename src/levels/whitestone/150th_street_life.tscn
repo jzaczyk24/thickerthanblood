@@ -7,6 +7,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/mustard_frames.tres" id="5_a6f93"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="5_2mjj6"]
 [ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="6_4s1gk"]
+[ext_resource type="Script" path="res://src/world/neighborhood/pizza_walk_off.gd" id="8_2b0f6"]
 [ext_resource type="Script" path="res://src/world/neighborhood/q14_stop.gd" id="7_ljddi"]
 [ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/old_woman_frames.tres" id="9_a450a"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="8_8h220"]
@@ -161,6 +162,9 @@ stages = Array[int]([1])
 [node name="FlagGate" type="Node" parent="PincheGatoCast/PizzaMan" unique_id=337270291]
 script = ExtResource("6_4s1gk")
 show_if = &"quest_substory_01_pinche_gato"
+
+[node name="WalkOff" type="Node" parent="PincheGatoCast/PizzaMan" unique_id=1705790081]
+script = ExtResource("8_2b0f6")
 
 [node name="Q14Stop" type="Node2D" parent="." unique_id=847478975]
 y_sort_enabled = true

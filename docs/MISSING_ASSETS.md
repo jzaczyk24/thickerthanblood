@@ -6,6 +6,9 @@ One list for review. The detailed tables stay where they were:
 [GANTRY.md](GANTRY.md#missing-art). Placeholder dialogue lines are marked
 `PLACEHOLDER` in `data/dialogue/`.
 
+Townspeople sprites and portraits, and the poses playtest 04 stands in for, are listed one by
+one in [ART_REQUEST.md](ART_REQUEST.md).
+
 ## Seen on the main route (New Game to the first fight)
 
 | What | Now |

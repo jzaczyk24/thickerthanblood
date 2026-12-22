@@ -62,3 +62,6 @@ Take the hand truck into the bakery.
 
 == cart_inside
 The hand truck stays at the bakery first.
+
+== tapes
+Pick a tape from the milk crate.

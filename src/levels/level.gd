@@ -30,6 +30,10 @@ var area_map: AreaMap
 
 
 func _ready() -> void:
+	# The party keep their faces in every 2002 conversation. A story scene
+	# set in another year sets its own after this.
+	if dialogue_box != null and dialogue_box.portraits.is_empty():
+		dialogue_box.portraits = DialoguePortraits.PARTY_2002
 	interact_prompt = InteractPrompt.new()
 	interact_prompt.name = "InteractPrompt"
 	interact_prompt.player = player

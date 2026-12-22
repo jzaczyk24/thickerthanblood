@@ -13,10 +13,10 @@ Sergio: I don't know, man, orange.
 Man: Like a bright orange or a burnt orange?
 Sergio: It's a cat, not a fucking paint sample.
 Man: Relax, man. Anyway, yeah, I saw an orange kitten. Ran off that way.
-He gestures down the street.
+~ do pg_man_points
 Sergio: Thanks.
+~ do pg_sergio_walks_off
 Man: You know, my sister has a cat.
-Sergio starts walking away.
 Man: Little asshole doesn't even use the litter box anymore.
 ~ set quest_substory_01_pinche_gato = 2
 -> END

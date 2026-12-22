@@ -37,7 +37,7 @@ Sergio: PLACEHOLDER: He's not coming out for me.
 -> END
 
 == tuna
-After returning to the car where Pippo is, Sergio opens the can and places it on the ground.
+Sergio opens the can and places it on the ground.
 ~ do use_can_of_tuna
 ~ do sfx_meow
 Pippo lets out a happy meow and emerges.

@@ -527,7 +527,7 @@ func left_channel(options: Dictionary) -> void:
 	if not flag(&"pro_turned_up"):
 		fail("the volume never went up")
 	on_beat.call("5_left_channel")
-	await use_prop(node("Bed"), Vector2.LEFT)
+	await use_prop(node("Bed"), Vector2.DOWN)
 	if await until_talking(30.0):
 		on_beat.call("5_ettore_in_doorway")
 		await talk()
@@ -602,10 +602,13 @@ func drawer() -> void:
 	if not await arrive(P.MALBA_HOUSE, 60.0):
 		return
 	await place(Vector2(610, 262), Vector2.RIGHT)
-	if not await arrive(P.ALEX_ROOM):
+	# Alex says it as Sergio comes in, before he has control.
+	if not await reach(P.ALEX_ROOM):
 		return
-	await place(Vector2(440, 280), Vector2.UP)
-	await settle()
+	if not await until_talking(10.0):
+		return
+	await talk()
+	await until_free()
 	if not flag(&"pro_top_drawer"):
 		fail("Alex didn't offer the top drawer")
 	await use_prop(node("Dresser"), Vector2.DOWN)
@@ -624,6 +627,9 @@ func twelve_years_later(options: Dictionary) -> void:
 	await use_prop(node("KeyHook"), Vector2.DOWN)
 	if not flag(&"pro_keys_hung"):
 		fail("keys not on the hook")
+	await settle()
+	if not flag(&"pro_plates_asked"):
+		fail("Ettore never asked for the plates")
 	await place(Vector2(530, 275))
 	await settle()
 	if not flag(&"pro_mirror_passed"):

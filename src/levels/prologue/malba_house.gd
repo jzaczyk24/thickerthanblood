@@ -26,6 +26,11 @@ const ADULT_ALEX: String = "res://assets/characters/alex/alex_frames.tres"
 const MIRROR_GLASS := Rect2(503, 55, 41, 155)
 const MIRROR_NEAR_FEET: float = 266.0
 const MIRROR_NEAR_IMAGE: float = 207.0
+## Where Ettore stands to wash up, where Sergio dries beside him (under the
+## stack on the counter), and the glass cupboard Ettore looks to.
+const AT_THE_SINK: Vector2 = Vector2(318, 256)
+const DRYING: Vector2 = Vector2(382, 262)
+const CUPBOARD: Vector2 = Vector2(436, 100)
 
 @onready var _ettore: Npc = %Ettore
 @onready var _alex: Npc = %Alex
@@ -211,6 +216,8 @@ func _bag() -> void:
 	_ettore.set_present(false)
 	carry("BAG")
 	_stairs_zone.enabled = true
+	# The house comes back up with him; it runs on upstairs, unbroken.
+	MusicManager.play(HOUSE_CUE, HOUSE_CUE_FADE)
 	await fade_in(1.0)
 	unlock()
 
@@ -234,9 +241,11 @@ func _twelve_years_later() -> void:
 	(_alex.get_node(^"%Sprite") as AnimatedSprite2D).offset = Vector2(0, -32)
 	_alex.set_present(true)
 	_alex.face(Direction8.NORTH)
-	_ettore.global_position = Vector2(370, 256)
+	_ettore.global_position = AT_THE_SINK
 	_ettore.reset_physics_interpolation()
-	_ettore.face(Direction8.NORTH)
+	_wash()
+	_cabinet.interactable.prompt_verb = "Get plates"
+	_by_sink.interactable.prompt_verb = "Set down"
 	_hook.used.connect(func(_by: Node2D) -> void: _hang_keys())
 	_mirror_zone.entered.connect(func(_p: Player) -> void: _pass_the_mirror())
 	_alex.talked.connect(_check_watch)
@@ -247,8 +256,36 @@ func _twelve_years_later() -> void:
 	_back_door_zone.entered.connect(func(_p: Player) -> void: _out_the_back_door())
 	if GameState.is_flag_set(&"pro_complete"):
 		_after_the_chapter()
+	elif GameState.is_flag_set(&"pro_keys_hung"):
+		_resume_the_chapter()
 	await fade_in(0.01)
 	unlock()
+
+
+## A save from partway through (Continue): as far along as it was, with
+## nothing said twice.
+func _resume_the_chapter() -> void:
+	_keys.set_present(true)
+	_hook.set_interactive(false)
+	_mirror_zone.enabled = not GameState.is_flag_set(&"pro_mirror_passed")
+	if not GameState.is_flag_set(&"pro_plates_held"):
+		_cabinet.set_interactive(true)
+		return
+	_mirror_zone.enabled = false
+	_alex.global_position = Vector2(632, 320)
+	_alex.reset_physics_interpolation()
+	_alex.face(Direction8.EAST)
+	if GameState.is_flag_set(&"pro_plates_down"):
+		_show_the_stack()
+	else:
+		carry("GOOD PLATES")
+		_by_sink.set_interactive(true)
+
+
+## Arms up at the basin, his back to the room.
+func _wash() -> void:
+	_ettore.face(Direction8.NORTH)
+	pose(_ettore, &"reach_back")
 
 
 func _hang_keys() -> void:
@@ -258,8 +295,24 @@ func _hang_keys() -> void:
 	_keys.set_present(true)
 	PlaceholderSfx.play(self, &"keys", -14.0)
 	_hook.set_interactive(false)
-	_mirror_zone.enabled = true
 	_cabinet.set_interactive(true)
+	await _ask_for_the_plates()
+	_mirror_zone.enabled = true
+
+
+## Ettore, still at the sink, with a look up at the cupboard. Said once.
+func _ask_for_the_plates() -> void:
+	if GameState.is_flag_set(&"pro_plates_asked"):
+		return
+	lock()
+	await wait(0.4)
+	unpose(_ettore)
+	_ettore.face(Direction8.to_index(CUPBOARD - _ettore.global_position))
+	await say(&"plates_ask", LATER)
+	lock()
+	GameState.set_flag(&"pro_plates_asked")
+	_wash()
+	unlock()
 
 
 ## Sergio stops beside Alex, lifts one foot and rubs a scuff off a white
@@ -319,10 +372,16 @@ func _put_plates_down() -> void:
 		return
 	GameState.set_flag(&"pro_plates_down")
 	carry("")
+	_show_the_stack()
+	unpose(_ettore)
+	_ettore.face(Direction8.to_index(player.global_position - _ettore.global_position))
+
+
+## The stack on the counter, a towel held out, and the way after Alex.
+func _show_the_stack() -> void:
 	_plates.set_present(true)
 	_plates.set_label("GOOD PLATES")
 	_by_sink.set_interactive(false)
-	_ettore.face(Direction8.to_index(player.global_position - _ettore.global_position))
 	_towel.set_present(true)
 	_next_room_zone.enabled = true
 
@@ -334,9 +393,10 @@ func _stay_at_sink() -> void:
 	_next_room_zone.enabled = false
 	lock()
 	_towel.set_present(false)
-	await _ettore.walk_to(Vector2(340, 256), 60.0)
-	await walk_player_to(Vector2(290, 268), 80.0, Vector2.UP)
-	_ettore.face(Direction8.NORTH)
+	unpose(_ettore)
+	await _ettore.walk_to(AT_THE_SINK, 60.0)
+	await walk_player_to(DRYING, 80.0, Vector2.UP)
+	_wash()
 	# Ettore washes. Sergio dries. On the second plate, Alex comes back
 	# through the kitchen.
 	await wait(2.0)
@@ -424,7 +484,6 @@ func _after_the_chapter() -> void:
 	_back_door_zone.enabled = true
 	if str(GameState.get_flag(&"pro_kitchen_choice", "")) == "stay":
 		_plates.set_label("GOOD PLATES (TWO DRY)")
-		_ettore.global_position = Vector2(340, 256)
 		_alex.global_position = Vector2(112, 262)
 	else:
 		_plates.set_label("GOOD PLATES")

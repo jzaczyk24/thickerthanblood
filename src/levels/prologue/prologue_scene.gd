@@ -15,19 +15,16 @@ const STAGE_FLAG: StringName = &"pro_stage"
 const PROLOGUE_DIR: String = "res://src/levels/prologue/"
 ## James's Before Eleven cast (tools/bake_before_eleven.gd).
 const CAST_DIR: String = "res://assets/characters/prologue/"
-## James's Before Eleven portraits (PR 33) and the adult brothers (PR 13).
+## James's Before Eleven portraits (PR 33).
 const PORTRAITS: String = "res://assets/portraits/prologue/128/"
-const BROTHERS: String = "res://assets/portraits/brothers/128/"
 const PORTRAITS_1990: Dictionary[String, String] = {
 	"sergio": PORTRAITS + "sergio_1990_", "alex": PORTRAITS + "alex_1990_",
 	"dad": PORTRAITS + "dad_1990_", "mom": PORTRAITS + "mom_1990_",
 	"ettore": PORTRAITS + "ettore_1990_", "lou": PORTRAITS + "lou_1990_",
 	"baker": PORTRAITS + "baker_1990_", "darius": "res://assets/portraits/party/128/darius_1990_",
 }
-## 2002: Sergio is the adviser and Alex the heir in the brothers' set.
-const PORTRAITS_2002: Dictionary[String, String] = {
-	"sergio": BROTHERS + "adviser_", "alex": BROTHERS + "heir_", "ettore": PORTRAITS + "ettore_2002_",
-}
+## 2002: the neighborhood's own set.
+const PORTRAITS_2002: Dictionary[String, String] = DialoguePortraits.PARTY_2002
 
 const MORALES_HOUSE: String = PROLOGUE_DIR + "morales_house.tscn"
 const STREET: String = PROLOGUE_DIR + "street_1990.tscn"

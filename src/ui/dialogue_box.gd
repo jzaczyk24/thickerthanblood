@@ -30,6 +30,9 @@ const SFX_EVENT: String = "sfx_"
 @export var portraits: Dictionary[String, String] = {}
 
 var _runner: DialogueRunner
+## The faces this one conversation brings ([DialoguePortraits]), over
+## [member portraits].
+var _cast: Dictionary[String, String] = {}
 var _options: PackedStringArray = []
 var _selected: int = 0
 var _revealed: float = 0.0
@@ -62,6 +65,7 @@ func play(dialogue: DialogueScript, section: StringName = DialogueScript.START) 
 	if not dialogue.is_valid():
 		push_error("\n".join(dialogue.errors))
 		return
+	_cast = DialoguePortraits.for_conversation(dialogue.source)
 	_runner = DialogueRunner.new(dialogue, GameState)
 	_runner.line_shown.connect(_on_line)
 	_runner.choices_shown.connect(_on_choices)
@@ -130,7 +134,8 @@ static func split_speaker(speaker: String) -> PackedStringArray:
 
 ## The portrait for [param speaker] with [param mood], or null.
 func find_portrait(speaker: String, mood: String) -> Texture2D:
-	var prefix: String = portraits.get(speaker.to_lower(), "")
+	var key: String = speaker.to_lower()
+	var prefix: String = _cast.get(key, portraits.get(key, ""))
 	if prefix.is_empty():
 		return null
 	for candidate: String in [mood, "neutral"]:

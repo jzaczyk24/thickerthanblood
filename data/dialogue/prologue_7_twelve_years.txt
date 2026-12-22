@@ -5,6 +5,11 @@
 Alex (smirk): You know you can buy a watch that isn’t a toy, right?
 Sergio (smirk): Yeah, but I can use this when I can’t bring brass knuckles.
 
+# Once the keys are on the hook. SUGGESTED line (playtest 04 brief), for
+# James to approve or rewrite.
+== plates_ask
+Ettore (warm): Sergio, get me the good plates out of the cupboard, would you?
+
 # Sergio picks up the good plates. Alex answers the phone in the next room.
 == phone
 Alex (neutral): Yeah, of course. My father’ll take care of it. Hang on.

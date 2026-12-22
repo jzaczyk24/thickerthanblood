@@ -100,6 +100,8 @@ static func handle(event: StringName) -> PackedStringArray:
 			GameState.set_flag(&"pg_pippo_home")
 		"pg_old_man_walks_over":
 			pass # His WalkOnEvent node does it.
+		"pg_man_points", "pg_sergio_walks_off":
+			pass # His PizzaWalkOff node does it.
 		"use_can_of_tuna":
 			GameState.inventory.remove(load(CAN_OF_TUNA) as ItemData)
 		"pinche_gato_lunch":
