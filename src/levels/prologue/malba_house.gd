@@ -20,6 +20,9 @@ const LATER: String = "res://data/dialogue/prologue_7_twelve_years.txt"
 const ADULT_ALEX: String = "res://assets/characters/alex/alex_frames.tres"
 ## The cord runs along the floor here, between the wall phone and the back door.
 const CORD_X: float = 152.0
+## The painted mirror's glass, and the line Sergio is reflected across.
+const MIRROR_GLASS := Rect2(503, 55, 41, 155)
+const MIRROR_PLANE: float = 228.0
 
 @onready var _ettore: Npc = %Ettore
 @onready var _alex: Npc = %Alex
@@ -46,6 +49,13 @@ var _ettore_waiting: bool = false
 func _ready() -> void:
 	teen_cast = get_stage() != &"2002"
 	super()
+	_hang_mirror()
+
+
+func _hang_mirror() -> void:
+	var mirror := MirrorReflection.new(player, MIRROR_GLASS, MIRROR_PLANE)
+	mirror.name = "Reflection"
+	$Ground.add_child(mirror)
 
 
 func _begin() -> void:
