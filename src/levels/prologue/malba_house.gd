@@ -61,6 +61,8 @@ func _begin() -> void:
 	_alex.set_present(false)
 	_hook.set_present(get_stage() == &"2002")
 	_phone.set_present(get_stage() != &"2002")
+	for way_out: StoryZone in [_stairs_zone, _back_door_zone]:
+		way_out.add_to_group(Player.EXIT_GROUP)
 	_stairs_zone.entered.connect(func(_p: Player) -> void: _go_upstairs())
 	match get_stage():
 		&"morning":

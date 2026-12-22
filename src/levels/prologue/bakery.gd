@@ -28,6 +28,7 @@ func _begin() -> void:
 			cart.visible = false
 			cart.grabbable = false
 	_spot.used.connect(func(_by: Node2D) -> void: _leave_the_cart())
+	_door.add_to_group(Player.EXIT_GROUP)
 	_door.entered.connect(func(_p: Player) -> void: go_to(STREET, &"bakery_front", &"street", 0.4))
 	await fade_in(0.4)
 	unlock()

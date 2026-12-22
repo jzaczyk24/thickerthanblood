@@ -13,6 +13,11 @@ signal interacted(target: Interactable)
 
 ## How far in front of the feet the interact probe reaches.
 const INTERACT_REACH: float = 28.0
+## Areas that send the player somewhere else when walked into (doors and the
+## prologue's way-out zones). See [method hold_over_input].
+const EXIT_GROUP: StringName = &"exit_areas"
+## Being this far from every exit re-arms held input.
+const CLEAR_OF_EXITS: float = 96.0
 
 @export_range(10.0, 400.0, 1.0, "suffix:px/s") var move_speed: float = 160.0
 
@@ -36,9 +41,12 @@ var controls_enabled: bool:
 var scripted_moving: bool = false
 
 var _locks: Dictionary[StringName, bool] = {}
+## The movement held when the player was put where they are, until let go.
+var _carried_input: Vector2 = Vector2.ZERO
 
 @onready var _sprite: DirectionalSprite = %Sprite
 @onready var _probe: RayCast2D = %InteractProbe
+@onready var _collision: CollisionShape2D = $Collision
 
 
 func _ready() -> void:
@@ -51,7 +59,11 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * move_speed
 	if direction != Vector2.ZERO:
 		facing = direction
+	_release_carried_input()
+	var feet_before: Vector2 = _collision.global_position
 	move_and_slide()
+	if _carried_input != Vector2.ZERO:
+		_keep_out_of_exits(feet_before)
 	# Walking into a wall still animates the walk, as in classic JRPGs.
 	_sprite.show_state(get_facing_index(), direction != Vector2.ZERO or scripted_moving)
 	if controls_enabled and Input.is_action_just_pressed(&"interact"):
@@ -66,6 +78,14 @@ func lock_controls(holder: StringName) -> void:
 
 func unlock_controls(holder: StringName) -> void:
 	_locks.erase(holder)
+
+
+## Call after placing the player on arrival. A direction still held from the
+## way here can't carry them back through an exit: it re-arms when the input
+## is let go or turned a quarter or more, or once they're well clear of every
+## exit.
+func hold_over_input() -> void:
+	_carried_input = read_move_input()
 
 
 ## Interacts with the [Interactable] directly in front of the player, if any.
@@ -95,6 +115,51 @@ func find_interact_target() -> Interactable:
 		if ahead != null:
 			target = ahead
 	return target
+
+
+func _release_carried_input() -> void:
+	if _carried_input == Vector2.ZERO:
+		return
+	var held: Vector2 = read_move_input()
+	var feet: Vector2 = _collision.global_position
+	if (held == Vector2.ZERO or held.normalized().dot(_carried_input.normalized()) <= 0.1
+			or _exit_rects().all(func(rect: Rect2) -> bool: return feet.distance_to(feet.clamp(rect.position, rect.end)) > CLEAR_OF_EXITS)):
+		_carried_input = Vector2.ZERO
+
+
+## Takes back whatever part of this tick's move went into an exit, so a held
+## diagonal still slides along past a door. Checked after the move, because
+## sliding round a wall corner can steer the body sideways.
+func _keep_out_of_exits(before: Vector2) -> void:
+	var after: Vector2 = _collision.global_position
+	if not _enters_exit(before, after):
+		return
+	var kept: Vector2 = before
+	for option: Vector2 in [Vector2(before.x, after.y), Vector2(after.x, before.y)]:
+		if option != before and not _enters_exit(before, option):
+			kept = option
+			break
+	global_position += kept - after
+
+
+func _enters_exit(from: Vector2, to: Vector2) -> bool:
+	var reach: float = (_collision.shape as CircleShape2D).radius + 1.0
+	for rect: Rect2 in _exit_rects():
+		var gap: float = to.distance_to(to.clamp(rect.position, rect.end))
+		if gap <= reach and gap < from.distance_to(from.clamp(rect.position, rect.end)):
+			return true
+	return false
+
+
+## Every exit's trigger rectangle in this level.
+func _exit_rects() -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	for node: Node in get_tree().get_nodes_in_group(EXIT_GROUP):
+		for child: Node in node.get_children():
+			var area: CollisionShape2D = child as CollisionShape2D
+			if area != null and area.shape is RectangleShape2D:
+				rects.append(area.global_transform * area.shape.get_rect())
+	return rects
 
 
 ## Raw analog/digital movement input in the range [-1, 1] on each axis.

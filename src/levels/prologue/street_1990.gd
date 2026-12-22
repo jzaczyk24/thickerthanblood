@@ -104,6 +104,8 @@ func _begin() -> void:
 	_lou.talked.connect(_talk_to_lou)
 	_seller.talked.connect(func() -> void: _talk_to_seller())
 	_lou_door.entered.connect(func(_p: Player) -> void: _through_lous_door())
+	for way_in: StoryZone in [_lou_door, _bakery_door]:
+		way_in.add_to_group(Player.EXIT_GROUP)
 	_bakery_door.entered.connect(func(_p: Player) -> void: _into_the_bakery())
 	_seller_spot.used.connect(func(_by: Node2D) -> void: _set_down_at_seller())
 	_stereo.used.connect(func(_by: Node2D) -> void: _load_stereo())

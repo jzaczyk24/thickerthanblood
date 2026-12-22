@@ -25,6 +25,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	add_to_group(Player.EXIT_GROUP)
 	body_entered.connect(_on_body_entered)
 
 

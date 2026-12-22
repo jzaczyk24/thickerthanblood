@@ -58,6 +58,7 @@ func _begin() -> void:
 	_yard_zone.entered.connect(func(_p: Player) -> void: _ask_for_help())
 	_garage_zone.entered.connect(func(_p: Player) -> void: _check_garage())
 	_mom_zone.entered.connect(func(_p: Player) -> void: _mom_explains())
+	_front_door_zone.add_to_group(Player.EXIT_GROUP)
 	_front_door_zone.entered.connect(func(_p: Player) -> void: go_to(STREET, &"morales_front", &"street"))
 	await fade_in(1.0)
 	unlock()

@@ -37,6 +37,7 @@ func _ready() -> void:
 		player.facing = GameState.return_facing
 		player.reset_physics_interpolation()
 		camera.snap_to_target()
+		player.hold_over_input()
 	elif GameState.level_path == scene_file_path and not GameState.spawn.is_empty():
 		var spawn: SpawnPoint = find_spawn(GameState.spawn)
 		if spawn != null:
@@ -74,3 +75,4 @@ func place_player(spawn: SpawnPoint) -> void:
 	player.facing = spawn.facing
 	player.reset_physics_interpolation()
 	camera.snap_to_target()
+	player.hold_over_input()
