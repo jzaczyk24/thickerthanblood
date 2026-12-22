@@ -164,7 +164,7 @@ art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
 size = Vector2(18, 12)
-color = Color(0.45, 0.3, 0.2, 1)
+color = Color(0, 0, 0, 0)
 
 [node name="GloriaPlate" parent="World" unique_id=1775778766 instance=ExtResource("4_wje5x")]
 unique_name_in_owner = true
@@ -178,7 +178,7 @@ art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
 size = Vector2(20, 5)
-color = Color(0.97, 0.94, 0.86, 1)
+color = Color(0, 0, 0, 0)
 
 [node name="GymShirt" parent="World" unique_id=761004032 instance=ExtResource("4_wje5x")]
 unique_name_in_owner = true
@@ -192,7 +192,7 @@ art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
 size = Vector2(22, 18)
-color = Color(0.55, 0.6, 0.66, 1)
+color = Color(0, 0, 0, 0)
 
 [node name="Dad" parent="World" unique_id=1642866571 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_bvgip")]
 unique_name_in_owner = true

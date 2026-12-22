@@ -215,7 +215,7 @@ art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
 size = Vector2(58, 16)
-color = Color(0.3, 0.2, 0.12, 1)
+color = Color(0, 0, 0, 0)
 
 [node name="Alex" parent="World" unique_id=1776956011 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("7_4mmcn")]
 unique_name_in_owner = true

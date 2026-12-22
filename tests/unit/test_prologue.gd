@@ -214,6 +214,21 @@ func test_the_kitchen_cord_is_connected_at_both_ends() -> void:
 	kitchen.free()
 
 
+## James, playtest 02: stray rectangles. A prop with no art draws nothing,
+## except the named stand-ins still waiting for art.
+func test_no_placeholder_rectangles_in_the_prologue() -> void:
+	# The hockey goal hides its block at run time and draws a net.
+	const STAND_INS: PackedStringArray = ["EttoreInCar", "Armchair", "Goal"]
+	for path: String in SCENES:
+		var level: Node = (load(path) as PackedScene).instantiate()
+		for node: Node in level.find_children("*", "Node2D", true, false):
+			var prop: StoryProp = node as StoryProp
+			if prop == null or prop.art != null or String(prop.name) in STAND_INS:
+				continue
+			assert_eq(prop.color.a, 0.0, "%s: %s is a bare rectangle" % [path.get_file(), prop.name])
+		level.free()
+
+
 func test_new_game_clears_every_prologue_choice() -> void:
 	for flag: StringName in [&"pro_ride_wait", &"pro_good_tape_taken", &"pro_kitchen_choice", &"pro_stage", &"pro_complete"]:
 		GameState.set_flag(flag)
