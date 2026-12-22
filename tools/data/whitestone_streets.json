@@ -1,0 +1,64 @@
+{
+ "about": "Whitestone's one street table (docs/levels/WHITESTONE.md, ADR 0027). Everything that names, joins or draws a street reads this: the blockout scripts, the seams between maps, the corner signs, the bus stops and the neighborhood map. Coordinates are tiles of 2 m in one shared frame: the 150th Street map's own cells, north up. Street order, crossings and the OSM polylines come from tools/osm/150th_street_osm.json; the authored maps square the streets up to that grid. 'span' is the open width across a seam, road plus both sidewalks.",
+ "id": "whitestone",
+ "name": "Whitestone",
+ "maps": {
+  "150th": {"scene": "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn", "blockout": "150th_street", "origin": [0, 0], "size": [64, 164]},
+  "14th_west": {"scene": "res://src/levels/whitestone/14th_ave_west.tscn", "blockout": "14th_ave_west", "origin": [-96, 48], "size": [96, 30]},
+  "14th_east": {"scene": "res://src/levels/whitestone/14th_ave_east.tscn", "blockout": "14th_ave_east", "origin": [64, 48], "size": [96, 30]},
+  "12th_west": {"scene": "res://src/levels/whitestone/12th_road.tscn", "blockout": "12th_road", "origin": [-96, -7], "size": [96, 30]},
+  "12th_east": {"scene": "res://src/levels/whitestone/12th_road_east.tscn", "blockout": "12th_road_east", "origin": [64, -7], "size": [96, 30]},
+  "149th": {"scene": "res://src/levels/whitestone/149th_street.tscn", "blockout": "149th_street", "origin": [-96, 23], "size": [48, 25]},
+  "clintonville": {"scene": "res://src/levels/whitestone/clintonville_street.tscn", "blockout": "clintonville_street", "origin": [112, 23], "size": [48, 25]},
+  "14th_road": {"scene": "res://src/levels/whitestone/14th_road.tscn", "blockout": "14th_road", "origin": [64, 78], "size": [96, 72]}
+ },
+ "streets": [
+  {"id": "149th_st", "name": "149th St", "sign": "149 ST", "width": 7, "points": [[-77.5, -7], [-77.5, 78]]},
+  {"id": "150th_st", "name": "150th St", "sign": "150 ST", "width": 7, "points": [[31.5, 0], [31.5, 141], [27.5, 150], [21, 164]]},
+  {"id": "150th_pl", "name": "150th Pl", "sign": "150 PL", "width": 7, "points": [[104.5, 63.5], [104.5, 150]]},
+  {"id": "clintonville_st", "name": "Clintonville St", "sign": "CLINTONVILLE ST", "width": 7, "points": [[150.5, -7], [150.5, 150]]},
+  {"id": "12th_rd", "name": "12th Rd", "sign": "12 RD", "width": 7, "points": [[-77.5, 8.5], [160, 8.5]]},
+  {"id": "14th_ave", "name": "14th Ave", "sign": "14 AVE", "width": 7, "points": [[-96, 63.5], [160, 63.5]]},
+  {"id": "14th_rd", "name": "14th Rd", "sign": "14 RD", "width": 7, "points": [[33, 143], [42, 141], [52, 136.5], [160, 136.5]]},
+  {"id": "service_rd", "name": "Cross Island Pkwy", "sign": "CROSS ISL PKWY", "width": 6, "points": [[0, 126], [14, 133], [32, 141]]}
+ ],
+ "bus_stops": [
+  {"map": "150th", "cell": [36, 49], "side": "west", "routes": ["Q14"], "name": "150th St & 14th Ave"},
+  {"map": "150th", "cell": [28, 78], "side": "east", "routes": ["Q14"], "name": "150th St & 14th Ave"},
+  {"map": "150th", "cell": [10, 126], "side": "south", "routes": ["Q44"], "name": "Cross Island Pkwy & 150th St"},
+  {"map": "150th", "cell": [36, 126], "side": "west", "routes": ["Q14"], "name": "150th St & Cross Island Pkwy"}
+ ],
+ "places": [
+  {"id": "freddys", "name": "Freddy's", "kind": "shop", "map": "150th", "cell": [26, 55], "interior": "res://src/levels/pizzeria/pizzeria.tscn"},
+  {"id": "bodega", "name": "Bodega", "kind": "shop", "map": "150th", "cell": [12, 80], "interior": "res://src/levels/bodega/bodega.tscn"},
+  {"id": "clothing", "name": "Clothing & gear", "kind": "shop", "map": "150th", "cell": [26, 16], "interior": "res://src/levels/clothing_shop/clothing_shop.tscn"},
+  {"id": "deli", "name": "Deli", "kind": "shop", "map": "14th_west", "cell": [37, 8], "interior": "res://src/levels/whitestone/deli.tscn"},
+  {"id": "barber", "name": "Barber", "kind": "shop", "map": "14th_west", "cell": [47, 8], "interior": "res://src/levels/whitestone/barber_shop.tscn"},
+  {"id": "electronics", "name": "Electronics", "kind": "shop", "map": "14th_west", "cell": [56, 8], "interior": "res://src/levels/whitestone/electronics_shop.tscn"},
+  {"id": "morales_apartment", "name": "Morales apartment", "kind": "landmark", "map": "14th_east", "cell": [15, 8], "interior": "res://src/levels/whitestone/morales_apartment.tscn"},
+  {"id": "bakery", "name": "Bakery", "kind": "landmark", "map": "14th_east", "cell": [29, 8]},
+  {"id": "auto_repair", "name": "Auto repair", "kind": "landmark", "map": "14th_east", "cell": [77, 8]}
+ ],
+ "stories": [
+  {"quest": "substory_01_pinche_gato", "stages": {
+   "0": {"map": "12th_west", "cell": [64, 9], "node": "MrsRusso"},
+   "2": {"map": "12th_west", "cell": [48, 15], "area": 18},
+   "3": {"map": "12th_west", "cell": [53, 24], "node": "PippoUnderTheCar"},
+   "5": {"map": "12th_west", "cell": [53, 24], "node": "PippoUnderTheCar"},
+   "6": {"map": "12th_west", "cell": [64, 9], "node": "MrsRusso"}}},
+  {"quest": "lawn_chair_summit", "stages": {
+   "0": {"map": "14th_east", "cell": [63, 9], "node": "Neighbor"},
+   "1": {"map": "14th_east", "cell": [55, 9], "node": "SummitGuy1"},
+   "2": {"map": "14th_east", "cell": [55, 9], "node": "SummitGuy1"},
+   "3": {"map": "14th_east", "cell": [63, 9], "node": "Neighbor"}}},
+  {"quest": "communion_money", "stages": {
+   "0": {"map": "14th_east", "cell": [70, 9], "node": "CommunionKid"},
+   "1": {"map": "14th_east", "cell": [72, 9], "node": "CommunionMother"},
+   "2": {"map": "14th_west", "cell": [56, 8]},
+   "3": {"map": "14th_east", "cell": [70, 9], "node": "CommunionKid"}}},
+  {"quest": "barbers_story", "stages": {
+   "0": {"map": "14th_west", "cell": [47, 8]},
+   "1": {"map": "14th_west", "cell": [47, 8]},
+   "2": {"map": "14th_west", "cell": [47, 8]}}}
+ ]
+}
