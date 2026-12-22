@@ -7,9 +7,10 @@ checked at all. Re-run it any time; nothing here needs James.
 
 | What | Command |
 |---|---|
-| Whole route, rendered, real time (~5 min) | `xvfb-run -a -s "-screen 0 1280x720x24" godot --path . -s res://tests/smoke/qa_playthrough.gd -- <dir>` |
+| Whole route, rendered, real time (~10 min) | `xvfb-run -a -s "-screen 0 1280x720x24" godot --path . -s res://tests/smoke/qa_playthrough.gd -- <dir>` |
 | Freddy's and the first fight only | same, `-- <dir> slice` |
 | Prologue on foot, unit test (~5 min) | `godot --headless --path . -s res://tests/run_tests.gd -- test_prologue_walked` |
+| Acceptance route from the drive over, on foot, unit test | `godot --headless --fixed-fps 60 --path . -s res://tests/run_tests.gd -- route_walked` |
 | Interact prompt screenshots | `xvfb-run ... -s res://tests/smoke/prompt_smoke.gd -- <dir>` |
 | Gantry Plaza screenshots | `xvfb-run ... -s res://tests/smoke/gantry_smoke.gd -- <dir>` |
 | Combat numbers (docs/COMBAT_EVALUATION.md) | `godot --headless --path . -s res://tests/smoke/combat_eval.gd -- <dir>` |
@@ -24,6 +25,14 @@ d-pad. It faces with a one-frame tap and presses `interact`, `ui_accept`,
 `ui_up/down` like a player. Nothing is teleported in the walked run: if an
 approach can't be made on foot it is logged as a walk miss. Dialogue choices
 are picked by menu presses.
+
+## Playtest 02 route (2026-12-22)
+
+`qa_playthrough` now carries on after the first fight (`tests/support/route_walkthrough.gd`):
+12th Road and Mrs. Russo, back by 149th Street, the deli, barber and electronics shop, Pinche
+Gato to the lunch (with its fight), the bodega, clothing shop, the Morales apartment, save and
+Continue. All on foot with simulated input; 0 walk misses, 0 failures, nothing placed.
+Not covered: a physical gamepad, a person finding the way unaided.
 
 ## Verified by playing (2026-12-20, real time, 0 failures)
 

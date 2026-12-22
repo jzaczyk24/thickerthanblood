@@ -144,7 +144,24 @@ def tidy_footprint(cells, can_fill, outbuilding=False):
     if not cells and not outbuilding:
         # Too shallow for two storeys everywhere: keep it as a low building.
         return tidy_footprint(traced, can_fill, True)
-    return biggest_piece(cells) if cells else traced
+    return biggest_piece(cells) if cells else square_ends(traced)
+
+
+def square_ends(cells):
+    """For a footprint too narrow to level (any step would eat the whole of
+    it): drop the ragged rows at its front, so the wall facing the street is
+    the building's whole width, never a one-tile step."""
+    cells = set(cells)
+    width = len({x for x, _ in cells})
+    if width > MIN_FRONT:
+        return cells
+    while cells:
+        front = max(y for _, y in cells)
+        row = {c for c in cells if c[1] == front}
+        if len(row) >= width:
+            break
+        cells -= row
+    return cells
 
 
 def biggest_piece(cells):

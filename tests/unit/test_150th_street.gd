@@ -135,3 +135,23 @@ func test_debug_overlay_and_labels_start_hidden() -> void:
 	var fresh: DebugOverlay = scene.instantiate()
 	assert_true(not fresh.visible, "every level's overlay inherits hidden")
 	fresh.free()
+
+
+## Playtest 02: a building ended in a single front tile near (60, 90). Every
+## front wall is at least two tiles (map-edge slivers aside).
+func test_no_building_ends_in_a_one_tile_front() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/data/150th_street_blockout.json"))
+	var owner: Dictionary[Vector2i, int] = {}
+	for entry: Array in data["solids"]:
+		if int(entry[4]) >= 0:
+			owner[Vector2i(int(entry[0]), int(entry[1]))] = int(entry[4])
+	var width: int = int(data["size"][0])
+	var lone := PackedStringArray()
+	for cell: Vector2i in owner:
+		var id: int = owner[cell]
+		var is_front: Callable = func(c: Vector2i) -> bool:
+			return owner.get(c, -1) == id and owner.get(c + Vector2i.DOWN, -1) != id
+		if cell.x > 0 and cell.x < width - 1 and is_front.call(cell) and owner.get(cell + Vector2i.UP, -1) == id \
+				and not is_front.call(cell + Vector2i.LEFT) and not is_front.call(cell + Vector2i.RIGHT):
+			lone.append(str(cell))
+	assert_true(lone.is_empty(), "one-tile fronts at %s" % ", ".join(lone))
