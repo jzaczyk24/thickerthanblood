@@ -4,7 +4,7 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-21._
+_Last updated: 2026-12-22._
 
 ## Active work
 
@@ -19,6 +19,8 @@ _Last updated: 2026-12-21._
 
 ## Waiting on James
 
+- Playtest 02: replay; New Game HP (60/100 today, see `docs/engineering/playtest-02-hp.md`);
+  character and car scale; sidestory scripts; art in `docs/MISSING_ASSETS.md`; bus route numbers.
 - Gantry balance (PR 45): Movement I length for coordinated play, what exactly "Busiest
   Woman in Queens" requires, HUD window count.
 - Combat evaluation (`docs/COMBAT_EVALUATION.md`): Movement I length, counterplay barely
