@@ -60,3 +60,4 @@ playtests 02 to 04), #55 (macOS release script), #53, #45 to #48.
   container.
 - `test_encounter`'s loss test can flake when a long simulation runs at the same time.
 - A local `origin/main` can be stale: `git fetch origin main` before branching.
+- CI (`.github/workflows/tests.yml`): draft PRs get the script check only; ready PRs run the full suite. The test runner exits 0 when a test file fails to load, so CI also greps the log.
