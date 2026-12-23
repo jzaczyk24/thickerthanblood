@@ -1,0 +1,51 @@
+{
+  "sessions": [
+    {
+      "cue": 2,
+      "project": "Logic/Cash-Only-Studio.logicx.zip"
+    },
+    {
+      "cue": 6,
+      "project": "Logic/Ettore-Studio.logicx.zip"
+    },
+    {
+      "cue": 8,
+      "project": "Logic/On-Sight-Studio.logicx.zip"
+    },
+    {
+      "cue": 17,
+      "project": "Logic/Before-Eleven-Studio.logicx.zip"
+    }
+  ],
+  "reserved": [
+    {
+      "file": "Logic/Ettore-Vintage-Upright-Solo.mp3",
+      "reserved_for": "Ettore's death scene",
+      "used_by": []
+    }
+  ],
+  "approved_sha256": {
+    "Logic/Before-Eleven-Studio.logicx.zip": "730746be4dced4ae69b4baddf40293bedc5f7c9dd36c524aa71866d575b4ba30",
+    "Logic/Cash-Only-Studio.logicx.zip": "41a57d9bd0a1f6d484835b43b89a170a39305421127358aca01e9aac71ba8fcd",
+    "Logic/Ettore-Studio.logicx.zip": "2431412bfd87b5fa3118ea7c05d752fb226094872ceb0ab0f54b3d4d3d5d5729",
+    "Logic/Ettore-Vintage-Upright-Solo.mp3": "476383346c518d49c68f23b349a9bc7447173840f810288f05de8685194d78fb",
+    "Logic/On-Sight-Studio.logicx.zip": "19ff0489b4fd4cb63a9383e5073514761f4978a9f95b8a1f1c5348e72e839a63",
+    "OGG/01-150th-Street.ogg": "5aca81f71dd9a05040255ada272a97a2d50f70301f00e21753cb412cc5e66b18",
+    "OGG/02-Cash-Only.ogg": "b1b928af7978a28ecb055d48c0ed38a2abbbdd0712b548dbe7a036bf837a6a45",
+    "OGG/03-Last-Stop-on-the-N.ogg": "193e7a4d1115e8ddf5e0511da7331f6a769b4830993f260e79ea24549a4f45ad",
+    "OGG/04-Sutphin.ogg": "ed054749cd2c0421fef5ceb44320d1c91f67a42c4b158ff7aa775685650aa2b4",
+    "OGG/05-Eminent-Domain.ogg": "7e87834c3826bf8fa676248fe4bad9131ea7de07b0c17fe775a74761b48678fb",
+    "OGG/06-Under-My-Roof.ogg": "57f921f6d7e98af1a26d426d2036ef3f41fc48a1406770f055c4f2c007889bb0",
+    "OGG/07-Roosevelt-After-Five.ogg": "23fafd71beb0b1b6c8e5e757f4fa8f6f02bfb6de25d240f94f1b4075709bc57e",
+    "OGG/08-On-Sight.ogg": "9135588ff1bf9443263b63c176ea73e8c6ddc8676637d6c981af42cd82c104f4",
+    "OGG/09-You-Got-a-Problem.ogg": "fb54f32a5aacf1e7d64deddcc7b5818be7dd3a26cf38b942fd0de7853769c25d",
+    "OGG/10-Across-the-River.ogg": "4608788ccbc664d2c77dbd7c5439f3a66273c7c8bf54a66ada0b2ef3d72774b7",
+    "OGG/11-Thicker-Than-Blood-I-Just-Business.ogg": "c74906d8043211d3b8e427b89f6faeb72aa87777acd54a579c162c41d42a8609",
+    "OGG/12-Thicker-Than-Blood-II-Collateral-Damage.ogg": "90458432a0022aeb76dfaf48f859e68c0a2d41dde4f41a8f796b9f1719d3dc8c",
+    "OGG/13-Thicker-Than-Blood-III-His-Fathers-Son.ogg": "945fb3ab58a98b06d3c234b5a76892afab192f900dc30ad5fd440e45dc877c8a",
+    "OGG/14-Shouldve-Been-Home-by-Now.ogg": "16bf7d64ca469d91493051854b9e8d035f54ebc6ee00ca25afcf16d2fa4db1f1",
+    "OGG/15-Continue.ogg": "cb4a0ff0fff0d67645a200417d7b8f46ad57248aa7d00bb3440f8b6f2c3c50b2",
+    "OGG/16-Return-to-Title.ogg": "a0ab4b7139d5b1b3e42850f730d4654bcb08deaec5b123fa24248d92c32a18a8",
+    "OGG/17-Before-Eleven.ogg": "468994d3c03791c75e6134a1fe23a0aa292d94ef29b0a886e53737f9719c938e"
+  }
+}
