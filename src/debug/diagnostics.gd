@@ -4,7 +4,7 @@ extends RefCounted
 ## build, which scene and which quests are under way. Debug builds only; the
 ## overlay never asks for them in a release build.
 
-## Written into a build's source tree by tools/build/mac.sh, never committed.
+## Written into a build's source tree by tools/macos/release.sh, never committed.
 const BUILD_INFO: String = "res://build_info.json"
 ## Quests listed before the rest are only counted, to keep the overlay small.
 const MAX_QUESTS: int = 3
