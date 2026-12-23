@@ -72,7 +72,7 @@ point. Section loops inside a cue (Gantry Plaza) are bar numbers in code; see `M
 ## Validation
 
 `tools/ttb.sh audio validate` (part of `check`, runs anywhere with Python 3) confirms that
-every cue has its render and MIDI, each render is exactly the length and rate the manifest
+every cue has its render and MIDI (`midi`, or `archived_midi` for an audio-first recording), each render is exactly the length and rate the manifest
 says, each studio project's tempo and sample rate match its cue, no project carries audio,
 the reserved solo is unused, and no approved file has changed since it was pinned.
 

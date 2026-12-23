@@ -55,6 +55,10 @@ def check_guide(session: dict, cues: dict, errors: list) -> None:
             rows[int(parts[4])] = (int(parts[1]), int(parts[2]))
     for number in session["cues"]:
         cue = cues[number]
+        # An audio-first recording replaced this arrangement, which is kept as
+        # an archive, so it no longer has to match the manifest.
+        if "archived_midi" in cue:
+            continue
         if rows.get(number) != (cue["bars"], cue["bpm"]):
             errors.append(f"{session['guide']}: cue {number:02d} is {rows.get(number)} "
                           f"(bars, bpm), cues.json says {(cue['bars'], cue['bpm'])}")
@@ -100,9 +104,11 @@ def main() -> int:
 
     for cue in cues:
         label = f"cue {cue['id']:02d} {cue['title']}"
-        for key in ("ogg", "midi"):
-            if not (V3 / cue[key]).is_file():
-                errors.append(f"{label}: {cue[key]} is missing")
+        for name in (cue["ogg"], cue.get("midi") or cue.get("archived_midi")):
+            if not name:
+                errors.append(f"{label}: names no midi or archived_midi")
+            elif not (V3 / name).is_file():
+                errors.append(f"{label}: {name} is missing")
         if not (V3 / cue["ogg"]).is_file():
             continue
         rate, frames = ogg_info(V3 / cue["ogg"])
