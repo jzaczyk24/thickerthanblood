@@ -1,0 +1,23 @@
+THICKER THAN BLOOD   /   QUEENS, 2002
+Logic Pro edition
+
+Unzip Queens-Score.logicx.zip and open the project for the thirteen new cues. Each cue begins at the bar listed below. The extra bar between cues gives the instruments time to decay. Exclude it when looping. For the four previous sessions, unzip the individual projects in this folder. Logic sound content is required.
+
+First bar    Bars    BPM    Meter   Cue
+        1      16     90    4/4     01 150th Street
+       18      24     96    4/4     03 Last Stop on the N
+       43      32    140    4/4     04 Sutphin
+       76      20     84    4/4     05 Eminent Domain
+       97      24     98    4/4     07 Roosevelt After Five
+      122      48    174    4/4     09 You Got a Problem
+      171      20     78    4/4     10 Across the River
+      192      16     86    4/4     11 Just Business
+      209      32    172    4/4     12 Collateral Damage
+      242      32     86    3/4     13 His Father's Son
+      275       8     60    4/4     14 Should've Been Home by Now
+      284       2     90    4/4     15 Continue
+      287       2     60    4/4     16 Return to Title
+
+The instrument tracks are editable. The sampler cuts use the original break performances, with the source pitches lowered and notes trimmed to the recorded trigger gates. This approximates the earlier sampler edits. MIDI files contain the performances without Logic patches.
+
+The stereo OGGs include EQ, dynamics, stereo placement, level matching and edge fades applied after Logic export. These are the reference mixes for the game. The manifest gives the sample counts at 48 kHz. Cue 06 uses the ensemble. The solo piano take is reserved for Ettore's death.
