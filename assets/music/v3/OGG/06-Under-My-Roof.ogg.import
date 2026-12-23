@@ -14,6 +14,6 @@ dest_files=["res://.godot/imported/06-Under-My-Roof.ogg-690e03676340a7085fb59064
 
 loop=true
 loop_offset=0
-bpm=72
-beat_count=64
+bpm=76
+beat_count=128
 bar_beats=4
