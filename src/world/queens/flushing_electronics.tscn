@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/queens/flushing_electronics.png" id="1_art"]
+
+[sub_resource type="RectangleShape2D" id="Foot"]
+size = Vector2(248, 96)
+
+[node name="flushing_electronics" type="Node2D"]
+
+[node name="Art" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_art")
+centered = false
+position = Vector2(-128, -253)
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Base1" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -48)
+shape = SubResource("Foot")
+
+[node name="Entrance" type="Marker2D" parent="."]
+position = Vector2(-4, 0)
+
+[node name="Return" type="Marker2D" parent="."]
+position = Vector2(-4, 32)
