@@ -166,12 +166,12 @@
     "frames": 2143256,
     "rate": 48000,
     "ogg": "OGG/12-Thicker-Than-Blood-II-Collateral-Damage.ogg",
-    "midi": "MIDI/12-Thicker-Than-Blood-II-Collateral-Damage.mid",
     "album_seconds": 700.5714285714286,
     "suite": "Thicker Than Blood",
     "movement": "II",
     "movement_title": "Collateral Damage",
-    "beats_per_bar": 4
+    "beats_per_bar": 4,
+    "archived_midi": "MIDI/12-Thicker-Than-Blood-II-Collateral-Damage.mid"
   },
   {
     "id": 13,
