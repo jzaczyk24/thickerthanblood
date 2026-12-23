@@ -8,6 +8,6 @@ base_usd = 85
 rarity = &"uncommon"
 id = &"minidisc"
 display_name = "MiniDisc Player"
-description = "The future of portable music. According to Majima."
+description = "The future of portable music. According to Akiyama."
 price = 8500
 usable_in_combat = false

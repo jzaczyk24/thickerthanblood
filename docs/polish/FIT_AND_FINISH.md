@@ -41,8 +41,8 @@ errors in a scratch copy, so those scenes were left as they are).
   item menu in 2002): Resume, Return to title, Quit, each leaving step confirmed. No prologue saving.
 - Title track trim raised from -7 to -3 dB.
 - Board chairs enlarged from 42x68 to 54x88, board rests on the seats.
-- Names applied after a web search (not a legal clearance): Sealed Comet 128, Lucky Subway Token,
-  Local 912, JHS 914, Stag Lodge, Tank Malone, "Fold the World champion", "According to Majima" (James's pick, a Yakuza nod), Rooks Championship Ring, and Sergio's car is the Majima RZ-180 S. Item ids are unchanged, so
+- Names applied after a web search (not a legal clearance): Sealed Saejima Comet 128, Lucky Subway Token,
+  Local 912, JHS 914, Stag Lodge, Tank Malone, "Fold the World champion", "According to Akiyama" (Japanese brands take Like a Dragon names, James), Rooks Championship Ring, and Sergio's car is the Majima RZ-180 S. Item ids are unchanged, so
   saves still load. Local 912 is also a Teamsters local in California.
 
 After these: 927 of 928 tests passed; the one failure (Start closing a map page also paused) was

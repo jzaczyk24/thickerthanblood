@@ -323,7 +323,7 @@ Keep the restaurant offscreen. Hold the shooter’s identity until after the pla
 
 At fourteen, Darius sold Sergio a stereo on his aunt’s stoop in Whitestone. Fifty dollars, one dead speaker, a shoebox of tapes thrown in because his aunt wanted them gone. He warned Sergio about the speaker twice. He’ll remember that part.
 
-In 2002 he’s a Jamaican American reseller with a corner of the Long Island City warehouse, wholesale accounts and about six months to go before he can open his own store in Jamaica. Sneakers, electronics, imported clothes, promo CDs. Ask him for a size he doesn’t carry and he can tell you who has it, what they paid and when they go to lunch. He drives a champagne Lexus GS300. Cornrows, diamond studs, a rope chain, a throwback jersey over a white tee. Immaculate sneakers.
+In 2002 he’s a Jamaican American reseller with a corner of the Long Island City warehouse, wholesale accounts and about six months to go before he can open his own store in Jamaica. Sneakers, electronics, imported clothes, promo CDs. Ask him for a size he doesn’t carry and he can tell you who has it, what they paid and when they go to lunch. He drives a champagne American car (James will choose it; the Lexus GS300 is out). Cornrows, diamond studs, a rope chain, a throwback jersey over a white tee. Immaculate sneakers.
 
 **Jamaica, twelve years later.** Let Darius recognize Sergio first.
 
