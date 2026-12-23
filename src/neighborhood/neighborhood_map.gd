@@ -131,7 +131,7 @@ func story_marks() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for story: Dictionary in hood.stories:
 		var quest: StringName = story["quest"]
-		if Quests.is_done(quest):
+		if Quests.is_done(quest) or not Quests.is_available(quest):
 			continue
 		var stage: int = Quests.stage(quest)
 		var spot: Dictionary = Neighborhood.story_spot(story, stage)

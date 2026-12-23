@@ -31,7 +31,9 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"debug_toggle_overlay"):
+	# The pad's Back button must do nothing for a player: the overlay and the
+	# map's development labels exist in debug builds only.
+	if event.is_action_pressed(&"debug_toggle_overlay") and OS.is_debug_build():
 		toggle()
 		get_viewport().set_input_as_handled()
 		return

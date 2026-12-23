@@ -250,6 +250,11 @@ position = Vector2(880, 560)
 script = ExtResource("10_o485d")
 id = &"clothing_shop_front"
 
+[node name="Spawn_arrival" type="Marker2D" parent="World" unique_id=804086438]
+position = Vector2(880, 1648)
+script = ExtResource("10_o485d")
+id = &"arrival"
+
 [node name="Player" parent="World" unique_id=1858832030 instance=ExtResource("13_53ktf")]
 unique_name_in_owner = true
 position = Vector2(880, 1648)

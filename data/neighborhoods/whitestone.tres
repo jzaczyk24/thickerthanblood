@@ -269,63 +269,72 @@ places = Array[Dictionary]([{
 "interior": "res://src/levels/pizzeria/pizzeria.tscn",
 "kind": "shop",
 "map": "150th",
-"name": "Freddy's"
+"name": "Freddy's",
+"requires": ""
 }, {
 "cell": Vector2i(12, 80),
 "id": "bodega",
 "interior": "res://src/levels/bodega/bodega.tscn",
 "kind": "shop",
 "map": "150th",
-"name": "Bodega"
+"name": "Bodega",
+"requires": ""
 }, {
 "cell": Vector2i(26, 16),
 "id": "clothing",
 "interior": "res://src/levels/clothing_shop/clothing_shop.tscn",
 "kind": "shop",
 "map": "150th",
-"name": "Clothing & gear"
+"name": "Clothing & gear",
+"requires": ""
 }, {
 "cell": Vector2i(37, 8),
 "id": "deli",
 "interior": "res://src/levels/whitestone/deli.tscn",
 "kind": "shop",
 "map": "14th_west",
-"name": "Deli"
+"name": "Deli",
+"requires": ""
 }, {
 "cell": Vector2i(47, 8),
 "id": "barber",
 "interior": "res://src/levels/whitestone/barber_shop.tscn",
 "kind": "shop",
 "map": "14th_west",
-"name": "Barber"
+"name": "Barber",
+"requires": ""
 }, {
 "cell": Vector2i(56, 8),
 "id": "electronics",
 "interior": "res://src/levels/whitestone/electronics_shop.tscn",
 "kind": "shop",
 "map": "14th_west",
-"name": "Electronics"
+"name": "Electronics",
+"requires": ""
 }, {
 "cell": Vector2i(15, 8),
 "id": "morales_apartment",
 "interior": "res://src/levels/whitestone/morales_apartment.tscn",
 "kind": "landmark",
 "map": "14th_east",
-"name": "Morales apartment"
+"name": "Morales apartment",
+"requires": ""
 }, {
 "cell": Vector2i(29, 8),
 "id": "bakery",
 "interior": "",
 "kind": "landmark",
 "map": "14th_east",
-"name": "Bakery"
+"name": "Bakery",
+"requires": ""
 }, {
 "cell": Vector2i(77, 8),
 "id": "auto_repair",
 "interior": "",
 "kind": "landmark",
 "map": "14th_east",
-"name": "Auto repair"
+"name": "Auto repair",
+"requires": ""
 }])
 stories = Array[Dictionary]([{
 "quest": &"substory_01_pinche_gato",
@@ -440,3 +449,10 @@ stories = Array[Dictionary]([{
 }
 }
 }])
+arrivals = Array[Dictionary]([{
+"id": "home",
+"map": "150th",
+"name": "150th St",
+"spawn": "arrival"
+}])
+music_cue = &"150th_street"

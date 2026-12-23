@@ -65,7 +65,8 @@ func _play() -> void:
 	await _road()
 	shot = &"done"
 	GameState.set_flag(CarArrival.PENDING)
-	GameState.set_location(GameState.FIRST_LEVEL, &"")
+	var hood: Neighborhood = Neighborhood.for_level(GameState.FIRST_LEVEL)
+	GameState.set_location(GameState.FIRST_LEVEL, StringName(String(hood.arrival().get("spawn", ""))))
 	get_tree().change_scene_to_file.call_deferred(GameState.FIRST_LEVEL)
 
 

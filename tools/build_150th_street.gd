@@ -145,6 +145,10 @@ func _initialize() -> void:
 	_add_bodega_door(root, world)
 	_add_east_door(root, world, CLOTHING_SHOP_DOOR_CELL, "ClothingShopDoor", CLOTHING_SHOP_LEVEL, &"clothing_shop_front")
 
+	# The neighborhood's named arrival point (ADR 0031), where the car from
+	# Malba pulls up.
+	Parts.add_spawn(root, world, &"arrival", NEW_GAME_SPAWN, Vector2.DOWN)
+
 	var player: Node2D = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	player.name = "Player"
 	player.position = NEW_GAME_SPAWN

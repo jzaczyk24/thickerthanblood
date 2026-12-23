@@ -16,6 +16,12 @@ extends Resource
 @export var neighborhood: String = ""
 ## Who hands it out, for the log.
 @export var giver: String = ""
+## Optional prerequisites (ADR 0031): story flags that must be set, and side
+## stories that must be finished, before this one can start. Empty: always
+## available. Its marker and map "!" stay hidden until then; a script asks
+## with [code]~ do check_quest_<id>[/code] and reads [code]quest_<id>_open[/code].
+@export var requires_flags: Array[StringName] = []
+@export var requires_quests: Array[StringName] = []
 ## One line per stage: objectives[0] is stage 1.
 @export var objectives: Array[String] = []
 @export var reward_money: int = 0

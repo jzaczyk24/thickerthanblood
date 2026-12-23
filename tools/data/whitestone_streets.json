@@ -2,6 +2,10 @@
  "about": "Whitestone's one street table (docs/levels/WHITESTONE.md, ADR 0027). Everything that names, joins or draws a street reads this: the blockout scripts, the seams between maps, the corner signs, the bus stops and the neighborhood map. Coordinates are tiles of 2 m in one shared frame: the 150th Street map's own cells, north up. Street order, crossings and the OSM polylines come from tools/osm/150th_street_osm.json; the authored maps square the streets up to that grid. 'span' is the open width across a seam, road plus both sidewalks.",
  "id": "whitestone",
  "name": "Whitestone",
+ "music_cue": "150th_street",
+ "arrivals": [
+  {"id": "home", "name": "150th St", "map": "150th", "spawn": "arrival"}
+ ],
  "maps": {
   "150th": {"scene": "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn", "blockout": "150th_street", "origin": [0, 0], "size": [64, 164]},
   "14th_west": {"scene": "res://src/levels/whitestone/14th_ave_west.tscn", "blockout": "14th_ave_west", "origin": [-96, 48], "size": [96, 30]},

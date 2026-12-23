@@ -27,6 +27,12 @@ const CORNER_REACH: float = 4.0
 @export var places: Array[Dictionary] = []
 ## Each {quest, stages: {int: {map, cell, area, node}}}
 @export var stories: Array[Dictionary] = []
+## Where one arrives in the neighborhood from outside it (ADR 0031): each
+## {id, name, map, spawn}. The first is the default.
+@export var arrivals: Array[Dictionary] = []
+## The cue (assets/music/v3/cues.json) a street plays when its own scene
+## names none. Empty leaves whatever is playing.
+@export var music_cue: StringName = &""
 
 static var _cache: Array[Neighborhood] = []
 
@@ -157,6 +163,30 @@ func boundary_ends() -> PackedVector2Array:
 			if not joins:
 				out.append(end)
 	return out
+
+
+## The flag set the first time the player walks in this neighborhood.
+func found_flag() -> StringName:
+	return StringName("hood_found_" + String(id))
+
+
+## The arrival point [param arrival_id], or the default one; {} if the table
+## names none.
+func arrival(arrival_id: StringName = &"") -> Dictionary:
+	for entry: Dictionary in arrivals:
+		if arrival_id == &"" or entry["id"] == String(arrival_id):
+			return entry
+	return {}
+
+
+## Whether a place or street can be used now. An entry in the table may name
+## a story flag in "requires"; without one it is always open.
+static func is_open(entry: Dictionary, flags: Callable) -> bool:
+	var requires: String = entry.get("requires", "")
+	if requires == "":
+		return true
+	var value: Variant = flags.call(StringName(requires))
+	return value != null and str(value) not in ["", "false", "0"]
 
 
 ## The story spot for [param stage] of a quest entry, or {}.
