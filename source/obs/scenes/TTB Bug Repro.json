@@ -1,0 +1,125 @@
+{
+  "name": "TTB Bug Repro",
+  "current_scene": "Game",
+  "current_program_scene": "Game",
+  "scene_order": [
+    {
+      "name": "Game"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Game window",
+      "uuid": "8748ac3f-2bde-50c6-818d-e5805baadb8b",
+      "id": "screen_capture",
+      "versioned_id": "screen_capture",
+      "settings": {
+        "type": 1,
+        "show_cursor": false,
+        "hide_obs": true
+      },
+      "mixers": 0,
+      "volume": 1.0,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "name": "Game audio",
+      "uuid": "dcc37462-6240-5a63-b446-21adaf2ce1ff",
+      "id": "sck_audio_capture",
+      "versioned_id": "sck_audio_capture",
+      "settings": {
+        "type": 1,
+        "application": "org.godotengine.godot"
+      },
+      "mixers": 3,
+      "volume": 1.0,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "name": "Microphone",
+      "uuid": "6ca693cb-6816-5833-9a23-38e40bbf6d7d",
+      "id": "coreaudio_input_capture",
+      "versioned_id": "coreaudio_input_capture",
+      "settings": {
+        "device_id": "default"
+      },
+      "mixers": 5,
+      "volume": 1.0,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "name": "Game",
+      "uuid": "95895b9c-5901-5030-b5f2-95448d679c06",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "id": 1,
+            "name": "Game window",
+            "source_uuid": "8748ac3f-2bde-50c6-818d-e5805baadb8b",
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "scale_filter": "point",
+            "bounds": {
+              "x": 1280.0,
+              "y": 720.0
+            },
+            "crop_top": 56
+          },
+          {
+            "id": 2,
+            "name": "Game audio",
+            "source_uuid": "dcc37462-6240-5a63-b446-21adaf2ce1ff",
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5
+          },
+          {
+            "id": 3,
+            "name": "Microphone",
+            "source_uuid": "6ca693cb-6816-5833-9a23-38e40bbf6d7d",
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5
+          }
+        ],
+        "id_counter": 3
+      },
+      "mixers": 0,
+      "volume": 1.0,
+      "enabled": true,
+      "muted": false
+    }
+  ]
+}
