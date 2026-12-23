@@ -16,9 +16,9 @@ extends PrologueScene
 
 ## Where Dad waits for the coffee, and where Sergio squares up to him.
 const COFFEE_SPOT: Vector2 = Vector2(432, 262)
-const SQUARE_UP: Vector2 = Vector2(390, 262)
+const SQUARE_UP: Vector2 = Vector2(380, 262)
 ## The silverware drawer, right between them.
-const DRAWER: Vector2 = Vector2(411, 266)
+const DRAWER: Vector2 = Vector2(406, 266)
 const LESSON: Array[StringName] = [PalmDrill.LEFT, PalmDrill.LEFT, PalmDrill.RIGHT]
 ## Where the board's base ends up, between the two chairs (above them in the
 ## draw order), and where its art rides: in two pairs of hands while it's
@@ -124,7 +124,7 @@ func boxing_lesson() -> void:
 	_dad.face(Direction8.WEST)
 	await walk_player_to(SQUARE_UP, 90.0, Vector2.RIGHT)
 	pose(_dad, &"reach_high", true)
-	drill = PalmDrill.make(self, COFFEE_SPOT + Vector2(-12, -62), LESSON)
+	drill = PalmDrill.make(self, COFFEE_SPOT + Vector2(-20, -90), LESSON)
 	var landed: bool = false
 	while not landed:
 		lesson_tries += 1

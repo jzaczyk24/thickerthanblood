@@ -74,14 +74,11 @@ offset_bottom = 122.0
 mouse_filter = 2
 color = Color(0.03, 0.04, 0.16, 0.7)
 
-[node name="WornPaint" type="ColorRect" parent="Ground" unique_id=2069171571]
+[node name="WornPaint" type="Polygon2D" parent="Ground" unique_id=2069171571]
 unique_name_in_owner = true
-offset_left = 126.0
-offset_top = 58.0
-offset_right = 164.0
-offset_bottom = 94.0
-mouse_filter = 2
-color = Color(1, 0.97, 0.9, 0.3)
+polygon = PackedVector2Array(145, 76, 170, 76, 168.09698, 85.94977, 162.67767, 94.38477, 154.56708, 100.02087, 145, 102, 135.43292, 100.02087, 127.32233, 94.38477, 121.903015, 85.94977, 120, 76, 121.903015, 66.05023, 127.32233, 57.615227, 135.4329, 51.979134, 145, 50, 154.5671, 51.979134, 162.67767, 57.61522, 168.09698, 66.05023, 170, 76.00001)
+vertex_colors = PackedColorArray(1, 0.97, 0.9, 0.22, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0, 1, 0.97, 0.9, 0)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(0, 2, 3), PackedInt32Array(0, 3, 4), PackedInt32Array(0, 4, 5), PackedInt32Array(0, 5, 6), PackedInt32Array(0, 6, 7), PackedInt32Array(0, 7, 8), PackedInt32Array(0, 8, 9), PackedInt32Array(0, 9, 10), PackedInt32Array(0, 10, 11), PackedInt32Array(0, 11, 12), PackedInt32Array(0, 12, 13), PackedInt32Array(0, 13, 14), PackedInt32Array(0, 14, 15), PackedInt32Array(0, 15, 16), PackedInt32Array(0, 16, 17)])
 
 [node name="Bounds" type="StaticBody2D" parent="." unique_id=284632747]
 collision_mask = 0

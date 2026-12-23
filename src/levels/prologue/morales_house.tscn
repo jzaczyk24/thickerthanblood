@@ -211,7 +211,7 @@ frames = ExtResource("9_b9217")
 
 [node name="Mom" parent="World" unique_id=1005118446 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_1c9b1")]
 unique_name_in_owner = true
-position = Vector2(443, 296)
+position = Vector2(446, 330)
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
 frames = ExtResource("10_0eecc")

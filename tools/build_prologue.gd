@@ -48,7 +48,11 @@ const DI_STEFANO_TABLE: Array[Vector2] = [Vector2(0, 198), Vector2(7, 197), Vect
 const DI_STEFANO_NEAR_CHAIR: Array[Vector2] = [Vector2(90, 285), Vector2(91, 275), Vector2(98, 262), Vector2(109, 256), Vector2(119, 254), Vector2(127, 258), Vector2(123, 272), Vector2(118, 292), Vector2(114, 315), Vector2(116, 323), Vector2(110, 330), Vector2(119, 360), Vector2(108, 360), Vector2(102, 336), Vector2(70, 338), Vector2(55, 360), Vector2(38, 360), Vector2(42, 332), Vector2(39, 326), Vector2(42, 318), Vector2(63, 308), Vector2(90, 308)]
 const MORALES_LEFT_CHAIR: Array[Vector2] = [Vector2(468, 202), Vector2(473, 197), Vector2(492, 193), Vector2(499, 197), Vector2(501, 212), Vector2(494, 217), Vector2(496, 235), Vector2(497, 254), Vector2(507, 253), Vector2(524, 275), Vector2(528, 280), Vector2(498, 284), Vector2(494, 335), Vector2(488, 335), Vector2(490, 288), Vector2(482, 277), Vector2(475, 314), Vector2(467, 315), Vector2(473, 280), Vector2(479, 270), Vector2(475, 250)]
 const BAKERY_CASE: Array[Vector2] = [Vector2(316, 144), Vector2(322, 131), Vector2(333, 124), Vector2(350, 119),
-	Vector2(362, 126), Vector2(376, 138), Vector2(640, 139), Vector2(640, 200), Vector2(316, 200)]
+	Vector2(362, 126), Vector2(376, 138),
+	# The register and the flowers stand on the counter, in front of anyone behind it.
+	Vector2(536, 139), Vector2(539, 135), Vector2(539, 119), Vector2(574, 119), Vector2(574, 135), Vector2(576, 139),
+	Vector2(587, 139), Vector2(584, 116), Vector2(590, 101), Vector2(624, 101), Vector2(633, 118), Vector2(625, 139),
+	Vector2(640, 139), Vector2(640, 200), Vector2(316, 200)]
 
 
 func _initialize() -> void:
@@ -91,7 +95,8 @@ func _morales_house() -> bool:
 	_prop("GloriaPlate", Rect2(408, 140, 20, 5), CLEAR, "GLORIA PIZZA PLATE", false)
 	_prop("GymShirt", Rect2(554, 186, 22, 18), CLEAR, "JHS 194 GYM SHIRT (MORALES)", false)
 	_npc("Dad", Vector2(89, 240), "dad", Direction8.EAST)
-	_npc("Mom", Vector2(443, 296), "mom", Direction8.EAST)
+	# Low enough that she never covers Dad, who waits above and left of her.
+	_npc("Mom", Vector2(446, 330), "mom", Direction8.EAST)
 	_zone("YardZone", Rect2(30, 234, 250, 50))
 	_zone("GarageZone", Rect2(40, 234, 100, 16))
 	_zone("MomZone", Rect2(150, 234, 130, 126))
@@ -223,7 +228,9 @@ func _bakery() -> bool:
 	_foreground("ForeCase", "whitestone", 0, 200.0, BAKERY_CASE)
 	# The left end of the display case, where the cart is set down.
 	_spot("CounterSpot", Vector2(296, 262), Vector2(76, 88))
-	_npc("Baker", Vector2(558, 140), "baker", Direction8.SOUTH)
+	# Behind the counter, left of the register; bakery.gd draws him sunk
+	# behind the case.
+	_npc("Baker", Vector2(492, 145), "baker", Direction8.SOUTH)
 	_npc("Ettore", Vector2(166, 196), "ettore_1990", Direction8.SOUTH)
 	_cart(Vector2(245, 202), 0)
 	# Short of the entry spawn by the reach of a pushed cart (MapScale).
@@ -243,7 +250,7 @@ func _malba_house() -> bool:
 	_foreground("ForeTable", "kitchens", 1, 276.0, DI_STEFANO_TABLE)
 	_foreground("ForeNearChair", "kitchens", 1, 355.0, DI_STEFANO_NEAR_CHAIR)
 	_overlay("WindowDim", Rect2(240, 52, 156, 70), Color(0.03, 0.04, 0.16, 0.7))
-	_overlay("WornPaint", Rect2(126, 58, 38, 36), Color(1, 0.97, 0.9, 0.3))
+	_worn_patch("WornPaint", Rect2(120, 50, 50, 52), Color(1, 0.97, 0.9, 0.22))
 	_art(_prop("Keys", Rect2(140, 76, 10, 9), Color(0.9, 0.78, 0.3), "", false), DERIVED + "props/keys.png")
 	_spot("KeyHook", Vector2(145, 220), Vector2(40, 80))
 	_spot("WallPhone", Vector2(145, 220), Vector2(40, 80))
@@ -304,8 +311,10 @@ func _sergio_room() -> bool:
 	_spot("Closet", Vector2(85, 200), Vector2(110, 220))
 	_spot("Drawer", Vector2(209, 200), Vector2(100, 220))
 	_spot("Tape", Vector2(389, 200), Vector2(60, 220))
-	_overlay("ShelfPatch", Rect2(54, 32, 76, 26), Color(0.33, 0.24, 0.16, 0.0))
-	_overlay("DeskPatch", Rect2(378, 160, 24, 10), Color(0.62, 0.42, 0.24, 0.0))
+	# Once taken: the dark of the closet over the painted bag, and bare desk
+	# (the strip of wood beside it, from the painting) over the painted tape.
+	_dark_patch("ShelfPatch", Rect2(56, 36, 75, 34), Color8(14, 9, 19), Color8(30, 19, 25))
+	_copy_patch("DeskPatch", "bedrooms", 1, Rect2(376, 160, 26, 13), Vector2(349, 160))
 	_art(_prop("Bag", Rect2(452, 318, 36, 18), Color(0.3, 0.36, 0.25), "BAG", false, true, Vector2(56, 56)), DERIVED + "props/bag.png")
 	_prop("EttoreInCar", Rect2(366, 98, 14, 12), Color(0.26, 0.27, 0.3), "ETTORE (BEHIND THE WHEEL)", false)
 	_npc("Ettore", Vector2(395, 372), "ettore_1990", Direction8.NORTH)
@@ -445,6 +454,59 @@ func _overlay(overlay_name: String, rect: Rect2, color: Color) -> void:
 	tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	Parts.own(_root, _ground, tint)
 	tint.unique_name_in_owner = true
+
+
+## A soft, edgeless wash: strongest in the middle of [param rect], gone at
+## its edges, so it never reads as a box.
+func _worn_patch(patch_name: String, rect: Rect2, color: Color) -> void:
+	var centre: Vector2 = rect.get_center()
+	var points := PackedVector2Array([centre])
+	var colors := PackedColorArray([color])
+	const SIDES: int = 16
+	for i: int in SIDES + 1:
+		points.append(centre + Vector2.from_angle(TAU * i / SIDES) * rect.size / 2.0)
+		colors.append(Color(color, 0.0))
+	var fan: Array[PackedInt32Array] = []
+	for i: int in SIDES:
+		fan.append(PackedInt32Array([0, i + 1, i + 2]))
+	var wash: Polygon2D = _patch_node(patch_name, points)
+	wash.polygons = fan
+	wash.vertex_colors = colors
+
+
+## A hidden patch in two shades, top to bottom, for something that has been
+## taken out of a dark corner of the painting.
+func _dark_patch(patch_name: String, rect: Rect2, top: Color, bottom: Color) -> void:
+	var patch: Polygon2D = _patch_node(patch_name, _corners(rect))
+	patch.vertex_colors = PackedColorArray([top, top, bottom, bottom])
+	patch.modulate.a = 0.0
+
+
+## A hidden patch cut from the painting itself: the pixels at [param from]
+## redrawn over [param rect].
+func _copy_patch(patch_name: String, sheet: String, half: int, rect: Rect2, from: Vector2) -> void:
+	var patch: Polygon2D = _patch_node(patch_name, _corners(rect))
+	patch.texture = load(ENV + sheet + ".png")
+	patch.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var uv := PackedVector2Array()
+	for point: Vector2 in _corners(Rect2(from, rect.size)):
+		uv.append(point * (SHEET_ROOM / ROOM) + Vector2(0, half * SHEET_ROOM.y))
+	patch.uv = uv
+	patch.modulate.a = 0.0
+
+
+func _corners(rect: Rect2) -> PackedVector2Array:
+	return PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y),
+			rect.end, Vector2(rect.position.x, rect.end.y)])
+
+
+func _patch_node(patch_name: String, points: PackedVector2Array) -> Polygon2D:
+	var patch := Polygon2D.new()
+	patch.name = patch_name
+	patch.polygon = points
+	Parts.own(_root, _ground, patch)
+	patch.unique_name_in_owner = true
+	return patch
 
 
 func _floor(rect: Rect2, color: Color) -> void:

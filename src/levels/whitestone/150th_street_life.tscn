@@ -47,7 +47,7 @@ target_spawn = &"from_150th"
 shape = SubResource("RectangleShape2D_d53f2")
 
 [node name="Spawn_from_14th_east" type="Marker2D" parent="." unique_id=2091230232]
-position = Vector2(1992, 1920)
+position = Vector2(1976, 1920)
 script = ExtResource("2_y0xpo")
 id = &"from_14th_east"
 facing = Vector2(-1, 0)
@@ -67,7 +67,7 @@ target_spawn = &"from_150th"
 shape = SubResource("RectangleShape2D_0a0f4")
 
 [node name="Spawn_from_12th_east" type="Marker2D" parent="." unique_id=1458474520]
-position = Vector2(1992, 160)
+position = Vector2(1976, 160)
 script = ExtResource("2_y0xpo")
 id = &"from_12th_east"
 facing = Vector2(-1, 0)
@@ -87,7 +87,7 @@ target_spawn = &"from_150th"
 shape = SubResource("RectangleShape2D_e9f83")
 
 [node name="Spawn_from_14th_road" type="Marker2D" parent="." unique_id=45701929]
-position = Vector2(1992, 4256)
+position = Vector2(1976, 4256)
 script = ExtResource("2_y0xpo")
 id = &"from_14th_road"
 facing = Vector2(-1, 0)
@@ -107,7 +107,7 @@ target_spawn = &"from_150th"
 shape = SubResource("RectangleShape2D_e99b9")
 
 [node name="Spawn_from_14th_west" type="Marker2D" parent="." unique_id=1688470195]
-position = Vector2(56, 1920)
+position = Vector2(72, 1920)
 script = ExtResource("2_y0xpo")
 id = &"from_14th_west"
 facing = Vector2(1, 0)
@@ -127,7 +127,7 @@ target_spawn = &"from_150th"
 shape = SubResource("RectangleShape2D_34b04")
 
 [node name="Spawn_from_12th_west" type="Marker2D" parent="." unique_id=290572347]
-position = Vector2(56, 160)
+position = Vector2(72, 160)
 script = ExtResource("2_y0xpo")
 id = &"from_12th_west"
 facing = Vector2(1, 0)

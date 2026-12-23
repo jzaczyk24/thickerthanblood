@@ -151,7 +151,7 @@ func _catches() -> void:
 	player.facing = Vector2.LEFT
 	await fade_in(1.0)
 	pose(player, &"reach_high", true)
-	drill = PalmDrill.make(self, FATHER_SPOT + Vector2(-12, -62), CATCHES)
+	drill = PalmDrill.make(self, FATHER_SPOT + Vector2(-20, -90), CATCHES)
 	await drill.expect(0)
 	PlaceholderSfx.play(self, &"tap", -8.0)
 	await drill.expect(1)
