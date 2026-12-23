@@ -4,19 +4,22 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-22._
+_Last updated: 2026-12-23._
 
 ## Active work
 
 | PR | What | State |
 |---|---|---|
 | #49, #52, #54, #56 | Save/load, Pinche Gato, playtests 01-04; stacked in that order | Open. **Do not merge until James has played them.** |
+| World's Borough (branch `claude/project-thread-yztb0d`) | Exploration framework, world checker, gamepad end-to-end tests (ADR 0031); stacked on #56 | Open. **Do not merge until James approves.** |
 | #50 | Combat on an ATB clock (Wait/Active) | Open. **Do not merge until James has played it.** |
 | #51 | Multi-agent engineering integration (Antigravity, Claude, ChatGPT) | Open |
 
 Recently merged: #45 (Gantry balance), #46 (Dee renamed Darius), #47, #48, #53, #55 (macOS release script).
 
 ## Waiting on James
+
+- World's Borough: is the arrival outside Freddy's the approved "150th Street and 12th Road" spot, or should it move to the corner? Keep the "Enter ..." prompt on shop doors? Approved boundaries for the next neighborhood.
 
 - Playtest 04 (PR 56): replay the build; approve the suggested plates line (`prologue_7_twelve_years.txt`) and the tape hint; flagged narration in `pinche_gato_pippo.txt`; art in `docs/ART_REQUEST.md`.
 - Play the ATB build (#50).
@@ -55,6 +58,9 @@ Recently merged: #45 (Gantry balance), #46 (Dee renamed Darius), #47, #48, #53, 
 - Milestone 0.2 combat foundation steps 1-7 are done (`docs/MILESTONE_0_2.md`).
 
 ## Known gotchas
+
+- The full suite takes well over 15 minutes serially; use `tools/run_tests_parallel.sh`. The walked prologue files are timed and run alone.
+- `tools/validate_world.gd` checks every neighborhood's exits, spawns and reachability.
 
 - Godot is not preinstalled in cloud containers; export templates must be downloaded per
   container.
