@@ -51,6 +51,9 @@ give (`tools/build_whitestone_all.sh` for Whitestone).
 Git LFS is not installed and not used: nothing is large enough to need it. Adopting it
 later, above all rewriting history into it, needs James's approval.
 
+Map data needs attribution wherever it is shown: © OpenStreetMap contributors (ODbL), US
+Census TIGER 2002, NYC PLUTO.
+
 Licences: none of these applications or their content libraries may be committed. Each tool
 page covers what its licence means for the files we do commit.
 

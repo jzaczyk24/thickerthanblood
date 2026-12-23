@@ -7,7 +7,7 @@ his work findable and unaltered. How the game plays music is in [`../MUSIC.md`](
 
 | What | Where | In Git |
 |---|---|---|
-| Logic projects | `assets/music/v3/Logic/<Name>-Studio.logicx.zip` | yes (small: they hold no audio) |
+| Logic projects | `assets/music/v3/Logic/`: `Queens-Score` (13 cues, see `Session-guide.txt`) and one `<Name>-Studio` each for cues 02, 06, 08, 17 | yes (small: they hold no audio) |
 | In-game renders | `assets/music/v3/OGG/<NN>-<Title>.ogg` | yes |
 | Cue MIDI | `assets/music/v3/MIDI/<NN>-<Title>.mid` | yes |
 | Listening copies | `assets/music/v3/listening/` | yes |
@@ -36,7 +36,8 @@ should be kept with the other masters.
 
 ## Naming
 
-- Project: `<Name>-Studio.logicx`, zipped with its folder, one per cue.
+- Project: `<Name>-Studio.logicx`, zipped with its folder, one per cue, or a shared score with a
+  session guide listing each cue's start bar, length and tempo (`Queens-Score`).
 - Alternate arrangement: `<Name>-<Instrumentation>-<Variant>`, such as
   `Ettore-Vintage-Upright-Solo`.
 - Master: `<NN>-<Title>[-<variant>]-master.wav`, 48 kHz, 24-bit.
@@ -44,13 +45,12 @@ should be kept with the other masters.
 
 ## Libraries a project needs
 
-The projects use only Apple's Logic Pro library, referenced by path and not embedded:
-Studio Grand and Vintage Upright pianos, Studio Strings, Studio Horns, Studio Bass, Classical
-Acoustic Guitar and Drum Kit Designer (SoCal). Open them with Logic Pro 13.0.1 (the
-version they were saved from) or later, with that library downloaded. Cues without a studio
-project were rendered from MIDI with Salamander Grand Piano (CC BY 3.0, keep the credit) and
-GeneralUser GS; see `assets/music/v3/README.md`. Apple allows its content in your own music
-but not redistribution of the loops or samples themselves
+The projects use Apple's Logic Pro sound library, referenced by path and not embedded
+(pianos, strings, horns, bass, guitar and Drum Kit Designer among them). Open them with Logic
+Pro 13.0.1 (the version they were saved from) or later, with that library downloaded. The
+listening album's earlier arrangements were rendered with Salamander Grand Piano (CC BY 3.0,
+keep the credit) and GeneralUser GS; see `assets/music/v3/README.md`. Apple allows its
+content in your own music but not redistribution of the loops or samples themselves
 ([Apple](https://support.apple.com/en-uz/101908)), so never commit the library, a project's
 `Media` folder or `.exs`/`.caf` files.
 
@@ -61,7 +61,8 @@ Manual, on the Mac: Logic can't be driven from the command line, so CI cannot re
 1. Unzip the project outside the repository and open it.
 2. Bounce (File > Bounce) 48 kHz stereo from bar 1 to the first bar after the loop, audio
    tail off. Tail on for one-shots.
-3. Encode to OGG Vorbis under the same file name.
+3. Apply the finishing pass (EQ, dynamics, stereo placement, level matching, edge fades;
+   done outside Logic) and encode to OGG Vorbis under the same file name.
 4. Update `frames`, `rate`, `bars` and `bpm` in `cues.json` if they changed.
 5. After James approves it: `tools/ttb.sh audio validate --pin`.
 
