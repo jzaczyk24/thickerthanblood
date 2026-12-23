@@ -187,3 +187,14 @@ func test_combat_menu_arrows_names_and_no_banner() -> void:
 	for label: Label in combat._enemy_names.values():
 		names.append(label.text)
 	assert_eq(Array(names), ["Tough Guy A", "Tough Guy B"])
+
+
+func test_a_conversation_opening_on_a_choice_shows_no_stale_text() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var box: DialogueBox = (load("res://src/ui/dialogue_box.tscn") as PackedScene).instantiate() as DialogueBox
+	tree.root.add_child(box)
+	box.play(DialogueScript.parse(load("res://src/levels/whitestone/whitestone_street.gd").DRIVE_PROMPT))
+	await tree.process_frame
+	assert_true(not (box.get_node(^"%Text") as Label).text.contains("Dialogue text"), "no sample text")
+	assert_true((box.get_node(^"%Speaker") as Label).text != "SPEAKER", "no sample speaker")
+	box.queue_free()

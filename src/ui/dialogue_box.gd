@@ -75,6 +75,13 @@ func play(dialogue: DialogueScript, section: StringName = DialogueScript.START) 
 	if is_instance_valid(player):
 		player.lock_controls(&"dialogue")
 	visible = true
+	# A conversation can open straight on a choice, so nothing from the last
+	# one (or the scene file's sample text) may be left in the box.
+	_speaker.text = ""
+	_speaker.visible = false
+	_text.text = ""
+	_portrait.visible = false
+	_portrait.texture = null
 	_runner.start(section)
 
 
