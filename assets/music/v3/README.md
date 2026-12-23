@@ -1,7 +1,7 @@
 # Thicker Than Blood
 ## In-game score
 
-Six neighborhoods and both regular and boss battles use audio-first recordings. The matching Logic sessions and MIDI files are archived arrangements. Re-exporting them would replace the approved performances. Use the OGG files for playback and `cues.json` for current timing.
+Six neighborhoods, regular battles, boss battles, and the Gantry Plaza negotiation use audio-first recordings. The matching Logic sessions and MIDI files are archived arrangements. Re-exporting them would replace the approved performances. Use the OGG files for playback and `cues.json` for current timing.
 
 | Cue | Scene | Recording | BPM | Bars |
 |---|---|---|---:|---:|
@@ -13,8 +13,9 @@ Six neighborhoods and both regular and boss battles use audio-first recordings. 
 | 07 | Jackson Heights | Roosevelt After Five | 98 | 24 |
 | 08 | Regular battle | On Sight | 96 | 24 |
 | 09 | Boss battle | You Got a Problem? | 174 | 48 |
+| 10 | Gantry Plaza | Across the River | 78 | 20 |
 
-The eight recordings are level-matched to about -16.8 LUFS and loop from sample zero. Eminent Domain V3 keeps the machinery for four bars before the orchestral entrance.
+The nine recordings are level-matched to about -16.8 LUFS and loop from sample zero. Eminent Domain V3 keeps the machinery for four bars before the orchestral entrance.
 
 ## Logic Pro sessions
 
