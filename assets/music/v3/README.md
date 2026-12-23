@@ -1,5 +1,7 @@
 # Thicker Than Blood
-## V3 • Original breaks
+## V3 • Original listening album
+
+The table gives the original album timings. See the studio mixes below for updated in-game loop lengths.
 
 | Start | ID | Title | Scene | BPM | Bars |
 |---|---|---|---|---|---|
@@ -46,3 +48,15 @@ Additional instruments and drums use [GeneralUser GS](https://github.com/mrbumpy
 ## Before Eleven studio mix
 
 The game uses the 48 kHz Logic Pro bounce for cue 17. Unzip `Logic/Before-Eleven-Studio.logicx.zip` for the seven instrument tracks and mix settings. Bounce from bar 1 to the start of bar 25 with the audio tail off. The listening album and original break retain the earlier arrangement.
+
+## Flushing, Malba and battle studio mixes
+
+The game uses these 48 kHz stereo loops. Each starts at sample zero. Unzip the matching project in `Logic/` to edit the arrangement. The MIDI exports carry the notes and timing. The game mix also includes processing and cuts from the instrument prints.
+
+| Cue | Logic session | BPM | Bars | Use |
+|---|---|---:|---:|---|
+| 02 | Cash-Only-Studio | 94 | 32 | Flushing |
+| 06 | Ettore-Studio | 76 | 32 | DiStefano residence, keyed as `under_my_roof` |
+| 08 | On-Sight-Studio | 108 | 40 | Regular battles |
+
+Reserve `Logic/Ettore-Vintage-Upright-Solo.mp3` for Ettore’s death scene. Godot skips this folder. The residence uses the full ensemble.

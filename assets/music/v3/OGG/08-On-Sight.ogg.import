@@ -15,5 +15,5 @@ dest_files=["res://.godot/imported/08-On-Sight.ogg-8278740f7b0cf0de5a11342860cef
 loop=true
 loop_offset=0
 bpm=108
-beat_count=96
+beat_count=160
 bar_beats=4
