@@ -33,6 +33,9 @@ const CORNER_REACH: float = 4.0
 ## The cue (assets/music/v3/cues.json) a street plays when its own scene
 ## names none. Empty leaves whatever is playing.
 @export var music_cue: StringName = &""
+## A development shell with real street order and nothing else (ADR 0032).
+## Nothing in the game leads there; only the developer picker does.
+@export var graybox: bool = false
 
 static var _cache: Array[Neighborhood] = []
 
