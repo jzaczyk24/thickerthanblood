@@ -22,8 +22,18 @@ func _ready() -> void:
 			if dialogue_box != null and not dialogue_box.is_open():
 				dialogue_box.play(DialogueScript.load_file(TV_DIALOGUE)))
 	if _father_spot != null:
-		_father_spot.enabled = FathersHandsMemory.is_available()
+		_refresh_father_spot()
+		# The last requirement can be met in this very room (his story).
+		GameState.flag_changed.connect(_on_flag_changed)
 		_father_spot.entered.connect(func(_p: Player) -> void: stand_where_he_stood())
+
+
+func _refresh_father_spot() -> void:
+	_father_spot.enabled = FathersHandsMemory.is_available()
+
+
+func _on_flag_changed(_flag: StringName, _value: Variant) -> void:
+	_refresh_father_spot.call_deferred()
 
 
 func stand_where_he_stood() -> void:

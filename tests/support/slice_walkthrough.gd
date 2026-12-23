@@ -71,7 +71,8 @@ func walk(to: Vector2) -> bool:
 			return false
 		if tree.current_scene != scene or level() == null:
 			return true
-		if level().player.global_position.distance_to(to) <= 12.0:
+		# A sped-up test covers more ground a frame (walker.gd).
+		if level().player.global_position.distance_to(to) <= maxf(12.0, _walker.call(&"_stride", level().player) * 1.5):
 			return true
 		notes.append("  (stopped on the way at %s: something to answer)" % level().player.global_position.round())
 		await settle()

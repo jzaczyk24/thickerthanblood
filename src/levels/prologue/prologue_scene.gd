@@ -15,19 +15,16 @@ const STAGE_FLAG: StringName = &"pro_stage"
 const PROLOGUE_DIR: String = "res://src/levels/prologue/"
 ## James's Before Eleven cast (tools/bake_before_eleven.gd).
 const CAST_DIR: String = "res://assets/characters/prologue/"
-## James's Before Eleven portraits (PR 33) and the adult brothers (PR 13).
+## James's Before Eleven portraits (PR 33).
 const PORTRAITS: String = "res://assets/portraits/prologue/128/"
-const BROTHERS: String = "res://assets/portraits/brothers/128/"
 const PORTRAITS_1990: Dictionary[String, String] = {
 	"sergio": PORTRAITS + "sergio_1990_", "alex": PORTRAITS + "alex_1990_",
 	"dad": PORTRAITS + "dad_1990_", "mom": PORTRAITS + "mom_1990_",
 	"ettore": PORTRAITS + "ettore_1990_", "lou": PORTRAITS + "lou_1990_",
 	"baker": PORTRAITS + "baker_1990_", "darius": "res://assets/portraits/party/128/darius_1990_",
 }
-## 2002: Sergio is the adviser and Alex the heir in the brothers' set.
-const PORTRAITS_2002: Dictionary[String, String] = {
-	"sergio": BROTHERS + "adviser_", "alex": BROTHERS + "heir_", "ettore": PORTRAITS + "ettore_2002_",
-}
+## 2002: the neighborhood's own set.
+const PORTRAITS_2002: Dictionary[String, String] = DialoguePortraits.PARTY_2002
 
 const MORALES_HOUSE: String = PROLOGUE_DIR + "morales_house.tscn"
 const STREET: String = PROLOGUE_DIR + "street_1990.tscn"
@@ -36,6 +33,7 @@ const ALEX_ROOM: String = PROLOGUE_DIR + "alex_room.tscn"
 const SERGIO_ROOM: String = PROLOGUE_DIR + "sergio_room.tscn"
 const LOU_LANDING: String = PROLOGUE_DIR + "lou_landing.tscn"
 const BAKERY: String = PROLOGUE_DIR + "bakery.tscn"
+const HINTS: String = "res://data/dialogue/prologue_hints.txt"
 ## Where the hand truck is between scenes: "" (under Lou's fridge), "pushed"
 ## (Sergio has the handles), "lou_stoop", "seller", "bakery".
 const CART_FLAG: StringName = &"pro_cart_at"
@@ -57,6 +55,8 @@ const START: String = MORALES_HOUSE
 var alex: Follower
 ## The hand truck, if this place has it.
 var cart: HandTruck
+## Short on-screen instructions for the current step.
+var hint: StageHint
 var _scripts: Dictionary[String, DialogueScript] = {}
 var _fade_rect: ColorRect
 var _leaving: bool = false
@@ -75,6 +75,11 @@ func _ready() -> void:
 		_dress(player.get_node(^"%Sprite"), CAST_DIR + "sergio_1990_frames.tres")
 		if alex != null:
 			_dress(alex.get_node(^"%Sprite"), CAST_DIR + "alex_1990_frames.tres")
+	hint = StageHint.new()
+	hint.name = "StageHint"
+	hint.prompt = interact_prompt
+	hint.dialogue_box = dialogue_box
+	add_child(hint)
 	var layer := CanvasLayer.new()
 	layer.name = "Fade"
 	layer.layer = 40
@@ -86,6 +91,11 @@ func _ready() -> void:
 	layer.add_child(_fade_rect)
 	lock()
 	_start.call_deferred()
+
+
+## 1990: the kid following along isn't in the party yet.
+func companion_id() -> StringName:
+	return &""
 
 
 ## The beat this place is in (see [constant STAGE_FLAG]).
@@ -152,6 +162,14 @@ func walk_player_to(point: Vector2, speed: float = 90.0, face_after: Vector2 = V
 		player.facing = face_after
 
 
+## Shows the hint [param id] from data/dialogue/prologue_hints.txt, for
+## [param seconds] or until cleared when 0.
+func show_hint(id: StringName, seconds: float = 3.0) -> void:
+	if not _scripts.has(HINTS):
+		_scripts[HINTS] = DialogueScript.load_file(HINTS)
+	hint.show_text(str(_scripts[HINTS].sections[id][0]["text"]), seconds)
+
+
 ## Fades out and goes to [param level] at [param spawn], with the shared
 ## places set to [param stage].
 func go_to(level: String, spawn: StringName, stage: StringName, fade_seconds: float = 0.8) -> void:
@@ -170,30 +188,23 @@ func go_to(level: String, spawn: StringName, stage: StringName, fade_seconds: fl
 	get_tree().change_scene_to_file.call_deferred(level)
 
 
-## Shows what Sergio is carrying (a bag, a stack of plates) over his head:
-## James's cutout where there is one, else a labelled box. Empty text
-## clears it.
+## Shows what Sergio is carrying (the bag, the good plates) in his hands,
+## James's cutout. Things with no art yet (socks) just aren't drawn. Empty
+## text clears it.
 func carry(text: String) -> void:
 	var old: Node = player.get_node_or_null(^"Carried")
 	if old != null:
 		old.free()
 	if text.is_empty():
 		return
-	var marker := Node2D.new()
+	var marker := CarriedItem.new(CarriedItem.Hold.FRONT if text == "GOOD PLATES" else CarriedItem.Hold.SIDE)
 	marker.name = "Carried"
-	marker.position = Vector2(0, -70)
 	var art_path: String = CARRIED_ART.get(text, "")
-	if art_path.is_empty():
-		var box := ColorRect.new()
-		box.color = Color(0.9, 0.88, 0.8)
-		box.position = Vector2(-9, -6)
-		box.size = Vector2(18, 8)
-		marker.add_child(box)
-	else:
-		var item := Sprite2D.new()
+	var item := Sprite2D.new()
+	item.name = "Art"
+	if not art_path.is_empty():
 		item.texture = load(art_path)
-		item.offset = Vector2(0, -item.texture.get_height() / 2.0 + 2.0)
-		marker.add_child(item)
+	marker.add_child(item)
 	var label := Label.new()
 	label.text = text
 	label.add_theme_font_size_override(&"font_size", 8)

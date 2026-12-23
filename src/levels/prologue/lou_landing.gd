@@ -38,6 +38,8 @@ func _hold_it() -> void:
 	lock()
 	await say(&"landing")
 	lock()
+	# He only changes his grip once the stick is let go; say so.
+	show_hint(&"let_go", 0.0)
 	while player.read_move_input() != Vector2.ZERO:
 		await get_tree().physics_frame
 	_alex_carrying = false
@@ -49,6 +51,7 @@ func _hold_it() -> void:
 	tween.tween_property(alex, ^"global_position", at, 0.2)
 	await tween.finished
 	_alex_carrying = true
+	hint.clear()
 	unlock()
 
 

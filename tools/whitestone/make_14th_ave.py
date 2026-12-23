@@ -18,22 +18,33 @@ Avenue sits on the same rows as in the 150th St level (rows 59-67 there,
 """
 import json
 import os
+import sys
 
-W, H = 96, 30
-B_ROW, ROAD, T_ROW = 11, range(12, 19), 19
-CENTRE = 15
+B_ROW = 11
 NORTH_WALK, SOUTH_WALK = 10, 20
 NORTH_FRONT, SOUTH_FRONT = 8, 26
 PALETTE = {"residential_a": 1, "retail": 2, "residential_b": 4, "food": 6, "outbuilding": 7}
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True
+import world  # noqa: E402
 OUT = os.path.join(HERE, "..", "data")
 
 
 class Block:
-    def __init__(self, name, about):
-        self.name = name
+    """One map's blockout. map_id is its entry in the street table, which
+    gives its size; avenue_row is the row of the avenue's north kerb, or None
+    for a map with no east-west street."""
+
+    def __init__(self, map_id, about, avenue_row=B_ROW):
+        self.map_id = map_id
         self.about = about
-        self.ground = [["."] * W for _ in range(H)]
+        self.w, self.h = world.load()["maps"][map_id]["size"]
+        self.b_row = avenue_row if avenue_row is not None else -1
+        self.road = range(avenue_row + 1, avenue_row + 8) if avenue_row is not None else range(0)
+        self.t_row = avenue_row + 8 if avenue_row is not None else -1
+        self.centre = avenue_row + 4 if avenue_row is not None else -1
+        self.ground = [["."] * self.w for _ in range(self.h)]
         self.solid = {}
         self.buildings = []
         self.spots = {}
@@ -41,68 +52,89 @@ class Block:
         self.side_streets = []
 
     def set(self, x, y, c):
-        if 0 <= x < W and 0 <= y < H:
+        if 0 <= x < self.w and 0 <= y < self.h:
             self.ground[y][x] = c
 
-    def avenue(self):
-        for x in range(W):
-            self.set(x, NORTH_WALK, "s")
-            self.set(x, B_ROW, "B")
-            for y in ROAD:
-                self.set(x, y, "h" if y == CENTRE else "a")
-            self.set(x, T_ROW, "T")
-            self.set(x, SOUTH_WALK, "s")
+    def avenue(self, x0=0):
+        """The east-west street, from column x0 to the east edge."""
+        for x in range(x0, self.w):
+            self.set(x, self.b_row - 1, "s")
+            self.set(x, self.b_row, "B")
+            for y in self.road:
+                self.set(x, y, "h" if y == self.centre else "a")
+            self.set(x, self.t_row, "T")
+            self.set(x, self.t_row + 1, "s")
 
-    def side_street(self, road_x0, name):
-        """A north-south street: sidewalk, kerb, 7 lanes of road, kerb, sidewalk."""
+    def side_street(self, road_x0, name, north=True, south=True, west=True):
+        """A north-south street: sidewalk, kerb, 7 lanes of road, kerb,
+        sidewalk. north, south and west say which arms the crossing has: a
+        missing one is a straight sidewalk (a T, not a crossroads)."""
         road = range(road_x0, road_x0 + 7)
         mid = road_x0 + 3
         self.side_streets.append((road_x0 - 2, road_x0 + 8))
-        for y in range(H):
-            if y in ROAD:
-                # Crosswalks across 14th Avenue at each kerb line.
-                self.set(road_x0 - 1, y, "z")
+        for y in range(self.h):
+            if y in self.road:
+                # Crosswalks across the avenue at each kerb line.
+                if west:
+                    self.set(road_x0 - 1, y, "z")
+                else:
+                    self.set(road_x0 - 2, y, "s")
+                    self.set(road_x0 - 1, y, "R")
                 self.set(road_x0 + 7, y, "z")
                 for x in road:
-                    self.set(x, y, "a" if y != CENTRE else "h")
+                    self.set(x, y, "a" if y != self.centre else "h")
+                continue
+            if (y <= self.b_row and not north) or (y >= self.t_row > 0 and not south):
                 continue
             self.set(road_x0 - 2, y, "s")
             self.set(road_x0 - 1, y, "R")
             self.set(road_x0 + 7, y, "L")
             self.set(road_x0 + 8, y, "s")
             for x in road:
-                if y in (B_ROW, T_ROW):
+                if y in (self.b_row, self.t_row):
                     self.set(x, y, "v")
                 else:
                     self.set(x, y, "l" if x == mid else "a")
-        self.labels.append({"x": mid, "y": 3, "kind": "street", "name": name})
+        self.labels.append({"x": mid, "y": 3 if north else self.h - 4, "kind": "street", "name": name})
+
+    def house_row(self, front, columns, first=0):
+        """Houses side by side with their front walls on row front.
+        columns: (x0, x1) pairs."""
+        for i, (x0, x1) in enumerate(columns):
+            self.front_building("House %d-%d" % (front, i + 1), x0, x1,
+                                "residential_a" if (i + first) % 2 else "residential_b", front)
 
     def building(self, name, x0, x1, palette, north=True, depth=6, frontage="."):
         """Cells x0..x1. North side: rows 3..8, front (bottom) wall on 14th
         Avenue's side. South side: rows 21..26, front wall facing south like
         every front in the art pack."""
-        y1 = NORTH_FRONT if north else SOUTH_FRONT
+        self.front_building(name, x0, x1, palette, NORTH_FRONT if north else SOUTH_FRONT, depth)
+        if north:
+            for x in range(x0, x1 + 1):
+                self.set(x, NORTH_FRONT + 1, frontage)
+
+    def front_building(self, name, x0, x1, palette, y1, depth=6):
         y0 = y1 - depth + 1
         row = PALETTE[palette]
         for x in range(x0, x1 + 1):
             for y in range(y0, y1 + 1):
                 col = (2 if x % 2 else 1) if y == y1 else 0
-                self.solid[(x, y)] = [col, row]
-            if north:
-                self.set(x, NORTH_FRONT + 1, frontage)
+                self.solid[(x, y)] = [col, row, len(self.buildings)]
         self.buildings.append({"name": name, "palette": palette, "bounds": [x0, y0, x1, y1]})
 
     def spot(self, name, x, y):
         self.spots[name] = [x, y]
 
     def write(self, path):
+        barriers = world.seal_edges(self.map_id, self.ground, self.solid)
         data = {
             "about": self.about,
-            "size": [W, H],
+            "size": [self.w, self.h],
             "metres_per_tile": 2,
-            "avenue_rows": {"north_kerb": B_ROW, "road": [ROAD.start, ROAD.stop - 1], "south_kerb": T_ROW},
-            "ground": ["".join(r) for r in self.ground],
-            "solids": [[x, y, v[0], v[1]] for (x, y), v in sorted(self.solid.items())],
+                        "ground": ["".join(r) for r in self.ground],
+            "solids": [[x, y, v[0], v[1], v[2] if len(v) > 2 else -1] for (x, y), v in sorted(self.solid.items())],
+            "barriers": barriers,
+            "seams": world.seams_of(self.map_id),
             "props": [],
             "labels": self.labels,
             "buildings": self.buildings,
@@ -114,7 +146,7 @@ class Block:
 
 
 def west():
-    b = Block("west", "14th Avenue, Whitestone: 149th Street to the 150th Street level. Authored "
+    b = Block("14th_west", "14th Avenue, Whitestone: 149th Street to the 150th Street level. Authored "
               "by tools/whitestone/make_14th_ave.py; street order and spacing from OpenStreetMap.")
     b.avenue()
     b.side_street(15, "149th St")
@@ -143,10 +175,11 @@ def west():
 
 
 def east():
-    b = Block("east", "14th Avenue, Whitestone: the 150th Street level to Clintonville Street. "
+    b = Block("14th_east", "14th Avenue, Whitestone: the 150th Street level to Clintonville Street. "
               "Authored by tools/whitestone/make_14th_ave.py; street order and spacing from OpenStreetMap.")
     b.avenue()
-    b.side_street(37, "150th Pl")
+    # OpenStreetMap has no 150th Pl north of 14th Avenue: a T.
+    b.side_street(37, "150th Pl", north=False)
     b.side_street(83, "Clintonville St")
     b.labels.append({"x": 60, "y": 15, "kind": "street", "name": "14th Ave"})
     b.building("House E1", 2, 9, "residential_b")
@@ -155,6 +188,7 @@ def east():
     # James's bakery front (assets/environment/whitestone/shops/bakery.png)
     # is 8 x 7 tiles: the building is the 8 tiles under it.
     b.building("Bakery", 26, 33, "food", frontage="s")
+    b.building("House E1c", 36, 43, "residential_a")
     b.building("Lawn chair house", 47, 53, "residential_b")
     b.building("Garage", 54, 57, "outbuilding", depth=3)
     for x in range(54, 58):

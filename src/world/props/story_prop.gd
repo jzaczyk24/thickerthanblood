@@ -74,6 +74,10 @@ func _ready() -> void:
 		move_child(art_sprite, 0)
 
 
+func _shows_rectangle() -> bool:
+	return art == null and super()
+
+
 func set_label(text: String) -> void:
 	label_text = text
 	if _label != null:

@@ -48,6 +48,15 @@ const CHECK_CHALLENGE: String = "check_challenge_"
 
 const QUEST_DONE: String = "quest_done_"
 
+## Substory #01, Pinche Gato (Milestone 0.1, Task 19).
+const CAN_OF_TUNA: String = "res://data/items/quest/can_of_tuna.tres"
+const TUNA_LOOT: StringName = &"pinche_gato_tuna"
+const TOUGH_GUYS: String = "res://data/encounters/pinche_gato_tough_guys.tres"
+
+## A fight a conversation asked for with [code]~ do pinche_gato_fight[/code]:
+## it starts once the talking is done ([method begin_requested_fight]).
+static var requested_fight: EncounterData
+
 
 static func is_code_flag(flag: StringName) -> bool:
 	if CODE_FLAGS.has(flag):
@@ -79,6 +88,27 @@ static func handle(event: StringName) -> PackedStringArray:
 	var coffee: ItemData = load(COFFEE)
 	var package: ItemData = load(MISSING_DELIVERY)
 	match name:
+		"pinche_gato_fight":
+			var fight: EncounterData = load(TOUGH_GUYS)
+			if not GameState.is_flag_set(fight.get_won_flag()):
+				requested_fight = fight
+		"give_can_of_tuna":
+			# Free, and once: the loot flag guards it, not the player's money.
+			notes.append_array(GameState.award_loot(TUNA_LOOT, [load(CAN_OF_TUNA) as ItemData]))
+		"pinche_gato_handoff":
+			# Pippo is in Mrs. Russo's arms: he shows beside her from here on.
+			GameState.set_flag(&"pg_pippo_home")
+		"pg_old_man_walks_over":
+			pass # His WalkOnEvent node does it.
+		"pg_man_points", "pg_sergio_walks_off":
+			pass # His PizzaWalkOff node does it.
+		"use_can_of_tuna":
+			GameState.inventory.remove(load(CAN_OF_TUNA) as ItemData)
+		"pinche_gato_lunch":
+			# Mrs. Russo's lunch: everyone back to full health and stamina. No cash.
+			for member: CharacterState in GameState.party.members:
+				member.heal(member.get_max_health())
+				member.restore_stamina(member.get_max_stamina())
 		"check_coffee_round":
 			GameState.set_flag(&"summit_has_coffee", GameState.inventory.has(coffee, SUMMIT_ROUND))
 		"pour_coffee_round":
@@ -107,6 +137,24 @@ static func handle(event: StringName) -> PackedStringArray:
 		_:
 			push_warning("unknown world event %s" % name)
 	return notes
+
+
+## Starts the fight a conversation asked for, from [param player]'s spot.
+## True if a fight began (the scene is changing).
+static func begin_requested_fight(tree: SceneTree, player: Node2D) -> bool:
+	var fight: EncounterData = requested_fight
+	requested_fight = null
+	if fight == null or player == null or GameState.is_flag_set(fight.get_won_flag()):
+		return false
+	var facing: Vector2 = Vector2.DOWN
+	var value: Variant = player.get(&"facing")
+	if value is Vector2:
+		facing = value
+	if player.has_method(&"lock_controls"):
+		player.call(&"lock_controls", &"encounter")
+	GameState.start_encounter(fight, player.global_position, facing)
+	tree.change_scene_to_file.call_deferred(GameState.COMBAT_SCENE)
+	return true
 
 
 static func lesson_today_flag(tree_id: StringName) -> StringName:

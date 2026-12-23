@@ -9,6 +9,10 @@ signal talked
 ## A file in data/dialogue/, in James's plain-text format.
 @export_file("*.txt") var dialogue_path: String = ""
 @export var dialogue_section: StringName = DialogueScript.START
+## A conversation this character shares with others (the lawn chair summit):
+## while [member group_quest] is active they lead into it instead of their own.
+@export var group_quest: StringName = &""
+@export_file("*.txt") var group_dialogue_path: String = ""
 ## Wired by the level (call down): the box this NPC talks through.
 @export var dialogue_box: DialogueBox
 ## What this NPC sells, if anything. "~ do open_shop" in their dialogue
@@ -63,7 +67,7 @@ func get_prompt_anchor() -> Vector2:
 		var frame: Texture2D = _sprite.sprite_frames.get_frame_texture(_sprite.animation, 0)
 		if frame != null:
 			height = frame.get_height()
-	return _sprite.global_position + Vector2(0.0, _sprite.offset.y - height / 2.0)
+	return _sprite.global_position + Vector2(0.0, (_sprite.offset.y - height / 2.0) * _sprite.scale.y)
 
 
 func face(direction: int) -> void:
@@ -73,14 +77,15 @@ func face(direction: int) -> void:
 
 ## Turns toward [param target] and starts this NPC's conversation.
 func talk_to(target: Node2D) -> void:
-	if dialogue_path.is_empty():
+	var path: String = current_dialogue_path()
+	if path.is_empty():
 		# A story scene's director decides what talking to them does.
 		face(Direction8.to_index(target.global_position - global_position))
 		talked.emit()
 		return
 	if dialogue_box == null or dialogue_box.is_open():
 		return
-	var dialogue: DialogueScript = DialogueScript.load_file(dialogue_path)
+	var dialogue: DialogueScript = DialogueScript.load_file(path)
 	if not dialogue.is_valid():
 		push_error("\n".join(dialogue.errors))
 		return
@@ -90,6 +95,13 @@ func talk_to(target: Node2D) -> void:
 	dialogue_box.closed.connect(_on_dialogue_closed, CONNECT_ONE_SHOT)
 	talked.emit()
 	dialogue_box.play(dialogue, dialogue_section)
+
+
+## The file a talk would play now: the shared one while it applies.
+func current_dialogue_path() -> String:
+	if group_quest != &"" and not group_dialogue_path.is_empty() and Quests.is_active(group_quest):
+		return group_dialogue_path
+	return dialogue_path
 
 
 ## Walks to [param point] at [param speed] px/s with the walk cycle, facing
@@ -143,6 +155,12 @@ func _on_dialogue_closed() -> void:
 		var scene: Node = get_tree().current_scene
 		var player: Node2D = scene.get_node_or_null(^"%Player") as Node2D if scene != null else null
 		if Challenges.begin_requested(get_tree(), player):
+			_notes = PackedStringArray()
+	# ~ do pinche_gato_fight: the street fight starts once the talking is done.
+	if WorldEvents.requested_fight != null and is_inside_tree():
+		var arena: Node = get_tree().current_scene
+		var fighter: Node2D = arena.get_node_or_null(^"%Player") as Node2D if arena != null else null
+		if WorldEvents.begin_requested_fight(get_tree(), fighter):
 			_notes = PackedStringArray()
 	last_notes = _notes
 	_notes = PackedStringArray()

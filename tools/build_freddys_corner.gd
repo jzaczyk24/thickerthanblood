@@ -14,6 +14,7 @@ extends SceneTree
 
 const OUTPUT: String = "res://src/levels/whitestone_150th_st/freddys_corner.tscn"
 const ART: String = "res://assets/environment/whitestone/"
+const Parts := preload("res://tools/level_parts.gd")
 const PROP_SCENE: String = "res://src/world/props/street_prop.tscn"
 const SOURCE: int = 0
 
@@ -50,6 +51,9 @@ const LEAF_KERB_CELLS: Array[Vector2i] = [Vector2i(28, 52)]
 ## Poles stand on the kerb edge, clear of the one-tile walking lane.
 const PROPS: Array[Array] = [
 	["Lamp", "props/lamp_150.png", Vector2(924, 1912), Vector2i(45, 156), 4.0],
+	# The low brick planter by the entrance is part of Freddy's art and solid.
+	# With flowers in it, it reads as one.
+	["PlanterMums", "props/mums.png", Vector2(850, 1829), Vector2i(14, 28), 0.0],
 	["Hydrant", "props/hydrant.png", Vector2(920, 1572), Vector2i(11, 32), 6.0],
 ]
 
@@ -89,6 +93,9 @@ func _initialize() -> void:
 		prop.set(&"base", spec[3])
 		prop.set(&"footprint_radius", spec[4])
 		_own(root, root, prop)
+		if spec[0] == "Lamp":
+			var hood: Neighborhood = load(Parts.NEIGHBORHOOD)
+			Parts.add_lamp_sign(root, prop, hood, hood.to_shared("150th", spec[2] as Vector2))
 
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)

@@ -1,0 +1,68 @@
+# Prologue / On-screen hints for the 1990 errand (playtest 01).
+# PLACEHOLDER wording: these are instructions, not anyone's dialogue. Edit the
+# words freely. {interact} and {move} become the current device's buttons.
+# The "post_*", "drag_*" lines are from James's playtest brief.
+
+== start
+PLACEHOLDER
+
+== play
+Skate into the puck to shoot it at the net. {move}
+
+== post_first
+{interact}  Grab post (either end of the net)
+
+== drag_up
+Hold ↑ to move to curb
+
+== drag_down
+Hold ↓ to put back
+
+== game_on
+The game's on. Clear the net first.
+
+== lou_door
+Through Lou's brown door.
+
+== let_go
+Let go, then push again.
+
+== to_seller
+The stereo seller is past the bakery  →
+
+== to_car
+←  Take the stereo to Ettore's car.
+
+== grab_cart
+The hand truck is ready. {interact} to grab it.
+
+== load_first
+Load the stereo onto the hand truck.
+
+== set_down
+Set the hand truck down in the empty spot by the stoop.
+
+== bring_cart
+This spot is for the hand truck.
+
+== fridge_first
+Lou's refrigerator goes upstairs first.
+
+== car_first
+The stereo goes in Ettore's car.
+
+== wheel_over
+Wheel the stereo over to the car.
+
+== zip_up
+Packed. Zip up the bag to leave.
+
+== to_bakery
+Take the hand truck into the bakery.
+
+== cart_inside
+The hand truck stays at the bakery first.
+
+# Wording approved by James (playtest 04).
+== tapes
+Pick a tape from the milk crate.

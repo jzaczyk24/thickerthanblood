@@ -79,12 +79,14 @@ func test_spawn_is_clear_and_sidewalk_runs_south() -> void:
 func test_150th_street_open_from_12th_road_to_the_parkway() -> void:
 	# The southbound lane, one column east of the centre line, must have no
 	# solid tile from the top of the map past 14th Avenue to the parkway service road.
+	# Row 0 is the barricade where the block north isn't built (ADR 0027).
 	var lines: Array[Vector2i] = ground.get_used_cells_by_id(0, CENTRE_LINE_ATLAS)
 	assert_true(lines.size() > 100, "centre line painted")
 	var column: int = lines[0].x + 1
 	var height: int = ground.get_used_rect().size.y
 	var open_rows: int = 0
-	for y: int in range(height):
+	assert_true(buildings.get_cell_source_id(Vector2i(column, 0)) != -1, "north end barricaded")
+	for y: int in range(1, height):
 		if buildings.get_cell_source_id(Vector2i(column, y)) != -1:
 			break
 		open_rows += 1
@@ -133,3 +135,23 @@ func test_debug_overlay_and_labels_start_hidden() -> void:
 	var fresh: DebugOverlay = scene.instantiate()
 	assert_true(not fresh.visible, "every level's overlay inherits hidden")
 	fresh.free()
+
+
+## Playtest 02: a building ended in a single front tile near (60, 90). Every
+## front wall is at least two tiles (map-edge slivers aside).
+func test_no_building_ends_in_a_one_tile_front() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/data/150th_street_blockout.json"))
+	var owner: Dictionary[Vector2i, int] = {}
+	for entry: Array in data["solids"]:
+		if int(entry[4]) >= 0:
+			owner[Vector2i(int(entry[0]), int(entry[1]))] = int(entry[4])
+	var width: int = int(data["size"][0])
+	var lone := PackedStringArray()
+	for cell: Vector2i in owner:
+		var id: int = owner[cell]
+		var is_front: Callable = func(c: Vector2i) -> bool:
+			return owner.get(c, -1) == id and owner.get(c + Vector2i.DOWN, -1) != id
+		if cell.x > 0 and cell.x < width - 1 and is_front.call(cell) and owner.get(cell + Vector2i.UP, -1) == id \
+				and not is_front.call(cell + Vector2i.LEFT) and not is_front.call(cell + Vector2i.RIGHT):
+			lone.append(str(cell))
+	assert_true(lone.is_empty(), "one-tile fronts at %s" % ", ".join(lone))

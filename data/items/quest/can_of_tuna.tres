@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"can_of_tuna"
+display_name = "Can of Tuna"
+description = "Apparently, everybody has a price. Even Pippo."
+usable_in_combat = false
+quest_item = true

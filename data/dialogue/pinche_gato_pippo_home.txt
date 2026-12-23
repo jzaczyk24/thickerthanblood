@@ -1,0 +1,9 @@
+# Substory #01: Pinche Gato. Pippo at Mrs. Russo's, for good once he is home
+# (Milestone 0.1 Task 19, section 9): petting him is only petting him. No
+# reward, no restore, nothing hidden. The narration is the script's own
+# "Pippo purrs." PLACEHOLDER otherwise.
+
+== start
+~ do sfx_purr
+Pippo purrs.
+-> END

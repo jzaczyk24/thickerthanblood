@@ -34,7 +34,7 @@ normal = Vector2(-1, 0)
 distance = -640.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aks0h"]
-size = Vector2(60, 40)
+size = Vector2(60, 36)
 
 [node name="Bakery" type="Node2D" unique_id=1124886898]
 script = ExtResource("1_2my8b")
@@ -92,18 +92,25 @@ size = Vector2(62, 160)
 color = Color(0, 0, 0, 0)
 
 [node name="Solid4" parent="World" unique_id=208108039 instance=ExtResource("5_11u5n")]
-position = Vector2(476, 254)
-size = Vector2(328, 134)
+position = Vector2(476, 262)
+size = Vector2(328, 142)
 color = Color(0, 0, 0, 0)
+
+[node name="ForeCase" type="Polygon2D" parent="World" unique_id=623632945]
+texture_filter = 2
+position = Vector2(0, 200)
+texture = ExtResource("2_85hhi")
+polygon = PackedVector2Array(316, -56, 322, -69, 333, -76, 350, -81, 362, -74, 376, -62, 640, -61, 640, 0, 316, 0)
+uv = PackedVector2Array(583.6125, 266, 594.6937, 241.98611, 615.00934, 229.05556, 646.40625, 219.81944, 668.5687, 232.75, 694.425, 254.91667, 1182, 256.7639, 1182, 369.44443, 583.6125, 369.44443)
 
 [node name="CounterSpot" parent="World" unique_id=659951483 instance=ExtResource("5_11u5n")]
 unique_name_in_owner = true
-position = Vector2(245, 202)
+position = Vector2(296, 262)
 script = ExtResource("6_e3dfi")
 label_text = ""
 solid = false
 interactive = true
-reach = Vector2(80, 60)
+reach = Vector2(76, 88)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
@@ -150,7 +157,7 @@ player = NodePath("../World/Player")
 
 [node name="DoorZone" type="Area2D" parent="." unique_id=1153238425]
 unique_name_in_owner = true
-position = Vector2(166, 204)
+position = Vector2(166, 202)
 collision_layer = 0
 collision_mask = 2
 monitorable = false

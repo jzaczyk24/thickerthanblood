@@ -29,3 +29,5 @@ extends Resource
 ## inventory, so it can't be spent in shops or counted as resale goods.
 @export var fund_label: String = ""
 @export var fund_cents: int = 0
+## Achievement unlocked once on completion ([Achievements]); empty for none.
+@export var achievement: StringName = &""

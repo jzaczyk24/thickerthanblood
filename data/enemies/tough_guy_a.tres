@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="1_tw2o5"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_kx1pf"]
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_tska3"]
+[ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="4_krq7u"]
+[ext_resource type="Resource" path="res://data/items/candy_bar.tres" id="5_m8p4q"]
+
+[sub_resource type="Resource" id="Resource_tga"]
+script = ExtResource("1_tw2o5")
+max_health = 50
+max_stamina = 10
+attack = 13
+defense = 3
+speed = 11
+technique = 6
+luck = 6
+
+[resource]
+script = ExtResource("2_kx1pf")
+id = &"tough_guy_a"
+display_name = "Tough Guy"
+base_stats = SubResource("Resource_tga")
+special = ExtResource("4_krq7u")
+special_chance = 0.3
+skills = Array[ExtResource("3_tska3")]([ExtResource("4_krq7u")])
+weaknesses = Array[StringName]([&"kick"])
+steal_item = ExtResource("5_m8p4q")

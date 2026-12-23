@@ -91,8 +91,8 @@ size = Vector2(40, 176)
 color = Color(0, 0, 0, 0)
 
 [node name="Solid4" parent="World" unique_id=1594400271 instance=ExtResource("5_8p6k3")]
-position = Vector2(172, 196)
-size = Vector2(44, 96)
+position = Vector2(165, 218)
+size = Vector2(30, 118)
 color = Color(0, 0, 0, 0)
 
 [node name="Solid5" parent="World" unique_id=776136532 instance=ExtResource("5_8p6k3")]

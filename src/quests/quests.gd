@@ -114,6 +114,8 @@ static func complete(id: StringName) -> PackedStringArray:
 		GameState.set_flag(flag)
 	if quest.progression_event != &"":
 		notes.append_array(GameState.progression_event(quest.progression_event))
+	if quest.achievement != &"":
+		Achievements.unlock(quest.achievement)
 	return notes
 
 

@@ -156,3 +156,13 @@ note when it's picked up.
   with `Input.action_press()` and step real physics frames.
 - Every level gets a smoke test that it loads and is wired correctly.
 - The runner is a ~60-line `SceneTree` script; see ADR 0005 for why no addon.
+
+## Map button everywhere (playtest 03)
+
+`Level` gives every walkable scene the map button (M, pad Y). Scenes a street table knows
+(`data/neighborhoods/*.tres`, found automatically) get `NeighborhoodMap`: streets, or a
+shop's front door on the parent map with the interior's name. Every other walkable scene
+gets `AreaMap`, a page with its name and no streets, from one line in
+`src/neighborhood/map_areas.gd`. A new neighborhood needs its own table and `.tres`
+(tools/build_neighborhood.gd currently reads and writes Whitestone's only). A test fails if a
+level scene has neither.

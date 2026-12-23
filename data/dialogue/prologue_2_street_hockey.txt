@@ -2,6 +2,21 @@
 # The shouts are James's, word for word (QUEENS_DEEP_CUTS.md, Whitestone;
 # TTB-Playable-Prologue.md, beat 2). The kids have no portraits.
 
+# The boys come up the sidewalk. (Suggested lines, playtest 01.)
+== callout
+Kid: Yo, Morales! We need two!
+Sergio (neutral): One shift.
+Alex (exasperated): We’re supposed to be picking up the stereo.
+Sergio (smirk): I said one shift.
+
+# The net is back. Lou and the refrigerator are right there.
+# (Suggested lines, playtest 01.)
+== handoff
+Alex (neutral): There’s your hand truck.
+Sergio (neutral): Yeah.
+Alex (neutral): There’s a refrigerator on it.
+Sergio (neutral): Yeah.
+
 # A kid yells.
 == start
 Kid: CAR!

@@ -6,6 +6,9 @@ extends AnimatedSprite2D
 ## idle_se, walk_se ... (lower-case Direction8 names). Reusable by any actor:
 ## call [method show_state] whenever facing or movement changes.
 
+## Drawn at [constant MapScale.CHARACTER] about the feet. Off for battle
+## sprites and art reviews.
+var map_scaled: bool = true
 var _direction: int = Direction8.SOUTH
 var _moving: bool = false
 ## A held pose (pose_<name> in the frames, drawn facing east) that replaces
@@ -17,6 +20,9 @@ var _pose_kept_walking: bool = false
 
 
 func _ready() -> void:
+	# The offset is local, so the feet stay on the node's origin.
+	if map_scaled:
+		scale = Vector2.ONE * MapScale.CHARACTER
 	_apply()
 
 

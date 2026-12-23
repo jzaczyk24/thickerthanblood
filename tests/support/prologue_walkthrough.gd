@@ -345,7 +345,11 @@ func _until(done: Callable, max_seconds: float) -> bool:
 func street_hockey(options: Dictionary) -> void:
 	await place(Vector2(305, 280), Vector2.RIGHT)
 	var lvl: PrologueScene = level()
-	if not await _until(func() -> bool: return int(lvl.get(&"hockey")) == 1, 10.0):
+	if not await until_talking(10.0):
+		fail("no kid called out")
+		return
+	await talk()
+	if not await _until(func() -> bool: return int(lvl.get(&"hockey")) == 1 and player().controls_enabled, 10.0):
 		fail("never took a shift")
 		return
 	await frames(10)
@@ -380,11 +384,11 @@ func street_hockey(options: Dictionary) -> void:
 		fail("couldn't take the post to put the net back")
 		return
 	await hold(&"move_down", func() -> bool: return flag(&"pro_goal_back"), 600)
-	await until_free()
-	await use_npc(node("StickKid"), Vector2.DOWN)
-	await frames(4)
+	if not await until_talking(20.0):
+		return
+	await settle()
 	if not flag(&"pro_hockey_done"):
-		fail("the sticks were never handed off")
+		fail("the game never finished")
 
 
 func street(options: Dictionary) -> void:
@@ -414,7 +418,7 @@ func street(options: Dictionary) -> void:
 	cart = node("HandTruck")
 	await use_cart(cart)
 	if options.get("baker", true):
-		await push_into(Vector2(832, 300), P.BAKERY)
+		await push_into(Vector2(832, 290), P.BAKERY)
 		await settle()
 		if not flag(&"pro_baker_joke"):
 			fail("no word from the baker")
@@ -438,7 +442,7 @@ func street(options: Dictionary) -> void:
 	await settle()
 	if not flag(&"pro_trunk_tried"):
 		fail("didn't try the trunk")
-	await push_into(Vector2(832, 300), P.BAKERY)
+	await push_into(Vector2(832, 290), P.BAKERY)
 	await settle()
 	await use_prop(node("CounterSpot"), Vector2.DOWN)
 	await settle()
@@ -523,7 +527,7 @@ func left_channel(options: Dictionary) -> void:
 	if not flag(&"pro_turned_up"):
 		fail("the volume never went up")
 	on_beat.call("5_left_channel")
-	await use_prop(node("Bed"), Vector2.LEFT)
+	await use_prop(node("Bed"), Vector2.DOWN)
 	if await until_talking(30.0):
 		on_beat.call("5_ettore_in_doorway")
 		await talk()
@@ -580,10 +584,7 @@ func packing(options: Dictionary) -> void:
 	on_beat.call("6_packed")
 	if not (flag(&"pro_shirts_packed") and flag(&"pro_socks_packed")):
 		fail("not packed")
-	if options.get("ride", "come_up") == "come_up":
-		await use_npc(node("Ettore"), Vector2.RIGHT)
-	else:
-		await use_prop(node("Bag"), Vector2.LEFT)
+	await use_prop(node("Bag"), Vector2.RIGHT if options.get("ride", "come_up") == "come_up" else Vector2.LEFT)
 
 
 func bakery_stop() -> void:
@@ -601,10 +602,13 @@ func drawer() -> void:
 	if not await arrive(P.MALBA_HOUSE, 60.0):
 		return
 	await place(Vector2(610, 262), Vector2.RIGHT)
-	if not await arrive(P.ALEX_ROOM):
+	# Alex says it as Sergio comes in, before he has control.
+	if not await reach(P.ALEX_ROOM):
 		return
-	await place(Vector2(440, 280), Vector2.UP)
-	await settle()
+	if not await until_talking(10.0):
+		return
+	await talk()
+	await until_free()
 	if not flag(&"pro_top_drawer"):
 		fail("Alex didn't offer the top drawer")
 	await use_prop(node("Dresser"), Vector2.DOWN)
@@ -623,6 +627,9 @@ func twelve_years_later(options: Dictionary) -> void:
 	await use_prop(node("KeyHook"), Vector2.DOWN)
 	if not flag(&"pro_keys_hung"):
 		fail("keys not on the hook")
+	await settle()
+	if not flag(&"pro_plates_asked"):
+		fail("Ettore never asked for the plates")
 	await place(Vector2(530, 275))
 	await settle()
 	if not flag(&"pro_mirror_passed"):
@@ -654,4 +661,6 @@ func twelve_years_later(options: Dictionary) -> void:
 	await tree.create_timer(1.5).timeout
 	on_beat.call("7_chapter_card")
 	await settle()
+	if not options.get("leave", true):
+		return
 	await place(Vector2(118, 264), Vector2.UP)

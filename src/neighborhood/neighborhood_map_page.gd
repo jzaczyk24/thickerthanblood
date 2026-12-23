@@ -1,0 +1,243 @@
+class_name NeighborhoodMapPage
+extends Control
+## Draws the [NeighborhoodMap]: streets, names, places and marks on the
+## left, the legend on the right. Everything comes from the [Neighborhood]
+## table and the map's questions about progress; nothing is stored here.
+
+const PAPER: Color = Color(0.09, 0.11, 0.32)
+const LAND: Color = Color(0.36, 0.45, 0.33)
+## Blocks between the streets that nobody walks.
+const BLOCKS: Color = Color(0.27, 0.34, 0.3)
+const ROAD: Color = Color(0.9, 0.87, 0.78)
+const INK: Color = Color(0.12, 0.12, 0.2)
+const TEXT: Color = Color(0.95, 0.95, 0.97)
+const TITLE: Color = Color(1.0, 0.88, 0.45)
+const SHOP: Color = Color(0.78, 0.2, 0.2)
+const LANDMARK: Color = Color(0.45, 0.3, 0.62)
+const BUS: Color = Color(0.13, 0.36, 0.72)
+const NEW_STORY: Color = Color(1.0, 0.85, 0.2)
+const ACTIVE: Color = Color(1.0, 0.45, 0.15)
+const ENDS: Color = Color(0.85, 0.25, 0.15)
+
+const AREA: Rect2 = Rect2(10, 30, 444, 300)
+const SIDE_X: float = 466.0
+const SMALL: int = 8
+const NORMAL: int = 10
+
+var map: NeighborhoodMap
+
+var _font: Font
+var _scale: float = 1.0
+var _corner: Vector2
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_font = ThemeDB.fallback_font
+	var bounds: Rect2 = map.hood.bounds()
+	_scale = minf(AREA.size.x / bounds.size.x, AREA.size.y / bounds.size.y)
+	_corner = AREA.position + (AREA.size - bounds.size * _scale) / 2.0 - bounds.position * _scale
+
+
+## A shared-tile position on the page.
+func to_page(tiles: Vector2) -> Vector2:
+	return _corner + tiles * _scale
+
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), PAPER)
+	_text(Vector2(12, 20), map.hood.display_name, 14, TITLE)
+	draw_rect(Rect2(to_page(map.hood.bounds().position), map.hood.bounds().size * _scale), BLOCKS)
+	for map_id: String in map.hood.maps:
+		draw_rect(Rect2(to_page(map.hood.map_origin(map_id)), Vector2(map.hood.maps[map_id]["size"] as Vector2i) * _scale), LAND)
+	_draw_streets()
+	_draw_marks()
+	_draw_side()
+
+
+func _draw_streets() -> void:
+	for street: Dictionary in map.hood.streets:
+		var width: float = float(street["width"]) * _scale
+		var points := PackedVector2Array()
+		for point: Vector2 in street["points"]:
+			points.append(to_page(point))
+		draw_polyline(points, ROAD, width)
+		for i: int in range(1, points.size() - 1):
+			draw_circle(points[i], width / 2.0, ROAD)
+	for at: Vector2 in map.hood.crossings():
+		_crossing(to_page(at))
+	for end: Vector2 in map.hood.boundary_ends():
+		_road_end(end)
+	for street: Dictionary in map.hood.streets:
+		_street_name(street)
+
+
+## Crosswalk bars round an intersection.
+func _crossing(at: Vector2) -> void:
+	for i: int in 4:
+		var way: Vector2 = Vector2.RIGHT.rotated(i * PI / 2.0)
+		for bar: int in [-1, 0, 1]:
+			var from: Vector2 = at + way * 7.0 + way.orthogonal() * bar * 3.0
+			draw_line(from, from + way * 3.0, Color(INK, 0.55), 1.0)
+
+
+## A bar across a street that stops at the edge of what's built.
+func _road_end(end: Vector2) -> void:
+	var street: Dictionary = map.hood.streets_at(end, 0.0)[0]
+	var points: PackedVector2Array = street["points"]
+	var along: Vector2 = (points[1] - points[0]) if points[0] == end else (points[-1] - points[-2])
+	var across: Vector2 = along.normalized().orthogonal() * (float(street["width"]) * _scale / 2.0)
+	draw_line(to_page(end) - across, to_page(end) + across, ENDS, 3.0)
+
+
+## The name along the street's longest stretch, at the spot on it farthest
+## from crossings.
+func _street_name(street: Dictionary) -> void:
+	var points: PackedVector2Array = street["points"]
+	var a := Vector2.ZERO
+	var b := Vector2.ZERO
+	for i: int in points.size() - 1:
+		if points[i].distance_to(points[i + 1]) > a.distance_to(b):
+			a = points[i]
+			b = points[i + 1]
+	var text: String = street["name"]
+	var width: float = _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, NORMAL).x
+	var half: float = width / 2.0 / _scale / maxf(a.distance_to(b), 0.01)
+	var best: Vector2 = (a + b) / 2.0
+	var room: float = -1.0
+	for step: int in range(0, 41):
+		var t: float = step / 40.0
+		if t < half or t > 1.0 - half:
+			continue
+		var at: Vector2 = a.lerp(b, t)
+		var gap: float = INF
+		for crossing: Vector2 in map.hood.crossings():
+			gap = minf(gap, at.distance_to(crossing))
+		if gap > room + 0.5:
+			room = gap
+			best = at
+	var angle: float = (b - a).angle()
+	if angle > PI / 2.0 - 0.01:
+		angle -= PI
+	draw_set_transform(to_page(best), angle)
+	if half > 0.5:
+		# Longer than its street: beside it, on the south side, back from
+		# the crossing at its far end.
+		var below: float = float(street["width"]) * _scale / 2.0 + 14.0
+		draw_string(_font, Vector2(-width / 2.0 - 46.0, below), text, HORIZONTAL_ALIGNMENT_LEFT, -1, NORMAL, TEXT)
+	else:
+		draw_string(_font, Vector2(-width / 2.0, 4.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, NORMAL, INK)
+	draw_set_transform(Vector2.ZERO)
+
+
+func _draw_marks() -> void:
+	for stop: Dictionary in map.hood.bus_stops:
+		_bus(to_page(map.hood.shared_cell(stop)))
+	var number: int = 0
+	for place: Dictionary in map.hood.places:
+		number += 1
+		if map.is_found(place):
+			_place(to_page(map.hood.shared_cell(place)), number, place["kind"])
+	for mark: Dictionary in map.story_marks():
+		var at: Vector2 = to_page(mark["at"])
+		if float(mark["area"]) > 0.0:
+			draw_circle(at, float(mark["area"]) * _scale, Color(ACTIVE, 0.3))
+			draw_arc(at, float(mark["area"]) * _scale, 0.0, TAU, 32, ACTIVE, 1.0)
+		elif mark["kind"] == "active":
+			_objective(at + Vector2(0, -9))
+		else:
+			_new_story(at + Vector2(0, -9))
+	_player(to_page(map.player_spot()), map.level.player.facing)
+
+
+func _draw_side() -> void:
+	var y: float = 20.0
+	var street: String = map.current_street()
+	if not map.inside.is_empty():
+		street = "%s (inside)" % map.inside["name"]
+	_text(Vector2(SIDE_X, y), street, NORMAL, TITLE)
+	y += 18.0
+	_player(Vector2(SIDE_X + 6, y - 3), Vector2.UP)
+	y = _row(y, "You")
+	_new_story(Vector2(SIDE_X + 6, y - 3))
+	y = _row(y, "Side story")
+	_objective(Vector2(SIDE_X + 6, y - 3))
+	y = _row(y, "Objective")
+	_bus(Vector2(SIDE_X + 6, y - 3))
+	y = _row(y, "Bus stop")
+	_crossing_key(Vector2(SIDE_X + 1, y - 6))
+	y = _row(y, "Crosswalk")
+	draw_line(Vector2(SIDE_X + 6, y - 8), Vector2(SIDE_X + 6, y + 1), ENDS, 3.0)
+	y = _row(y, "Street closed")
+	y += 4.0
+	var number: int = 0
+	for place: Dictionary in map.hood.places:
+		number += 1
+		if map.is_found(place):
+			_place(Vector2(SIDE_X + 6, y - 3), number, place["kind"])
+			y = _row(y, place["name"])
+	var lines: PackedStringArray = map.objectives()
+	if not lines.is_empty():
+		y += 6.0
+		for line: String in lines:
+			var tall: float = _font.get_multiline_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, 164.0, NORMAL).y
+			draw_multiline_string(_font, Vector2(SIDE_X, y), line, HORIZONTAL_ALIGNMENT_LEFT, 164.0, NORMAL, -1, NEW_STORY)
+			y += tall + 2.0
+	_text(Vector2(SIDE_X, size.y - 12.0), "%s / %s  Close" % [map.button_name(), map.close_button_name()], NORMAL, TEXT)
+	_text(Vector2(AREA.end.x - 18.0, 20), "N", NORMAL, TEXT)
+	draw_colored_polygon(PackedVector2Array([Vector2(AREA.end.x - 5, 10), Vector2(AREA.end.x - 1, 20), Vector2(AREA.end.x - 9, 20)]), TEXT)
+
+
+func _row(y: float, text: String) -> float:
+	_text(Vector2(SIDE_X + 18, y), text, NORMAL, TEXT)
+	return y + 15.0
+
+
+func _crossing_key(at: Vector2) -> void:
+	draw_rect(Rect2(at + Vector2(0, -1), Vector2(11, 8)), ROAD)
+	for i: int in 3:
+		draw_line(at + Vector2(2 + i * 3.5, 0), at + Vector2(2 + i * 3.5, 6), INK, 1.0)
+
+
+func _place(at: Vector2, number: int, kind: String) -> void:
+	draw_rect(Rect2(at - Vector2(6, 6), Vector2(12, 12)), INK)
+	draw_rect(Rect2(at - Vector2(5, 5), Vector2(10, 10)), SHOP if kind == "shop" else LANDMARK)
+	_centred(at, str(number), TEXT)
+
+
+func _bus(at: Vector2) -> void:
+	draw_circle(at, 5.0, TEXT)
+	draw_circle(at, 4.5, BUS)
+	_centred(at, "B", TEXT)
+
+
+func _new_story(at: Vector2) -> void:
+	draw_circle(at, 6.0, INK)
+	draw_circle(at, 5.0, NEW_STORY)
+	_centred(at, "!", INK)
+
+
+func _objective(at: Vector2) -> void:
+	for ring: Array in [[7.0, INK], [5.5, ACTIVE]]:
+		var r: float = ring[0]
+		draw_colored_polygon(PackedVector2Array([at + Vector2(0, -r), at + Vector2(r, 0), at + Vector2(0, r), at + Vector2(-r, 0)]), ring[1] as Color)
+
+
+## An arrowhead pointing the way Sergio faces.
+func _player(at: Vector2, facing: Vector2) -> void:
+	var angle: float = facing.angle()
+	for ring: Array in [[1.35, INK], [1.0, Color.WHITE]]:
+		var s: float = ring[0]
+		var tip := PackedVector2Array()
+		for corner: Vector2 in [Vector2(7, 0), Vector2(-5, 5), Vector2(-2, 0), Vector2(-5, -5)]:
+			tip.append(at + (corner * s).rotated(angle))
+		draw_colored_polygon(tip, ring[1] as Color)
+
+
+func _centred(at: Vector2, text: String, color: Color) -> void:
+	var width: float = _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL).x
+	draw_string(_font, at + Vector2(-width / 2.0, 3.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL, color)
+
+
+func _text(at: Vector2, text: String, font_size: int, color: Color) -> void:
+	draw_string(_font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)

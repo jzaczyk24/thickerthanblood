@@ -91,7 +91,7 @@ He keeps making himself useful to a man who already considers him a son. When th
 
 **Money and independent identity.** By 2002, personal hustles, inheritance and Ettore looking after him have left Sergio doing very well financially. He goes out enough to be known in his own right, not merely as a DiStefano asset. He appreciates nice things on his own terms. He has learned restraint and stability from his biological parents, alongside the understanding that wealth cannot be taken with him. He saves with the expectation that he will eventually figure out what he is saving for. Exact assets, income and living arrangements remain open.
 
-**Style and car.** A car enthusiast, driving a yellow Integra Type-R analogue (fictionalized vehicle design). His preferred clothing is premium period-appropriate streetwear, chosen for fit and fabric quality. A $200 hoodie or $300 pair of jeans is entirely defensible to him, though he has given up explaining this to Alex. Almost always wears immaculate white Uptowns (Air Force 1s). Preserve the established cargo pants/hoodie silhouette. Use fictionalized product names where appropriate for implementation.
+**Style and car.** In 2002 Sergio drives a [Takeda RZ-180 S](../assets/vehicles/2002/README.md) in Championship Yellow. White six-spoke wheels, red seats and a high factory wing. It’s a lightweight Japanese coupe with a 1.8-liter inline-four, front-wheel drive and a five-speed manual. Sergio can tell you which wheels came stock on somebody else’s car, too. His preferred clothing is premium period-appropriate streetwear, chosen for fit and fabric quality. A $200 hoodie or $300 pair of jeans is entirely defensible to him, though he has given up explaining this to Alex. Almost always wears immaculate white Uptowns (Air Force 1s). Preserve the established cargo pants/hoodie silhouette. Use fictionalized product names where appropriate for implementation.
 
 **Tina.** She knew him before the tragedy and remained his friend afterward. Her concern about his involvement in the life predates any established romance. She has seen the alternatives available to him and the choices he made. Their shared history should inform adult familiarity, banter and trust rather than treating them as strangers meeting for the first time. Exact romantic progression is open.
 
@@ -150,6 +150,8 @@ The Don sees the price of saying yes. Every time the kid walks into an old frien
 ### His brother · The Don’s biological son
 
 He’s the only person in the organization who remembers what his brother was like when both his parents were alive. Give him a memory the player can’t get from a photograph. He knows which parent cheated at cards.
+
+**Car.** In 2002 Alex drives an [Adler B32](../assets/vehicles/2002/README.md) in Sapphire Blue Metallic. A German two-door coupe with silver split-spoke wheels, a subtle trunk lip and a 3.2-liter inline-six driving the rear wheels through a six-speed manual. Alex likes to bring up horsepower. Sergio likes to bring up how much the Adler weighs.
 
 **Proposed succession.** He takes his father’s chair. His first priority is keeping everyone who worked for the old man alive through the week. That may require sitting down with the people who killed him. He needs his brother to tell him whether the deal is any good. He’s terrified his brother will say yes and then go settle things alone.
 

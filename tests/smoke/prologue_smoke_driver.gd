@@ -34,7 +34,7 @@ func _run(other_branch: bool) -> void:
 	if other_branch:
 		options = {"ride": "wait", "socks_first": true, "take_tape": false, "exit": "follow", "tapes": [1, 0, 1, 1]}
 	await walk.call(&"run", options)
-	for i: int in 400:
+	for i: int in 2000:
 		await tree.process_frame
 		if tree.current_scene != null and tree.current_scene.scene_file_path == _game_state.FIRST_LEVEL:
 			break

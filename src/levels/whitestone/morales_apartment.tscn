@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://src/world/story_zone.gd" id="15_a2tn6"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="16_jx8mi"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="17_gsoti"]
+[ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="18_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="18_56wsa"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="19_i6rcb"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="20_fsc4v"]
@@ -69,6 +70,7 @@ shape = SubResource("WorldBoundaryShape2D_w6ee7")
 y_sort_enabled = true
 
 [node name="Buildings" type="TileMapLayer" parent="World" unique_id=1218992111]
+self_modulate = Color(1, 1, 1, 0)
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAMAAAAAAABAAYAAAANAAAAAAABAAYAAAAOAAAAAAABAAYAAAAPAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAMAAEAAAABAAYAAAANAAEAAAABAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAMAAIAAAABAAYAAAANAAIAAAABAAYAAAAOAAIAAAACAAYAAAAPAAIAAAABAAYAAAAAAAMAAAAAAAYAAAAPAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAAPAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAAPAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAAPAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAAPAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAAPAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAAPAAkAAAAAAAYAAAAAAAoAAAAAAAYAAAAPAAoAAAAAAAYAAAAAAAsAAAAAAAYAAAABAAsAAAAAAAYAAAACAAsAAAAAAAYAAAADAAsAAAAAAAYAAAAEAAsAAAAAAAYAAAAFAAsAAAAAAAYAAAAGAAsAAAAAAAYAAAAJAAsAAAAAAAYAAAAKAAsAAAAAAAYAAAALAAsAAAAAAAYAAAAMAAsAAAAAAAYAAAANAAsAAAAAAAYAAAAOAAsAAAAAAAYAAAAPAAsAAAAAAAYAAAA=")
 tile_set = ExtResource("2_3obku")
@@ -104,22 +106,25 @@ position = Vector2(384, 120)
 size = Vector2(192, 24)
 footprint_height = 24.0
 color = Color(0.85, 0.85, 0.82, 1)
+style = &"cabinets"
 
 [node name="KitchenTable" parent="World" unique_id=1729450909 instance=ExtResource("7_yu5nh")]
 position = Vector2(352, 224)
 size = Vector2(96, 40)
 footprint_height = 30.0
 color = Color(0.5, 0.36, 0.24, 1)
+style = &"table"
 
 [node name="HallWall" parent="World" unique_id=125199522 instance=ExtResource("7_yu5nh")]
 position = Vector2(208, 224)
 size = Vector2(16, 128)
 footprint_height = 128.0
 color = Color(0.55, 0.5, 0.45, 1)
+style = &"partition"
 
 [node name="TV" parent="World" unique_id=638890140 instance=ExtResource("7_yu5nh")]
 unique_name_in_owner = true
-position = Vector2(468.4, 184)
+position = Vector2(470.4, 184)
 script = ExtResource("8_qwdg8")
 label_text = "TV"
 solid = true
@@ -128,9 +133,10 @@ reach = Vector2(40, 40)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(28, 24)
+size = Vector2(32, 24)
 footprint_height = 24.0
 color = Color(0.15, 0.15, 0.2, 1)
+style = &"tv_shelf"
 
 [node name="HallCloset" parent="World" unique_id=2004423905 instance=ExtResource("9_ivh2k")]
 position = Vector2(64, 128)
@@ -140,6 +146,7 @@ label_text = "hall closet"
 size = Vector2(28, 28)
 footprint_height = 16.0
 color = Color(0.5, 0.36, 0.24, 1)
+style = &"closet"
 
 [node name="Crucifix" parent="World" unique_id=1193809410 instance=ExtResource("9_ivh2k")]
 position = Vector2(144, 104)
@@ -149,6 +156,7 @@ label_text = "crucifix"
 size = Vector2(28, 28)
 footprint_height = 16.0
 color = Color(0.5, 0.36, 0.24, 1)
+style = &"crucifix"
 
 [node name="FatherSpot" type="Area2D" parent="World" unique_id=1222525976]
 unique_name_in_owner = true
@@ -187,6 +195,15 @@ horizontal_alignment = 1
 [node name="QuestMarker" type="Node2D" parent="World/PersonalStory" unique_id=1909986368]
 script = ExtResource("17_gsoti")
 quest_id = &"sergio_personal_story"
+
+[node name="Shell" type="Node2D" parent="." unique_id=2114502099]
+z_index = -9
+script = ExtResource("18_a68ee")
+size = Vector2(512, 384)
+door_left = 224.0
+floor_style = 1
+floor_color = Color(0.6, 0.44, 0.3, 1)
+wall_color = Color(0.78, 0.7, 0.56, 1)
 
 [node name="GameCamera" parent="." unique_id=1369758896 node_paths=PackedStringArray("target") instance=ExtResource("18_56wsa")]
 unique_name_in_owner = true

@@ -45,9 +45,10 @@ At 3:58, fourteen-year-old Darius sells Sergio the stereo for $50 at his aunt’
   at the west edge and a kid yells "CAR!". Take a post (either one) and
   Alex walks to the other. Up/down then moves the goal, both posts, Sergio
   and Alex together, and only while both hold on. Once the goal is at the
-  curb, the car crawls past and "GAME ON!". Drag the net back, then hand
-  the sticks off by talking to the kid on the curb. Lou's beat waits for
-  this (`pro_hockey_done`). The shouts are in
+  curb, the car crawls past and "GAME ON!". Drag the net back and the game
+  finishes by itself: the stick kid takes the sticks, and Alex points out the
+  hand truck under Lou's refrigerator (playtest 01). Lou's beat waits for
+  this (`pro_hockey_done`). The callout, the shouts and the handoff are in
   `data/dialogue/prologue_2_street_hockey.txt`. The kids are default
   placeholder sprites, and the passing car is the sedan cutout tinted blue.
 - **What the prologue remembers** (`PrologueMemory`,
@@ -65,6 +66,24 @@ At 3:58, fourteen-year-old Darius sells Sergio the stereo for $50 at his aunt’
 | `mem_boxing_lesson_tries` | 0 if skipped, else tries (2) |
 | `mem_street_hockey` | took the shift |
 | `mem_ride` | `come_up` / `wait` |
+
+## Guidance on the 1990 street (playtest 01, 2026-12-21)
+
+- A kid calls the boys over, the camera glides to the net, and the clock
+  starts only when they are in the street with control. The camera no longer
+  cuts between Sergio and the hockey shot, and the player is kept in frame
+  while the game is on.
+- Step hints are in `data/dialogue/prologue_hints.txt` (**placeholder
+  wording**, shown by `StageHint` with the current device's buttons). The door
+  arrow over Lou's and the outline at the seller's are temporary
+  (`StageMarker`).
+- Lou or the loaded hand truck starts the one Lou conversation. Talking to the
+  seller with the cart in the spot sets it down.
+- One invisible block runs along the back edge of the whole sidewalk.
+  Pushing into the Morales front door gets "Nah, I gotta go pick up the
+  stereo." and leaves Sergio where he is.
+- The goal is a placeholder drawing (`HockeyNet`); the passing car is the
+  sedan at 1.25x (the parked car and the 2002 framing are unchanged).
 
 ## 2002 street hockey callback: the reference
 
@@ -190,9 +209,9 @@ self-contained scene that can be tested on its own.
   hard right, -14 dB) until both the wire and the volume are fixed; the
   music stops outright when Alex turns it down, and the bus effects are
   removed when the room is left.
-- **The phone cord** runs across the DiStefano kitchen at x 152 (Ettore
-  steps over it). In the "stay" ending Alex crosses the kitchen over it to
-  the next room, which is the right edge of the screen.
+- **No phone cable** (James, playtest 03): the wall phone and the calls stay;
+  the floor cable and the step over it are gone, in both years. This differs
+  from the script's stage direction in TTB-Playable-Prologue.md.
 - **Restaurant stays offscreen**: the story never shows it.
 - **Chapter card** ("Chapter One / The Good Plates") is the narration from
   the script, read from `prologue_7_twelve_years.txt` and shown as a centred title card over black; then the kitchen fades back in and the back door opens onto 2002.
@@ -200,7 +219,8 @@ self-contained scene that can be tested on its own.
   are synthesized placeholders (`src/audio/placeholder_sfx.gd`).
 - **Music**: 150th Street on meeting Alex, fades when getting in the car;
   the two tapes play Cash Only and Sutphin; Under My Roof at the dresser in
-  the return home. Cue keys are in `prologue_scene.gd` and the directors.
+  the return home, cut at the keys, and again under the 2002 kitchen, carrying into
+  the drive until Whitestone's cue crossfades in. Cue keys are in `prologue_scene.gd` and the directors.
 
 ## Missing art
 

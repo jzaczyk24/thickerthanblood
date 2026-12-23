@@ -35,6 +35,9 @@ func _initialize() -> void:
 	_set_action(&"menu_open", DEFAULT_DEADZONE, [
 		_key(KEY_TAB), _key(KEY_ESCAPE), _joy_button(JOY_BUTTON_START),
 	])
+	_set_action(&"map_open", DEFAULT_DEADZONE, [
+		_key(KEY_M), _joy_button(JOY_BUTTON_Y),
+	])
 	_set_action(&"debug_toggle_overlay", DEFAULT_DEADZONE, [
 		_key(KEY_F3), _joy_button(JOY_BUTTON_BACK),
 	])

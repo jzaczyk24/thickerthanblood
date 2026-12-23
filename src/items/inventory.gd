@@ -137,9 +137,17 @@ func get_valuables() -> Array[ValuableData]:
 	return list
 
 
-## Everything except Valuables (food, drinks, gear, keepsakes).
+## The Key Items category: story items (a quest item) carried for a
+## scripted moment. Never sold, thrown out, worn or used; a quest event
+## takes them back. Kept apart from everything else in the menu.
+func get_key_items() -> Array[ItemData]:
+	return get_items().filter(func(item: ItemData) -> bool: return item.quest_item)
+
+
+## Everything except Valuables and Key Items (food, drinks, gear, keepsakes).
 func get_non_valuables() -> Array[ItemData]:
-	return get_items().filter(func(item: ItemData) -> bool: return not item is ValuableData)
+	return get_items().filter(func(item: ItemData) -> bool:
+			return not item is ValuableData and not item.quest_item)
 
 
 func is_empty() -> bool:

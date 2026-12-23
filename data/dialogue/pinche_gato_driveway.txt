@@ -1,0 +1,25 @@
+# Substory #01: Pinche Gato. The driveway (Scene 3), up to the fight.
+# Script is James's, verbatim. The fight is the encounter
+# data/encounters/pinche_gato_tough_guys.tres; what follows it is
+# pinche_gato_after_fight.txt.
+
+== start
+[if not quest_substory_01_pinche_gato = 2] -> gone
+Sergio: 'Scuse me, guys, can I get under there for a sec?
+Man 1: The hell are you doing?
+Sergio: Looking for a cat.
+Man 1: Under my car?
+Sergio: Looks like it.
+Man 2: You checking out his rims, man?
+Sergio: Nah, I'm still just looking for a cat.
+Man 1: They're imported.
+Sergio: They're stock, bro.
+Man 2: Oh shit!!!
+Man 1: The fuck you just say???
+Sergio: I really don't have time for this shit.
+~ do pinche_gato_fight
+-> END
+
+== gone
+Man 1: PLACEHOLDER: ...
+-> END

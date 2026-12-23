@@ -1,9 +1,9 @@
 class_name ItemMenu
 extends ListMenu
 ## The party's items and equipment, opened with menu_open while walking.
-## Picking food eats it; picking a carried piece puts it on the chosen
-## member in its usual slot. Below the items: whose equipment is showing
-## (when more than one is in the party), then their eight slots
+## Picking food feeds it to the chosen member; picking a carried piece puts
+## it on them in its usual slot. Below the items: who is chosen (when more
+## than one is in the party; pick to switch), then their eight slots
 ## (docs/COMBAT_DESIGN.md, "Equipment"). Picking a slot lists what could go
 ## there, with a comparison of stats, passives and the party's next turns
 ## for whichever piece is highlighted; it also changes the slot's look.
@@ -14,7 +14,7 @@ extends ListMenu
 
 signal used(item: ItemData)
 
-enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS, CHALLENGES }
+enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS, CHALLENGES, KEY_ITEMS }
 
 var mode: Mode = Mode.MAIN
 ## Whose equipment is showing (index into the party).
@@ -102,8 +102,10 @@ func _show_main() -> void:
 		_rows.append(null)
 	options.append("Valuables (%d)" % GameState.inventory.get_valuables().size())
 	_rows.append("valuables")
+	options.append("Key Items (%d)" % GameState.inventory.get_key_items().size())
+	_rows.append("key_items")
 	if get_party().members.size() > 1:
-		options.append("Equipment: %s  (pick to switch)" % m.data.display_name)
+		options.append("Items and gear for: %s  (pick to switch)" % m.data.display_name)
 		_rows.append("member")
 	for value: int in EquipmentData.Slot.values():
 		var at := value as EquipmentData.Slot
@@ -115,6 +117,8 @@ func _show_main() -> void:
 	_rows.append("challenges")
 	options.append("Relationships...")
 	_rows.append("relationships")
+	options.append("Save game")
+	_rows.append("save")
 	show_list("Items", options, _stats_text(m))
 	_update_footer()
 
@@ -228,6 +232,26 @@ func show_valuables() -> void:
 	_update_footer()
 
 
+## The Key Items category: story items, with their descriptions. They do
+## nothing here: a quest event uses them and takes them back.
+func show_key_items() -> void:
+	mode = Mode.KEY_ITEMS
+	_rows.clear()
+	var options := PackedStringArray()
+	var bag: Inventory = GameState.inventory
+	for item: ItemData in bag.get_key_items():
+		var count: int = bag.get_count(item)
+		options.append(item.display_name if count == 1 else "%s   x%d" % [item.display_name, count])
+		_rows.append(item)
+	if _rows.is_empty():
+		options.append("(nothing)")
+		_rows.append(null)
+	options.append("Back")
+	_rows.append("back")
+	show_list("Key Items", options, "")
+	_update_footer()
+
+
 ## The tracked side stories (ADR 0019): what each one wants next. Ambient
 ## discoveries never show up here.
 func show_quests() -> void:
@@ -321,6 +345,11 @@ func _update_footer() -> void:
 				var why: String = Challenges.why_locked(challenge.id)
 				if not Challenges.is_done(challenge.id) and why != "":
 					text += "\n" + why
+		Mode.KEY_ITEMS:
+			text = "Needed for the story. They can't be sold, thrown out or used here."
+			if row is ItemData:
+				var key: ItemData = row
+				text = "%s\n%s" % [key.display_name, key.description]
 		Mode.VALUABLES:
 			text = "Only good for flipping at a buyer."
 			if row is ValuableData:
@@ -345,7 +374,7 @@ func _on_pick(index: int) -> void:
 			_pick_look(index)
 		Mode.VALUABLES:
 			_pick_valuable(index)
-		Mode.QUESTS, Mode.CHALLENGES:
+		Mode.QUESTS, Mode.CHALLENGES, Mode.KEY_ITEMS:
 			if _rows[index] is String:
 				_back()
 
@@ -390,8 +419,14 @@ func _pick_main(index: int) -> void:
 	if row is String and row == "relationships":
 		open_relationships()
 		return
+	if row is String and row == "save":
+		save_game()
+		return
 	if row is String and row == "valuables":
 		show_valuables()
+		return
+	if row is String and row == "key_items":
+		show_key_items()
 		return
 	if row is String and row == "quests":
 		show_quests()
@@ -426,12 +461,28 @@ func _pick_main(index: int) -> void:
 	var health_before: int = m.health
 	var stamina_before: int = m.stamina
 	if GameState.inventory.use(item, m):
-		set_message("%s: %s (%s)" % [item.get_use_verb(), item.display_name, ItemData.describe_restored(
+		# With company, say whose it was.
+		var who: String = "%s, " % m.data.display_name if get_party().members.size() > 1 else ""
+		set_message("%s: %s (%s%s)" % [item.get_use_verb(), item.display_name, who, ItemData.describe_restored(
 				m.health - health_before, m.stamina - stamina_before)])
 		used.emit(item)
 	else:
 		set_message("Not needed right now.")
 	_reopen()
+
+
+## Writes the one save slot with the player standing where they are now
+## (task 20). Not while a fight is in progress or with nobody on the map.
+func save_game() -> bool:
+	if GameState.encounter != null or not is_instance_valid(player) or GameState.level_path.is_empty():
+		set_message("Can't save here.")
+		return false
+	var data: Dictionary = SaveGame.snapshot(GameState, player.global_position, player.facing)
+	if SaveGame.write(data):
+		set_message("Game saved.")
+		return true
+	set_message("Couldn't save the game.")
+	return false
 
 
 func _pick_slot(index: int) -> void:

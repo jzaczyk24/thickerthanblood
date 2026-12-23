@@ -16,12 +16,16 @@ Ettore (neutral): You want me to come up with you or wait in the car?
 
 == wait_in_car
 ~ set pro_ride_wait
-Ettore (neutral): Okay. I’m right outside.
+Ettore (neutral): Okay. I’ll be right outside.
 
 # Come up with me: at the closet.
 == bags
 Ettore (neutral): Where do you keep the bags?
 Sergio (downcast): Top shelf.
+
+# Optional: talking to him while Sergio packs. No line of James's fits here.
+== upstairs_talk
+Ettore (neutral): PLACEHOLDER: Take your time.
 
 # The blank tape labeled in Dad's handwriting.
 == good_tape

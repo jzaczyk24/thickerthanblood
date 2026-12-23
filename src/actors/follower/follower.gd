@@ -5,7 +5,7 @@ extends Node2D
 ## has no collision or interaction. Alex follows Sergio (James, 2026-12-17).
 
 ## How far back along the leader's path to walk, in pixels.
-@export var follow_distance: float = 40.0
+@export var follow_distance: float = 40.0 * MapScale.CHARACTER
 ## A jump bigger than this in one physics tick is a teleport (a door, a
 ## return from a fight): the follower snaps behind instead of walking.
 @export var teleport_distance: float = 80.0
@@ -62,6 +62,18 @@ func snap_behind_leader() -> void:
 	if _sprite != null:
 		_sprite.show_state(_facing_index(), false)
 
+
+
+## Puts the follower at [param at], keeping step with where the leader is now
+## (walking from one street map into the next).
+func place_at(at: Vector2) -> void:
+	_facing = leader.facing
+	global_position = at
+	_trail = [at, leader.global_position]
+	_last_leader_position = leader.global_position
+	reset_physics_interpolation()
+	if _sprite != null:
+		_sprite.show_state(_facing_index(), false)
 
 
 ## Turns to face [param direction] (a vector) while standing, for staging

@@ -20,6 +20,7 @@ blocks, plus the parkway interchange at the southern edge.
   2. `python3 tools/osm/osm_to_blockout.py tools/osm/150th_street_osm.json tools/data/150th_street_blockout.json`
      rasterises it (ground tile per cell, solid cells, props, labels). Standard library only.
   3. `godot --headless --path . -s res://tools/build_150th_street.gd` writes the scene.
+     `tools/build_whitestone_all.sh` runs all of this with the neighboring streets.
   Once the level is edited by hand, stop re-running step 3.
 
 ## What's modelled
@@ -33,7 +34,8 @@ blocks, plus the parkway interchange at the southern edge.
 | Cross Island Parkway | Runs diagonally NW → SE across the bottom; the mainline is solid, with the service roads and the ramp from 150th Street walkable |
 | Wooded and scrub embankments | Solid tree tiles along the parkway |
 | Walls, fences, retaining walls | Solid railing tiles |
-| Bus stops (4), bike racks (2) | Placeholder props snapped to the nearest sidewalk |
+| Bus stops (4), bike racks (2) | Placeholder props at the curb; stops and their routes come from `tools/data/whitestone_streets.json` |
+| 14th Road | Meets 150th Street at the service road and carries on east (ADR 0027) |
 
 Building colours (placeholder palettes): brown and tan for residential or unknown use,
 olive for retail, blue-grey for civic (church, post office), red for food and drink,

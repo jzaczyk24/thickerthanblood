@@ -237,7 +237,7 @@ func test_quest_log_tracks_quests_not_jokes() -> void:
 	for quest: QuestData in Quests.get_all():
 		if quest.neighborhood == "Whitestone" and quest.id != &"sergio_personal_story":
 			ids.append(quest.id)
-	assert_eq(ids, [&"barbers_story", &"communion_money", &"lawn_chair_summit"] as Array[StringName])
+	assert_eq(ids, [&"barbers_story", &"communion_money", &"lawn_chair_summit", &"substory_01_pinche_gato"] as Array[StringName])
 	for flag: StringName in GameState.get_flags():
 		assert_true(not String(flag).begins_with("achievement"), "no achievement for %s" % flag)
 
@@ -382,6 +382,15 @@ func test_callback_uses_the_1990_framing_on_the_bakery_curb() -> void:
 
 
 # ---- the apartment ----------------------------------------------------------------
+
+## Playtest 02: the 2002 net is drawn like 1990's, not a red bar.
+func test_the_callback_goal_is_a_net() -> void:
+	var east: Node = (load("res://src/levels/whitestone/14th_ave_east.tscn") as PackedScene).instantiate()
+	scratch.add_child(east)
+	var goal: Node = east.get_node(^"World/CarCallback/Goal")
+	assert_true(goal.get_node_or_null(^"Net") is HockeyNet, "net")
+	assert_true(not (goal.get_node(^"Visual") as CanvasItem).visible, "no flat rectangle")
+
 
 func test_hall_closet_and_the_palm() -> void:
 	var home: Level = await _go(APARTMENT)

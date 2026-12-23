@@ -3,8 +3,24 @@
 # Format guide: docs/DIALOGUE_FORMAT.md
 
 == start
+[if quest_substory_01_pinche_gato = 4] -> pinche_gato_tuna
 CLERK: PLACEHOLDER greeting.
 -> menu
+
+# Substory #01: Pinche Gato, Scene 5 (James's script, verbatim). Only while
+# Sergio is hunting for a way to bribe Pippo; the Can of Tuna is free and is
+# handed over once (the event gives it once however often this is reached).
+== pinche_gato_tuna
+Sergio: Hey, man.
+Clerk: Yeah, you need help finding anything?
+Sergio: You got cat food here?
+Clerk: Nah, not like actual cat food. But we got canned tuna.
+Sergio: Good enough, my guy.
+~ do give_can_of_tuna
+KEY ITEM RECEIVED: Can of Tuna
+The clerk gives Sergio the tuna free of charge on this occasion.
+~ set quest_substory_01_pinche_gato = 5
+-> END
 
 == menu
 CLERK: PLACEHOLDER asks what you want.

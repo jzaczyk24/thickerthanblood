@@ -1,0 +1,53 @@
+# Substory #01: Pinche Gato. Pippo under the car (Scenes 4 and 5).
+# Script is James's, verbatim. PLACEHOLDER lines cover other moments.
+# Quest stages: 3 first meeting (the hiss), 4 needs a bribe, 5 has the tuna.
+
+== start
+[if quest_substory_01_pinche_gato = 3] -> scene_4
+[if quest_substory_01_pinche_gato = 4] -> stubborn
+[if quest_substory_01_pinche_gato = 5] -> tuna
+Pippo: PLACEHOLDER: Meow.
+-> END
+
+== scene_4
+Sergio: Hey, little guy. You Pippo?
+~ do sfx_meow
+Meow.
+Sergio: Yeah, you're Pippo. Let's get you home.
+~ do sfx_hiss
+Sergio crouches and a hiss is heard.
+Sergio: Ah, fuck!
+Sergio stands and looks at his hand.
+Sergio: ...pinche gato.
+~ do title_card_pinche_gato
+Sergio: Fine. We do this the hard way.
+~ do pg_old_man_walks_over
+Old Man: That kitten's been under there all morning.
+Sergio: Almost like he likes it.
+Old Man: (Laughs) Yeah. He yours?
+Sergio: Nah, but I'm trying to get him home.
+Old Man: Could always bribe the little guy.
+Sergio: That's not a bad idea...
+~ set quest_substory_01_pinche_gato = 4
+OBJECTIVE: How do you bribe a cat...
+-> END
+
+== stubborn
+Sergio: PLACEHOLDER: He's not coming out for me.
+-> END
+
+== tuna
+Sergio opens the can and places it on the ground.
+~ do use_can_of_tuna
+~ do sfx_meow
+Pippo lets out a happy meow and emerges.
+Sergio: ...unbelievable.
+Sergio gently picks him up as he finishes eating.
+Sergio: We need to have a talk about your attitude.
+~ do sfx_purr
+Pippo purrs.
+Sergio: Yeah, you would say that.
+~ set pg_rescued
+~ set quest_substory_01_pinche_gato = 6
+OBJECTIVE: Get Pippo home.
+-> END

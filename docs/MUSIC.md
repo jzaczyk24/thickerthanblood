@@ -43,6 +43,12 @@ plays Before Eleven at -7 dB, and New Game fades it out over 1.5 s as the 1990 p
 opens; to change it, set `title_cue` and `title_volume_db` there
 (add a new composition to the manifest first). No code changes.
 
+## The title's opening
+
+The title plays James's Logic studio mix of Before Eleven from the manifest (d5a866c).
+`title_render` in `data/music/music_config.tres` can swap in another file; it is empty. The
+earlier derived drum opening (`assets/music/derived/`) is no longer used.
+
 ## Giving a new area music
 
 Set `music_cue` on the level's root node (the `Level` script) to the cue's key. Whitestone

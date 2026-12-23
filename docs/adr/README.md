@@ -29,6 +29,12 @@ record; supersede it with a new one and update its status line.
 | [0022](0022-escalation-roll.md) | Whether an enemy draws is a roll of fear, aggression and morale | Accepted |
 | [0023](0023-volkov-observation-model.md) | Volkov decides from what he has seen, through a one-way gateway | Accepted |
 | [0024](0024-contextual-interact-prompt.md) | Props are found through a contextual interact prompt, not captions | Accepted |
+| [0025](0025-single-save-slot.md) | One save slot, written as typed JSON from the live game state | Accepted |
+| [0026](0026-key-items-title-cards-achievements.md) | Key Items, dialogue title cards, achievements and after-fight dialogue | Accepted |
+| [0027](0027-street-table-seams-and-neighborhood-map.md) | One street table behind Whitestone's maps, seams, signs and neighborhood map | Accepted |
+| [0028](0028-map-character-and-vehicle-scale.md) | Map characters are drawn at 1.25x and vehicles at 1.6x | Accepted |
+| [0029](0029-brothers-fight-together.md) | Which brothers are in a fight is encounter data | Accepted |
+| [0030](0030-conversation-local-portraits.md) | Dialogue portraits are chosen per conversation | Accepted |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.

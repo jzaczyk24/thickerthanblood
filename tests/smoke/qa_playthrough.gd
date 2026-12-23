@@ -2,7 +2,9 @@ extends SceneTree
 ## Full-input QA playthrough (polish pass, 2026-12-20): New Game through the
 ## whole prologue with every approach walked on foot (no placing), then on
 ## 150th Street 2002 to Freddy's, the counter, a slice, back out, and the
-## first street fight, played through the combat menus. Saves a screenshot
+## first street fight, played through the combat menus, then the playtest 02
+## route (tests/support/route_walkthrough.gd): Mrs. Russo, the 14th Avenue
+## shops, Pinche Gato to the end, home, save and Continue. Saves a screenshot
 ## at each beat plus report.txt (transcript, walk misses, timings).
 ## Needs a display for screenshots (xvfb-run); runs headless without them.
 ##

@@ -13,7 +13,7 @@ static func show_over(target: Node2D, text: String, seconds: float = 2.5, height
 	bubble.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bubble.size = Vector2(160, 28)
-	bubble.position = Vector2(-80, -height - 28)
+	bubble.position = Vector2(-80, -height * MapScale.CHARACTER - 28)
 	bubble.z_index = 60
 	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	target.add_child(bubble)

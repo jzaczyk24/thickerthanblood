@@ -12,6 +12,8 @@ extends SceneTree
 ## object at its suggested display size. After importing them, the second run
 ## writes a SpriteFrames per cast sheet into assets/characters/prologue/.
 ## Everything it writes is derived: rerun it rather than editing the outputs.
+## --frames resets the boys' walk_s and walk_n: run tools/make_walk_ns.gd
+## after it.
 
 const PACK: String = "res://assets/environment/prologue/before_eleven/"
 const OUT: String = "res://assets/environment/prologue/derived/"
@@ -27,6 +29,9 @@ const OBJECTS: Array[String] = [
 	"stereo", "car", "chair", "groceries", "bag", "laundry", "plates", "towel", "keys",
 	"tape", "crate", "receiver", "shoes",
 ]
+## Where the game draws a cutout at another size than the pack suggests. The
+## chairs holding Dad's board come up to his knees (playtest 04).
+const SIZES: Dictionary[String, Vector2i] = {"chair": Vector2i(42, 68)}
 const CAST: Array[String] = [
 	"sergio_1990", "alex_1990", "dad", "mom", "ettore_1990", "ettore_2002", "lou", "baker", "seller",
 ]
@@ -60,7 +65,8 @@ func _bake_images() -> Error:
 	var objects: Image = _load(PACK + "props/objects.png")
 	for object: String in OBJECTS:
 		var entry: Array = atlas["objects"][object]
-		var piece: Image = _cut(objects, Rect2i(int(entry[0]), int(entry[1]), int(entry[2]), int(entry[3])), Vector2i(int(entry[4]), int(entry[5])))
+		var size: Vector2i = SIZES.get(object, Vector2i(int(entry[4]), int(entry[5])))
+		var piece: Image = _cut(objects, Rect2i(int(entry[0]), int(entry[1]), int(entry[2]), int(entry[3])), size)
 		err = _save(piece, OUT + "props/" + object + ".png")
 		if err != OK:
 			return err
@@ -99,6 +105,10 @@ func _write_frames() -> Error:
 		_add(frames, &"pose_push", 6.0, [_frame(actions, 0, 0), _frame(actions, 1, 0)])
 		for column: int in range(2, POSES.size()):
 			_add(frames, StringName("pose_" + POSES[column]), 5.0, [_frame(actions, column, 0)])
+		# Sitting on the bed, for those tools/make_sit.gd derives it for.
+		var sit_path: String = "res://assets/characters/derived/%s_sit.png" % cast_name
+		if ResourceLoader.exists(sit_path):
+			_add(frames, &"pose_sit", 5.0, [_frame(load(sit_path), 0, 0)])
 		var path: String = CAST_OUT + cast_name + "_frames.tres"
 		var err: Error = ResourceSaver.save(frames, path)
 		print("Saved %s: %s" % [path, error_string(err)])

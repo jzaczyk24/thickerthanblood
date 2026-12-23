@@ -16,7 +16,11 @@ extends Resource
 ## A bout, not a street fight (optional challenges): losing sends the
 ## player back to where it started with 1 HP instead of game over.
 @export var friendly: bool = false
-## No backup: only Sergio fights, even when others are in the party.
+## Who fights beside Sergio, by character id (&"alex"), each one commanded
+## by the player like Sergio is. Empty: he fights alone. Their HP and SP are
+## the party's own, so they carry back to the map and into saves.
+@export var allies: Array[StringName] = []
+## No backup: only Sergio fights, whatever [member allies] says.
 @export var solo: bool = false
 ## The Item command is unavailable for the whole fight.
 @export var no_items: bool = false
@@ -26,6 +30,10 @@ extends Resource
 @export_range(-100, 100) var escalation: int = 0
 
 @export var backdrop: Texture2D
+
+## A dialogue file played in the level the player returns to after the first
+## win (the lines "following victory"), once. Empty for none.
+@export_file("*.txt") var after_dialogue: String = ""
 
 @export_group("Music")
 ## What plays during the fight: a key from assets/music/v3/cues.json. Empty for

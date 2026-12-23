@@ -9,6 +9,9 @@ extends Node
 @export var show_if: StringName = &""
 ## With [member show_if]: shown only while the flag equals this (as text).
 @export var show_if_value: String = ""
+## With [member show_if]: this flag shows it too (a finished quest in a save
+## from before [member show_if] existed).
+@export var or_show_if: StringName = &""
 ## Hidden while this flag is set.
 @export var hide_if: StringName = &""
 ## False decides once, when the level loads: whoever leaves mid-visit
@@ -23,7 +26,7 @@ func _ready() -> void:
 
 
 func should_show() -> bool:
-	if show_if != &"":
+	if show_if != &"" and not (or_show_if != &"" and truthy(GameState.get_flag(or_show_if))):
 		var value: Variant = GameState.get_flag(show_if)
 		if show_if_value != "":
 			if str(value) != show_if_value:
@@ -72,5 +75,5 @@ static func _switch(node: Node, on: bool) -> void:
 
 
 func _on_flag_changed(flag: StringName, _value: Variant) -> void:
-	if flag == show_if or flag == hide_if:
+	if flag == show_if or flag == or_show_if or flag == hide_if:
 		apply()

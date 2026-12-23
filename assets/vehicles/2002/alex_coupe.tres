@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/vehicles/2002/alex_coupe_map.png" id="v_map"]
+[ext_resource type="Texture2D" path="res://assets/vehicles/2002/alex_coupe_s.png" id="v_s"]
+[ext_resource type="Texture2D" path="res://assets/vehicles/2002/alex_coupe_e.png" id="v_e"]
+[ext_resource type="Texture2D" path="res://assets/vehicles/2002/alex_coupe_n.png" id="v_n"]
+[ext_resource type="Texture2D" path="res://assets/vehicles/2002/alex_coupe_w.png" id="v_w"]
+[ext_resource type="Texture2D" path="res://assets/vehicles/2002/alex_coupe_side_e.png" id="v_side_e"]
+[ext_resource type="Texture2D" path="res://assets/vehicles/2002/alex_coupe_side_w.png" id="v_side_w"]
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("v_map")}], "loop": true, "name": &"map", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("v_s")}], "loop": true, "name": &"s", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("v_e")}], "loop": true, "name": &"e", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("v_n")}], "loop": true, "name": &"n", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("v_w")}], "loop": true, "name": &"w", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("v_side_e")}], "loop": true, "name": &"side_e", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("v_side_w")}], "loop": true, "name": &"side_w", "speed": 1.0}]

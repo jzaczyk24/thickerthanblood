@@ -99,6 +99,11 @@ position = Vector2(568, 334)
 size = Vector2(144, 214)
 color = Color(0, 0, 0, 0)
 
+[node name="Solid3" parent="World" unique_id=1686291685 instance=ExtResource("4_n5j6x")]
+position = Vector2(345, 284)
+size = Vector2(66, 22)
+color = Color(0, 0, 0, 0)
+
 [node name="Closet" parent="World" unique_id=726143076 instance=ExtResource("4_n5j6x")]
 unique_name_in_owner = true
 position = Vector2(85, 200)

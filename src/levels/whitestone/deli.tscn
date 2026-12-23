@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="8_sm3qk"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="9_5jh2n"]
 [ext_resource type="Resource" path="res://data/shops/whitestone_deli.tres" id="10_wtudh"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/apron_frames.tres" id="11_c80c6"]
+[ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="12_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="11_qt4g3"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="12_5m5jp"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="13_4vspc"]
@@ -59,6 +61,7 @@ shape = SubResource("WorldBoundaryShape2D_a145t")
 y_sort_enabled = true
 
 [node name="Buildings" type="TileMapLayer" parent="World" unique_id=1151198013]
+self_modulate = Color(1, 1, 1, 0)
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAMAAAAAAABAAYAAAANAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAMAAEAAAABAAYAAAANAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAMAAIAAAABAAYAAAANAAIAAAABAAYAAAAAAAMAAAAAAAYAAAANAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAANAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAANAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAANAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAANAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAANAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAABAAkAAAAAAAYAAAACAAkAAAAAAAYAAAADAAkAAAAAAAYAAAAEAAkAAAAAAAYAAAAFAAkAAAAAAAYAAAAIAAkAAAAAAAYAAAAJAAkAAAAAAAYAAAAKAAkAAAAAAAYAAAALAAkAAAAAAAYAAAAMAAkAAAAAAAYAAAANAAkAAAAAAAYAAAA=")
 tile_set = ExtResource("2_8mhph")
@@ -94,12 +97,14 @@ position = Vector2(128, 192)
 size = Vector2(192, 32)
 footprint_height = 24.0
 color = Color(0.5, 0.36, 0.24, 1)
+style = &"counter"
 
 [node name="DeliCase" parent="World" unique_id=891377204 instance=ExtResource("7_28njq")]
 position = Vector2(336, 120)
 size = Vector2(160, 24)
 footprint_height = 24.0
 color = Color(0.75, 0.85, 0.9, 1)
+style = &"deli_case"
 
 [node name="CoffeeUrn" parent="World" unique_id=1491119753 instance=ExtResource("7_28njq")]
 unique_name_in_owner = true
@@ -115,6 +120,7 @@ art_modulate = Color(1, 1, 1, 1)
 size = Vector2(20, 30)
 footprint_height = 30.0
 color = Color(0.6, 0.62, 0.66, 1)
+style = &"urn"
 
 [node name="Counter" parent="World" unique_id=1530618682 node_paths=PackedStringArray("dialogue_box", "shop_menu") instance=ExtResource("9_5jh2n")]
 position = Vector2(128, 152)
@@ -124,6 +130,7 @@ shop = ExtResource("10_wtudh")
 shop_menu = NodePath("../../ShopMenu")
 talk_reach = 32.0
 start_facing = 0
+frames = ExtResource("11_c80c6")
 
 [node name="DebugName" type="Label" parent="World/Counter" unique_id=1147994626 groups=["debug_only"]]
 z_index = 50
@@ -136,6 +143,13 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 text = "PLACEHOLDER counter guy"
 horizontal_alignment = 1
+
+[node name="Shell" type="Node2D" parent="." unique_id=1455445169]
+z_index = -9
+script = ExtResource("12_a68ee")
+floor_style = 2
+floor_color = Color(0.74, 0.72, 0.66, 1)
+wall_color = Color(0.5, 0.64, 0.56, 1)
 
 [node name="GameCamera" parent="." unique_id=696668690 node_paths=PackedStringArray("target") instance=ExtResource("11_qt4g3")]
 unique_name_in_owner = true

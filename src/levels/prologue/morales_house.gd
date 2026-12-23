@@ -20,6 +20,13 @@ const SQUARE_UP: Vector2 = Vector2(390, 262)
 ## The silverware drawer, right between them.
 const DRAWER: Vector2 = Vector2(411, 266)
 const LESSON: Array[StringName] = [PalmDrill.LEFT, PalmDrill.LEFT, PalmDrill.RIGHT]
+## Where the board's base ends up, between the two chairs (above them in the
+## draw order), and where its art rides: in two pairs of hands while it's
+## carried, then down on the seats.
+const BOARD_ON_CHAIRS: Vector2 = Vector2(217, 318)
+const BOARD_ON_FLOOR_Y: float = -6.0
+const BOARD_HELD_Y: float = -34.0
+const BOARD_RESTING_Y: float = -43.0
 
 @onready var _dad: Npc = %Dad
 @onready var _mom: Npc = %Mom
@@ -29,6 +36,7 @@ const LESSON: Array[StringName] = [PalmDrill.LEFT, PalmDrill.LEFT, PalmDrill.RIG
 @onready var _garage_zone: StoryZone = %GarageZone
 @onready var _mom_zone: StoryZone = %MomZone
 @onready var _front_door_zone: StoryZone = %FrontDoorZone
+@onready var _front_door: ExitCue = %FrontDoor
 @onready var _coffee: StoryProp = %Coffee
 
 ## Tries at the lesson so far (the first always goes sailing past).
@@ -44,11 +52,14 @@ func _begin() -> void:
 		_coffee.set_label("COFFEE (READY)")
 	if GameState.is_flag_set(&"pro_board_carried"):
 		# Back in the kitchen after the board: it's on the chairs.
-		_board.global_position = Vector2(217, 304)
+		_board.global_position = BOARD_ON_CHAIRS
 		_board.set_interactive(false)
 		_dad.global_position = Vector2(120, 322)
 		_dad.reset_physics_interpolation()
 		_dad.face(Direction8.EAST)
+	else:
+		# Just in from the garage, waiting on a second pair of hands.
+		_board.art_sprite.position.y = BOARD_ON_FLOOR_Y
 	_mom_zone.enabled = false
 	_front_door_zone.enabled = false
 	_dad.talked.connect(_on_dad_talked)
@@ -58,12 +69,26 @@ func _begin() -> void:
 	_yard_zone.entered.connect(func(_p: Player) -> void: _ask_for_help())
 	_garage_zone.entered.connect(func(_p: Player) -> void: _check_garage())
 	_mom_zone.entered.connect(func(_p: Player) -> void: _mom_explains())
-	_front_door_zone.entered.connect(func(_p: Player) -> void: go_to(STREET, &"morales_front", &"street"))
+	_front_door_zone.add_to_group(Player.EXIT_GROUP)
+	_front_door_zone.entered.connect(func(_p: Player) -> void: _go_outside())
+	_front_door.used.connect(func(_by: Node2D) -> void: _go_outside())
+	# Coming back to the room (Continue) finds it as far along as it was.
+	if GameState.is_flag_set(&"pro_mom_hint"):
+		_open_front_door()
+	elif GameState.is_flag_set(&"pro_garage_checked"):
+		_mom_zone.enabled = true
 	await fade_in(1.0)
 	unlock()
-	# A horn taps twice outside. No music sting.
-	await wait(1.2)
-	PlaceholderSfx.play(self, &"horn", -10.0)
+
+
+## The way out is live, and says so.
+func _open_front_door() -> void:
+	_front_door.set_present(true)
+	_front_door_zone.enabled = true
+
+
+func _go_outside() -> void:
+	go_to(STREET, &"morales_front", &"street")
 
 
 ## Before the board is moved: "Get that end." Afterwards, the palms (until
@@ -194,10 +219,12 @@ func _carry_board() -> void:
 		await say(&"start")
 		lock()
 	_board.set_interactive(false)
-	await walk_player_to(_board.global_position + Vector2(92, 8), 90.0, Vector2.LEFT)
+	await walk_player_to(_board.global_position + Vector2(98, 8), 90.0, Vector2.LEFT)
 	_dad.face(Direction8.EAST)
 	# Each takes an end.
 	pose(player, &"carry", true, true)
+	var lift: Tween = create_tween()
+	lift.tween_property(_board.art_sprite, ^"position:y", BOARD_HELD_Y, 0.3)
 	pose(_dad, &"carry", false, true)
 	# Three steps back, together.
 	for step: int in 3:
@@ -213,8 +240,9 @@ func _carry_board() -> void:
 		_dad.show_walking(Direction8.EAST, false)
 		await wait(0.12)
 	# Down onto the two chairs.
-	var drop: Tween = create_tween()
-	drop.tween_property(_board, ^"global_position", Vector2(217, 304), 0.7)
+	var drop: Tween = create_tween().set_parallel()
+	drop.tween_property(_board, ^"global_position", BOARD_ON_CHAIRS, 0.7)
+	drop.tween_property(_board.art_sprite, ^"position:y", BOARD_RESTING_Y, 0.7)
 	await drop.finished
 	unpose(player)
 	unpose(_dad)
@@ -246,7 +274,7 @@ func _mom_explains() -> void:
 	_mom_zone.enabled = false
 	_mom.face(Direction8.to_index(player.global_position - _mom.global_position))
 	await say(&"mom_hand_truck")
-	_front_door_zone.enabled = true
+	_open_front_door()
 
 
 func _on_mom_talked() -> void:

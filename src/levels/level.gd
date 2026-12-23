@@ -21,29 +21,83 @@ extends Node2D
 ## The contextual interact prompt. Made here, not saved in level scenes, so
 ## every level (built by tools or by hand) gets the same one.
 var interact_prompt: InteractPrompt
+## The neighborhood map, in every level its street table knows
+## ([Neighborhood]); null elsewhere, such as the 1990 prologue.
+var neighborhood_map: NeighborhoodMap
+## The same button everywhere else that can be walked: a page naming the
+## place ([MapAreas]). Null where there is a neighborhood map.
+var area_map: AreaMap
 
 
 func _ready() -> void:
+	# The party keep their faces in every 2002 conversation. A story scene
+	# set in another year sets its own after this.
+	if dialogue_box != null and dialogue_box.portraits.is_empty():
+		dialogue_box.portraits = DialoguePortraits.PARTY_2002
 	interact_prompt = InteractPrompt.new()
 	interact_prompt.name = "InteractPrompt"
 	interact_prompt.player = player
 	add_child(interact_prompt)
+	# Announces achievements wherever they unlock.
+	add_child(AchievementToast.new())
 	if GameState.level_path == scene_file_path and GameState.has_return_point:
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false
-		player.global_position = GameState.return_position
+		player.global_position = _open_ground(GameState.return_position)
 		player.facing = GameState.return_facing
 		player.reset_physics_interpolation()
 		camera.snap_to_target()
+		player.hold_over_input()
 	elif GameState.level_path == scene_file_path and not GameState.spawn.is_empty():
 		var spawn: SpawnPoint = find_spawn(GameState.spawn)
 		if spawn != null:
 			place_player(spawn)
+			_carry_on_across_seam(spawn)
 		else:
 			push_warning("%s has no spawn point %s" % [scene_file_path, GameState.spawn])
 	elif not scene_file_path.is_empty():
 		GameState.set_location(scene_file_path, &"")
+	GameState.seam_crossing = {}
+	var place: Neighborhood = Neighborhood.for_level(scene_file_path)
+	if place != null:
+		neighborhood_map = NeighborhoodMap.new()
+		neighborhood_map.name = "NeighborhoodMap"
+		neighborhood_map.setup(self, place)
+		add_child(neighborhood_map)
+	elif MapAreas.has(scene_file_path):
+		area_map = AreaMap.new()
+		area_map.name = "AreaMap"
+		area_map.setup_area(self)
+		add_child(area_map)
+	if GameState.is_flag_set(CarArrival.PENDING):
+		GameState.clear_flag(CarArrival.PENDING)
+		var arrival := CarArrival.new()
+		arrival.name = "CarArrival"
+		get_node(^"World").add_child(arrival)
+		arrival.play(self)
+	if get_node_or_null(^"World/Alex") is Follower and companion_id() != &"":
+		GameState.join_party(companion_id())
 	MusicManager.play_area(music_cue)
+	_play_after_fight.call_deferred()
+
+
+## Whoever follows Sergio through this level is in the party: their HP, SP,
+## gear and food can be managed from the item menu before they ever fight.
+## Empty where the companion isn't a fighter (the 1990 prologue).
+func companion_id() -> StringName:
+	return &"alex"
+
+
+## The lines that follow a first win (EncounterData.after_dialogue), once the
+## level is up. Does nothing when there are none or this level has no box.
+func _play_after_fight() -> void:
+	var path: String = GameState.after_fight_dialogue
+	if path.is_empty() or dialogue_box == null or dialogue_box.is_open():
+		return
+	GameState.after_fight_dialogue = ""
+	var lines: DialogueScript = DialogueScript.load_file(path)
+	if lines != null:
+		dialogue_box.play(lines)
 
 
 func find_spawn(id: StringName) -> SpawnPoint:
@@ -54,8 +108,51 @@ func find_spawn(id: StringName) -> SpawnPoint:
 	return null
 
 
+## Walked here along a street: same spot on the curb, same heading, and the
+## companion where he was.
+func _carry_on_across_seam(spawn: SpawnPoint) -> void:
+	if GameState.seam_crossing.is_empty():
+		return
+	var at: Vector2 = GameState.seam_crossing[&"position"]
+	if spawn.facing.x != 0.0:
+		at.x = spawn.global_position.x
+	else:
+		at.y = spawn.global_position.y
+	player.global_position = at
+	player.facing = GameState.seam_crossing[&"facing"]
+	player.reset_physics_interpolation()
+	var companion: Follower = get_node_or_null(^"World/Alex") as Follower
+	if companion != null and companion.leader == player:
+		companion.place_at(at + GameState.seam_crossing[&"companion"])
+	camera.snap_to_target()
+
+
+## [param at], or the nearest open tile when the map has changed since (an
+## old save made where a wall now stands).
+func _open_ground(at: Vector2) -> Vector2:
+	var walls: TileMapLayer = get_node_or_null(^"World/Buildings") as TileMapLayer
+	if walls == null or walls.tile_set == null:
+		return at
+	# The feet circle's centre, 8 px above the origin.
+	var home: Vector2i = walls.local_to_map(at + Vector2(0.0, -8.0))
+	if walls.get_cell_source_id(home) == -1:
+		return at
+	var best: Vector2 = at
+	var nearest: float = INF
+	for dy: int in range(-8, 9):
+		for dx: int in range(-8, 9):
+			var cell: Vector2i = home + Vector2i(dx, dy)
+			if walls.get_cell_source_id(cell) == -1 and walls.get_used_rect().has_point(cell):
+				var spot: Vector2 = walls.map_to_local(cell) + Vector2(0.0, 8.0)
+				if spot.distance_to(at) < nearest:
+					nearest = spot.distance_to(at)
+					best = spot
+	return best
+
+
 func place_player(spawn: SpawnPoint) -> void:
 	player.global_position = spawn.global_position
 	player.facing = spawn.facing
 	player.reset_physics_interpolation()
 	camera.snap_to_target()
+	player.hold_over_input()

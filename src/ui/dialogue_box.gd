@@ -12,6 +12,11 @@ signal event_raised(event_name: StringName)
 signal closed
 
 const CURSOR: String = "> "
+## Events the box handles itself, for any conversation: [code]~ do
+## title_card_<id>[/code] shows that [TitleCard] and holds the talk until it
+## is gone; [code]~ do sfx_<name>[/code] plays that sound cue.
+const TITLE_CARD_EVENT: String = "title_card_"
+const SFX_EVENT: String = "sfx_"
 
 ## Locked while the box is open. Optional, so the box also works on its own.
 @export var player: Player
@@ -25,6 +30,9 @@ const CURSOR: String = "> "
 @export var portraits: Dictionary[String, String] = {}
 
 var _runner: DialogueRunner
+## The faces this one conversation brings ([DialoguePortraits]), over
+## [member portraits].
+var _cast: Dictionary[String, String] = {}
 var _options: PackedStringArray = []
 var _selected: int = 0
 var _revealed: float = 0.0
@@ -57,10 +65,11 @@ func play(dialogue: DialogueScript, section: StringName = DialogueScript.START) 
 	if not dialogue.is_valid():
 		push_error("\n".join(dialogue.errors))
 		return
+	_cast = DialoguePortraits.for_conversation(dialogue.source)
 	_runner = DialogueRunner.new(dialogue, GameState)
 	_runner.line_shown.connect(_on_line)
 	_runner.choices_shown.connect(_on_choices)
-	_runner.event_raised.connect(func(event_name: StringName) -> void: event_raised.emit(event_name))
+	_runner.event_raised.connect(_on_runner_event)
 	_runner.finished.connect(_on_finished)
 	_guard.arm(&"interact")
 	if is_instance_valid(player):
@@ -125,7 +134,8 @@ static func split_speaker(speaker: String) -> PackedStringArray:
 
 ## The portrait for [param speaker] with [param mood], or null.
 func find_portrait(speaker: String, mood: String) -> Texture2D:
-	var prefix: String = portraits.get(speaker.to_lower(), "")
+	var key: String = speaker.to_lower()
+	var prefix: String = _cast.get(key, portraits.get(key, ""))
 	if prefix.is_empty():
 		return null
 	for candidate: String in [mood, "neutral"]:
@@ -164,6 +174,29 @@ static func _faces_left(id: String) -> bool:
 					if entry is Dictionary and (entry as Dictionary).get("facing", "") == "left":
 						_left_facing[key] = true
 	return _left_facing.get(id, false)
+
+
+func _on_runner_event(event_name: StringName) -> void:
+	var name: String = event_name
+	if name.begins_with(TITLE_CARD_EVENT):
+		_show_title_card(StringName(name.substr(TITLE_CARD_EVENT.length())))
+	elif name.begins_with(SFX_EVENT):
+		Sfx.play(get_tree(), StringName(name.substr(SFX_EVENT.length())))
+	else:
+		event_raised.emit(event_name)
+
+
+## Hides the box, shows the card, then carries on with the very next line.
+func _show_title_card(id: StringName) -> void:
+	var runner: DialogueRunner = _runner
+	runner.hold()
+	visible = false
+	var card := TitleCard.new()
+	get_tree().root.add_child(card)
+	await card.play(TitleCard.text_for(id))
+	if is_instance_valid(self) and runner == _runner and runner.is_running():
+		visible = true
+		runner.release()
 
 
 func _on_line(speaker: String, text: String) -> void:

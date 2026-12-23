@@ -113,3 +113,15 @@ func test_reset() -> void:
 	assert_eq(state.get_flags().size(), 0)
 	assert_eq(state.level_path, "")
 	assert_eq(state.spawn, &"")
+
+
+func test_a_flag_holding_a_word_counts_as_set() -> void:
+	var state: GameStateNode = GameStateNode.new()
+	state.set_flag(&"choice", "follow")
+	assert_true(state.is_flag_set(&"choice"), "a string")
+	state.clear_flag(&"choice")
+	state.set_flag(&"choice", 0)
+	assert_true(not state.is_flag_set(&"choice"), "zero")
+	state.set_flag(&"choice", 2)
+	assert_true(state.is_flag_set(&"choice"), "a number")
+	state.free()

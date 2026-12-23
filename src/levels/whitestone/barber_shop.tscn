@@ -8,7 +8,9 @@
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="6_svd4n"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="7_kv21v"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_4p4dk"]
+[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/apron_frames.tres" id="9_c80c6"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="9_5ktt6"]
+[ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="11_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_x3uil"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_b8jtj"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="12_dxjcu"]
@@ -59,6 +61,7 @@ shape = SubResource("WorldBoundaryShape2D_5cid3")
 y_sort_enabled = true
 
 [node name="Buildings" type="TileMapLayer" parent="World" unique_id=73807478]
+self_modulate = Color(1, 1, 1, 0)
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAAAAMAAAAAAAYAAAALAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAALAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAALAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAALAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAALAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAALAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAABAAkAAAAAAAYAAAACAAkAAAAAAAYAAAADAAkAAAAAAAYAAAAEAAkAAAAAAAYAAAAHAAkAAAAAAAYAAAAIAAkAAAAAAAYAAAAJAAkAAAAAAAYAAAAKAAkAAAAAAAYAAAALAAkAAAAAAAYAAAA=")
 tile_set = ExtResource("2_2egjg")
@@ -94,30 +97,35 @@ position = Vector2(96, 160)
 size = Vector2(28, 28)
 footprint_height = 20.0
 color = Color(0.55, 0.2, 0.2, 1)
+style = &"barber_chair"
 
 [node name="Chair2" parent="World" unique_id=1271450448 instance=ExtResource("7_kv21v")]
 position = Vector2(192, 160)
 size = Vector2(28, 28)
 footprint_height = 20.0
 color = Color(0.55, 0.2, 0.2, 1)
+style = &"barber_chair"
 
 [node name="Chair3" parent="World" unique_id=1039741036 instance=ExtResource("7_kv21v")]
 position = Vector2(288, 160)
 size = Vector2(28, 28)
 footprint_height = 20.0
 color = Color(0.55, 0.2, 0.2, 1)
+style = &"barber_chair"
 
 [node name="Mirror" parent="World" unique_id=1301707950 instance=ExtResource("7_kv21v")]
 position = Vector2(192, 104)
 size = Vector2(288, 8)
 footprint_height = 8.0
 color = Color(0.8, 0.9, 0.95, 1)
+style = &"mirror"
 
 [node name="Barber" parent="World" unique_id=1530524611 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_4p4dk")]
 position = Vector2(128, 168)
 dialogue_path = "res://data/dialogue/whitestone_barber.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("9_c80c6")
 
 [node name="DebugName" type="Label" parent="World/Barber" unique_id=358641186 groups=["debug_only"]]
 z_index = 50
@@ -135,6 +143,14 @@ horizontal_alignment = 1
 script = ExtResource("9_5ktt6")
 quest_id = &"barbers_story"
 stages = Array[int]([0, 1, 2])
+
+[node name="Shell" type="Node2D" parent="." unique_id=1404435683]
+z_index = -9
+script = ExtResource("11_a68ee")
+size = Vector2(384, 320)
+door_left = 160.0
+floor_color = Color(0.82, 0.8, 0.76, 1)
+wall_color = Color(0.45, 0.55, 0.66, 1)
 
 [node name="GameCamera" parent="." unique_id=669434520 node_paths=PackedStringArray("target") instance=ExtResource("10_x3uil")]
 unique_name_in_owner = true

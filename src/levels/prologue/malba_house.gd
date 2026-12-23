@@ -2,7 +2,7 @@ extends PrologueScene
 ## The DiStefano kitchen in Malba: one scene, one fixed camera, four beats.
 ##
 ## [code]evening[/code] (1990, 4 / The kitchen phone): Ettore comes in with
-## groceries, hooks his keys and steps over the cord. Dial home. Alex calls
+## groceries and hooks his keys. Dial home. Alex calls
 ## from upstairs.
 ## [code]morning[/code] (1990, 6 / The ride): a dial tone if you pick up the
 ## phone. Ettore comes down; he takes his keys and asks how to do this.
@@ -10,16 +10,27 @@ extends PrologueScene
 ## Alex's room.
 ## [code]2002[/code] (7 / Twelve years later): hang up your keys, pass Alex
 ## at the mirror, carry the good plates, then dry with Ettore or follow Alex.
-## The prologue ends on the chapter card; the back door then leads to 150th
-## Street (GameState.FIRST_LEVEL).
+## The prologue ends on the chapter card; the back door then leads, by car
+## ([TravelHome]), to 150th Street (GameState.FIRST_LEVEL).
 ##
-## The hook, the cord, the mirror and the sink never move between years.
+## The hook, the wall phone, the mirror and the sink never move between years.
 
 const RIDE: String = "res://data/dialogue/prologue_6_the_ride.txt"
 const LATER: String = "res://data/dialogue/prologue_7_twelve_years.txt"
+## The established Malba cue, cue 06 (not the Game Over piano).
+const HOUSE_CUE: StringName = &"under_my_roof"
+const HOUSE_CUE_FADE: float = 2.5
 const ADULT_ALEX: String = "res://assets/characters/alex/alex_frames.tres"
-## The cord runs along the floor here, between the wall phone and the back door.
-const CORD_X: float = 152.0
+## The painted mirror's glass; the nearest Sergio can stand to it (the counter
+## run's floor line and his feet); and where his feet show in the glass there.
+const MIRROR_GLASS := Rect2(503, 55, 41, 155)
+const MIRROR_NEAR_FEET: float = 266.0
+const MIRROR_NEAR_IMAGE: float = 207.0
+## Where Ettore stands to wash up, where Sergio dries beside him (under the
+## stack on the counter), and the glass cupboard Ettore looks to.
+const AT_THE_SINK: Vector2 = Vector2(318, 256)
+const DRYING: Vector2 = Vector2(382, 262)
+const CUPBOARD: Vector2 = Vector2(436, 100)
 
 @onready var _ettore: Npc = %Ettore
 @onready var _alex: Npc = %Alex
@@ -46,6 +57,13 @@ var _ettore_waiting: bool = false
 func _ready() -> void:
 	teen_cast = get_stage() != &"2002"
 	super()
+	_hang_mirror()
+
+
+func _hang_mirror() -> void:
+	var mirror := MirrorReflection.new(player, MIRROR_GLASS, MIRROR_NEAR_FEET, MIRROR_NEAR_IMAGE)
+	mirror.name = "Reflection"
+	$Ground.add_child(mirror)
 
 
 func _begin() -> void:
@@ -61,6 +79,8 @@ func _begin() -> void:
 	_alex.set_present(false)
 	_hook.set_present(get_stage() == &"2002")
 	_phone.set_present(get_stage() != &"2002")
+	for way_out: StoryZone in [_stairs_zone, _back_door_zone]:
+		way_out.add_to_group(Player.EXIT_GROUP)
 	_stairs_zone.entered.connect(func(_p: Player) -> void: _go_upstairs())
 	match get_stage():
 		&"morning":
@@ -80,10 +100,7 @@ func _evening() -> void:
 	_phone.set_interactive(true)
 	_phone.used.connect(func(_by: Node2D) -> void: _call_home())
 	await fade_in(1.0)
-	# Ettore comes in with a bag of groceries, hooks his keys by the door
-	# and steps over the cord without looking.
-	await _ettore.walk_to(Vector2(CORD_X - 18, 264), 60.0)
-	await _step_over_cord(_ettore, Vector2(CORD_X + 4, 264))
+	# Ettore comes in with a bag of groceries and hooks his keys by the door.
 	await _ettore.walk_to(Vector2(145, 262), 60.0)
 	_ettore.face(Direction8.NORTH)
 	await wait(0.3)
@@ -199,6 +216,8 @@ func _bag() -> void:
 	_ettore.set_present(false)
 	carry("BAG")
 	_stairs_zone.enabled = true
+	# The house comes back up with him; it runs on upstairs, unbroken.
+	MusicManager.play(HOUSE_CUE, HOUSE_CUE_FADE)
 	await fade_in(1.0)
 	unlock()
 
@@ -206,7 +225,9 @@ func _bag() -> void:
 # --- 7 / Twelve years later ------------------------------------------------------------------------------
 
 func _twelve_years_later() -> void:
+	# The keys were the cut; the house cue comes in under them.
 	MusicManager.stop(0.0)
+	MusicManager.play(HOUSE_CUE, HOUSE_CUE_FADE)
 	# Ettore has his own 2002 art.
 	var ettore_2002: SpriteFrames = load(CAST_DIR + "ettore_2002_frames.tres")
 	_ettore.frames = ettore_2002
@@ -220,9 +241,11 @@ func _twelve_years_later() -> void:
 	(_alex.get_node(^"%Sprite") as AnimatedSprite2D).offset = Vector2(0, -32)
 	_alex.set_present(true)
 	_alex.face(Direction8.NORTH)
-	_ettore.global_position = Vector2(370, 256)
+	_ettore.global_position = AT_THE_SINK
 	_ettore.reset_physics_interpolation()
-	_ettore.face(Direction8.NORTH)
+	_wash()
+	_cabinet.interactable.prompt_verb = "Get plates"
+	_by_sink.interactable.prompt_verb = "Set down"
 	_hook.used.connect(func(_by: Node2D) -> void: _hang_keys())
 	_mirror_zone.entered.connect(func(_p: Player) -> void: _pass_the_mirror())
 	_alex.talked.connect(_check_watch)
@@ -231,8 +254,38 @@ func _twelve_years_later() -> void:
 	_towel.used.connect(func(_by: Node2D) -> void: _stay_at_sink())
 	_next_room_zone.entered.connect(func(_p: Player) -> void: _follow_alex())
 	_back_door_zone.entered.connect(func(_p: Player) -> void: _out_the_back_door())
+	if GameState.is_flag_set(&"pro_complete"):
+		_after_the_chapter()
+	elif GameState.is_flag_set(&"pro_keys_hung"):
+		_resume_the_chapter()
 	await fade_in(0.01)
 	unlock()
+
+
+## A save from partway through (Continue): as far along as it was, with
+## nothing said twice.
+func _resume_the_chapter() -> void:
+	_keys.set_present(true)
+	_hook.set_interactive(false)
+	_mirror_zone.enabled = not GameState.is_flag_set(&"pro_mirror_passed")
+	if not GameState.is_flag_set(&"pro_plates_held"):
+		_cabinet.set_interactive(true)
+		return
+	_mirror_zone.enabled = false
+	_alex.global_position = Vector2(632, 320)
+	_alex.reset_physics_interpolation()
+	_alex.face(Direction8.EAST)
+	if GameState.is_flag_set(&"pro_plates_down"):
+		_show_the_stack()
+	else:
+		carry("GOOD PLATES")
+		_by_sink.set_interactive(true)
+
+
+## Arms up at the basin, his back to the room.
+func _wash() -> void:
+	_ettore.face(Direction8.NORTH)
+	pose(_ettore, &"reach_back")
 
 
 func _hang_keys() -> void:
@@ -242,8 +295,24 @@ func _hang_keys() -> void:
 	_keys.set_present(true)
 	PlaceholderSfx.play(self, &"keys", -14.0)
 	_hook.set_interactive(false)
-	_mirror_zone.enabled = true
 	_cabinet.set_interactive(true)
+	await _ask_for_the_plates()
+	_mirror_zone.enabled = true
+
+
+## Ettore, still at the sink, with a look up at the cupboard. Said once.
+func _ask_for_the_plates() -> void:
+	if GameState.is_flag_set(&"pro_plates_asked"):
+		return
+	lock()
+	await wait(0.4)
+	unpose(_ettore)
+	_ettore.face(Direction8.to_index(CUPBOARD - _ettore.global_position))
+	await say(&"plates_ask", LATER)
+	lock()
+	GameState.set_flag(&"pro_plates_asked")
+	_wash()
+	unlock()
 
 
 ## Sergio stops beside Alex, lifts one foot and rubs a scuff off a white
@@ -303,10 +372,16 @@ func _put_plates_down() -> void:
 		return
 	GameState.set_flag(&"pro_plates_down")
 	carry("")
+	_show_the_stack()
+	unpose(_ettore)
+	_ettore.face(Direction8.to_index(player.global_position - _ettore.global_position))
+
+
+## The stack on the counter, a towel held out, and the way after Alex.
+func _show_the_stack() -> void:
 	_plates.set_present(true)
 	_plates.set_label("GOOD PLATES")
 	_by_sink.set_interactive(false)
-	_ettore.face(Direction8.to_index(player.global_position - _ettore.global_position))
 	_towel.set_present(true)
 	_next_room_zone.enabled = true
 
@@ -318,11 +393,12 @@ func _stay_at_sink() -> void:
 	_next_room_zone.enabled = false
 	lock()
 	_towel.set_present(false)
-	await _ettore.walk_to(Vector2(340, 256), 60.0)
-	await walk_player_to(Vector2(290, 268), 80.0, Vector2.UP)
-	_ettore.face(Direction8.NORTH)
+	unpose(_ettore)
+	await _ettore.walk_to(AT_THE_SINK, 60.0)
+	await walk_player_to(DRYING, 80.0, Vector2.UP)
+	_wash()
 	# Ettore washes. Sergio dries. On the second plate, Alex comes back
-	# through the kitchen and steps over the phone cord without looking.
+	# through the kitchen.
 	await wait(2.0)
 	_plates.set_label("GOOD PLATES (ONE DRY)")
 	await wait(0.6)
@@ -334,8 +410,6 @@ func _stay_at_sink() -> void:
 
 func _alex_crosses_the_kitchen() -> void:
 	await _alex.walk_to(Vector2(420, 300), 70.0)
-	await _alex.walk_to(Vector2(CORD_X + 20, 266), 70.0)
-	await _step_over_cord(_alex, Vector2(CORD_X - 16, 266))
 	await _alex.walk_to(Vector2(112, 262), 70.0)
 
 
@@ -361,7 +435,11 @@ func _follow_alex() -> void:
 ## End the prologue here: Chapter One, "The Good Plates". Then the back door
 ## leads into the 2002 walkaround after a location cut.
 func _end_prologue() -> void:
+	# Once only: set before the first await, and nothing left to re-trigger.
+	if GameState.is_flag_set(&"pro_complete"):
+		return
 	GameState.set_flag(&"pro_complete")
+	_retire_the_chapter()
 	PrologueMemory.capture()
 	await fade_out(1.2)
 	var card := VBoxContainer.new()
@@ -388,6 +466,33 @@ func _end_prologue() -> void:
 	unlock()
 
 
+## Turns off everything that leads to the chapter card.
+func _retire_the_chapter() -> void:
+	_next_room_zone.enabled = false
+	_mirror_zone.enabled = false
+	_towel.set_present(false)
+	for prop: StoryProp in [_cabinet, _by_sink, _hook]:
+		prop.set_interactive(false)
+
+
+## A save made after the chapter card (Continue): the kitchen as it was left,
+## keys hung, plates down, the back door open.
+func _after_the_chapter() -> void:
+	_retire_the_chapter()
+	_keys.set_present(true)
+	_plates.set_present(true)
+	_back_door_zone.enabled = true
+	if str(GameState.get_flag(&"pro_kitchen_choice", "")) == "stay":
+		_plates.set_label("GOOD PLATES (TWO DRY)")
+		_alex.global_position = Vector2(112, 262)
+	else:
+		_plates.set_label("GOOD PLATES")
+		_alex.global_position = Vector2(632, 320)
+		_alex.face(Direction8.EAST)
+	_ettore.reset_physics_interpolation()
+	_alex.reset_physics_interpolation()
+
+
 ## The chapter card's lines, from the "chapter" section of the script file.
 func _chapter_lines() -> PackedStringArray:
 	var lines := PackedStringArray()
@@ -399,12 +504,5 @@ func _chapter_lines() -> PackedStringArray:
 
 
 func _out_the_back_door() -> void:
-	go_to(GameState.FIRST_LEVEL, &"", &"done", 1.0)
+	go_to(TravelHome.SCENE, &"", &"done", 1.0)
 
-
-func _step_over_cord(npc: Npc, to: Vector2) -> void:
-	var sprite: Node2D = npc.get_node(^"%Sprite")
-	var hop: Tween = create_tween()
-	hop.tween_property(sprite, ^"position:y", -3.0, 0.15)
-	hop.tween_property(sprite, ^"position:y", 0.0, 0.15)
-	await npc.walk_to(to, 60.0)
