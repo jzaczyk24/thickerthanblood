@@ -23,6 +23,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+      - name: Asset and tool checks
+        if: hashFiles('tools/ttb.sh') != ''
+        run: bash tools/ttb.sh validate
       - name: Install Godot and import the project
         run: tools/ci/setup_godot.sh
       - name: Check every script compiles
