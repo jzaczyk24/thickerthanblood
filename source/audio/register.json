@@ -15,6 +15,25 @@
     {
       "cue": 17,
       "project": "Logic/Before-Eleven-Studio.logicx.zip"
+    },
+    {
+      "project": "Logic/Queens-Score.logicx.zip",
+      "cues": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "guide": "Logic/Session-guide.txt"
     }
   ],
   "reserved": [
@@ -30,22 +49,24 @@
     "Logic/Ettore-Studio.logicx.zip": "2431412bfd87b5fa3118ea7c05d752fb226094872ceb0ab0f54b3d4d3d5d5729",
     "Logic/Ettore-Vintage-Upright-Solo.mp3": "476383346c518d49c68f23b349a9bc7447173840f810288f05de8685194d78fb",
     "Logic/On-Sight-Studio.logicx.zip": "19ff0489b4fd4cb63a9383e5073514761f4978a9f95b8a1f1c5348e72e839a63",
-    "OGG/01-150th-Street.ogg": "5aca81f71dd9a05040255ada272a97a2d50f70301f00e21753cb412cc5e66b18",
+    "Logic/Queens-Score.logicx.zip": "decef3cc5beffad42bb98e6c5bd260796b6486a7219687b0c34aead4457cb749",
+    "Logic/Session-guide.txt": "0f2337b32a47f88c70acaf7d49ae3ae22496eda038b23438bba3cc0b0e5245e5",
+    "OGG/01-150th-Street.ogg": "7e1e87e4509bb51354d1015753a77e4dc389fa81ed8a98deb1f38ebe1946ee18",
     "OGG/02-Cash-Only.ogg": "b1b928af7978a28ecb055d48c0ed38a2abbbdd0712b548dbe7a036bf837a6a45",
-    "OGG/03-Last-Stop-on-the-N.ogg": "193e7a4d1115e8ddf5e0511da7331f6a769b4830993f260e79ea24549a4f45ad",
-    "OGG/04-Sutphin.ogg": "ed054749cd2c0421fef5ceb44320d1c91f67a42c4b158ff7aa775685650aa2b4",
-    "OGG/05-Eminent-Domain.ogg": "7e87834c3826bf8fa676248fe4bad9131ea7de07b0c17fe775a74761b48678fb",
+    "OGG/03-Last-Stop-on-the-N.ogg": "e47261c6ddf69e71b62a3c3d2893064409f589fefa3a6d69167da1b73356f6fc",
+    "OGG/04-Sutphin.ogg": "bf176b6434bc5358711d075ec18da8d3845f18f49b71485b3a43f47162a28251",
+    "OGG/05-Eminent-Domain.ogg": "af1f6838c71615d1f3453b784815087c9fdc952e9446ef1cce35fc0348d8fb4b",
     "OGG/06-Under-My-Roof.ogg": "57f921f6d7e98af1a26d426d2036ef3f41fc48a1406770f055c4f2c007889bb0",
-    "OGG/07-Roosevelt-After-Five.ogg": "23fafd71beb0b1b6c8e5e757f4fa8f6f02bfb6de25d240f94f1b4075709bc57e",
+    "OGG/07-Roosevelt-After-Five.ogg": "7d7dc97449ecf3a40153bc7b885a2fbefa84e91bbe0be3197bc92f1cb8237419",
     "OGG/08-On-Sight.ogg": "9135588ff1bf9443263b63c176ea73e8c6ddc8676637d6c981af42cd82c104f4",
-    "OGG/09-You-Got-a-Problem.ogg": "fb54f32a5aacf1e7d64deddcc7b5818be7dd3a26cf38b942fd0de7853769c25d",
-    "OGG/10-Across-the-River.ogg": "4608788ccbc664d2c77dbd7c5439f3a66273c7c8bf54a66ada0b2ef3d72774b7",
-    "OGG/11-Thicker-Than-Blood-I-Just-Business.ogg": "c74906d8043211d3b8e427b89f6faeb72aa87777acd54a579c162c41d42a8609",
-    "OGG/12-Thicker-Than-Blood-II-Collateral-Damage.ogg": "90458432a0022aeb76dfaf48f859e68c0a2d41dde4f41a8f796b9f1719d3dc8c",
-    "OGG/13-Thicker-Than-Blood-III-His-Fathers-Son.ogg": "945fb3ab58a98b06d3c234b5a76892afab192f900dc30ad5fd440e45dc877c8a",
-    "OGG/14-Shouldve-Been-Home-by-Now.ogg": "16bf7d64ca469d91493051854b9e8d035f54ebc6ee00ca25afcf16d2fa4db1f1",
-    "OGG/15-Continue.ogg": "cb4a0ff0fff0d67645a200417d7b8f46ad57248aa7d00bb3440f8b6f2c3c50b2",
-    "OGG/16-Return-to-Title.ogg": "a0ab4b7139d5b1b3e42850f730d4654bcb08deaec5b123fa24248d92c32a18a8",
+    "OGG/09-You-Got-a-Problem.ogg": "af04b2f935abe8c2440e98a15ceeac0a44e6fb367c41501c34d2cff2bd732f32",
+    "OGG/10-Across-the-River.ogg": "776f42e285650ccdb00a32409c47505cb0cada148fd5c16f501d470553ba296a",
+    "OGG/11-Thicker-Than-Blood-I-Just-Business.ogg": "f8605225f33d7dae6aec1f5a97759f0965ecdcd3f51f95bba002f322be5688f8",
+    "OGG/12-Thicker-Than-Blood-II-Collateral-Damage.ogg": "ba552d2ef1113c4641b58b14f7f41d5ca6f86a09b3b87931a170e157f8e2f08a",
+    "OGG/13-Thicker-Than-Blood-III-His-Fathers-Son.ogg": "bc6a1c8c8cd1b2c9e3de9adca325f2f442958d408d5d71def61670a03fb1e709",
+    "OGG/14-Shouldve-Been-Home-by-Now.ogg": "21d86f336088e26c85eb9b6e3e1515c770a7325702326d2cb8cd9a27b3e4cf81",
+    "OGG/15-Continue.ogg": "6426fcde6206643eb055fc4fbed12b16300715ec22108fed951eab81f1d744aa",
+    "OGG/16-Return-to-Title.ogg": "6e9dac2c3bf7d81010ecf2d302001ede087bee3423f3f051aa7db1940a8ec705",
     "OGG/17-Before-Eleven.ogg": "468994d3c03791c75e6134a1fe23a0aa292d94ef29b0a886e53737f9719c938e"
   }
 }

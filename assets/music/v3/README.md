@@ -1,4 +1,10 @@
 # Thicker Than Blood
+## Logic Pro studio score
+
+All 17 game cues use 48 kHz stereo mixes. The game reads the OGG files and `cues.json`. The original listening album retains its earlier arrangements.
+
+For cues 01, 03–05, 07 and 09–16, unzip [Queens-Score.logicx.zip](Logic/Queens-Score.logicx.zip). The [session guide](Logic/Session-guide.txt) lists the start bar, duration, tempo and meter for each cue. Exclude the one-bar gaps when exporting. The three finale movements retain their original timing and playback rules. The other four cues have individual Logic projects in the same folder.
+
 ## V3 • Original listening album
 
 The table gives the original album timings. See the studio mixes below for updated in-game loop lengths.
@@ -23,7 +29,7 @@ The table gives the original album timings. See the studio mixes below for updat
 | 14:06 | 15 | Continue | Continue | 90 | 2 |
 | 14:12 | 16 | Return to Title | Return to Title | 60 | 2 |
 
-## Production notes
+## Original album production notes
 
 Cues 01–05, 07, 08, 10 and 17 use original source passages. Breaks contains the pre-chop stereo recordings and matching source MIDI. The recordings run faster and higher than the finished cuts. Pitch down by 3, 4, 2, 0, 5, 2, 3, 5 and 0 semitones respectively. For the title cue the beat enters at bar 9.
 

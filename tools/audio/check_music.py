@@ -41,11 +41,31 @@ def digest(path: Path) -> str:
 def approved_files(cues: list, register: dict) -> list[str]:
     files = [cue["ogg"] for cue in cues]
     files += [s["project"] for s in register["sessions"]]
+    files += [s["guide"] for s in register["sessions"] if "guide" in s]
     files += [r["file"] for r in register["reserved"]]
     return sorted(files)
 
 
-def check_session(session: dict, cue: dict, errors: list) -> None:
+def check_guide(session: dict, cues: dict, errors: list) -> None:
+    """A score holding several cues: its guide must agree with the manifest."""
+    rows = {}
+    for line in (V3 / session["guide"]).read_text().splitlines():
+        parts = line.split()
+        if len(parts) >= 5 and all(part.isdigit() for part in (*parts[:3], parts[4])):
+            rows[int(parts[4])] = (int(parts[1]), int(parts[2]))
+    for number in session["cues"]:
+        cue = cues[number]
+        if rows.get(number) != (cue["bars"], cue["bpm"]):
+            errors.append(f"{session['guide']}: cue {number:02d} is {rows.get(number)} "
+                          f"(bars, bpm), cues.json says {(cue['bars'], cue['bpm'])}")
+
+
+def check_session(session: dict, cues: dict, errors: list) -> None:
+    numbers = session.get("cues", [session.get("cue")])
+    if any(number not in cues for number in numbers):
+        errors.append(f"{session['project']}: names a cue that isn't in cues.json")
+        return
+    cue = cues[numbers[0]]
     name = session["project"]
     path = V3 / name
     if not path.is_file():
@@ -60,7 +80,11 @@ def check_session(session: dict, cue: dict, errors: list) -> None:
             errors.append(f"{name}: no Logic metadata inside")
             return
         info = plistlib.loads(archive.read(meta[0]))
-    for label, found, wanted in (("tempo", info.get("BeatsPerMinute"), cue["bpm"]),
+    # A score of several cues has one project tempo, so its guide is checked instead.
+    tempo = info.get("BeatsPerMinute") if len(numbers) == 1 else cue["bpm"]
+    if "guide" in session:
+        check_guide(session, cues, errors)
+    for label, found, wanted in (("tempo", tempo, cue["bpm"]),
                                  ("sample rate", info.get("SampleRate"), cue["rate"])):
         if found != wanted:
             errors.append(f"{name}: {label} is {found}, cue {cue['id']:02d} says {wanted}")
@@ -96,10 +120,10 @@ def main() -> int:
         if f"Logic/{path.name}" not in registered:
             errors.append(f"Logic/{path.name}: not in source/audio/register.json")
     for session in register["sessions"]:
-        if session["cue"] not in by_id:
-            errors.append(f"{session['project']}: no cue {session['cue']}")
-            continue
-        check_session(session, by_id[session["cue"]], errors)
+        check_session(session, by_id, errors)
+    covered = [n for s in register["sessions"] for n in s.get("cues", [s.get("cue")])]
+    for number in sorted(set(by_id) - set(covered)):
+        errors.append(f"cue {number:02d}: no Logic project in the register")
 
     for reserved in register["reserved"]:
         stem = Path(reserved["file"]).stem
