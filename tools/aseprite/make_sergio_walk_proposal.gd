@@ -7,9 +7,11 @@ extends SceneTree
 ##
 ## Diagonals (se, sw, nw, ne): the second walk frame's head and torso are used
 ## in all four frames, so the arms stop flaring and the head stops drifting.
-## Elbows are drawn in and each forearm swings out and in by turns (James: in
-## between today's swagger and arms held still). Legs stay as drawn. North and south are the approved
-## derived frames; east, west and every idle are James's, unchanged.
+## Elbows are drawn in a pixel and the forearms pump up and down by turns, one
+## forward as the other goes back (James: alternate like today's, not as far;
+## no sideways movement, which read as rowing). Legs stay as drawn. North and
+## south are the approved derived frames; east, west and every idle are
+## James's, unchanged.
 
 const SHEET: String = "res://assets/characters/sergio/sergio_sheet.png"
 const WALK_NS: String = "res://assets/characters/derived/sergio_walk_ns.png"
@@ -18,10 +20,8 @@ const CELL: Vector2i = Vector2i(48, 64)
 const DIAGONAL_ROWS: Array[int] = [1, 3, 5, 7]
 ## Below this row the source frame's legs show; hands reach further down.
 const HEM: int = 42
-## Per walk frame: left hand, right hand, down (+) or up.
-const SWING: Array[Vector2i] = [Vector2i(1, -1), Vector2i(0, 0), Vector2i(-1, 1), Vector2i(0, 0)]
-## Per walk frame: how far the left and right forearms are drawn in.
-const TUCK: Array[Vector2i] = [Vector2i(2, 0), Vector2i(1, 1), Vector2i(0, 2), Vector2i(1, 1)]
+## Per walk frame: left hand, right hand, down (forward) or up (back).
+const SWING: Array[Vector2i] = [Vector2i(2, -2), Vector2i(0, 0), Vector2i(-2, 2), Vector2i(0, 0)]
 ## Per diagonal row: last column of the left arm, first column of the right.
 const ARMS: Dictionary = {1: Vector2i(17, 35), 3: Vector2i(15, 33), 5: Vector2i(18, 32), 7: Vector2i(13, 31)}
 ## The upper arm starts here and is drawn in 1 px; the forearm starts below.
@@ -44,7 +44,7 @@ func _initialize() -> void:
 		for column: int in range(1, 5):
 			frames.append(sheet.get_region(Rect2i(Vector2i(column, row) * CELL, CELL)))
 		for step: int in 4:
-			out.blit_rect(_tuck(_step(frames, step), ARMS[row], TUCK[step]), Rect2i(Vector2i.ZERO, CELL), Vector2i(step + 1, row) * CELL)
+			out.blit_rect(_step(frames, step, ARMS[row]), Rect2i(Vector2i.ZERO, CELL), Vector2i(step + 1, row) * CELL)
 	quit(0 if out.save_png(ProjectSettings.globalize_path(OUT)) == OK else 1)
 
 
@@ -74,25 +74,7 @@ static func _hands(image: Image) -> Dictionary:
 	return hands
 
 
-## Moves the arms towards the body, over the torso.
-static func _tuck(frame: Image, arms: Vector2i, amount: Vector2i) -> Image:
-	var body := frame.duplicate() as Image
-	var moved := Image.create_empty(CELL.x, CELL.y, false, Image.FORMAT_RGBA8)
-	for y: int in range(SHOULDER, HEM + 6):
-		for x: int in CELL.x:
-			var color: Color = frame.get_pixel(x, y)
-			var left: bool = x <= arms.x
-			# Trousers outside the arm columns stay with the legs.
-			if color.a == 0.0 or not (left or x >= arms.y) or (y >= HEM and _is_pants(color)):
-				continue
-			var inward: int = 1 if y < ELBOW else (amount.x if left else amount.y)
-			body.set_pixel(x, y, Color(0, 0, 0, 0))
-			moved.set_pixel(x + (inward if left else -inward), y, color)
-	body.blend_rect(moved, Rect2i(Vector2i.ZERO, CELL), Vector2i.ZERO)
-	return body
-
-
-static func _step(frames: Array[Image], step: int) -> Image:
+static func _step(frames: Array[Image], step: int, arms: Vector2i) -> Image:
 	var source: Image = frames[step]
 	var torso: Image = frames[1]
 	var covered: Dictionary = _hands(source)
@@ -111,18 +93,33 @@ static func _step(frames: Array[Image], step: int) -> Image:
 					break
 	# Keep the drawn bob: passing frames stand one pixel taller.
 	var bob: int = source.get_used_rect().position.y - torso.get_used_rect().position.y
+	out.blend_rect(_upper(torso, arms, SWING[step]), Rect2i(Vector2i.ZERO, CELL), Vector2i(0, bob))
+	return out
+
+
+## Head, torso and arms of one frame, elbows in and the forearms swung.
+static func _upper(torso: Image, arms: Vector2i, swing: Vector2i) -> Image:
 	var hands: Dictionary = _hands(torso)
+	var body := Image.create_empty(CELL.x, CELL.y, false, Image.FORMAT_RGBA8)
+	var moved := body.duplicate() as Image
 	for y: int in CELL.y:
 		for x: int in CELL.x:
-			var at := Vector2i(x, y)
-			var color: Color = torso.get_pixelv(at)
-			if color.a == 0.0 or (y >= HEM and not hands.has(at)):
+			var color: Color = torso.get_pixel(x, y)
+			if color.a == 0.0 or (y >= HEM and not hands.has(Vector2i(x, y))):
 				continue
-			var swing: int = 0
-			if y >= 36 and (hands.has(at) or _is_hand(color)):
-				swing = SWING[step].x if x < CELL.x / 2 else SWING[step].y
-			out.set_pixel(x, y + bob + swing, color)
-			# A hand moving down leaves its wrist row behind.
-			if swing > 0 and not _is_hand(torso.get_pixel(x, y - 1)):
-				out.set_pixel(x, y + bob, color)
-	return out
+			var left: bool = x <= arms.x
+			if y < SHOULDER or not (left or x >= arms.y):
+				body.set_pixel(x, y, color)
+				continue
+			# The elbow goes half as far as the hand.
+			var dy: int = swing.x if left else swing.y
+			if y < ELBOW:
+				dy = signi(dy)
+			var to := Vector2i(x + (1 if left else -1), y + dy)
+			moved.set_pixelv(to, color)
+			# An arm moving down is stretched, so no gap opens above it.
+			if dy > 0 and (y == SHOULDER or y == ELBOW):
+				for above: int in dy:
+					moved.set_pixel(to.x, y + above, color)
+	body.blend_rect(moved, Rect2i(Vector2i.ZERO, CELL), Vector2i.ZERO)
+	return body
