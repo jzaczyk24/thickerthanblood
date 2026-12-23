@@ -15,5 +15,5 @@ dest_files=["res://.godot/imported/01-150th-Street.ogg-7c6b16bf819811a5b3335752a
 loop=true
 loop_offset=0
 bpm=90
-beat_count=64
+beat_count=96
 bar_beats=4

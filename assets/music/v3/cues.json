@@ -4,28 +4,28 @@
     "title": "150th Street",
     "scene": "Whitestone",
     "bpm": 90,
-    "bars": 16,
+    "bars": 24,
     "loop": true,
-    "frames": 2048000,
+    "frames": 3072000,
     "rate": 48000,
     "ogg": "OGG/01-150th-Street.ogg",
-    "midi": "MIDI/01-150th-Street.mid",
     "album_seconds": 76.78947845804989,
-    "beats_per_bar": 4
+    "beats_per_bar": 4,
+    "archived_midi": "MIDI/01-150th-Street.mid"
   },
   {
     "id": 2,
     "title": "Cash Only",
     "scene": "Flushing",
     "bpm": 94,
-    "bars": 32,
+    "bars": 24,
     "loop": true,
-    "frames": 3921702,
+    "frames": 2941277,
     "rate": 48000,
     "ogg": "OGG/02-Cash-Only.ogg",
-    "midi": "MIDI/02-Cash-Only.mid",
     "album_seconds": 120.45614512471656,
-    "beats_per_bar": 4
+    "beats_per_bar": 4,
+    "archived_midi": "MIDI/02-Cash-Only.mid"
   },
   {
     "id": 3,
@@ -37,9 +37,9 @@
     "frames": 2880000,
     "rate": 48000,
     "ogg": "OGG/03-Last-Stop-on-the-N.ogg",
-    "midi": "MIDI/03-Last-Stop-on-the-N.mid",
     "album_seconds": 182.73274376417234,
-    "beats_per_bar": 4
+    "beats_per_bar": 4,
+    "archived_midi": "MIDI/03-Last-Stop-on-the-N.mid"
   },
   {
     "id": 4,
@@ -51,9 +51,9 @@
     "frames": 2633143,
     "rate": 48000,
     "ogg": "OGG/04-Sutphin.ogg",
-    "midi": "MIDI/04-Sutphin.mid",
     "album_seconds": 243.73274376417234,
-    "beats_per_bar": 4
+    "beats_per_bar": 4,
+    "archived_midi": "MIDI/04-Sutphin.mid"
   },
   {
     "id": 5,
@@ -65,9 +65,9 @@
     "frames": 2742857,
     "rate": 48000,
     "ogg": "OGG/05-Eminent-Domain.ogg",
-    "midi": "MIDI/05-Eminent-Domain.mid",
     "album_seconds": 299.5898866213152,
-    "beats_per_bar": 4
+    "beats_per_bar": 4,
+    "archived_midi": "MIDI/05-Eminent-Domain.mid"
   },
   {
     "id": 6,
@@ -93,9 +93,9 @@
     "frames": 2821224,
     "rate": 48000,
     "ogg": "OGG/07-Roosevelt-After-Five.ogg",
-    "midi": "MIDI/07-Roosevelt-After-Five.mid",
     "album_seconds": 412.0660770975057,
-    "beats_per_bar": 4
+    "beats_per_bar": 4,
+    "archived_midi": "MIDI/07-Roosevelt-After-Five.mid"
   },
   {
     "id": 8,

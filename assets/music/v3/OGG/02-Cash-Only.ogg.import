@@ -15,5 +15,5 @@ dest_files=["res://.godot/imported/02-Cash-Only.ogg-8d9890766561bd60621fb2fd338d
 loop=true
 loop_offset=0
 bpm=94
-beat_count=128
+beat_count=96
 bar_beats=4
