@@ -6,7 +6,7 @@
   {"id":"cordless_phone","name":"Cordless Telephone","base_usd":35,"rarity":"common"},
   {"id":"portable_dvd","name":"Portable DVD Player","base_usd":75,"rarity":"uncommon"},
   {"id":"broken_titanium_laptop","name":"Broken Titanium Laptop","base_usd":75,"rarity":"uncommon","description":"Word to my mother, it's a touchscreen"},
-  {"id":"minidisc","name":"MiniDisc Player","base_usd":85,"rarity":"uncommon","description":"The future of portable music. According to Sony."},
+  {"id":"minidisc","name":"MiniDisc Player","base_usd":85,"rarity":"uncommon","description":"The future of portable music. According to Majima."},
   {"id":"car_stereo","name":"Car Stereo","base_usd":100,"rarity":"uncommon"},
   {"id":"digital_camera","name":"Digital Camera","base_usd":150,"rarity":"rare"},
   {"id":"dvd_player","name":"DVD Player","base_usd":175,"rarity":"rare"},
