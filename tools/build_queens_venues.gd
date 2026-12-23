@@ -1,9 +1,8 @@
 extends "res://tools/build_whitestone.gd"
 ## Writes the stand-in interiors for the optional fights, the teachers and
-## the personal weapon stories (ADR 0020, docs/CHALLENGES.md): the brothers'
-## car reaches them from 14th Avenue (WhitestoneStreet.VENUES) and each door
-## comes back to 14th Avenue west, by the car. PLACEHOLDER rooms until the
-## real neighborhoods are built; every figure is a PLACEHOLDER stand-in.
+## the personal weapon stories (ADR 0020, docs/CHALLENGES.md). A venue in a
+## built neighborhood is entered from its street and lets out there (ADR 0038);
+## the rest come back to 14th Avenue west. PLACEHOLDER rooms and figures.
 ##
 ## Runs after tools/build_whitestone.gd (it reuses its room helpers):
 ##   godot --headless --path . -s res://tools/build_queens_venues.gd
@@ -28,8 +27,13 @@ func _initialize() -> void:
 	quit(0 if _ok else 1)
 
 
-func _venue(root_name: String, size: Vector2i, music: StringName, script_path: String = ROOM_SCRIPT) -> void:
-	_room(root_name, size, WEST, &"car_west", script_path)
+func _venue(root_name: String, size: Vector2i, music: StringName, script_path: String = ROOM_SCRIPT,
+		venue: StringName = &"") -> void:
+	# Loaded here: the script uses autoloads, which -s scripts compile before.
+	var car: GDScript = load("res://src/levels/whitestone/whitestone_street.gd")
+	var hood: String = car.HOODS.get(venue, "")
+	_room(root_name, size, WEST if hood == "" else String(car.HOOD_DIR) + hood + ".tscn",
+			&"car_west" if hood == "" else venue, script_path)
 	_root.set(&"music_cue", music)
 
 
@@ -37,7 +41,7 @@ func _venue(root_name: String, size: Vector2i, music: StringName, script_path: S
 ## the exhibition (COMBAT_DESIGN.md, "The Golden Gloves").
 func _astoria_gym() -> void:
 	var size := Vector2i(16, 12)
-	_venue("AstoriaGym", size, &"last_stop_on_the_n")
+	_venue("AstoriaGym", size, &"last_stop_on_the_n", ROOM_SCRIPT, &"astoria_gym")
 	_block("Ring", Vector2(10 * TILE, 6.5 * TILE), Vector2(7 * TILE, 4 * TILE), 12.0, RING)
 	_block("HeavyBag", Vector2(3 * TILE, 5 * TILE), Vector2(18, 18), 40.0, Color(0.3, 0.2, 0.15))
 	_block("SpeedBag", Vector2(5 * TILE, 4 * TILE), Vector2(14, 14), 30.0, Color(0.5, 0.15, 0.15))
@@ -61,7 +65,7 @@ func _underground_venue() -> void:
 ## Flushing: the bouncer (crowd control).
 func _flushing_club() -> void:
 	var size := Vector2i(14, 10)
-	_venue("FlushingClub", size, &"cash_only")
+	_venue("FlushingClub", size, &"cash_only", ROOM_SCRIPT, &"flushing_club")
 	_block("Bar", Vector2(9 * TILE, 4 * TILE), Vector2(7 * TILE, 28), 26.0, WOOD)
 	_block("DanceFloor", Vector2(5 * TILE, 6 * TILE), Vector2(5 * TILE, 3 * TILE), 2.0, Color(0.35, 0.2, 0.45))
 	_npc("Bouncer", Vector2(3 * TILE, 7 * TILE), D + "queens_bouncer.txt", 0, "PLACEHOLDER Flushing bouncer")
@@ -71,7 +75,7 @@ func _flushing_club() -> void:
 ## Jackson Heights: the restaurant owner (better use of food).
 func _jackson_heights_restaurant() -> void:
 	var size := Vector2i(14, 10)
-	_venue("JacksonHeightsRestaurant", size, &"roosevelt_after_five")
+	_venue("JacksonHeightsRestaurant", size, &"roosevelt_after_five", ROOM_SCRIPT, &"jackson_heights_restaurant")
 	for i: int in 3:
 		_block("Table%d" % (i + 1), Vector2((3 + i * 4) * TILE, 6 * TILE), Vector2(2 * TILE, 36), 28.0, FABRIC)
 	_block("Counter", Vector2(10 * TILE, 4 * TILE), Vector2(5 * TILE, 28), 26.0, WOOD)
@@ -82,7 +86,7 @@ func _jackson_heights_restaurant() -> void:
 ## Jamaica: Darius's storefront (Paid in Full) and the Jamaica teacher.
 func _jamaica_storefront() -> void:
 	var size := Vector2i(16, 12)
-	_venue("JamaicaStorefront", size, &"sutphin", STOREFRONT_SCRIPT)
+	_venue("JamaicaStorefront", size, &"sutphin", STOREFRONT_SCRIPT, &"jamaica_storefront")
 	_block("EmptyShelves", Vector2(4 * TILE, 3 * TILE + 24), Vector2(5 * TILE, 20), 30.0, Color(0.45, 0.45, 0.5))
 	var darius: Node2D = _npc("Darius", Vector2(6 * TILE, 5 * TILE), D + "queens_darius_storefront.txt", 0, "PLACEHOLDER Darius (stand-in figure)")
 	_marker(darius, &"paid_in_full", [0, 5])
@@ -113,7 +117,7 @@ func _jamaica_storefront() -> void:
 ## (Paid in Full) and the LIC teacher.
 func _lic_warehouse() -> void:
 	var size := Vector2i(18, 12)
-	_venue("LicWarehouse", size, &"eminent_domain")
+	_venue("LicWarehouse", size, &"eminent_domain", ROOM_SCRIPT, &"lic_warehouse")
 	_prop("RelocationPlan", Rect2(Vector2(8 * TILE, 2 * TILE + 8), Vector2(3 * TILE, 20)), Color(0.9, 0.9, 0.8), "relocation plan", false)
 	var tenant: Node2D = _npc("OlderTenant", Vector2(9 * TILE, 5 * TILE), D + "queens_lic_tenant.txt", 0, "PLACEHOLDER older tenant")
 	_marker(tenant, &"the_walking_stick", [0, 3])

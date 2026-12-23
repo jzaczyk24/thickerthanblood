@@ -1,0 +1,95 @@
+{
+ "id": "malba",
+ "name": "Malba",
+ "bounds": "DiStefano estate only; waterfront to front gate",
+ "target_seconds": 20,
+ "grounds": {
+  "size": [
+   72,
+   128
+  ],
+  "water": [
+   {
+    "name": "WATER",
+    "rect": [
+     0,
+     0,
+     72,
+     18
+    ]
+   }
+  ],
+  "open": [
+   [
+    2,
+    116,
+    68,
+    7
+   ],
+   [
+    31,
+    110,
+    10,
+    6
+   ],
+   [
+    6,
+    22,
+    60,
+    88
+   ]
+  ],
+  "terrace": [
+   20,
+   24,
+   32,
+   14
+  ],
+  "drive": {
+   "center": [
+    36,
+    86
+   ],
+   "radius": [
+    16,
+    14
+   ],
+   "gate_y": 110
+  },
+  "house": [
+   36,
+   62
+  ],
+  "gate": [
+   36,
+   116
+  ],
+  "car": [
+   14,
+   120
+  ],
+  "notes": [
+   {
+    "name": "MALBA DRIVE",
+    "at": [
+     14,
+     126
+    ]
+   },
+   {
+    "name": "TERRACE",
+    "at": [
+     36,
+     30
+    ]
+   }
+  ],
+  "arrival": [
+   24,
+   118
+  ],
+  "arrival_name": "Front gate"
+ },
+ "style": "malba",
+ "music": "under_my_roof"
+}

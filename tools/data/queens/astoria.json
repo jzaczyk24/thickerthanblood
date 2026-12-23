@@ -95,5 +95,79 @@
  "arrival": [
   "31st St",
   "30th Ave"
- ]
+ ],
+ "style": "astoria",
+ "music": "last_stop_on_the_n",
+ "car": {
+  "street": "30th Ave",
+  "at": "31st St",
+  "dx": -9
+ },
+ "buildings": [
+  {
+   "id": "astoria_cafe",
+   "name": "Cafe",
+   "street": "30th Ave",
+   "at": "31st St",
+   "dx": 6,
+   "art": "astoria_cafe",
+   "kind": "food"
+  },
+  {
+   "id": "astoria_stoops",
+   "name": "Friends' stoops",
+   "street": "31st Ave",
+   "at": "33rd St",
+   "dx": 6,
+   "art": "astoria_stoops",
+   "kind": "home"
+  },
+  {
+   "id": "astoria_gym",
+   "name": "Boxing gym",
+   "street": "31st Ave",
+   "at": "Steinway St",
+   "dx": -6,
+   "kind": "venue",
+   "door": "astoria_gym",
+   "sign": "BOXING GYM"
+  },
+  {
+   "id": "taverna_athena",
+   "name": "Taverna Athena",
+   "street": "Broadway",
+   "at": "Steinway St",
+   "dx": -6,
+   "kind": "food",
+   "sign": "TAVERNA ATHENA"
+  },
+  {
+   "id": "jupiter_diner",
+   "name": "Jupiter Diner",
+   "street": "Broadway",
+   "at": "31st St",
+   "dx": 7,
+   "kind": "food",
+   "sign": "JUPITER DINER"
+  },
+  {
+   "id": "prague_hall",
+   "name": "Prague Hall & Beer Garden",
+   "street": "Broadway",
+   "at": "33rd St",
+   "dx": 7,
+   "kind": "food",
+   "sign": "PRAGUE HALL"
+  }
+ ],
+ "spans": [
+  {
+   "art": "elevated_bay",
+   "street": "31st St",
+   "from": "30th Ave",
+   "to": "Broadway",
+   "every": 14
+  }
+ ],
+ "north_extra": 8
 }

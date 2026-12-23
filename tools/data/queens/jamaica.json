@@ -46,7 +46,10 @@
    "name": "165th St",
    "sign": "165 ST",
    "lat": 40.705808,
-   "lon": -73.795079
+   "lon": -73.795079,
+   "from": "89th Ave",
+   "to": "Jamaica Ave",
+   "pedestrian": true
   },
   {
    "name": "168th St",
@@ -88,7 +91,78 @@
   }
  ],
  "arrival": [
-  "150th St",
-  "Jamaica Ave"
+  "Parsons Blvd",
+  "Archer Ave"
+ ],
+ "style": "jamaica",
+ "music": "sutphin",
+ "car": {
+  "street": "Archer Ave",
+  "at": "Parsons Blvd",
+  "dx": -9
+ },
+ "buildings": [
+  {
+   "id": "jamaica_sneakers",
+   "name": "Sneaker shop",
+   "street": "165th St",
+   "at": "89th Ave",
+   "to": "Jamaica Ave",
+   "side": "east",
+   "t": 0.6,
+   "art": "jamaica_sneakers",
+   "kind": "shop"
+  },
+  {
+   "id": "jamaica_records",
+   "name": "Record shop",
+   "street": "Jamaica Ave",
+   "at": "165th St",
+   "dx": -7,
+   "art": "jamaica_records",
+   "kind": "shop"
+  },
+  {
+   "id": "indoor_mall",
+   "name": "Indoor mall",
+   "street": "165th St",
+   "at": "89th Ave",
+   "to": "Jamaica Ave",
+   "side": "west",
+   "t": 0.35,
+   "kind": "landmark",
+   "sign": "INDOOR MALL",
+   "wide": 10
+  },
+  {
+   "id": "jamaica_storefront",
+   "name": "Darius's storefront",
+   "street": "Jamaica Ave",
+   "at": "Parsons Blvd",
+   "dx": 7,
+   "kind": "venue",
+   "door": "jamaica_storefront",
+   "sign": "STOREFRONT"
+  },
+  {
+   "id": "kingston_flame",
+   "name": "Kingston Flame",
+   "street": "Jamaica Ave",
+   "at": "160th St",
+   "dx": 6,
+   "kind": "food",
+   "sign": "KINGSTON FLAME"
+  }
+ ],
+ "arch": {
+  "street": "165th St",
+  "at": "Jamaica Ave"
+ },
+ "notes": [
+  {
+   "street": "Merrick Blvd",
+   "at": "Jamaica Ave",
+   "text": "165 ST BUS TERMINAL"
+  }
  ]
 }

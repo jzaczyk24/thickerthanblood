@@ -1,10 +1,10 @@
-class_name GrayboxPicker
+class_name QueensPicker
 extends Control
-## Developer-only list of the graybox neighborhoods (ADR 0032), from the map
-## button on the title screen. Every table marked [member Neighborhood.graybox] in
-## data/neighborhoods/ appears by itself. Up and down choose, Interact walks
-## in, Cancel goes back.
+## Developer-only shortcut into the neighborhoods outside Whitestone, from the
+## map button on the title screen, without driving there. Up and down choose,
+## Interact walks in, Cancel goes back.
 
+const PATH: String = "res://src/debug/queens_picker.tscn"
 const TITLE_SCENE: String = "res://src/ui/title_screen.tscn"
 
 var buttons: Array[Button] = []
@@ -18,10 +18,10 @@ func _ready() -> void:
 	list.grow_vertical = GROW_DIRECTION_BOTH
 	add_child(list)
 	var heading := Label.new()
-	heading.text = "GRAYBOXES · development only"
+	heading.text = "NEIGHBORHOODS · development only"
 	list.add_child(heading)
 	for hood: Neighborhood in Neighborhood.get_all():
-		if not hood.graybox:
+		if hood.id == &"whitestone":
 			continue
 		var button := Button.new()
 		button.text = hood.display_name

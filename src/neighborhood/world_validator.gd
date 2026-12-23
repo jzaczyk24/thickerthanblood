@@ -12,6 +12,8 @@ extends RefCounted
 ## [code]tools/validate_world.gd[/code]; the test suite runs it too.
 
 const STEP: float = 8.0
+## A map of more tiles than this is walked on a grid twice as coarse.
+const BIG_MAP_TILES: int = 8000
 ## The player's feet circle (player.tscn), a touch small because
 ## move_and_slide lets it brush what it slides along.
 const FEET_RADIUS: float = 9.5
@@ -23,8 +25,8 @@ const REACH: float = 28.0
 
 var tree: SceneTree
 var problems := PackedStringArray()
-## The walking grid, in pixels. Grayboxes are far bigger and their streets
-## are all seven tiles wide, so they are walked on a coarser one.
+## The walking grid, in pixels. The neighborhoods outside Whitestone are far
+## bigger and their ways are all wide, so they are walked on a coarser one.
 var step: float = STEP
 
 ## scene path -> {spawn ids}, filled as scenes are read.
@@ -39,7 +41,9 @@ func _init(for_tree: SceneTree) -> void:
 
 func validate(hood: Neighborhood) -> PackedStringArray:
 	problems = PackedStringArray()
-	step = STEP * 2.0 if hood.graybox else STEP
+	var coarse: bool = hood.maps.values().any(func(map: Dictionary) -> bool:
+		return (map["size"] as Vector2i).x * (map["size"] as Vector2i).y > BIG_MAP_TILES)
+	step = STEP * 2.0 if coarse else STEP
 	_check_table(hood)
 	var scenes := PackedStringArray()
 	for map_id: String in hood.maps:

@@ -1,0 +1,169 @@
+{
+ "id": "flushing",
+ "name": "Flushing",
+ "bounds": "College Point Blvd to Union St; Northern Blvd to the Main St and Kissena Blvd junction",
+ "target_seconds": 150,
+ "angle": 19.0,
+ "west_to_east": [
+  {
+   "name": "College Point Blvd",
+   "sign": "COLLEGE PT BLVD",
+   "lat": 40.760571,
+   "lon": -73.834948
+  },
+  {
+   "name": "Prince St",
+   "sign": "PRINCE ST",
+   "lat": 40.761771,
+   "lon": -73.833
+  },
+  {
+   "name": "Main St",
+   "sign": "MAIN ST",
+   "lat": 40.756031,
+   "lon": -73.828535
+  },
+  {
+   "name": "Union St",
+   "sign": "UNION ST",
+   "lat": 40.758688,
+   "lon": -73.825664
+  }
+ ],
+ "north_to_south": [
+  {
+   "name": "Northern Blvd",
+   "sign": "NORTHERN BLVD",
+   "lat": 40.763347,
+   "lon": -73.83113
+  },
+  {
+   "name": "37th Ave",
+   "sign": "37 AVE",
+   "lat": 40.762154,
+   "lon": -73.82858
+  },
+  {
+   "name": "38th Ave",
+   "sign": "38 AVE",
+   "lat": 40.7615,
+   "lon": -73.8283
+  },
+  {
+   "name": "39th Ave",
+   "sign": "39 AVE",
+   "lat": 40.76082,
+   "lon": -73.828008
+  },
+  {
+   "name": "Roosevelt Ave",
+   "sign": "ROOSEVELT AVE",
+   "lat": 40.760016,
+   "lon": -73.82834
+  },
+  {
+   "name": "41st Ave",
+   "sign": "41 AVE",
+   "lat": 40.758932,
+   "lon": -73.827801
+  }
+ ],
+ "south_note": "MAIN ST & KISSENA BLVD junction",
+ "arrival": [
+  "Main St",
+  "Northern Blvd"
+ ],
+ "style": "flushing",
+ "music": "cash_only",
+ "car": {
+  "street": "Northern Blvd",
+  "at": "Main St",
+  "dx": -9
+ },
+ "buildings": [
+  {
+   "id": "closed_palace",
+   "name": "Closed movie palace",
+   "street": "Northern Blvd",
+   "at": "Main St",
+   "dx": 6,
+   "kind": "landmark",
+   "sign": "CLOSED",
+   "wide": 10
+  },
+  {
+   "id": "flushing_dumplings",
+   "name": "Dumpling house",
+   "street": "Main St",
+   "at": "39th Ave",
+   "to": "Roosevelt Ave",
+   "side": "west",
+   "t": 0.35,
+   "art": "flushing_dumplings",
+   "kind": "food"
+  },
+  {
+   "id": "flushing_electronics",
+   "name": "Electronics",
+   "street": "Roosevelt Ave",
+   "at": "Main St",
+   "dx": -9,
+   "art": "flushing_electronics",
+   "kind": "shop"
+  },
+  {
+   "id": "flushing_club",
+   "name": "Club",
+   "street": "39th Ave",
+   "at": "Main St",
+   "dx": 8,
+   "kind": "venue",
+   "door": "flushing_club",
+   "sign": "CLUB \u00b7 UPSTAIRS"
+  },
+  {
+   "id": "shanghai_johnnys",
+   "name": "Shanghai Johnny's",
+   "street": "Roosevelt Ave",
+   "at": "Main St",
+   "dx": 7,
+   "kind": "food",
+   "sign": "SHANGHAI JOHNNY'S"
+  },
+  {
+   "id": "kowloon_bakery",
+   "name": "Kowloon Bakery",
+   "street": "41st Ave",
+   "at": "Main St",
+   "dx": -7,
+   "kind": "food",
+   "sign": "KOWLOON BAKERY"
+  },
+  {
+   "id": "wushu_tea",
+   "name": "Wushu Tea",
+   "street": "Roosevelt Ave",
+   "at": "Union St",
+   "dx": -7,
+   "kind": "food",
+   "sign": "WUSHU TEA"
+  }
+ ],
+ "court": {
+  "between_x": [
+   "Prince St",
+   "Main St"
+  ],
+  "between_y": [
+   "39th Ave",
+   "Roosevelt Ave"
+  ]
+ },
+ "rail": {
+  "between": [
+   "Roosevelt Ave",
+   "41st Ave"
+  ],
+  "over": "Main St"
+ }
+}
