@@ -30,7 +30,7 @@ const CODE_FLAGS: Array[StringName] = [
 ]
 const CODE_PREFIXES: Array[String] = ["quest_", "training_", "bond_rank_", "looted_", "acquired_",
 	"challenge_", "lesson_today_", "lessons_done_", "mastered_", "completed_", "completion_",
-	"walking_stick_move_"]
+	"walking_stick_move_", "has_item_", "moved_"]
 
 ## Teachers (ADR 0020): [code]~ do lesson_<tree>[/code] teaches one lesson a
 ## visit, up to the tree's last step; the last step is only won in that
@@ -47,6 +47,15 @@ const CHALLENGE: String = "challenge_"
 const CHECK_CHALLENGE: String = "check_challenge_"
 
 const QUEST_DONE: String = "quest_done_"
+## Generic inventory steps for side stories (ADR 0031), by item id:
+## [code]~ do check_item_<id>[/code] sets has_item_<id> to branch on,
+## [code]~ do give_item_<id>[/code] hands one over once ever, and
+## [code]~ do take_item_<id>[/code] takes one if carried. And
+## [code]~ do check_quest_<id>[/code] sets quest_<id>_open (it can start).
+const CHECK_ITEM: String = "check_item_"
+const GIVE_ITEM: String = "give_item_"
+const TAKE_ITEM: String = "take_item_"
+const CHECK_QUEST: String = "check_quest_"
 
 ## Substory #01, Pinche Gato (Milestone 0.1, Task 19).
 const CAN_OF_TUNA: String = "res://data/items/quest/can_of_tuna.tres"
@@ -72,6 +81,12 @@ static func handle(event: StringName) -> PackedStringArray:
 	var name: String = event
 	if name.begins_with(QUEST_DONE):
 		return Quests.complete(StringName(name.substr(QUEST_DONE.length())))
+	if name.begins_with(CHECK_QUEST):
+		var id := StringName(name.substr(CHECK_QUEST.length()))
+		GameState.set_flag(StringName("quest_%s_open" % id), Quests.is_available(id) and not Quests.is_done(id))
+		return notes
+	if name.begins_with(CHECK_ITEM) or name.begins_with(GIVE_ITEM) or name.begins_with(TAKE_ITEM):
+		return _item_event(name)
 	if name.begins_with(CHECK_TRAINING):
 		check_training(StringName(name.substr(CHECK_TRAINING.length())))
 		return notes
@@ -136,6 +151,26 @@ static func handle(event: StringName) -> PackedStringArray:
 			GameState.set_flag(&"amb_q14_lift_done")
 		_:
 			push_warning("unknown world event %s" % name)
+	return notes
+
+
+static func _item_event(name: String) -> PackedStringArray:
+	var notes := PackedStringArray()
+	var verb: String = name.get_slice("_", 0)
+	var id := StringName(name.substr((verb + "_item_").length()))
+	var item: ItemData = ItemCatalog.find(id)
+	if item == null:
+		push_warning("unknown item in world event %s" % name)
+		return notes
+	match verb:
+		"check":
+			GameState.set_flag(StringName("has_item_" + String(id)), GameState.inventory.has(item))
+		"give":
+			return GameState.award_loot(StringName("gift_" + String(id)), [item])
+		"take":
+			if GameState.inventory.remove(item):
+				notes.append("Handed over %s." % item.display_name)
+				GameState.set_flag(StringName("has_item_" + String(id)), GameState.inventory.has(item))
 	return notes
 
 

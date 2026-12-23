@@ -250,12 +250,17 @@ position = Vector2(880, 560)
 script = ExtResource("10_o485d")
 id = &"clothing_shop_front"
 
+[node name="Spawn_arrival" type="Marker2D" parent="World" unique_id=804086438]
+position = Vector2(880, 432)
+script = ExtResource("10_o485d")
+id = &"arrival"
+
 [node name="Player" parent="World" unique_id=1858832030 instance=ExtResource("13_53ktf")]
 unique_name_in_owner = true
-position = Vector2(880, 1648)
+position = Vector2(880, 432)
 
 [node name="Alex" parent="World" unique_id=202471373 node_paths=PackedStringArray("leader") instance=ExtResource("14_4a7kp")]
-position = Vector2(880, 1608)
+position = Vector2(880, 392)
 leader = NodePath("../Player")
 
 [node name="MapLabels" type="Node2D" parent="." unique_id=1238317377 groups=["debug_only"]]

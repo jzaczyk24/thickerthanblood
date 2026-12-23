@@ -24,7 +24,7 @@ first, the others are stacked on it.
 |---|---|---|
 | #50 | Combat on an ATB clock (Wait/Active) | Open. **Do not merge until James has played it.** |
 | #51 | Multi-agent engineering integration (Antigravity, Claude, ChatGPT) | Open |
-| #57 | World's Borough: exploration framework, world checker | Open |
+| #57 | World's Borough: exploration framework, world checker (ADR 0031), graybox shells of the six other areas (ADR 0032, map button on the title screen, debug builds) | Open. **Do not merge until James approves.** |
 | #58 | Fit & Finish: polish and QA pass, stacked on #57 | Open |
 
 Recently merged: #56 (with #49 save/load, #52 Pinche Gato, #54 playtest 01; Whitestone
@@ -32,6 +32,7 @@ playtests 02 to 04), #55 (macOS release script), #53, #45 to #48.
 
 ## Waiting on James
 
+- World's Borough: James approved the boundaries (docs/STORY_BIBLE.md, "Established map") 2026-12-23; grayboxes built. Next: James walks them and says which area to build first. Also answered that day: arrive at the corner of 150th and 12th Rd; "Enter" door prompts stay.
 - Play the ATB build (#50).
 - Whitestone: flagged narration in `pinche_gato_pippo.txt`; art in `docs/ART_REQUEST.md` and
   `docs/MISSING_ASSETS.md`; sidestory scripts; bus route numbers.
@@ -67,6 +68,9 @@ playtests 02 to 04), #55 (macOS release script), #53, #45 to #48.
 - Milestone 0.2 combat foundation steps 1-7 are done (`docs/MILESTONE_0_2.md`).
 
 ## Known gotchas
+
+- The full suite takes well over 15 minutes serially; use `tools/run_tests_parallel.sh`. The walked prologue files are timed and run alone.
+- `tools/validate_world.gd` checks every neighborhood's exits, spawns and reachability.
 
 - Godot is not preinstalled in cloud containers; export templates must be downloaded per
   container.

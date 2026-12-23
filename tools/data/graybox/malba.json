@@ -1,0 +1,15 @@
+{
+ "id": "malba",
+ "name": "Malba",
+ "bounds": "DiStefano estate only; waterfront to front gate",
+ "target_seconds": 20,
+ "grounds": {
+  "size": [72, 128],
+  "open": [6, 20, 60, 100],
+  "water": [{"name": "WATER", "rect": [0, 0, 72, 20]}],
+  "buildings": [{"name": "HOUSE (size not designed)", "rect": [22, 50, 28, 24]}],
+  "notes": [{"name": "FRONT GATE", "at": [36, 119]}],
+  "arrival": [36, 114],
+  "arrival_name": "Front gate"
+ }
+}

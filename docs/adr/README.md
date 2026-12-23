@@ -42,3 +42,5 @@ record; supersede it with a new one and update its status line.
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.
+| [0031](0031-exploration-framework.md) | One exploration framework for every neighborhood | Accepted |
+| [0032](0032-graybox-neighborhoods.md) | Graybox neighborhoods on the approved boundaries | Accepted |

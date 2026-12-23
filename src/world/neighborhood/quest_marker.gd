@@ -34,6 +34,8 @@ func _ready() -> void:
 func is_showing() -> bool:
 	if quest_id == &"" or Quests.is_done(quest_id):
 		return false
+	if not Quests.is_available(quest_id):
+		return false
 	if requires_flag != &"" and not FlagGate.truthy(GameState.get_flag(requires_flag)):
 		return false
 	var parent: CanvasItem = get_parent() as CanvasItem

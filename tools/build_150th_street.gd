@@ -34,8 +34,9 @@ const INTERACT_MARGIN: float = 8.0
 const PIZZERIA_OSM_ID: int = 284640453
 const PIZZERIA_DOOR_CELL: Vector2i = Vector2i(26, 55)
 const FOOD_PALETTE_ROW: int = 6
-## A new game starts on the sidewalk a few steps north of Freddy's door.
-const NEW_GAME_SPAWN: Vector2 = Vector2(27 * 32 + 16, 51 * 32 + 16)
+## The arrival point: the corner of 150th Street and 12th Road, on the
+## sidewalk (James, 2026-12-23).
+const NEW_GAME_SPAWN: Vector2 = Vector2(27 * 32 + 16, 13 * 32 + 16)
 const PIZZERIA_LEVEL: String = "res://src/levels/pizzeria/pizzeria.tscn"
 const FOOD_DOOR_ATLAS: Vector2i = Vector2i(3, 6)
 const PIZZERIA_ENCOUNTER: String = "res://data/encounters/pizzeria_street.tres"
@@ -144,6 +145,10 @@ func _initialize() -> void:
 	_add_pizzeria_door(root, world, solids)
 	_add_bodega_door(root, world)
 	_add_east_door(root, world, CLOTHING_SHOP_DOOR_CELL, "ClothingShopDoor", CLOTHING_SHOP_LEVEL, &"clothing_shop_front")
+
+	# The neighborhood's named arrival point (ADR 0031), where the car from
+	# Malba pulls up.
+	Parts.add_spawn(root, world, &"arrival", NEW_GAME_SPAWN, Vector2.DOWN)
 
 	var player: Node2D = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	player.name = "Player"

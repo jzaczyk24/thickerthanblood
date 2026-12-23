@@ -17,6 +17,7 @@ const TEXT: Color = Color(0.95, 0.95, 0.97)
 const TITLE: Color = Color(1.0, 0.88, 0.45)
 const SHOP: Color = Color(0.78, 0.2, 0.2)
 const LANDMARK: Color = Color(0.45, 0.3, 0.62)
+const CLOSED: Color = Color(0.4, 0.4, 0.42)
 const BUS: Color = Color(0.13, 0.36, 0.72)
 const NEW_STORY: Color = Color(1.0, 0.85, 0.2)
 const ACTIVE: Color = Color(1.0, 0.45, 0.15)
@@ -96,6 +97,11 @@ func _crossing(at: Vector2) -> void:
 			draw_line(from, from + way * 3.0, Color(INK, 0.55), 1.0)
 
 
+## A place's kind as drawn: "closed" while its story access is not granted.
+func _kind(place: Dictionary) -> String:
+	return place["kind"] if Neighborhood.is_open(place, GameState.get_flag) else "closed"
+
+
 ## A bar across a street that stops at the edge of what's built.
 func _road_end(end: Vector2) -> void:
 	var street: Dictionary = map.hood.streets_at(end, 0.0)[0]
@@ -152,7 +158,7 @@ func _draw_marks() -> void:
 	for place: Dictionary in map.hood.places:
 		number += 1
 		if map.is_found(place):
-			_place(to_page(map.hood.shared_cell(place)), number, place["kind"])
+			_place(to_page(map.hood.shared_cell(place)), number, _kind(place))
 	for mark: Dictionary in map.story_marks():
 		var at: Vector2 = to_page(mark["at"])
 		if float(mark["area"]) > 0.0:
@@ -189,8 +195,8 @@ func _draw_side() -> void:
 	for place: Dictionary in map.hood.places:
 		number += 1
 		if map.is_found(place):
-			_place(Vector2(SIDE_X + 6, y - 3), number, place["kind"])
-			y = _row(y, place["name"])
+			_place(Vector2(SIDE_X + 6, y - 3), number, _kind(place))
+			y = _row(y, place["name"] + (" (closed)" if _kind(place) == "closed" else ""))
 	var lines: PackedStringArray = map.objectives()
 	if not lines.is_empty():
 		y += 6.0
@@ -216,7 +222,8 @@ func _crossing_key(at: Vector2) -> void:
 
 func _place(at: Vector2, number: int, kind: String) -> void:
 	draw_rect(Rect2(at - Vector2(6, 6), Vector2(12, 12)), INK)
-	draw_rect(Rect2(at - Vector2(5, 5), Vector2(10, 10)), SHOP if kind == "shop" else LANDMARK)
+	var fill: Color = SHOP if kind == "shop" else LANDMARK
+	draw_rect(Rect2(at - Vector2(5, 5), Vector2(10, 10)), CLOSED if kind == "closed" else fill)
 	_centred(at, str(number), TEXT)
 
 

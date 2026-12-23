@@ -13,8 +13,23 @@ extends Node
 
 
 func _ready() -> void:
+	# They came over once: they are still there after leaving and coming back,
+	# or loading a save.
+	var npc: Npc = get_parent() as Npc
+	if npc != null and GameState.is_flag_set(moved_flag()):
+		_stand.call_deferred()
 	if dialogue_box != null:
 		dialogue_box.event_raised.connect(_on_event)
+
+
+func moved_flag() -> StringName:
+	return StringName("moved_" + String(event))
+
+
+func _stand() -> void:
+	var npc: Npc = get_parent() as Npc
+	npc.global_position = to
+	npc.face(facing_after)
 
 
 func _on_event(event_name: StringName) -> void:
@@ -23,5 +38,6 @@ func _on_event(event_name: StringName) -> void:
 	var npc: Npc = get_parent() as Npc
 	if npc == null:
 		return
+	GameState.set_flag(moved_flag())
 	await npc.walk_to(to)
 	npc.face(facing_after)

@@ -57,9 +57,59 @@ static func is_active(id: StringName) -> bool:
 	return is_started(id) and not is_done(id)
 
 
-## Moves to [param new_stage] (never backwards, never once done).
+## True if the story can be started, or already has been.
+static func is_available(id: StringName) -> bool:
+	if is_started(id):
+		return true
+	var quest: QuestData = find(id)
+	if quest == null:
+		return false
+	for flag: StringName in quest.requires_flags:
+		if not GameState.is_flag_set(flag):
+			return false
+	for other: StringName in quest.requires_quests:
+		if not is_done(other):
+			return false
+	return true
+
+
+## Every mistake in the side stories' own data: unknown prerequisites or
+## achievements, loops, missing rewards. Empty when sound.
+static func data_problems() -> PackedStringArray:
+	var problems := PackedStringArray()
+	for quest: QuestData in get_all():
+		if quest.objectives.is_empty():
+			problems.append("%s has no objectives" % quest.id)
+		for other: StringName in quest.requires_quests:
+			if find(other) == null:
+				problems.append("%s requires unknown story %s" % [quest.id, other])
+		if _requires_itself(quest.id, quest.id, {}):
+			problems.append("%s can never start: it requires itself" % quest.id)
+		if quest.reward_items.any(func(item: ItemData) -> bool: return item == null):
+			problems.append("%s has a missing reward item" % quest.id)
+		if quest.achievement != &"" and Achievements.find(quest.achievement) == null:
+			problems.append("%s gives unknown achievement %s" % [quest.id, quest.achievement])
+	return problems
+
+
+static func _requires_itself(start: StringName, at: StringName, seen: Dictionary) -> bool:
+	var quest: QuestData = find(at)
+	if quest == null:
+		return false
+	for other: StringName in quest.requires_quests:
+		if other == start:
+			return true
+		if not seen.has(other):
+			seen[other] = true
+			if _requires_itself(start, other, seen):
+				return true
+	return false
+
+
+## Moves to [param new_stage] (never backwards, never once done, and not from
+## nothing while its prerequisites are unmet).
 static func advance(id: StringName, new_stage: int) -> void:
-	if is_done(id) or new_stage <= stage(id):
+	if is_done(id) or new_stage <= stage(id) or (stage(id) == 0 and not is_available(id)):
 		return
 	GameState.set_flag(stage_flag(id), new_stage)
 

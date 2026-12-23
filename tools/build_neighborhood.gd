@@ -18,6 +18,9 @@ func _initialize() -> void:
 	var hood := Neighborhood.new()
 	hood.id = StringName(String(data["id"]))
 	hood.display_name = data["name"]
+	hood.music_cue = StringName(String(data.get("music_cue", "")))
+	for entry: Dictionary in data.get("arrivals", []):
+		hood.arrivals.append({"id": entry["id"], "name": entry["name"], "map": entry["map"], "spawn": entry["spawn"]})
 	for map_id: String in data["maps"]:
 		var entry: Dictionary = data["maps"][map_id]
 		hood.maps[map_id] = {"scene": entry["scene"], "blockout": entry["blockout"],
@@ -33,7 +36,7 @@ func _initialize() -> void:
 			"routes": PackedStringArray(entry["routes"] as Array), "name": entry["name"]})
 	for entry: Dictionary in data["places"]:
 		hood.places.append({"id": entry["id"], "name": entry["name"], "kind": entry["kind"], "map": entry["map"],
-			"cell": _cell(entry["cell"]), "interior": entry.get("interior", "")})
+			"cell": _cell(entry["cell"]), "interior": entry.get("interior", ""), "requires": entry.get("requires", "")})
 	for entry: Dictionary in data["stories"]:
 		var stages: Dictionary = {}
 		for stage: String in entry["stages"]:

@@ -1,0 +1,70 @@
+{
+ "id": "flushing",
+ "name": "Flushing",
+ "bounds": "College Point Blvd to Union St; Northern Blvd to the Main St and Kissena Blvd junction",
+ "target_seconds": 150,
+ "angle": 19.0,
+ "west_to_east": [
+  {
+   "name": "College Point Blvd",
+   "sign": "COLLEGE PT BLVD",
+   "lat": 40.760571,
+   "lon": -73.834948
+  },
+  {
+   "name": "Prince St",
+   "sign": "PRINCE ST",
+   "lat": 40.761771,
+   "lon": -73.833
+  },
+  {
+   "name": "Main St",
+   "sign": "MAIN ST",
+   "lat": 40.756031,
+   "lon": -73.828535
+  },
+  {
+   "name": "Union St",
+   "sign": "UNION ST",
+   "lat": 40.758688,
+   "lon": -73.825664
+  }
+ ],
+ "north_to_south": [
+  {
+   "name": "Northern Blvd",
+   "sign": "NORTHERN BLVD",
+   "lat": 40.763347,
+   "lon": -73.83113
+  },
+  {
+   "name": "37th Ave",
+   "sign": "37 AVE",
+   "lat": 40.762154,
+   "lon": -73.82858
+  },
+  {
+   "name": "39th Ave",
+   "sign": "39 AVE",
+   "lat": 40.76082,
+   "lon": -73.828008
+  },
+  {
+   "name": "Roosevelt Ave",
+   "sign": "ROOSEVELT AVE",
+   "lat": 40.760016,
+   "lon": -73.82834
+  },
+  {
+   "name": "41st Ave",
+   "sign": "41 AVE",
+   "lat": 40.758932,
+   "lon": -73.827801
+  }
+ ],
+ "south_note": "MAIN ST & KISSENA BLVD junction",
+ "arrival": [
+  "Main St",
+  "Roosevelt Ave"
+ ]
+}

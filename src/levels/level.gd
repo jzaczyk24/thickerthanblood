@@ -40,6 +40,11 @@ func _ready() -> void:
 	add_child(interact_prompt)
 	# Announces achievements wherever they unlock.
 	add_child(AchievementToast.new())
+	if OS.is_debug_build():
+		var inspector := WorldInspector.new()
+		inspector.name = "WorldInspector"
+		inspector.level = self
+		add_child(inspector)
 	if GameState.level_path == scene_file_path and GameState.has_return_point:
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false
@@ -60,6 +65,8 @@ func _ready() -> void:
 	GameState.seam_crossing = {}
 	var place: Neighborhood = Neighborhood.for_level(scene_file_path)
 	if place != null:
+		GameState.set_flag(place.found_flag())
+		_apply_access(place)
 		neighborhood_map = NeighborhoodMap.new()
 		neighborhood_map.name = "NeighborhoodMap"
 		neighborhood_map.setup(self, place)
@@ -77,7 +84,12 @@ func _ready() -> void:
 		arrival.play(self)
 	if get_node_or_null(^"World/Alex") is Follower and companion_id() != &"":
 		GameState.join_party(companion_id())
-	MusicManager.play_area(music_cue)
+	var cue: StringName = music_cue
+	# A street with no cue of its own takes its neighborhood's; rooms keep
+	# whatever is playing.
+	if cue == &"" and place != null and place.map_id_of(scene_file_path) != "":
+		cue = place.music_cue
+	MusicManager.play_area(cue)
 	_play_after_fight.call_deferred()
 
 
@@ -86,6 +98,21 @@ func _ready() -> void:
 ## Empty where the companion isn't a fighter (the 1990 prologue).
 func companion_id() -> StringName:
 	return &"alex"
+
+
+## Tells each shop door what its table entry says: the name on its prompt and
+## the story flag it needs, if any.
+func _apply_access(hood: Neighborhood) -> void:
+	for node: Node in get_tree().get_nodes_in_group(Player.EXIT_GROUP):
+		var door: Door = node as Door
+		if door == null or not is_ancestor_of(door):
+			continue
+		var target: Dictionary = hood.place_inside(door.target_level)
+		if target.is_empty():
+			continue
+		if target.get("requires", "") != "":
+			door.requires_flag = StringName(String(target["requires"]))
+		door.offer_prompt("Enter %s" % target["name"])
 
 
 ## The lines that follow a first win (EncounterData.after_dialogue), once the

@@ -1,0 +1,307 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/graybox_level.gd" id="1_yi8cn"]
+[ext_resource type="Script" path="res://src/world/neighborhood/graybox_ground.gd" id="2_x2x7o"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_374xn"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="4_5sp1q"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="5_7gcrr"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="6_2jjc3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p3tbm"]
+size = Vector2(19808, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ivsbf"]
+size = Vector2(192, 15616)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_heto4"]
+size = Vector2(192, 15616)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vopvg"]
+size = Vector2(2016, 7808)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdqiy"]
+size = Vector2(1664, 7808)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c183f"]
+size = Vector2(1664, 7808)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vg34c"]
+size = Vector2(1600, 7808)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ifd68"]
+size = Vector2(1664, 7808)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5cgcy"]
+size = Vector2(1664, 7808)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6l66v"]
+size = Vector2(1696, 7808)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sutx0"]
+size = Vector2(1664, 7808)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_icp0i"]
+size = Vector2(1696, 7808)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lxrd"]
+size = Vector2(1632, 7808)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frovs"]
+size = Vector2(2016, 7136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2bb01"]
+size = Vector2(1664, 7136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q15m3"]
+size = Vector2(1664, 7136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nw6wo"]
+size = Vector2(1600, 7136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gqpsw"]
+size = Vector2(1664, 7136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_megs5"]
+size = Vector2(1664, 7136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2llqi"]
+size = Vector2(1696, 7136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1u7d"]
+size = Vector2(1664, 7136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6682"]
+size = Vector2(1696, 7136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fd6au"]
+size = Vector2(1632, 7136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7n64w"]
+size = Vector2(19808, 192)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_er3iq"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lb50w"]
+distance = -16000.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_q44no"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_hf5p7"]
+normal = Vector2(-1, 0)
+distance = -19808.0
+
+[node name="GrayboxAstoria" type="Node2D" unique_id=2101187929]
+script = ExtResource("1_yi8cn")
+
+[node name="Graybox" type="Node2D" parent="." unique_id=14413742]
+z_index = -10
+script = ExtResource("2_x2x7o")
+size = Vector2(19808, 16000)
+blocks = Array[Rect2]([Rect2(0, 0, 19808, 192), Rect2(0, 192, 192, 15616), Rect2(19616, 192, 192, 15616), Rect2(416, 416, 2016, 7808), Rect2(2656, 416, 1664, 7808), Rect2(4544, 416, 1664, 7808), Rect2(6432, 416, 1600, 7808), Rect2(8256, 416, 1664, 7808), Rect2(10144, 416, 1664, 7808), Rect2(12032, 416, 1696, 7808), Rect2(13952, 416, 1664, 7808), Rect2(15840, 416, 1696, 7808), Rect2(17760, 416, 1632, 7808), Rect2(416, 8448, 2016, 7136), Rect2(2656, 8448, 1664, 7136), Rect2(4544, 8448, 1664, 7136), Rect2(6432, 8448, 1600, 7136), Rect2(8256, 8448, 1664, 7136), Rect2(10144, 8448, 1664, 7136), Rect2(12032, 8448, 1696, 7136), Rect2(13952, 8448, 1664, 7136), Rect2(15840, 8448, 1696, 7136), Rect2(17760, 8448, 1632, 7136), Rect2(0, 15808, 19808, 192)])
+labels = Array[Dictionary]([{
+"from": Vector2(304, 192),
+"name": "29th St",
+"to": Vector2(304, 15808)
+}, {
+"from": Vector2(2544, 192),
+"name": "30th St",
+"to": Vector2(2544, 15808)
+}, {
+"from": Vector2(4432, 192),
+"name": "31st St",
+"to": Vector2(4432, 15808)
+}, {
+"from": Vector2(6320, 192),
+"name": "32nd St",
+"to": Vector2(6320, 15808)
+}, {
+"from": Vector2(8144, 192),
+"name": "33rd St",
+"to": Vector2(8144, 15808)
+}, {
+"from": Vector2(10032, 192),
+"name": "34th St",
+"to": Vector2(10032, 15808)
+}, {
+"from": Vector2(11920, 192),
+"name": "35th St",
+"to": Vector2(11920, 15808)
+}, {
+"from": Vector2(13840, 192),
+"name": "36th St",
+"to": Vector2(13840, 15808)
+}, {
+"from": Vector2(15728, 192),
+"name": "37th St",
+"to": Vector2(15728, 15808)
+}, {
+"from": Vector2(17648, 192),
+"name": "38th St",
+"to": Vector2(17648, 15808)
+}, {
+"from": Vector2(19504, 192),
+"name": "Steinway St",
+"to": Vector2(19504, 15808)
+}, {
+"from": Vector2(192, 304),
+"name": "30th Ave",
+"to": Vector2(19616, 304)
+}, {
+"from": Vector2(192, 8336),
+"name": "31st Ave",
+"to": Vector2(19616, 8336)
+}, {
+"from": Vector2(192, 15696),
+"name": "Broadway",
+"to": Vector2(19616, 15696)
+}])
+
+[node name="Blocks" type="StaticBody2D" parent="." unique_id=1866092420]
+collision_mask = 0
+
+[node name="Block0" type="CollisionShape2D" parent="Blocks" unique_id=795633075]
+position = Vector2(9904, 96)
+shape = SubResource("RectangleShape2D_p3tbm")
+
+[node name="Block1" type="CollisionShape2D" parent="Blocks" unique_id=708747014]
+position = Vector2(96, 8000)
+shape = SubResource("RectangleShape2D_ivsbf")
+
+[node name="Block2" type="CollisionShape2D" parent="Blocks" unique_id=442055892]
+position = Vector2(19712, 8000)
+shape = SubResource("RectangleShape2D_heto4")
+
+[node name="Block3" type="CollisionShape2D" parent="Blocks" unique_id=182470845]
+position = Vector2(1424, 4320)
+shape = SubResource("RectangleShape2D_vopvg")
+
+[node name="Block4" type="CollisionShape2D" parent="Blocks" unique_id=2120095496]
+position = Vector2(3488, 4320)
+shape = SubResource("RectangleShape2D_mdqiy")
+
+[node name="Block5" type="CollisionShape2D" parent="Blocks" unique_id=1824594014]
+position = Vector2(5376, 4320)
+shape = SubResource("RectangleShape2D_c183f")
+
+[node name="Block6" type="CollisionShape2D" parent="Blocks" unique_id=856092641]
+position = Vector2(7232, 4320)
+shape = SubResource("RectangleShape2D_vg34c")
+
+[node name="Block7" type="CollisionShape2D" parent="Blocks" unique_id=1875814715]
+position = Vector2(9088, 4320)
+shape = SubResource("RectangleShape2D_ifd68")
+
+[node name="Block8" type="CollisionShape2D" parent="Blocks" unique_id=38789677]
+position = Vector2(10976, 4320)
+shape = SubResource("RectangleShape2D_5cgcy")
+
+[node name="Block9" type="CollisionShape2D" parent="Blocks" unique_id=412604488]
+position = Vector2(12880, 4320)
+shape = SubResource("RectangleShape2D_6l66v")
+
+[node name="Block10" type="CollisionShape2D" parent="Blocks" unique_id=1557476339]
+position = Vector2(14784, 4320)
+shape = SubResource("RectangleShape2D_sutx0")
+
+[node name="Block11" type="CollisionShape2D" parent="Blocks" unique_id=610800457]
+position = Vector2(16688, 4320)
+shape = SubResource("RectangleShape2D_icp0i")
+
+[node name="Block12" type="CollisionShape2D" parent="Blocks" unique_id=2050003105]
+position = Vector2(18576, 4320)
+shape = SubResource("RectangleShape2D_8lxrd")
+
+[node name="Block13" type="CollisionShape2D" parent="Blocks" unique_id=2146047050]
+position = Vector2(1424, 12016)
+shape = SubResource("RectangleShape2D_frovs")
+
+[node name="Block14" type="CollisionShape2D" parent="Blocks" unique_id=494488687]
+position = Vector2(3488, 12016)
+shape = SubResource("RectangleShape2D_2bb01")
+
+[node name="Block15" type="CollisionShape2D" parent="Blocks" unique_id=580257062]
+position = Vector2(5376, 12016)
+shape = SubResource("RectangleShape2D_q15m3")
+
+[node name="Block16" type="CollisionShape2D" parent="Blocks" unique_id=1511587721]
+position = Vector2(7232, 12016)
+shape = SubResource("RectangleShape2D_nw6wo")
+
+[node name="Block17" type="CollisionShape2D" parent="Blocks" unique_id=381556679]
+position = Vector2(9088, 12016)
+shape = SubResource("RectangleShape2D_gqpsw")
+
+[node name="Block18" type="CollisionShape2D" parent="Blocks" unique_id=1134356758]
+position = Vector2(10976, 12016)
+shape = SubResource("RectangleShape2D_megs5")
+
+[node name="Block19" type="CollisionShape2D" parent="Blocks" unique_id=2053305429]
+position = Vector2(12880, 12016)
+shape = SubResource("RectangleShape2D_2llqi")
+
+[node name="Block20" type="CollisionShape2D" parent="Blocks" unique_id=1916542766]
+position = Vector2(14784, 12016)
+shape = SubResource("RectangleShape2D_l1u7d")
+
+[node name="Block21" type="CollisionShape2D" parent="Blocks" unique_id=1345846853]
+position = Vector2(16688, 12016)
+shape = SubResource("RectangleShape2D_d6682")
+
+[node name="Block22" type="CollisionShape2D" parent="Blocks" unique_id=1325793099]
+position = Vector2(18576, 12016)
+shape = SubResource("RectangleShape2D_fd6au")
+
+[node name="Block23" type="CollisionShape2D" parent="Blocks" unique_id=862303464]
+position = Vector2(9904, 15904)
+shape = SubResource("RectangleShape2D_7n64w")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1613940701]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1139121427]
+shape = SubResource("WorldBoundaryShape2D_er3iq")
+
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=619993627]
+shape = SubResource("WorldBoundaryShape2D_lb50w")
+
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=729860792]
+shape = SubResource("WorldBoundaryShape2D_q44no")
+
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=336762450]
+shape = SubResource("WorldBoundaryShape2D_hf5p7")
+
+[node name="World" type="Node2D" parent="." unique_id=938099623]
+y_sort_enabled = true
+
+[node name="Player" parent="World" unique_id=180943012 instance=ExtResource("3_374xn")]
+unique_name_in_owner = true
+position = Vector2(4432, 304)
+
+[node name="Alex" parent="World" unique_id=1111799858 node_paths=PackedStringArray("leader") instance=ExtResource("4_5sp1q")]
+position = Vector2(4432, 264)
+leader = NodePath("../Player")
+
+[node name="Spawn_arrival" type="Marker2D" parent="World" unique_id=1942581584]
+position = Vector2(4432, 304)
+script = ExtResource("5_7gcrr")
+id = &"arrival"
+
+[node name="GameCamera" parent="." unique_id=1291260882 node_paths=PackedStringArray("target") instance=ExtResource("6_2jjc3")]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+limit_right = 19808
+limit_bottom = 16000
+target = NodePath("../World/Player")
+
+[node name="Stamp" type="CanvasLayer" parent="." unique_id=12596684]
+
+[node name="Text" type="Label" parent="Stamp" unique_id=212219752]
+offset_left = 8.0
+offset_top = 340.0
+offset_right = 8.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 10
+text = "GRAYBOX: Astoria · development only"
