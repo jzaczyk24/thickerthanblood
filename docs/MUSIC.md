@@ -35,11 +35,11 @@ case with underscores. The manager also accepts the cue number or the exact titl
 | 14 | `shouldve_been_home_by_now` | Game Over (plays once, then silence) |
 | 15 | `continue` | Continue confirmation |
 | 16 | `return_to_title` | Return to Title confirmation |
-| 17 | `before_eleven` | Title screen (-7 dB) |
+| 17 | `before_eleven` | Title screen (-3 dB) |
 
 Game-wide roles (title, regular battle, boss, Game Over, the two confirmations) and all
 fade times are in `data/music/music_config.tres` (`MusicConfig`). The title
-plays Before Eleven at -7 dB, and New Game fades it out over 1.5 s as the 1990 prologue
+plays Before Eleven at -3 dB, and New Game fades it out over 1.5 s as the 1990 prologue
 opens; to change it, set `title_cue` and `title_volume_db` there
 (add a new composition to the manifest first). No code changes.
 

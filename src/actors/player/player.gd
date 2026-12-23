@@ -10,6 +10,9 @@ extends CharacterBody2D
 
 ## Emitted after the player interacts with [param target].
 signal interacted(target: Interactable)
+## Emitted when the player has been put somewhere (a spawn point, back from a
+## fight), so a companion can fall in again.
+signal placed
 
 ## How far in front of the feet the interact probe reaches.
 const INTERACT_REACH: float = 28.0
@@ -86,6 +89,7 @@ func unlock_controls(holder: StringName) -> void:
 ## exit.
 func hold_over_input() -> void:
 	_carried_input = read_move_input()
+	placed.emit()
 
 
 ## Interacts with the [Interactable] directly in front of the player, if any.
@@ -123,7 +127,7 @@ func _release_carried_input() -> void:
 	var held: Vector2 = read_move_input()
 	var feet: Vector2 = _collision.global_position
 	if (held == Vector2.ZERO or held.normalized().dot(_carried_input.normalized()) <= 0.1
-			or _exit_rects().all(func(rect: Rect2) -> bool: return feet.distance_to(feet.clamp(rect.position, rect.end)) > CLEAR_OF_EXITS)):
+			or exit_rects().all(func(rect: Rect2) -> bool: return feet.distance_to(feet.clamp(rect.position, rect.end)) > CLEAR_OF_EXITS)):
 		_carried_input = Vector2.ZERO
 
 
@@ -144,7 +148,7 @@ func _keep_out_of_exits(before: Vector2) -> void:
 
 func _enters_exit(from: Vector2, to: Vector2) -> bool:
 	var reach: float = (_collision.shape as CircleShape2D).radius + 1.0
-	for rect: Rect2 in _exit_rects():
+	for rect: Rect2 in exit_rects():
 		var gap: float = to.distance_to(to.clamp(rect.position, rect.end))
 		if gap <= reach and gap < from.distance_to(from.clamp(rect.position, rect.end)):
 			return true
@@ -152,7 +156,7 @@ func _enters_exit(from: Vector2, to: Vector2) -> bool:
 
 
 ## Every exit's trigger rectangle in this level.
-func _exit_rects() -> Array[Rect2]:
+func exit_rects() -> Array[Rect2]:
 	var rects: Array[Rect2] = []
 	for node: Node in get_tree().get_nodes_in_group(EXIT_GROUP):
 		for child: Node in node.get_children():

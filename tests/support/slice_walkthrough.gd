@@ -137,7 +137,9 @@ func talk(choices: Array = []) -> void:
 			await press(&"interact")
 			continue
 		var text: Label = box.get_node(^"%Text")
-		notes.append("  " + text.text)
+		var line: String = "  " + text.text
+		if box.visible and (notes.is_empty() or notes[-1] != line):
+			notes.append(line)
 		await press(&"interact")
 	await frames(3)
 

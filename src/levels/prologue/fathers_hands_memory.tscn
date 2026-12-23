@@ -149,7 +149,6 @@ limit_bottom = 360
 target = NodePath("../World/Player")
 
 [node name="DebugOverlay" parent="." unique_id=1369276806 node_paths=PackedStringArray("player") instance=ExtResource("11_6u44f")]
-visible = false
 player = NodePath("../World/Player")
 
 [node name="DialogueBox" parent="." unique_id=569908016 node_paths=PackedStringArray("player") instance=ExtResource("12_7g2io")]

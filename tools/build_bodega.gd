@@ -77,7 +77,8 @@ func _initialize() -> void:
 
 	var block_scene: PackedScene = load("res://src/world/props/placeholder_block.tscn")
 	# Counter on the left, the clerk behind it, customers in front.
-	_add_block(root, world, block_scene, "Counter", Vector2(3.5 * TILE, 7 * TILE), Vector2(5 * TILE, 32), 24.0, COUNTER_COLOR, &"counter")
+	_add_block(root, world, block_scene, "Counter", Vector2(3.5 * TILE, 7 * TILE - Parts.COUNTER_APRON), Vector2(5 * TILE, 40), 24.0, COUNTER_COLOR, &"counter")
+	Parts.add_counter_apron(root, world, Vector2(3.5 * TILE, 7 * TILE - Parts.COUNTER_APRON), 5 * TILE)
 	_add_block(root, world, block_scene, "Cooler", Vector2(11 * TILE, BACK_WALL_ROWS * TILE + 24), Vector2(8 * TILE, 24), 24.0, COOLER_COLOR, &"cooler")
 	for i: int in 3:
 		_add_block(root, world, block_scene, "Shelf%d" % (i + 1), Vector2((9.5 + i * 2.0) * TILE, 8 * TILE), Vector2(24, 3 * TILE), 3 * TILE, SHELF_COLOR, &"shelf")
@@ -112,7 +113,7 @@ func _initialize() -> void:
 	var box: CanvasLayer = Parts.add_dialogue_box(root, player)
 	var shop_menu: CanvasLayer = Parts.add_menus(root, player)
 	# Behind the counter; the talk area reaches over it to the customer side.
-	var counter_guy: Node2D = Parts.add_npc(root, world, "Clerk", Vector2(3.5 * TILE, 6 * TILE - 8), COUNTER_DIALOGUE, box, 32.0)
+	var counter_guy: Node2D = Parts.add_npc(root, world, "Clerk", Vector2(3.5 * TILE, 7 * TILE - Parts.COUNTER_APRON - Parts.CLERK_BEHIND), COUNTER_DIALOGUE, box, 32.0)
 	counter_guy.set(&"frames", load("res://assets/placeholder/characters/npc/mustard_frames.tres"))
 	counter_guy.set(&"shop", load(SHOP))
 	counter_guy.set(&"shop_menu", shop_menu)

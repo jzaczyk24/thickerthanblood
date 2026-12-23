@@ -18,7 +18,7 @@ In 2002 use the same camera and the same curb. This time the brothers are in the
 
 **The lawn chair summit.** Three retired guys outside a garage know who came home late, who’s hiring and who’s stopped going to Mass. To find a missing delivery, bring them coffee. They ask their wives. One of them already has the package.
 
-**The hall closet.** Find the [JHS 194 Gym Shirt](COMBAT_DESIGN.md#neighborhood-gear), a Plastic Couch Cover that prevents Bleeding at a severe speed cost, and The Good Towels. Trying to use them gives “Those are for company.” Last Year’s Palm is still tucked behind the crucifix.
+**The hall closet.** Find the [JHS 914 Gym Shirt](COMBAT_DESIGN.md#neighborhood-gear), a Plastic Couch Cover that prevents Bleeding at a severe speed cost, and The Good Towels. Trying to use them gives “Those are for company.” Last Year’s Palm is still tucked behind the crucifix.
 
 ## Malba
 

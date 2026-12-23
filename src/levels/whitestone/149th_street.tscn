@@ -99,7 +99,7 @@ target_spawn = &"from_149th"
 shape = SubResource("RectangleShape2D_cbea9")
 
 [node name="Spawn_from_12th_west" type="Marker2D" parent="World" unique_id=45415028]
-position = Vector2(432, 56)
+position = Vector2(432, 96)
 script = ExtResource("8_2ebb3")
 id = &"from_12th_west"
 

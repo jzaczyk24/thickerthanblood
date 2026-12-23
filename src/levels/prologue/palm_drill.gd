@@ -11,6 +11,7 @@ extends Node2D
 
 const LEFT: StringName = &"move_left"
 const RIGHT: StringName = &"move_right"
+const PLATE: Color = Color(0.08, 0.09, 0.16, 0.85)
 const WAITING: Color = Color(1, 1, 1, 0.55)
 const NEXT: Color = Color(1, 0.9, 0.4)
 const DONE: Color = Color(0.5, 0.85, 0.5, 0.8)
@@ -34,6 +35,15 @@ static func make(parent: Node, at: Vector2, presses: Array[StringName]) -> PalmD
 
 
 func _ready() -> void:
+	# A dark plate behind the letters, so they read as a prompt and not as
+	# stray text over the room.
+	var plate := ColorRect.new()
+	plate.name = "Plate"
+	plate.color = PLATE
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.size = Vector2(sequence.size() * 16.0 + 6.0, 18.0)
+	plate.position = Vector2(-plate.size.x / 2.0, -16.0)
+	add_child(plate)
 	for i: int in sequence.size():
 		var label := Label.new()
 		label.text = "L" if sequence[i] == LEFT else "R"
@@ -74,5 +84,5 @@ func expect(index: int) -> void:
 				_labels[index + 1].modulate = NEXT
 			return
 		_labels[index].modulate = Color(1, 0.4, 0.4)
-		await get_tree().create_timer(0.12).timeout
+		await get_tree().create_timer(0.12, false).timeout
 		_labels[index].modulate = NEXT

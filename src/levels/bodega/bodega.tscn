@@ -31,6 +31,9 @@ normal = Vector2(1, 0)
 normal = Vector2(-1, 0)
 distance = -512.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0c4a4"]
+size = Vector2(160, 12)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48ph4"]
 size = Vector2(64, 12)
 
@@ -67,11 +70,18 @@ tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAY
 tile_set = ExtResource("2_q4xlu")
 
 [node name="Counter" parent="World" unique_id=1803958745 instance=ExtResource("3_h5mkh")]
-position = Vector2(112, 224)
-size = Vector2(160, 32)
+position = Vector2(112, 212)
+size = Vector2(160, 40)
 footprint_height = 24.0
 color = Color(0.55, 0.35, 0.2, 1)
 style = &"counter"
+
+[node name="CounterApron" type="StaticBody2D" parent="World" unique_id=288882688]
+position = Vector2(112, 218)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="World/CounterApron" unique_id=778792668]
+shape = SubResource("RectangleShape2D_0c4a4")
 
 [node name="Cooler" parent="World" unique_id=166801553 instance=ExtResource("3_h5mkh")]
 position = Vector2(352, 120)
@@ -128,7 +138,7 @@ position = Vector2(256, 312)
 leader = NodePath("../Player")
 
 [node name="Clerk" parent="World" unique_id=1499158705 node_paths=PackedStringArray("dialogue_box", "shop_menu") instance=ExtResource("8_p0tkv")]
-position = Vector2(112, 184)
+position = Vector2(112, 186)
 dialogue_path = "res://data/dialogue/bodega_counter.txt"
 dialogue_box = NodePath("../../DialogueBox")
 shop = ExtResource("9_5m36o")

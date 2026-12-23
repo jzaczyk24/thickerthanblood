@@ -39,5 +39,5 @@ tracks_acquisition = true
 unique = true
 id = &"fold_the_world"
 display_name = "Fold the World"
-description = "A “souvenir” from the Elks Lodge from the night Taz declared himself FTW champion."
+description = "A “souvenir” from the Stag Lodge from the night Tank Malone declared himself Fold the World champion."
 usable_in_combat = false

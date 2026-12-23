@@ -6,7 +6,9 @@ extends NeighborhoodLevel
 
 
 func _ready() -> void:
-	morning()
+	# Continue and the end of a fight are the same visit. Read before super().
+	if not is_resuming():
+		morning()
 	super()
 
 

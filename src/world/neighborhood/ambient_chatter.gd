@@ -47,7 +47,7 @@ func play() -> void:
 		if over != null and is_inside_tree():
 			SpeechBubble.show_over(over, text, seconds_per_line)
 		if is_inside_tree():
-			await get_tree().create_timer(seconds_per_line).timeout
+			await get_tree().create_timer(seconds_per_line, false).timeout
 
 
 func _speaker(who: String) -> Node2D:

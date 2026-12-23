@@ -325,17 +325,17 @@ func test_strongest_duplicate_passive_applies() -> void:
 
 func test_every_documented_piece_and_loadout() -> void:
 	for name_: String in ["Digital Shock Watch", "Swiss Automatic", "Gold Cuban Link", "Mirrored Aviators",
-			"EMS Trauma Shears", "Lucky MetroCard", "Diamond Studs", "Rosary", "Two-Way Pager",
-			"Knicks Championship Ring (1973)", "Ettore’s Watch", "Morales Family Rosary", "Ettore’s Signet Ring",
-			"Darius’s First Chain", "Tina’s First Responder Badge", "JHS 194 Gym Shirt", "Forty Seconds of Anti-Skip",
+			"EMS Trauma Shears", "Lucky Subway Token", "Diamond Studs", "Rosary", "Two-Way Pager",
+			"Rooks Championship Ring (1973)", "Ettore’s Watch", "Morales Family Rosary", "Ettore’s Signet Ring",
+			"Darius’s First Chain", "Tina’s First Responder Badge", "JHS 914 Gym Shirt", "Forty Seconds of Anti-Skip",
 			"The International", "100% Genuine", "Whitestone Athletic Club Jacket", "King of Main Street",
-			"Last Train Home", "The Golden Gloves", "Jamaica Avenue Exclusive", "Local 79 Work Boots"]:
+			"Last Train Home", "The Golden Gloves", "Jamaica Avenue Exclusive", "Local 912 Work Boots"]:
 		assert_true(EquipmentCatalog.get_all().any(func(e: EquipmentData) -> bool: return e.display_name == name_),
 				"%s authored" % name_)
 	var expected: Dictionary[StringName, Array] = {
 		&"player": ["Black fitted", "Heavyweight hoodie", "Cargo pants", "White Uptowns", "Digital Shock Watch", "Gold Cuban Link"],
 		&"alex": ["Italian suit jacket", "Tailored trousers", "Italian loafers", "Swiss Automatic", "Two-Way Pager"],
-		&"darius": ["Durag", "Throwback jersey", "Baggy denim", "Basketball sneakers", "Diamond Studs", "Lucky MetroCard"],
+		&"darius": ["Durag", "Throwback jersey", "Baggy denim", "Basketball sneakers", "Diamond Studs", "Lucky Subway Token"],
 		&"tina": ["EMS cap", "EMS duty jacket", "Tactical trousers", "Duty boots", "EMS Trauma Shears", "Rosary"],
 	}
 	for who: StringName in expected:

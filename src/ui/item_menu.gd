@@ -28,6 +28,11 @@ var _items: Array[ItemData] = []
 var _rows: Array = []
 ## The valuable picked once in VALUABLES mode: picked again, it's discarded.
 var _discarding: ItemData
+## Wired by the level.
+var pause_menu: PauseMenu
+## The row each submenu was opened from, to come back to.
+var _main_row: int = 0
+var _slot_row: int = 0
 ## First Broken Titanium Laptop inspection with Darius in the party, verbatim
 ## from docs/QUEENS_DEEP_CUTS.md. Played once (flag).
 const LAPTOP_FLAG: StringName = &"seen_broken_laptop_with_darius"
@@ -41,11 +46,13 @@ func _physics_process(delta: float) -> void:
 		if is_instance_valid(player) and player.controls_enabled and _guard.take(&"menu_open"):
 			open()
 		return
-	if _guard.take(&"menu_open"):
-		close()
-		return
+	# Back first: Esc is both cancel and menu_open, and in a submenu it steps
+	# out one level rather than closing everything.
 	if mode != Mode.MAIN and _guard.take(&"cancel"):
 		_back()
+		return
+	if _guard.take(&"menu_open"):
+		close()
 		return
 	super(delta)
 
@@ -58,6 +65,7 @@ func open_relationships() -> RelationshipMenu:
 	if relationships == null:
 		relationships = RelationshipMenu.new()
 		relationships.player = player
+		relationships.closed.connect(_on_relationships_closed)
 		if get_parent() != null:
 			add_sibling(relationships)
 		else:
@@ -65,6 +73,14 @@ func open_relationships() -> RelationshipMenu:
 	close()
 	relationships.open()
 	return relationships
+
+
+## Closing Relationships goes back to the item menu, on its row.
+func _on_relationships_closed() -> void:
+	if is_open():
+		return
+	open()
+	_select(maxi(_rows.find("relationships"), 0))
 
 
 func get_party() -> Party:
@@ -119,6 +135,9 @@ func _show_main() -> void:
 	_rows.append("relationships")
 	options.append("Save game")
 	_rows.append("save")
+	if pause_menu != null:
+		options.append("Return to title or quit...")
+		_rows.append("pause")
 	show_list("Items", options, _stats_text(m))
 	_update_footer()
 
@@ -290,9 +309,18 @@ func show_challenges() -> void:
 func _back() -> void:
 	if mode == Mode.LOOK:
 		_show_slot()
+		_select(_slot_row)
 	else:
 		mode = Mode.MAIN
 		_show_main()
+		_select(clampi(_main_row, 0, _rows.size() - 1))
+
+
+## Back to the main list from a finished change, keeping its message.
+func _finish_change() -> void:
+	mode = Mode.MAIN
+	_reopen()
+	_select(clampi(_main_row, 0, _rows.size() - 1))
 
 
 func _select(index: int) -> void:
@@ -358,8 +386,7 @@ func _update_footer() -> void:
 				if item.description != "":
 					text += "\n" + item.description
 				_maybe_laptop_scene(item)
-	_footer.text = text
-	_footer.visible = true
+	set_footer(text)
 
 
 func _on_pick(index: int) -> void:
@@ -419,9 +446,17 @@ func _pick_main(index: int) -> void:
 	if row is String and row == "relationships":
 		open_relationships()
 		return
+	if row is String and row == "pause":
+		close()
+		pause_menu.open()
+		return
 	if row is String and row == "save":
 		save_game()
 		return
+	if row is String and row in ["valuables", "key_items", "quests", "challenges"] or row is int:
+		# A submenu starts at the top; Back returns to this row.
+		_main_row = index
+		_selected = 0
 	if row is String and row == "valuables":
 		show_valuables()
 		return
@@ -490,6 +525,8 @@ func _pick_slot(index: int) -> void:
 	var m: CharacterState = get_member()
 	if row is String:
 		if row == "look":
+			_slot_row = index
+			_selected = 0
 			_show_looks()
 		else:
 			_back()
@@ -506,8 +543,7 @@ func _pick_slot(index: int) -> void:
 		else:
 			set_message(why)
 			return
-	mode = Mode.MAIN
-	_reopen()
+	_finish_change()
 
 
 func _pick_look(index: int) -> void:
@@ -518,8 +554,7 @@ func _pick_look(index: int) -> void:
 	var look: EquipmentData = row as EquipmentData
 	if get_party().set_look(get_member(), slot, look):
 		set_message("Look: %s" % (look.display_name if look != null else "what's worn"))
-	mode = Mode.MAIN
-	_reopen()
+	_finish_change()
 
 
 ## Rebuilds the main list, keeping the message.

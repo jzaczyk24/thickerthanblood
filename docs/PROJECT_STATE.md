@@ -25,7 +25,7 @@ first, the others are stacked on it.
 | #50 | Combat on an ATB clock (Wait/Active) | Open. **Do not merge until James has played it.** |
 | #51 | Multi-agent engineering integration (Antigravity, Claude, ChatGPT) | Open |
 | #57 | World's Borough: exploration framework, world checker (ADR 0031), graybox shells of the six other areas (ADR 0032, map button on the title screen, debug builds) | Open. **Do not merge until James approves.** |
-| #58 | Fit & Finish: polish and QA pass, stacked on #57 | Open |
+| #58 | Fit & Finish: polish and QA pass, pause menu; register and asset list in `docs/polish/FIT_AND_FINISH.md`; stacked on #57 | Open. **Do not merge until James approves.** |
 
 Recently merged: #56 (with #49 save/load, #52 Pinche Gato, #54 playtest 01; Whitestone
 playtests 02 to 04), #55 (macOS release script), #53, #45 to #48.
@@ -50,7 +50,7 @@ playtests 02 to 04), #55 (macOS release script), #53, #45 to #48.
 - Playtest 04 (James): marked front door, Alex can be talked to before a tape, drawer line on entry, Ettore asks for the plates, walk-off played at Jimmy's, plates line and tape hint approved, portraits per conversation (ADR 0030). Sitting frames are derived stopgaps (`tools/make_sit.gd`).
 - Playtest 03 (James): Alex fights beside Sergio in the street and driveway fights; driveway
   enemies retuned halfway between the solo and two-brother fight (attack 13, HP 50). The
-  Adler B32 is Alex's car (2002 driving), the Takeda RZ-180 S is Sergio's.
+  Adler B32 is Alex's car (2002 driving), the Majima RZ-180 S is Sergio's.
 - A new game starts at full HP (James, playtest 02).
 - Map scale (James, playtest 02): characters 1.25x, vehicles 1.6x, ADR 0028. Derived N/S walks approved.
 - Playtest 03 (same branch): title drum opening (revert: clear `title_render`), house cue in the 2002 kitchen, 1990 N/S walks, hockey ball outline and ring, map button in every walkable scene. Replayed and merged.

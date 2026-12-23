@@ -58,6 +58,8 @@ const COMMANDS: PackedStringArray = ["Attack", "Skills", "Guard", "Item", "Signa
 		"Holster", "Team"]
 ## Rows the command, skill, item and target menus show at once.
 const MENU_ROWS: int = 4
+## Room for a name over one of two enemy columns.
+const ENEMY_NAME_WIDTH: float = 68.0
 ## Turn order strip: one slot per upcoming action.
 const QUEUE_SLOT := Vector2(44, 44)
 const QUEUE_GAP: int = 4
@@ -123,6 +125,8 @@ var _cut_in_log: PackedStringArray = []
 var _message: Label
 var _menu: VBoxContainer
 var _menu_title: Label
+## Arrows beside the title when the menu has rows above or below.
+var _menu_more: Label
 var _menu_box: VBoxContainer
 var _cursor: Polygon2D
 var _sprites: Dictionary[Combatant, Node2D] = {}
@@ -190,6 +194,12 @@ func setup_party(allies: Array[CharacterState], can_escape: bool = false, terms_
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	FadeIn.over(self)
+	var pause := PauseMenu.new()
+	# Esc is also cancel, which steps back out of a submenu first.
+	pause.allowed = func() -> bool:
+		return mode == Mode.COMMAND or not Input.is_action_pressed(&"cancel")
+	add_child(pause)
 	if _enemy_data.is_empty() and GameState.encounter != null:
 		# Started from the map: go back there (or to game over) afterwards.
 		setup(GameState.encounter.enemies, GameState.player, GameState.inventory)
@@ -218,7 +228,7 @@ func _ready() -> void:
 	battle.turn_started.connect(_on_turn_started)
 	_guard.arm(&"interact")
 	_guard.arm(&"cancel")
-	_show_message("PLACEHOLDER: a fight starts.")
+	_show_message("")
 	_start.call_deferred()
 
 
@@ -765,6 +775,12 @@ func _select(index: int) -> void:
 		row.clip_text = true
 		row.custom_minimum_size = Vector2(230, 0)
 		_menu.add_child(row)
+	var more := PackedStringArray()
+	if first > 0:
+		more.append("↑")
+	if first + MENU_ROWS < _options.size():
+		more.append("↓")
+	_menu_more.text = "" if more.is_empty() else " ".join(more) + " more"
 	_preview()
 
 
@@ -985,7 +1001,7 @@ func _float_field_notes(action: BattleAction) -> void:
 		if turn_delay <= 0.0:
 			_popup(on, String(note["text"]), FIELD_NOTE_COLOR, 12.0 * i)
 		else:
-			get_tree().create_timer(0.35 + 0.25 * i).timeout.connect(
+			get_tree().create_timer(0.35 + 0.25 * i, false).timeout.connect(
 					_popup.bind(on, String(note["text"]), FIELD_NOTE_COLOR, 0.0))
 
 
@@ -1285,7 +1301,7 @@ func _pause() -> void:
 	var wait: float = turn_delay + _extra_wait
 	_extra_wait = 0.0
 	if wait > 0.0:
-		await get_tree().create_timer(wait).timeout
+		await get_tree().create_timer(wait, false).timeout
 	else:
 		await get_tree().process_frame
 	while held and is_inside_tree():
@@ -1340,10 +1356,15 @@ func _refresh() -> void:
 		_enemy_bars[enemy].value = enemy.state.health
 		if _enemy_names.has(enemy):
 			var label: Label = _enemy_names[enemy]
-			var base: String = _initials(enemy) if battle.enemies.size() > 1 else enemy.get_display_name()
+			var base: String = _enemy_label(enemy)
 			label.text = base + ("  GUN" if enemy.in_hand == &"handgun" else "") \
 					+ ("  !" if not enemy.commitment.is_empty() else "") + ("  ?" if enemy.wavering else "") \
 					+ ("  OPEN" if enemy.exposed and not enemy.is_out() else "")
+			# Beside the sprite, not across it: a long name grows leftwards.
+			if battle.enemies.size() > 1:
+				var column: float = label.get_meta(&"column")
+				var width: float = label.get_combined_minimum_size().x
+				label.position.x = minf(column - 58.0, column - 12.0 - width)
 		_sprites[enemy].modulate.a = 0.35 if enemy.is_out() else 1.0
 	if _escalation_label != null and battle.firearms != null:
 		var line: String = battle.firearms.describe()
@@ -1391,6 +1412,18 @@ func _initials(who: Combatant) -> String:
 	if not who.is_party() and same > 1:
 		text = short.left(2).capitalize() + char(65 + who.slot)
 	return text
+
+
+## The name over an enemy: in full (lettered among namesakes) while it fits
+## between the two columns, initials otherwise.
+func _enemy_label(enemy: Combatant) -> String:
+	if battle.enemies.size() == 1:
+		return enemy.get_display_name()
+	var full: String = enemy.get_display_name().trim_prefix("PLACEHOLDER ").strip_edges()
+	if battle.enemies.filter(func(e: Combatant) -> bool: return e.get_display_name() == enemy.get_display_name()).size() > 1:
+		full += " " + char(65 + enemy.slot)
+	var width: float = ThemeDB.fallback_font.get_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL_FONT).x
+	return full if width <= ENEMY_NAME_WIDTH else _initials(enemy)
 
 
 func _point_at(target: Combatant) -> void:
@@ -1458,9 +1491,10 @@ func _build() -> void:
 		_sprites[enemy] = _sprite(at, Direction8.EAST, enemy_tint, enemy.state.data.battle_frames, enemy.state.data.battle_sprite_height)
 		var name_label := _label(ENEMY_COLOR)
 		name_label.add_theme_font_size_override(&"font_size", SMALL_FONT)
-		name_label.text = _initials(enemy) if count > 1 else enemy.get_display_name()
+		name_label.text = _enemy_label(enemy)
 		name_label.position = at + Vector2(-58 if count > 1 else -40, -34 if count > 1 else 4)
 		add_child(name_label)
+		name_label.set_meta(&"column", at.x)
 		_enemy_names[enemy] = name_label
 		var bar := _bar(HEALTH_COLOR, Vector2(30, 3))
 		bar.max_value = enemy.state.get_max_health()
@@ -1568,9 +1602,15 @@ func _build() -> void:
 	_menu_box.add_theme_constant_override(&"separation", 0)
 	_menu_box.visible = false
 	columns.add_child(_menu_box)
+	var heading := HBoxContainer.new()
+	heading.add_theme_constant_override(&"separation", 8)
+	_menu_box.add_child(heading)
 	_menu_title = _label(PARTY_COLOR)
 	_menu_title.add_theme_font_size_override(&"font_size", 10)
-	_menu_box.add_child(_menu_title)
+	heading.add_child(_menu_title)
+	_menu_more = _label(Color(0.8, 0.8, 0.85))
+	_menu_more.add_theme_font_size_override(&"font_size", 10)
+	heading.add_child(_menu_more)
 	_menu = VBoxContainer.new()
 	_menu.add_theme_constant_override(&"separation", -2)
 	_menu_box.add_child(_menu)

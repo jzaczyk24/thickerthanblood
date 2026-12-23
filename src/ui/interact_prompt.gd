@@ -40,8 +40,9 @@ const FONT_SIZE: int = 8
 
 @export var player: Player
 
-## True after a gamepad was the last thing touched.
-var using_gamepad: bool = false
+## True after a gamepad was the last thing touched. Static: every level makes
+## its own prompt, and the device outlives them.
+static var using_gamepad: bool = false
 ## What the prompt points at right now, or null (for tests and the overlay).
 var target: Interactable
 
@@ -57,6 +58,11 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	note_input(event)
+
+
+## Records which device [param event] came from.
+static func note_input(event: InputEvent) -> void:
 	if event is InputEventKey or event is InputEventMouseButton:
 		using_gamepad = false
 	elif event is InputEventJoypadButton:
@@ -89,6 +95,11 @@ func is_showing() -> bool:
 
 ## The text on the button cap for the current device.
 func glyph() -> String:
+	return interact_glyph()
+
+
+## [method glyph] for screens without a prompt.
+static func interact_glyph() -> String:
 	if not using_gamepad:
 		return key_name(&"interact")
 	return PAD_GLYPHS[pad_family()]
