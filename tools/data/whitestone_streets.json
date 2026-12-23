@@ -4,7 +4,7 @@
  "name": "Whitestone",
  "music_cue": "150th_street",
  "arrivals": [
-  {"id": "home", "name": "150th St", "map": "150th", "spawn": "arrival"}
+  {"id": "home", "name": "150th St & 12th Rd", "map": "150th", "spawn": "arrival"}
  ],
  "maps": {
   "150th": {"scene": "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn", "blockout": "150th_street", "origin": [0, 0], "size": [64, 164]},

@@ -19,8 +19,7 @@ Recently merged: #45 (Gantry balance), #46 (Dee renamed Darius), #47, #48, #53, 
 
 ## Waiting on James
 
-- World's Borough: is the arrival outside Freddy's the approved "150th Street and 12th Road" spot, or should it move to the corner? Keep the "Enter ..." prompt on shop doors? Approved boundaries for the next neighborhood.
-
+- World's Borough: approve the neighborhood boundaries (docs/STORY_BIBLE.md, "Established map") before grayboxes. Answered 2026-12-23: arrival moved to the corner of 150th and 12th Rd; "Enter" door prompts stay.
 - Playtest 04 (PR 56): replay the signed build; flagged narration in `pinche_gato_pippo.txt`; art in `docs/ART_REQUEST.md`.
 - Play the ATB build (#50).
 - Playtest 02: sidestory scripts; art in `docs/MISSING_ASSETS.md`; bus route numbers.
