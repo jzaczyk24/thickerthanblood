@@ -119,9 +119,9 @@ func _accessories() -> void:
 		_passive(&"call_delay", "TXTR", "PLACEHOLDER: shortens summon wait times (amount not set).", 0,
 				{"affects": "Sergio's summons",
 				"dormant_reason": "Sergio has no summons yet."})], "tags": [&"handheld_device"]})
-	_piece(d, "knicks_championship_ring", "Knicks Championship Ring (1973)", K.ACCESSORY,
+	_piece(d, "knicks_championship_ring", "Rooks Championship Ring (1973)", K.ACCESSORY,
 			"You’ve suffered enough.", 50000, {}, {"passives": [
-		_passive(&"immune", "Knicks Championship Ring", "Immunity to Despair.", 0, {"tags": [&"despair"]})]})
+		_passive(&"immune", "Rooks Championship Ring", "Immunity to Despair.", 0, {"tags": [&"despair"]})]})
 
 
 ## Ettore's Watch and the personal pieces ("Grail items"): unique, never

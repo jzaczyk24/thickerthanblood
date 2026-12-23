@@ -1,11 +1,11 @@
 # The brothers’ cars | Queens, 2002
 
-![Adler B32 on the left and Takeda RZ-180 S on the right](../../../docs/images/vehicles_2002.png)
+![Adler B32 on the left and Majima RZ-180 S on the right](../../../docs/images/vehicles_2002.png)
 
 | Driver | Car | SpriteFrames | Drop-in map texture |
 | --- | --- | --- | --- |
 | Alex DiStefano | Adler B32 | [alex_coupe.tres](alex_coupe.tres) | [alex_coupe_map.png](alex_coupe_map.png) |
-| Sergio Morales | Takeda RZ-180 S | [takeda_rz180_s.tres](takeda_rz180_s.tres) | [takeda_rz180_s_map.png](takeda_rz180_s_map.png) |
+| Sergio Morales | Majima RZ-180 S | [takeda_rz180_s.tres](takeda_rz180_s.tres) | [takeda_rz180_s_map.png](takeda_rz180_s_map.png) |
 
 The [story bible](../../../docs/STORY_BIBLE.md#the-brothers) gives the names used in the game. Keep the original asset IDs for compatibility with the Whitestone handoff.
 

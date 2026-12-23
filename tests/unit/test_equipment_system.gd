@@ -326,7 +326,7 @@ func test_strongest_duplicate_passive_applies() -> void:
 func test_every_documented_piece_and_loadout() -> void:
 	for name_: String in ["Digital Shock Watch", "Swiss Automatic", "Gold Cuban Link", "Mirrored Aviators",
 			"EMS Trauma Shears", "Lucky Subway Token", "Diamond Studs", "Rosary", "Two-Way Pager",
-			"Knicks Championship Ring (1973)", "Ettore’s Watch", "Morales Family Rosary", "Ettore’s Signet Ring",
+			"Rooks Championship Ring (1973)", "Ettore’s Watch", "Morales Family Rosary", "Ettore’s Signet Ring",
 			"Darius’s First Chain", "Tina’s First Responder Badge", "JHS 914 Gym Shirt", "Forty Seconds of Anti-Skip",
 			"The International", "100% Genuine", "Whitestone Athletic Club Jacket", "King of Main Street",
 			"Last Train Home", "The Golden Gloves", "Jamaica Avenue Exclusive", "Local 912 Work Boots"]:

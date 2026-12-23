@@ -116,7 +116,7 @@ Treat the numbers as first playtest values. Show the affected actions in the com
 | Diamond Studs | +10 percentage points to critical chance. |
 | Rosary | Survive a fatal blow at 1 HP once per battle. Resolve before Tina spends charges on Emergency Response. |
 | Two-Way Pager | Backup arrives one turn sooner. Instant calls stay instant. |
-| Knicks Championship Ring (1973) | Immunity to Despair. *You’ve suffered enough.* |
+| Rooks Championship Ring (1973) | Immunity to Despair. *You’ve suffered enough.* |
 
 ### Sample loadouts
 

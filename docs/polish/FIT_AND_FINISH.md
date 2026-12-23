@@ -42,7 +42,7 @@ errors in a scratch copy, so those scenes were left as they are).
 - Title track trim raised from -7 to -3 dB.
 - Board chairs enlarged from 42x68 to 54x88, board rests on the seats.
 - Names applied after a web search (not a legal clearance): Sealed Comet 128, Lucky Subway Token,
-  Local 912, JHS 914, Stag Lodge, Tank Malone, "Fold the World champion", "According to Majima" (James's pick, a Yakuza nod). Item ids are unchanged, so
+  Local 912, JHS 914, Stag Lodge, Tank Malone, "Fold the World champion", "According to Majima" (James's pick, a Yakuza nod), Rooks Championship Ring, and Sergio's car is the Majima RZ-180 S. Item ids are unchanged, so
   saves still load. Local 912 is also a Teamsters local in California.
 
 After these: 927 of 928 tests passed; the one failure (Start closing a map page also paused) was
@@ -75,7 +75,7 @@ fixed and its file and `test_pause_menu` re-run, 6 of 6 passed.
 ### Outstanding, needs James
 | P | Item |
 |---|---|
-| P2 | Still real: the Knicks Championship Ring. A replacement awaits James |
+| P3 | Art file names still say `takeda_` and `knicks_`; only the names players and docs see changed |
 | P2 | Visible PLACEHOLDER lines and PLACEHOLDER greetings in shops, side stories and Gantry. Yours to write |
 | P3 | Only Volkov has its own battle cue; track 09 is never heard |
 

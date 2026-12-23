@@ -77,7 +77,7 @@ const NPC_LOOKS: Dictionary = {
 const ART: String = "res://assets/environment/whitestone/"
 ## Alex's Adler B32: the brothers' car, parked, driven and arriving. Other
 ## drivers (and the car Pippo hides under) keep the generic sedan. Sergio's
-## Takeda stays his own (assets/vehicles/2002/README.md).
+## Majima stays his own (assets/vehicles/2002/README.md).
 const ALEX_CAR: String = "res://assets/vehicles/2002/alex_coupe_map.png"
 const FRAMING: String = "res://data/prologue/street_hockey_framing.tres"
 
