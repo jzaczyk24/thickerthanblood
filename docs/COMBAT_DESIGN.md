@@ -112,7 +112,7 @@ Treat the numbers as first playtest values. Show the affected actions in the com
 | Gold Cuban Link | Enemies are more likely to target the wearer when choosing their next target. |
 | Mirrored Aviators | Immunity to Blind. |
 | EMS Trauma Shears | Healing items used by the wearer restore 50% more HP. |
-| Lucky MetroCard | 10% chance of a bonus action after a normal action. Cannot chain. |
+| Lucky Subway Token | 10% chance of a bonus action after a normal action. Cannot chain. |
 | Diamond Studs | +10 percentage points to critical chance. |
 | Rosary | Survive a fatal blow at 1 HP once per battle. Resolve before Tina spends charges on Emergency Response. |
 | Two-Way Pager | Backup arrives one turn sooner. Instant calls stay instant. |
@@ -124,7 +124,7 @@ Treat the numbers as first playtest values. Show the affected actions in the com
 | --- | --- | --- | --- | --- | --- |
 | Sergio · Street Brawler | Black fitted | Heavyweight hoodie | Cargo pants | White Uptowns | Digital Shock Watch and Gold Cuban Link |
 | Alex · The Underboss | Empty | Italian suit jacket | Tailored trousers | Italian loafers | Swiss Automatic and Two-Way Pager |
-| Darius · Glass Cannon | Durag | Throwback jersey | Baggy denim | Basketball sneakers | Diamond Studs and Lucky MetroCard |
+| Darius · Glass Cannon | Durag | Throwback jersey | Baggy denim | Basketball sneakers | Diamond Studs and Lucky Subway Token |
 | Tina · Combat Medic | EMS cap | EMS duty jacket | Tactical trousers | Duty boots | EMS Trauma Shears and Rosary |
 
 ## Grail items
@@ -149,7 +149,7 @@ These are optional reward pitches. Keep the story clearable without them. See [E
 | Jackson Heights | Last Train Home | Advance the wearer’s turn when a teammate falls. |
 | Astoria | The Golden Gloves | Equip in Weapon. Counts as unarmed and ignores 30% of defense. |
 | Jamaica | Jamaica Avenue Exclusive | Darius earns one additional Heat on a critical, capped at five. |
-| LIC | Local 79 Work Boots | Resist all knockback, stagger and turn delay. |
+| LIC | Local 912 Work Boots | Resist all knockback, stagger and turn delay. |
 
 ### Collectibles
 
@@ -200,7 +200,7 @@ Each entry gives the reason to keep the piece. A new neighborhood should add a c
 
 | Find | Slot | Playtest rule |
 | --- | --- | --- |
-| [JHS 194 Gym Shirt](QUEENS_DEEP_CUTS.md#whitestone) | Top | +5 VIT, +5 SPD and resistance to intimidation. *The lettering is peeling. Your last name is still on the tag in permanent marker.* |
+| [JHS 914 Gym Shirt](QUEENS_DEEP_CUTS.md#whitestone) | Top | +5 VIT, +5 SPD and resistance to intimidation. *The lettering is peeling. Your last name is still on the tag in permanent marker.* |
 | Forty Seconds of Anti-Skip | Accessory | Prevent interruptions during preparation. Stun still works. Occasionally display LOW BATTERY on victory. The sellable CD player has no passive. |
 | The International | Accessory | Alex’s first successful call costs one less Influence, minimum zero. Preview the discount. |
 | 100% Genuine | Accessory | *According to the gentleman who sold it to you.* Enemy appraisals return false information. Better odds when bluffing. Worth $12, excluded from bulk sales. |
@@ -263,7 +263,7 @@ Finish the restaurant owner’s lessons. Food served by the wielder restores dou
 
 **Fold the World · Queens · Improvised steel folding chair**
 
-*A “souvenir” from the Elks Lodge from the night Taz declared himself FTW champion.*
+*A “souvenir” from the Stag Lodge from the night Tank Malone declared himself Fold the World champion.*
 
 Beat the underground wrestling champion. Under the seat, in orange paint, put **FTW · 5/14/98**. The event was [It Ain’t Seinfeld](https://ecwwrestling.com/champions). Let the initials do the work in the inventory.
 

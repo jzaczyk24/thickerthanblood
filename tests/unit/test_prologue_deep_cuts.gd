@@ -1,7 +1,7 @@
 extends TestCase
 ## The prologue's newer beats (STORY_BIBLE.md, TTB-Playable-Prologue.md,
 ## QUEENS_DEEP_CUTS.md): Dad's boxing lesson, the Gloria Pizza plate and the
-## JHS 194 gym shirt, the street hockey game ("CAR!", the goal moved
+## JHS 914 gym shirt, the street hockey game ("CAR!", the goal moved
 ## together, "GAME ON!"), the framing kept for 2002, what the prologue
 ## remembers, and the late-game His Father's Hands memory.
 
@@ -53,7 +53,7 @@ func test_kitchen_has_the_plate_and_the_gym_shirt() -> void:
 	_go(P.MORALES_HOUSE, &"")
 	var level: PrologueScene = await _await_scene(P.MORALES_HOUSE)
 	assert_eq((level.get_node(^"%GloriaPlate") as StoryProp).label_text, "GLORIA PIZZA PLATE")
-	assert_true("JHS 194" in (level.get_node(^"%GymShirt") as StoryProp).label_text)
+	assert_true("JHS 914" in (level.get_node(^"%GymShirt") as StoryProp).label_text)
 	assert_true("MORALES" in (level.get_node(^"%GymShirt") as StoryProp).label_text)
 	assert_true(PrologueMemory.recall(PrologueMemory.GLORIA_PLATE, false))
 	assert_eq(PrologueMemory.recall(PrologueMemory.GYM_SHIRT), "morales_kitchen")

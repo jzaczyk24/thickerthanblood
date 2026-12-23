@@ -350,7 +350,7 @@ func _grails() -> void:
 				"Bonus damage to incapacitated opponents. Against a staggered boss, spends the finisher window.", 30,
 				{"affects": "Stunned foes"})],
 			_with(grail, {"inscription": "FTW · 5/14/98", "skills": ["bah_gawd"],
-				"text": "A “souvenir” from the Elks Lodge from the night Taz declared himself FTW champion."}))
+				"text": "A “souvenir” from the Stag Lodge from the night Tank Malone declared himself Fold the World champion."}))
 
 
 # ---- personal ultimate weapons ----------------------------------------------

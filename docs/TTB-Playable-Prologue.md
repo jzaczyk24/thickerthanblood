@@ -39,7 +39,7 @@ Playable script and Claude handoff  •  Draft for James Zaczyk
 
 **Mom**   Try the bakery. And call when you get to Alex’s.
 
-*On the counter, a grease-stained Gloria Pizza plate. A JHS 194 gym shirt hangs over the back of a chair, MORALES in marker on the tag.*
+*On the counter, a grease-stained Gloria Pizza plate. A JHS 914 gym shirt hangs over the back of a chair, MORALES in marker on the tag.*
 
 *Optional. Look at the shoes.*
 

@@ -13,7 +13,7 @@ extends CombatKit
 
 ## Moves that count as unarmed attacks: basic attacks and these tags.
 const UNARMED_TAGS: Array[StringName] = [&"strike", &"kick"]
-## Kinds of action that count as "normal" for the Lucky MetroCard.
+## Kinds of action that count as "normal" for the Lucky Subway Token.
 const NORMAL_KINDS: Array[int] = [BattleAction.Kind.ATTACK, BattleAction.Kind.SPECIAL,
 		BattleAction.Kind.GUARD, BattleAction.Kind.ITEM]
 
@@ -339,7 +339,7 @@ func _strip_refund(action: BattleAction) -> void:
 		action.notes.append("%s: %s SP +%d." % [owner.passive(&"sp_on_strip").display_name, owner.get_display_name(), sp])
 
 
-## Lucky MetroCard: a chance of a bonus action after a normal action. A
+## Lucky Subway Token: a chance of a bonus action after a normal action. A
 ## bonus action can't grant another.
 func _maybe_bonus(action: BattleAction) -> void:
 	var chance: int = amount(&"bonus_action")

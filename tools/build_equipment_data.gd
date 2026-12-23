@@ -93,8 +93,8 @@ func _accessories() -> void:
 	_piece(d, "ems_trauma_shears", "EMS Trauma Shears", K.ACCESSORY, PLACEHOLDER, 2500, {}, {"passives": [
 		_passive(&"item_heal", "Trauma Shears", "Healing items used by the wearer restore 50% more HP.", 50,
 				{"affects": "Healing items the wearer uses"})]})
-	_piece(d, "lucky_metrocard", "Lucky MetroCard", K.ACCESSORY, PLACEHOLDER, 150, {}, {"passives": [
-		_passive(&"bonus_action", "Lucky MetroCard",
+	_piece(d, "lucky_metrocard", "Lucky Subway Token", K.ACCESSORY, PLACEHOLDER, 150, {}, {"passives": [
+		_passive(&"bonus_action", "Lucky Subway Token",
 				"10% chance of a bonus action after a normal action. Cannot chain.", 10,
 				{"affects": "Attack, skills, Guard, items"})]})
 	_piece(d, "diamond_studs", "Diamond Studs", K.ACCESSORY, PLACEHOLDER, 90000, {}, {"passives": [
@@ -160,10 +160,10 @@ func _heirlooms() -> void:
 ## "Neighborhood gear" and "Around Queens".
 func _neighborhood() -> void:
 	var d: String = "neighborhood/"
-	_piece(d, "jhs_194_gym_shirt", "JHS 194 Gym Shirt", K.TOP,
+	_piece(d, "jhs_194_gym_shirt", "JHS 914 Gym Shirt", K.TOP,
 			"The lettering is peeling. Your last name is still on the tag in permanent marker.", 1500,
 			{"defense": 5, "speed": 5}, {"passives": [
-		_passive(&"immune", "JHS 194 Gym Shirt", "Resistance to intimidation.", 0, {"tags": [&"intimidation"]})]})
+		_passive(&"immune", "JHS 914 Gym Shirt", "Resistance to intimidation.", 0, {"tags": [&"intimidation"]})]})
 	# The hall closet (QUEENS_DEEP_CUTS.md, Whitestone): prevents Bleeding at a
 	# severe speed cost. The -12 SPD is a first playtest value.
 	_piece(d, "plastic_couch_cover", "Plastic Couch Cover", K.TOP, PLACEHOLDER, 800,
@@ -202,9 +202,9 @@ func _neighborhood() -> void:
 		_passive(&"heat_on_crit", "Jamaica Avenue Exclusive",
 				"Darius earns one additional Heat on a critical, capped at five.", 1,
 				{"benefits": [&"darius"], "affects": "Heat"})]}))
-	_piece(d, "local_79_work_boots", "Local 79 Work Boots", K.FOOTWEAR, PLACEHOLDER, 11000, {"defense": 2},
+	_piece(d, "local_79_work_boots", "Local 912 Work Boots", K.FOOTWEAR, PLACEHOLDER, 11000, {"defense": 2},
 			_with(grail, {"passives": [
-		_passive(&"steady_footing", "Local 79", "Resist all knockback, stagger and turn delay.", 1,
+		_passive(&"steady_footing", "Local 912", "Resist all knockback, stagger and turn delay.", 1,
 				{"affects": "Stagger, delays"})]}))
 
 

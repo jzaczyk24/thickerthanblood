@@ -41,7 +41,9 @@ errors in a scratch copy, so those scenes were left as they are).
   item menu in 2002): Resume, Return to title, Quit, each leaving step confirmed. No prologue saving.
 - Title track trim raised from -7 to -3 dB.
 - Board chairs enlarged from 42x68 to 54x88, board rests on the seats.
-- Replacement names for real brands and people: proposed in the project thread, awaiting picks.
+- Names applied after a web search (not a legal clearance): Sealed Comet 128, Lucky Subway Token,
+  Local 912, JHS 914, Stag Lodge, Tank Malone, "Fold the World champion". Item ids are unchanged, so
+  saves still load. Local 912 is also a Teamsters local in California.
 
 After these: 927 of 928 tests passed; the one failure (Start closing a map page also paused) was
 fixed and its file and `test_pause_menu` re-run, 6 of 6 passed.
@@ -73,7 +75,7 @@ fixed and its file and `test_pause_menu` re-run, 6 of 6 passed.
 ### Outstanding, needs James
 | P | Item |
 |---|---|
-| P2 | Real names in player-facing content: "Dreamcast", "Sony" (valuables); "Taz", "FTW", "Elks Lodge" (Fold the World); MetroCard, Knicks, Local 79, JHS 194 (equipment) |
+| P2 | Still real: "According to Sony" (MiniDisc) and the Knicks Championship Ring. The suggested replacements failed the name check; new ones await James |
 | P2 | Visible PLACEHOLDER lines and PLACEHOLDER greetings in shops, side stories and Gantry. Yours to write |
 | P3 | Only Volkov has its own battle cue; track 09 is never heard |
 

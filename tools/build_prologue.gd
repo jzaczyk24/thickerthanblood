@@ -93,7 +93,7 @@ func _morales_house() -> bool:
 	# Labelled stand-ins until there's art (docs/PROLOGUE.md, missing art).
 	_prop("Coffee", Rect2(512, 132, 18, 12), CLEAR, "COFFEE", false)
 	_prop("GloriaPlate", Rect2(408, 140, 20, 5), CLEAR, "GLORIA PIZZA PLATE", false)
-	_prop("GymShirt", Rect2(554, 186, 22, 18), CLEAR, "JHS 194 GYM SHIRT (MORALES)", false)
+	_prop("GymShirt", Rect2(554, 186, 22, 18), CLEAR, "JHS 914 GYM SHIRT (MORALES)", false)
 	_npc("Dad", Vector2(89, 240), "dad", Direction8.EAST)
 	# Low enough that she never covers Dad, who waits above and left of her.
 	_npc("Mom", Vector2(446, 330), "mom", Direction8.EAST)

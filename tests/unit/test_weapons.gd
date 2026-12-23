@@ -119,7 +119,7 @@ func test_authored_descriptions_are_verbatim() -> void:
 		"the_heavyweight": "A demolition hammer from a building that no longer exists.",
 		"sunday_best": "An imported Italian straight razor with a mother-of-pearl handle. The barber who owned it shaved three generations of the same families.",
 		"the_sunday_gravy": "A cast-iron skillet. Older than everyone in your party. Better maintained, too.",
-		"fold_the_world": "A “souvenir” from the Elks Lodge from the night Taz declared himself FTW champion.",
+		"fold_the_world": "A “souvenir” from the Stag Lodge from the night Tank Malone declared himself Fold the World champion.",
 		"his_fathers_hands": "He taught you more than you realized.",
 		"the_walking_stick": "Black walnut. A brass ferrule. Somebody’s put a rubber tip on it so it won’t mark up the good floors.",
 		"paid_in_full": "Gray work gloves. Black rubber palms. A strip of masking tape across each wrist says DARIUS in somebody else’s handwriting.",

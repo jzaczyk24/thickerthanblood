@@ -12,7 +12,7 @@ extends PrologueScene
 ## taps with the left, one with the right. The first time he moves the last
 ## target and Sergio sails past; Mom needs the silverware drawer; the next
 ## try lands, he grins, the coffee's ready. Optional, wordless. On the
-## counter, a Gloria Pizza plate; a JHS 194 gym shirt over a chair.
+## counter, a Gloria Pizza plate; a JHS 914 gym shirt over a chair.
 
 ## Where Dad waits for the coffee, and where Sergio squares up to him.
 const COFFEE_SPOT: Vector2 = Vector2(432, 262)

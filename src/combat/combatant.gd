@@ -181,7 +181,7 @@ func is_unarmed() -> bool:
 	return is_equipment_disabled() or state.is_unarmed()
 
 
-## Shrugs off stagger and turn delay (Local 79 Work Boots).
+## Shrugs off stagger and turn delay (Local 912 Work Boots).
 func resists_displacement() -> bool:
 	return passive(&"steady_footing") != null
 
