@@ -1,7 +1,7 @@
 # Thicker Than Blood
 ## In-game score
 
-Six neighborhoods, regular battles, boss battles, the Gantry Plaza negotiation, and the opening of the final battle use audio-first recordings. The matching Logic sessions and MIDI files are archived arrangements. Re-exporting them would replace the approved performances. Use the OGG files for playback and `cues.json` for current timing.
+Six neighborhoods, regular battles, boss battles, the Gantry Plaza negotiation, and all three movements of the final battle use audio-first recordings. The matching Logic sessions and MIDI files are archived arrangements. Re-exporting them would replace the approved performances. Use the OGG files for playback and `cues.json` for current timing.
 
 | Cue | Scene | Recording | BPM | Bars |
 |---|---|---|---:|---:|
@@ -15,8 +15,10 @@ Six neighborhoods, regular battles, boss battles, the Gantry Plaza negotiation, 
 | 09 | Boss battle | You Got a Problem? | 174 | 48 |
 | 10 | Gantry Plaza | Across the River | 78 | 20 |
 | 11 | Final battle I | Just Business | 86 | 16 |
+| 12 | Final battle II | Collateral Damage | 172 | 32 |
+| 13 | Final battle III | His Father’s Son | 86 | 32 |
 
-The ten recordings are level-matched to about -16.8 LUFS. The first nine loop from sample zero. Just Business plays once and leads directly into Collateral Damage at double tempo. Eminent Domain V3 keeps the machinery for four bars before the orchestral entrance.
+The twelve recordings are level-matched to about -16.8 LUFS. Just Business plays once and leads directly into Collateral Damage at double tempo. His Father’s Son plays once in 3/4. The other ten recordings loop from sample zero. Eminent Domain V3 keeps the machinery for four bars before the orchestral entrance.
 
 ## Logic Pro sessions
 
@@ -62,7 +64,7 @@ The cue sheet uses paths relative to this folder. Set beats per bar from beats_p
 
 ## Finale
 
-The listening album retains the second arrangement of cues 11 and 13. The main sequence keeps the original recording of 12. For this listening cut, 11 and 13 each play once. Cue 11 builds into 12, which can loop. Cue 13 switches to 3/4 and resolves. For variable battle length, arrange separate holds before the last four bars of 11 and before bar 25 of 13. Those holds are not implemented here.
+The listening album retains the second arrangement of cues 11 and 13. The listening album also keeps the original recording of 12. For this listening cut, 11 and 13 each play once. Cue 11 builds into 12, which can loop. Cue 13 switches to 3/4 and resolves. For variable battle length, arrange separate holds before the last four bars of 11 and before bar 25 of 13. Those holds are not implemented here.
 
 ## Instrument credits
 
