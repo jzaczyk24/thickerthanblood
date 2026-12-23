@@ -1,5 +1,7 @@
 # Thicker Than Blood
 
+> Shared, provider-independent instructions live in `AGENTS.md`. This file adds Claude Code-specific wiring and remains the entry point Claude loads automatically.
+
 Single-player 16-bit-style crime JRPG, Queens NY 2002. Godot 4.8 stable, typed GDScript
 (an untyped declaration is an error), GL Compatibility renderer, 640x360 native.
 

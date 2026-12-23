@@ -6,34 +6,20 @@ the ADRs and the milestone docs, not here.
 
 _Last updated: 2026-12-23._
 
-## Production toolchain sprint (2026-12-23)
-
-Entry point `docs/production/README.md`; `tools/ttb.sh check` before committing. Merge #63
-first, the others are stacked on it.
-
-| PR | What |
-|---|---|
-| #63 | Entry point, OBS, Logic, contributor docs (ADR 0033) |
-| #61 | Aseprite pipeline and Sergio walk proposal (ADR 0034). Waiting on James: the walk (`docs/images/sergio_walk_comparison.gif`); diagonals need a second painted stride |
-| #60 | QGIS reference: `source/geo/`, `tools/data/geo/` (ADR 0035). Streets are Census 2002, land use is today's parcels |
-| #62 | LDtk evaluation (ADR 0036, proposed). No playable map moved; the map screen's ground is now drawn from the LDtk layout (James). Recommends hybrid for new neighborhoods. Waiting on James |
-
 ## Active work
 
-| PR | What | State |
-|---|---|---|
-| #50 | Combat on an ATB clock (Wait/Active) | Open. **Do not merge until James has played it.** |
-| #51 | Multi-agent engineering integration (Antigravity, Claude, ChatGPT) | Open |
-| #57 | World's Borough: exploration framework, world checker (ADR 0031), graybox shells of the six other areas (ADR 0032, map button on the title screen, debug builds) | Open. **Do not merge until James approves.** |
-| #58 | Fit & Finish: polish and QA pass, pause menu; register and asset list in `docs/polish/FIT_AND_FINISH.md`; stacked on #57 | Open. **Do not merge until James approves.** |
-
-Recently merged: #56 (with #49 save/load, #52 Pinche Gato, #54 playtest 01; Whitestone
-playtests 02 to 04), #55 (macOS release script), #53, #45 to #48.
+No open feature PRs. On James's "merge all unmerged" (2026-12-23), main took #50 (ATB
+combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, ADR 0031,
+0032), #58 (Fit & Finish), and the production toolchain #63, #60, #61, #62 (ADR 0033 to
+0036; entry point `docs/production/README.md`, run `tools/ttb.sh check` before committing).
 
 ## Waiting on James
 
 - World's Borough: James approved the boundaries (docs/STORY_BIBLE.md, "Established map") 2026-12-23; grayboxes built. Next: James walks them and says which area to build first. Also answered that day: arrive at the corner of 150th and 12th Rd; "Enter" door prompts stay.
-- Play the ATB build (#50).
+- Play ATB combat (now on main): Wait and Active, mode/speed have no options screen yet; open
+  design list in #50 (Darius damage share, win rates against target, which moves charge).
+- Sergio walk proposal (#61): merged as source only, the game still uses the current walk.
+- LDtk (ADR 0036, proposed): hybrid for new neighborhoods.
 - Whitestone: flagged narration in `pinche_gato_pippo.txt`; art in `docs/ART_REQUEST.md` and
   `docs/MISSING_ASSETS.md`; sidestory scripts; bus route numbers.
 - Substory #01 naming: the script says "12th Avenue" (built as 12th Road), "Jimmy's Pizza" and
@@ -66,6 +52,10 @@ playtests 02 to 04), #55 (macOS release script), #53, #45 to #48.
   13 pause menu, 18 quests, 22 desktop export, 23 slice polish. Some table statuses there
   still say "in review" for work that has since merged.
 - Milestone 0.2 combat foundation steps 1-7 are done (`docs/MILESTONE_0_2.md`).
+- Combat is ATB (ADR 0037): tests and sims run Wait mode with instant decisions
+  (`Battle.realtime` off); a charged move lands later, so a test that needs its result must
+  step the fight (see `_landed` in `tests/unit/test_kits.gd`).
+- World's Borough: James walks the grayboxes and says which area to build first.
 
 ## Known gotchas
 
@@ -77,3 +67,5 @@ playtests 02 to 04), #55 (macOS release script), #53, #45 to #48.
 - `test_encounter`'s loss test can flake when a long simulation runs at the same time.
 - A local `origin/main` can be stale: `git fetch origin main` before branching.
 - CI (`.github/workflows/tests.yml`): draft PRs get the script check only; ready PRs run the full suite. The test runner exits 0 when a test file fails to load, so CI also greps the log.
+- The full suite takes over 15 minutes serially; `tools/run_tests_parallel.sh` is faster.
+- `tools/validate_world.gd` checks every neighborhood's exits, spawns and reachability.
