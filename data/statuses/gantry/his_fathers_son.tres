@@ -6,10 +6,11 @@
 script = ExtResource("1_8qg2l")
 id = &"his_fathers_son"
 display_name = "His Father's Son"
-description = "His shoulders settle. His hands lower. Immune to fear and intimidation, more accurate, takes less when he steps in, and SP back for a committed style change once a turn."
+description = "His shoulders settle. His hands lower. Immune to fear and intimidation, more accurate, takes less when he steps in, and SP back for a committed style change once a turn. His turns come back sooner."
 harmful = false
 duration = 1
 accuracy_points = 15
 tags = Array[StringName]([&"composure"])
 immune_tags = Array[StringName]([&"fear", &"intimidation"])
 permanent = true
+recovery_percent = -15

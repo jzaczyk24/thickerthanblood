@@ -176,8 +176,9 @@ func test_bonds_change_the_party_never_volkov() -> void:
 func test_main_story_party_with_ordinary_gear_wins() -> void:
 	# A party that answers what Volkov shows (the coordinated policy) wins
 	# with ordinary gear. Seeds picked from a run; the rates live in
-	# docs/GANTRY_BALANCE.md, not here.
-	for seed: int in [1002, 1003, 1004]:
+	# docs/GANTRY_BALANCE.md, not here. Re-picked for the ATB clock (ADR 0037):
+	# coordinated play won 15 of seeds 1000-1015.
+	for seed: int in [1002, 1004, 1005]:
 		var fight: Battle = _play_as(&"main_story", seed, "coordinated")
 		assert_eq(fight.outcome, Battle.Outcome.VICTORY, "seed %d" % seed)
 		assert_eq(_kit(fight).phase, 2, "won in III")
@@ -240,7 +241,8 @@ func test_golden_gloves_clear_and_give_one_defense_bypass() -> void:
 
 
 func test_watch_on_either_brother_still_wins() -> void:
-	var fight: Battle = _play_as(&"main_story_watch", 1000, "coordinated")
+	# Seed re-picked for the ATB clock (ADR 0037): 14 of 1000-1015 win.
+	var fight: Battle = _play_as(&"main_story_watch", 1002, "coordinated")
 	assert_eq(fight.outcome, Battle.Outcome.VICTORY)
 	assert_true(fight.get_watch_wearer() != null, "someone wears Ettore's Watch")
 
@@ -450,7 +452,10 @@ func test_follow_through_only_on_debuffed_targets_and_cap_clears_bonus() -> void
 	var seen: Dictionary = {"bonus_on_clean": false}
 	fight.action_resolved.connect(func(a: BattleAction) -> void:
 		if a.actor == _boss(fight) and a.ability != null and a.ability.id == &"volkov_follow_through":
-			if a.target != null and not a.target.statuses.any(func(e: StatusEffect) -> bool: return e.data.harmful) \
+			# A knockout clears statuses, so only a target still standing shows
+			# whether it was debuffed.
+			if a.target != null and not a.target.is_out() \
+					and not a.target.statuses.any(func(e: StatusEffect) -> bool: return e.data.harmful) \
 					and _boss(fight).next_is_bonus:
 				seen["bonus_on_clean"] = true)
 	while not fight.is_over() and _kit(fight).phase == 1 and fight.turn_count < 300:

@@ -53,6 +53,10 @@ extends BossKitData
 @export var anticipation_work: float = 15.0
 ## III: an announced blow nobody answered earns him a bonus action.
 @export var press_unanswered: bool = true
+## III, ATB (ADR 0037): work he spends recovering after a heavy blow, gauge
+## empty and open to punishment. He is losing control; Movement I and II
+## recover cleanly.
+@export var iii_recovery_work: float = 25.0
 @export_group("Moves")
 ## Every move by id (ability ids from data/abilities/volkov/).
 @export var moves: Dictionary[StringName, AbilityData] = {}

@@ -11,3 +11,4 @@ description = "Remove one ordinary foe."
 tags = Array[StringName]([&"call"])
 power_percent = 250
 remove_foe = true
+charge_work = 25

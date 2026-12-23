@@ -93,10 +93,10 @@ func test_win_round_trip_keeps_position_flags_and_items() -> void:
 	assert_true(combat != null, "fight started")
 	combat.turn_delay = 0.0
 	combat.battle.enemies[0].state.take_damage(combat.battle.enemies[0].state.health - 1)
-	assert_true(await _poll(func() -> bool: return combat.mode == CombatScene.Mode.COMMAND), "player's turn")
+	assert_true(await _poll(func() -> bool: combat.fast_forward(); return combat.mode == CombatScene.Mode.COMMAND), "player's turn")
 	var money: int = GameState.money
 	combat.choose(0)
-	assert_true(await _poll(func() -> bool: return combat.mode == CombatScene.Mode.ENDED), "won")
+	assert_true(await _poll(func() -> bool: combat.fast_forward(); return combat.mode == CombatScene.Mode.ENDED), "won")
 	combat.confirm()
 	level = await _await_scene(STREET) as Level
 	assert_eq(level.player.global_position, started_at, "back where the fight started")
@@ -120,7 +120,7 @@ func test_loss_shows_game_over_then_title() -> void:
 	assert_eq(combat.battle.party.size(), 2, "Sergio and Alex")
 	var fighting: Array[CombatScene.Mode] = [CombatScene.Mode.COMMAND, CombatScene.Mode.ENDED]
 	for turn: int in 40:
-		assert_true(await _poll(func() -> bool: return fighting.has(combat.mode)), "someone's turn")
+		assert_true(await _poll(func() -> bool: combat.fast_forward(); return fighting.has(combat.mode)), "someone's turn")
 		if combat.mode == CombatScene.Mode.ENDED:
 			break
 		combat.choose(2)

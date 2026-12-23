@@ -13,3 +13,4 @@ target = 6
 weight = 2
 power_percent = 0
 revive_percent = 50
+charge_work = 20

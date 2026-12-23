@@ -1,0 +1,347 @@
+GANTRY PLAZA SIMULATION  [atb]  500 paired seeds (20000..20499)  2026-12-21T04:26:23
+Policies read only what the player sees. Main-story policies: main_story preset; optimized: all_bonds.
+
+== basic (main_story)
+  victory 22.8%  (95% CI 19.3-26.7)  114 of 500
+  not won: defeat in III 376, defeat in II 10
+  actor turns, wins:        p10 131 / p25 144 / median 156 / p75 168 / p90 180 (n 114)
+  movement I   cleared:    p10 64 / p25 76 / median 85 / p75 96 / p90 103 (n 500)
+  movement II  cleared:    p10 28 / p25 31 / median 38 / p75 45 / p90 54 (n 490)
+  movement III cleared:    p10 28 / p25 30 / median 33 / p75 36 / p90 41 (n 114)
+  knockouts per fight:      0: 2%, 1: 11%, 2: 4%, 3: 4%, 4: 40%, 5: 18%, 6: 21%   (6 = 6+)
+  revives per fight:        0: 55%, 1: 21%, 2: 17%, 3: 7%
+  knockouts by member:      darius 679, tina 473, player 460, alex 451
+  SP spent per fight:       tina 24
+  party turns short of SP for their cheapest skill: 0.0%
+  clock time, wins (units):  p10 146 / p25 158 / median 171 / p75 185 / p90 197 (n 114)  mean 171.6
+  clock time, wins (real s at speed 3, clock only, excludes presentation pauses): median 59  mean 59
+  clock time movement I  :   p10 73 / p25 86 / median 99 / p75 108 / p90 118 (n 500)  mean 98.4  (real s median 34)
+  clock time movement II :   p10 25 / p25 29 / median 35 / p75 44 / p90 53 (n 490)  mean 37.6  (real s median 12)
+  clock time movement III:   p10 32 / p25 35 / median 38 / p75 41 / p90 51 (n 114)  mean 39.1  (real s median 13)
+  per member per fight (actions, damage to Volkov, healing, revives, charges started; share of totals):
+    player   actions  23.9 (19.5%)  damage   126.0 (16.2%)  healing    5.8 (10.7%)  revives  0.00  charges  0.00
+    alex     actions  21.1 (17.2%)  damage    48.2 ( 6.2%)  healing    5.8 (10.7%)  revives  0.00  charges  0.00
+    darius   actions  53.3 (43.5%)  damage   574.9 (74.1%)  healing    0.2 ( 0.3%)  revives  0.00  charges  0.00
+    tina     actions  24.2 (19.8%)  damage    27.1 ( 3.5%)  healing   42.3 (78.3%)  revives  0.74  charges  0.75
+  interruptions by party hits per fight: p10 0 / p25 0 / median 0 / p75 0 / p90 0 (n 500)  mean 0.00; work shift caused per interruption 0.0
+  counters per fight (deliberate / incidental):
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|unanswered             n   266  damage  149.1  KO 0.76
+    last_resort|unanswered           n   174  damage  162.8  KO 2.13
+    neutralize|unanswered            n  1264  damage   47.0  KO 0.49
+  Volkov I   (5647 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): contingency_plan 30%, defensive_posture 29%, suppression 27%, second_opinion 13%, divide_and_conquer 2%
+  Volkov II  (7179 moves, longest streak p10 2 / p25 2 / median 2 / p75 3 / p90 4): disorientation 31%, interruption 23%, initiative (announce) 18%, initiative 16%, field_dressing 7%, follow_through 6%, exploit 0%
+  Volkov III (4130 moves, longest streak p10 2 / p25 2 / median 2 / p75 2 / p90 2): neutralize (announce) 31%, neutralize 31%, breakthrough 14%, kill_zone (announce) 6%, kill_zone 6%, last_resort (announce) 5%, last_resort 4%, follow_up 1%, disorientation 0%, interruption 0%
+  party commands (top 14, command|reason): attack|basic 59940, first_aid|heal 725, revive|revive 375, item|heal 195
+
+== aggressive (main_story)
+  victory 25.4%  (95% CI 21.8-29.4)  127 of 500
+  not won: defeat in III 369, defeat in II 4
+  actor turns, wins:        p10 112 / p25 126 / median 136 / p75 149 / p90 166 (n 127)
+  movement I   cleared:    p10 47 / p25 54 / median 63 / p75 76 / p90 85 (n 500)
+  movement II  cleared:    p10 27 / p25 31 / median 37 / p75 43 / p90 51 (n 496)
+  movement III cleared:    p10 30 / p25 32 / median 34 / p75 39 / p90 43 (n 127)
+  knockouts per fight:      0: 4%, 1: 7%, 2: 6%, 3: 5%, 4: 24%, 5: 26%, 6: 27%   (6 = 6+)
+  revives per fight:        0: 35%, 1: 35%, 2: 21%, 3: 9%, 4: 0%
+  knockouts by member:      darius 805, player 468, tina 448, alex 448
+  SP spent per fight:       darius 202, player 72, alex 83, tina 27
+  party turns short of SP for their cheapest skill: 33.5%
+  clock time, wins (units):  p10 134 / p25 149 / median 161 / p75 175 / p90 193 (n 127)  mean 162.4
+  clock time, wins (real s at speed 3, clock only, excludes presentation pauses): median 56  mean 56
+  clock time movement I  :   p10 60 / p25 70 / median 80 / p75 96 / p90 105 (n 500)  mean 82.6  (real s median 28)
+  clock time movement II :   p10 28 / p25 31 / median 36 / p75 43 / p90 52 (n 496)  mean 38.0  (real s median 12)
+  clock time movement III:   p10 36 / p25 39 / median 42 / p75 48 / p90 55 (n 127)  mean 44.2  (real s median 14)
+  per member per fight (actions, damage to Volkov, healing, revives, charges started; share of totals):
+    player   actions  20.0 (19.2%)  damage   196.6 (26.5%)  healing    2.3 (16.8%)  revives  0.00  charges  0.00
+    alex     actions  17.7 (17.0%)  damage    69.0 ( 9.3%)  healing    1.8 (12.9%)  revives  0.00  charges  0.00
+    darius   actions  44.1 (42.4%)  damage   449.1 (60.5%)  healing    0.1 ( 0.9%)  revives  0.00  charges  0.00
+    tina     actions  22.3 (21.4%)  damage    27.9 ( 3.8%)  healing    9.7 (69.4%)  revives  1.04  charges  1.08
+  interruptions by party hits per fight: p10 0 / p25 0 / median 0 / p75 0 / p90 1 (n 500)  mean 0.19; work shift caused per interruption 15.9
+  counters per fight (deliberate / incidental):
+    slow                        0.00 /  1.65
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|unanswered             n   200  damage  157.4  KO 0.71
+    last_resort|unanswered           n   211  damage  156.6  KO 1.97
+    neutralize|unanswered            n  1331  damage   40.5  KO 0.52
+  Volkov I   (4225 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): defensive_posture 32%, contingency_plan 29%, suppression 15%, second_opinion 14%, professional_courtesy 7%, divide_and_conquer 3%
+  Volkov II  (6711 moves, longest streak p10 2 / p25 2 / median 2 / p75 3 / p90 4): disorientation 32%, interruption 21%, initiative (announce) 18%, initiative 16%, field_dressing 7%, follow_through 6%, exploit 0%
+  Volkov III (4297 moves, longest streak p10 1 / p25 2 / median 2 / p75 2 / p90 2): neutralize (announce) 32%, neutralize 31%, breakthrough 15%, last_resort (announce) 6%, last_resort 5%, kill_zone (announce) 5%, kill_zone 5%, follow_up 1%, disorientation 0%, interruption 0%
+  party commands (top 14, command|reason): attack|damage 32461, darius_catch_a_brick|damage 4834, darius_check_your_pockets|damage 4807, sergio_one_two|damage 3293, alex_non_negotiable|damage 2609, sergio_bell_ringer|damage 1149, darius_ankle_breaker|damage 1093, revive|revive 538, darius_no_refunds|damage 500, sergio_say_goodnight|damage 500, first_aid|heal 163, item|heal 71
+
+== competent (main_story)
+  victory 67.0%  (95% CI 62.8-71.0)  335 of 500
+  not won: defeat in III 152, defeat in II 13
+  actor turns, wins:        p10 137 / p25 151 / median 167 / p75 182 / p90 196 (n 335)
+  movement I   cleared:    p10 57 / p25 65 / median 76 / p75 89 / p90 101 (n 500)
+  movement II  cleared:    p10 32 / p25 38 / median 43 / p75 51 / p90 60 (n 487)
+  movement III cleared:    p10 36 / p25 40 / median 45 / p75 49 / p90 54 (n 335)
+  knockouts per fight:      0: 26%, 1: 18%, 2: 12%, 3: 6%, 4: 18%, 5: 10%, 6: 8%   (6 = 6+)
+  revives per fight:        0: 59%, 1: 21%, 2: 14%, 3: 5%, 4: 1%, 5: 0%
+  knockouts by member:      darius 444, tina 274, player 247, alex 229
+  SP spent per fight:       darius 263, player 92, alex 103, tina 35
+  party turns short of SP for their cheapest skill: 29.3%
+  clock time, wins (units):  p10 171 / p25 187 / median 207 / p75 229 / p90 243 (n 335)  mean 208.3
+  clock time, wins (real s at speed 3, clock only, excludes presentation pauses): median 71  mean 72
+  clock time movement I  :   p10 75 / p25 85 / median 100 / p75 116 / p90 131 (n 500)  mean 101.9  (real s median 34)
+  clock time movement II :   p10 34 / p25 39 / median 46 / p75 53 / p90 63 (n 487)  mean 47.3  (real s median 16)
+  clock time movement III:   p10 46 / p25 51 / median 59 / p75 66 / p90 73 (n 335)  mean 59.8  (real s median 20)
+  per member per fight (actions, damage to Volkov, healing, revives, charges started; share of totals):
+    player   actions  23.2 (17.9%)  damage   222.3 (28.4%)  healing    5.6 ( 5.0%)  revives  0.00  charges  0.00
+    alex     actions  21.5 (16.6%)  damage    76.8 ( 9.8%)  healing    4.9 ( 4.4%)  revives  0.00  charges  0.00
+    darius   actions  55.6 (42.9%)  damage   453.1 (57.8%)  healing    4.1 ( 3.7%)  revives  0.00  charges  0.00
+    tina     actions  29.3 (22.6%)  damage    31.2 ( 4.0%)  healing   96.8 (86.9%)  revives  0.68  charges  0.68
+  interruptions by party hits per fight: p10 0 / p25 0 / median 1 / p75 1 / p90 2 (n 500)  mean 0.78; work shift caused per interruption 16.6
+  counters per fight (deliberate / incidental):
+    guard_vs_announced          4.18 /  1.64
+    intercept                   0.16 /  0.00
+    shield                      0.53 /  0.00
+    slow                        0.00 /  5.69
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|answered               n    91  damage  166.0  KO 0.30
+    kill_zone|incidental             n    20  damage  173.3  KO 0.30
+    kill_zone|unanswered             n    62  damage  177.4  KO 0.55
+    last_resort|answered             n   329  damage  157.8  KO 0.82
+    neutralize|answered              n   784  damage   46.0  KO 0.32
+    neutralize|incidental            n    20  damage   47.0  KO 0.20
+    neutralize|unanswered            n   178  damage   60.7  KO 0.22
+  Volkov I   (5004 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): defensive_posture 31%, contingency_plan 30%, professional_courtesy 17%, second_opinion 11%, suppression 10%, divide_and_conquer 2%
+  Volkov II  (8422 moves, longest streak p10 2 / p25 2 / median 3 / p75 3 / p90 4): disorientation 31%, interruption 20%, initiative (announce) 17%, initiative 16%, follow_through 9%, field_dressing 6%, pressure 1%, exploit 0%, no_time 0%
+  Volkov III (3507 moves, longest streak p10 1 / p25 1 / median 1 / p75 2 / p90 2): neutralize (announce) 29%, neutralize 28%, breakthrough 13%, last_resort (announce) 9%, last_resort 9%, kill_zone (announce) 5%, kill_zone 5%, follow_up 1%, disorientation 0%, interruption 0%
+  party commands (top 14, command|reason): attack|damage 29478, darius_catch_a_brick|damage 7179, guard|catch_breath 6138, darius_ankle_breaker|damage 3827, darius_check_your_pockets|damage 3570, alex_non_negotiable|damage 3233, sergio_one_two|damage 3103, sergio_bell_ringer|damage 2353, first_aid|heal 1530, guard|answer:guard_area 1193, guard|answer:guard_mark 897, darius_no_refunds|damage 765, sergio_say_goodnight|damage 500, revive|revive 342
+
+== coordinated (main_story)
+  victory 83.8%  (95% CI 80.3-86.8)  419 of 500
+  not won: defeat in III 81
+  actor turns, wins:        p10 103 / p25 112 / median 120 / p75 130 / p90 139 (n 419)
+  movement I   cleared:    p10 29 / p25 32 / median 38 / p75 44 / p90 50 (n 500)
+  movement II  cleared:    p10 29 / p25 33 / median 39 / p75 46 / p90 53 (n 500)
+  movement III cleared:    p10 35 / p25 38 / median 42 / p75 48 / p90 52 (n 419)
+  knockouts per fight:      0: 51%, 1: 20%, 2: 8%, 3: 4%, 4: 11%, 5: 4%, 6: 2%   (6 = 6+)
+  revives per fight:        0: 80%, 1: 15%, 2: 4%, 3: 1%
+  knockouts by member:      darius 201, tina 181, player 131, alex 112
+  SP spent per fight:       darius 221, player 103, tina 85, alex 96
+  party turns short of SP for their cheapest skill: 20.4%
+  clock time, wins (units):  p10 136 / p25 146 / median 157 / p75 168 / p90 181 (n 419)  mean 157.3
+  clock time, wins (real s at speed 3, clock only, excludes presentation pauses): median 54  mean 54
+  clock time movement I  :   p10 44 / p25 47 / median 56 / p75 63 / p90 73 (n 500)  mean 56.7  (real s median 19)
+  clock time movement II :   p10 34 / p25 39 / median 44 / p75 52 / p90 59 (n 500)  mean 45.5  (real s median 15)
+  clock time movement III:   p10 44 / p25 48 / median 54 / p75 63 / p90 69 (n 419)  mean 55.9  (real s median 19)
+  per member per fight (actions, damage to Volkov, healing, revives, charges started; share of totals):
+    player   actions  15.2 (15.5%)  damage   243.4 (32.7%)  healing    4.6 ( 6.0%)  revives  0.00  charges  0.00
+    alex     actions  17.1 (17.4%)  damage    65.4 ( 8.8%)  healing    2.7 ( 3.4%)  revives  0.00  charges  0.00
+    darius   actions  45.3 (46.2%)  damage   418.7 (56.3%)  healing    3.2 ( 4.2%)  revives  0.00  charges  0.00
+    tina     actions  20.5 (20.9%)  damage    16.3 ( 2.2%)  healing   66.7 (86.3%)  revives  0.26  charges  0.27
+  interruptions by party hits per fight: p10 0 / p25 1 / median 2 / p75 3 / p90 4 (n 500)  mean 1.87; work shift caused per interruption 13.7
+  counters per fight (deliberate / incidental):
+    cleanse                     0.00 /  0.00
+    guard_vs_announced          4.26 /  1.50
+    intercept                   0.25 /  0.00
+    restore_sp                  6.28 /  0.00
+    shield                      0.78 /  0.00
+    slow                        5.67 /  4.84
+    steal:initiative            0.88 /  0.00
+    steal:posture               1.19 /  0.00
+    steal:second_opinion        0.00 /  0.00
+  announced moves landing (per landing: party damage, knockouts):
+    crossfire|answered               n     2  damage   78.5  KO 0.00
+    kill_zone|answered               n    57  damage  173.3  KO 0.18
+    kill_zone|incidental             n    45  damage  191.2  KO 0.04
+    kill_zone|unanswered             n    44  damage  203.5  KO 0.18
+    last_resort|answered             n   382  damage  166.2  KO 0.61
+    neutralize|answered              n   789  damage   43.8  KO 0.16
+    neutralize|incidental            n     6  damage   46.5  KO 0.17
+    neutralize|unanswered            n    48  damage   68.4  KO 0.19
+  Volkov I   (2058 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): professional_courtesy 40%, defensive_posture 34%, contingency_plan 26%, second_opinion 0%, suppression 0%
+  Volkov II  (5249 moves, longest streak p10 1 / p25 2 / median 2 / p75 2 / p90 3): disorientation 27%, initiative (announce) 24%, initiative 20%, interruption 17%, field_dressing 9%, follow_through 2%, no_time 1%, pressure 1%, exploit 0%
+  Volkov III (3147 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 2): neutralize (announce) 28%, neutralize 27%, last_resort (announce) 12%, last_resort 12%, breakthrough 11%, kill_zone (announce) 5%, kill_zone 5%, disorientation 1%, follow_up 0%, interruption 0%, pressure 0%, crossfire (announce) 0%, crossfire 0%
+  party commands (top 14, command|reason): attack|damage 14999, sergio_bell_ringer|damage 3983, darius_ankle_breaker|answer:slow 3811, darius_catch_a_brick|damage 3559, guard|catch_breath 3372, darius_ankle_breaker|damage 3265, take_five|answer:restore_sp 3139, darius_check_your_pockets|damage 2294, alex_non_negotiable|damage 1983, guard|answer:guard_area 1463, sergio_one_two|damage 1126, hostile_takeover|answer:steal 1034, first_aid|heal 1000, darius_no_refunds|damage 892
+
+== optimized (all_bonds)
+  victory 99.4%  (95% CI 98.3-99.8)  497 of 500
+  not won: defeat in III 3
+  actor turns, wins:        p10 39 / p25 44 / median 48 / p75 54 / p90 61 (n 497)
+  movement I   cleared:    p10 10 / p25 11 / median 13 / p75 16 / p90 20 (n 500)
+  movement II  cleared:    p10 7 / p25 10 / median 13 / p75 17 / p90 19 (n 500)
+  movement III cleared:    p10 14 / p25 18 / median 22 / p75 28 / p90 32 (n 497)
+  knockouts per fight:      0: 93%, 1: 5%, 2: 1%, 3: 0%, 4: 1%   (6 = 6+)
+  revives per fight:        0: 99%, 1: 0%, 3: 0%
+  knockouts by member:      tina 32, darius 9, alex 5, player 5
+  SP spent per fight:       darius 89, player 57, tina 35, alex 41
+  party turns short of SP for their cheapest skill: 11.7%
+  clock time, wins (units):  p10 62 / p25 67 / median 73 / p75 81 / p90 90 (n 497)  mean 74.6
+  clock time, wins (real s at speed 3, clock only, excludes presentation pauses): median 25  mean 26
+  clock time movement I  :   p10 22 / p25 22 / median 23 / p75 30 / p90 35 (n 500)  mean 25.5  (real s median 8)
+  clock time movement II :   p10 11 / p25 14 / median 19 / p75 24 / p90 25 (n 500)  mean 18.9  (real s median 7)
+  clock time movement III:   p10 19 / p25 22 / median 30 / p75 38 / p90 44 (n 497)  mean 30.3  (real s median 10)
+  per member per fight (actions, damage to Volkov, healing, revives, charges started; share of totals):
+    player   actions   6.5 (15.5%)  damage   151.6 (20.4%)  healing    0.4 ( 1.9%)  revives  0.00  charges  0.00
+    alex     actions   6.5 (15.4%)  damage    50.9 ( 6.8%)  healing   10.8 (56.2%)  revives  0.00  charges  0.00
+    darius   actions  20.4 (48.3%)  damage   533.8 (71.8%)  healing    1.0 ( 5.0%)  revives  0.00  charges  0.00
+    tina     actions   8.8 (20.8%)  damage     7.6 ( 1.0%)  healing    7.1 (37.0%)  revives  0.01  charges  0.01
+  interruptions by party hits per fight: p10 0 / p25 0 / median 0 / p75 1 / p90 2 (n 500)  mean 0.64; work shift caused per interruption 17.3
+  counters per fight (deliberate / incidental):
+    guard_vs_announced          1.58 /  0.51
+    intercept                   0.12 /  0.00
+    restore_sp                  3.22 /  0.00
+    shield                      0.28 /  0.00
+    slow                        1.59 /  1.92
+    steal:initiative            0.27 /  0.00
+    steal:posture               0.13 /  0.00
+    steal:second_opinion        0.01 /  0.00
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|answered               n    16  damage  189.8  KO 0.50
+    kill_zone|incidental             n     2  damage  189.0  KO 0.50
+    kill_zone|unanswered             n    10  damage  263.2  KO 0.40
+    last_resort|answered             n   116  damage  200.6  KO 0.21
+    neutralize|answered              n   393  damage   67.9  KO 0.03
+    neutralize|unanswered            n    15  damage   80.4  KO 0.07
+  Volkov I   (420 moves, longest streak p10 0 / p25 0 / median 1 / p75 1 / p90 1): defensive_posture 56%, professional_courtesy 33%, contingency_plan 9%, second_opinion 2%, suppression 1%
+  Volkov II  (959 moves, longest streak p10 0 / p25 1 / median 1 / p75 1 / p90 2): initiative (announce) 53%, initiative 25%, field_dressing 12%, disorientation 7%, interruption 1%, isolation 1%, follow_through 1%, no_time 1%
+  Volkov III (1188 moves, longest streak p10 0 / p25 1 / median 1 / p75 1 / p90 1): neutralize (announce) 38%, neutralize 34%, last_resort (announce) 12%, last_resort 10%, kill_zone (announce) 2%, kill_zone 2%, breakthrough 1%, follow_up 0%, follow_through 0%
+  party commands (top 14, command|reason): attack|damage 3879, ultimate|team 1974, sergio_bell_ringer|damage 1646, take_five|answer:restore_sp 1608, darius_ankle_breaker|damage 1302, darius_ankle_breaker|answer:slow 1119, alex_non_negotiable|damage 1038, darius_catch_a_brick|damage 1028, darius_no_refunds|damage 713, darius_check_your_pockets|damage 654, guard|catch_breath 615, sergio_say_goodnight|damage 506, duo:alex_tina|team 500, duo:sergio_tina|team 500
+
+== busiest (main_story)
+  victory 44.2%  (95% CI 39.9-48.6)  221 of 500
+  not won: defeat in III 269, defeat in II 10
+  actor turns, wins:        p10 136 / p25 146 / median 158 / p75 173 / p90 183 (n 221)
+  movement I   cleared:    p10 64 / p25 76 / median 85 / p75 96 / p90 103 (n 500)
+  movement II  cleared:    p10 28 / p25 31 / median 38 / p75 45 / p90 54 (n 490)
+  movement III cleared:    p10 29 / p25 32 / median 34 / p75 40 / p90 43 (n 221)
+  knockouts per fight:      0: 14%, 1: 12%, 2: 8%, 3: 5%, 4: 21%, 5: 18%, 6: 21%   (6 = 6+)
+  revives per fight:        0: 43%, 1: 30%, 2: 19%, 3: 7%, 4: 1%
+  knockouts by member:      darius 645, player 391, alex 375, tina 356
+  SP spent per fight:       tina 35
+  party turns short of SP for their cheapest skill: 0.1%
+  clock time, wins (units):  p10 150 / p25 161 / median 175 / p75 191 / p90 204 (n 221)  mean 175.8
+  clock time, wins (real s at speed 3, clock only, excludes presentation pauses): median 60  mean 61
+  clock time movement I  :   p10 73 / p25 86 / median 99 / p75 108 / p90 118 (n 500)  mean 98.4  (real s median 34)
+  clock time movement II :   p10 25 / p25 29 / median 35 / p75 44 / p90 53 (n 490)  mean 37.7  (real s median 12)
+  clock time movement III:   p10 32 / p25 35 / median 40 / p75 46 / p90 56 (n 221)  mean 41.9  (real s median 14)
+  per member per fight (actions, damage to Volkov, healing, revives, charges started; share of totals):
+    player   actions  24.4 (19.4%)  damage   131.8 (16.4%)  healing    5.3 ( 7.0%)  revives  0.00  charges  0.00
+    alex     actions  21.3 (17.0%)  damage    49.5 ( 6.1%)  healing    4.9 ( 6.5%)  revives  0.00  charges  0.00
+    darius   actions  54.7 (43.4%)  damage   598.2 (74.3%)  healing    1.0 ( 1.4%)  revives  0.00  charges  0.00
+    tina     actions  25.4 (20.2%)  damage    26.0 ( 3.2%)  healing   63.9 (85.1%)  revives  0.92  charges  0.95
+  interruptions by party hits per fight: p10 0 / p25 0 / median 0 / p75 0 / p90 0 (n 500)  mean 0.00; work shift caused per interruption 0.0
+  counters per fight (deliberate / incidental):
+    guard_vs_announced          0.57 /  0.01
+    shield                      0.35 /  0.00
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|answered               n    15  damage  174.9  KO 0.33
+    kill_zone|incidental             n    11  damage  167.3  KO 0.36
+    kill_zone|unanswered             n   210  damage  187.2  KO 0.82
+    last_resort|answered             n   115  damage  225.5  KO 1.42
+    last_resort|incidental           n     2  damage  210.5  KO 2.50
+    last_resort|unanswered           n   110  damage  138.0  KO 2.26
+    neutralize|answered              n   375  damage   51.5  KO 0.12
+    neutralize|incidental            n    26  damage   62.2  KO 0.00
+    neutralize|unanswered            n   710  damage   42.3  KO 0.59
+  Volkov I   (5647 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): contingency_plan 30%, defensive_posture 29%, suppression 27%, second_opinion 13%, divide_and_conquer 2%
+  Volkov II  (7204 moves, longest streak p10 2 / p25 2 / median 2 / p75 3 / p90 4): disorientation 31%, interruption 23%, initiative (announce) 18%, initiative 16%, field_dressing 7%, follow_through 6%, exploit 0%
+  Volkov III (3743 moves, longest streak p10 1 / p25 1 / median 2 / p75 2 / p90 2): neutralize (announce) 31%, neutralize 30%, breakthrough 11%, last_resort (announce) 8%, kill_zone (announce) 6%, kill_zone 6%, last_resort 6%, follow_up 2%, disorientation 0%, interruption 0%
+  party commands (top 14, command|reason): attack|basic 50051, attack|damage 10728, first_aid|heal 977, revive|revive 476, guard|answer:guard_mark 268, item|heal 187, scene_safe|answer:shield 174, first_aid|answer:shield 76, guard|answer:guard_area 16, guard|catch_breath 14
+
+== bot_on (main_story)
+  victory 41.2%  (95% CI 37.0-45.6)  206 of 500
+  not won: defeat in III 291, defeat in II 3
+  actor turns, wins:        p10 131 / p25 139 / median 151 / p75 162 / p90 171 (n 206)
+  movement I   cleared:    p10 46 / p25 53 / median 61 / p75 70 / p90 82 (n 500)
+  movement II  cleared:    p10 36 / p25 41 / median 48 / p75 55 / p90 63 (n 497)
+  movement III cleared:    p10 36 / p25 39 / median 44 / p75 50 / p90 56 (n 206)
+  knockouts per fight:      0: 10%, 1: 11%, 2: 8%, 3: 9%, 4: 44%, 5: 9%, 6: 10%   (6 = 6+)
+  revives per fight:        0: 68%, 1: 16%, 2: 11%, 3: 5%, 4: 0%
+  knockouts by member:      darius 543, tina 406, player 371, alex 368
+  SP spent per fight:       darius 234, player 86, alex 99, tina 24
+  party turns short of SP for their cheapest skill: 27.6%
+  clock time, wins (units):  p10 159 / p25 174 / median 187 / p75 201 / p90 215 (n 206)  mean 188.4
+  clock time, wins (real s at speed 3, clock only, excludes presentation pauses): median 64  mean 65
+  clock time movement I  :   p10 62 / p25 70 / median 81 / p75 93 / p90 106 (n 500)  mean 83.0  (real s median 28)
+  clock time movement II :   p10 38 / p25 44 / median 50 / p75 58 / p90 65 (n 497)  mean 51.2  (real s median 17)
+  clock time movement III:   p10 44 / p25 49 / median 57 / p75 67 / p90 79 (n 206)  mean 59.5  (real s median 20)
+  per member per fight (actions, damage to Volkov, healing, revives, charges started; share of totals):
+    player   actions  21.1 (17.8%)  damage   216.6 (29.5%)  healing    7.3 (10.1%)  revives  0.00  charges  0.00
+    alex     actions  20.5 (17.2%)  damage    60.1 ( 8.2%)  healing    6.9 ( 9.6%)  revives  0.00  charges  0.00
+    darius   actions  51.4 (43.2%)  damage   424.7 (57.9%)  healing    3.1 ( 4.2%)  revives  0.00  charges  0.00
+    tina     actions  25.9 (21.8%)  damage    32.7 ( 4.5%)  healing   54.9 (76.1%)  revives  0.53  charges  0.54
+  interruptions by party hits per fight: p10 0 / p25 1 / median 2 / p75 3 / p90 4 (n 500)  mean 2.31; work shift caused per interruption 12.5
+  counters per fight (deliberate / incidental):
+    guard_vs_announced          0.00 /  3.94
+    intercept                   0.00 /  0.24
+    shield                      0.00 /  0.25
+    slow                        0.00 /  8.87
+    steal:initiative            0.00 /  0.94
+    steal:posture               0.00 /  3.21
+    steal:second_opinion        0.00 /  0.02
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|incidental             n   113  damage  140.1  KO 0.51
+    kill_zone|unanswered             n    74  damage  138.6  KO 0.51
+    last_resort|incidental           n   243  damage  157.3  KO 1.40
+    last_resort|unanswered           n    60  damage  141.9  KO 1.62
+    neutralize|incidental            n   215  damage   62.7  KO 0.40
+    neutralize|unanswered            n  1013  damage   52.2  KO 0.41
+  Volkov I   (4129 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): defensive_posture 45%, contingency_plan 29%, professional_courtesy 17%, suppression 5%, second_opinion 4%, divide_and_conquer 1%
+  Volkov II  (7104 moves, longest streak p10 1 / p25 2 / median 2 / p75 3 / p90 3): disorientation 29%, initiative (announce) 21%, initiative 18%, interruption 18%, field_dressing 7%, follow_through 4%, pressure 1%, no_time 1%
+  Volkov III (4226 moves, longest streak p10 1 / p25 2 / median 2 / p75 2 / p90 2): neutralize (announce) 30%, neutralize 29%, breakthrough 16%, last_resort (announce) 8%, last_resort 7%, kill_zone (announce) 4%, kill_zone 4%, follow_up 1%, disorientation 0%, interruption 0%
+  party commands (top 14, command|reason): attack 27111, guard 6402, darius_catch_a_brick 5737, darius_ankle_breaker 3560, darius_check_your_pockets 3020, sergio_one_two 2929, slow 2476, steal 2084, sergio_bell_ringer 2037, alex_non_negotiable 1298, first_aid 897, darius_no_refunds 566, sergio_say_goodnight 500, item 287
+
+== bot_off (main_story)
+  victory 13.4%  (95% CI 10.7-16.7)  67 of 500
+  not won: defeat in III 415, defeat in II 18
+  actor turns, wins:        p10 143 / p25 151 / median 168 / p75 182 / p90 199 (n 67)
+  movement I   cleared:    p10 61 / p25 73 / median 85 / p75 101 / p90 118 (n 500)
+  movement II  cleared:    p10 34 / p25 39 / median 45 / p75 54 / p90 62 (n 482)
+  movement III cleared:    p10 34 / p25 36 / median 39 / p75 43 / p90 47 (n 67)
+  knockouts per fight:      0: 1%, 1: 3%, 2: 3%, 3: 6%, 4: 54%, 5: 18%, 6: 16%   (6 = 6+)
+  revives per fight:        0: 63%, 1: 20%, 2: 12%, 3: 4%
+  knockouts by member:      darius 657, alex 502, player 499, tina 490
+  SP spent per fight:       darius 260, player 90, alex 101, tina 22
+  party turns short of SP for their cheapest skill: 28.0%
+  clock time, wins (units):  p10 177 / p25 188 / median 207 / p75 227 / p90 244 (n 67)  mean 211.7
+  clock time, wins (real s at speed 3, clock only, excludes presentation pauses): median 71  mean 73
+  clock time movement I  :   p10 79 / p25 95 / median 111 / p75 131 / p90 153 (n 500)  mean 114.6  (real s median 38)
+  clock time movement II :   p10 34 / p25 39 / median 45 / p75 54 / p90 62 (n 482)  mean 47.2  (real s median 16)
+  clock time movement III:   p10 42 / p25 46 / median 52 / p75 59 / p90 65 (n 67)  mean 52.8  (real s median 18)
+  per member per fight (actions, damage to Volkov, healing, revives, charges started; share of totals):
+    player   actions  22.5 (18.2%)  damage   209.1 (27.5%)  healing    5.9 ( 7.6%)  revives  0.00  charges  0.00
+    alex     actions  21.2 (17.1%)  damage    70.5 ( 9.3%)  healing    7.0 ( 9.0%)  revives  0.00  charges  0.00
+    darius   actions  52.3 (42.2%)  damage   451.2 (59.2%)  healing    3.5 ( 4.5%)  revives  0.00  charges  0.00
+    tina     actions  27.9 (22.5%)  damage    31.0 ( 4.1%)  healing   61.4 (78.8%)  revives  0.58  charges  0.60
+  interruptions by party hits per fight: p10 0 / p25 0 / median 0 / p75 0 / p90 0 (n 500)  mean 0.00; work shift caused per interruption 0.0
+  counters per fight (deliberate / incidental):
+    guard_vs_announced          0.00 /  2.38
+  announced moves landing (per landing: party damage, knockouts):
+    kill_zone|incidental             n    68  damage  123.2  KO 0.71
+    kill_zone|unanswered             n   189  damage  130.6  KO 0.88
+    last_resort|incidental           n    51  damage  143.2  KO 1.84
+    last_resort|unanswered           n   104  damage  115.2  KO 1.62
+    neutralize|incidental            n   114  damage   48.5  KO 0.68
+    neutralize|unanswered            n  1161  damage   54.9  KO 0.53
+  Volkov I   (6155 moves, longest streak p10 1 / p25 1 / median 1 / p75 1 / p90 1): defensive_posture 32%, contingency_plan 30%, suppression 19%, second_opinion 16%, divide_and_conquer 4%
+  Volkov II  (9661 moves, longest streak p10 2 / p25 2 / median 3 / p75 4 / p90 4): disorientation 31%, interruption 19%, initiative (announce) 17%, initiative 15%, follow_through 11%, field_dressing 5%, pressure 2%, exploit 0%, no_time 0%
+  Volkov III (4273 moves, longest streak p10 2 / p25 2 / median 2 / p75 2 / p90 2): neutralize (announce) 30%, neutralize 30%, breakthrough 18%, kill_zone (announce) 6%, kill_zone 6%, last_resort (announce) 4%, last_resort 4%, follow_up 1%, interruption 0%, disorientation 0%, follow_through 0%
+  party commands (top 14, command|reason): attack 31621, darius_catch_a_brick 8100, guard 6650, alex_non_negotiable 3172, sergio_one_two 3128, darius_check_your_pockets 3072, sergio_bell_ringer 2333, first_aid 1013, darius_deadstock 864, darius_no_refunds 500, sergio_say_goodnight 500, darius_five_finger_discount 442, revive 300, item 275
+
+== Paired comparisons (same seeds)
+  basic        vs aggressive    seeds only the first won   88, only the second won  101
+  basic        vs competent     seeds only the first won   34, only the second won  255
+  basic        vs coordinated   seeds only the first won   24, only the second won  329
+  basic        vs busiest       seeds only the first won   25, only the second won  132
+  basic        vs bot_on        seeds only the first won   66, only the second won  158
+  basic        vs bot_off       seeds only the first won   98, only the second won   51
+  aggressive   vs competent     seeds only the first won   45, only the second won  253
+  aggressive   vs coordinated   seeds only the first won   28, only the second won  320
+  aggressive   vs busiest       seeds only the first won   77, only the second won  171
+  aggressive   vs bot_on        seeds only the first won   78, only the second won  157
+  aggressive   vs bot_off       seeds only the first won  108, only the second won   48
+  competent    vs coordinated   seeds only the first won   52, only the second won  136
+  competent    vs busiest       seeds only the first won  185, only the second won   71
+  competent    vs bot_on        seeds only the first won  207, only the second won   78
+  competent    vs bot_off       seeds only the first won  290, only the second won   22
+  coordinated  vs busiest       seeds only the first won  233, only the second won   35
+  coordinated  vs bot_on        seeds only the first won  249, only the second won   36
+  coordinated  vs bot_off       seeds only the first won  365, only the second won   13
+  busiest      vs bot_on        seeds only the first won  137, only the second won  122
+  busiest      vs bot_off       seeds only the first won  190, only the second won   36
+  bot_on       vs bot_off       seeds only the first won  175, only the second won   36
+
+(823 s)

@@ -855,3 +855,41 @@ func test_decisions_are_fast_and_memory_bounded() -> void:
 	assert_true(count > 20)
 	assert_true(avg < 3000, "average decision under 3 ms (%d us)" % avg)
 	assert_true(worst < 50000, "worst decision under 50 ms (%d us)" % worst)
+
+
+# ---- ATB (ADR 0037): repeated interruption is a visible pattern ----------------
+
+func test_he_sees_who_cuts_into_his_windups_and_presses_them_from_ii() -> void:
+	var fight: Battle = _battle(&"main_story")
+	var boss: Combatant = _boss(fight)
+	var darius: Combatant = _member(fight, &"darius")
+	var kit: VolkovKit = _kit(fight)
+	var action := BattleAction.new(BattleAction.Kind.SPECIAL, darius, boss)
+	var hit := BattleAction.Hit.new(boss)
+	hit.damage = 5
+	hit.interrupted = true
+	action.add_hit(hit)
+	var seen: Array[VolkovObservation] = kit.perception.observe(action)
+	assert_true(seen.any(func(o: VolkovObservation) -> bool: return o.kind == O.CUT_IN), "he saw his move pushed back")
+	var h: int = kit.perception.handle_of(darius)
+	var mind := VolkovMind.new(7)
+	for i: int in 3:
+		_feed(mind, [_obs(O.CUT_IN, h, O.SELF)])
+	assert_true(mind.beliefs.weight(h, B.CUTS_IN) > 0.0, "a belief built from what he saw")
+	var calm := VolkovMind.new(7)
+	var view: VolkovScene = kit.perception.scene()
+	var s: VolkovScene.Sighting = view.standing().filter(func(x: VolkovScene.Sighting) -> bool: return x.handle == h)[0]
+	mind.decision.on_phase(0)
+	calm.decision.on_phase(0)
+	var calm_i: float = calm.decision._target_value(s, calm.beliefs)
+	var before: float = mind.decision._target_value(s, mind.beliefs)
+	assert_almost_eq(before, calm_i, 0.001, "in Movement I he only notes it")
+	mind.decision.on_phase(1)
+	calm.decision.on_phase(1)
+	assert_true(mind.decision._target_value(s, mind.beliefs) > before, "from Movement II they are worth more as a target")
+	assert_almost_eq(calm.decision._target_value(s, calm.beliefs), calm_i, 0.001, "nobody cut in: nothing changes")
+
+
+func test_nobody_cutting_in_changes_nothing() -> void:
+	var mind := VolkovMind.new(7)
+	assert_eq(mind.beliefs.weight(0, B.CUTS_IN), 0.0, "an unseen habit has no belief")

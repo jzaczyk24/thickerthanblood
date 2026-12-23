@@ -64,6 +64,9 @@ func infer(seen: VolkovObservation, memory: VolkovMemory, model: VolkovBeliefMod
 		O.BLOCKED:
 			_add(model, seen, seen.who, B.STURDY, 0.6, "took it on the guard")
 			_add(model, seen, seen.who, B.BRACES, 1.0, "braced for it")
+		O.CUT_IN:
+			_add(model, seen, seen.who, B.CUTS_IN, 1.0, "cut into my windup")
+			_add(model, seen, seen.who, B.THREAT, 0.2, "disrupts me", false)
 		O.RESISTED:
 			_add(model, seen, seen.who, B.DISRUPTABLE, 1.0, "shook it off", false)
 		O.IMPAIRED:

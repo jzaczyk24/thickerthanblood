@@ -70,6 +70,15 @@ const STATUS_COLOR := Color(0.78, 0.84, 1.0)
 const STATUS_WIDTH: float = 236.0
 ## Words that show a counter worked (Open, Off balance, Ready).
 const FIELD_NOTE_COLOR := Color(1.0, 0.85, 0.35)
+## ATB gauge colours: filling, full and waiting for a command, charging an
+## action, recovering from a heavy move.
+const ATB_COLOR := Color(0.7, 0.85, 1.0)
+const READY_COLOR := Color(1.0, 0.82, 0.2)
+const CHARGE_COLOR := Color(0.8, 0.5, 1.0)
+const RECOVER_COLOR := Color(0.38, 0.4, 0.5)
+const WINDUP_COLOR := Color(1.0, 0.55, 0.2)
+## Most fixed steps one frame may run, so a long hitch can't snowball.
+const MAX_STEPS_PER_FRAME: int = 8
 const PARTY_SPOTS: Array[Vector2] = [Vector2(470, 150), Vector2(530, 182), Vector2(458, 214), Vector2(518, 246)]
 
 ## Seconds each action's message stays up before the next turn. Tests set 0.
@@ -97,7 +106,22 @@ var _skills: Array[AbilityData] = []
 var _targets: Array[Combatant] = []
 var _guard := PressGuard.new()
 var _finished: bool = false
-var _just_acted: bool = false
+## Presentations in progress (an action's message, an enemy's turn, the
+## opening beat): the clock is frozen while any are.
+var _busy: int = 0
+## The battle has started and the clock may run.
+var _started: bool = false
+## Real time not yet spent in whole fixed steps.
+var _carry: float = 0.0
+## Ready members whose menu was closed with Cancel: the menu doesn't pop
+## back up for them until Interact or the switch button asks.
+var _held: Array[Combatant] = []
+## Who the open command menu belongs to.
+var _menu_actor: Combatant
+var _blink: float = 0.0
+## Wait or Active, and the battle speed (user://settings.cfg).
+var settings := CombatSettings.new()
+var _clock_label: Label
 ## What's waiting for a target: &"attack", &"skill" or &"item".
 var _pending: StringName = &""
 var _pending_skill: AbilityData
@@ -222,10 +246,14 @@ func _ready() -> void:
 	battle.terms_possible = _terms_possible
 	battle.items_allowed = not _no_items
 	battle.progression = progression
+	# The scene owns time (ADR 0037): it feeds the clock in fixed steps.
+	battle.realtime = true
+	settings.load_settings()
 	_build()
 	battle.action_resolved.connect(_on_action)
 	battle.ended.connect(_on_ended)
 	battle.turn_started.connect(_on_turn_started)
+	battle.charge_changed.connect(_on_charge_changed)
 	_guard.arm(&"interact")
 	_guard.arm(&"cancel")
 	_show_message("")
@@ -238,6 +266,8 @@ func _start() -> void:
 	battle.firearms.forced_morale = forced_morale as Firearms.Morale
 	battle.firearms.escalation_bias = escalation
 	_attach_boss_hud()
+	_started = true
+	_settle()
 
 
 ## The Gantry overlay, if an enemy's kit is a multi-phase boss.
@@ -320,22 +350,211 @@ func _refresh_mind() -> void:
 	_mind_label.text = "\n".join(lines)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var pick: bool = _guard.take(&"interact")
 	var back: bool = _guard.take(&"cancel")
+	_blink += delta
 	match mode:
 		Mode.ENDED:
 			if pick:
 				confirm()
+		Mode.WAITING:
+			if pick and _busy == 0 and _started:
+				reopen_menu()
+			elif Input.is_action_just_pressed(&"battle_switch") and _busy == 0 and _started:
+				switch_member()
 		Mode.COMMAND, Mode.SKILL, Mode.TARGET, Mode.ITEM, Mode.SIGNATURE, Mode.PICK, Mode.HOLSTER, Mode.TEAM:
 			if Input.is_action_just_pressed(&"move_down"):
 				_select(wrapi(_selected + 1, 0, _options.size()))
 			elif Input.is_action_just_pressed(&"move_up"):
 				_select(wrapi(_selected - 1, 0, _options.size()))
+			elif Input.is_action_just_pressed(&"battle_switch"):
+				switch_member()
 			if pick:
 				_pick(_selected)
-			elif back and mode != Mode.COMMAND:
-				_back()
+			elif back:
+				if mode == Mode.COMMAND:
+					hold()
+				else:
+					_back()
+	tick(delta)
+
+
+# ---- the ATB clock ----------------------------------------------------------
+
+## Spends [param delta] real seconds: whole fixed steps of the battle clock
+## (CombatSettings.FIXED_STEP each, never more than MAX_STEPS_PER_FRAME a
+## frame), so the frame rate never changes what the battle sees. Nothing
+## runs while the clock is frozen (see [method is_clock_running]).
+func tick(delta: float) -> void:
+	if not is_clock_running():
+		_carry = 0.0
+	else:
+		_carry += delta
+		var wanted: int = int(_carry / CombatSettings.FIXED_STEP + 0.000001)
+		var steps: int = mini(wanted, MAX_STEPS_PER_FRAME)
+		_carry = 0.0 if wanted > MAX_STEPS_PER_FRAME else maxf(_carry - steps * CombatSettings.FIXED_STEP, 0.0)
+		for i: int in steps:
+			if not is_clock_running():
+				_carry = 0.0
+				break
+			_step_clock()
+	_settle_after_clock()
+
+
+## Runs the clock to its next stop (a menu opening in Wait mode, an enemy
+## due, a presentation, the end) without waiting for real time: for tests,
+## the lab and bots. At most [param max_steps] fixed steps.
+func fast_forward(max_steps: int = 2000) -> void:
+	for i: int in max_steps:
+		if not is_clock_running():
+			break
+		_step_clock()
+	_carry = 0.0
+	_settle_after_clock()
+
+
+## One fixed step: the battle clock moves a constant amount, stopping at
+## each event and carrying on with what is left unless the event froze it.
+func _step_clock() -> void:
+	var left: float = settings.units_per_step()
+	for i: int in 16:
+		if left <= 0.000001 or not is_clock_running():
+			return
+		var used: float = battle.advance(left)
+		if used <= 0.0:
+			return
+		left -= used
+
+
+## True while battle time passes. Frozen during any presentation, a held
+## fight, the end, an enemy waiting to act, and (in Wait mode) while a
+## command menu is open or about to open.
+func is_clock_running() -> bool:
+	if battle == null or not _started or battle.is_over() or _busy > 0 or held or _finished \
+			or mode == Mode.ENDED:
+		return false
+	if battle.is_enemy_turn():
+		return false
+	if settings.mode == CombatSettings.Mode.WAIT and (mode in MENU_MODES or _next_menu_member() != null):
+		return false
+	return true
+
+
+## True while the clock is stopped only because a menu is up in Wait mode.
+func is_waiting_for_command() -> bool:
+	return settings.mode == CombatSettings.Mode.WAIT and mode in MENU_MODES
+
+
+## The text of the top-corner clock indicator: WAIT while a Wait-mode menu
+## holds the clock, ACTIVE in Active mode, else nothing.
+func get_clock_indicator() -> String:
+	return _clock_label.text if _clock_label != null else ""
+
+
+func set_mode(new_mode: CombatSettings.Mode) -> void:
+	settings.mode = new_mode
+	settings.save_settings()
+	_update_clock_label()
+
+
+func set_battle_speed(speed: int) -> void:
+	settings.battle_speed = clampi(speed, CombatSettings.MIN_SPEED, CombatSettings.MAX_SPEED)
+	settings.save_settings()
+
+
+## Real time only moves the clock through [method tick]; this is what's
+## left to do after: keep the open menu honest, open one for a ready
+## member, redraw the gauges.
+func _settle_after_clock() -> void:
+	if battle == null or not _started:
+		return
+	if mode in MENU_MODES and (battle.is_over() or not battle.is_player_turn()
+			or battle.get_current_actor() != _menu_actor):
+		_hide_menu()
+	_settle()
+	_update_atb_hud()
+
+
+## A presentation is over (or the fight begins): open the command menu for
+## the next ready member who isn't being held.
+func _settle() -> void:
+	if _busy == 0:
+		_try_open_menu()
+	_update_clock_label()
+
+
+## The ready member whose menu should open: the one already picked, else
+## the first ready one, skipping those the player held. Null if none.
+func _next_menu_member() -> Combatant:
+	if battle == null or battle.is_over():
+		return null
+	var ready: Array[Combatant] = battle.ready_party
+	_held = _held.filter(func(m: Combatant) -> bool: return ready.has(m))
+	var current: Combatant = battle.get_current_actor()
+	if current != null and ready.has(current) and not _held.has(current):
+		return current
+	for member: Combatant in ready:
+		if not _held.has(member):
+			return member
+	return null
+
+
+func _try_open_menu() -> void:
+	if _busy > 0 or held or not _started or mode != Mode.WAITING or _finished or battle.is_over() \
+			or battle.is_enemy_turn():
+		return
+	var who: Combatant = _next_menu_member()
+	if who == null:
+		return
+	if battle.get_current_actor() != who and not battle.select(who):
+		return
+	_show_commands()
+
+
+## Cancel on the top command menu: closes it and lets time run with the
+## member still ready (Interact brings the menu back).
+func hold() -> void:
+	if mode != Mode.COMMAND:
+		return
+	var who: Combatant = _actor()
+	if who != null and not _held.has(who):
+		_held.append(who)
+	_hide_menu()
+	if who != null:
+		_show_message("%s holds." % who.get_display_name())
+	_refresh()
+
+
+## Interact with no menu open: the command menu for the member now ready.
+func reopen_menu() -> void:
+	if _busy > 0 or not _started or mode != Mode.WAITING or battle.is_over() or battle.is_enemy_turn():
+		return
+	var who: Combatant = _actor()
+	if who == null or not battle.ready_party.has(who):
+		if battle.ready_party.is_empty():
+			return
+		who = battle.ready_party[0]
+		if not battle.select(who):
+			return
+	_held.erase(who)
+	_show_commands()
+
+
+## Picks the next ready party member to command (battle_switch) and redraws
+## the menu for them, from its top.
+func switch_member() -> void:
+	var ready: Array[Combatant] = battle.ready_party
+	if _busy > 0 or not _started or battle.is_over() or battle.is_enemy_turn() or ready.size() < 2 \
+			or not (mode == Mode.WAITING or mode in MENU_MODES):
+		return
+	var at: int = ready.find(_actor())
+	var next: Combatant = ready[wrapi(at + 1, 0, ready.size())]
+	if not battle.select(next):
+		return
+	_held.erase(next)
+	_show_commands()
+	_refresh()
 
 
 ## Menu choices showing now, in order.
@@ -749,6 +968,7 @@ func _show_items() -> void:
 
 func _show_menu(menu_mode: Mode, title: String, options: PackedStringArray, enabled: Array[bool] = []) -> void:
 	mode = menu_mode
+	_menu_actor = battle.get_current_actor()
 	_menu_title.text = title
 	_options = options
 	_enabled = enabled
@@ -756,12 +976,15 @@ func _show_menu(menu_mode: Mode, title: String, options: PackedStringArray, enab
 	_menu_box.visible = true
 	_guard.arm(&"interact")
 	_guard.arm(&"cancel")
+	_update_clock_label()
 
 
 func _hide_menu() -> void:
 	mode = Mode.WAITING
+	_menu_actor = null
 	_menu_box.visible = false
 	_cursor.visible = false
+	_update_clock_label()
 
 
 func _select(index: int) -> void:
@@ -942,21 +1165,45 @@ func _target_label(target: Combatant) -> String:
 # ---- battle events --------------------------------------------------------
 
 func _on_turn_started(actor: Combatant) -> void:
-	_hide_menu()
 	_refresh()
 	if not actor.is_out():
 		_rest(actor)
 	_show_order(battle.get_turn_order(), false)
-	# Let the last action's message be read before the next turn.
-	if _just_acted or not actor.is_party():
-		_just_acted = false
-		await _pause()
-	if not is_inside_tree() or battle.get_current_actor() != actor:
-		return
 	if actor.is_party():
-		_show_commands()
-	else:
+		# The menu opens once the clock has stopped (see _settle_after_clock);
+		# an open one (Active mode) stays as it is.
+		return
+	_hide_menu()
+	_run_enemy_turn(actor)
+
+
+## An enemy's gauge filled: its turn is shown (the clock is frozen), then
+## it acts. Afterwards the command menu comes back for the ready member.
+func _run_enemy_turn(actor: Combatant) -> void:
+	_busy += 1
+	await _pause()
+	if not is_inside_tree():
+		return
+	if battle.is_enemy_turn() and battle.get_current_actor() == actor:
 		battle.run_enemy_turn()
+	_busy -= 1
+	_settle()
+
+
+## A charge started, ended or was interrupted.
+func _on_charge_changed(_actor: Combatant) -> void:
+	_refresh()
+	_show_order(battle.get_turn_order(), false)
+
+
+## Freezes the clock while an action's message and effects are shown.
+func _present_wait() -> void:
+	_busy += 1
+	await _pause()
+	if not is_inside_tree():
+		return
+	_busy -= 1
+	_settle()
 
 
 func _on_action(action: BattleAction) -> void:
@@ -978,7 +1225,7 @@ func _on_action(action: BattleAction) -> void:
 	_float_field_notes(action)
 	_present(action)
 	_pose_action(action)
-	_just_acted = true
+	_present_wait()
 
 
 ## Full status names, in the order they landed: what the party row shows.
@@ -993,6 +1240,15 @@ func status_line(member: Combatant) -> String:
 ## balance, Ready, Plan off), after the damage numbers, so the player can
 ## see what their decision did. It names the effect, never the answer.
 func _float_field_notes(action: BattleAction) -> void:
+	var slot: int = action.field_notes.size()
+	for hit: BattleAction.Hit in action.hits:
+		if hit.interrupted and _sprites.has(hit.target):
+			if turn_delay <= 0.0:
+				_popup(hit.target, "Interrupted!", FIELD_NOTE_COLOR, 12.0 * slot)
+			else:
+				get_tree().create_timer(0.35 + 0.25 * slot).timeout.connect(
+						_popup.bind(hit.target, "Interrupted!", FIELD_NOTE_COLOR, 0.0))
+			slot += 1
 	for i: int in action.field_notes.size():
 		var note: Dictionary = action.field_notes[i]
 		var on: Combatant = note.get("on") as Combatant
@@ -1181,7 +1437,8 @@ static func describe(action: BattleAction) -> String:
 			text = "%s: %s! %s" % [who, action.title, _describe_hits(action)]
 		BattleAction.Kind.LOST_TURN:
 			text = "%s loses the turn." % who
-		BattleAction.Kind.FREE:
+		BattleAction.Kind.FREE, BattleAction.Kind.CHARGE:
+			# CHARGE: "X prepares <ability>." comes with the action.
 			text = " ".join(action.notes)
 			return text
 		BattleAction.Kind.ITEM:
@@ -1254,6 +1511,8 @@ static func _describe_hits(action: BattleAction) -> String:
 			bits.append("%s recovers %d HP." % [who_name, hit.healed])
 		if hit.stamina > 0:
 			bits.append("%s recovers %d SP." % [who_name, hit.stamina])
+		if hit.interrupted:
+			bits.append("%s is interrupted." % who_name)
 		if hit.guard_broken:
 			bits.append("Guard broken.")
 		if hit.staggered:
@@ -1321,7 +1580,12 @@ func _refresh() -> void:
 		(row["sp"] as ProgressBar).max_value = s.get_max_stamina()
 		(row["sp"] as ProgressBar).value = s.stamina
 		var tags := PackedStringArray()
-		(row["statuses"] as Label).text = status_line(member)
+		var charging: AbilityData = battle.get_queued_ability(member)
+		var status_text: String = status_line(member)
+		if battle.is_charging(member):
+			var winding: String = "Charging: %s" % (charging.display_name if charging != null else "...")
+			status_text = winding if status_text == "" else "%s | %s" % [winding, status_text]
+		(row["statuses"] as Label).text = status_text
 		if member.guarding:
 			tags.append("Grd")
 		if member.tab_target != null:
@@ -1338,10 +1602,11 @@ func _refresh() -> void:
 		watch.texture = protector.state.data.portrait if protector != null else null
 		if protector != null:
 			tags.append("<%s" % protector.get_display_name())
-		(row["numbers"] as Label).text = "HP %d/%d  SP %d/%d  %s" % [s.health, s.get_max_health(),
+		if battle.timeline.is_recovering(member):
+			tags.append("Rec")
+		var ready_mark: String = "READY  " if battle.ready_party.has(member) else ""
+		(row["numbers"] as Label).text = "%sHP %d/%d  SP %d/%d  %s" % [ready_mark, s.health, s.get_max_health(),
 				s.stamina, s.get_max_stamina(), " ".join(tags)]
-		(row["name"] as Label).add_theme_color_override(&"font_color",
-				DIM if member.is_out() else (Color.WHITE if member == _actor() else PARTY_COLOR))
 		var sprite: Node2D = _sprites[member]
 		var down: bool = member.is_out() and sprite.call(&"get_pose") == &"down"
 		sprite.modulate.a = 1.0 if down or not member.is_out() else 0.35
@@ -1360,6 +1625,8 @@ func _refresh() -> void:
 			label.text = base + ("  GUN" if enemy.in_hand == &"handgun" else "") \
 					+ ("  !" if not enemy.commitment.is_empty() else "") + ("  ?" if enemy.wavering else "") \
 					+ ("  OPEN" if enemy.exposed and not enemy.is_out() else "")
+			label.add_theme_color_override(&"font_color",
+					WINDUP_COLOR if battle.is_charging(enemy) and not enemy.is_out() else ENEMY_COLOR)
 			# Beside the sprite, not across it: a long name grows leftwards.
 			if battle.enemies.size() > 1:
 				var column: float = label.get_meta(&"column")
@@ -1403,6 +1670,53 @@ func _show_order(order: Array[Combatant], previewing: bool) -> void:
 		var changed: bool = previewing and (i >= base.size() or base[i] != who)
 		style.border_color = PREVIEW_BORDER if changed else (Color.WHITE if i == 0 else Color(0.45, 0.45, 0.55))
 		style.bg_color = Color(0.25, 0.12, 0.12, 0.95) if not who.is_party() else Color(0.09, 0.11, 0.32, 0.95)
+
+
+## Per-frame HUD for the ATB clock: gauges, READY and charge styles, who is
+## picked. Display only.
+func _update_atb_hud() -> void:
+	var pulse: float = 0.75 + 0.25 * sin(_blink * 6.0)
+	for member: Combatant in battle.party:
+		var row: Dictionary = _party_rows[member]
+		var gauge: ProgressBar = row["atb"]
+		var fill: StyleBoxFlat = gauge.get_theme_stylebox(&"fill") as StyleBoxFlat
+		var ready: bool = battle.ready_party.has(member)
+		var color: Color = ATB_COLOR
+		var name_color: Color = PARTY_COLOR
+		if member.is_out():
+			color = RECOVER_COLOR
+			name_color = DIM
+		elif battle.is_charging(member):
+			color = CHARGE_COLOR
+			name_color = CHARGE_COLOR
+		elif ready:
+			color = READY_COLOR
+			color.a = pulse
+		elif battle.timeline.is_recovering(member):
+			color = RECOVER_COLOR
+			name_color = DIM
+		gauge.value = 0.0 if member.is_out() else battle.get_gauge(member)
+		fill.bg_color = color
+		var picked: bool = ready and member == _actor()
+		var name_label: Label = row["name"]
+		name_label.add_theme_color_override(&"font_color", Color.WHITE if picked else name_color)
+		var shown: String = (CURSOR if picked else "") + member.get_display_name()
+		if name_label.text != shown:
+			name_label.text = shown
+		var numbers: Label = row["numbers"]
+		numbers.modulate.a = pulse if ready else 1.0
+
+
+## "WAIT" while a Wait-mode menu holds the clock; "ACTIVE" in Active mode.
+func _update_clock_label() -> void:
+	if _clock_label == null:
+		return
+	if settings.mode == CombatSettings.Mode.ACTIVE:
+		_clock_label.text = "ACTIVE"
+	elif mode in MENU_MODES:
+		_clock_label.text = "WAIT"
+	else:
+		_clock_label.text = ""
 
 
 func _initials(who: Combatant) -> String:
@@ -1570,6 +1884,11 @@ func _build() -> void:
 		bars.add_child(hp)
 		var sp := _bar(STAMINA_COLOR, Vector2(52, 3))
 		bars.add_child(sp)
+		# The ATB gauge: thin, fills to a gold READY (ADR 0037).
+		var atb := _bar(ATB_COLOR, Vector2(52, 3))
+		atb.max_value = 1.0
+		atb.step = 0.0
+		bars.add_child(atb)
 		# Ettore's Watch: the wearer's face beside the ally they'll cover.
 		var watch := TextureRect.new()
 		watch.custom_minimum_size = Vector2(12, 12)
@@ -1596,7 +1915,14 @@ func _build() -> void:
 		statuses.custom_minimum_size = Vector2(STATUS_WIDTH, 0)
 		right.add_child(statuses)
 		_party_rows[member] = {"name": name_label, "hp": hp, "sp": sp, "numbers": numbers, "watch": watch,
-				"statuses": statuses}
+				"statuses": statuses, "atb": atb}
+
+	_clock_label = _label(Color(0.85, 0.9, 1.0))
+	_clock_label.add_theme_font_size_override(&"font_size", SMALL_FONT)
+	_clock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_clock_label.position = Vector2(560, 4)
+	_clock_label.size = Vector2(76, 12)
+	add_child(_clock_label)
 
 	_menu_box = VBoxContainer.new()
 	_menu_box.add_theme_constant_override(&"separation", 0)
@@ -1616,6 +1942,8 @@ func _build() -> void:
 	_menu_box.add_child(_menu)
 	_build_effects()
 	_refresh()
+	_update_atb_hud()
+	_update_clock_label()
 
 
 ## Temporary presentation pieces, hidden until an action uses them.

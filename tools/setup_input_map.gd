@@ -38,6 +38,11 @@ func _initialize() -> void:
 	_set_action(&"map_open", DEFAULT_DEADZONE, [
 		_key(KEY_M), _joy_button(JOY_BUTTON_Y),
 	])
+	# Combat only (ADR 0037): cycles which ready party member you command.
+	# Shares Tab with menu_open, which only the walking menus listen to.
+	_set_action(&"battle_switch", DEFAULT_DEADZONE, [
+		_key(KEY_TAB), _joy_button(JOY_BUTTON_RIGHT_SHOULDER),
+	])
 	_set_action(&"debug_toggle_overlay", DEFAULT_DEADZONE, [
 		_key(KEY_F3), _joy_button(JOY_BUTTON_BACK),
 	])

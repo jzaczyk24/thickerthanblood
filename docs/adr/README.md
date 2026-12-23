@@ -39,6 +39,7 @@ record; supersede it with a new one and update its status line.
 | [0034](0034-aseprite-sprite-pipeline.md) | Aseprite is the source of pixel art; exports are committed | Accepted |
 | [0035](0035-geographic-reference.md) | Geographic reference is text GeoJSON with provenance, outside the game | Accepted |
 | [0036](0036-ldtk-evaluation.md) | LDtk for level authoring: evaluation, hybrid recommended for new neighborhoods | Proposed |
+| [0037](0037-atb-combat-scheduler.md) | Combat runs on an ATB clock, on the same rules and the same gauges | Proposed |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.
