@@ -35,6 +35,7 @@ record; supersede it with a new one and update its status line.
 | [0028](0028-map-character-and-vehicle-scale.md) | Map characters are drawn at 1.25x and vehicles at 1.6x | Accepted |
 | [0029](0029-brothers-fight-together.md) | Which brothers are in a fight is encounter data | Accepted |
 | [0030](0030-conversation-local-portraits.md) | Dialogue portraits are chosen per conversation | Accepted |
+| [0033](0033-production-pipeline.md) | Production sources, one entry point and file-based validation | Accepted |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.

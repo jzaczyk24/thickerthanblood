@@ -78,6 +78,10 @@ if [ -z "$INPUT" ]; then
   mkdir "$SRC"
   git -C "$REPO" archive HEAD | tar -x -C "$SRC"
   cp "$SRC/tools/macos/export_presets.macos.cfg" "$SRC/export_presets.cfg"
+  # Shown by the debug overlay (src/debug/diagnostics.gd) in test builds.
+  SHORT_VERSION="$(sed -n 's/^application\/short_version="\(.*\)"$/\1/p' "$SRC/export_presets.cfg")"
+  printf '{"version": "%s", "commit": "%s", "date": "%s"}\n' "$SHORT_VERSION" \
+    "$(git -C "$REPO" rev-parse --short HEAD)" "$(git -C "$REPO" log -1 --format=%cs)" > "$SRC/build_info.json"
   # A universal (arm64) export requires ETC2/ASTC to be enabled.
   sed -i '' $'s|^\\[rendering\\]$|[rendering]\\\ntextures/vram_compression/import_etc2_astc=true|' "$SRC/project.godot"
   if [ -n "${GODOT_TEMPLATE:-}" ]; then
