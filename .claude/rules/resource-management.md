@@ -1,4 +1,4 @@
-# Resource management (standing policy, James 2026-12-21)
+# Resource management (standing policy, James 2026-12-21; models updated for 5.6 the same day)
 
 Resource efficiency is an engineering requirement. Target: at least 50% less usage than
 the 2026-12 baseline (about 31% of the weekly allowance in 28 hours) for comparable work,
@@ -8,17 +8,18 @@ without asking him.
 
 ## Model routing
 
-Use the cheapest model that will do the task reliably.
+Use the cheapest model that will do the task reliably. Current models: Sonnet 5.6, Opus 5.6,
+Haiku 5.5 (per-token, Opus costs about twice Sonnet, and Sonnet about twenty times Haiku).
 
 | Work | Model | Agent |
 |---|---|---|
-| Coordination, orchestration | Sonnet | main session (project/thread default) |
-| Architecture, systems design, critical architectural review | Opus | `systems-architect` |
-| Complex combat engineering, difficult systemic debugging | Opus | `systems-engineer` |
-| Routine implementation, content/asset integration, UI | Sonnet | `implementer` |
-| QA, regression testing, routine code review | Sonnet | `qa-reviewer` |
-| Mechanical documentation | Haiku | `doc-writer` |
-| Simple read-only discovery | Haiku | `Explore` |
+| Coordination, orchestration | Sonnet 5.6 | main session (project/thread default) |
+| Architecture, systems design, critical architectural review | Opus 5.6 | `systems-architect` |
+| Complex combat engineering, difficult systemic debugging | Opus 5.6 | `systems-engineer` |
+| Routine implementation, content/asset integration, UI | Sonnet 5.6 | `implementer` |
+| QA, regression testing, routine code review | Sonnet 5.6 | `qa-reviewer` |
+| Mechanical documentation | Haiku 5.5 | `doc-writer` |
+| Simple read-only discovery | Haiku 5.5 | `Explore` |
 
 Opus is justified for: ATB/turn-timeline architecture, combat scheduling and timing,
 Darius's speed/initiative identity, firearms and their systemic interactions, adaptive enemy
@@ -40,6 +41,10 @@ De-escalate once the design is settled, requirements are clear, or the remaining
 mechanical, testing, documentation or content integration. Typical split: Opus designs
 (a short written plan with acceptance criteria), Sonnet implements and validates. Don't
 keep an Opus agent running because it started the task.
+
+Effort: Sonnet 5.6 and Opus 5.6 default to `medium`. Leave it there. Raise it to `high` for one
+hard call (the Agent tool's `effort` argument) when a medium attempt fell short or a wrong
+answer would be costly; don't raise it project-wide.
 
 ## Delegation
 
