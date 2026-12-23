@@ -1,5 +1,20 @@
 # Thicker Than Blood
-## Logic Pro studio score
+## In-game score
+
+Six neighborhoods use audio-first recordings. The matching Logic sessions and MIDI files are archived arrangements. Re-exporting them would replace the approved performances. Use the OGG files for playback and `cues.json` for current timing.
+
+| Cue | Neighborhood | Recording | BPM | Bars |
+|---|---|---|---:|---:|
+| 01 | Whitestone | 150th Street | 90 | 24 |
+| 02 | Flushing | Cash Only | 94 | 24 |
+| 03 | Astoria | Last Stop on the N | 96 | 24 |
+| 04 | Jamaica | Sutphin | 140 | 32 |
+| 05 | Long Island City | Eminent Domain V3 | 84 | 20 |
+| 07 | Jackson Heights | Roosevelt After Five | 98 | 24 |
+
+The six recordings are level-matched to about -16.8 LUFS and loop from sample zero. Eminent Domain V3 keeps the machinery for four bars before the orchestral entrance.
+
+## Logic Pro sessions
 
 All 17 game cues use 48 kHz stereo mixes. The game reads the OGG files and `cues.json`. The original listening album retains its earlier arrangements.
 
@@ -57,11 +72,11 @@ The game uses the 48 kHz Logic Pro bounce for cue 17. Unzip `Logic/Before-Eleven
 
 ## Flushing, Malba and battle studio mixes
 
-The game uses these 48 kHz stereo loops. Each starts at sample zero. Unzip the matching project in `Logic/` to edit the arrangement. The MIDI exports carry the notes and timing. The game mix also includes processing and cuts from the instrument prints.
+The game uses the Malba and battle loops below. The Flushing project preserves the previous mix. Each starts at sample zero. Unzip the matching project in `Logic/` to edit the arrangement. The MIDI exports carry the notes and timing. The game mix also includes processing and cuts from the instrument prints.
 
 | Cue | Logic session | BPM | Bars | Use |
 |---|---|---:|---:|---|
-| 02 | Cash-Only-Studio | 94 | 32 | Flushing |
+| 02 | Cash-Only-Studio | 94 | 32 | Flushing (archive) |
 | 06 | Ettore-Studio | 76 | 32 | DiStefano residence, keyed as `under_my_roof` |
 | 08 | On-Sight-Studio | 108 | 40 | Regular battles |
 
