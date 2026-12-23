@@ -15,6 +15,8 @@ const VERSION: int = 1
 
 ## Overridable so tests never touch the player's real save.
 static var path: String = "user://save.json"
+## [code]rename(from, to) -> Error[/code]. Overridable so tests can fail it.
+static var rename: Callable = DirAccess.rename_absolute
 
 
 static func exists() -> bool:
@@ -114,17 +116,30 @@ static func write(data: Dictionary) -> bool:
 		return false
 	file.store_string(JSON.stringify(data))
 	file.close()
-	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
-	return DirAccess.rename_absolute(temp, path) == OK
+	# Rename straight over the old save: there is never a moment without one.
+	if rename.call(temp, path) == OK:
+		return true
+	# A platform or filesystem that won't overwrite: set the old save aside,
+	# and put it back if the new one still can't take its place.
+	var backup: String = path + ".bak"
+	if not FileAccess.file_exists(path) or rename.call(path, backup) != OK:
+		return false
+	if rename.call(temp, path) != OK:
+		rename.call(backup, path)
+		return false
+	DirAccess.remove_absolute(backup)
+	return true
 
 
 ## The saved data, or {} if there is no slot, it can't be parsed or it isn't
 ## a save this version understands.
 static func read() -> Dictionary:
-	if not FileAccess.file_exists(path):
+	# Windows has no atomic overwrite (Godot removes the old file, then moves):
+	# a crash in between leaves the finished new save in the temporary file.
+	var slot: String = path if FileAccess.file_exists(path) else path + ".tmp"
+	if not FileAccess.file_exists(slot):
 		return {}
-	var text: String = FileAccess.get_file_as_string(path)
+	var text: String = FileAccess.get_file_as_string(slot)
 	# A JSON instance reports a bad file as an error code, without logging.
 	var json := JSON.new()
 	if json.parse(text) != OK or not json.data is Dictionary:
@@ -134,8 +149,9 @@ static func read() -> Dictionary:
 
 
 static func delete() -> void:
-	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
+	for file: String in [path, path + ".tmp"]:
+		if FileAccess.file_exists(file):
+			DirAccess.remove_absolute(file)
 
 
 static func _is_valid(data: Dictionary) -> bool:

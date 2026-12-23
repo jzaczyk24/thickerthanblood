@@ -45,7 +45,7 @@ func _ready() -> void:
 		inspector.name = "WorldInspector"
 		inspector.level = self
 		add_child(inspector)
-	if GameState.level_path == scene_file_path and GameState.has_return_point:
+	if is_resuming():
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false
 		player.global_position = _open_ground(GameState.return_position)
@@ -86,11 +86,39 @@ func _ready() -> void:
 		GameState.join_party(companion_id())
 	var cue: StringName = music_cue
 	# A street with no cue of its own takes its neighborhood's; rooms keep
-	# whatever is playing.
-	if cue == &"" and place != null and place.map_id_of(scene_file_path) != "":
-		cue = place.music_cue
+	# whatever is playing, except the title screen's music (Continue).
+	if cue == &"":
+		if place != null and place.map_id_of(scene_file_path) != "":
+			cue = place.music_cue
+		elif _from_title():
+			cue = _street_cue(place)
+			# Nowhere to take one from: fade the title out all the same.
+			if cue == &"" and MusicManager.get_current_key() == MusicManager.config.title_cue:
+				MusicManager.stop(MusicManager.config.crossfade)
 	MusicManager.play_area(cue)
 	_play_after_fight.call_deferred()
+
+
+## True when this load puts the player back where they stood (Continue, the
+## end of a fight) rather than visiting. Only good until [method Level._ready]
+## spends the return point.
+func is_resuming() -> bool:
+	return GameState.has_return_point and GameState.level_path == scene_file_path
+
+
+## Is the title screen's music, or its Continue cue, still what's playing?
+func _from_title() -> bool:
+	var key: StringName = MusicManager.get_current_key()
+	return key == MusicManager.config.title_cue or key == MusicManager.config.continue_cue
+
+
+## The street music this room would have been entered with: its
+## neighborhood's, or for the venues outside it, that of the Whitestone street
+## the car leaves from. Empty if neither.
+func _street_cue(place: Neighborhood) -> StringName:
+	if place == null and scene_file_path.begins_with(WhitestoneStreet.VENUES_DIR):
+		place = Neighborhood.for_level(WhitestoneStreet.WEST_LEVEL)
+	return place.music_cue if place != null else &""
 
 
 ## Whoever follows Sergio through this level is in the party: their HP, SP,

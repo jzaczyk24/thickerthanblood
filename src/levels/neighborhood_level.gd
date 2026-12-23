@@ -11,7 +11,7 @@ extends Level
 func _ready() -> void:
 	# Coming back to where you stood (Continue, the end of a fight) is the
 	# same visit: the once-a-visit flags stay. Read before super() spends it.
-	if not (GameState.has_return_point and GameState.level_path == scene_file_path):
+	if not is_resuming():
 		_start_visit()
 	super()
 	var lines: PackedStringArray = Challenges.take_pending()

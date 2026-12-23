@@ -204,4 +204,6 @@ func continue_game() -> void:
 		GameState.reset()
 		_build_rows(false, OS.is_debug_build())
 		return
+	# The level's own music waits for the cue to finish.
+	MusicManager.play_confirmation(MusicManager.config.continue_cue)
 	get_tree().change_scene_to_file.call_deferred(GameState.level_path)
