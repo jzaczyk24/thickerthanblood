@@ -1,0 +1,53 @@
+name: Tests
+
+# Quick script check on every pull request update. The full suite runs once a pull
+# request is marked ready for review, and again on main after a merge.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  quick:
+    name: Script check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Asset and tool checks
+        if: hashFiles('tools/ttb.sh') != ''
+        run: bash tools/ttb.sh validate
+      - name: Install Godot and import the project
+        run: tools/ci/setup_godot.sh
+      - name: Check every script compiles
+        run: godot --headless --path . -s res://tools/ci/check_scripts.gd
+
+  full:
+    name: Full test suite
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    needs: quick
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Godot and import the project
+        run: tools/ci/setup_godot.sh
+      - name: Run the tests
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . -s res://tests/run_tests.gd 2>&1 | tee test.log
+          # The runner exits 0 when a test file fails to load, so check the log too.
+          if grep -E "Parse Error|Failed to load script" test.log; then
+            echo "A test or script failed to load."
+            exit 1
+          fi

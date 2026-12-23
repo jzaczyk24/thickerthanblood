@@ -81,6 +81,10 @@ godot --headless --path . -s res://tests/run_tests.gd
 Expected output ends with `250 passed, 0 failed` and exit code 0. A failure prints the
 test name and message and exits with code 1.
 
+GitHub Actions runs these on Linux (`.github/workflows/tests.yml`). Every pull request
+update gets a quick script check (`tools/ci/check_scripts.gd`). The full suite runs when
+the pull request is ready for review (not a draft) and on `main` after a merge.
+
 What they cover: direction snapping, input bindings, speed on cardinal and diagonal
 headings, partial analog input, facing memory, wall blocking, sliding along walls,
 world edges, the level wiring the camera to the player, and the street's tile
