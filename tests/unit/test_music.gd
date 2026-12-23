@@ -599,7 +599,7 @@ func test_audition_panel_lists_every_cue_and_reports() -> void:
 	assert_true(panel.describe().contains("silence"))
 	music.play(&"on_sight", 0.0)
 	var text: String = panel.describe()
-	assert_true(text.contains("On Sight") and text.contains("108 BPM") and text.contains("loops"), text)
+	assert_true(text.contains("On Sight") and text.contains("96 BPM") and text.contains("24 bars") and text.contains("loops"), text)
 	assert_true(not panel.visible, "starts hidden")
 
 

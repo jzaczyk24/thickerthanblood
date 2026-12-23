@@ -101,15 +101,15 @@
     "id": 8,
     "title": "On Sight",
     "scene": "Regular battle",
-    "bpm": 108,
-    "bars": 40,
+    "bpm": 96,
+    "bars": 24,
     "loop": true,
-    "frames": 4266667,
+    "frames": 2880000,
     "rate": 48000,
     "ogg": "OGG/08-On-Sight.ogg",
-    "midi": "MIDI/08-On-Sight.mid",
     "album_seconds": 471.8415873015873,
-    "beats_per_bar": 4
+    "beats_per_bar": 4,
+    "archived_midi": "MIDI/08-On-Sight.mid"
   },
   {
     "id": 9,
@@ -121,9 +121,9 @@
     "frames": 3177931,
     "rate": 48000,
     "ogg": "OGG/09-You-Got-a-Problem.ogg",
-    "midi": "MIDI/09-You-Got-a-Problem.mid",
     "album_seconds": 526.1749206349207,
-    "beats_per_bar": 4
+    "beats_per_bar": 4,
+    "archived_midi": "MIDI/09-You-Got-a-Problem.mid"
   },
   {
     "id": 10,
