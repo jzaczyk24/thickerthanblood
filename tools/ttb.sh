@@ -22,7 +22,7 @@ export GODOT
 godot() { "$GODOT" --headless --path . "$@"; }
 
 usage() {
-	sed -n '2,13p' tools/ttb.sh | sed 's/^# \{0,1\}//'
+	sed -n '2,12p' tools/ttb.sh | sed 's/^# \{0,1\}//'
 	printf '\nArea commands:\n'
 	for script in tools/*/*.sh; do
 		[ -f "$script" ] || continue
