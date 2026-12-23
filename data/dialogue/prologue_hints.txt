@@ -63,5 +63,6 @@ Take the hand truck into the bakery.
 == cart_inside
 The hand truck stays at the bakery first.
 
+# Wording approved by James (playtest 04).
 == tapes
 Pick a tape from the milk crate.
