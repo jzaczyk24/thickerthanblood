@@ -176,6 +176,7 @@ func test_combat_menu_arrows_names_and_no_banner() -> void:
 	scratch.add_child(combat)
 	assert_eq(combat.get_message(), "", "no placeholder banner")
 	for i: int in 60:
+		combat.fast_forward()
 		if combat.mode == CombatScene.Mode.COMMAND:
 			break
 		await tree.process_frame
