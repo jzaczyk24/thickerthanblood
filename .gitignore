@@ -5,4 +5,6 @@
 export_presets.cfg
 # Builds
 /build/
+# Stamped into a build by tools/macos/release.sh
+/build_info.json
 *.tmp

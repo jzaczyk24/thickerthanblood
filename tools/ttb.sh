@@ -19,7 +19,7 @@ if [ -z "${GODOT:-}" ]; then
 fi
 export GODOT
 
-godot() { "$GODOT" --headless --path . "$@"; }
+run_godot() { "$GODOT" --headless --path . "$@"; }
 
 usage() {
 	sed -n '2,12p' tools/ttb.sh | sed 's/^# \{0,1\}//'
@@ -48,10 +48,10 @@ command=${1:-help}
 [ $# -eq 0 ] || shift
 case "$command" in
 	help|-h|--help) usage ;;
-	import) godot --import ;;
-	test) godot -s res://tests/run_tests.gd -- "$@" ;;
+	import) run_godot --import ;;
+	test) run_godot -s res://tests/run_tests.gd -- "$@" ;;
 	validate) validate ;;
-	check) validate && godot -s res://tests/run_tests.gd ;;
+	check) validate && run_godot -s res://tests/run_tests.gd ;;
 	*)
 		script="tools/$command/${1:-}.sh"
 		if [ $# -eq 0 ] || [ ! -f "$script" ]; then
