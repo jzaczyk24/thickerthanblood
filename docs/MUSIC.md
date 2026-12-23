@@ -43,13 +43,11 @@ plays Before Eleven at -7 dB, and New Game fades it out over 1.5 s as the 1990 p
 opens; to change it, set `title_cue` and `title_volume_db` there
 (add a new composition to the manifest first). No code changes.
 
-## The title's opening (playtest 03)
+## The title's opening
 
-Before Eleven's kit enters at bar 9, about 25 s in. The title plays a derived render,
-`assets/music/derived/17-Before-Eleven-drum-opening.ogg`, with a drum pulse from the first
-bar (hats and snare crack above 4 kHz and the kicks, taken from bars 9-16 of the master),
-same length, same loop. Rebuild it with `python3 tools/audio/make_title_alt.py`. To go back
-to James's opening, clear `title_render` in `data/music/music_config.tres`.
+The title plays James's Logic studio mix of Before Eleven from the manifest (d5a866c).
+`title_render` in `data/music/music_config.tres` can swap in another file; it is empty. The
+earlier derived drum opening (`assets/music/derived/`) is no longer used.
 
 ## Giving a new area music
 
