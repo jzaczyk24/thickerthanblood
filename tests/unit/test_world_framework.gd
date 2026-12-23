@@ -57,8 +57,8 @@ func test_the_arrival_point_is_named_and_is_where_a_new_street_visit_starts() ->
 	var arrival: Dictionary = hood.arrival()
 	assert_eq(arrival.get("map"), "150th")
 	var level: Level = await _go(STREET, StringName(String(arrival["spawn"])))
-	# Where the brothers have been arriving since the playtests.
-	assert_vec_almost_eq(level.player.global_position, Vector2(880, 1648), 1.0)
+	# The corner of 150th Street and 12th Road (James, 2026-12-23).
+	assert_vec_almost_eq(level.player.global_position, Vector2(880, 432), 1.0)
 
 
 func test_walking_in_a_neighborhood_discovers_it() -> void:

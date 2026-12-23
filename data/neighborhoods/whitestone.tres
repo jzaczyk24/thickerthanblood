@@ -452,7 +452,7 @@ stories = Array[Dictionary]([{
 arrivals = Array[Dictionary]([{
 "id": "home",
 "map": "150th",
-"name": "150th St",
+"name": "150th St & 12th Rd",
 "spawn": "arrival"
 }])
 music_cue = &"150th_street"
