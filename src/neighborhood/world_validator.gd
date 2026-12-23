@@ -26,6 +26,8 @@ var problems := PackedStringArray()
 
 ## scene path -> {spawn ids}, filled as scenes are read.
 var _spawns: Dictionary[String, PackedStringArray] = {}
+## scene path -> the street seams that lead into it: {spawn, open, east_west}.
+var _seams_in: Dictionary[String, Array] = {}
 
 
 func _init(for_tree: SceneTree) -> void:
@@ -41,6 +43,7 @@ func validate(hood: Neighborhood) -> PackedStringArray:
 	for place: Dictionary in hood.places:
 		if place["interior"] != "":
 			scenes.append(place["interior"])
+	_collect_seams(scenes)
 	for path: String in scenes:
 		await check_scene(path, hood)
 	return problems
@@ -61,6 +64,10 @@ func _check_table(hood: Neighborhood) -> void:
 	for stop: Dictionary in hood.bus_stops:
 		if not hood.maps.has(stop["map"]):
 			_report(String(hood.id), "bus stop %s is on an unknown map" % stop["name"])
+	for story: Dictionary in hood.stories:
+		for stage: int in story["stages"]:
+			if not hood.maps.has(story["stages"][stage]["map"]):
+				_report(String(hood.id), "%s stage %d is on an unknown map" % [story["quest"], stage])
 	var names: Dictionary[String, bool] = {}
 	for street: Dictionary in hood.streets:
 		if names.has(street["name"]):
@@ -78,6 +85,24 @@ func _check_table(hood: Neighborhood) -> void:
 			return other["map"] == seam["to"] and other["to"] == seam["map"] and other["street"] == seam["street"])
 		if not mirrored:
 			_report(String(hood.id), "seam %s -> %s (%s) has no way back" % [seam["map"], seam["to"], seam["street"]])
+
+
+## Where each [StreetSeam] puts the player on the other side: its spawn,
+## slid along the curb within the seam's open range.
+func _collect_seams(scenes: PackedStringArray) -> void:
+	_seams_in = {}
+	for path: String in scenes:
+		if not ResourceLoader.exists(path):
+			continue
+		var root: Node = (load(path) as PackedScene).instantiate()
+		for node: Node in _all(root):
+			var seam: StreetSeam = node as StreetSeam
+			if seam != null:
+				if not _seams_in.has(seam.target_level):
+					_seams_in[seam.target_level] = []
+				_seams_in[seam.target_level].append({"spawn": seam.target_spawn,
+						"open": seam.open_range, "east_west": seam.runs_east_west})
+		root.free()
 
 
 ## The spawn ids a scene declares, without adding it to the tree.
@@ -112,7 +137,8 @@ func check_scene(path: String, hood: Neighborhood = null) -> void:
 			doors.append(node)
 		elif node is SpawnPoint:
 			spawns.append(node)
-		elif node is Interactable and (node as Interactable).enabled:
+		elif node is Interactable:
+			# Hidden ones too: a later story stage will show them.
 			talkers.append(node)
 		if node is Npc:
 			var sprite: Node2D = node.get_node(^"%Sprite") as Node2D
@@ -131,6 +157,21 @@ func check_scene(path: String, hood: Neighborhood = null) -> void:
 		for door: Door in doors:
 			if _touches(door, spawn.global_position + FEET_OFFSET, FEET_RADIUS + 1.0):
 				_report(path, "spawn %s is inside exit %s, a transition loop" % [spawn.id, door.name])
+	for seam: Dictionary in _seams_in.get(path, []):
+		for spawn: SpawnPoint in spawns:
+			if spawn.id != seam["spawn"]:
+				continue
+			for along: float in [seam["open"].x, seam["open"].y]:
+				var at: Vector2 = spawn.global_position
+				if seam["east_west"]:
+					at.y = along
+				else:
+					at.x = along
+				if not _open_at(space, at + FEET_OFFSET):
+					_report(path, "walking in at %s can land inside something solid" % spawn.id)
+				for door: Door in doors:
+					if _touches(door, at + FEET_OFFSET, FEET_RADIUS):
+						_report(path, "walking in at %s can land inside exit %s" % [spawn.id, door.name])
 	for door: Door in doors:
 		if not ResourceLoader.exists(door.target_level):
 			_report(path, "exit %s leads to a missing scene" % door.name)
