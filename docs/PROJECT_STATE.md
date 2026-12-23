@@ -6,6 +6,18 @@ the ADRs and the milestone docs, not here.
 
 _Last updated: 2026-12-23._
 
+## Production toolchain sprint (2026-12-23)
+
+Entry point `docs/production/README.md`; `tools/ttb.sh check` before committing. Merge #63
+first, the others are stacked on it.
+
+| PR | What |
+|---|---|
+| #63 | Entry point, OBS, Logic, contributor docs (ADR 0033) |
+| #61 | Aseprite pipeline and Sergio walk proposal (ADR 0034). Waiting on James: the walk (`docs/images/sergio_walk_comparison.gif`); diagonals need a second painted stride |
+| #60 | QGIS reference: `source/geo/`, `tools/data/geo/` (ADR 0035). Streets are Census 2002, land use is today's parcels |
+| #62 | LDtk evaluation (ADR 0036, proposed). Nothing migrated; recommends hybrid for new neighborhoods. Waiting on James |
+
 ## Active work
 
 | PR | What | State |

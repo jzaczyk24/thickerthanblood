@@ -44,6 +44,10 @@ classes by type in them.
 - Avoid extra dependencies and addons.
 - Edit sources (`source/`, Logic projects), never generated files. The repo is public: no
   application binaries, sample libraries, restricted data or personal information.
+- Pixel art made with the sprite pipeline: edit `source/art/*.aseprite`, never
+  `assets/sprites/` (`docs/production/aseprite.md`).
+- Geography: `tools/data/geo/queens_2002.geojson` is reference only; check `verified_2002`
+  before treating anything as period fact (`docs/production/qgis.md`).
 - One task per branch and pull request; validate (tests pass) before committing. PRs stack
   when the previous one isn't merged. Merge only when James says "merge".
 - Never skip, disable or weaken tests, and never misreport validation results.
