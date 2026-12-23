@@ -618,3 +618,18 @@ func _walk_out(via: Vector2, action: StringName, next: String) -> Level:
 	var scene: String = hood.maps[next]["scene"]
 	await _hold(action, scene, "to " + next)
 	return await _await_scene(scene)
+
+
+## The map screen's ground is drawn from the LDtk project
+## (tools/ldtk/map_image.py): it must cover the same tiles as the table.
+func test_the_map_ground_picture_covers_the_neighborhood_and_its_streets() -> void:
+	var picture := load(NeighborhoodMapPage.GROUND_IMAGE % hood.id) as Texture2D
+	assert_true(picture != null, "no ground picture")
+	var bounds: Rect2 = hood.bounds()
+	var scale: float = picture.get_width() / bounds.size.x
+	assert_eq(picture.get_height(), roundi(bounds.size.y * scale))
+	var image: Image = picture.get_image()
+	for street: Dictionary in hood.streets:
+		var points: PackedVector2Array = street["points"]
+		var at: Vector2 = (points[0].lerp(points[1], 0.5) - bounds.position) * scale
+		assert_true(image.get_pixelv(Vector2i(at)).a > 0.9, "%s is off the picture" % street["name"])

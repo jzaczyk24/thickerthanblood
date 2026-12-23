@@ -2,7 +2,11 @@
 
 ## Status
 
-Proposed (2026-12-23). Nothing is migrated. James decides.
+Proposed (2026-12-23). No playable map is migrated.
+
+James, 2026-12-23, after the evaluation: "let's test getting our art the LDtk maps. At the
+very least, we should be using LDtk for the in game map interfaces." Both were built; see
+"Follow-up" below.
 
 ## Context
 
@@ -26,7 +30,8 @@ A proof of concept in `source/levels/` holding all 8 Whitestone street maps, and
 - Moving the deli door two tiles: one scene changes, three positions (door, spawn, door
   art). The test `test_places_and_stories_stand_where_the_table_says` fails, because the
   street table still records the old cell. Those two must be edited together.
-- A second LDtk save changes nothing. Level files total 1.4 MB.
+- A second LDtk save changes nothing. Level files totalled 1.4 MB before the art layers,
+  about 5 MB with them.
 - `git merge-file` on edits to LDtk's saved format (made by script, not by mouse): two
   different spots, or ground far apart, merge; the same spot, two cells on one line, or two
   new entities conflict.
@@ -80,6 +85,24 @@ Do not adopt option 2.
 For new neighborhoods this fits beside the grayboxes of the exploration framework (open
 PR 57): the graybox sets streets and walk times, and LDtk would author the real maps.
 
+## Follow-up: art in the editor, and the map screen
+
+- **Art in LDtk.** `tools/ttb.sh ldtk art` instances each built street scene and copies what
+  it draws into Art layers: paving, structures and roof edges as tiles; fronts, lamps,
+  trees and cars as entities. It is a picture of the builders' output, not a source: editing
+  it changes nothing in the game. LDtk can't rotate, so rotated sprites are saved as turned
+  copies in `source/levels/art_turned/`. Signs and placeholder blocks that a script paints,
+  and characters, are not shown.
+- **Map screen.** The neighborhood map's ground is now a picture drawn from the LDtk layout
+  (`tools/ttb.sh ldtk map`, `data/neighborhoods/whitestone_map.png`): footprints, roads,
+  sidewalks and paths, in place of flat street lines. Names, shops, bus stops and story
+  marks still come from the street table. A neighborhood without a picture draws as before.
+- This reads "in game map interfaces" as the map screen.
+- **Consequence.** LDtk is now a source for one thing in the game, the map screen's ground.
+  Changing a playable street means updating the LDtk project too; `validate` warns when the
+  two differ.
+
 ## Consequences of rejecting it
 
-Delete `source/levels/`, `tools/ldtk/` and `docs/production/ldtk.md`. Nothing depends on them.
+Delete `source/levels/`, `tools/ldtk/`, `docs/production/ldtk.md` and the map picture, and
+revert the change to `NeighborhoodMapPage`.

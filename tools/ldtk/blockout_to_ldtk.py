@@ -39,7 +39,8 @@ for _name, (_uid, _c, _r, _fields) in ENTITIES.items():
 
 def field_def(name, uid):
     d = dict(identifier=name, doc=None, __type="String", uid=uid, type="F_String", isArray=False,
-             canBeNull=True, arrayMinLength=None, arrayMaxLength=None, editorDisplayMode="ValueOnly",
+             canBeNull=True, arrayMinLength=None, arrayMaxLength=None,
+             editorDisplayMode="Hidden" if name == "data" else "ValueOnly",
              editorDisplayScale=1, editorDisplayPos="Above", editorLinkStyle="StraightArrow",
              editorDisplayColor=None, editorAlwaysShow=False, editorShowInWorld=True,
              editorCutLongValues=True, editorTextSuffix=None, editorTextPrefix=None,
@@ -57,8 +58,8 @@ def entity_def(name):
                 width=T if resizable else 16, height=T if resizable else 16,
                 resizableX=resizable, resizableY=resizable, minWidth=None, maxWidth=None,
                 minHeight=None, maxHeight=None, keepAspectRatio=False, tileOpacity=1,
-                fillOpacity=0.15 if resizable else 1, lineOpacity=1, hollow=resizable, color=color,
-                renderMode="Rectangle", showName=True, tilesetId=None, tileRenderMode="FitInside",
+                fillOpacity={"Building": 0, "Ref": 0.15}.get(name, 1), lineOpacity=1, hollow=resizable, color=color,
+                renderMode="Rectangle", showName=name != "Building", tilesetId=None, tileRenderMode="FitInside",
                 tileRect=None, uiTileRect=None, nineSliceBorders=[], maxCount=0,
                 limitScope="PerLevel", limitBehavior="MoveLastOne", pivotX=pivot[0], pivotY=pivot[1],
                 fieldDefs=[field_def(f, FIELD_UIDS[(name, f)]) for f in fields])
