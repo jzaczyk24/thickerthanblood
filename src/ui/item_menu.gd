@@ -28,6 +28,8 @@ var _items: Array[ItemData] = []
 var _rows: Array = []
 ## The valuable picked once in VALUABLES mode: picked again, it's discarded.
 var _discarding: ItemData
+## Wired by the level.
+var pause_menu: PauseMenu
 ## The row each submenu was opened from, to come back to.
 var _main_row: int = 0
 var _slot_row: int = 0
@@ -133,6 +135,9 @@ func _show_main() -> void:
 	_rows.append("relationships")
 	options.append("Save game")
 	_rows.append("save")
+	if pause_menu != null:
+		options.append("Return to title or quit...")
+		_rows.append("pause")
 	show_list("Items", options, _stats_text(m))
 	_update_footer()
 
@@ -440,6 +445,10 @@ func _pick_main(index: int) -> void:
 		return
 	if row is String and row == "relationships":
 		open_relationships()
+		return
+	if row is String and row == "pause":
+		close()
+		pause_menu.open()
 		return
 	if row is String and row == "save":
 		save_game()

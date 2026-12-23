@@ -84,5 +84,5 @@ func expect(index: int) -> void:
 				_labels[index + 1].modulate = NEXT
 			return
 		_labels[index].modulate = Color(1, 0.4, 0.4)
-		await get_tree().create_timer(0.12).timeout
+		await get_tree().create_timer(0.12, false).timeout
 		_labels[index].modulate = NEXT

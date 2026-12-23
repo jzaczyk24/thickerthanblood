@@ -39,5 +39,5 @@ func set_off() -> void:
 			var player: AudioStreamPlayer = PlaceholderSfx.play(self, &"horn", -14.0)
 			if player != null:
 				player.pitch_scale = pattern.x
-			await get_tree().create_timer(pattern.z + 0.12).timeout
+			await get_tree().create_timer(pattern.z + 0.12, false).timeout
 	going_off = false

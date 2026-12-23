@@ -26,7 +26,7 @@ const LESSON: Array[StringName] = [PalmDrill.LEFT, PalmDrill.LEFT, PalmDrill.RIG
 const BOARD_ON_CHAIRS: Vector2 = Vector2(217, 318)
 const BOARD_ON_FLOOR_Y: float = -6.0
 const BOARD_HELD_Y: float = -34.0
-const BOARD_RESTING_Y: float = -43.0
+const BOARD_RESTING_Y: float = -55.0
 
 @onready var _dad: Npc = %Dad
 @onready var _mom: Npc = %Mom

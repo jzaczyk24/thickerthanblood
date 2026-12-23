@@ -9,9 +9,9 @@ extends Resource
 ## Title theme: Before Eleven, cue 17 of James's V3 soundtrack, written for
 ## the title screen. (Across the River played here before V3.)
 @export var title_cue: StringName = &"before_eleven"
-## How much quieter the title plays than gameplay, in dB (James's -7, set
-## for the title screen when it played Across the River).
-@export var title_volume_db: float = -7.0
+## How much quieter the title plays than gameplay, in dB (James set -7
+## for Across the River, then asked for Before Eleven a little louder: -3).
+@export var title_volume_db: float = -3.0
 ## A different render for the title cue, played in place of the manifest's.
 ## Empty (James's Logic studio mix plays, from the manifest) unless set.
 @export_file("*.ogg") var title_render: String = ""

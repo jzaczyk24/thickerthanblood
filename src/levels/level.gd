@@ -41,6 +41,17 @@ func _ready() -> void:
 	interact_prompt.name = "InteractPrompt"
 	interact_prompt.player = player
 	add_child(interact_prompt)
+	var pause := PauseMenu.new()
+	# Where the item menu has the button, pausing is its last row; over a
+	# conversation that menu can't open, so the button pauses.
+	pause.allowed = func() -> bool:
+		# A press that is closing a map page is the map's.
+		if (area_map != null and area_map.is_open()) or (neighborhood_map != null and neighborhood_map.is_open()):
+			return false
+		return item_menu == null or (dialogue_box != null and dialogue_box.is_open())
+	add_child(pause)
+	if item_menu != null:
+		item_menu.pause_menu = pause
 	# Announces achievements wherever they unlock.
 	add_child(AchievementToast.new())
 	if OS.is_debug_build():

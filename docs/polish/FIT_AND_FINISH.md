@@ -35,6 +35,17 @@ behaviour; 14th Ave side stories, challenges and Queens venues by eye (automated
 only); regenerating the Queens venues from `tools/build_queens_venues.gd` (it raised
 errors in a scratch copy, so those scenes were left as they are).
 
+## James's answers (2026-12-23)
+
+- Pause menu added (Start/Tab/Esc in the prologue, combat and over conversations; last row of the
+  item menu in 2002): Resume, Return to title, Quit, each leaving step confirmed. No prologue saving.
+- Title track trim raised from -7 to -3 dB.
+- Board chairs enlarged from 42x68 to 54x88, board rests on the seats.
+- Replacement names for real brands and people: proposed in the project thread, awaiting picks.
+
+After these: 927 of 928 tests passed; the one failure (Start closing a map page also paused) was
+fixed and its file and `test_pause_menu` re-run, 6 of 6 passed.
+
 ## Defect register
 
 ### Resolved
@@ -62,11 +73,8 @@ errors in a scratch copy, so those scenes were left as they are).
 ### Outstanding, needs James
 | P | Item |
 |---|---|
-| P1 | No pause menu, and nothing can be saved before 150th Street. A pause menu (task 13) is a new screen and saving in the prologue is a design choice |
-| P1 | Before Eleven on the title is about 16 dB quieter than most cues (-24 LUFS with a -7 dB trim set for the old title track). Suggest `title_volume_db` near 0 |
 | P2 | Real names in player-facing content: "Dreamcast", "Sony" (valuables); "Taz", "FTW", "Elks Lodge" (Fold the World); MetroCard, Knicks, Local 79, JHS 194 (equipment) |
 | P2 | Visible PLACEHOLDER lines and PLACEHOLDER greetings in shops, side stories and Gantry. Yours to write |
-| P2 | 1990 chairs under the board still look small beside the painted dining chairs. Their size was set on purpose ("up to his knees"), so enlarging them is your call |
 | P3 | Only Volkov has its own battle cue; track 09 is never heard |
 
 ### Deferred
@@ -76,6 +84,7 @@ errors in a scratch copy, so those scenes were left as they are).
 | P2 | No menu, dialogue, footstep, door or combat sounds; several prologue sounds are synthesized beeps. No assets exist |
 | P2 | North/south walks have still arms. They are the derived frames you approved; painted frames would fix it |
 | P3 | No music volume or mute control in game |
+| P3 | Nothing can be saved during the 1990 prologue (James: pause yes, save no) |
 | P3 | Turn-order strip abbreviates enemy names; party panel is mostly empty space |
 | P3 | Alex and Sergio still overlap while walking straight north or south |
 
@@ -93,14 +102,13 @@ The full townsperson list with frames and portraits (128x128) is in `docs/ART_RE
 | 3 | Street fight enemies (overworld and battle) | 48x64 sheets like the party's. A painted source, `whitestone_scrapper.png`, is in the repo: confirm it is meant for these fights and it can be cut | `13_street_fight`, `27_driveway_fight` |
 | 4 | Walk north and south, Sergio and Alex, 2002 and 1990 | 4 frames each direction, with arm swing and alternating feet | `9_150th_street_control` |
 | 5 | Sitting frames: young Sergio, young Alex, 1990 Ettore | 48x64, hips on a mattress edge, facing south | `5_alex_room` |
-| 6 | Dining chair for the board | Matching the painted chairs, if you want them larger (now 42x68) | `1_kitchen_start` |
-| 7 | Sounds | Menu move, confirm, cancel; dialogue blip; footsteps; door; hit, miss, guard, skill, KO, victory; pickup, purchase, save; real horn, keys, engine, phone | none |
+| 6 | Sounds | Menu move, confirm, cancel; dialogue blip; footsteps; door; hit, miss, guard, skill, KO, victory; pickup, purchase, save; real horn, keys, engine, phone | none |
 
 ## Playtest 05 checklist
 
 1. Play on the Mac with your controller. Note any keyboard letter that appears.
-2. Title: is Before Eleven loud enough, and do you hear the Continue cue?
-3. 1990 kitchen: do Mom, Dad and Sergio read as three people? Chair size?
+2. Title: is Before Eleven loud enough now, and do you hear the Continue cue? Pause with Start in the prologue and in a fight.
+3. 1990 kitchen: do Mom, Dad and Sergio read as three people? Do the bigger chairs look right?
 4. Bakery: does the baker read as behind the counter?
 5. Bedroom: sit-down beats (unchanged since playtest 04).
 6. 2002: walk into each shop. Does Alex stay out of the way and do the counters read?
@@ -114,7 +122,6 @@ The full townsperson list with frames and portraits (128x128) is in `docs/ART_RE
 1. Placeholder interiors, clerks, townspeople and enemies.
 2. Visible PLACEHOLDER dialogue.
 3. No UI, footstep or combat sounds.
-4. No pause menu or saving in the prologue.
+4. No saving in the prologue.
 5. Real brand and person names.
 6. No physical-controller or Mac playtest of this build, and no signed build.
-7. Title volume.

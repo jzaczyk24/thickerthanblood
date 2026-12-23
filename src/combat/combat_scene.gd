@@ -195,6 +195,11 @@ func setup_party(allies: Array[CharacterState], can_escape: bool = false, terms_
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	FadeIn.over(self)
+	var pause := PauseMenu.new()
+	# Esc is also cancel, which steps back out of a submenu first.
+	pause.allowed = func() -> bool:
+		return mode == Mode.COMMAND or not Input.is_action_pressed(&"cancel")
+	add_child(pause)
 	if _enemy_data.is_empty() and GameState.encounter != null:
 		# Started from the map: go back there (or to game over) afterwards.
 		setup(GameState.encounter.enemies, GameState.player, GameState.inventory)
@@ -996,7 +1001,7 @@ func _float_field_notes(action: BattleAction) -> void:
 		if turn_delay <= 0.0:
 			_popup(on, String(note["text"]), FIELD_NOTE_COLOR, 12.0 * i)
 		else:
-			get_tree().create_timer(0.35 + 0.25 * i).timeout.connect(
+			get_tree().create_timer(0.35 + 0.25 * i, false).timeout.connect(
 					_popup.bind(on, String(note["text"]), FIELD_NOTE_COLOR, 0.0))
 
 
@@ -1296,7 +1301,7 @@ func _pause() -> void:
 	var wait: float = turn_delay + _extra_wait
 	_extra_wait = 0.0
 	if wait > 0.0:
-		await get_tree().create_timer(wait).timeout
+		await get_tree().create_timer(wait, false).timeout
 	else:
 		await get_tree().process_frame
 	while held and is_inside_tree():
