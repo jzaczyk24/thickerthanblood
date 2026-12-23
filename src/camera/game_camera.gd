@@ -36,3 +36,12 @@ func snap_to_target() -> void:
 	force_update_scroll()
 	reset_smoothing()
 	force_update_scroll()
+	# Right after a scene change the reset above can be too early for the first
+	# frame, which then draws the view part of the way there.
+	_settle.call_deferred()
+
+
+func _settle() -> void:
+	if is_inside_tree():
+		reset_physics_interpolation()
+		force_update_scroll()
