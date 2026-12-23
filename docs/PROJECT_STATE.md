@@ -12,6 +12,7 @@ _Last updated: 2026-12-23._
 |---|---|---|
 | #49, #52, #54, #56 | Save/load, Pinche Gato, playtests 01-04; stacked in that order | Open. **Do not merge until James has played them.** |
 | World's Borough (branch `claude/project-thread-yztb0d`) | Exploration framework, world checker, gamepad end-to-end tests (ADR 0031); stacked on #56 | Open. **Do not merge until James approves.** |
+| Fit & Finish (branch `claude/project-thread-ovy0wa`) | Polish sprint over all current content; register and asset list in `docs/polish/FIT_AND_FINISH.md`; stacked on World's Borough | Open. **Do not merge until James approves.** |
 | #50 | Combat on an ATB clock (Wait/Active) | Open. **Do not merge until James has played it.** |
 | #51 | Multi-agent engineering integration (Antigravity, Claude, ChatGPT) | Open |
 
