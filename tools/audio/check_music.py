@@ -88,6 +88,9 @@ def check_session(session: dict, cues: dict, errors: list) -> None:
     tempo = info.get("BeatsPerMinute") if len(numbers) == 1 else cue["bpm"]
     if "guide" in session:
         check_guide(session, cues, errors)
+    # A one-cue session kept as an archive no longer sets the cue's timing.
+    if len(numbers) == 1 and "archived_midi" in cue:
+        return
     for label, found, wanted in (("tempo", tempo, cue["bpm"]),
                                  ("sample rate", info.get("SampleRate"), cue["rate"])):
         if found != wanted:
