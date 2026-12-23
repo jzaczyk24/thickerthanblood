@@ -34,6 +34,9 @@ func _ready() -> void:
 	# set in another year sets its own after this.
 	if dialogue_box != null and dialogue_box.portraits.is_empty():
 		dialogue_box.portraits = DialoguePortraits.PARTY_2002
+	# The story scenes stage their own fades.
+	if not has_method(&"cut_to_black"):
+		FadeIn.over(self)
 	interact_prompt = InteractPrompt.new()
 	interact_prompt.name = "InteractPrompt"
 	interact_prompt.player = player

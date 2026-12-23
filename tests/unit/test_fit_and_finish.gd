@@ -132,3 +132,11 @@ func test_alex_steps_out_after_crossing_a_seam() -> void:
 	follower.place_at(Vector2(300, 260))
 	await physics_frames(70)
 	assert_true(absf(follower.global_position.x - player.global_position.x) >= Follower.STACKED.x, "beside him")
+
+
+func test_fade_in_frees_itself() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var fade: FadeIn = FadeIn.over(tree.root)
+	await tree.create_timer(FadeIn.SECONDS + 0.2).timeout
+	await tree.process_frame
+	assert_true(not is_instance_valid(fade), "the fade should be gone")

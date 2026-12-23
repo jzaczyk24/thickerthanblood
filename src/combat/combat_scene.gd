@@ -194,6 +194,7 @@ func setup_party(allies: Array[CharacterState], can_escape: bool = false, terms_
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	FadeIn.over(self)
 	if _enemy_data.is_empty() and GameState.encounter != null:
 		# Started from the map: go back there (or to game over) afterwards.
 		setup(GameState.encounter.enemies, GameState.player, GameState.inventory)
