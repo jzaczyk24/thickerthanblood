@@ -1,7 +1,7 @@
 # Thicker Than Blood
 ## In-game score
 
-Six neighborhoods, regular battles, boss battles, the Gantry Plaza negotiation, and the first two movements of the final battle use audio-first recordings. The matching Logic sessions and MIDI files are archived arrangements. Re-exporting them would replace the approved performances. Use the OGG files for playback and `cues.json` for current timing.
+Six neighborhoods, regular battles, boss battles, the Gantry Plaza negotiation, and all three movements of the final battle use audio-first recordings. The matching Logic sessions and MIDI files are archived arrangements. Re-exporting them would replace the approved performances. Use the OGG files for playback and `cues.json` for current timing.
 
 | Cue | Scene | Recording | BPM | Bars |
 |---|---|---|---:|---:|
@@ -16,8 +16,9 @@ Six neighborhoods, regular battles, boss battles, the Gantry Plaza negotiation, 
 | 10 | Gantry Plaza | Across the River | 78 | 20 |
 | 11 | Final battle I | Just Business | 86 | 16 |
 | 12 | Final battle II | Collateral Damage | 172 | 32 |
+| 13 | Final battle III | His Father’s Son | 86 | 32 |
 
-The eleven recordings are level-matched to about -16.8 LUFS. All except Just Business loop from sample zero. Just Business plays once and leads directly into Collateral Damage at double tempo. Eminent Domain V3 keeps the machinery for four bars before the orchestral entrance.
+The twelve recordings are level-matched to about -16.8 LUFS. Just Business plays once and leads directly into Collateral Damage at double tempo. His Father’s Son plays once in 3/4. The other ten recordings loop from sample zero. Eminent Domain V3 keeps the machinery for four bars before the orchestral entrance.
 
 ## Logic Pro sessions
 

@@ -183,12 +183,12 @@
     "frames": 3214884,
     "rate": 48000,
     "ogg": "OGG/13-Thicker-Than-Blood-III-His-Fathers-Son.ogg",
-    "midi": "MIDI/13-Thicker-Than-Blood-III-His-Fathers-Son.mid",
     "album_seconds": 745.2225850340136,
     "suite": "Thicker Than Blood",
     "movement": "III",
     "movement_title": "His Father's Son",
-    "beats_per_bar": 3
+    "beats_per_bar": 3,
+    "archived_midi": "MIDI/13-Thicker-Than-Blood-III-His-Fathers-Son.mid"
   },
   {
     "id": 14,
