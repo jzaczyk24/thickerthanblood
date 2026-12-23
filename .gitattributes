@@ -5,3 +5,12 @@
 
 assets/music/v3/**/*.mid binary
 assets/music/v3/**/*.mp3 binary
+
+# Production sources
+*.aseprite binary
+*.ase binary
+*.gpkg binary
+*.qgz binary
+*.zip binary
+*.tif binary
+*.ldtk text eol=lf

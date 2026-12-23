@@ -22,7 +22,10 @@ func _ready() -> void:
 		for child: Node in get_children():
 			if child is Npc and (child as Npc).dialogue_box == null:
 				(child as Npc).dialogue_box = box
-	arrive()
+	# Continue and the end of a fight are not another visit. (This readies
+	# before the level, so the return point is still unspent.)
+	if not (level is Level and (level as Level).is_resuming()):
+		arrive()
 
 
 ## One visit to the stop's street. Counts visits after the first meeting.

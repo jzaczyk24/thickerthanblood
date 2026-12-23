@@ -12,6 +12,8 @@ var mode: Mode = Mode.BONDS
 var progression: Progression
 
 var _rows: Array = []
+## The row the training list was opened from, to come back to.
+var _bond_row: int = 0
 
 
 func get_progression() -> Progression:
@@ -25,10 +27,15 @@ func open() -> void:
 
 func _physics_process(delta: float) -> void:
 	if is_open() and mode == Mode.TRAINING and _guard.take(&"cancel"):
-		mode = Mode.BONDS
-		_show()
+		_leave_training()
 		return
 	super(delta)
+
+
+func _leave_training() -> void:
+	mode = Mode.BONDS
+	_show()
+	_select(_bond_row)
 
 
 func _show() -> void:
@@ -95,8 +102,7 @@ func describe(index: int) -> String:
 
 
 func _update_footer() -> void:
-	_footer.text = describe(get_selected())
-	_footer.visible = not _footer.text.is_empty()
+	set_footer(describe(get_selected()))
 
 
 func _on_pick(index: int) -> void:
@@ -106,12 +112,11 @@ func _on_pick(index: int) -> void:
 	if row is String:
 		match row:
 			"training":
+				_bond_row = index
 				mode = Mode.TRAINING
 				_selected = 0
 				_show()
 			"back":
-				mode = Mode.BONDS
-				_selected = 0
-				_show()
+				_leave_training()
 			"close":
 				close()

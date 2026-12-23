@@ -170,6 +170,24 @@ func recovery_extra() -> float:
 	return 0.0
 
 
+## Extra recovering work after [param _action] (ADR 0037), on top of the
+## move's own: the user stays open with an empty gauge.
+func recovering_extra(_action: BattleAction) -> float:
+	return 0.0
+
+
+## Percent added to (or taken off) the charge work of [param _ability]
+## (ADR 0037).
+func charge_percent(_ability: AbilityData) -> int:
+	return 0
+
+
+## Percent added to this fighter's ATB fill rate (ADR 0037): Running on
+## Fumes. Applied after SPD.
+func atb_rate_percent() -> int:
+	return 0
+
+
 ## How strongly enemies prefer the owner as a target (1 is normal).
 func threat() -> int:
 	return 1

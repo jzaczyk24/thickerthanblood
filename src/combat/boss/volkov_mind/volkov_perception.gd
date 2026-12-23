@@ -168,6 +168,10 @@ func observe(action: BattleAction) -> Array[VolkovObservation]:
 	if action.kind == BattleAction.Kind.FREE:
 		_filter("a free choice made off the clock")
 		return out
+	if action.kind == BattleAction.Kind.CHARGE:
+		# He sees it when it lands (ADR 0037); the preparation alone isn't a move.
+		_filter("a charge being prepared")
+		return out
 	_turns += 1
 	if not action.notes.is_empty():
 		_filter("%d message line(s) not read (meters, Influence, Heat, numbers)" % action.notes.size())
@@ -255,6 +259,9 @@ func _hit(action: BattleAction, hit: BattleAction.Hit, turn_seq: int, out: Array
 	var on: Combatant = hit.target
 	var by: Combatant = hit.source(action)
 	if on == _owner and by != null and by.is_party():
+		if hit.interrupted:
+			# Visible: his held move was pushed back (ADR 0037).
+			_make(VolkovObservation.CUT_IN, handle_of(by), VolkovObservation.SELF, out)
 		var seen: VolkovObservation
 		if hit.missed:
 			seen = _make(VolkovObservation.MISSED, handle_of(by), VolkovObservation.SELF, out)

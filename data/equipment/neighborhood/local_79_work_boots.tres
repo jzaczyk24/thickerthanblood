@@ -12,7 +12,7 @@ defense = 2
 [sub_resource type="Resource" id="Resource_u2bs4"]
 script = ExtResource("3_0k0aq")
 effect = &"steady_footing"
-display_name = "Local 79"
+display_name = "Local 912"
 description = "Resist all knockback, stagger and turn delay."
 amount = 1
 affects = "Stagger, delays"
@@ -24,7 +24,7 @@ modifiers = SubResource("Resource_gnumc")
 passives = Array[ExtResource("3_0k0aq")]([SubResource("Resource_u2bs4")])
 unique = true
 id = &"local_79_work_boots"
-display_name = "Local 79 Work Boots"
+display_name = "Local 912 Work Boots"
 description = "PLACEHOLDER description."
 price = 11000
 usable_in_combat = false

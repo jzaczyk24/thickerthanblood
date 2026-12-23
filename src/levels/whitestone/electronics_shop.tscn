@@ -34,6 +34,9 @@ distance = -384.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rsb4t"]
 size = Vector2(64, 12)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7ec1"]
+size = Vector2(192, 12)
+
 [node name="WhitestoneElectronics" type="Node2D" unique_id=671031247]
 script = ExtResource("1_yakc6")
 
@@ -93,11 +96,18 @@ position = Vector2(192, 248)
 leader = NodePath("../Player")
 
 [node name="CounterTop" parent="World" unique_id=1599005054 instance=ExtResource("7_27g2f")]
-position = Vector2(128, 192)
-size = Vector2(192, 32)
+position = Vector2(128, 180)
+size = Vector2(192, 40)
 footprint_height = 24.0
 color = Color(0.5, 0.36, 0.24, 1)
 style = &"counter"
+
+[node name="CounterApron" type="StaticBody2D" parent="World" unique_id=502086734]
+position = Vector2(128, 186)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="World/CounterApron" unique_id=1908733920]
+shape = SubResource("RectangleShape2D_a7ec1")
 
 [node name="Shelves" parent="World" unique_id=880005832 instance=ExtResource("7_27g2f")]
 position = Vector2(304, 120)
@@ -107,7 +117,7 @@ color = Color(0.4, 0.4, 0.45, 1)
 style = &"tv_shelf"
 
 [node name="Clerk" parent="World" unique_id=123444989 node_paths=PackedStringArray("dialogue_box", "shop_menu") instance=ExtResource("8_x82ap")]
-position = Vector2(128, 152)
+position = Vector2(128, 154)
 dialogue_path = "res://data/dialogue/whitestone_electronics_clerk.txt"
 dialogue_box = NodePath("../../DialogueBox")
 shop = ExtResource("9_o54im")

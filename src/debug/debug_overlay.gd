@@ -31,7 +31,9 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"debug_toggle_overlay"):
+	# The pad's Back button must do nothing for a player: the overlay and the
+	# map's development labels exist in debug builds only.
+	if event.is_action_pressed(&"debug_toggle_overlay") and OS.is_debug_build():
 		toggle()
 		get_viewport().set_input_as_handled()
 		return
@@ -72,6 +74,8 @@ func _process(_delta: float) -> void:
 		GameState.player.stamina, GameState.player.get_max_stamina(),
 		GameState.money / 100, GameState.money % 100,
 	]
+	var scene: Node = get_tree().current_scene
+	_label.text += "\n" + Diagnostics.text(scene.scene_file_path if scene != null else "")
 	if soundtrack_panel != null:
 		_label.text += "\nF4 soundtrack"
 

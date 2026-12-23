@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="Neighborhood" format=3]
+
+[ext_resource type="Script" path="res://src/neighborhood/neighborhood.gd" id="1_sfjwp"]
+
+[resource]
+script = ExtResource("1_sfjwp")
+id = &"flushing"
+display_name = "Flushing"
+maps = {
+"flushing": {
+"blockout": "",
+"origin": Vector2i(0, 0),
+"scene": "res://src/levels/graybox/flushing.tscn",
+"size": Vector2i(769, 639)
+}
+}
+streets = Array[Dictionary]([{
+"id": "college_point_blvd",
+"name": "College Point Blvd",
+"points": PackedVector2Array(9.5, 6, 9.5, 633),
+"sign": "COLLEGE PT BLVD",
+"width": 7.0
+}, {
+"id": "prince_st",
+"name": "Prince St",
+"points": PackedVector2Array(231.5, 6, 231.5, 633),
+"sign": "PRINCE ST",
+"width": 7.0
+}, {
+"id": "main_st",
+"name": "Main St",
+"points": PackedVector2Array(396.5, 6, 396.5, 633),
+"sign": "MAIN ST",
+"width": 7.0
+}, {
+"id": "union_st",
+"name": "Union St",
+"points": PackedVector2Array(759.5, 6, 759.5, 633),
+"sign": "UNION ST",
+"width": 7.0
+}, {
+"id": "northern_blvd",
+"name": "Northern Blvd",
+"points": PackedVector2Array(6, 9.5, 763, 9.5),
+"sign": "NORTHERN BLVD",
+"width": 7.0
+}, {
+"id": "37_th_ave",
+"name": "37th Ave",
+"points": PackedVector2Array(6, 227.5, 763, 227.5),
+"sign": "37 AVE",
+"width": 7.0
+}, {
+"id": "39_th_ave",
+"name": "39th Ave",
+"points": PackedVector2Array(6, 400.5, 763, 400.5),
+"sign": "39 AVE",
+"width": 7.0
+}, {
+"id": "roosevelt_ave",
+"name": "Roosevelt Ave",
+"points": PackedVector2Array(6, 485.5, 763, 485.5),
+"sign": "ROOSEVELT AVE",
+"width": 7.0
+}, {
+"id": "41_st_ave",
+"name": "41st Ave",
+"points": PackedVector2Array(6, 629.5, 763, 629.5),
+"sign": "41 AVE",
+"width": 7.0
+}])
+arrivals = Array[Dictionary]([{
+"id": "dev",
+"map": "flushing",
+"name": "Main St & Roosevelt Ave",
+"spawn": "arrival"
+}])
+graybox = true

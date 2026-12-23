@@ -40,6 +40,8 @@ func _run_all() -> void:
 			await case.after_each()
 			case.scratch.free()
 			_release_all_actions()
+			# Static, so it would carry one test's gamepad into the next.
+			load("res://src/ui/interact_prompt.gd").set(&"using_gamepad", false)
 			var failures: PackedStringArray = case.get_failures()
 			if failures.is_empty():
 				passed += 1

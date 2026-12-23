@@ -6,7 +6,7 @@ extends SceneTree
 ##   godot --headless --path . -s res://tools/build_whitestone_data.gd
 ##
 ## Run after tools/build_equipment_data.gd and tools/build_weapons_data.gd
-## (it points at their Plastic Couch Cover, JHS 194 Gym Shirt and Sunday
+## (it points at their Plastic Couch Cover, JHS 914 Gym Shirt and Sunday
 ## Best), and before tools/build_whitestone.gd. Lines quoted in
 ## docs/QUEENS_DEEP_CUTS.md are verbatim; every other line of copy says
 ## PLACEHOLDER for James to replace.

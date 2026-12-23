@@ -1,0 +1,96 @@
+{
+  "name": "TTB Clean",
+  "current_scene": "Game",
+  "current_program_scene": "Game",
+  "scene_order": [
+    {
+      "name": "Game"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Game window",
+      "uuid": "84b8689d-6238-5480-878f-b68a51d7c81d",
+      "id": "screen_capture",
+      "versioned_id": "screen_capture",
+      "settings": {
+        "type": 1,
+        "show_cursor": false,
+        "hide_obs": true
+      },
+      "mixers": 0,
+      "volume": 1.0,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "name": "Game audio",
+      "uuid": "a1460637-bbbf-5342-9aef-5988dc3cf3d5",
+      "id": "sck_audio_capture",
+      "versioned_id": "sck_audio_capture",
+      "settings": {
+        "type": 1,
+        "application": "org.godotengine.godot"
+      },
+      "mixers": 3,
+      "volume": 1.0,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "name": "Game",
+      "uuid": "d9011811-c306-5cfa-b2c2-04cb51a4ac34",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "items": [
+          {
+            "id": 1,
+            "name": "Game window",
+            "source_uuid": "84b8689d-6238-5480-878f-b68a51d7c81d",
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "scale_filter": "point",
+            "bounds": {
+              "x": 1920.0,
+              "y": 1080.0
+            },
+            "crop_top": 56
+          },
+          {
+            "id": 2,
+            "name": "Game audio",
+            "source_uuid": "a1460637-bbbf-5342-9aef-5988dc3cf3d5",
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5
+          }
+        ],
+        "id_counter": 2
+      },
+      "mixers": 0,
+      "volume": 1.0,
+      "enabled": true,
+      "muted": false
+    }
+  ]
+}

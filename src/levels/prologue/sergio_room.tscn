@@ -49,23 +49,19 @@ scale = Vector2(0.54145515, 0.5413534)
 texture = SubResource("AtlasTexture_2plr0")
 centered = false
 
-[node name="ShelfPatch" type="ColorRect" parent="Ground" unique_id=160911234]
+[node name="ShelfPatch" type="Polygon2D" parent="Ground" unique_id=160911234]
 unique_name_in_owner = true
-offset_left = 54.0
-offset_top = 32.0
-offset_right = 130.0
-offset_bottom = 58.0
-mouse_filter = 2
-color = Color(0.33, 0.24, 0.16, 0)
+modulate = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(56, 36, 131, 36, 131, 70, 56, 70)
+vertex_colors = PackedColorArray(0.05490196, 0.03529412, 0.07450981, 1, 0.05490196, 0.03529412, 0.07450981, 1, 0.11764706, 0.07450981, 0.09803922, 1, 0.11764706, 0.07450981, 0.09803922, 1)
 
-[node name="DeskPatch" type="ColorRect" parent="Ground" unique_id=2093258856]
+[node name="DeskPatch" type="Polygon2D" parent="Ground" unique_id=2093258856]
 unique_name_in_owner = true
-offset_left = 378.0
-offset_top = 160.0
-offset_right = 402.0
-offset_bottom = 170.0
-mouse_filter = 2
-color = Color(0.62, 0.42, 0.24, 0)
+modulate = Color(1, 1, 1, 0)
+texture_filter = 2
+texture = ExtResource("2_m8h1n")
+polygon = PackedVector2Array(376, 160, 402, 160, 402, 173, 376, 173)
+uv = PackedVector2Array(644.5594, 960.55554, 692.5781, 960.55554, 692.5781, 984.56946, 644.5594, 984.56946)
 
 [node name="Bounds" type="StaticBody2D" parent="." unique_id=303871075]
 collision_mask = 0
@@ -196,7 +192,6 @@ limit_bottom = 360
 target = NodePath("../World/Player")
 
 [node name="DebugOverlay" parent="." unique_id=1798505364 node_paths=PackedStringArray("player") instance=ExtResource("11_juvcc")]
-visible = false
 player = NodePath("../World/Player")
 
 [node name="DialogueBox" parent="." unique_id=1403728929 node_paths=PackedStringArray("player") instance=ExtResource("12_rdw6i")]

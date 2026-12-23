@@ -35,7 +35,7 @@ At 3:58, fourteen-year-old Darius sells Sergio the stereo for $50 at his aunt’
   The second try lands, Dad turns to Sergio, and the coffee is ready. It's
   wordless and optional (talking to Dad again after it plays the shelves
   line). Wrong directions only flash the prompt. `pro_lesson_done`.
-- **Gloria Pizza plate** on the counter and the **JHS 194 gym shirt**
+- **Gloria Pizza plate** on the counter and the **JHS 914 gym shirt**
   (MORALES on the tag) over a chair. Both are labelled stand-ins until
   there's art. There's no inspection text, because the script gives none.
 - **Street hockey** ("Car!", QUEENS_DEEP_CUTS.md). After Alex falls in,
@@ -237,7 +237,7 @@ street and most props. Still missing, all outside that pack by its README:
 | Ettore behind the wheel | seen through Sergio's window; a label now |
 | Sound effects | horn, door/phone click, receiver bump, dial tone, keys, cart rattle on stairs, zip, phone ring; synthesized placeholders now |
 | Backgrounds at native 640x360 | optional: the 1182x665 halves are scaled down |
-| Coffee pot, Gloria Pizza plate, JHS 194 gym shirt | unlabelled coloured blocks on the stove, counter and chair since the 2026-12-20 polish pass (captions now only with F3); not interactive |
+| Coffee pot, Gloria Pizza plate, JHS 914 gym shirt | unlabelled coloured blocks on the stove, counter and chair since the 2026-12-20 polish pass (captions now only with F3); not interactive |
 | Boxing lesson | Dad's palms-up pose uses `reach_high`; Sergio's taps are a nudge; a jab pose would help |
 | Street hockey | kids (stick holder, goalie), sticks, ball, goal, a passing car (the sedan tinted now), paired lift/drag of the goal |
 | Morales kitchen, 2002 | the memory reuses the 1990 painting, so Mom's shoes are still on the table; needs an emptier 2002 variant from the same camera |

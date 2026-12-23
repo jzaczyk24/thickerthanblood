@@ -124,7 +124,7 @@ func _statuses() -> Dictionary:
 		_save(s, STATUSES + row[0] + ".tres")
 		out[row[0]] = load(STATUSES + row[0] + ".tres")
 	# Tagged statuses the equipment immunities answer (Mirrored Aviators,
-	# the Knicks ring, the gym shirt).
+	# the Rooks ring, the gym shirt).
 	for row: Array in [
 		["blinded", "PLACEHOLDER Blind", [&"blind"], {"technique_percent": -50}],
 		["despair", "PLACEHOLDER Despair", [&"despair"], {"strength_percent": -25}],

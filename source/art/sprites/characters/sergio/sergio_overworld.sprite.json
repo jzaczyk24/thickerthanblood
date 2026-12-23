@@ -1,0 +1,13 @@
+{
+	"source": "sergio_overworld.aseprite",
+	"export": "characters/sergio/sergio_overworld",
+	"kind": "character8",
+	"cell": [48, 64],
+	"anchor": [24, 64],
+	"columns": 5,
+	"idle_frames": 1,
+	"walk_frames": 4,
+	"idle_fps": 5,
+	"walk_fps": 8,
+	"import_sheet": "res://assets/characters/sergio/sergio_sheet.png"
+}

@@ -4,8 +4,14 @@ extends RefCounted
 ## party of up to four against one or more enemies. The combat scene drives
 ## it and shows what happened; tests drive it directly with a seeded RNG.
 ##
-## Turns come from a [TurnTimeline]: faster fighters act more often, so an
-## enemy can act several times in a row. On a party member's turn call one
+## Turns come from a [TurnTimeline], an ATB clock (ADR 0037): faster
+## fighters' gauges fill sooner, so they act more often and an enemy can act
+## several times in a row. An enemy acts as soon as its gauge is full; a
+## party member whose gauge is full waits in [member ready_party] for a
+## command, as long as the player likes. With [member realtime] off (tests,
+## simulations) time jumps straight to the next ready fighter after every
+## action, which is Wait mode with instant decisions; the combat scene turns
+## it on and runs the clock with [method advance]. On a party member's turn call one
 ## command ([method attack], [method use_skill], [method guard],
 ## [method use_item], [method escape]); they act for whoever's turn it is.
 ## On an enemy's turn call [method run_enemy_turn]. A refused command
@@ -18,6 +24,9 @@ extends RefCounted
 ## each step; the Signature and Ultimate commands run them.
 
 signal turn_started(actor: Combatant)
+## A charged action went off or was announced, or someone was interrupted:
+## nothing the scene must answer, only show (ADR 0037).
+signal charge_changed(actor: Combatant)
 signal action_resolved(action: BattleAction)
 signal ended(outcome: Outcome)
 
@@ -70,6 +79,24 @@ var outcome: Outcome = Outcome.ONGOING
 ## Turns started so far, anyone's.
 var turn_count: int = 0
 var timeline: TurnTimeline
+## ATB (ADR 0037): party members whose gauge is full and who wait for a
+## command, in the order they became ready. Holding never stops the clock.
+var ready_party: Array[Combatant] = []
+## False: time jumps to the next ready fighter after each action (tests,
+## simulations: Wait mode with instant decisions). True: only [method advance]
+## moves the clock (the combat scene).
+var realtime: bool = false
+## Charged actions waiting to go off: actor -> {"run": Callable, "ability":
+## AbilityData, "target": Combatant}.
+var _queued: Dictionary[Combatant, Dictionary] = {}
+var _running_queued: bool = false
+## The ready party member the player last picked; commands return to them
+## after an enemy acts in between.
+var _selected: Combatant
+## Beats of the clock already counted for time-based statuses.
+var _beats_done: int = 0
+## Interruptions landed on each fighter this fight (diminishing returns).
+var _interrupts_taken: Dictionary[Combatant, int] = {}
 ## Whether Escape is allowed (eligible encounters only).
 var can_escape: bool = false
 ## Fatal protection: [code]func(hit: BattleAction.Hit, damage: int) -> int[/code]
@@ -144,7 +171,7 @@ func _init(player_state: CharacterState, enemy_states: Array[CharacterState],
 	for enemy_state: CharacterState in enemy_states:
 		enemies.append(Combatant.new(enemy_state, Combatant.Side.ENEMY, enemies.size()))
 	timeline = TurnTimeline.new(func(actor: Object) -> float:
-		return float((actor as Combatant).get_speed()))
+		return (actor as Combatant).get_atb_rate())
 	inventory = items
 	_rng = rng if rng != null else RandomNumberGenerator.new()
 	if rng == null:
@@ -296,9 +323,11 @@ func is_over() -> bool:
 	return outcome != Outcome.ONGOING
 
 
-## True on any party member's turn.
+## True when a party member can take a command: one of [member ready_party]
+## is picked (or a charged party action is going off).
 func is_player_turn() -> bool:
-	return not is_over() and _current != null and _current.is_party()
+	return not is_over() and _current != null and _current.is_party() \
+			and (_running_queued or ready_party.has(_current))
 
 
 func get_everyone() -> Array[Combatant]:
@@ -387,7 +416,8 @@ func _scheduled_speed(fighter: Object, turns: int, added: Dictionary, removed: D
 	for status: StatusData in fresh:
 		if status.duration > turns:
 			percent += status.speed_percent
-	return float(maxi(base + base * percent / 100, 0))
+	var rate: int = c.kit.atb_rate_percent() if c.kit != null else 0
+	return float(maxi(base + base * percent / 100, 0)) * (100 + rate) / 100.0
 
 
 ## Who [param ability] can be aimed at by whoever's turn it is.
@@ -482,6 +512,10 @@ func use_skill(ability: AbilityData, target: Combatant = null, pick: int = 0) ->
 		return null
 	if ability.is_single_target() and not get_targets(ability).has(target):
 		return null
+	var charged: BattleAction = _charge(ability, target,
+			func(on: Combatant) -> BattleAction: return use_skill(ability, on, pick))
+	if charged != null:
+		return charged
 	return _run_skill(_current, ability, target, {"pick": pick})
 
 
@@ -519,6 +553,11 @@ func use_signature(index: int, target: Combatant = null) -> BattleAction:
 	var option: KitOption = options[index]
 	if option.target >= 0 and _is_single(option.target) and not get_signature_targets(index).has(target):
 		return null
+	if option.ability != null:
+		var charged: BattleAction = _charge(option.ability, target,
+				func(on: Combatant) -> BattleAction: return use_signature(index, on))
+		if charged != null:
+			return charged
 	return _current.kit.use_signature(index, target)
 
 
@@ -1244,6 +1283,9 @@ func _maybe_counter(action: BattleAction, by: Combatant, on: Combatant, ability:
 
 ## On-hit effects against an enemy that's still standing.
 func _after_hit(by: Combatant, on: Combatant, ability: AbilityData, hit: BattleAction.Hit) -> void:
+	if ability.interrupt_work > 0 and not hit.counter:
+		# Cut the Line (ADR 0037): delays a charge or a held telegraph.
+		interrupt(on, float(ability.interrupt_work), hit)
 	if ability.guard_break:
 		on.guarding = false
 		on.exposed = true
@@ -1367,6 +1409,8 @@ func _depart(fighter: Combatant) -> void:
 	fighter.departed = true
 	if timeline.has(fighter):
 		timeline.remove(fighter)
+	ready_party.erase(fighter)
+	_queued.erase(fighter)
 	fighter.clear_for_knockout()
 
 
@@ -1544,6 +1588,9 @@ func _finish(action: BattleAction, recovery: float) -> BattleAction:
 	var actor: Combatant = action.actor
 	if actor.kit != null:
 		recovery += actor.kit.recovery_extra()
+	var efficiency: int = actor.recovery_percent()
+	if efficiency != 0:
+		recovery = recovery * (100 + efficiency) / 100.0
 	_end_turn(actor, recovery, action)
 	firearms.on_action(action)
 	if not actor.is_party():
@@ -1600,8 +1647,16 @@ func _end_turn(actor: Combatant, recovery: float, action: BattleAction) -> void:
 		actor.stun_immune = false
 	actor.turns_taken += 1
 	_current = null
+	ready_party.erase(actor)
+	_queued.erase(actor)
 	if timeline.has(actor):
-		timeline.finish_turn(actor, recovery)
+		# A committing move leaves its user recovering (ADR 0037).
+		var recovering: float = float(action.ability.recovery_work) if action.ability != null \
+				and action.kind in [BattleAction.Kind.ATTACK, BattleAction.Kind.SPECIAL,
+				BattleAction.Kind.CALL, BattleAction.Kind.ULTIMATE] else 0.0
+		if actor.kit != null:
+			recovering += actor.kit.recovering_extra(action)
+		timeline.finish_turn(actor, recovery, recovering)
 
 
 func _collect_knockouts(action: BattleAction) -> void:
@@ -1609,59 +1664,282 @@ func _collect_knockouts(action: BattleAction) -> void:
 		if fighter.is_out() and not fighter.departed and fighter.kit != null and fighter.kit.hold_knockout(action):
 			continue
 		if fighter.is_out() and timeline.has(fighter):
-			# At zero HP, out of the queue until revived.
+			# At zero HP, out of the queue until revived; a held turn or a
+			# charged action is lost.
 			timeline.remove(fighter)
+			ready_party.erase(fighter)
+			_queued.erase(fighter)
 			fighter.clear_for_knockout()
 			if not fighter.departed and not action.knocked_out.has(fighter):
 				action.knocked_out.append(fighter)
 	_clear_watch()
 
 
+## After every action: back to a ready party member if one is waiting (the
+## one the player picked last, if still ready), else, unless the clock is
+## run in real time, on to the next fighter whose gauge fills.
 func _next_turn() -> void:
-	while true:
-		_current = timeline.next() as Combatant
-		turn_count += 1
-		_current.guarding = false
-		_current.covering = null
-		_current.guard_cover = false
-		_current.guard_contact = -1
-		_current.staggered = false
-		_current.on_bonus_turn = _current.next_is_bonus
-		_current.next_is_bonus = false
-		_health_at_start.clear()
-		for fighter: Combatant in get_everyone():
-			_health_at_start[fighter] = fighter.state.health
-		if _current.kit != null:
-			_current.kit.on_turn_start()
-		if _current.gear != null:
-			_current.gear.on_turn_start()
-		var lost: BattleAction
-		if _current.incapacitated_turns > 0:
-			# The Taser: one lost turn per remaining count, then immunity.
-			var downed: Combatant = _current
-			downed.incapacitated_turns -= 1
-			if downed.incapacitated_turns == 0:
-				downed.statuses = downed.statuses.filter(func(e: StatusEffect) -> bool: return not e.data.stun)
-				downed.stun_immune = true
-			lost = BattleAction.new(BattleAction.Kind.STUNNED, downed, downed)
-		elif _current.is_stunned():
-			# A stun loses one action, then one action of immunity.
-			var stunned: Combatant = _current
-			stunned.statuses = stunned.statuses.filter(func(e: StatusEffect) -> bool: return not e.data.stun)
-			stunned.stun_immune = true
-			lost = BattleAction.new(BattleAction.Kind.STUNNED, stunned, stunned)
-		elif _current.skip_next:
-			_current.skip_next = false
-			lost = BattleAction.new(BattleAction.Kind.LOST_TURN, _current, _current)
-		else:
-			break
-		turn_started.emit(lost.actor)
-		_end_turn(lost.actor, TurnTimeline.STANDARD, lost)
-		_resolve_after(lost)
-		action_resolved.emit(lost)
-		if _check_end():
+	for member: Combatant in ready_party.duplicate():
+		if is_over():
 			return
-	turn_started.emit(_current)
+		if ready_party.has(member) and _loses_turn(member):
+			ready_party.erase(member)
+			_lose_turn(member)
+	if is_over():
+		return
+	if not ready_party.is_empty():
+		_current = _selected if ready_party.has(_selected) else ready_party[0]
+		timeline.begin(_current)
+		_snapshot_health()
+		return
+	_current = null
+	while not realtime and not is_over() and _current == null:
+		if timeline.get_actors().is_empty():
+			return
+		_run_clock(INF)
+
+
+## Realtime (the combat scene): runs the clock for up to [param time] while
+## nobody is acting, stopping early when someone's gauge fills or a charge
+## goes off. Ready party members wait without stopping it. Returns the
+## clock time used (0 while an enemy is about to act or the fight is over).
+func advance(time: float) -> float:
+	if is_over() or time <= 0.0 or (_current != null and not _current.is_party()):
+		return 0.0
+	return _run_clock(time)
+
+
+## True while an enemy whose gauge filled is waiting for
+## [method run_enemy_turn] (the scene shows its intent first).
+func is_enemy_turn() -> bool:
+	return not is_over() and _current != null and not _current.is_party()
+
+
+## Picks which ready party member the next command is for. False if
+## [param member] isn't ready or an enemy is acting.
+func select(member: Combatant) -> bool:
+	if is_over() or not ready_party.has(member) or is_enemy_turn():
+		return false
+	_current = member
+	_selected = member
+	timeline.begin(member)
+	_snapshot_health()
+	return true
+
+
+## How full [param fighter]'s ATB gauge is, 0 to 1.
+func get_gauge(fighter: Combatant) -> float:
+	return timeline.get_gauge(fighter)
+
+
+## True while [param fighter] prepares a charged action (or an enemy holds a
+## telegraphed move): the moment an interruption can land.
+func is_charging(fighter: Combatant) -> bool:
+	return _queued.has(fighter) or (not fighter.is_party() and not fighter.commitment.is_empty())
+
+
+## True while [param fighter] can be punished (Easy Money): staggered, left
+## open (a broken guard, a blow that failed), or still recovering from a
+## heavy commitment. Not while it merely holds a telegraph: that is the
+## moment to answer it (or Cut the Line), and the opening comes after.
+func is_vulnerable(fighter: Combatant) -> bool:
+	return not fighter.is_out() and (fighter.staggered or fighter.exposed or timeline.is_recovering(fighter))
+
+
+## The charged action [param fighter] is preparing, or null.
+func get_queued_ability(fighter: Combatant) -> AbilityData:
+	return _queued[fighter].get("ability") as AbilityData if _queued.has(fighter) else null
+
+
+## Charge work [param ability] needs before it goes off for [param by].
+func charge_of(by: Combatant, ability: AbilityData) -> float:
+	if ability == null or ability.charge_work <= 0:
+		return 0.0
+	var work: float = float(ability.charge_work)
+	if by != null and by.kit != null:
+		work = work * maxi(100 + by.kit.charge_percent(ability), 0) / 100.0
+	return work
+
+
+## If [param ability] charges, the current party member starts preparing it
+## (their turn ends; [param run], the same command as
+## [code]func(target: Combatant) -> BattleAction[/code], goes off when the
+## charge is done) and the announcement is returned. Null if it doesn't
+## charge.
+func _charge(ability: AbilityData, target: Combatant, run: Callable) -> BattleAction:
+	if _running_queued or _current == null or not _current.is_party():
+		return null
+	var work: float = charge_of(_current, ability)
+	if work <= 0.0:
+		return null
+	var actor: Combatant = _current
+	_queued[actor] = {"run": run, "ability": ability, "target": target}
+	ready_party.erase(actor)
+	_current = null
+	timeline.start_charge(actor, work, ability.priority)
+	var action := BattleAction.new(BattleAction.Kind.CHARGE, actor, target)
+	action.ability = ability
+	action.notes.append("%s prepares %s." % [actor.get_display_name(), ability.display_name])
+	action_resolved.emit(action)
+	charge_changed.emit(actor)
+	_next_turn()
+	return action
+
+
+## A charged action's time is up: it goes off now, at its target if it can,
+## else wherever it still can. If nothing is left to aim at, the fighter
+## gets their turn back.
+func _release(actor: Combatant) -> void:
+	var queued: Dictionary = _queued[actor]
+	_queued.erase(actor)
+	if _current != null and _current.is_party() and _current != actor:
+		_selected = _current
+	_current = actor
+	timeline.begin(actor)
+	_snapshot_health()
+	_running_queued = true
+	var run: Callable = queued["run"]
+	var done: BattleAction = run.call(queued.get("target") as Combatant)
+	if done == null and queued.get("target") != null:
+		var fallback: Array[Combatant] = get_targets(queued["ability"] as AbilityData)
+		if not fallback.is_empty():
+			done = run.call(fallback[0])
+	_running_queued = false
+	if done == null and not is_over():
+		# Nothing left to do it to: the turn comes back.
+		_current = null
+		_make_ready(actor, false)
+	charge_changed.emit(actor)
+
+
+## Delays [param on]'s charged action or telegraphed move by up to
+## [param work] (Cut the Line). Each interruption the same fighter takes is
+## worth less than the last, bosses and moves that can't be interrupted
+## shrug it off. Returns the delay that landed.
+func interrupt(on: Combatant, work: float, hit: BattleAction.Hit = null) -> float:
+	if work <= 0.0 or on.is_out() or not timeline.has(on) or not is_charging(on):
+		return 0.0
+	var ability: AbilityData = get_queued_ability(on)
+	if ability == null and not on.is_party():
+		ability = on.commitment.get("ability") as AbilityData
+	if ability != null and not ability.interruptible:
+		if hit != null:
+			hit.resisted = true
+		return 0.0
+	var taken: int = _interrupts_taken.get(on, 0)
+	var delay: float = work / float(1 + taken)
+	if on.is_boss():
+		delay *= 0.5
+	_interrupts_taken[on] = taken + 1
+	var before: float = timeline.get_work(on)
+	timeline.shift(on, delay)
+	var landed: float = timeline.get_work(on) - before
+	if hit != null:
+		hit.work_shift += landed
+		hit.interrupted = landed > 0.0
+	charge_changed.emit(on)
+	return landed
+
+
+## Runs the clock to the next event or for [param limit], counting beats on
+## the way, and starts whatever is due. Returns the time used.
+func _run_clock(limit: float) -> float:
+	var picked: Object = timeline.advance(limit)
+	var used: float = timeline.last_elapsed
+	_count_beats()
+	if picked != null:
+		var fighter: Combatant = picked as Combatant
+		if _queued.has(fighter):
+			_release(fighter)
+		else:
+			_make_ready(fighter, true)
+	return used
+
+
+## Time-based statuses (ADR 0037) lose a beat each time the clock passes one.
+func _count_beats() -> void:
+	var beats: int = floori(timeline.get_clock() / TurnTimeline.BEAT + TurnTimeline.EPSILON)
+	while _beats_done < beats:
+		_beats_done += 1
+		for fighter: Combatant in get_everyone():
+			fighter.tick_time_statuses()
+
+
+## [param fighter]'s gauge is full: its turn begins (guard ends, kits'
+## turn-start hooks, a stun or a lost turn costs it now). An enemy acts at
+## once; a party member waits in [member ready_party]. [param fresh] is
+## false when a turn comes back unused (a charge with nothing left to hit).
+func _make_ready(fighter: Combatant, fresh: bool) -> void:
+	if fresh:
+		turn_count += 1
+		fighter.guarding = false
+		fighter.covering = null
+		fighter.guard_cover = false
+		fighter.guard_contact = -1
+		fighter.staggered = false
+		fighter.on_bonus_turn = fighter.next_is_bonus
+		fighter.next_is_bonus = false
+		if fighter.kit != null:
+			fighter.kit.on_turn_start()
+		if fighter.gear != null:
+			fighter.gear.on_turn_start()
+		if _loses_turn(fighter):
+			_lose_turn(fighter)
+			return
+	if fighter.is_party():
+		ready_party.append(fighter)
+		timeline.hold(fighter)
+		if _current == null:
+			_current = fighter
+			timeline.begin(fighter)
+	else:
+		if _current != null and _current.is_party():
+			_selected = _current
+		_current = fighter
+		timeline.begin(fighter)
+	_snapshot_health()
+	turn_started.emit(fighter)
+
+
+## True if [param fighter]'s turn is lost to a stun, the Taser or Double or
+## Nothing.
+func _loses_turn(fighter: Combatant) -> bool:
+	return fighter.incapacitated_turns > 0 or fighter.is_stunned() or fighter.skip_next
+
+
+## Spends [param fighter]'s turn on what it lost it to.
+func _lose_turn(fighter: Combatant) -> void:
+	var lost: BattleAction
+	if fighter.incapacitated_turns > 0:
+		# The Taser: one lost turn per remaining count, then immunity.
+		fighter.incapacitated_turns -= 1
+		if fighter.incapacitated_turns == 0:
+			fighter.statuses = fighter.statuses.filter(func(e: StatusEffect) -> bool: return not e.data.stun)
+			fighter.stun_immune = true
+		lost = BattleAction.new(BattleAction.Kind.STUNNED, fighter, fighter)
+	elif fighter.is_stunned():
+		# A stun loses one action, then one action of immunity.
+		fighter.statuses = fighter.statuses.filter(func(e: StatusEffect) -> bool: return not e.data.stun)
+		fighter.stun_immune = true
+		lost = BattleAction.new(BattleAction.Kind.STUNNED, fighter, fighter)
+	else:
+		fighter.skip_next = false
+		lost = BattleAction.new(BattleAction.Kind.LOST_TURN, fighter, fighter)
+	var was: Combatant = _current
+	_current = fighter
+	_snapshot_health()
+	turn_started.emit(fighter)
+	_end_turn(fighter, TurnTimeline.STANDARD, lost)
+	_resolve_after(lost)
+	action_resolved.emit(lost)
+	_current = was if was != fighter and was != null and ready_party.has(was) else null
+	_check_end()
+
+
+func _snapshot_health() -> void:
+	_health_at_start.clear()
+	for fighter: Combatant in get_everyone():
+		_health_at_start[fighter] = fighter.state.health
 
 
 func _check_end() -> bool:
@@ -1680,6 +1958,8 @@ func _end(result: Outcome) -> void:
 	outcome = result
 	_restore_gear()
 	_current = null
+	ready_party.clear()
+	_queued.clear()
 	_watch.clear()
 	# Everyone left standing gave up or ran: a peaceful win, full progression.
 	if result == Outcome.VICTORY and enemies.all(func(e: Combatant) -> bool: return e.departed):

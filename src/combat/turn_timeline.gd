@@ -1,6 +1,16 @@
 class_name TurnTimeline
 extends RefCounted
-## Who acts next, by speed (docs/COMBAT_DESIGN.md, "Turn order"; ADR 0010).
+## The ATB clock and every fighter's gauge (ADR 0037; was the turn queue of
+## ADR 0010, same arithmetic). Who acts next, by speed.
+##
+## ATB (ADR 0037): the clock runs in [method advance], never on its own. A
+## fighter whose work reaches zero is ready: [Battle] either lets it act at
+## once (enemies) or [method hold]s it (a party member waiting for the
+## player), and a held fighter no longer stops the clock. A fighter can also
+## spend its work [method start_charge]-ing an action that goes off when the
+## work runs out, and refill after acting with extra "exposed" work, during
+## which it is recovering. [method next] is [method advance] to the next
+## event, which is how tests and the Wait mode with instant decisions step.
 ##
 ## Every actor has work remaining. Time runs until somebody's work reaches
 ## zero, taking elapsed time x effective SPD off everyone; that actor takes a
@@ -29,6 +39,10 @@ const FORECAST_LENGTH: int = 8
 ## Times this close count as a tie.
 const EPSILON: float = 0.000001
 
+## Clock time of one beat: a SPD 10 fighter's standard refill. Durations
+## that run on time (ADR 0037) count beats.
+const BEAT: float = 10.0
+
 ## Effective SPD of an actor: [code]func(actor: Object) -> float[/code].
 ## Below 1 counts as 1, so nobody stops forever.
 var speed_of: Callable
@@ -38,6 +52,8 @@ var _entries: Dictionary[Object, Entry] = {}
 var _clock: float = 0.0
 var _current: Object = null
 var _next_order: int = 0
+## Clock time the last [method advance] used.
+var last_elapsed: float = 0.0
 
 
 class Entry:
@@ -46,12 +62,26 @@ class Entry:
 	var since: float = 0.0
 	## Encounter order, for the final tie-break.
 	var order: int = 0
+	## Size of the gauge being filled: the gauge shows 1 - work / fill.
+	## Work above it is recovery (the actor is exposed).
+	var fill: float = START_WORK
+	## Ready and waiting for a command: the clock passes it by.
+	var held: bool = false
+	## The work counts down a charged action, not a refill.
+	var charging: bool = false
+	## Breaks exact ties before the longest wait does (a charged action's
+	## priority; 0 otherwise).
+	var priority: int = 0
 
 	func copy() -> Entry:
+		# Held and charging stay behind: a forecast treats a held actor as
+		# acting now and a charge as its next turn.
 		var entry := Entry.new()
 		entry.work = work
 		entry.since = since
 		entry.order = order
+		entry.fill = fill
+		entry.priority = priority
 		return entry
 
 
@@ -64,9 +94,13 @@ func _init(speed: Callable) -> void:
 func add(actor: Object, work: float = START_WORK) -> void:
 	if _entries.has(actor):
 		_entries[actor].work = clampf(work, MIN_WORK, MAX_WORK)
+		_entries[actor].fill = maxf(_entries[actor].work, 1.0)
+		_entries[actor].held = false
+		_entries[actor].charging = false
 		return
 	var entry := Entry.new()
 	entry.work = clampf(work, MIN_WORK, MAX_WORK)
+	entry.fill = maxf(entry.work, 1.0)
 	entry.since = _clock
 	entry.order = _next_order
 	_next_order += 1
@@ -109,32 +143,117 @@ func get_current() -> Object:
 ## [method finish_turn] when it has acted. Null if nobody is in the timeline.
 func next() -> Object:
 	assert(_current == null, "finish the current turn first")
-	var picked: Object = _pick(_entries, _clock)
-	if picked == null:
-		return null
-	var elapsed: float = _time_to_ready(_entries[picked], picked)
-	_advance(_entries, elapsed)
-	_clock += elapsed
-	_entries[picked].work = 0.0
+	var picked: Object = advance(INF)
 	_current = picked
 	return picked
 
 
-## Ends [param actor]'s turn: it refills with [param recovery] work.
-func finish_turn(actor: Object, recovery: float = STANDARD) -> void:
+## Runs the clock for up to [param limit], stopping early when an actor
+## that isn't held reaches zero work (it's ready, or its charge is done).
+## Returns that actor, its work at zero, or null if time ran out first.
+## [member last_elapsed] says how much clock time passed. Exact: the clock
+## stops at the event, so cutting the same time into more pieces finds the
+## same events in the same order.
+func advance(limit: float) -> Object:
+	last_elapsed = 0.0
+	var picked: Object = _pick(_entries, _clock)
+	if picked == null:
+		if limit < INF:
+			_clock += limit
+			last_elapsed = limit
+		return null
+	var elapsed: float = _time_to_ready(_entries[picked], picked)
+	if elapsed > limit + EPSILON:
+		_advance(_entries, limit)
+		_clock += limit
+		last_elapsed = limit
+		return null
+	_advance(_entries, elapsed)
+	_clock += elapsed
+	last_elapsed = elapsed
+	_entries[picked].work = 0.0
+	return picked
+
+
+## Makes [param actor] the one acting now.
+func begin(actor: Object) -> void:
+	_current = actor
+
+
+## Keeps ready [param actor] waiting for a command: full gauge, and the
+## clock no longer stops for it.
+func hold(actor: Object) -> void:
+	if _entries.has(actor):
+		_entries[actor].held = true
+		_entries[actor].charging = false
+		_entries[actor].work = 0.0
+
+
+func is_held(actor: Object) -> bool:
+	return _entries.has(actor) and _entries[actor].held
+
+
+## [param actor] spends [param work] preparing an action that goes off when
+## the work runs out (Alex's bigger calls). Shifts delay it like a turn.
+func start_charge(actor: Object, work: float, priority: int = 0) -> void:
+	if not _entries.has(actor):
+		return
+	if _current == actor:
+		_current = null
+	var entry: Entry = _entries[actor]
+	entry.held = false
+	entry.charging = true
+	entry.priority = priority
+	entry.work = clampf(work, 1.0, MAX_WORK)
+	entry.fill = entry.work
+	entry.since = _clock
+
+
+func is_charging(actor: Object) -> bool:
+	return _entries.has(actor) and _entries[actor].charging
+
+
+## True while [param actor] is still recovering from what it did (work above
+## its gauge): exposed, its gauge not filling yet.
+func is_recovering(actor: Object) -> bool:
+	return _entries.has(actor) and not _entries[actor].held \
+			and _entries[actor].work > _entries[actor].fill + EPSILON
+
+
+## How full [param actor]'s gauge is, 0 to 1 (a charge fills it too).
+## 1 when held or acting, 0 while recovering or not in the fight.
+func get_gauge(actor: Object) -> float:
+	if not _entries.has(actor):
+		return 0.0
+	var entry: Entry = _entries[actor]
+	if entry.held or actor == _current:
+		return 1.0
+	return clampf(1.0 - entry.work / maxf(entry.fill, 1.0), 0.0, 1.0)
+
+
+## Ends [param actor]'s turn: it refills with [param recovery] work, after
+## [param exposed] more work of recovery.
+func finish_turn(actor: Object, recovery: float = STANDARD, exposed: float = 0.0) -> void:
 	if _current == actor:
 		_current = null
 	if _entries.has(actor):
-		_entries[actor].work = clampf(recovery, MIN_WORK, MAX_WORK)
-		_entries[actor].since = _clock
+		var entry: Entry = _entries[actor]
+		entry.held = false
+		entry.charging = false
+		entry.priority = 0
+		entry.fill = maxf(clampf(recovery, MIN_WORK, MAX_WORK), 1.0)
+		entry.work = clampf(recovery, MIN_WORK, MAX_WORK) + maxf(exposed, 0.0)
+		entry.since = _clock
 
 
 ## Advance (negative) or delay (positive) [param actor] by [param amount]
-## work, clamped to 0-160. Does nothing to the actor mid-turn.
+## work, clamped to 0-160. Does nothing to the actor mid-turn or to one
+## that is ready and waiting.
 func shift(actor: Object, amount: float) -> void:
-	if not _entries.has(actor) or actor == _current:
+	if not _entries.has(actor) or actor == _current or _entries[actor].held:
 		return
-	_entries[actor].work = clampf(_entries[actor].work + amount, MIN_WORK, MAX_WORK)
+	var entry: Entry = _entries[actor]
+	entry.work = clampf(entry.work + amount, MIN_WORK, maxf(MAX_WORK, entry.work))
 
 
 ## The next [param count] actions, soonest first, repeats included. The
@@ -213,13 +332,16 @@ func _time_to_ready(entry: Entry, actor: Object, overrides: Dictionary[Object, f
 	return entry.work / _speed(actor, overrides)
 
 
-## Soonest to reach zero; ties go to the longest wait, then encounter order.
+## Soonest to reach zero; ties go to the higher priority, then the longest
+## wait, then encounter order.
 func _pick(entries: Dictionary[Object, Entry], clock: float,
 		overrides: Dictionary[Object, float] = {}) -> Object:
 	var best: Object = null
 	var best_time: float = INF
 	for actor: Object in entries:
 		var entry: Entry = entries[actor]
+		if entry.held:
+			continue
 		var time: float = _time_to_ready(entry, actor, overrides)
 		if best == null or time < best_time - EPSILON:
 			best = actor
@@ -228,7 +350,10 @@ func _pick(entries: Dictionary[Object, Entry], clock: float,
 			var other: Entry = entries[best]
 			var waited: float = clock - entry.since
 			var other_waited: float = clock - other.since
-			if waited > other_waited + EPSILON \
+			if entry.priority != other.priority:
+				if entry.priority > other.priority:
+					best = actor
+			elif waited > other_waited + EPSILON \
 					or (absf(waited - other_waited) <= EPSILON and entry.order < other.order):
 				best = actor
 	return best
@@ -239,4 +364,6 @@ func _advance(entries: Dictionary[Object, Entry], elapsed: float,
 	if elapsed <= 0.0:
 		return
 	for actor: Object in entries:
+		if entries[actor].held:
+			continue
 		entries[actor].work = maxf(entries[actor].work - elapsed * _speed(actor, overrides), 0.0)

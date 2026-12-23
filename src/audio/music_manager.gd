@@ -373,6 +373,12 @@ func push_override(ref: Variant, fade: float = DEFAULT_FADE, volume_db: float = 
 		saved.cue = _current
 		saved.position = channel.player.get_playback_position()
 		saved.volume_db = _current_volume_db
+	elif _held != null:
+		# A fight during a confirmation cue: come back to what was waiting.
+		saved.cue = _held.cue
+		saved.position = _held.from_position
+		saved.volume_db = _held.volume_db
+		_held = null
 	_overrides.append(saved)
 	return play(cue, fade, volume_db, 0.0, true)
 

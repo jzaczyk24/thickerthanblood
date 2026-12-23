@@ -81,6 +81,8 @@ func _pad_pick(combat: CombatScene, row: int) -> void:
 ## Waits for someone's command menu (their id), or &"" once the fight is over.
 func _next_turn(combat: CombatScene) -> StringName:
 	for i: int in 600:
+		# The ATB clock runs in real time (ADR 0037): skip to the next event.
+		combat.fast_forward()
 		if combat.mode == CombatScene.Mode.ENDED:
 			return &""
 		if combat.mode == CombatScene.Mode.COMMAND:

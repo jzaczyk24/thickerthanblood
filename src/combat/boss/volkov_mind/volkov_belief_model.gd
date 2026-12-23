@@ -32,9 +32,11 @@ const GEAR_HELP: StringName = &"gear_help"
 const PARTNER: StringName = &"partner"
 ## Braces for his blows: takes them on the guard instead of eating them.
 const BRACES: StringName = &"braces"
+## Cuts into his windups (ADR 0037): repeated interruption.
+const CUTS_IN: StringName = &"cuts_in"
 
 const HYPOTHESES: Array[StringName] = [THREAT, STURDY, HEALER, CALLER, GUARDIAN, EVASIVE, PREDICTABLE,
-		SPENDING, DISRUPTABLE, SUPPORT_ROLE, GEAR_HELP, PARTNER, BRACES]
+		SPENDING, DISRUPTABLE, SUPPORT_ROLE, GEAR_HELP, PARTNER, BRACES, CUTS_IN]
 
 ## How much older evidence still counts after each of his turns.
 const FADE: float = 0.94

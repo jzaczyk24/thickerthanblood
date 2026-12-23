@@ -1,0 +1,122 @@
+{
+ "about": "Every dataset and document a layer may cite. committed=false sources are references only: link them, never copy their content into the repository. shows_2002 marks evidence good enough for verified_2002.",
+ "sources": {
+  "story_bible": {
+   "title": "docs/STORY_BIBLE.md and docs/QUEENS_DEEP_CUTS.md",
+   "date": "2026",
+   "retrieved": "2026-12-23",
+   "license": "Project's own",
+   "committed": true,
+   "url": "docs/STORY_BIBLE.md"
+  },
+  "game_maps": {
+   "title": "tools/data/whitestone_streets.json",
+   "date": "2026",
+   "retrieved": "2026-12-23",
+   "license": "Project's own; street data derived from OpenStreetMap (ODbL)",
+   "committed": true,
+   "url": "tools/data/whitestone_streets.json"
+  },
+  "graybox_tables": {
+   "title": "tools/data/graybox/ (PR 57, unmerged)",
+   "date": "2026-12-23",
+   "retrieved": "2026-12-23",
+   "license": "Project's own; points derived from OpenStreetMap (ODbL)",
+   "committed": true,
+   "url": "https://github.com/jzaczyk24/thickerthanblood/pull/57"
+  },
+  "overture_places_infra": {
+   "title": "Overture Maps places and infrastructure, release 2026-12-16.0 (used only to position named points)",
+   "date": "2026-12 (contemporary)",
+   "retrieved": "2026-12-23",
+   "license": "CDLA Permissive 2.0 / Apache 2.0 (places, by record); ODbL (infrastructure)",
+   "committed": true,
+   "url": "https://docs.overturemaps.org/attribution/"
+  },
+  "subway_history": {
+   "title": "Wikipedia articles on the E, G, V services and Queens stations",
+   "date": "various, describing 2001-2002",
+   "retrieved": "2026-12-23",
+   "license": "CC BY-SA 4.0 (facts cited, no text copied)",
+   "committed": true,
+   "shows_2002": true,
+   "url": "https://en.wikipedia.org/wiki/E_(New_York_City_Subway_service)"
+  },
+  "wikipedia_gantry": {
+   "title": "Wikipedia: Gantry Plaza State Park",
+   "date": "describes 1998 opening",
+   "retrieved": "2026-12-23",
+   "license": "CC BY-SA 4.0 (facts cited, no text copied)",
+   "committed": true,
+   "shows_2002": true,
+   "url": "https://en.wikipedia.org/wiki/Gantry_Plaza_State_Park"
+  },
+  "wikipedia_pepsi": {
+   "title": "Wikipedia: Pepsi-Cola sign",
+   "date": "describes location until 2004",
+   "retrieved": "2026-12-23",
+   "license": "CC BY-SA 4.0 (facts cited, no text copied)",
+   "committed": true,
+   "shows_2002": true,
+   "url": "https://en.wikipedia.org/wiki/Pepsi-Cola_sign"
+  },
+  "general_knowledge": {
+   "title": "Unsourced contributor knowledge",
+   "date": "n/a",
+   "retrieved": "2026-12-23",
+   "license": "n/a",
+   "committed": true,
+   "url": ""
+  },
+  "nyc_ortho_2001_2": {
+   "title": "NYC 2001-2002 orthoimagery (Queens flown April 2002)",
+   "date": "2002-04",
+   "retrieved": "not downloaded",
+   "license": "CC BY 4.0 per NYC geo metadata",
+   "committed": false,
+   "shows_2002": true,
+   "url": "https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_AerialImagery.md"
+  },
+  "census_tiger_2002": {
+   "title": "US Census TIGER/Line 2002, Queens County (36081), file dated 2002-11-25",
+   "date": "2002",
+   "retrieved": "2026-12-23",
+   "license": "Public domain (US government work)",
+   "committed": true,
+   "shows_2002": true,
+   "url": "https://www2.census.gov/geo/tiger/TIGER2002/36_ny/tgr36081.zip"
+  },
+  "nyc_tax_photos": {
+   "title": "NYC Municipal Archives 1940s and 1980s tax photographs",
+   "date": "1940s, 1980s",
+   "retrieved": "not downloaded",
+   "license": "Restricted: view and cite only, never commit",
+   "committed": false,
+   "url": "https://nycrecords.access.preservica.com/"
+  },
+  "mta_maps_2002": {
+   "title": "MTA subway and Queens bus maps of 2002",
+   "date": "2002",
+   "retrieved": "not downloaded",
+   "license": "Copyright MTA: view and cite only, never commit",
+   "committed": false,
+   "url": "https://new.mta.info/"
+  },
+  "nyc_pluto": {
+   "title": "NYC PLUTO 26v3 tax lots (land use, year built), summarised by block",
+   "date": "2026 (today's lots)",
+   "retrieved": "2026-12-23",
+   "license": "NYC Open Data: no use restriction stated; NYC.gov terms apply, no warranty",
+   "committed": true,
+   "url": "https://data.cityofnewyork.us/resource/64uk-42ks.json"
+  },
+  "overture_boundary_fit": {
+   "title": "Overture Maps transportation and water, release 2026-12-16.0, used to draw the boundaries",
+   "date": "2026-12 (contemporary)",
+   "retrieved": "2026-12-23",
+   "license": "ODbL 1.0, (c) OpenStreetMap contributors, Overture Maps Foundation",
+   "committed": true,
+   "url": "https://docs.overturemaps.org/attribution/"
+  }
+ }
+}

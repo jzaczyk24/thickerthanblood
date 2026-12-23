@@ -1,9 +1,12 @@
 class_name NeighborhoodMapPage
 extends Control
 ## Draws the [NeighborhoodMap]: streets, names, places and marks on the
-## left, the legend on the right. Everything comes from the [Neighborhood]
+## left, the legend on the right. Names and marks come from the [Neighborhood]
 ## table and the map's questions about progress; nothing is stored here.
+## Where the neighborhood has a ground picture drawn from its LDtk project
+## (tools/ldtk/map_image.py), it replaces the plain street lines.
 
+const GROUND_IMAGE: String = "res://data/neighborhoods/%s_map.png"
 const PAPER: Color = Color(0.09, 0.11, 0.32)
 const LAND: Color = Color(0.36, 0.45, 0.33)
 ## Blocks between the streets that nobody walks.
@@ -14,6 +17,7 @@ const TEXT: Color = Color(0.95, 0.95, 0.97)
 const TITLE: Color = Color(1.0, 0.88, 0.45)
 const SHOP: Color = Color(0.78, 0.2, 0.2)
 const LANDMARK: Color = Color(0.45, 0.3, 0.62)
+const CLOSED: Color = Color(0.4, 0.4, 0.42)
 const BUS: Color = Color(0.13, 0.36, 0.72)
 const NEW_STORY: Color = Color(1.0, 0.85, 0.2)
 const ACTIVE: Color = Color(1.0, 0.45, 0.15)
@@ -25,6 +29,8 @@ const SMALL: int = 8
 const NORMAL: int = 10
 
 var map: NeighborhoodMap
+## The LDtk ground picture, null for a neighborhood without one.
+var ground: Texture2D
 
 var _font: Font
 var _scale: float = 1.0
@@ -34,6 +40,10 @@ var _corner: Vector2
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
+	var picture: String = GROUND_IMAGE % map.hood.id
+	if ResourceLoader.exists(picture):
+		ground = load(picture)
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var bounds: Rect2 = map.hood.bounds()
 	_scale = minf(AREA.size.x / bounds.size.x, AREA.size.y / bounds.size.y)
 	_corner = AREA.position + (AREA.size - bounds.size * _scale) / 2.0 - bounds.position * _scale
@@ -48,15 +58,21 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), PAPER)
 	_text(Vector2(12, 20), map.hood.display_name, 14, TITLE)
 	draw_rect(Rect2(to_page(map.hood.bounds().position), map.hood.bounds().size * _scale), BLOCKS)
-	for map_id: String in map.hood.maps:
-		draw_rect(Rect2(to_page(map.hood.map_origin(map_id)), Vector2(map.hood.maps[map_id]["size"] as Vector2i) * _scale), LAND)
+	if ground != null:
+		draw_texture_rect(ground, Rect2(to_page(map.hood.bounds().position), map.hood.bounds().size * _scale), false)
+	else:
+		for map_id: String in map.hood.maps:
+			draw_rect(Rect2(to_page(map.hood.map_origin(map_id)), Vector2(map.hood.maps[map_id]["size"] as Vector2i) * _scale), LAND)
 	_draw_streets()
 	_draw_marks()
 	_draw_side()
 
 
 func _draw_streets() -> void:
-	for street: Dictionary in map.hood.streets:
+	var lines: Array[Dictionary] = []
+	if ground == null:
+		lines = map.hood.streets
+	for street: Dictionary in lines:
 		var width: float = float(street["width"]) * _scale
 		var points := PackedVector2Array()
 		for point: Vector2 in street["points"]:
@@ -79,6 +95,11 @@ func _crossing(at: Vector2) -> void:
 		for bar: int in [-1, 0, 1]:
 			var from: Vector2 = at + way * 7.0 + way.orthogonal() * bar * 3.0
 			draw_line(from, from + way * 3.0, Color(INK, 0.55), 1.0)
+
+
+## A place's kind as drawn: "closed" while its story access is not granted.
+func _kind(place: Dictionary) -> String:
+	return place["kind"] if Neighborhood.is_open(place, GameState.get_flag) else "closed"
 
 
 ## A bar across a street that stops at the edge of what's built.
@@ -137,7 +158,7 @@ func _draw_marks() -> void:
 	for place: Dictionary in map.hood.places:
 		number += 1
 		if map.is_found(place):
-			_place(to_page(map.hood.shared_cell(place)), number, place["kind"])
+			_place(to_page(map.hood.shared_cell(place)), number, _kind(place))
 	for mark: Dictionary in map.story_marks():
 		var at: Vector2 = to_page(mark["at"])
 		if float(mark["area"]) > 0.0:
@@ -174,8 +195,8 @@ func _draw_side() -> void:
 	for place: Dictionary in map.hood.places:
 		number += 1
 		if map.is_found(place):
-			_place(Vector2(SIDE_X + 6, y - 3), number, place["kind"])
-			y = _row(y, place["name"])
+			_place(Vector2(SIDE_X + 6, y - 3), number, _kind(place))
+			y = _row(y, place["name"] + (" (closed)" if _kind(place) == "closed" else ""))
 	var lines: PackedStringArray = map.objectives()
 	if not lines.is_empty():
 		y += 6.0
@@ -201,7 +222,8 @@ func _crossing_key(at: Vector2) -> void:
 
 func _place(at: Vector2, number: int, kind: String) -> void:
 	draw_rect(Rect2(at - Vector2(6, 6), Vector2(12, 12)), INK)
-	draw_rect(Rect2(at - Vector2(5, 5), Vector2(10, 10)), SHOP if kind == "shop" else LANDMARK)
+	var fill: Color = SHOP if kind == "shop" else LANDMARK
+	draw_rect(Rect2(at - Vector2(5, 5), Vector2(10, 10)), CLOSED if kind == "closed" else fill)
 	_centred(at, str(number), TEXT)
 
 

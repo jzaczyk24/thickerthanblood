@@ -48,6 +48,19 @@ extends KitData
 @export var sneaker_tag: StringName = &"premium_sneakers"
 @export var sneaker_speed_percent: int = 10
 
+@export_group("ATB (ADR 0037)")
+## Always Be Closing: work taken off his next turn when his own action
+## knocks an enemy out. Once per action, never below an empty refill.
+@export var closing_refund_work: int = 30
+## Running on Fumes: his gauge fills faster below this much HP...
+@export_range(1, 100) var fumes_threshold_percent: int = 50
+## ...up to this much faster at or below [member fumes_floor_percent] HP.
+@export var fumes_max_percent: int = 20
+@export_range(0, 99) var fumes_floor_percent: int = 20
+## Easy Money: extra damage on an enemy that is staggered, left open or
+## recovering from a heavy commitment ([method Battle.is_vulnerable]).
+@export var easy_money_percent: int = 25
+
 @export_group("Skills")
 @export_range(0, 100) var double_chance: int = 50
 ## Run It Back: extra power on the repeat.

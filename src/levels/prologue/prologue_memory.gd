@@ -24,7 +24,7 @@ const GOOD_TAPE: StringName = &"mem_good_tape"
 ## The grease-stained Gloria Pizza plate on the Morales counter (Gloria's
 ## Ghost, 2002): true once the kitchen was seen.
 const GLORIA_PLATE: StringName = &"mem_gloria_plate"
-## The JHS 194 gym shirt (MORALES on the tag) over a kitchen chair; the hall
+## The JHS 914 gym shirt (MORALES on the tag) over a kitchen chair; the hall
 ## closet holds it in 2002.
 const GYM_SHIRT: StringName = &"mem_gym_shirt"
 ## Mom's new shoes (she brought flats): true once looked at.

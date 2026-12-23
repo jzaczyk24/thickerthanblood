@@ -29,4 +29,19 @@ func snap_to_target() -> void:
 	if not is_inside_tree() or not is_instance_valid(target):
 		return
 	global_position = target.global_position
+	# The order matters. With physics interpolation the camera reads its own
+	# stored transform, not the node's, so that is reset first; only then can
+	# the scroll and the smoothing be put on the new spot.
+	reset_physics_interpolation()
+	force_update_scroll()
 	reset_smoothing()
+	force_update_scroll()
+	# Right after a scene change the reset above can be too early for the first
+	# frame, which then draws the view part of the way there.
+	_settle.call_deferred()
+
+
+func _settle() -> void:
+	if is_inside_tree():
+		reset_physics_interpolation()
+		force_update_scroll()

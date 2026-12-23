@@ -8,14 +8,18 @@ extends PrologueScene
 const ONE_FLIGHT: String = "res://data/dialogue/prologue_2_one_flight.txt"
 ## Where the cart waits overnight: behind the display case, its wheels hidden
 ## by the case. The baker's own floor line back there is BEHIND_ROW.
-const BEHIND_SPOT: Vector2 = Vector2(372, 154)
-const BEHIND_ROW: float = 142.0
+const BEHIND_SPOT: Vector2 = Vector2(372, 158)
+const BEHIND_ROW: float = 145.0
+## The top of the case is only just above that floor line, so behind it his
+## figure is drawn this much lower: the case cuts him off at the waist instead
+## of leaving him perched on it.
+const BEHIND_SINK: float = 24.0
 ## Where Ettore and the baker take hold of it, against the shop window.
 const WINDOW_SPOT: Vector2 = Vector2(245, 202)
 ## The counter runs from x 313 to the right edge of the picture, so the baker
 ## comes out past that edge and back along the floor in front of it: these two
 ## points are just off screen, behind the counter and in front of it.
-const BEHIND_OFFSTAGE: Vector2 = Vector2(668, 138)
+const BEHIND_OFFSTAGE: Vector2 = Vector2(668, 145)
 const FRONT_OFFSTAGE: Vector2 = Vector2(668, 290)
 ## Where the floor in front of the counter meets its left end.
 const COUNTER_END: Vector2 = Vector2(296, 282)
@@ -26,12 +30,14 @@ const COUNTER_END: Vector2 = Vector2(296, 282)
 @onready var _door: StoryZone = %DoorZone
 
 var _baker_out: bool = false
+var _baker_behind: bool = false
 ## While true the cart rides ahead of the baker.
 var _baker_pushes: bool = false
 
 
 func _begin() -> void:
 	_ettore.set_present(false)
+	_stand_behind(true)
 	if get_stage() == &"pickup":
 		await _pickup()
 		return
@@ -86,11 +92,21 @@ func _leave_the_cart() -> void:
 	unlock()
 
 
+## Draws the baker sunk behind the case, or whole again out on the floor.
+func _stand_behind(behind: bool) -> void:
+	_baker_behind = behind
+	var sprite: Node2D = _baker.get_node(^"%Sprite") as Node2D
+	sprite.position.y = BEHIND_SINK if behind else 0.0
+	sprite.reset_physics_interpolation()
+
+
 func _physics_process(_delta: float) -> void:
 	if not _baker_pushes:
 		return
 	var ahead: Vector2 = Direction8.VECTORS[_baker.facing]
 	cart.global_position = _baker.global_position + ahead * HandTruck.PUSH_DISTANCE
+	if _baker_behind:
+		cart.global_position.y += BEHIND_SPOT.y - BEHIND_ROW
 	cart.view = HandTruck.view_for(ahead)
 
 
@@ -147,6 +163,7 @@ func _baker_comes_out() -> void:
 	_baker.face(Direction8.WEST)
 	_baker_pushes = true
 	await _baker.walk_to(BEHIND_OFFSTAGE, 130.0)
+	_stand_behind(false)
 	_baker.global_position = FRONT_OFFSTAGE
 	_baker.reset_physics_interpolation()
 	await _baker.walk_to(COUNTER_END, 130.0)

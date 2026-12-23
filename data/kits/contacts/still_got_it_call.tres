@@ -10,3 +10,4 @@ display_name = "Still Got It"
 description = "Extreme single-target damage."
 tags = Array[StringName]([&"call", &"strike"])
 power_percent = 350
+charge_work = 30

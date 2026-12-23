@@ -12,13 +12,13 @@ extends PrologueScene
 ## taps with the left, one with the right. The first time he moves the last
 ## target and Sergio sails past; Mom needs the silverware drawer; the next
 ## try lands, he grins, the coffee's ready. Optional, wordless. On the
-## counter, a Gloria Pizza plate; a JHS 194 gym shirt over a chair.
+## counter, a Gloria Pizza plate; a JHS 914 gym shirt over a chair.
 
 ## Where Dad waits for the coffee, and where Sergio squares up to him.
 const COFFEE_SPOT: Vector2 = Vector2(432, 262)
-const SQUARE_UP: Vector2 = Vector2(390, 262)
+const SQUARE_UP: Vector2 = Vector2(380, 262)
 ## The silverware drawer, right between them.
-const DRAWER: Vector2 = Vector2(411, 266)
+const DRAWER: Vector2 = Vector2(406, 266)
 const LESSON: Array[StringName] = [PalmDrill.LEFT, PalmDrill.LEFT, PalmDrill.RIGHT]
 ## Where the board's base ends up, between the two chairs (above them in the
 ## draw order), and where its art rides: in two pairs of hands while it's
@@ -26,7 +26,7 @@ const LESSON: Array[StringName] = [PalmDrill.LEFT, PalmDrill.LEFT, PalmDrill.RIG
 const BOARD_ON_CHAIRS: Vector2 = Vector2(217, 318)
 const BOARD_ON_FLOOR_Y: float = -6.0
 const BOARD_HELD_Y: float = -34.0
-const BOARD_RESTING_Y: float = -43.0
+const BOARD_RESTING_Y: float = -55.0
 
 @onready var _dad: Npc = %Dad
 @onready var _mom: Npc = %Mom
@@ -124,7 +124,7 @@ func boxing_lesson() -> void:
 	_dad.face(Direction8.WEST)
 	await walk_player_to(SQUARE_UP, 90.0, Vector2.RIGHT)
 	pose(_dad, &"reach_high", true)
-	drill = PalmDrill.make(self, COFFEE_SPOT + Vector2(-12, -62), LESSON)
+	drill = PalmDrill.make(self, COFFEE_SPOT + Vector2(-20, -90), LESSON)
 	var landed: bool = false
 	while not landed:
 		lesson_tries += 1

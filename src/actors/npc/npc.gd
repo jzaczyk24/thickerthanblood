@@ -53,6 +53,18 @@ func _ready() -> void:
 		_talk_shape.shape = rect
 		_talk_shape.position.y += talk_reach / 2.0
 	_interactable.interacted.connect(_on_interacted)
+	_sync_talk_layer()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED and is_node_ready():
+		_sync_talk_layer()
+
+
+## Hidden, however it happened: nothing for the player to face or be prompted
+## about.
+func _sync_talk_layer() -> void:
+	_interactable.collision_layer = Interactable.LAYER_BIT if is_visible_in_tree() else 0
 
 
 ## The [InteractPrompt] says "Talk" for people.

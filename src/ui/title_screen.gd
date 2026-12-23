@@ -82,6 +82,8 @@ func _draw() -> void:
 		draw_rect(Rect2(x + (i * 13) % 25 - 12, y, 2 + i % 6, 1),
 				Color(1, 0.82, 0.53, alpha * 0.7))
 	var font := get_theme_default_font()
+	if OS.is_debug_build():
+		draw_string(font, Vector2(43, 352), "DEV: map button (M) for grayboxes", 0, -1, DEV_SIZE, Color(PAPER, 0.6))
 	draw_string(font, Vector2(43, 46), "Q U E E N S ,   N Y     /     2 0 0 2", 0, -1, 10, GOLD)
 	# Cinzel ExtraBold at 2x keeps the lettering and rules aligned at 1280x720.
 	draw_texture_rect(TITLE, Rect2(34, 62, 260, 148), false)
@@ -151,6 +153,10 @@ func _physics_process(_delta: float) -> void:
 		_select(wrapi(_selected + 1, 0, _options.size()))
 	elif Input.is_action_just_pressed(&"move_up"):
 		_select(wrapi(_selected - 1, 0, _options.size()))
+	# The graybox picker (ADR 0032) is on the map button, not a row: the
+	# debug rows already fill the screen.
+	if OS.is_debug_build() and Input.is_action_just_pressed(&"map_open"):
+		get_tree().change_scene_to_file.call_deferred(GrayboxLevel.PICKER)
 	if _guard.take(&"interact"):
 		choose(_selected)
 
@@ -204,4 +210,6 @@ func continue_game() -> void:
 		GameState.reset()
 		_build_rows(false, OS.is_debug_build())
 		return
+	# The level's own music waits for the cue to finish.
+	MusicManager.play_confirmation(MusicManager.config.continue_cue)
 	get_tree().change_scene_to_file.call_deferred(GameState.level_path)

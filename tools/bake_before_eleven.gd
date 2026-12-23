@@ -30,8 +30,8 @@ const OBJECTS: Array[String] = [
 	"tape", "crate", "receiver", "shoes",
 ]
 ## Where the game draws a cutout at another size than the pack suggests. The
-## chairs holding Dad's board come up to his knees (playtest 04).
-const SIZES: Dictionary[String, Vector2i] = {"chair": Vector2i(42, 68)}
+## chairs holding Dad's board were enlarged at James's request (2026-12-23).
+const SIZES: Dictionary[String, Vector2i] = {"chair": Vector2i(54, 88)}
 const CAST: Array[String] = [
 	"sergio_1990", "alex_1990", "dad", "mom", "ettore_1990", "ettore_2002", "lou", "baker", "seller",
 ]

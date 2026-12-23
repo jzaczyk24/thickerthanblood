@@ -5,9 +5,22 @@ extends Resource
 ## of these on a fighter, with its source and turns left.
 ##
 ## Effects last [member duration] turns of the affected fighter, ticking at
-## the end of their turns. Putting on a status they already have refreshes
+## the end of their turns, or [member duration] beats of the ATB clock for
+## statuses that run on time (ADR 0037, [method runs_on_time]). Putting on a status they already have refreshes
 ## it. Percent modifiers stack additively, so opposing speed effects offset
 ## each other. A cleanse removes harmful statuses, a dispel beneficial ones.
+
+## How a duration is counted (ADR 0037).
+enum Clock {
+	## Decided by what the status does: [method runs_on_time].
+	AUTO,
+	## The affected fighter's own actions (offense, debuffs, damage over
+	## time, regeneration: the same total however fast they are).
+	OWN_ACTIONS,
+	## Beats of the ATB clock ([constant TurnTimeline.BEAT]): protection
+	## lasts as long for a slow fighter as for a fast one.
+	TIME,
+}
 
 @export var id: StringName = &""
 @export var display_name: String = ""
@@ -67,6 +80,32 @@ extends Resource
 @export var tick_percent: int = 0
 ## Never wears off during the fight (His Father's Son at Gantry).
 @export var permanent: bool = false
+## How [member duration] is counted (ADR 0037).
+@export var clock: Clock = Clock.AUTO
+
+@export_group("ATB")
+## Percent off (negative) or onto the work this fighter refills after acting
+## (ADR 0037): a more efficient action economy, not a stat.
+@export var recovery_percent: int = 0
+
+
+## True if [member duration] counts beats of the clock rather than the
+## fighter's own actions. Automatically: purely protective buffs (defense,
+## evasion, counters, a dodge, surviving a fatal hit, prevention) run on
+## time, so a fast fighter isn't protected for less of the fight and a slow
+## one for more. Everything else counts the fighter's actions.
+func runs_on_time() -> bool:
+	if permanent or enemy_actions > 0:
+		return false
+	if clock != Clock.AUTO:
+		return clock == Clock.TIME
+	if harmful or tick_percent != 0:
+		return false
+	if strength_percent > 0 or speed_percent > 0 or technique_percent > 0 or luck_percent > 0 \
+			or crit_points > 0 or accuracy_points > 0 or recovery_percent != 0:
+		return false
+	return vitality_percent > 0 or evasion_points > 0 or counter_points > 0 or auto_dodge \
+			or sure_dodge or survive_fatal or tags.has(&"prevent")
 
 
 ## Percent change to the stat named by a [StatBlock] field.

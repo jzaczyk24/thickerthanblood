@@ -325,17 +325,17 @@ func test_strongest_duplicate_passive_applies() -> void:
 
 func test_every_documented_piece_and_loadout() -> void:
 	for name_: String in ["Digital Shock Watch", "Swiss Automatic", "Gold Cuban Link", "Mirrored Aviators",
-			"EMS Trauma Shears", "Lucky MetroCard", "Diamond Studs", "Rosary", "Two-Way Pager",
-			"Knicks Championship Ring (1973)", "Ettore’s Watch", "Morales Family Rosary", "Ettore’s Signet Ring",
-			"Darius’s First Chain", "Tina’s First Responder Badge", "JHS 194 Gym Shirt", "Forty Seconds of Anti-Skip",
+			"EMS Trauma Shears", "Lucky Subway Token", "Diamond Studs", "Rosary", "Two-Way Pager",
+			"Rooks Championship Ring (1973)", "Ettore’s Watch", "Morales Family Rosary", "Ettore’s Signet Ring",
+			"Darius’s First Chain", "Tina’s First Responder Badge", "JHS 914 Gym Shirt", "Forty Seconds of Anti-Skip",
 			"The International", "100% Genuine", "Whitestone Athletic Club Jacket", "King of Main Street",
-			"Last Train Home", "The Golden Gloves", "Jamaica Avenue Exclusive", "Local 79 Work Boots"]:
+			"Last Train Home", "The Golden Gloves", "Jamaica Avenue Exclusive", "Local 912 Work Boots"]:
 		assert_true(EquipmentCatalog.get_all().any(func(e: EquipmentData) -> bool: return e.display_name == name_),
 				"%s authored" % name_)
 	var expected: Dictionary[StringName, Array] = {
 		&"player": ["Black fitted", "Heavyweight hoodie", "Cargo pants", "White Uptowns", "Digital Shock Watch", "Gold Cuban Link"],
 		&"alex": ["Italian suit jacket", "Tailored trousers", "Italian loafers", "Swiss Automatic", "Two-Way Pager"],
-		&"darius": ["Durag", "Throwback jersey", "Baggy denim", "Basketball sneakers", "Diamond Studs", "Lucky MetroCard"],
+		&"darius": ["Durag", "Throwback jersey", "Baggy denim", "Basketball sneakers", "Diamond Studs", "Lucky Subway Token"],
 		&"tina": ["EMS cap", "EMS duty jacket", "Tactical trousers", "Duty boots", "EMS Trauma Shears", "Rosary"],
 	}
 	for who: StringName in expected:
@@ -490,9 +490,22 @@ func test_swiss_automatic_powers_alex_calls() -> void:
 		var kit := battle.party[0].kit as AlexKit
 		kit.influence = 6
 		var options: Array[KitOption] = battle.get_signature_options()
+		# Site Clearance is prepared (ADR 0037): wait for the call to land.
+		var landed: Array[BattleAction] = []
+		battle.action_resolved.connect(func(a: BattleAction) -> void:
+			if a.kind == BattleAction.Kind.CALL and landed.is_empty():
+				landed.append(a))
 		for i: int in options.size():
 			if options[i].label.begins_with("Site Clearance"):
-				return battle.use_signature(i, battle.enemies[0]).hits[0].damage
+				battle.use_signature(i, battle.enemies[0])
+				for n: int in 40:
+					if not landed.is_empty() or battle.is_over():
+						break
+					if battle.is_enemy_turn():
+						battle.run_enemy_turn()
+					elif battle.is_player_turn():
+						battle.guard()
+				return landed[0].hits[0].damage if not landed.is_empty() else -1
 		return -1
 	var plain: int = damage.call(false)
 	assert_true(plain > 0, "Site Clearance hit")

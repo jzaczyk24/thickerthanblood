@@ -11,8 +11,8 @@ extends PrologueScene
 
 @onready var _ettore: Npc = %Ettore
 @onready var _ettore_in_car: StoryProp = %EttoreInCar
-@onready var _shelf_patch: ColorRect = %ShelfPatch
-@onready var _desk_patch: ColorRect = %DeskPatch
+@onready var _shelf_patch: Polygon2D = %ShelfPatch
+@onready var _desk_patch: Polygon2D = %DeskPatch
 @onready var _closet: StoryProp = %Closet
 @onready var _drawer: StoryProp = %Drawer
 @onready var _tape: StoryProp = %Tape
@@ -61,14 +61,14 @@ func _open_closet() -> void:
 			await wait(0.6)
 			_ettore.face(Direction8.to_index(player.global_position - _ettore.global_position))
 			pose(_ettore, &"carry", player.global_position.x < _ettore.global_position.x)
-			_shelf_patch.color.a = 1.0
+			_shelf_patch.modulate.a = 1.0
 			_bag.global_position = _ettore.global_position + Vector2(38, 8)
 			_bag.set_label("BAG (ETTORE HOLDS IT OPEN)")
 			_bag.set_present(true)
 			_bag.set_interactive(false)
 		else:
 			await wait(0.5)
-			_shelf_patch.color.a = 1.0
+			_shelf_patch.modulate.a = 1.0
 			_bag.set_present(true)
 			_bag.set_interactive(false)
 		_has_bag = true
@@ -102,7 +102,7 @@ func _look_at_tape() -> void:
 	if _has_bag:
 		GameState.set_flag(&"pro_good_tape_taken")
 		_tape.set_present(false)
-		_desk_patch.color.a = 1.0
+		_desk_patch.modulate.a = 1.0
 		_pack()
 
 

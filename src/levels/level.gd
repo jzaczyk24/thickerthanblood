@@ -34,13 +34,32 @@ func _ready() -> void:
 	# set in another year sets its own after this.
 	if dialogue_box != null and dialogue_box.portraits.is_empty():
 		dialogue_box.portraits = DialoguePortraits.PARTY_2002
+	# The story scenes stage their own fades.
+	if not has_method(&"cut_to_black"):
+		FadeIn.over(self)
 	interact_prompt = InteractPrompt.new()
 	interact_prompt.name = "InteractPrompt"
 	interact_prompt.player = player
 	add_child(interact_prompt)
+	var pause := PauseMenu.new()
+	# Where the item menu has the button, pausing is its last row; over a
+	# conversation that menu can't open, so the button pauses.
+	pause.allowed = func() -> bool:
+		# A press that is closing a map page is the map's.
+		if (area_map != null and area_map.is_open()) or (neighborhood_map != null and neighborhood_map.is_open()):
+			return false
+		return item_menu == null or (dialogue_box != null and dialogue_box.is_open())
+	add_child(pause)
+	if item_menu != null:
+		item_menu.pause_menu = pause
 	# Announces achievements wherever they unlock.
 	add_child(AchievementToast.new())
-	if GameState.level_path == scene_file_path and GameState.has_return_point:
+	if OS.is_debug_build():
+		var inspector := WorldInspector.new()
+		inspector.name = "WorldInspector"
+		inspector.level = self
+		add_child(inspector)
+	if is_resuming():
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false
 		player.global_position = _open_ground(GameState.return_position)
@@ -60,6 +79,8 @@ func _ready() -> void:
 	GameState.seam_crossing = {}
 	var place: Neighborhood = Neighborhood.for_level(scene_file_path)
 	if place != null:
+		GameState.set_flag(place.found_flag())
+		_apply_access(place)
 		neighborhood_map = NeighborhoodMap.new()
 		neighborhood_map.name = "NeighborhoodMap"
 		neighborhood_map.setup(self, place)
@@ -77,8 +98,41 @@ func _ready() -> void:
 		arrival.play(self)
 	if get_node_or_null(^"World/Alex") is Follower and companion_id() != &"":
 		GameState.join_party(companion_id())
-	MusicManager.play_area(music_cue)
+	var cue: StringName = music_cue
+	# A street with no cue of its own takes its neighborhood's; rooms keep
+	# whatever is playing, except the title screen's music (Continue).
+	if cue == &"":
+		if place != null and place.map_id_of(scene_file_path) != "":
+			cue = place.music_cue
+		elif _from_title():
+			cue = _street_cue(place)
+			# Nowhere to take one from: fade the title out all the same.
+			if cue == &"" and MusicManager.get_current_key() == MusicManager.config.title_cue:
+				MusicManager.stop(MusicManager.config.crossfade)
+	MusicManager.play_area(cue)
 	_play_after_fight.call_deferred()
+
+
+## True when this load puts the player back where they stood (Continue, the
+## end of a fight) rather than visiting. Only good until [method Level._ready]
+## spends the return point.
+func is_resuming() -> bool:
+	return GameState.has_return_point and GameState.level_path == scene_file_path
+
+
+## Is the title screen's music, or its Continue cue, still what's playing?
+func _from_title() -> bool:
+	var key: StringName = MusicManager.get_current_key()
+	return key == MusicManager.config.title_cue or key == MusicManager.config.continue_cue
+
+
+## The street music this room would have been entered with: its
+## neighborhood's, or for the venues outside it, that of the Whitestone street
+## the car leaves from. Empty if neither.
+func _street_cue(place: Neighborhood) -> StringName:
+	if place == null and scene_file_path.begins_with(WhitestoneStreet.VENUES_DIR):
+		place = Neighborhood.for_level(WhitestoneStreet.WEST_LEVEL)
+	return place.music_cue if place != null else &""
 
 
 ## Whoever follows Sergio through this level is in the party: their HP, SP,
@@ -86,6 +140,21 @@ func _ready() -> void:
 ## Empty where the companion isn't a fighter (the 1990 prologue).
 func companion_id() -> StringName:
 	return &"alex"
+
+
+## Tells each shop door what its table entry says: the name on its prompt and
+## the story flag it needs, if any.
+func _apply_access(hood: Neighborhood) -> void:
+	for node: Node in get_tree().get_nodes_in_group(Player.EXIT_GROUP):
+		var door: Door = node as Door
+		if door == null or not is_ancestor_of(door):
+			continue
+		var target: Dictionary = hood.place_inside(door.target_level)
+		if target.is_empty():
+			continue
+		if target.get("requires", "") != "":
+			door.requires_flag = StringName(String(target["requires"]))
+		door.offer_prompt("Enter %s" % target["name"])
 
 
 ## The lines that follow a first win (EncounterData.after_dialogue), once the

@@ -106,7 +106,7 @@ func interact() -> PackedStringArray:
 		_say(found)
 	if is_truck and confrontation != null and confrontation_chance > 0 \
 			and rng.randi_range(1, 100) <= confrontation_chance:
-		_start_confrontation()
+		_confront_after_lines()
 	return found
 
 
@@ -115,6 +115,15 @@ func _refresh_label() -> void:
 		label_text = "PLACEHOLDER truck box" if is_truck else "PLACEHOLDER container"
 	if is_empty() and not label_text.ends_with("(empty)"):
 		set_label(label_text + " (empty)")
+
+
+## The driver turns up once the player has read what they took.
+func _confront_after_lines() -> void:
+	var box: DialogueBox = _dialogue_box()
+	if box != null and box.is_open():
+		box.closed.connect(_start_confrontation, CONNECT_ONE_SHOT)
+	else:
+		_start_confrontation()
 
 
 func _start_confrontation() -> void:

@@ -146,4 +146,4 @@ func _walk(kid: Npc, to: Vector2) -> void:
 
 
 func _wait(seconds: float) -> void:
-	await get_tree().create_timer(maxf(seconds * speed_scale, 0.001)).timeout
+	await get_tree().create_timer(maxf(seconds * speed_scale, 0.001), false).timeout

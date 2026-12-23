@@ -75,10 +75,11 @@ Rules that keep these pieces independent:
 | `GameCamera` | `src/camera/` | `Camera2D` that follows any `Node2D` target on the physics tick. Level sets limits. |
 | `PlaceholderBlock` | `src/world/props/` | `@tool` coloured solid rectangle with a configurable footprint, standing in for cars, poles and small props. |
 | Street tileset | `assets/placeholder/tiles/` | 32 px placeholder `TileSet`. Physics layer 0 = `world`; only building tiles have collision. Image drawn by `tools/make_placeholder_tiles.gd`. |
-| `DebugOverlay` | `src/debug/` | F3 / gamepad Back toggles a readout of facing, speed, position, last input device and last interaction, plus every `debug_only` node such as the map labels. |
+| `DebugOverlay` | `src/debug/` | In debug builds, F3 / gamepad Back toggles a readout of facing, speed, position, last input device and last interaction, plus every `debug_only` node such as the map labels. |
 | `TestStreet` | `src/levels/test_street/` | Small placeholder level for controller testing. |
 | `Whitestone150thSt` | `src/levels/whitestone_150th_st/` | 150th Street from 12th Road to the Cross Island Parkway, traced from OpenStreetMap by `tools/osm/osm_to_blockout.py` and `tools/build_150th_street.gd`. Main scene. See `docs/levels/150th_street.md`. |
 | Prologue (1990) | `src/levels/prologue/` | "Before Eleven", seven beats from New Game to the 2002 walkaround. Scenes built by `tools/build_prologue.gd` on James's backgrounds (`assets/environment/prologue/`); each root script extends `PrologueScene` (a `Level`) and directs its beats: `say(section)`, `lock`/`unlock`, fades, `go_to(level, spawn, stage)`. Story state lives in `pro_*` flags (cleared by New Game), `pro_stage` picks the beat a reused room plays. `StoryProp`, `StoryZone`, `HandTruck` (`src/world/`) are the building blocks. Details: [PROLOGUE.md](PROLOGUE.md). |
+| Exploration framework | `src/neighborhood/`, `src/quests/`, `src/world/` | Data-driven neighborhoods (`Neighborhood` tables), the map, `WorldValidator` (`tools/validate_world.gd`), story access, side-story prerequisites, `Patrol`, `WorldInspector` (F7, debug). ADRs 0027 and 0031. Graybox shells of unbuilt areas: `tools/build_graybox.gd`, `GrayboxLevel` (ADR 0032). |
 | Test runner | `tests/` | Headless runner and unit/integration tests, no addon. |
 | Input map | `tools/setup_input_map.gd` | Generates the input actions in `project.godot`. |
 
@@ -142,7 +143,17 @@ note when it's picked up.
   listens to. Branch conditions read story flags. Tool choice (custom vs. an addon)
   is an open question, see ADR 0003.
 - **Combat**: separate scene, entered with an encounter Resource; returns win, lose
-  or flee plus rewards.
+  or flee plus rewards. **Built (ATB, ADR 0037):** `TurnTimeline` is the one ATB
+  clock (work remaining = inverse gauge, SPD = fill rate, quick/standard/heavy =
+  ATB cost; `advance`, `hold`, `start_charge`, recovery). `Battle` owns the rules and
+  the events: enemies act when their gauge fills, party members wait in
+  `ready_party` (`select` switches), charged actions are queued commands that go off
+  by themselves, `interrupt` delays charges and held telegraphs with diminishing
+  returns. `realtime` off (tests, sims) = Wait mode with instant decisions;
+  `CombatScene` turns it on and feeds `advance()` fixed 1/60 s steps scaled by battle
+  speed, frozen during presentations and (Wait mode) open menus. `CombatSettings`
+  (`src/combat/atb/`) keeps mode and speed in `user://settings.cfg`. Balance
+  measurements: `docs/ATB_BALANCE.md`.
 - **Progression and equipment**: stats and items as Resources; derived stats computed
   by plain functions, so they are unit-testable without scenes.
 - **Substories**: a substory is a `QuestData` (id, start condition, stages, reward),

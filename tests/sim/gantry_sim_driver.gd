@@ -13,6 +13,7 @@ const PRESET_FOR: Dictionary[String, StringName] = {"basic": &"main_story", "agg
 		"competent": &"main_story", "coordinated": &"main_story", "optimized": &"all_bonds",
 		"bot_on": &"main_story", "bot_off": &"main_story", "busiest": &"main_story"}
 const CREW: Array[StringName] = [&"player", &"alex", &"darius", &"tina"]
+const CLOCK_PER_REAL_SECOND: float = 2.9  # battle speed 3; clock only, excludes presentation pauses
 const ANSWERS: PackedStringArray = ["answer:cover", "answer:guard_mark", "answer:shield", "answer:guard_area", "answer:dodge"]
 
 var _out: String = "user://gantry_sim"
@@ -84,16 +85,23 @@ func _play(name: String, seed: int) -> Dictionary:
 	_party_seen = []
 	_pending = {}
 	_cover_meant = {}
+	_kit = null
+	_last_phase = 0
 	_rec = {"seed": seed, "outcome": "", "turns": 0, "phase_turns": [], "reached": 1, "lost_in": -1,
 			"kos": {}, "revives": 0, "sp_spent": {}, "party_turns": 0, "starved": 0,
-			"counters": {}, "landings": [], "moves": [{}, {}, {}], "streak": [0, 0, 0], "volkov_actions": [0, 0, 0]}
+			"counters": {}, "landings": [], "moves": [{}, {}, {}], "streak": [0, 0, 0], "volkov_actions": [0, 0, 0], "party_by_move": [0, 0, 0],
+			"clock": 0.0, "clock_moves": [0.0, 0.0, 0.0], "actions": {}, "damage": {}, "healing": {}, "revived_by": {},
+			"interrupts": 0, "interrupt_shift": 0.0, "charges": {}}
+	_mark = 0.0
 	_fight.action_resolved.connect(_saw)
 	_fight.start()
 	_kit = _fight.enemies[0].kit as VolkovKit
 	while not _fight.is_over() and _fight.turn_count < MAX_TURNS:
+		_snap()
 		if _fight.is_player_turn():
 			var me: Combatant = _fight.get_current_actor()
 			_rec["party_turns"] = int(_rec["party_turns"]) + 1
+			(_rec["party_by_move"] as Array)[mini(_kit.phase, 2)] += 1
 			if me.state.stamina < _cheapest(me):
 				_rec["starved"] = int(_rec["starved"]) + 1
 			_party_seen = []
@@ -105,6 +113,8 @@ func _play(name: String, seed: int) -> Dictionary:
 				_party_action(action, _policy.last_reason if _policy != null else "")
 		else:
 			_fight.run_enemy_turn()
+	_snap()
+	_rec["clock"] = _fight.timeline.get_clock()
 	var report: Dictionary = _kit.report()
 	var phases: Array = report["phases"]
 	var turns: Array[int] = []
@@ -129,6 +139,23 @@ func _play(name: String, seed: int) -> Dictionary:
 	return _rec
 
 
+## Clock time of each movement: the clock is recorded whenever the movement changes
+## (and at the end), so a movement's length is the difference between marks.
+func _snap() -> void:
+	if _kit == null or _fight.timeline == null:
+		return
+	var phase: int = mini(_kit.phase, 2)
+	var now: float = _fight.timeline.get_clock()
+	var marks: Array = _rec["clock_moves"]
+	marks[_last_phase] = float(marks[_last_phase]) + (now - _mark)
+	_mark = now
+	_last_phase = phase
+
+
+var _last_phase: int = 0
+var _mark: float = 0.0
+
+
 func _cheapest(me: Combatant) -> int:
 	var low: int = 999
 	for s: AbilityData in me.get_skills():
@@ -150,6 +177,23 @@ func _counter(kind: String, deliberate: bool) -> void:
 func _saw(action: BattleAction) -> void:
 	if action.actor == null:
 		return
+	_snap()
+	if action.actor.is_party():
+		var who: String = String(action.actor.state.data.id)
+		if action.kind == BattleAction.Kind.CHARGE:
+			_bump(_rec["charges"], who)
+		elif action.kind != BattleAction.Kind.FREE:
+			_bump(_rec["actions"], who)
+		for h: BattleAction.Hit in action.hits:
+			if h.target != null and h.target.is_boss():
+				_bump(_rec["damage"], who, h.damage)
+			if h.revived:
+				_bump(_rec["revived_by"], who)
+			elif h.healed > 0:
+				_bump(_rec["healing"], who, h.healed)
+			if h.interrupted:
+				_rec["interrupts"] = int(_rec["interrupts"]) + 1
+				_rec["interrupt_shift"] = float(_rec["interrupt_shift"]) + h.work_shift
 	for fallen: Combatant in action.knocked_out:
 		if fallen.is_party():
 			_bump(_rec["kos"], String(fallen.state.data.id))
@@ -318,6 +362,7 @@ func _report(name: String, fights: Array[Dictionary]) -> void:
 	_say("  SP spent per fight:       %s" % ", ".join(sp_parts))
 	_say("  party turns short of SP for their cheapest skill: %.1f%%" % (100.0 * starved / maxi(party_turns, 1)))
 	summary["starved_percent"] = 100.0 * starved / maxi(party_turns, 1)
+	_report_atb(fights, summary)
 	# Counters.
 	var counters: Dictionary = {}
 	for f: Dictionary in fights:
@@ -375,6 +420,77 @@ func _report(name: String, fights: Array[Dictionary]) -> void:
 
 
 var _tallies: Dictionary = {}
+
+
+func _mean(values: Array) -> float:
+	var t: float = 0.0
+	for v: Variant in values:
+		t += float(v)
+	return t / maxi(values.size(), 1)
+
+
+## ATB metrics (clock units; real seconds are clock only, excluding presentation pauses).
+func _report_atb(fights: Array[Dictionary], summary: Dictionary) -> void:
+	var n: int = fights.size()
+	var won: Array[Dictionary] = fights.filter(func(f: Dictionary) -> bool: return f["outcome"] == "victory")
+	var clocks: Array = won.map(func(f: Dictionary) -> int: return int(round(float(f["clock"]))))
+	_say("  clock time, wins (units):  %s  mean %.1f" % [spread(clocks), _mean(clocks)])
+	_say("  clock time, wins (real s at speed 3, clock only, excludes presentation pauses): median %.0f  mean %.0f" % [
+			pct(clocks, 0.5) / CLOCK_PER_REAL_SECOND, _mean(clocks) / CLOCK_PER_REAL_SECOND])
+	summary["clock_median"] = pct(clocks, 0.5)
+	summary["clock_mean"] = _mean(clocks)
+	var cm: Array[Dictionary] = []
+	for i: int in 3:
+		var vals: Array = []
+		for f: Dictionary in fights:
+			if (f["phase_turns"] as Array).size() > i and (i < (f["phase_turns"] as Array).size() - 1 or f["outcome"] == "victory"):
+				vals.append(int(round(float((f["clock_moves"] as Array)[i]))))
+		_say("  clock time movement %-3s:   %s  mean %.1f  (real s median %.0f)" % [["I", "II", "III"][i], spread(vals),
+				_mean(vals), pct(vals, 0.5) / CLOCK_PER_REAL_SECOND])
+		summary["clock_move_%d_median" % (i + 1)] = pct(vals, 0.5)
+		summary["clock_move_%d_mean" % (i + 1)] = _mean(vals)
+	for i: int in 3:
+		var pv: Array = []
+		var vv: Array = []
+		for f: Dictionary in fights:
+			if (f["phase_turns"] as Array).size() > i and (i < (f["phase_turns"] as Array).size() - 1 or f["outcome"] == "victory"):
+				pv.append(int((f["party_by_move"] as Array)[i]))
+				vv.append(int((f["volkov_actions"] as Array)[i]))
+		_say("  movement %-3s party turns:   %s  mean %.1f" % [["I", "II", "III"][i], spread(pv), _mean(pv)])
+		_say("  movement %-3s Volkov actions: %s  mean %.1f" % [["I", "II", "III"][i], spread(vv), _mean(vv)])
+		summary["party_turns_move_%d_median" % (i + 1)] = pct(pv, 0.5)
+		summary["volkov_actions_move_%d_median" % (i + 1)] = pct(vv, 0.5)
+	var members: Dictionary = {}
+	var totals: Dictionary = {"actions": 0, "damage": 0, "healing": 0}
+	for f: Dictionary in fights:
+		for key: String in ["actions", "damage", "healing", "revived_by", "charges"]:
+			for who: String in f[key]:
+				if not members.has(who):
+					members[who] = {"actions": 0, "damage": 0, "healing": 0, "revived_by": 0, "charges": 0}
+				_bump(members[who], key, int(f[key][who]))
+				if totals.has(key):
+					_bump(totals, key, int(f[key][who]))
+	_say("  per member per fight (actions, damage to Volkov, healing, revives, charges started; share of totals):")
+	for who: String in CREW:
+		if not members.has(who):
+			continue
+		var m: Dictionary = members[who]
+		_say("    %-8s actions %5.1f (%4.1f%%)  damage %7.1f (%4.1f%%)  healing %6.1f (%4.1f%%)  revives %5.2f  charges %5.2f" % [
+				who, float(m["actions"]) / n, 100.0 * int(m["actions"]) / maxi(int(totals["actions"]), 1),
+				float(m["damage"]) / n, 100.0 * int(m["damage"]) / maxi(int(totals["damage"]), 1),
+				float(m["healing"]) / n, 100.0 * int(m["healing"]) / maxi(int(totals["healing"]), 1),
+				float(m["revived_by"]) / n, float(m["charges"]) / n])
+	summary["members"] = members
+	var ints: Array = fights.map(func(f: Dictionary) -> int: return int(f["interrupts"]))
+	var shift: float = 0.0
+	var count: int = 0
+	for f: Dictionary in fights:
+		shift += float(f["interrupt_shift"])
+		count += int(f["interrupts"])
+	_say("  interruptions by party hits per fight: %s  mean %.2f; work shift caused per interruption %.1f" % [
+			spread(ints), _mean(ints), shift / maxi(count, 1)])
+	summary["interrupts_mean"] = _mean(ints)
+	summary["interrupt_shift_mean"] = shift / maxi(count, 1)
 
 
 func _paired(all: Dictionary) -> void:

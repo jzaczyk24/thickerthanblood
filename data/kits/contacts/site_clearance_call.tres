@@ -11,3 +11,4 @@ description = "Heavy area damage."
 target = 1
 tags = Array[StringName]([&"call", &"blunt"])
 power_percent = 170
+charge_work = 30

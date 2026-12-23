@@ -55,6 +55,7 @@ func test_every_ultimate_through_the_menus() -> void:
 	combat.turn_delay = 0.0
 	var used: Dictionary = {}
 	for i: int in 400:
+		combat.fast_forward()
 		if combat.mode == CombatScene.Mode.ENDED or used.size() == 4:
 			break
 		if combat.mode == CombatScene.Mode.COMMAND:
@@ -93,6 +94,7 @@ func test_signature_menus_and_kit_settings() -> void:
 	var combat: CombatScene = lab.start_fight()
 	combat.turn_delay = 0.0
 	for i: int in 60:
+		combat.fast_forward()  # no real time in tests: run the ATB clock
 		if combat.mode == CombatScene.Mode.COMMAND and combat.battle.get_current_actor() == combat.battle.party[0]:
 			break
 		if combat.mode == CombatScene.Mode.COMMAND:

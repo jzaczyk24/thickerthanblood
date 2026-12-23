@@ -11,11 +11,17 @@ const SEAM_SCRIPT: String = "res://src/world/street_seam.gd"
 const LAMP_SIGN_SCRIPT: String = "res://src/world/props/lamp_sign.gd"
 const NEIGHBORHOOD: String = "res://data/neighborhoods/whitestone.tres"
 const TILE: int = 32
-## A seam's trigger strip along the map edge, and how far in from the edge
-## people come out of one, clear of the trigger there (feet are a circle of
-## radius 10 centred 8 above the origin).
+## A seam's trigger strip along the map edge, and how far in from each edge
+## people come out of one: clear of the trigger there (feet are a circle of
+## radius 10 centred 8 above the origin), and far enough in that the camera,
+## held at the map's edge, still shows both brothers: sprites stand about 80 px
+## above their feet, and the companion starts 50 px further back.
 const SEAM_DEPTH: float = 12.0
-const SEAM_INSET: float = 56.0
+const SEAM_INSET: Dictionary[String, float] = {"left": 72.0, "right": 72.0, "top": 96.0, "bottom": 56.0}
+const COUNTER_APRON: float = 12.0
+## A clerk stands this far above the counter's bottom edge: behind it, with
+## the counter drawn across their legs.
+const CLERK_BEHIND: float = 26.0
 const ENCOUNTER_SCRIPT: String = "res://src/world/encounter_trigger.gd"
 
 
@@ -74,10 +80,10 @@ static func add_seams(root: Node, parent: Node, map_id: String) -> void:
 		door.set(&"open_range", arrive + (Vector2(20.0, -4.0) if east_west else Vector2(12.0, -12.0)))
 		var at: Vector2 = rect.get_center()
 		if east_west:
-			at.x = SEAM_INSET if edge == "left" else size.x - SEAM_INSET
+			at.x = SEAM_INSET[edge] if edge == "left" else size.x - SEAM_INSET[edge]
 			at.y = low + 2.5 * TILE - 16.0
 		else:
-			at.y = SEAM_INSET if edge == "top" else size.y - SEAM_INSET
+			at.y = SEAM_INSET[edge] if edge == "top" else size.y - SEAM_INSET[edge]
 			at.x = low + 16.0
 		add_spawn(root, parent, seam_spawn_id(hood, to, map_id, seam["street"] as String), at, inward)
 
@@ -229,6 +235,25 @@ static func add_menus(root: Node, player: Node) -> CanvasLayer:
 	item_menu.unique_name_in_owner = true
 	item_menu.set(&"player", player)
 	return shop_menu
+
+
+## Keeps feet a step back from the front of a counter, so whoever stands at it
+## reads as in front of it rather than in it: an invisible strip under the
+## counter drawn at [param bottom_centre]. Draw the counter [constant
+## COUNTER_APRON] higher than where people should stop. Talking across it still
+## reaches (Npc.talk_reach).
+static func add_counter_apron(root: Node, parent: Node, bottom_centre: Vector2, width: float) -> void:
+	var apron := StaticBody2D.new()
+	apron.name = "CounterApron"
+	apron.position = bottom_centre + Vector2(0.0, COUNTER_APRON / 2.0)
+	apron.collision_mask = 0
+	own(root, parent, apron)
+	var shape := CollisionShape2D.new()
+	shape.name = "Shape"
+	var box := RectangleShape2D.new()
+	box.size = Vector2(width, COUNTER_APRON)
+	shape.shape = box
+	own(root, apron, shape)
 
 
 ## An NPC that talks through [param box]. [param talk_reach] grows its

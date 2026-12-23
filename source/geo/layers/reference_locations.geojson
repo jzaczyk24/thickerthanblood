@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "reference_locations",
+"features": [
+{"geometry": {"coordinates": [-73.9205, 40.764], "type": "Point"}, "properties": {"area": "astoria", "basis": "design", "id": "ref:31st_el", "kind": "photo_reference", "name": "31st St under the elevated", "note": "Columns, shadows, train. Photograph the el, not today's storefronts. Use 2002 aerials and dated period photos.", "source": "story_bible", "verified_2002": "no"}, "type": "Feature"},
+{"geometry": {"coordinates": [-73.889, 40.747], "type": "Point"}, "properties": {"area": "jackson_heights", "basis": "design", "id": "ref:roosevelt_el", "kind": "photo_reference", "name": "Roosevelt Ave under the tracks", "note": "Sound and light reference. Use 2002 aerials and dated period photos.", "source": "story_bible", "verified_2002": "no"}, "type": "Feature"},
+{"geometry": {"coordinates": [-73.83, 40.7596], "type": "Point"}, "properties": {"area": "flushing", "basis": "design", "id": "ref:main_roosevelt", "kind": "photo_reference", "name": "Main St and Roosevelt Ave", "note": "Crowds and stacked signs. Use 2002 aerials and dated period photos.", "source": "story_bible", "verified_2002": "no"}, "type": "Feature"},
+{"geometry": {"coordinates": [-73.8137, 40.788], "type": "Point"}, "properties": {"area": "whitestone", "basis": "design", "id": "ref:150th_14th", "kind": "photo_reference", "name": "150th St and 14th Ave", "note": "Houses and storefronts. Use 2002 aerials and dated period photos.", "source": "story_bible", "verified_2002": "no"}, "type": "Feature"},
+{"geometry": {"coordinates": [-73.7945, 40.7065], "type": "Point"}, "properties": {"area": "jamaica", "basis": "design", "id": "ref:jamaica_165", "kind": "photo_reference", "name": "165th St pedestrian mall", "note": "Vendors and buses. Use 2002 aerials and dated period photos.", "source": "story_bible", "verified_2002": "no"}, "type": "Feature"},
+{"geometry": {"coordinates": [-73.9556, 40.7448], "type": "Point"}, "properties": {"area": "long_island_city", "basis": "design", "id": "ref:lic_docks", "kind": "photo_reference", "name": "Vernon Blvd to the water", "note": "Fences, loading docks, the last turn to the skyline. Use 2002 aerials and dated period photos.", "source": "story_bible", "verified_2002": "no"}, "type": "Feature"}
+]
+}

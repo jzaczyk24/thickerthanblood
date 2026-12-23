@@ -200,8 +200,10 @@ func _execute(intent: Dictionary) -> BattleAction:
 				return null
 			mind.memory.covers = 0
 			return telegraph(skill, pair[0], notes, pair, vk().mark_window, work if work > 0.0 else TurnTimeline.QUICK)
-	if skill.id == &"volkov_follow_through":
-		# The bonus strike only works on a debuffed target.
+	if skill.id == &"volkov_follow_through" and target != null \
+			and target.statuses.any(func(e: StatusEffect) -> bool: return e.data.harmful):
+		# The bonus strike only works on a debuffed target: checked when it
+		# lands, since on the ATB clock a held move can outlast the debuff.
 		owner.bonus_pending = true
 	return _act(skill.id, target if target != null else (owner if skill.target == AbilityData.Target.SELF else null), notes)
 
@@ -424,6 +426,14 @@ func _crossfire(skill: AbilityData, marks: Array) -> BattleAction:
 		if reached != on:
 			hit.intercepted_for = on
 	return battle.finish(action, skill.get_recovery())
+
+
+## III: a heavy blow leaves him recovering, open (ADR 0037).
+func recovering_extra(action: BattleAction) -> float:
+	if phase == 2 and action.ability != null and action.ability.is_offensive() \
+			and action.ability.weight == AbilityData.Weight.HEAVY and action.kind != BattleAction.Kind.WINDUP:
+		return vk().iii_recovery_work
+	return 0.0
 
 
 func recovery_extra() -> float:

@@ -34,6 +34,7 @@ and the F3 overlay.
 ## Docs
 
 - [Story bible](docs/STORY_BIBLE.md) (full story spoilers)
+- [Production pipeline](docs/production/README.md): tools, source files, exports and approvals
 - [Writing dialogue](docs/DIALOGUE_FORMAT.md): the plain-text format for conversations
 - [Architecture](docs/ARCHITECTURE.md): system boundaries, what's built, what's planned
 - [Music](docs/MUSIC.md): the soundtrack, and how to give areas and fights their music

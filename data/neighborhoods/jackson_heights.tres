@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="Neighborhood" format=3]
+
+[ext_resource type="Script" path="res://src/neighborhood/neighborhood.gd" id="1_iookm"]
+
+[resource]
+script = ExtResource("1_iookm")
+id = &"jackson_heights"
+display_name = "Jackson Heights"
+maps = {
+"jackson_heights": {
+"blockout": "",
+"origin": Vector2i(0, 0),
+"scene": "res://src/levels/graybox/jackson_heights.tscn",
+"size": Vector2i(337, 138)
+}
+}
+streets = Array[Dictionary]([{
+"id": "74_th_st",
+"name": "74th St",
+"points": PackedVector2Array(9.5, 6, 9.5, 132),
+"sign": "74 ST",
+"width": 7.0
+}, {
+"id": "75_th_st",
+"name": "75th St",
+"points": PackedVector2Array(48.5, 6, 48.5, 132),
+"sign": "75 ST",
+"width": 7.0
+}, {
+"id": "76_th_st",
+"name": "76th St",
+"points": PackedVector2Array(88.5, 6, 88.5, 132),
+"sign": "76 ST",
+"width": 7.0
+}, {
+"id": "77_th_st",
+"name": "77th St",
+"points": PackedVector2Array(127.5, 6, 127.5, 132),
+"sign": "77 ST",
+"width": 7.0
+}, {
+"id": "78_th_st",
+"name": "78th St",
+"points": PackedVector2Array(169.5, 6, 169.5, 132),
+"sign": "78 ST",
+"width": 7.0
+}, {
+"id": "79_th_st",
+"name": "79th St",
+"points": PackedVector2Array(209.5, 6, 209.5, 132),
+"sign": "79 ST",
+"width": 7.0
+}, {
+"id": "80_th_st",
+"name": "80th St",
+"points": PackedVector2Array(249.5, 6, 249.5, 132),
+"sign": "80 ST",
+"width": 7.0
+}, {
+"id": "81_st_st",
+"name": "81st St",
+"points": PackedVector2Array(288.5, 6, 288.5, 132),
+"sign": "81 ST",
+"width": 7.0
+}, {
+"id": "82_nd_st",
+"name": "82nd St",
+"points": PackedVector2Array(327.5, 6, 327.5, 132),
+"sign": "82 ST",
+"width": 7.0
+}, {
+"id": "37_th_ave",
+"name": "37th Ave",
+"points": PackedVector2Array(6, 9.5, 331, 9.5),
+"sign": "37 AVE",
+"width": 7.0
+}, {
+"id": "roosevelt_ave",
+"name": "Roosevelt Ave",
+"points": PackedVector2Array(6, 128.5, 331, 128.5),
+"sign": "ROOSEVELT AVE",
+"width": 7.0
+}])
+arrivals = Array[Dictionary]([{
+"id": "dev",
+"map": "jackson_heights",
+"name": "74th St & Roosevelt Ave",
+"spawn": "arrival"
+}])
+graybox = true

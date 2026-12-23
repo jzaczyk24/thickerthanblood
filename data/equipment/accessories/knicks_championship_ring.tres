@@ -11,7 +11,7 @@ script = ExtResource("2_vxih3")
 [sub_resource type="Resource" id="Resource_0c742"]
 script = ExtResource("3_o8brn")
 effect = &"immune"
-display_name = "Knicks Championship Ring"
+display_name = "Rooks Championship Ring"
 description = "Immunity to Despair."
 tags = Array[StringName]([&"despair"])
 
@@ -21,7 +21,7 @@ kind = 4
 modifiers = SubResource("Resource_llbl8")
 passives = Array[ExtResource("3_o8brn")]([SubResource("Resource_0c742")])
 id = &"knicks_championship_ring"
-display_name = "Knicks Championship Ring (1973)"
+display_name = "Rooks Championship Ring (1973)"
 description = "You’ve suffered enough."
 price = 50000
 usable_in_combat = false

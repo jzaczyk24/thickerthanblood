@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="Neighborhood" format=3]
+
+[ext_resource type="Script" path="res://src/neighborhood/neighborhood.gd" id="1_sr53h"]
+
+[resource]
+script = ExtResource("1_sr53h")
+id = &"jamaica"
+display_name = "Jamaica"
+maps = {
+"jamaica": {
+"blockout": "",
+"origin": Vector2i(0, 0),
+"scene": "res://src/levels/graybox/jamaica.tscn",
+"size": Vector2i(769, 287)
+}
+}
+streets = Array[Dictionary]([{
+"id": "van_wyck_expy",
+"name": "Van Wyck Expy",
+"points": PackedVector2Array(9.5, 6, 9.5, 281),
+"sign": "VAN WYCK",
+"width": 7.0
+}, {
+"id": "sutphin_blvd",
+"name": "Sutphin Blvd",
+"points": PackedVector2Array(109.5, 6, 109.5, 281),
+"sign": "SUTPHIN BLVD",
+"width": 7.0
+}, {
+"id": "150_th_st",
+"name": "150th St",
+"points": PackedVector2Array(243.5, 6, 243.5, 281),
+"sign": "150 ST",
+"width": 7.0
+}, {
+"id": "parsons_blvd",
+"name": "Parsons Blvd",
+"points": PackedVector2Array(377.5, 6, 377.5, 281),
+"sign": "PARSONS BLVD",
+"width": 7.0
+}, {
+"id": "160_th_st",
+"name": "160th St",
+"points": PackedVector2Array(465.5, 6, 465.5, 281),
+"sign": "160 ST",
+"width": 7.0
+}, {
+"id": "165_th_st",
+"name": "165th St",
+"points": PackedVector2Array(627.5, 6, 627.5, 281),
+"sign": "165 ST",
+"width": 7.0
+}, {
+"id": "168_th_st",
+"name": "168th St",
+"points": PackedVector2Array(730.5, 6, 730.5, 281),
+"sign": "168 ST",
+"width": 7.0
+}, {
+"id": "merrick_blvd",
+"name": "Merrick Blvd",
+"points": PackedVector2Array(759.5, 6, 759.5, 281),
+"sign": "MERRICK BLVD",
+"width": 7.0
+}, {
+"id": "hillside_ave",
+"name": "Hillside Ave",
+"points": PackedVector2Array(6, 9.5, 763, 9.5),
+"sign": "HILLSIDE AVE",
+"width": 7.0
+}, {
+"id": "89_th_ave",
+"name": "89th Ave",
+"points": PackedVector2Array(6, 105.5, 763, 105.5),
+"sign": "89 AVE",
+"width": 7.0
+}, {
+"id": "jamaica_ave",
+"name": "Jamaica Ave",
+"points": PackedVector2Array(6, 179.5, 763, 179.5),
+"sign": "JAMAICA AVE",
+"width": 7.0
+}, {
+"id": "archer_ave",
+"name": "Archer Ave",
+"points": PackedVector2Array(6, 277.5, 763, 277.5),
+"sign": "ARCHER AVE",
+"width": 7.0
+}])
+arrivals = Array[Dictionary]([{
+"id": "dev",
+"map": "jamaica",
+"name": "150th St & Jamaica Ave",
+"spawn": "arrival"
+}])
+graybox = true
