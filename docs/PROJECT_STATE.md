@@ -16,7 +16,7 @@ first, the others are stacked on it.
 | #63 | Entry point, OBS, Logic, contributor docs (ADR 0033) |
 | #61 | Aseprite pipeline and Sergio walk proposal (ADR 0034). Waiting on James: the walk (`docs/images/sergio_walk_comparison.gif`); diagonals need a second painted stride |
 | #60 | QGIS reference: `source/geo/`, `tools/data/geo/` (ADR 0035). Streets are Census 2002, land use is today's parcels |
-| #62 | LDtk evaluation (ADR 0036, proposed). Nothing migrated; recommends hybrid for new neighborhoods. Waiting on James |
+| #62 | LDtk evaluation (ADR 0036, proposed). No playable map moved; the map screen's ground is now drawn from the LDtk layout (James). Recommends hybrid for new neighborhoods. Waiting on James |
 
 ## Active work
 
