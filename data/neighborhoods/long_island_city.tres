@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="Neighborhood" format=3]
+
+[ext_resource type="Script" path="res://src/neighborhood/neighborhood.gd" id="1_n3h4l"]
+
+[resource]
+script = ExtResource("1_n3h4l")
+id = &"long_island_city"
+display_name = "Long Island City"
+maps = {
+"long_island_city": {
+"blockout": "",
+"origin": Vector2i(0, 0),
+"scene": "res://src/levels/graybox/long_island_city.tscn",
+"size": Vector2i(478, 635)
+}
+}
+streets = Array[Dictionary]([{
+"id": "5_th_st",
+"name": "5th St",
+"points": PackedVector2Array(25.5, 22, 25.5, 629),
+"sign": "5 ST",
+"width": 7.0
+}, {
+"id": "vernon_blvd",
+"name": "Vernon Blvd",
+"points": PackedVector2Array(244.5, 22, 244.5, 629),
+"sign": "VERNON BLVD",
+"width": 7.0
+}, {
+"id": "11_th_st",
+"name": "11th St",
+"points": PackedVector2Array(468.5, 22, 468.5, 629),
+"sign": "11 ST",
+"width": 7.0
+}, {
+"id": "46_th_ave",
+"name": "46th Ave",
+"points": PackedVector2Array(22, 25.5, 472, 25.5),
+"sign": "46 AVE",
+"width": 7.0
+}, {
+"id": "47_th_rd",
+"name": "47th Rd",
+"points": PackedVector2Array(22, 282.5, 472, 282.5),
+"sign": "47 RD",
+"width": 7.0
+}, {
+"id": "49_th_ave",
+"name": "49th Ave",
+"points": PackedVector2Array(22, 452.5, 472, 452.5),
+"sign": "49 AVE",
+"width": 7.0
+}, {
+"id": "51_st_ave",
+"name": "51st Ave",
+"points": PackedVector2Array(22, 625.5, 472, 625.5),
+"sign": "51 AVE",
+"width": 7.0
+}])
+arrivals = Array[Dictionary]([{
+"id": "dev",
+"map": "long_island_city",
+"name": "Vernon Blvd & 47th Rd",
+"spawn": "arrival"
+}])
+graybox = true

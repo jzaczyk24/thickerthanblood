@@ -1,0 +1,66 @@
+{
+ "id": "long_island_city",
+ "name": "Long Island City",
+ "bounds": "East River to 11th St; 11th St Basin to the LIE and Midtown Tunnel approach",
+ "target_seconds": 120,
+ "angle": -14.0,
+ "west_to_east": [
+  {
+   "name": "5th St",
+   "sign": "5 ST",
+   "lat": 40.745847,
+   "lon": -73.955549
+  },
+  {
+   "name": "Vernon Blvd",
+   "sign": "VERNON BLVD",
+   "lat": 40.745156,
+   "lon": -73.953291
+  },
+  {
+   "name": "11th St",
+   "sign": "11 ST",
+   "lat": 40.747147,
+   "lon": -73.950112
+  }
+ ],
+ "north_to_south": [
+  {
+   "name": "46th Ave",
+   "sign": "46 AVE",
+   "lat": 40.746664,
+   "lon": -73.95156
+  },
+  {
+   "name": "47th Rd",
+   "sign": "47 RD",
+   "lat": 40.744585,
+   "lon": -73.952253
+  },
+  {
+   "name": "49th Ave",
+   "sign": "49 AVE",
+   "lat": 40.743229,
+   "lon": -73.952836
+  },
+  {
+   "name": "51st Ave",
+   "sign": "51 AVE",
+   "lat": 40.742251,
+   "lon": -73.955508
+  }
+ ],
+ "water": [
+  "west",
+  "north"
+ ],
+ "water_names": {
+  "west": "EAST RIVER",
+  "north": "11TH STREET BASIN"
+ },
+ "south_note": "LIE & MIDTOWN TUNNEL APPROACH",
+ "arrival": [
+  "Vernon Blvd",
+  "47th Rd"
+ ]
+}

@@ -11,7 +11,7 @@ _Last updated: 2026-12-23._
 | PR | What | State |
 |---|---|---|
 | #49, #52, #54, #56 | Save/load, Pinche Gato, playtests 01-04; stacked in that order | Open. **Do not merge until James has played them.** |
-| World's Borough (branch `claude/project-thread-yztb0d`) | Exploration framework, world checker, gamepad end-to-end tests (ADR 0031); stacked on #56 | Open. **Do not merge until James approves.** |
+| World's Borough (branch `claude/project-thread-yztb0d`) | Exploration framework, world checker, gamepad end-to-end tests (ADR 0031), graybox shells of the six other areas (ADR 0032, map button on the title screen, debug builds); stacked on #56 | Open. **Do not merge until James approves.** |
 | #50 | Combat on an ATB clock (Wait/Active) | Open. **Do not merge until James has played it.** |
 | #51 | Multi-agent engineering integration (Antigravity, Claude, ChatGPT) | Open |
 
@@ -19,7 +19,7 @@ Recently merged: #45 (Gantry balance), #46 (Dee renamed Darius), #47, #48, #53, 
 
 ## Waiting on James
 
-- World's Borough: approve the neighborhood boundaries (docs/STORY_BIBLE.md, "Established map") before grayboxes. Answered 2026-12-23: arrival moved to the corner of 150th and 12th Rd; "Enter" door prompts stay.
+- World's Borough: James approved the boundaries (docs/STORY_BIBLE.md, "Established map") 2026-12-23; grayboxes built. Next: James walks them and says which area to build first. Also answered that day: arrive at the corner of 150th and 12th Rd; "Enter" door prompts stay.
 - Playtest 04 (PR 56): replay the signed build; flagged narration in `pinche_gato_pippo.txt`; art in `docs/ART_REQUEST.md`.
 - Play the ATB build (#50).
 - Playtest 02: sidestory scripts; art in `docs/MISSING_ASSETS.md`; bus route numbers.

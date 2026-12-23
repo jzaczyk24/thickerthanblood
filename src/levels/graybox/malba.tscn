@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/graybox_level.gd" id="1_bkh8d"]
+[ext_resource type="Script" path="res://src/world/neighborhood/graybox_ground.gd" id="2_3asbg"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_13dgc"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="4_1i44l"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="5_hnl10"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="6_0ccs1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gy3dd"]
+size = Vector2(2304, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxk76"]
+size = Vector2(192, 3200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_84l4v"]
+size = Vector2(192, 3200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_to0s1"]
+size = Vector2(896, 768)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sprgd"]
+size = Vector2(2304, 256)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_w3vye"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vg0he"]
+distance = -4096.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ldccc"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bv16r"]
+normal = Vector2(-1, 0)
+distance = -2304.0
+
+[node name="GrayboxMalba" type="Node2D" unique_id=205373268]
+script = ExtResource("1_bkh8d")
+
+[node name="Graybox" type="Node2D" parent="." unique_id=1522242714]
+z_index = -10
+script = ExtResource("2_3asbg")
+size = Vector2(2304, 4096)
+blocks = Array[Rect2]([Rect2(0, 0, 2304, 640), Rect2(0, 640, 192, 3200), Rect2(2112, 640, 192, 3200), Rect2(704, 1600, 896, 768), Rect2(0, 3840, 2304, 256)])
+water = Array[Rect2]([Rect2(0, 0, 2304, 640)])
+notes = Array[Dictionary]([{
+"at": Vector2(1152, 320),
+"text": "WATER"
+}, {
+"at": Vector2(1152, 1984),
+"text": "HOUSE (size not designed)"
+}, {
+"at": Vector2(1152, 3808),
+"text": "FRONT GATE"
+}])
+
+[node name="Blocks" type="StaticBody2D" parent="." unique_id=1527553631]
+collision_mask = 0
+
+[node name="Block0" type="CollisionShape2D" parent="Blocks" unique_id=961943381]
+position = Vector2(1152, 320)
+shape = SubResource("RectangleShape2D_gy3dd")
+
+[node name="Block1" type="CollisionShape2D" parent="Blocks" unique_id=1323342050]
+position = Vector2(96, 2240)
+shape = SubResource("RectangleShape2D_hxk76")
+
+[node name="Block2" type="CollisionShape2D" parent="Blocks" unique_id=423501846]
+position = Vector2(2208, 2240)
+shape = SubResource("RectangleShape2D_84l4v")
+
+[node name="Block3" type="CollisionShape2D" parent="Blocks" unique_id=1154834423]
+position = Vector2(1152, 1984)
+shape = SubResource("RectangleShape2D_to0s1")
+
+[node name="Block4" type="CollisionShape2D" parent="Blocks" unique_id=2025329257]
+position = Vector2(1152, 3968)
+shape = SubResource("RectangleShape2D_sprgd")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1592631139]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1382141100]
+shape = SubResource("WorldBoundaryShape2D_w3vye")
+
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=700690733]
+shape = SubResource("WorldBoundaryShape2D_vg0he")
+
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=370647768]
+shape = SubResource("WorldBoundaryShape2D_ldccc")
+
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=1852536927]
+shape = SubResource("WorldBoundaryShape2D_bv16r")
+
+[node name="World" type="Node2D" parent="." unique_id=1756623994]
+y_sort_enabled = true
+
+[node name="Player" parent="World" unique_id=1959634085 instance=ExtResource("3_13dgc")]
+unique_name_in_owner = true
+position = Vector2(1152, 3648)
+
+[node name="Alex" parent="World" unique_id=1623016956 node_paths=PackedStringArray("leader") instance=ExtResource("4_1i44l")]
+position = Vector2(1152, 3608)
+leader = NodePath("../Player")
+
+[node name="Spawn_arrival" type="Marker2D" parent="World" unique_id=1724960620]
+position = Vector2(1152, 3648)
+script = ExtResource("5_hnl10")
+id = &"arrival"
+
+[node name="GameCamera" parent="." unique_id=51421563 node_paths=PackedStringArray("target") instance=ExtResource("6_0ccs1")]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+limit_right = 2304
+limit_bottom = 4096
+target = NodePath("../World/Player")
+
+[node name="Stamp" type="CanvasLayer" parent="." unique_id=18087338]
+
+[node name="Text" type="Label" parent="Stamp" unique_id=1435492349]
+offset_left = 8.0
+offset_top = 340.0
+offset_right = 8.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 10
+text = "GRAYBOX: Malba · development only"

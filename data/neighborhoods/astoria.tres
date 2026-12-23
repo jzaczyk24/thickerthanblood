@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="Neighborhood" format=3]
+
+[ext_resource type="Script" path="res://src/neighborhood/neighborhood.gd" id="1_l74i7"]
+
+[resource]
+script = ExtResource("1_l74i7")
+id = &"astoria"
+display_name = "Astoria"
+maps = {
+"astoria": {
+"blockout": "",
+"origin": Vector2i(0, 0),
+"scene": "res://src/levels/graybox/astoria.tscn",
+"size": Vector2i(619, 500)
+}
+}
+streets = Array[Dictionary]([{
+"id": "29_th_st",
+"name": "29th St",
+"points": PackedVector2Array(9.5, 6, 9.5, 494),
+"sign": "29 ST",
+"width": 7.0
+}, {
+"id": "30_th_st",
+"name": "30th St",
+"points": PackedVector2Array(79.5, 6, 79.5, 494),
+"sign": "30 ST",
+"width": 7.0
+}, {
+"id": "31_st_st",
+"name": "31st St",
+"points": PackedVector2Array(138.5, 6, 138.5, 494),
+"sign": "31 ST",
+"width": 7.0
+}, {
+"id": "32_nd_st",
+"name": "32nd St",
+"points": PackedVector2Array(197.5, 6, 197.5, 494),
+"sign": "32 ST",
+"width": 7.0
+}, {
+"id": "33_rd_st",
+"name": "33rd St",
+"points": PackedVector2Array(254.5, 6, 254.5, 494),
+"sign": "33 ST",
+"width": 7.0
+}, {
+"id": "34_th_st",
+"name": "34th St",
+"points": PackedVector2Array(313.5, 6, 313.5, 494),
+"sign": "34 ST",
+"width": 7.0
+}, {
+"id": "35_th_st",
+"name": "35th St",
+"points": PackedVector2Array(372.5, 6, 372.5, 494),
+"sign": "35 ST",
+"width": 7.0
+}, {
+"id": "36_th_st",
+"name": "36th St",
+"points": PackedVector2Array(432.5, 6, 432.5, 494),
+"sign": "36 ST",
+"width": 7.0
+}, {
+"id": "37_th_st",
+"name": "37th St",
+"points": PackedVector2Array(491.5, 6, 491.5, 494),
+"sign": "37 ST",
+"width": 7.0
+}, {
+"id": "38_th_st",
+"name": "38th St",
+"points": PackedVector2Array(551.5, 6, 551.5, 494),
+"sign": "38 ST",
+"width": 7.0
+}, {
+"id": "steinway_st",
+"name": "Steinway St",
+"points": PackedVector2Array(609.5, 6, 609.5, 494),
+"sign": "STEINWAY ST",
+"width": 7.0
+}, {
+"id": "30_th_ave",
+"name": "30th Ave",
+"points": PackedVector2Array(6, 9.5, 613, 9.5),
+"sign": "30 AVE",
+"width": 7.0
+}, {
+"id": "31_st_ave",
+"name": "31st Ave",
+"points": PackedVector2Array(6, 260.5, 613, 260.5),
+"sign": "31 AVE",
+"width": 7.0
+}, {
+"id": "broadway",
+"name": "Broadway",
+"points": PackedVector2Array(6, 490.5, 613, 490.5),
+"sign": "BROADWAY",
+"width": 7.0
+}])
+arrivals = Array[Dictionary]([{
+"id": "dev",
+"map": "astoria",
+"name": "31st St & 30th Ave",
+"spawn": "arrival"
+}])
+graybox = true

@@ -23,6 +23,9 @@ const REACH: float = 28.0
 
 var tree: SceneTree
 var problems := PackedStringArray()
+## The walking grid, in pixels. Grayboxes are far bigger and their streets
+## are all seven tiles wide, so they are walked on a coarser one.
+var step: float = STEP
 
 ## scene path -> {spawn ids}, filled as scenes are read.
 var _spawns: Dictionary[String, PackedStringArray] = {}
@@ -36,6 +39,7 @@ func _init(for_tree: SceneTree) -> void:
 
 func validate(hood: Neighborhood) -> PackedStringArray:
 	problems = PackedStringArray()
+	step = STEP * 2.0 if hood.graybox else STEP
 	_check_table(hood)
 	var scenes := PackedStringArray()
 	for map_id: String in hood.maps:
@@ -190,7 +194,7 @@ func check_scene(path: String, hood: Neighborhood = null) -> void:
 		for door: Door in doors:
 			# A grid point can stop up to a step short of a wall the player
 			# slides right up to, so allow that much.
-			if not reached.keys().any(func(c: Vector2i) -> bool: return _touches(door, Vector2(c) * STEP, FEET_RADIUS + STEP)):
+			if not reached.keys().any(func(c: Vector2i) -> bool: return _touches(door, Vector2(c) * step, FEET_RADIUS + step)):
 				_report(path, "exit %s can't be walked to" % door.name)
 		for talker: Interactable in talkers:
 			if not _near(reached, talker, REACH):
@@ -217,7 +221,7 @@ func _check_stories(path: String, hood: Neighborhood, level: Node, reached: Dict
 					continue
 				at = (found as Node2D).global_position
 			var within: float = maxf(float(spot.get("area", 0.0)) * Neighborhood.TILE, REACH * 2.0)
-			if not reached.keys().any(func(c: Vector2i) -> bool: return (Vector2(c) * STEP).distance_to(at) <= within):
+			if not reached.keys().any(func(c: Vector2i) -> bool: return (Vector2(c) * step).distance_to(at) <= within):
 				_report(path, "%s stage %d can't be walked to" % [story["quest"], stage])
 
 
@@ -231,12 +235,12 @@ func _flood(space: PhysicsDirectSpaceState2D, start: Vector2i) -> Dictionary[Vec
 			var next: Vector2i = at + way
 			if reached.has(next) or absi(next.x) > 2000 or absi(next.y) > 2000:
 				continue
-			probe.transform = Transform2D(0.0, Vector2(next) * STEP)
+			probe.transform = Transform2D(0.0, Vector2(next) * step)
 			if space.intersect_shape(probe, 1).is_empty():
 				reached[next] = true
 				queue.append(next)
 		if reached.size() > 400000:
-			problems.append("walkable area is unbounded from %s" % str(Vector2(start) * STEP))
+			problems.append("walkable area is unbounded from %s" % str(Vector2(start) * step))
 			break
 	return reached
 
@@ -256,8 +260,8 @@ func _open_at(space: PhysicsDirectSpaceState2D, at: Vector2) -> bool:
 	return space.intersect_shape(query, 1).is_empty()
 
 
-static func _cell(at: Vector2) -> Vector2i:
-	return Vector2i((at / STEP).round())
+func _cell(at: Vector2) -> Vector2i:
+	return Vector2i((at / step).round())
 
 
 ## True if a circle at [param at] overlaps any of [param area]'s shapes.
@@ -271,7 +275,7 @@ static func _touches(area: Area2D, at: Vector2, radius: float) -> bool:
 	return false
 
 
-static func _near(reached: Dictionary[Vector2i, bool], area: Area2D, within: float) -> bool:
+func _near(reached: Dictionary[Vector2i, bool], area: Area2D, within: float) -> bool:
 	for child: Node in area.get_children():
 		var shape_node: CollisionShape2D = child as CollisionShape2D
 		if shape_node == null or shape_node.shape == null:
