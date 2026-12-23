@@ -7,7 +7,8 @@ extends SceneTree
 ##
 ## Diagonals (se, sw, nw, ne): the second walk frame's head and torso are used
 ## in all four frames, so the arms stop flaring and the head stops drifting.
-## Legs stay as drawn, hands swing one pixel. North and south are the approved
+## Elbows are drawn in and each forearm swings out and in by turns (James: in
+## between today's swagger and arms held still). Legs stay as drawn. North and south are the approved
 ## derived frames; east, west and every idle are James's, unchanged.
 
 const SHEET: String = "res://assets/characters/sergio/sergio_sheet.png"
@@ -17,8 +18,15 @@ const CELL: Vector2i = Vector2i(48, 64)
 const DIAGONAL_ROWS: Array[int] = [1, 3, 5, 7]
 ## Below this row the source frame's legs show; hands reach further down.
 const HEM: int = 42
-## Per walk frame: left hand, right hand.
+## Per walk frame: left hand, right hand, down (+) or up.
 const SWING: Array[Vector2i] = [Vector2i(1, -1), Vector2i(0, 0), Vector2i(-1, 1), Vector2i(0, 0)]
+## Per walk frame: how far the left and right forearms are drawn in.
+const TUCK: Array[Vector2i] = [Vector2i(2, 0), Vector2i(1, 1), Vector2i(0, 2), Vector2i(1, 1)]
+## Per diagonal row: last column of the left arm, first column of the right.
+const ARMS: Dictionary = {1: Vector2i(17, 35), 3: Vector2i(15, 33), 5: Vector2i(18, 32), 7: Vector2i(13, 31)}
+## The upper arm starts here and is drawn in 1 px; the forearm starts below.
+const SHOULDER: int = 28
+const ELBOW: int = 34
 const OUTLINE: Color = Color8(17, 15, 25)
 
 
@@ -36,7 +44,7 @@ func _initialize() -> void:
 		for column: int in range(1, 5):
 			frames.append(sheet.get_region(Rect2i(Vector2i(column, row) * CELL, CELL)))
 		for step: int in 4:
-			out.blit_rect(_step(frames, step), Rect2i(Vector2i.ZERO, CELL), Vector2i(step + 1, row) * CELL)
+			out.blit_rect(_tuck(_step(frames, step), ARMS[row], TUCK[step]), Rect2i(Vector2i.ZERO, CELL), Vector2i(step + 1, row) * CELL)
 	quit(0 if out.save_png(ProjectSettings.globalize_path(OUT)) == OK else 1)
 
 
@@ -64,6 +72,24 @@ static func _hands(image: Image) -> Dictionary:
 				if image.get_pixelv(near).is_equal_approx(OUTLINE):
 					hands[near] = true
 	return hands
+
+
+## Moves the arms towards the body, over the torso.
+static func _tuck(frame: Image, arms: Vector2i, amount: Vector2i) -> Image:
+	var body := frame.duplicate() as Image
+	var moved := Image.create_empty(CELL.x, CELL.y, false, Image.FORMAT_RGBA8)
+	for y: int in range(SHOULDER, HEM + 6):
+		for x: int in CELL.x:
+			var color: Color = frame.get_pixel(x, y)
+			var left: bool = x <= arms.x
+			# Trousers outside the arm columns stay with the legs.
+			if color.a == 0.0 or not (left or x >= arms.y) or (y >= HEM and _is_pants(color)):
+				continue
+			var inward: int = 1 if y < ELBOW else (amount.x if left else amount.y)
+			body.set_pixel(x, y, Color(0, 0, 0, 0))
+			moved.set_pixel(x + (inward if left else -inward), y, color)
+	body.blend_rect(moved, Rect2i(Vector2i.ZERO, CELL), Vector2i.ZERO)
+	return body
 
 
 static func _step(frames: Array[Image], step: int) -> Image:

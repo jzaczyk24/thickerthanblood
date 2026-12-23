@@ -72,7 +72,7 @@ propose a new file beside it, with a comparison, and wait for approval.
 
 `sergio_overworld` is today's sheet, unchanged. `sergio_overworld_proposed` is a proposal,
 not used by the game. Comparison: `docs/images/sergio_walk_comparison.gif` (animated) and
-`docs/images/sergio_walk_frames.png` (now on the left, proposed on the right).
+`docs/images/sergio_walk_frames.png` (left to right: now, first proposal, current proposal).
 
 Found in the current walk:
 
@@ -81,8 +81,10 @@ Found in the current walk:
 - North and south shown in game are the derived frames James approved; east and west are
   steady. None of these change in the proposal.
 
-The proposal holds one head and torso through each diagonal cycle, swings the hands 1 px and
-keeps the legs as drawn (`tools/aseprite/make_sergio_walk_proposal.gd`).
+The proposal holds one head and torso through each diagonal cycle, draws the elbows in,
+swings the forearms by turns and keeps the legs as drawn
+(`tools/aseprite/make_sergio_walk_proposal.gd`). James asked for this: something between
+today's swagger and a first, stiffer proposal.
 
 Still open, and needing painted frames rather than a script:
 
