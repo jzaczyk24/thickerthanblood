@@ -7,6 +7,7 @@ extends Control
 ## change.
 
 var _guard := PressGuard.new()
+var _prompt: Label
 
 
 func _ready() -> void:
@@ -22,10 +23,20 @@ func _ready() -> void:
 	box.add_theme_constant_override(&"separation", 16)
 	add_child(box)
 	box.add_child(_label("GAME OVER", 28, Color(0.95, 0.3, 0.3)))
-	box.add_child(_label("Press E / Space / A to return to the title", 12, Color(0.8, 0.8, 0.85)))
+	_prompt = _label(_prompt_text(), 12, Color(0.8, 0.8, 0.85))
+	box.add_child(_prompt)
 	# The press that closed the fight's result mustn't skip this screen.
 	_guard.arm(&"interact")
 	MusicManager.play_game_over()
+
+
+func _input(event: InputEvent) -> void:
+	InteractPrompt.note_input(event)
+	_prompt.text = _prompt_text()
+
+
+func _prompt_text() -> String:
+	return "Press %s to return to the title" % InteractPrompt.interact_glyph()
 
 
 func _physics_process(_delta: float) -> void:

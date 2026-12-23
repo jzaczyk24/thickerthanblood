@@ -217,6 +217,7 @@ func _on_choices(options: PackedStringArray) -> void:
 	for option: String in options:
 		var label := Label.new()
 		label.add_theme_font_size_override(&"font_size", 12)
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_choices.add_child(label)
 	_select(0)
 
@@ -232,6 +233,9 @@ func _clear_choices() -> void:
 	_options = PackedStringArray()
 	_selected = 0
 	for child: Node in _choices.get_children():
+		# Out of the list at once: the next menu counts the labels that are
+		# in it, and a queued one would still be there this frame.
+		_choices.remove_child(child)
 		child.queue_free()
 
 

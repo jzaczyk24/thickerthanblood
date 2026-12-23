@@ -8,6 +8,9 @@ extends ListMenu
 signal bought(item: ItemData)
 signal sold(item: ItemData, cents: int)
 
+## Most item lines a sale's breakdown lists, so the totals stay on screen.
+const BREAKDOWN_LINES: int = 8
+
 var _shop: ShopData
 var _selling: bool = false
 var _for_sale: Array[ItemData] = []
@@ -62,8 +65,15 @@ func _refresh() -> void:
 		return
 	if not _basket.is_empty():
 		var q: Dictionary = Resale.quote(_basket, Resale.bonus_percent(GameState.progression, _shop))
+		var lines: PackedStringArray = q["lines"]
+		if lines.size() > BREAKDOWN_LINES:
+			var more: int = lines.size() - BREAKDOWN_LINES + 1
+			lines = lines.slice(0, BREAKDOWN_LINES - 1)
+			lines.append("... and %d more" % more)
 		show_list("Sell valuables?", PackedStringArray(["Confirm sale", "Cancel"]),
-				"\n".join(q["lines"]) + "\n" + Resale.describe(q, GameState.progression))
+				"\n".join(lines) + "\n" + Resale.describe(q, GameState.progression))
+		# A stray second press must not sell.
+		_select(1)
 		return
 	if _selling:
 		_for_sale = GameState.inventory.get_items()
