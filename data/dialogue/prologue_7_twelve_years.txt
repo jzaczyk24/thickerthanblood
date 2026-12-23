@@ -5,8 +5,7 @@
 Alex (smirk): You know you can buy a watch that isn’t a toy, right?
 Sergio (smirk): Yeah, but I can use this when I can’t bring brass knuckles.
 
-# Once the keys are on the hook. SUGGESTED line (playtest 04 brief), for
-# James to approve or rewrite.
+# Once the keys are on the hook (playtest 04). Line approved by James.
 == plates_ask
 Ettore (warm): Sergio, get me the good plates out of the cupboard, would you?
 

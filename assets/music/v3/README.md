@@ -42,3 +42,7 @@ The approved second arrangement supplies the notes for cues 11 and 13. The main 
 Piano uses Alexander Holm's [Salamander Grand Piano](https://tonejs.github.io/audio/salamander/README), the [Tone.js sample set](https://github.com/Tonejs/audio/tree/master/salamander), under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The recordings were trimmed, pitch shifted, enveloped, processed and mixed into these cues. Retain this credit with distributed music.
 
 Additional instruments and drums use [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS) by S. Christian Collins, rendered via TinySoundFont. The author's [license](https://github.com/mrbumpy409/GeneralUser-GS/blob/main/documentation/LICENSE.txt) permits commercial music creation and describes incomplete provenance for some source samples. No raw bank is included. The main recording of 12 retains the original synthesized instruments.
+
+## Before Eleven studio mix
+
+The game uses the 48 kHz Logic Pro bounce for cue 17. Unzip `Logic/Before-Eleven-Studio.logicx.zip` for the seven instrument tracks and mix settings. Bounce from bar 1 to the start of bar 25 with the audio tail off. The listening album and original break retain the earlier arrangement.

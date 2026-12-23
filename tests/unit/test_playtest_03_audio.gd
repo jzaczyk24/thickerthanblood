@@ -58,25 +58,24 @@ func _playing_render() -> String:
 	return ""
 
 
-func test_title_plays_the_drum_opening_and_can_be_reverted() -> void:
+func test_title_plays_james_mix_unless_another_render_is_set() -> void:
 	var cue: MusicCue = MusicManager.manifest.get_cue(&"before_eleven")
-	var render: String = MusicManager.config.title_render
-	var stream: AudioStreamOggVorbis = load(render) as AudioStreamOggVorbis
+	assert_true(MusicManager.config.title_render.is_empty(), "no stand-in over the studio mix")
+	assert_eq(MusicManager.get_render_path(cue), cue.path)
 	var master: AudioStreamOggVorbis = load(cue.path) as AudioStreamOggVorbis
-	assert_true(stream.loop and stream.loop_offset == 0.0, "loops from the top")
-	assert_almost_eq(stream.get_length(), master.get_length(), 0.01, "the master's length")
-	assert_eq(MusicManager.get_render_path(cue), render)
+	assert_almost_eq(master.get_length(), 3637895.0 / 48000.0, 0.01, "the 24-bar bounce")
 	MusicManager.play_title()
-	assert_eq(MusicManager.get_current_key(), &"before_eleven", "still the title cue")
-	assert_eq(_playing_render(), render)
-	# The one config line that reverts it.
+	assert_eq(MusicManager.get_current_key(), &"before_eleven")
+	assert_eq(_playing_render(), cue.path)
+	# The one config line that swaps in another render.
+	var derived: String = "res://assets/music/derived/17-Before-Eleven-drum-opening.ogg"
 	MusicManager.stop(0.0)
-	MusicManager.config.title_render = ""
+	MusicManager.config.title_render = derived
 	MusicManager.play_title()
-	assert_eq(_playing_render(), cue.path, "James's opening")
-	MusicManager.config.title_render = render
+	assert_eq(_playing_render(), derived)
 	var other: MusicCue = MusicManager.manifest.get_cue(&"on_sight")
 	assert_eq(MusicManager.get_render_path(other), other.path, "title only")
+	MusicManager.config.title_render = ""
 
 
 func test_house_cue_under_both_kitchen_endings_the_card_and_the_drive() -> void:

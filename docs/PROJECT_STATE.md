@@ -21,7 +21,7 @@ Recently merged: #45 (Gantry balance), #46 (Dee renamed Darius), #47, #48, #53, 
 
 - World's Borough: is the arrival outside Freddy's the approved "150th Street and 12th Road" spot, or should it move to the corner? Keep the "Enter ..." prompt on shop doors? Approved boundaries for the next neighborhood.
 
-- Playtest 04 (PR 56): replay the build; approve the suggested plates line (`prologue_7_twelve_years.txt`) and the tape hint; flagged narration in `pinche_gato_pippo.txt`; art in `docs/ART_REQUEST.md`.
+- Playtest 04 (PR 56): replay the signed build; flagged narration in `pinche_gato_pippo.txt`; art in `docs/ART_REQUEST.md`.
 - Play the ATB build (#50).
 - Playtest 02: sidestory scripts; art in `docs/MISSING_ASSETS.md`; bus route numbers.
 - Gantry balance (merged in #45): Movement I length for coordinated play, what exactly
@@ -35,7 +35,7 @@ Recently merged: #45 (Gantry balance), #46 (Dee renamed Darius), #47, #48, #53, 
 
 ## Important decisions (pointers)
 
-- Playtest 04 (James): marked front door, Alex can be talked to before a tape, drawer line on entry, Ettore asks for the plates, walk-off played at Jimmy's, portraits per conversation (ADR 0030). Sitting frames are derived stopgaps (`tools/make_sit.gd`).
+- Playtest 04 (James): marked front door, Alex can be talked to before a tape, drawer line on entry, Ettore asks for the plates, walk-off played at Jimmy's, plates line and tape hint approved, portraits per conversation (ADR 0030). Sitting frames are derived stopgaps (`tools/make_sit.gd`).
 - Playtest 03 (James): Alex fights beside Sergio in the street and driveway fights; driveway
   enemies retuned halfway between the solo and two-brother fight (attack 13, HP 50). The
   Adler B32 is Alex's car (2002 driving), the Takeda RZ-180 S is Sergio's.
