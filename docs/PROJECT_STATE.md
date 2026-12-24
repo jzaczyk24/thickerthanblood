@@ -16,14 +16,10 @@ combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, AD
 
 ## Waiting on James
 
-<<<<<<< HEAD
 - XP and levels (Playtest 05, ADR 0039, 0040, `docs/LEVELING.md`): curve, growth, join levels for
   Tina and Darius, and challenge XP (0 for now) are tuning defaults to review.
-- World's Borough: James approved the boundaries (docs/STORY_BIBLE.md, "Established map") 2026-12-23; grayboxes built. Next: James walks them and says which area to build first. Also answered that day: arrive at the corner of 150th and 12th Rd; "Enter" door prompts stay.
-=======
 - Queens: the six areas outside Whitestone are built with placeholder art (ADR 0038). James walks
   them and moves any shop spot they want elsewhere (`tools/data/queens/`). Also answered that day: arrive at the corner of 150th and 12th Rd; "Enter" door prompts stay.
->>>>>>> origin/main
 - Play ATB combat (now on main): Wait and Active, mode/speed have no options screen yet; open
   design list in #50 (Darius damage share, win rates against target, which moves charge).
 - Sergio walk proposal (#61): merged as source only, the game still uses the current walk.
