@@ -1009,6 +1009,7 @@ func _run_skill(by: Combatant, ability: AbilityData, target: Combatant, opts: Di
 		by.state.spend_stamina(by.cost_of(ability))
 	var action := BattleAction.new(opts.get("kind", BattleAction.Kind.SPECIAL), by, target)
 	action.ability = ability
+	action.charged = _running_queued
 	action.bonus = by.on_bonus_turn
 	action.title = opts.get("title", "")
 	action.cut_ins.assign(opts.get("cut_ins", []))
@@ -1751,6 +1752,11 @@ func get_queued_ability(fighter: Combatant) -> AbilityData:
 	return _queued[fighter].get("ability") as AbilityData if _queued.has(fighter) else null
 
 
+## True while a charged command is going off (rather than being chosen).
+func is_running_charge() -> bool:
+	return _running_queued
+
+
 ## Charge work [param ability] needs before it goes off for [param by].
 func charge_of(by: Combatant, ability: AbilityData) -> float:
 	if ability == null or ability.charge_work <= 0:
@@ -1780,6 +1786,8 @@ func _charge(ability: AbilityData, target: Combatant, run: Callable) -> BattleAc
 	var action := BattleAction.new(BattleAction.Kind.CHARGE, actor, target)
 	action.ability = ability
 	action.notes.append("%s prepares %s." % [actor.get_display_name(), ability.display_name])
+	if actor.kit != null:
+		action.cut_ins.assign(actor.kit.on_charge(ability))
 	action_resolved.emit(action)
 	charge_changed.emit(actor)
 	_next_turn()

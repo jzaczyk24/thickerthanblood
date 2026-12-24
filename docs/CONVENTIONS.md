@@ -86,6 +86,8 @@ re-run it rather than hand-editing the input map, so bindings stay reviewable.
 | `cancel` | Escape, Backspace | B (right face button) |
 | `menu_open` | Tab, Escape | Start |
 | `map_open` | M | Y (top face button) |
+| `menu_prev` | Q, Page Up | left shoulder |
+| `menu_next` | R, Page Down | right shoulder |
 | `debug_toggle_overlay` | F3 | Back / Select / View |
 | `debug_toggle_music` | F4 (debug builds) | |
 

@@ -1,0 +1,270 @@
+[gd_resource type="Resource" script_class="CallShot" format=3]
+
+[ext_resource type="Script" path="res://src/combat/calls/call_shot.gd" id="1_qclly"]
+
+[resource]
+script = ExtResource("1_qclly")
+id = &"on_the_house"
+frames = Array[Dictionary]([{
+"event": &"",
+"ms": 90,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone0",
+"offset": Vector2(0, 0)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 80,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone1",
+"offset": Vector2(0, 0)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 100,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"ring0",
+"offset": Vector2(-15, -55)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 100,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"ring1",
+"offset": Vector2(-15, -55)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"connected",
+"ms": 100,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"ring2",
+"offset": Vector2(-15, -55)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 100,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"server",
+"offset": Vector2(-295, 6)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 90,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"server",
+"offset": Vector2(-242, 6)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 80,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"server",
+"offset": Vector2(-205, 6)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 90,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"server",
+"offset": Vector2(-182, 6)
+}, {
+"anchor": &"alex",
+"key": &"coffee",
+"offset": Vector2(-142, -26)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 100,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"server",
+"offset": Vector2(-165, 6)
+}, {
+"anchor": &"alex",
+"key": &"coffee",
+"offset": Vector2(-130, -26)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"impact",
+"ms": 110,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"server",
+"offset": Vector2(-165, 6)
+}, {
+"anchor": &"alex",
+"key": &"coffee",
+"offset": Vector2(-118, -26)
+}, {
+"anchor": &"ally0",
+"key": &"heal0",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"ally1",
+"key": &"heal0",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"ally2",
+"key": &"heal0",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"ally3",
+"key": &"heal0",
+"offset": Vector2(0, 0)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 90,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"server",
+"offset": Vector2(-165, 6)
+}, {
+"anchor": &"ally0",
+"key": &"heal1",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"ally1",
+"key": &"heal1",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"ally2",
+"key": &"heal1",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"ally3",
+"key": &"heal1",
+"offset": Vector2(0, 0)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 90,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"server",
+"offset": Vector2(-219, 6)
+}, {
+"anchor": &"ally0",
+"key": &"heal2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"ally1",
+"key": &"heal2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"ally2",
+"key": &"heal2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"ally3",
+"key": &"heal2",
+"offset": Vector2(0, 0)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 80,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone1",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"server",
+"offset": Vector2(-287, 6)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 80,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone0",
+"offset": Vector2(0, 0)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"clear",
+"ms": 110,
+"ops": Array[Dictionary]([]),
+"target_offset": Vector2(0, 0)
+}])
+short = PackedInt32Array(1, 4, 9, 10, 12, 15)
+pivots = Dictionary[StringName, Vector2]({
+&"coffee": Vector2(16, 26),
+&"heal0": Vector2(36, 32),
+&"heal1": Vector2(36, 32),
+&"heal2": Vector2(36, 32),
+&"phone0": Vector2(24, 64),
+&"phone1": Vector2(24, 64),
+&"phone2": Vector2(24, 64),
+&"ring0": Vector2(48, 16),
+&"ring1": Vector2(48, 16),
+&"ring2": Vector2(48, 16),
+&"server": Vector2(24, 64)
+})

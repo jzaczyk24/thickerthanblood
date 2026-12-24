@@ -191,16 +191,20 @@ static func _reward(challenge: ChallengeData) -> PackedStringArray:
 	notes.append("Challenge complete · %s" % challenge.title)
 	for tree_id: StringName in challenge.training:
 		notes.append_array(GameState.progression.add_training(tree_id, 1))
+	GameState.record_unlocks(notes)
 	if challenge.reward_money > 0:
 		GameState.add_money(challenge.reward_money)
 		notes.append(_money_line(challenge.reward_money))
+	GameState.award_xp(GameState.get_encounter_fighters(challenge.encounter), challenge.reward_xp)
 	for item: ItemData in challenge.reward_items:
-		GameState.party.acquire(item)
+		GameState.award_item(item)
 		notes.append("Received %s." % item.display_name)
 	for flag: StringName in challenge.set_flags:
 		GameState.set_flag(flag)
 	if challenge.progression_event != &"":
-		notes.append_array(GameState.progression_event(challenge.progression_event))
+		var event_notes: PackedStringArray = GameState.progression_event(challenge.progression_event)
+		GameState.record_unlocks(event_notes)
+		notes.append_array(event_notes)
 	return notes
 
 

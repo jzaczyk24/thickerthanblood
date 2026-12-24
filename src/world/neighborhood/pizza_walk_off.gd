@@ -18,6 +18,7 @@ const END_OFFSET: Vector2 = Vector2(34, -76)
 ## The column he walks up, so he goes past the man and not through him.
 const LANE_OFFSET: float = 34.0
 const SPEED: float = 38.0
+const POINT_SECONDS: float = 1.5
 
 var dialogue_box: DialogueBox
 ## The walk now playing, or null.
@@ -51,11 +52,17 @@ func _on_event(event_name: StringName) -> void:
 		_walk_off()
 
 
-## Turns up the street, with a quick arrow off his hand until there's a
-## pointing frame.
+## Turns up the street and points (his pointing frame; frames without one get
+## a quick arrow off his hand).
 func _point() -> void:
 	var man: Npc = get_parent() as Npc
 	man.face(Direction8.NORTH)
+	var sprite: DirectionalSprite = man.get_node(^"%Sprite") as DirectionalSprite
+	if sprite.set_pose(&"point"):
+		var held: Tween = sprite.create_tween()
+		held.tween_interval(POINT_SECONDS)
+		held.tween_callback(sprite.clear_pose)
+		return
 	var arrow := Polygon2D.new()
 	arrow.name = "Point"
 	arrow.polygon = PackedVector2Array([Vector2(-5, 0), Vector2(0, -8), Vector2(5, 0), Vector2(2, 0), Vector2(2, 8), Vector2(-2, 8), Vector2(-2, 0)])

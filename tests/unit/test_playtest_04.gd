@@ -165,12 +165,14 @@ func test_the_mans_stage_directions_are_played_not_printed() -> void:
 		await physics_frames(2)
 		man.talk_to(level.player)
 		var box: DialogueBox = level.dialogue_box
+		var pointed: bool = false
 		var lines := PackedStringArray()
 		var moved_during_line: float = 0.0
 		for i: int in 3000:
 			if not box.is_open():
 				break
 			var line: String = (box.get_node("%Text") as Label).text
+			pointed = pointed or (man.get_node(^"%Sprite") as DirectionalSprite).get_pose() == &"point"
 			if lines.is_empty() or lines[-1] != line:
 				lines.append(line)
 			if "litter box" in line and not rushed and moved_during_line == 0.0:
@@ -187,6 +189,7 @@ func test_the_mans_stage_directions_are_played_not_printed() -> void:
 		Input.action_release(&"interact")
 		await physics_frames(5)
 		assert_false(box.is_open())
+		assert_true(pointed or rushed, "he points with his own arm")
 		if not rushed:
 			assert_true(moved_during_line > 5.0, "Sergio is already leaving (%s)" % moved_during_line)
 		assert_true(level.player.global_position.distance_to(walk_off.end_point()) < 2.0,
@@ -199,7 +202,7 @@ func test_the_mans_stage_directions_are_played_not_printed() -> void:
 		assert_eq(level.player.global_position, stood, "no second walk")
 
 
-func test_sergio_has_his_face_with_mrs_russo_and_narration_has_none() -> void:
+func test_sergio_and_mrs_russo_each_have_their_own_face() -> void:
 	GameState.reset()
 	var level: Level = await _open(ROAD)
 	var box: DialogueBox = level.dialogue_box
@@ -212,7 +215,7 @@ func test_sergio_has_his_face_with_mrs_russo_and_narration_has_none() -> void:
 			seen = true
 			assert_true(box.get_portrait() != null and box.get_portrait().resource_path.ends_with("adviser_neutral.png"), "Sergio's face")
 		if line.begins_with("Oh, Sergio"):
-			assert_true(box.get_portrait() == null, "no art for her yet, and his doesn't linger")
+			assert_true(box.get_portrait() != null and box.get_portrait().resource_path.ends_with("mrs_russo_neutral.png"), "her own face, not his")
 		if not box.is_open():
 			break
 		await physics_frames(2)

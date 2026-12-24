@@ -100,7 +100,7 @@ func test_shop_doors_offer_a_named_prompt_and_the_button_goes_in() -> void:
 	var level: Level = await _go(STREET, &"pizzeria_front")
 	var door: Door = level.get_node(^"World/PizzeriaDoor") as Door
 	var prompt: Interactable = door.get_node(^"Prompt") as Interactable
-	assert_eq(prompt.get_prompt_verb(), "Enter Freddy's")
+	assert_eq(prompt.get_prompt_verb(), "Enter Jimmy's Pizza")
 	var used: Array[String] = []
 	door.used.connect(func(target: String, _spawn: StringName) -> void: used.append(target))
 	prompt.interact(level.player)

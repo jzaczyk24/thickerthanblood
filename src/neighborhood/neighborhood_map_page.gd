@@ -4,13 +4,19 @@ extends Control
 ## left, the legend on the right. Names and marks come from the [Neighborhood]
 ## table and the map's questions about progress; nothing is stored here.
 ## Where the neighborhood has a ground picture drawn from its LDtk project
-## (tools/ldtk/map_image.py), it replaces the plain street lines.
+## (tools/ldtk/map_image.py), it replaces the plain street lines. Under it,
+## [member Neighborhood.context] shows what lies where no map is built.
 
 const GROUND_IMAGE: String = "res://data/neighborhoods/%s_map.png"
 const PAPER: Color = Color(0.09, 0.11, 0.32)
 const LAND: Color = Color(0.36, 0.45, 0.33)
 ## Blocks between the streets that nobody walks.
 const BLOCKS: Color = Color(0.27, 0.34, 0.3)
+## Surroundings nobody can reach, kept close to BLOCKS so they never read as
+## a way through.
+const FAR_ROAD: Color = Color(0.4, 0.43, 0.42)
+const FAR_GREEN: Color = Color(0.25, 0.36, 0.27)
+const FAR_WOODS: Color = Color(0.22, 0.31, 0.26)
 const ROAD: Color = Color(0.9, 0.87, 0.78)
 const INK: Color = Color(0.12, 0.12, 0.2)
 const TEXT: Color = Color(0.95, 0.95, 0.97)
@@ -58,6 +64,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), PAPER)
 	_text(Vector2(12, 20), map.hood.display_name, 14, TITLE)
 	draw_rect(Rect2(to_page(map.hood.bounds().position), map.hood.bounds().size * _scale), BLOCKS)
+	_draw_context()
 	if ground != null:
 		draw_texture_rect(ground, Rect2(to_page(map.hood.bounds().position), map.hood.bounds().size * _scale), false)
 	else:
@@ -66,6 +73,26 @@ func _draw() -> void:
 	_draw_streets()
 	_draw_marks()
 	_draw_side()
+
+
+func _draw_context() -> void:
+	for item: Dictionary in map.hood.context:
+		var points := PackedVector2Array()
+		for point: Vector2 in item["points"]:
+			points.append(to_page(point))
+		if item["kind"] == "green":
+			draw_colored_polygon(points, FAR_WOODS if item["wooded"] else FAR_GREEN)
+	# Roads over every green.
+	for item: Dictionary in map.hood.context:
+		if item["kind"] != "road":
+			continue
+		var width: float = float(item["width"]) * _scale
+		var points := PackedVector2Array()
+		for point: Vector2 in item["points"]:
+			points.append(to_page(point))
+		draw_polyline(points, FAR_ROAD, width)
+		for i: int in range(1, points.size() - 1):
+			draw_circle(points[i], width / 2.0, FAR_ROAD)
 
 
 func _draw_streets() -> void:

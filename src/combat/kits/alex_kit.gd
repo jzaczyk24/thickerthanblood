@@ -144,6 +144,35 @@ func use_signature(index: int, target: Combatant) -> BattleAction:
 	if cost < contact.influence_cost:
 		_discount_used = true
 	cooldowns[contact.id] = contact.cooldown
+	# A charged call was made, and said, when the charge began.
+	var lines: Array[Dictionary] = []
+	if not battle.is_running_charge():
+		lines = _opening(contact)
+	return battle._run_skill(owner, contact.ability, target, {
+		"free": true, "kind": BattleAction.Kind.CALL, "title": contact.contact_name, "cut_ins": lines,
+		"notes": PackedStringArray(["Influence %d/%d." % [influence, kit().max_influence]]),
+	})
+
+
+## A call with a charge is on the phone now and pays, cools and lands when
+## the charge is done.
+func on_charge(ability: AbilityData) -> Array[Dictionary]:
+	var contact: ContactData = contact_of(ability)
+	return _opening(contact) if contact != null else ([] as Array[Dictionary])
+
+
+## The contact whose call is [param ability], or null.
+func contact_of(ability: AbilityData) -> ContactData:
+	if ability != null:
+		for contact: ContactData in kit().contacts:
+			if contact.ability != null and contact.ability.id == ability.id:
+				return contact
+	return null
+
+
+## What's said on the phone: the same opening every call, until after the
+## funeral, when the first call gets an answer and later ones need none.
+func _opening(contact: ContactData) -> Array[Dictionary]:
 	var lines: Array[Dictionary] = []
 	if not kit().after_funeral:
 		lines.append(cut_in(owner.get_display_name(), kit().call_portrait, kit().before_funeral_line))
@@ -151,10 +180,7 @@ func use_signature(index: int, target: Combatant) -> BattleAction:
 		answered = true
 		lines.append(cut_in(owner.get_display_name(), kit().call_portrait, kit().after_funeral_line))
 		lines.append(cut_in(contact.contact_name, null, kit().answer_line))
-	return battle._run_skill(owner, contact.ability, target, {
-		"free": true, "kind": BattleAction.Kind.CALL, "title": contact.contact_name, "cut_ins": lines,
-		"notes": PackedStringArray(["Influence %d/%d." % [influence, kit().max_influence]]),
-	})
+	return lines
 
 
 func meter_text() -> String:
@@ -199,7 +225,9 @@ func run_ultimate(_target: Combatant) -> BattleAction:
 	var power: int = 0
 	var heal_percent: int = 0
 	for contact: ContactData in kit().get_equipped():
-		action.cut_ins.append(cut_in("", null, "%s: %s" % [contact.contact_name, contact.ability.display_name]))
+		var banner: Dictionary = cut_in("", null, "%s: %s" % [contact.contact_name, contact.ability.display_name])
+		banner["contact"] = contact
+		action.cut_ins.append(banner)
 		power += contact.eats_power
 		heal_percent += contact.eats_heal
 	var scale: int = maxi(kit().relationship_percent, 0)

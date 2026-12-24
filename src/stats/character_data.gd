@@ -6,6 +6,9 @@ extends Resource
 @export var id: StringName = &""
 @export var display_name: String = ""
 @export var base_stats: StatBlock = StatBlock.new()
+## What levels add to [member base_stats]; null for someone who never grows
+## (enemies).
+@export var growth: GrowthData
 ## The one special ability this character can use in combat, if any.
 @export var special: AbilityData
 ## Enemies only: chance, 0 to 1, of using [member special] on a turn when

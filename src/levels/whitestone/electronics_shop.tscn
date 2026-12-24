@@ -9,14 +9,18 @@
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="7_27g2f"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_x82ap"]
 [ext_resource type="Resource" path="res://data/shops/templates/electronics.tres" id="9_o54im"]
-[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/coveralls_frames.tres" id="10_62691"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/electronics_clerk_frames.tres" id="10_618f1"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="10_axfva"]
+[ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="12_6d53c"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/electronics_shop/prop_0.png" id="13_45ba8"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/electronics_shop/prop_1.png" id="14_11b4f"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="12_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="11_hcyh8"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="12_wi87t"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="13_uikax"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="14_oxshb"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="15_k3sjs"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/electronics_shop/back.png" id="21_4908b"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vfo3g"]
 normal = Vector2(0, 1)
@@ -96,6 +100,7 @@ position = Vector2(192, 248)
 leader = NodePath("../Player")
 
 [node name="CounterTop" parent="World" unique_id=1599005054 instance=ExtResource("7_27g2f")]
+visible = false
 position = Vector2(128, 180)
 size = Vector2(192, 40)
 footprint_height = 24.0
@@ -110,6 +115,7 @@ collision_mask = 0
 shape = SubResource("RectangleShape2D_a7ec1")
 
 [node name="Shelves" parent="World" unique_id=880005832 instance=ExtResource("7_27g2f")]
+visible = false
 position = Vector2(304, 120)
 size = Vector2(128, 24)
 footprint_height = 24.0
@@ -123,8 +129,7 @@ dialogue_box = NodePath("../../DialogueBox")
 shop = ExtResource("9_o54im")
 shop_menu = NodePath("../../ShopMenu")
 talk_reach = 32.0
-start_facing = 0
-frames = ExtResource("10_62691")
+frames = ExtResource("10_618f1")
 
 [node name="DebugName" type="Label" parent="World/Clerk" unique_id=357067006 groups=["debug_only"]]
 z_index = 50
@@ -143,7 +148,18 @@ script = ExtResource("10_axfva")
 quest_id = &"communion_money"
 stages = Array[int]([2])
 
+[node name="CounterTopArt" parent="World" unique_id=1288777966 instance=ExtResource("12_6d53c")]
+position = Vector2(128, 180)
+texture = ExtResource("13_45ba8")
+base = Vector2i(96, 84)
+
+[node name="ShelvesArt" parent="World" unique_id=1594687592 instance=ExtResource("12_6d53c")]
+position = Vector2(304, 120)
+texture = ExtResource("14_11b4f")
+base = Vector2i(64, 78)
+
 [node name="Shell" type="Node2D" parent="." unique_id=1312776940]
+visible = false
 z_index = -9
 script = ExtResource("12_a68ee")
 size = Vector2(384, 320)
@@ -176,7 +192,13 @@ player = NodePath("../World/Player")
 
 [node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1821724082 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
+process_mode = 3
 layer = 60
 visible = false
 script = ExtResource("15_k3sjs")
 player = NodePath("../World/Player")
+
+[node name="RoomArt" type="Sprite2D" parent="." unique_id=1173693197]
+z_index = -9
+texture = ExtResource("21_4908b")
+centered = false

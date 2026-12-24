@@ -3,6 +3,7 @@
  "id": "whitestone",
  "name": "Whitestone",
  "music_cue": "150th_street",
+ "context": "res://tools/data/whitestone_context.json",
  "arrivals": [
   {"id": "home", "name": "150th St & 12th Rd", "map": "150th", "spawn": "arrival"}
  ],
@@ -33,7 +34,7 @@
   {"map": "150th", "cell": [36, 126], "side": "west", "routes": ["Q14"], "name": "150th St & Cross Island Pkwy"}
  ],
  "places": [
-  {"id": "freddys", "name": "Freddy's", "kind": "shop", "map": "150th", "cell": [26, 55], "interior": "res://src/levels/pizzeria/pizzeria.tscn"},
+  {"id": "freddys", "name": "Jimmy's Pizza", "kind": "shop", "map": "150th", "cell": [26, 55], "interior": "res://src/levels/pizzeria/pizzeria.tscn"},
   {"id": "bodega", "name": "Bodega", "kind": "shop", "map": "150th", "cell": [12, 80], "interior": "res://src/levels/bodega/bodega.tscn"},
   {"id": "clothing", "name": "Clothing & gear", "kind": "shop", "map": "150th", "cell": [26, 16], "interior": "res://src/levels/clothing_shop/clothing_shop.tscn"},
   {"id": "deli", "name": "Deli", "kind": "shop", "map": "14th_west", "cell": [37, 8], "interior": "res://src/levels/whitestone/deli.tscn"},

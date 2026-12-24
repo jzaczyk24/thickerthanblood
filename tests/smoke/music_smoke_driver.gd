@@ -120,6 +120,8 @@ func _fight() -> void:
 		elif combat.mode == CombatScene.Mode.ENDED:
 			_note("battle over: %s" % combat.get_message())
 			await _sample(1.0)
+			# Once completes the results screen, again leaves it.
+			combat.confirm()
 			combat.confirm()
 			return
 		await get_tree().physics_frame

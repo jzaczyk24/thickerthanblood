@@ -90,6 +90,8 @@ func _ready() -> void:
 		area_map.name = "AreaMap"
 		area_map.setup_area(self)
 		add_child(area_map)
+	if item_menu != null:
+		item_menu.level = self
 	if GameState.is_flag_set(CarArrival.PENDING):
 		GameState.clear_flag(CarArrival.PENDING)
 		var arrival := CarArrival.new()

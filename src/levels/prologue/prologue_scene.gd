@@ -21,7 +21,7 @@ const PORTRAITS_1990: Dictionary[String, String] = {
 	"sergio": PORTRAITS + "sergio_1990_", "alex": PORTRAITS + "alex_1990_",
 	"dad": PORTRAITS + "dad_1990_", "mom": PORTRAITS + "mom_1990_",
 	"ettore": PORTRAITS + "ettore_1990_", "lou": PORTRAITS + "lou_1990_",
-	"baker": PORTRAITS + "baker_1990_", "darius": "res://assets/portraits/party/128/darius_1990_",
+	"baker": PORTRAITS + "baker_1990_", "kid": PORTRAITS + "kid_1990_", "darius": "res://assets/portraits/party/128/darius_1990_",
 }
 ## 2002: the neighborhood's own set.
 const PORTRAITS_2002: Dictionary[String, String] = DialoguePortraits.PARTY_2002

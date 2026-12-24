@@ -12,3 +12,4 @@ reward_money = 500
 reward_items = Array[Resource]([ExtResource("3_cola")])
 allies = Array[StringName]([&"alex"])
 requires_flag = &"sub_pizzeria_met"
+xp_reward = 40

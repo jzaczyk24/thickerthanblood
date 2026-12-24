@@ -35,7 +35,7 @@ const WALK_SCRIPT: String = "res://src/world/neighborhood/walk_on_event.gd"
 const WALK_OFF_SCRIPT: String = "res://src/world/neighborhood/pizza_walk_off.gd"
 const MEOW_SCRIPT: String = "res://src/world/neighborhood/pinche_gato_meow.gd"
 const CAST_SCRIPT: String = "res://src/world/neighborhood/street_cast.gd"
-const KITTEN: String = "res://assets/placeholder/props/kitten.png"
+const PIPPO_ART: String = "res://src/world/neighborhood/pippo_art.gd"
 const PG_QUEST: StringName = &"substory_01_pinche_gato"
 const PG_STAGE_FLAG: StringName = &"quest_substory_01_pinche_gato"
 const WEST_DATA: String = "res://tools/data/14th_ave_west_blockout.json"
@@ -65,15 +65,22 @@ const ROOM_LOOKS: Dictionary = {
 	"WhitestoneElectronics": [2, Color(0.56, 0.56, 0.6), Color(0.62, 0.6, 0.52)],
 	"MoralesApartment2002": [1, Color(0.6, 0.44, 0.3), Color(0.78, 0.7, 0.56)],
 }
-## Which stand-in (tools/make_placeholder_character.gd) each townsperson wears.
-const NPC_LOOKS: Dictionary = {
-	"DeliRegular1": "gray", "DeliRegular2": "mustard", "SummitGuy1": "old_man", "SummitGuy2": "gray",
-	"SummitGuy3": "old_man", "Neighbor": "mustard", "CommunionKid": "child", "CommunionMother": "woman",
-	"Mechanic": "coveralls", "LostDriver": "tracksuit", "SanitationCrew": "vest", "NeighborA": "woman",
-	"NeighborB": "gray", "MrsRusso": "widow", "ToughGuy1": "leather", "ToughGuy2": "tracksuit",
-	"OldMan": "old_man", "Counter": "apron", "Barber": "apron", "Clerk": "coveralls", "PizzaMan": "mustard",
-	"Q14Woman": "old_woman", "Q14WomanInCar": "old_woman",
+## Each townsperson's drawn figure (assets/characters/townsfolk) and the way
+## they stand when the level loads (docs/art05/manifest.json "start"), as
+## [actor, Direction8 index]. The two driveway men face front instead: their
+## side views look away from the car from where they stand.
+const ACTORS: Dictionary = {
+	"DeliRegular1": ["deli_regular_1", 0], "DeliRegular2": ["deli_regular_2", 4],
+	"SummitGuy1": ["summit_guy_1", 2], "SummitGuy2": ["summit_guy_2", 2], "SummitGuy3": ["summit_guy_3", 2],
+	"Neighbor": ["porch_neighbor", 2], "CommunionKid": ["communion_kid", 2],
+	"CommunionMother": ["communion_mother", 2], "Mechanic": ["mechanic", 2], "LostDriver": ["lost_driver", 6],
+	"SanitationCrew": ["sanitation_crew", 6], "NeighborA": ["neighbor_a", 0], "NeighborB": ["neighbor_b", 4],
+	"MrsRusso": ["mrs_russo", 2], "ToughGuy1": ["driveway_man_1", 2], "ToughGuy2": ["driveway_man_2", 2],
+	"OldMan": ["driveway_old_man", 3], "Counter": ["deli_counter_guy", 2], "Barber": ["barber", 2],
+	"Clerk": ["electronics_clerk", 2], "PizzaMan": ["slice_man", 4],
+	"Q14Woman": ["q14_woman", 2], "Q14WomanInCar": ["q14_woman", 2],
 }
+const TOWNSFOLK: String = "res://assets/characters/townsfolk/%s_frames.tres"
 const ART: String = "res://assets/environment/whitestone/"
 ## Alex's Adler B32: the brothers' car, parked, driven and arriving. Other
 ## drivers (and the car Pippo hides under) keep the generic sedan. Sergio's
@@ -184,7 +191,10 @@ func _east() -> void:
 		member.set(&"group_quest", &"lawn_chair_summit")
 		member.set(&"group_dialogue_path", D + "whitestone_summit.txt")
 	for i: int in 3:
-		_prop("LawnChair%d" % (i + 1), Rect2(chairs + Vector2(-20 + i * 40, -6), Vector2(24, 10)), FABRIC, "", false).set(&"style", &"lawn_chair")
+		# The seated figures bring their own chairs; the block stays unseen.
+		var chair: Node2D = _prop("LawnChair%d" % (i + 1), Rect2(chairs + Vector2(-20 + i * 40, -6), Vector2(24, 10)), FABRIC, "", false)
+		chair.set(&"style", &"lawn_chair")
+		chair.visible = false
 	_chatter("SummitChatter", Rect2(chairs + Vector2(-96, -32), Vector2(240, 96)), [guy1, guy2, guy3], [
 		"SummitGuy1: PLACEHOLDER overheard: who came home late.",
 		"SummitGuy2: PLACEHOLDER overheard: who's hiring.",
@@ -215,8 +225,8 @@ func _east() -> void:
 	_npc("SanitationCrew", pickup + Vector2(0, 4), D + "whitestone_bulk_pickup.txt", 4, "PLACEHOLDER sanitation crew")
 	_prop("CurbCouch", Rect2(pickup + Vector2(24, -18), Vector2(56, 22)), FABRIC, "couch (bulk pickup)", true).set(&"style", &"couch")
 	var chat: Vector2 = _cell_base(_spot(data, "neighbors_chat"))
-	var n1: Node2D = _npc("NeighborA", chat + Vector2(-14, 4), "", 2, "PLACEHOLDER neighbor")
-	var n2: Node2D = _npc("NeighborB", chat + Vector2(14, 4), "", 6, "PLACEHOLDER neighbor")
+	var n1: Node2D = _npc("NeighborA", chat + Vector2(-20, 4), "", 2, "PLACEHOLDER neighbor")
+	var n2: Node2D = _npc("NeighborB", chat + Vector2(20, 4), "", 6, "PLACEHOLDER neighbor")
 	_chatter("NeighborsChatter", Rect2(chat + Vector2(-112, -64), Vector2(224, 128)), [n1, n2], [
 		"NeighborA: PLACEHOLDER overheard: giving directions by a business that closed two years ago.",
 		"NeighborB: PLACEHOLDER overheard: correcting him, then giving the exact same directions.",
@@ -324,7 +334,7 @@ func _twelfth_road() -> void:
 	var house: Vector2 = _cell_base(_spot(data, "russo_house"))
 	var russo: Node2D = _npc("MrsRusso", house + Vector2(0, -4), D + "pinche_gato_russo.txt", 0, "PLACEHOLDER Mrs. Russo")
 	_marker(russo, PG_QUEST, [0, 6])
-	var pippo_home: Node2D = _pet("PippoHome", house + Vector2(44, -2), D + "pinche_gato_pippo_home.txt", "Pet")
+	var pippo_home: Node2D = _pet("PippoHome", house + Vector2(44, -2), D + "pinche_gato_pippo_home.txt", "Pet", ["idle", "tail"])
 	# Beside her from the moment he's handed over; completed saves predate that
 	# flag, so the finished quest shows him too.
 	_gate(pippo_home, &"pg_pippo_home", &"")
@@ -350,7 +360,7 @@ func _twelfth_road() -> void:
 	walk.set(&"facing_after", 4)
 	Parts.own(_root, old_man, walk)
 	walk.set(&"dialogue_box", _box)
-	var pippo: Node2D = _pet("PippoUnderTheCar", car_base + Vector2(-30, 12), D + "pinche_gato_pippo.txt", "Check")
+	var pippo: Node2D = _pet("PippoUnderTheCar", car_base + Vector2(-30, 12), D + "pinche_gato_pippo.txt", "Check", ["crouch"])
 	_gate(pippo, &"pg_after_fight_seen", &"pg_rescued")
 	var pippo_marker := Node2D.new()
 	pippo_marker.set_script(load(MARKER_SCRIPT))
@@ -429,6 +439,7 @@ func _deli() -> void:
 	var counter: Node2D = _npc("Counter", Vector2(4 * TILE, 6 * TILE - Parts.COUNTER_APRON - Parts.CLERK_BEHIND), D + "whitestone_deli_counter.txt", 0, "PLACEHOLDER counter guy", 32.0)
 	counter.set(&"shop", load("res://data/shops/whitestone_deli.tres"))
 	counter.set(&"shop_menu", _shop_menu)
+	Parts.add_room_art(_root, _world, "deli", ["CounterTop", "DeliCase", "CoffeeUrn"])
 	_save(DELI)
 
 
@@ -442,6 +453,7 @@ func _barber() -> void:
 	_block("Mirror", Vector2(6 * TILE, 3 * TILE + 8), Vector2(9 * TILE, 8), 8.0, Color(0.8, 0.9, 0.95), &"mirror")
 	var barber: Node2D = _npc("Barber", Vector2(4 * TILE, 5 * TILE + 8), D + "whitestone_barber.txt", 0, "PLACEHOLDER barber")
 	_marker(barber, &"barbers_story", [0, 1, 2])
+	Parts.add_room_art(_root, _world, "barber_shop", ["Mirror", "Chair1", "Chair2", "Chair3"])
 	_save(BARBER)
 
 
@@ -455,6 +467,7 @@ func _electronics() -> void:
 	clerk.set(&"shop", load("res://data/shops/templates/electronics.tres"))
 	clerk.set(&"shop_menu", _shop_menu)
 	_marker(clerk, &"communion_money", [2])
+	Parts.add_room_art(_root, _world, "electronics_shop", ["CounterTop", "Shelves"])
 	_save(ELECTRONICS)
 
 
@@ -607,8 +620,9 @@ func _room(root_name: String, size: Vector2i, street: String, street_spawn: Stri
 func _npc(npc_name: String, at: Vector2, dialogue: String, facing: int, debug_name: String, reach: float = 0.0) -> Node2D:
 	var npc: Node2D = Parts.add_npc(_root, _world, npc_name, at, dialogue, _box, reach)
 	npc.set(&"start_facing", facing)
-	if NPC_LOOKS.has(npc_name):
-		npc.set(&"frames", load("res://assets/placeholder/characters/npc/%s_frames.tres" % NPC_LOOKS[npc_name]))
+	if ACTORS.has(npc_name):
+		npc.set(&"start_facing", ACTORS[npc_name][1])
+		npc.set(&"frames", load(TOWNSFOLK % ACTORS[npc_name][0]))
 	_debug_name(npc, debug_name)
 	return npc
 
@@ -660,16 +674,20 @@ func _gate_value(node: Node, flag: StringName, value: String) -> void:
 
 
 ## A small animal that talks through the level's box (Pippo).
-func _pet(pet_name: String, at: Vector2, dialogue: String, verb: String) -> Node2D:
+func _pet(pet_name: String, at: Vector2, dialogue: String, verb: String, loop: PackedStringArray) -> Node2D:
 	var pet := Node2D.new()
 	pet.set_script(load(PET_SCRIPT))
 	pet.name = pet_name
 	pet.position = at
 	pet.set(&"dialogue_path", dialogue)
-	pet.set(&"texture", load(KITTEN))
 	pet.set(&"verb", verb)
 	Parts.own(_root, _world, pet)
 	pet.set(&"dialogue_box", _box)
+	var art := Node.new()
+	art.set_script(load(PIPPO_ART))
+	art.name = "Art"
+	Parts.own(_root, pet, art)
+	art.set(&"loop", loop)
 	return pet
 
 

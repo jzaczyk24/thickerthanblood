@@ -62,6 +62,9 @@ var has_return_point: bool = false
 ## ("facing") and where their companion walks, from them ("companion").
 ## [Level] uses it once on arrival. Never saved.
 var seam_crossing: Dictionary[StringName, Vector2] = {}
+## Time played, in seconds: everything outside the title screen, except
+## while the game is paused. Saved.
+var playtime_seconds: float = 0.0
 ## Tallies from the last fight (items used, counters landed, turns), for
 ## challenge rules. Set by the combat scene before finish_encounter.
 var last_battle: Dictionary = {}
@@ -69,6 +72,12 @@ var last_battle: Dictionary = {}
 ## ([member EncounterData.after_dialogue]); the level clears it.
 var after_fight_dialogue: String = ""
 
+## What the last fight paid, until [method take_results] hands it over. Null
+## otherwise. Never saved.
+var last_results: BattleResults
+
+## The record being written while a fight's result is applied.
+var _open_results: BattleResults
 var _flags: Dictionary[StringName, Variant] = {}
 ## Relationship arcs and Sergio's training (ADR 0017), kept in the flags
 ## above. Story content advances it with progression events.
@@ -82,7 +91,13 @@ func _init() -> void:
 			clear_flag(flag)
 		else:
 			set_flag(flag, value))
-	progression.grant_item = func(item: ItemData) -> void: party.acquire(item)
+	progression.grant_item = func(item: ItemData) -> void: award_item(item)
+
+
+func _process(delta: float) -> void:
+	var scene: Node = get_tree().current_scene
+	if scene != null and scene.scene_file_path != TITLE_SCENE:
+		playtime_seconds += delta
 
 
 ## A loot source (a container, a truck box, a prize) already emptied.
@@ -120,7 +135,10 @@ func reset() -> void:
 	Challenges.pending = PackedStringArray()
 	Challenges.requested = &""
 	last_battle = {}
+	last_results = null
+	_open_results = null
 	after_fight_dialogue = ""
+	playtime_seconds = 0.0
 	money = STARTING_MONEY
 	player = _new_player()
 	inventory.clear()
@@ -138,6 +156,8 @@ func reset() -> void:
 func add_money(cents: int) -> void:
 	assert(cents >= 0, "use spend_money to take money away")
 	money += cents
+	if _open_results != null:
+		_open_results.money += cents
 	money_changed.emit(money)
 
 
@@ -239,8 +259,9 @@ func set_location(new_level_path: String, new_spawn: StringName) -> void:
 
 
 ## Brings [param id] (a file in data/characters/) into the party for good, at
-## full health and stamina, or finds them if they're already in it. Null if
-## there is no such character.
+## full health and stamina and no lower than the level they join at
+## ([member GrowthData.join_level]), or finds them, unchanged, if they're
+## already in it. Null if there is no such character.
 func join_party(id: StringName) -> CharacterState:
 	var member: CharacterState = party.get_member(id)
 	if member != null:
@@ -250,6 +271,8 @@ func join_party(id: StringName) -> CharacterState:
 	if character == null:
 		return null
 	member = CharacterState.new(character)
+	if character.growth != null:
+		member.gain_xp(member.curve.get_xp_for(character.growth.join_level))
 	party.add_member(member)
 	return member
 
@@ -267,10 +290,61 @@ func get_encounter_allies(fight: EncounterData) -> Array[CharacterState]:
 	return allies
 
 
+## Everyone on the party's side in [param fight]: Sergio, then
+## [method get_encounter_allies].
+func get_encounter_fighters(fight: EncounterData) -> Array[CharacterState]:
+	var fighters: Array[CharacterState] = [player]
+	fighters.append_array(get_encounter_allies(fight))
+	return fighters
+
+
+## Gives each of [param members] [param amount] XP in full: nobody splits
+## it, and nobody who wasn't there gets any.
+func award_xp(members: Array[CharacterState], amount: int) -> void:
+	for member: CharacterState in members:
+		member.gain_xp(amount)
+
+
+## Puts [param count] of [param item] in the bag. False, and nothing given,
+## for a unique piece the party already has.
+func award_item(item: ItemData, count: int = 1) -> bool:
+	if not party.acquire(item, count):
+		return false
+	if _open_results != null:
+		_open_results.add_item(item, count)
+	return true
+
+
+## Adds progression [param notes] to the record of the fight being paid, if
+## any. Items are recorded as items, so their lines are left out.
+func record_unlocks(notes: PackedStringArray) -> void:
+	if _open_results == null:
+		return
+	for note: String in notes:
+		if not note.begins_with("Received"):
+			_open_results.unlocks.append(note)
+
+
+## The last fight's record, once: null afterwards, and after a new game, a
+## load or the start of another fight.
+func take_results() -> BattleResults:
+	var results: BattleResults = last_results
+	last_results = null
+	return results
+
+
+func _close_results() -> void:
+	if _open_results != null:
+		_open_results.close()
+		last_results = _open_results
+		_open_results = null
+
+
 ## Remembers the fight and where the player is standing in the current
 ## level. The caller then changes to the combat scene.
 func start_encounter(fight: EncounterData, at: Vector2, facing: Vector2) -> void:
 	encounter = fight
+	last_results = null
 	return_position = at
 	return_facing = facing
 	has_return_point = true
@@ -278,48 +352,65 @@ func start_encounter(fight: EncounterData, at: Vector2, facing: Vector2) -> void
 
 ## Applies the result of the fight in progress: on the first win, the
 ## rewards and the won flag. Returns the scene to go to next: back to the
-## level after a win, the game over screen after a loss.
+## level after a win, the game over screen after a loss. Everything paid
+## here goes into [member last_results]; called again with no fight in
+## progress, it pays and records nothing.
 func finish_encounter(won: bool) -> String:
 	var fight: EncounterData = encounter
 	encounter = null
-	var fighters: Array[CharacterState] = [player]
-	fighters.append_array(get_encounter_allies(fight))
-	# Optional challenges keep their own record (wins, rematches, rewards).
+	var fighters: Array[CharacterState] = get_encounter_fighters(fight)
 	if fight != null:
+		var result: BattleResults.Outcome = BattleResults.Outcome.DEFEAT
+		if won:
+			result = BattleResults.Outcome.NEGOTIATED if bool(last_battle.get("peaceful", false)) \
+					else BattleResults.Outcome.VICTORY
+		_open_results = BattleResults.new(fight, result, fighters)
+		# Optional challenges keep their own record (wins, rematches, rewards).
+		var challenge: ChallengeData = Challenges.for_encounter(fight)
+		var open: bool = not Challenges.is_done(challenge.id) if challenge != null \
+				else not is_flag_set(fight.get_won_flag())
 		Challenges.on_encounter_finished(fight, won, last_battle)
+		_open_results.first_win = won and open and (challenge == null or Challenges.is_done(challenge.id))
 	last_battle = {}
 	if not won and fight != null and fight.friendly:
 		# A bout, not the street: back on your feet where it started.
 		_back_on_their_feet(fighters)
+		_close_results()
 		return level_path
 	if not won:
+		_close_results()
 		has_return_point = false
 		return GAME_OVER_SCENE
-	_back_on_their_feet(fighters)
 	if fight != null and not is_flag_set(fight.get_won_flag()):
+		# Before anyone gets up, so whoever fell still walks away with 1 HP.
+		award_xp(fighters, fight.xp_reward)
 		if fight.reward_money > 0:
 			add_money(fight.reward_money)
 		for item: ItemData in fight.reward_items:
-			party.acquire(item)
+			award_item(item)
 		# Enemy drops: once per encounter, inside the won-flag guard.
 		for foe: CharacterData in fight.enemies:
 			for item: ItemData in foe.drops:
-				party.acquire(item)
+				award_item(item)
 		set_flag(fight.get_won_flag())
 		after_fight_dialogue = fight.after_dialogue
+	_back_on_their_feet(fighters)
 	# Shared fights build the bonds of everyone who fought.
 	var ids: Array[StringName] = []
 	for member: CharacterState in fighters:
 		ids.append(member.data.id)
-	progression.on_shared_fight(ids)
+	record_unlocks(progression.on_shared_fight(ids))
+	_close_results()
 	return level_path
 
 
 ## Ends the fight in progress without a result (the party got away): no
 ## reward, no won flag. Returns the scene to go back to.
 func leave_encounter() -> String:
-	var fighters: Array[CharacterState] = [player]
-	fighters.append_array(get_encounter_allies(encounter))
+	var fighters: Array[CharacterState] = get_encounter_fighters(encounter)
+	if encounter != null:
+		_open_results = BattleResults.new(encounter, BattleResults.Outcome.ESCAPED, fighters)
+		_close_results()
 	_back_on_their_feet(fighters)
 	encounter = null
 	return level_path

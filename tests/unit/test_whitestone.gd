@@ -413,6 +413,7 @@ func test_the_good_towels_are_for_company() -> void:
 	var menu := ItemMenu.new()
 	scratch.add_child(menu)
 	menu.open()
+	menu.call(&"_on_pick", (menu.get(&"_rows") as Array).find("items"))
 	var row: int = (menu.get(&"_rows") as Array).find(TOWELS)
 	assert_true(row >= 0)
 	menu.call(&"_on_pick", row)

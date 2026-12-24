@@ -10,13 +10,18 @@
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="8_sm3qk"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="9_5jh2n"]
 [ext_resource type="Resource" path="res://data/shops/whitestone_deli.tres" id="10_wtudh"]
-[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/apron_frames.tres" id="11_c80c6"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/deli_counter_guy_frames.tres" id="11_98b3e"]
+[ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="12_6d53c"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/deli/prop_0.png" id="13_f5cb1"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/deli/prop_1.png" id="14_f4841"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/deli/prop_2.png" id="15_4a799"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="12_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="11_qt4g3"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="12_5m5jp"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="13_4vspc"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="14_8mnmr"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="15_yyl1o"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/deli/back.png" id="22_ed47d"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vrjb6"]
 normal = Vector2(0, 1)
@@ -96,6 +101,7 @@ position = Vector2(224, 248)
 leader = NodePath("../Player")
 
 [node name="CounterTop" parent="World" unique_id=765859482 instance=ExtResource("7_28njq")]
+visible = false
 position = Vector2(128, 180)
 size = Vector2(192, 40)
 footprint_height = 24.0
@@ -110,6 +116,7 @@ collision_mask = 0
 shape = SubResource("RectangleShape2D_60870")
 
 [node name="DeliCase" parent="World" unique_id=891377204 instance=ExtResource("7_28njq")]
+visible = false
 position = Vector2(336, 120)
 size = Vector2(160, 24)
 footprint_height = 24.0
@@ -118,6 +125,7 @@ style = &"deli_case"
 
 [node name="CoffeeUrn" parent="World" unique_id=1491119753 instance=ExtResource("7_28njq")]
 unique_name_in_owner = true
+visible = false
 position = Vector2(58, 160)
 script = ExtResource("8_sm3qk")
 label_text = "coffee urn"
@@ -139,8 +147,7 @@ dialogue_box = NodePath("../../DialogueBox")
 shop = ExtResource("10_wtudh")
 shop_menu = NodePath("../../ShopMenu")
 talk_reach = 32.0
-start_facing = 0
-frames = ExtResource("11_c80c6")
+frames = ExtResource("11_98b3e")
 
 [node name="DebugName" type="Label" parent="World/Counter" unique_id=1147994626 groups=["debug_only"]]
 z_index = 50
@@ -154,7 +161,23 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER counter guy"
 horizontal_alignment = 1
 
+[node name="CounterTopArt" parent="World" unique_id=1098957149 instance=ExtResource("12_6d53c")]
+position = Vector2(128, 180)
+texture = ExtResource("13_f5cb1")
+base = Vector2i(96, 84)
+
+[node name="DeliCaseArt" parent="World" unique_id=980131900 instance=ExtResource("12_6d53c")]
+position = Vector2(336, 120)
+texture = ExtResource("14_f4841")
+base = Vector2i(80, 62)
+
+[node name="CoffeeUrnArt" parent="World" unique_id=746887273 instance=ExtResource("12_6d53c")]
+position = Vector2(58, 160)
+texture = ExtResource("15_4a799")
+base = Vector2i(10, 30)
+
 [node name="Shell" type="Node2D" parent="." unique_id=1455445169]
+visible = false
 z_index = -9
 script = ExtResource("12_a68ee")
 floor_style = 2
@@ -185,7 +208,13 @@ player = NodePath("../World/Player")
 
 [node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1632713660 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
+process_mode = 3
 layer = 60
 visible = false
 script = ExtResource("15_yyl1o")
 player = NodePath("../World/Player")
+
+[node name="RoomArt" type="Sprite2D" parent="." unique_id=2041337457]
+z_index = -9
+texture = ExtResource("22_ed47d")
+centered = false

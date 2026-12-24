@@ -9,14 +9,21 @@
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="7_txshj"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_p0tkv"]
 [ext_resource type="Resource" path="res://data/shops/bodega.tres" id="9_5m36o"]
-[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/mustard_frames.tres" id="10_a6f93"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/bodega_clerk_frames.tres" id="10_2ff49"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="10_rauea"]
+[ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="12_6d53c"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/prop_0.png" id="13_13e87"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/prop_1.png" id="14_79ece"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/prop_2.png" id="15_3f098"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/prop_3.png" id="16_8e92c"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/prop_4.png" id="17_9aa04"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="12_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="11_4dmca"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="12_xnad4"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="13_rejb5"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="14_ygufn"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="15_dbmbp"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/back.png" id="24_24958"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_v2re8"]
 normal = Vector2(0, 1)
@@ -70,6 +77,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAY
 tile_set = ExtResource("2_q4xlu")
 
 [node name="Counter" parent="World" unique_id=1803958745 instance=ExtResource("3_h5mkh")]
+visible = false
 position = Vector2(112, 212)
 size = Vector2(160, 40)
 footprint_height = 24.0
@@ -84,6 +92,7 @@ collision_mask = 0
 shape = SubResource("RectangleShape2D_0c4a4")
 
 [node name="Cooler" parent="World" unique_id=166801553 instance=ExtResource("3_h5mkh")]
+visible = false
 position = Vector2(352, 120)
 size = Vector2(256, 24)
 footprint_height = 24.0
@@ -91,6 +100,7 @@ color = Color(0.55, 0.7, 0.8, 1)
 style = &"cooler"
 
 [node name="Shelf1" parent="World" unique_id=106543893 instance=ExtResource("3_h5mkh")]
+visible = false
 position = Vector2(304, 256)
 size = Vector2(24, 96)
 footprint_height = 96.0
@@ -98,6 +108,7 @@ color = Color(0.7, 0.66, 0.55, 1)
 style = &"shelf"
 
 [node name="Shelf2" parent="World" unique_id=1544081668 instance=ExtResource("3_h5mkh")]
+visible = false
 position = Vector2(368, 256)
 size = Vector2(24, 96)
 footprint_height = 96.0
@@ -105,6 +116,7 @@ color = Color(0.7, 0.66, 0.55, 1)
 style = &"shelf"
 
 [node name="Shelf3" parent="World" unique_id=1808612236 instance=ExtResource("3_h5mkh")]
+visible = false
 position = Vector2(432, 256)
 size = Vector2(24, 96)
 footprint_height = 96.0
@@ -144,14 +156,40 @@ dialogue_box = NodePath("../../DialogueBox")
 shop = ExtResource("9_5m36o")
 shop_menu = NodePath("../../ShopMenu")
 talk_reach = 32.0
-frames = ExtResource("10_a6f93")
+frames = ExtResource("10_2ff49")
 
 [node name="QuestMarker" type="Node2D" parent="World/Clerk" unique_id=204863822]
 script = ExtResource("10_rauea")
 quest_id = &"substory_01_pinche_gato"
 stages = Array[int]([4])
 
+[node name="CounterArt" parent="World" unique_id=1368620325 instance=ExtResource("12_6d53c")]
+position = Vector2(112, 212)
+texture = ExtResource("13_13e87")
+base = Vector2i(80, 84)
+
+[node name="CoolerArt" parent="World" unique_id=381385441 instance=ExtResource("12_6d53c")]
+position = Vector2(352, 120)
+texture = ExtResource("14_79ece")
+base = Vector2i(128, 88)
+
+[node name="Shelf1Art" parent="World" unique_id=199738004 instance=ExtResource("12_6d53c")]
+position = Vector2(304, 256)
+texture = ExtResource("15_3f098")
+base = Vector2i(12, 137)
+
+[node name="Shelf2Art" parent="World" unique_id=1623192985 instance=ExtResource("12_6d53c")]
+position = Vector2(368, 256)
+texture = ExtResource("16_8e92c")
+base = Vector2i(12, 137)
+
+[node name="Shelf3Art" parent="World" unique_id=75021541 instance=ExtResource("12_6d53c")]
+position = Vector2(432, 256)
+texture = ExtResource("17_9aa04")
+base = Vector2i(12, 137)
+
 [node name="Shell" type="Node2D" parent="." unique_id=683590492]
+visible = false
 z_index = -9
 script = ExtResource("12_a68ee")
 size = Vector2(512, 384)
@@ -184,7 +222,13 @@ player = NodePath("../World/Player")
 
 [node name="ItemMenu" type="CanvasLayer" parent="." unique_id=2103940271 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
+process_mode = 3
 layer = 60
 visible = false
 script = ExtResource("15_dbmbp")
 player = NodePath("../World/Player")
+
+[node name="RoomArt" type="Sprite2D" parent="." unique_id=343812036]
+z_index = -9
+texture = ExtResource("24_24958")
+centered = false

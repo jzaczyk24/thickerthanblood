@@ -8,14 +8,34 @@ _Last updated: 2026-12-24._
 
 ## Active work
 
-Open: the six Queens neighborhoods (ADR 0038, branch `claude/project-thread-yztb0d`), waiting on James to walk
-them and say "merge". Before that, on James's "merge all unmerged" (2026-12-23), main took #50 (ATB
-combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, ADR 0031,
-0032), #58 (Fit & Finish), and the production toolchain #63, #60, #61, #62 (ADR 0033 to
-0036; entry point `docs/production/README.md`, run `tools/ttb.sh check` before committing).
+Playtest 05 systems is on branch `claude/project-thread-fovb2f`, waiting on James to play it and
+say "merge": full-party field menu, XP and save version 2, results screen, Alex's calls, southwest
+map context, Jimmy's Pizza, NPC art and shop interiors (James's `art/playtest-05` is merged in).
+Main already has the Queens neighborhoods (#66), Sergio's diagonal walk (#67), ATB combat (#50),
+exploration (#57), Fit & Finish (#58) and the production toolchain (#60-#63; entry point
+`docs/production/README.md`, run `tools/ttb.sh check` before committing).
 
 ## Waiting on James
 
+- Field menu (Playtest 05 section 1): built on James's art05 menu pieces with the default font.
+  No per-skill unlock conditions exist in data, so Skills shows only each ultimate's meter
+  requirement. Screenshots: `thicker-than-blood/playtest-05/menu/` in project files.
+
+- Results screen (Playtest 05 section 3): replaces the "Victory!" line for fights started from
+  the map. Screenshots: `thicker-than-blood/playtest-05/results/` in project files.
+- Alex's calls (Playtest 05 section 4, ADR 0041): all ten and Everybody Eats play on screen, three
+  with final art, the rest as stand-ins. Answer to the art owner, with anchors and timing:
+  `docs/BACKUP_PLAYBACK.md`. For James: `phone2` hand, and crew facing on the way in. Pictures:
+  `thicker-than-blood/playtest-05/calls/` in project files.
+- First Playtest 05 checkpoint (pad-only loop through both fights, then Continue) passes in
+  `tests/unit/test_checkpoint_pad.gd`, with simulated pad input. No physical controller has
+  been tried. On a clean 2002 arrival the bag is empty: the test buys the Lucky chain first.
+
+- Blank southwest of the Whitestone map (Playtest 05 section 5): never built, no streets lost.
+  The map now draws the parkway and 149th St there faintly (`docs/levels/whitestone_map_southwest.md`);
+  whether either becomes walkable is James's call. Captures: `thicker-than-blood/playtest-05/map/`.
+- XP and levels (Playtest 05, ADR 0039, 0040, `docs/LEVELING.md`): curve, growth, join levels for
+  Tina and Darius, and challenge XP (0 for now) are tuning defaults to review.
 - Queens: the six areas outside Whitestone are built with placeholder art (ADR 0038). James walks
   them and moves any shop spot they want elsewhere (`tools/data/queens/`). Also answered that day: arrive at the corner of 150th and 12th Rd; "Enter" door prompts stay.
 - Play ATB combat (now on main): Wait and Active, mode/speed have no options screen yet; open

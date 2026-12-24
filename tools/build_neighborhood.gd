@@ -44,11 +44,31 @@ func _initialize() -> void:
 			stages[int(stage)] = {"map": spot["map"], "cell": _cell(spot["cell"]),
 				"area": float(spot.get("area", 0.0)), "node": spot.get("node", "")}
 		hood.stories.append({"quest": StringName(String(entry["quest"])), "stages": stages})
+	_add_context(hood, data.get("context", ""))
 	_find_seams(hood)
 	DirAccess.make_dir_recursive_absolute("res://data/neighborhoods")
 	var err: Error = ResourceSaver.save(hood, OUTPUT)
 	print("Saved %s: %s (%d seams)" % [OUTPUT, error_string(err), hood.seams.size()])
 	quit(0 if err == OK else 1)
+
+
+## The map picture's surroundings (tools/osm/osm_to_context.py), if any.
+func _add_context(hood: Neighborhood, path: String) -> void:
+	if path == "":
+		return
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	for kind: String in ["green", "road"]:
+		for entry: Dictionary in data[kind + "s"]:
+			var points := PackedVector2Array()
+			for xy: Array in entry["points"]:
+				points.append(Vector2(float(xy[0]), float(xy[1])))
+			var item: Dictionary = {"kind": kind, "points": points, "verified_2002": entry["verified_2002"]}
+			if kind == "road":
+				item["name"] = entry["name"]
+				item["width"] = float(entry["width"])
+			else:
+				item["wooded"] = entry["wooded"]
+			hood.context.append(item)
 
 
 ## The seams each map's blockout recorded when its edges were closed.

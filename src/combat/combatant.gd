@@ -122,10 +122,10 @@ func is_boss() -> bool:
 	return state.data.is_boss
 
 
-## A [StatBlock] field before statuses and kit bonuses: base stats plus
-## equipment, unless equipment is disabled.
+## A [StatBlock] field before statuses and kit bonuses: permanent
+## stats (level growth included) plus equipment, unless equipment is disabled.
 func base_stat(field: StringName) -> int:
-	var stats: StatBlock = state.data.base_stats if is_equipment_disabled() else state.get_stats()
+	var stats: StatBlock = state.get_base_stats() if is_equipment_disabled() else state.get_stats()
 	return stats.get(field)
 
 

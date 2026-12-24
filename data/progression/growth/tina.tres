@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GrowthData" format=3]
+
+[ext_resource type="Script" path="res://src/stats/growth_data.gd" id="1_growth"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_stats"]
+
+[sub_resource type="Resource" id="Resource_per_level"]
+script = ExtResource("2_stats")
+max_health = 450
+max_stamina = 250
+attack = 40
+defense = 45
+speed = 10
+technique = 100
+luck = 20
+
+[resource]
+script = ExtResource("1_growth")
+hundredths_per_level = SubResource("Resource_per_level")
+join_level = 1

@@ -51,7 +51,7 @@ they can be unit tested without scenes.
 | `base_stats` | `StatBlock` | |
 | `special` | `AbilityData` | the one special ability usable in combat, optional (built, task 15) |
 | `special_chance` | `float` | enemies only: 0 to 1 chance to use `special` when affordable (built, task 15) |
-| `growth_per_level` | `StatBlock` | simple linear growth to start |
+| `growth` | `GrowthData` | what levels add, `data/progression/growth/` (built, ADR 0039); null for enemies |
 | `portrait` | `Texture2D` | optional, for dialogue |
 | `overworld_sprites` | `SpriteFrames` | optional |
 
@@ -140,6 +140,9 @@ Attached to `CharacterData.kit`; written by `tools/build_kits_data.gd`. See ADR
 0012. Kit skills are in `data/abilities/{sergio,alex,darius,tina}/`, kit statuses
 in `data/statuses/kits/`.
 
+`CallShot` in `data/kits/calls/<contact>.tres` is a call's staging (frames, anchors, timing),
+generated from the art manifest by `tools/build_call_shots.gd`. See `docs/BACKUP_PLAYBACK.md`.
+
 ### StatusData — `data/statuses/` (built, 0.2)
 
 Buffs, debuffs and conditions: percent modifiers per stat, `stun`,
@@ -155,6 +158,7 @@ affected fighter's own turns.
 | `reward_money` | `int` | cents, paid on the first win only |
 | `reward_items` | `Array[ItemData]` | given on the first win only |
 | `requires_flag` | `StringName` | the map trigger appears only once this flag is set |
+| `xp_reward` | `int` | to each fighter in full, on the first win only (`docs/LEVELING.md`) |
 
 Fleeing isn't in 0.1. Placed on a map with an `EncounterTrigger` (a visible placeholder
 enemy you walk into). After a win the player returns to where the fight started; after a

@@ -17,6 +17,7 @@
 [ext_resource type="Resource" path="res://data/abilities/sergio/enough.tres" id="14_7vi1o"]
 [ext_resource type="Resource" path="res://data/abilities/sergio/handle_it.tres" id="15_3qn0n"]
 [ext_resource type="Resource" path="res://data/abilities/sergio/say_goodnight.tres" id="16_7b8bb"]
+[ext_resource type="Resource" path="res://data/progression/growth/player.tres" id="90_growth"]
 
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("2_stats")
@@ -33,6 +34,7 @@ script = ExtResource("1_data")
 id = &"player"
 display_name = "Sergio"
 base_stats = SubResource("Resource_stats")
+growth = ExtResource("90_growth")
 special = ExtResource("3_special")
 skills = Array[ExtResource("6_xqvhc")]([ExtResource("7_8rxj5"), ExtResource("8_wpf0b"), ExtResource("9_j5kby"), ExtResource("10_rxe7i"), ExtResource("11_bq26v"), ExtResource("12_ptbxf"), ExtResource("13_gu8xt"), ExtResource("14_7vi1o"), ExtResource("15_3qn0n"), ExtResource("16_7b8bb")])
 kit = ExtResource("3_svojf")

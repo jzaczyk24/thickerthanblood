@@ -49,6 +49,12 @@ var _message: Label
 func _init() -> void:
 	layer = 60
 	visible = false
+	_build()
+
+
+## Builds the controls; a menu with its own look overrides it (and
+## [method _layout], [method _select]).
+func _build() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "Panel"
 	panel.set_anchors_preset(Control.PRESET_CENTER)

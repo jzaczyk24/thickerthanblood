@@ -12,7 +12,7 @@ Now somebody wants the Long Island City waterfront. Alex is the Don’s son.
 Sergio is the man the Don sends to negotiate. At home, they’re brothers.
 
 *Thicker Than Blood* is a single-player, 16-bit-inspired crime JRPG with turn-based combat,
-timed inputs and a slice from Freddy’s when you’re running low on health.
+timed inputs and a slice from Jimmy’s Pizza when you’re running low on health.
 
 ## Queens, 3 a.m.
 
@@ -27,7 +27,7 @@ timed inputs and a slice from Freddy’s when you’re running low on health.
 ## Playable build
 
 The current Godot 4.8 build starts in Whitestone. Walk down 150th Street, talk to the
-regulars and stop at Freddy’s for a slice. Street art is still in progress.
+regulars and stop at Jimmy’s Pizza for a slice. Street art is still in progress.
 The [level notes](docs/levels/150th_street.md) cover the OpenStreetMap reference data
 and the F3 overlay.
 

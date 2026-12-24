@@ -41,6 +41,9 @@ record; supersede it with a new one and update its status line.
 | [0036](0036-ldtk-evaluation.md) | LDtk for level authoring: evaluation, hybrid recommended for new neighborhoods | Proposed |
 | [0037](0037-atb-combat-scheduler.md) | Combat runs on an ATB clock, on the same rules and the same gauges | Proposed |
 | [0038](0038-queens-neighborhoods.md) | The neighborhoods outside Whitestone are built from street tables | Proposed |
+| [0039](0039-xp-and-levels.md) | XP is stored, levels and growth are derived | Proposed |
+| [0040](0040-battle-results-record.md) | One record of what a fight paid, written by the payment itself | Proposed |
+| [0041](0041-call-playback.md) | Alex's calls are resolved first and staged afterwards | Proposed |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.

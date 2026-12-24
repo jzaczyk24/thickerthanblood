@@ -164,9 +164,9 @@
 					"height": 32,
 					"defUid": 25,
 					"px": [832,1760],
-					"fieldInstances": [{ "__identifier": "info", "__type": "String", "__value": "shop: Freddy's", "__tile": null, "defUid": 200, "realEditorValues": [{
+					"fieldInstances": [{ "__identifier": "info", "__type": "String", "__value": "shop: Jimmy's Pizza", "__tile": null, "defUid": 200, "realEditorValues": [{
 						"id": "V_String",
-						"params": ["shop: Freddy's"]
+						"params": ["shop: Jimmy's Pizza"]
 					}] }],
 					"__worldX": 832,
 					"__worldY": 1760

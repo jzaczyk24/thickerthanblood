@@ -33,6 +33,10 @@ const CORNER_REACH: float = 4.0
 ## The cue (assets/music/v3/cues.json) a street plays when its own scene
 ## names none. Empty leaves whatever is playing.
 @export var music_cue: StringName = &""
+## What lies beyond the built maps, drawn faintly on the neighborhood map and
+## used for nothing else: each {kind: "road"|"green", points, verified_2002}
+## plus {name, width} for a road and {wooded} for green.
+@export var context: Array[Dictionary] = []
 
 static var _cache: Array[Neighborhood] = []
 

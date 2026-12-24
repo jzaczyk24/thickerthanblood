@@ -35,7 +35,8 @@ Clintonville St; Clintonville St north of 12th Rd and south of 14th Rd; 150th Pl
 150th St north of 12th Rd; the parkway service road.
 
 The neighborhood map opens with M or the pad's Y button on every street and in every shop, and
-closes with the same button, Escape or B.
+closes with the same button, Escape or B. West of 150th Street and south of 14th Ave no map is built;
+the map screen shows the parkway and its surroundings faintly there (whitestone_map_southwest.md).
 
 ### How it's built
 

@@ -18,6 +18,7 @@
 [ext_resource type="Resource" path="res://data/abilities/tina/on_your_feet.tres" id="15_b8c40"]
 [ext_resource type="Resource" path="res://data/abilities/tina/all_clear.tres" id="16_hmlbq"]
 [ext_resource type="Resource" path="res://data/abilities/tina/mass_casualty.tres" id="17_xp0kq"]
+[ext_resource type="Resource" path="res://data/progression/growth/tina.tres" id="90_growth"]
 
 [sub_resource type="Resource" id="Resource_luo40"]
 script = ExtResource("1_k0xic")
@@ -34,6 +35,7 @@ script = ExtResource("3_8oaox")
 id = &"tina"
 display_name = "Tina"
 base_stats = SubResource("Resource_luo40")
+growth = ExtResource("90_growth")
 skills = Array[ExtResource("4_cqh1g")]([ExtResource("6_luo40"), ExtResource("7_fdrvw"), ExtResource("8_evb7b"), ExtResource("9_jaqf5"), ExtResource("10_hq22v"), ExtResource("11_6mdw3"), ExtResource("12_gupcj"), ExtResource("13_pr766"), ExtResource("14_hsbft"), ExtResource("15_b8c40"), ExtResource("16_hmlbq"), ExtResource("17_xp0kq")])
 kit = ExtResource("2_jlo4f")
 refused_families = Array[int]([4, 7])

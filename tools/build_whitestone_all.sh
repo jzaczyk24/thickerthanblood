@@ -13,6 +13,7 @@ python3 tools/osm/osm_to_blockout.py tools/osm/150th_street_osm.json tools/data/
 python3 tools/whitestone/make_14th_ave.py
 python3 tools/whitestone/make_12th_road.py
 python3 tools/whitestone/make_connectors.py
+python3 tools/osm/osm_to_context.py
 run res://tools/build_neighborhood.gd
 art() { map="$1"; scene="$2"; shift 2; run res://tools/build_street_art.gd -- "res://tools/data/${map}_blockout.json" "res://src/levels/whitestone/${scene}_art.tscn" "$@"; }
 run res://tools/build_street_art.gd

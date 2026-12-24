@@ -24,7 +24,8 @@ signal talked
 @export_range(0.0, 128.0, 1.0, "suffix:px") var talk_reach: float = 0.0
 ## Facing when the level loads, as a [Direction8] index.
 @export_range(0, 7) var start_facing: int = Direction8.SOUTH
-## Replaces the placeholder look (prologue stand-ins). 32x48 frames.
+## Replaces the placeholder look. Feet at the bottom of each frame (32x48
+## prologue cast, 48x64 townsfolk).
 @export var frames: SpriteFrames
 
 var facing: int = Direction8.SOUTH
@@ -44,7 +45,8 @@ func _ready() -> void:
 	if frames != null:
 		_sprite.sprite_frames = frames
 		_sprite.modulate = Color.WHITE
-		_sprite.offset = Vector2(0, -frames.get_frame_texture(&"idle_s", 0).get_height() / 2.0)
+		var first: StringName = frames.get_animation_names()[0]
+		_sprite.offset = Vector2(0, -frames.get_frame_texture(first, 0).get_height() / 2.0)
 	face(start_facing)
 	if talk_reach > 0.0:
 		var base: RectangleShape2D = _talk_shape.shape
