@@ -7,7 +7,7 @@ extends SceneTree
 ## Writes src/levels/whitestone/: 14th Avenue west (149th St to 150th St)
 ## and east (150th St to Clintonville St), the deli, the barber shop, the
 ## electronics shop, the 2002 Morales apartment, 12th Road, the four
-## connecting streets, and 150th_street_life.tscn (the Q14 stop and the
+## connecting streets, the five maps up to 12th Avenue, and 150th_street_life.tscn (the Q14 stop and the
 ## seams onto the neighboring maps), which
 ## tools/build_150th_street.gd instances into the 150th Street level.
 ## Derived scenes: re-run rather than edit by hand.
@@ -124,6 +124,11 @@ func _initialize() -> void:
 	_connector("WhitestoneClintonvilleSt", "clintonville", Vector2(34 * TILE, 12 * TILE))
 	_connector("WhitestoneTwelfthRoadEast", "12th_east", Vector2(56.0, 10 * TILE + 16.0))
 	_connector("WhitestoneFourteenthRoad", "14th_road", Vector2(56.0, 53 * TILE + 16.0))
+	_connector("WhitestoneTwelfthAvenueWest", "12th_ave_west", Vector2(94 * TILE, 10 * TILE + 16.0))
+	_connector("Whitestone150thStNorth", "150th_north", Vector2(27 * TILE, 59 * TILE))
+	_connector("WhitestoneTwelfthAvenueEast", "12th_ave_east", Vector2(56.0, 10 * TILE + 16.0))
+	_connector("Whitestone149thStNorth", "149th_north", Vector2(14 * TILE, 12 * TILE))
+	_connector("WhitestoneClintonvilleStNorth", "clintonville_north", Vector2(34 * TILE, 12 * TILE))
 	_life_150th()
 	quit(0 if _ok else 1)
 
@@ -399,8 +404,8 @@ func _connector(root_name: String, map_id: String, start: Vector2) -> void:
 		var cell: Vector2i = _spot(data, spot)
 		if spot.begins_with("parked_car"):
 			# Along the kerb: nose in line with whichever street it's on.
-			if map_id in ["149th", "clintonville"]:
-				_parked_north_south(spot.to_pascal_case(), Vector2(cell * TILE) + Vector2(16, 0), 1.0 if map_id == "149th" else -1.0)
+			if map_id.begins_with("149th") or map_id.begins_with("clintonville"):
+				_parked_north_south(spot.to_pascal_case(), Vector2(cell * TILE) + Vector2(16, 0), 1.0 if map_id.begins_with("149th") else -1.0)
 			else:
 				_car(spot.to_pascal_case(), Vector2(cell.x * TILE, cell.y * TILE + 28), false, "")
 		elif spot == "mailbox":

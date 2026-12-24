@@ -139,11 +139,14 @@ func test_the_streets_that_meet_are_joined() -> void:
 		joins.append("%s>%s:%s" % [seam["map"], seam["to"], seam["street"]])
 	for want: String in ["12th_west>149th:149th_st", "149th>14th_west:149th_st", "150th>12th_west:12th_rd", "150th>12th_east:12th_rd",
 			"150th>14th_west:14th_ave", "150th>14th_east:14th_ave", "150th>14th_road:14th_rd", "14th_east>14th_road:150th_pl",
-			"14th_east>14th_road:clintonville_st", "12th_east>clintonville:clintonville_st", "clintonville>14th_east:clintonville_st"]:
+			"14th_east>14th_road:clintonville_st", "12th_east>clintonville:clintonville_st", "clintonville>14th_east:clintonville_st",
+			"150th_north>150th:150th_st", "150th_north>12th_ave_west:12th_ave", "150th_north>12th_ave_east:12th_ave",
+			"12th_ave_west>149th_north:149th_st", "149th_north>12th_west:149th_st",
+			"12th_ave_east>clintonville_north:clintonville_st", "clintonville_north>12th_east:clintonville_st"]:
 		assert_true(joins.has(want), want)
 		var ends: PackedStringArray = want.get_slice(":", 0).split(">")
 		assert_true(joins.has("%s>%s:%s" % [ends[1], ends[0], want.get_slice(":", 1)]), "%s and back" % want)
-	assert_eq(joins.size(), 22)
+	assert_eq(joins.size(), 36)
 
 
 ## Every pixel of every seam puts you down on open ground, clear of the way
@@ -213,6 +216,20 @@ func test_every_seam_walks_through_and_keeps_your_place() -> void:
 		assert_true(alex.global_position.distance_to(at - heading * 40.0) < 12.0, "%s: Alex is behind (%s, %s)" % [name_, alex.global_position, at])
 		await physics_frames(20)
 		assert_true(tree.current_scene == there, "%s: stays there" % name_)
+
+
+## James, 2026-12-24: the neighborhood reaches 12th Avenue. Up 149th Street
+## from 12th Road, east along 12th Avenue, down 150th Street to the old map.
+func test_north_to_12th_avenue_and_back_down_150th() -> void:
+	var here: Level = await _go("12th_west", &"from_150th")
+	await _place(here, Vector2(18 * 32 + 16, 12 * 32))
+	here = await _walk_out(Vector2.INF, &"move_up", "149th_north")
+	here = await _walk_out(Vector2.INF, &"move_up", "12th_ave_west")
+	await _place(here, Vector2(94 * 32, 13 * 32 + 16))
+	here = await _walk_out(Vector2.INF, &"move_right", "150th_north")
+	await _place(here, Vector2(27 * 32 + 16, 59 * 32))
+	here = await _walk_out(Vector2.INF, &"move_down", "150th")
+	assert_true(here != null)
 
 
 ## James's acceptance route: Mrs. Russo's block to 14th Avenue by 149th,
@@ -335,7 +352,7 @@ func test_corner_signs_name_the_streets_that_meet_there() -> void:
 			for text: String in signs.names():
 				assert_true(near.has(text), "%s %s says %s, streets there: %s" % [map_id, lamp.name, text, near])
 			assert_true(signs.names().size() == 2 or near.size() == 1, "%s %s names both streets" % [map_id, lamp.name])
-			if map_id != "150th":
+			if map_id not in ["150th", "150th_north"]:
 				assert_true(not signs.names().has("150 ST"), "no 150 ST away from 150th")
 		level.free()
 	assert_true(total >= 30, "corners signed: %d" % total)

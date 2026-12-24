@@ -82,7 +82,7 @@ func _scenes(dir: String) -> PackedStringArray:
 
 func test_every_walkable_scene_has_exactly_one_kind_of_map() -> void:
 	var scenes: PackedStringArray = _scenes("res://src/levels")
-	assert_eq(scenes.size(), 36, "inventory: %s" % [scenes])
+	assert_eq(scenes.size(), 41, "inventory: %s" % [scenes])
 	for path: String in scenes:
 		var in_table: bool = Neighborhood.for_level(path) != null
 		assert_true(in_table != MapAreas.has(path), path)

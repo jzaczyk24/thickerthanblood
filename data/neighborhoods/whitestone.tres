@@ -7,6 +7,18 @@ script = ExtResource("1_2qffo")
 id = &"whitestone"
 display_name = "Whitestone"
 maps = {
+"12th_ave_east": {
+"blockout": "12th_ave_east",
+"origin": Vector2i(64, -62),
+"scene": "res://src/levels/whitestone/12th_ave_east.tscn",
+"size": Vector2i(96, 30)
+},
+"12th_ave_west": {
+"blockout": "12th_ave_west",
+"origin": Vector2i(-96, -62),
+"scene": "res://src/levels/whitestone/12th_ave_west.tscn",
+"size": Vector2i(96, 30)
+},
 "12th_east": {
 "blockout": "12th_road_east",
 "origin": Vector2i(64, -7),
@@ -23,6 +35,12 @@ maps = {
 "blockout": "149th_street",
 "origin": Vector2i(-96, 23),
 "scene": "res://src/levels/whitestone/149th_street.tscn",
+"size": Vector2i(48, 25)
+},
+"149th_north": {
+"blockout": "149th_north",
+"origin": Vector2i(-96, -32),
+"scene": "res://src/levels/whitestone/149th_north.tscn",
 "size": Vector2i(48, 25)
 },
 "14th_east": {
@@ -49,23 +67,35 @@ maps = {
 "scene": "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn",
 "size": Vector2i(64, 164)
 },
+"150th_north": {
+"blockout": "150th_north",
+"origin": Vector2i(0, -62),
+"scene": "res://src/levels/whitestone/150th_north.tscn",
+"size": Vector2i(64, 62)
+},
 "clintonville": {
 "blockout": "clintonville_street",
 "origin": Vector2i(112, 23),
 "scene": "res://src/levels/whitestone/clintonville_street.tscn",
+"size": Vector2i(48, 25)
+},
+"clintonville_north": {
+"blockout": "clintonville_north",
+"origin": Vector2i(112, -32),
+"scene": "res://src/levels/whitestone/clintonville_north.tscn",
 "size": Vector2i(48, 25)
 }
 }
 streets = Array[Dictionary]([{
 "id": "149th_st",
 "name": "149th St",
-"points": PackedVector2Array(-77.5, -7, -77.5, 78),
+"points": PackedVector2Array(-77.5, -62, -77.5, 78),
 "sign": "149 ST",
 "width": 7.0
 }, {
 "id": "150th_st",
 "name": "150th St",
-"points": PackedVector2Array(31.5, 0, 31.5, 141, 27.5, 150, 21, 164),
+"points": PackedVector2Array(31.5, -62, 31.5, 141, 27.5, 150, 21, 164),
 "sign": "150 ST",
 "width": 7.0
 }, {
@@ -77,8 +107,14 @@ streets = Array[Dictionary]([{
 }, {
 "id": "clintonville_st",
 "name": "Clintonville St",
-"points": PackedVector2Array(150.5, -7, 150.5, 150),
+"points": PackedVector2Array(150.5, -62, 150.5, 150),
 "sign": "CLINTONVILLE ST",
+"width": 7.0
+}, {
+"id": "12th_ave",
+"name": "12th Ave",
+"points": PackedVector2Array(-77.5, -46.5, 160, -46.5),
+"sign": "12 AVE",
 "width": 7.0
 }, {
 "id": "12th_rd",
@@ -136,6 +172,12 @@ seams = Array[Dictionary]([{
 "street": "12th_rd",
 "to": "12th_west"
 }, {
+"edge": "top",
+"map": "150th",
+"span": Vector2i(26, 36),
+"street": "150th_st",
+"to": "150th_north"
+}, {
 "edge": "right",
 "map": "14th_west",
 "span": Vector2i(58, 68),
@@ -184,6 +226,12 @@ seams = Array[Dictionary]([{
 "street": "149th_st",
 "to": "149th"
 }, {
+"edge": "top",
+"map": "12th_west",
+"span": Vector2i(-83, -73),
+"street": "149th_st",
+"to": "149th_north"
+}, {
 "edge": "left",
 "map": "12th_east",
 "span": Vector2i(3, 13),
@@ -195,6 +243,12 @@ seams = Array[Dictionary]([{
 "span": Vector2i(145, 155),
 "street": "clintonville_st",
 "to": "clintonville"
+}, {
+"edge": "top",
+"map": "12th_east",
+"span": Vector2i(145, 155),
+"street": "clintonville_st",
+"to": "clintonville_north"
 }, {
 "edge": "top",
 "map": "149th",
@@ -219,6 +273,72 @@ seams = Array[Dictionary]([{
 "span": Vector2i(145, 155),
 "street": "clintonville_st",
 "to": "14th_east"
+}, {
+"edge": "right",
+"map": "12th_ave_west",
+"span": Vector2i(-52, -42),
+"street": "12th_ave",
+"to": "150th_north"
+}, {
+"edge": "bottom",
+"map": "12th_ave_west",
+"span": Vector2i(-83, -73),
+"street": "149th_st",
+"to": "149th_north"
+}, {
+"edge": "left",
+"map": "150th_north",
+"span": Vector2i(-52, -42),
+"street": "12th_ave",
+"to": "12th_ave_west"
+}, {
+"edge": "bottom",
+"map": "150th_north",
+"span": Vector2i(26, 36),
+"street": "150th_st",
+"to": "150th"
+}, {
+"edge": "right",
+"map": "150th_north",
+"span": Vector2i(-52, -42),
+"street": "12th_ave",
+"to": "12th_ave_east"
+}, {
+"edge": "left",
+"map": "12th_ave_east",
+"span": Vector2i(-52, -42),
+"street": "12th_ave",
+"to": "150th_north"
+}, {
+"edge": "bottom",
+"map": "12th_ave_east",
+"span": Vector2i(145, 155),
+"street": "clintonville_st",
+"to": "clintonville_north"
+}, {
+"edge": "top",
+"map": "149th_north",
+"span": Vector2i(-83, -73),
+"street": "149th_st",
+"to": "12th_ave_west"
+}, {
+"edge": "bottom",
+"map": "149th_north",
+"span": Vector2i(-83, -73),
+"street": "149th_st",
+"to": "12th_west"
+}, {
+"edge": "top",
+"map": "clintonville_north",
+"span": Vector2i(145, 155),
+"street": "clintonville_st",
+"to": "12th_ave_east"
+}, {
+"edge": "bottom",
+"map": "clintonville_north",
+"span": Vector2i(145, 155),
+"street": "clintonville_st",
+"to": "12th_east"
 }, {
 "edge": "left",
 "map": "14th_road",

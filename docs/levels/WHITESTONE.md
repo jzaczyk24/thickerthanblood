@@ -12,6 +12,8 @@ and Alex.
 | 150th Street (existing) | src/levels/whitestone_150th_st/ | Freddy's, the bodega, the clothing and gear shop, the Q14 stop. Walk off either end of 14th Avenue to the next two maps. |
 | 14th Ave west | src/levels/whitestone/14th_ave_west.tscn | 149th St crossing, the deli (salumeria), the barber, the electronics shop, houses, the brothers' car, a payphone and news box, regulars talking outside the deli. |
 | 14th Ave east | src/levels/whitestone/14th_ave_east.tscn | The Morales apartment door, the bakery (the street hockey landmark), 150th Pl and Clintonville St crossings, the lawn chair summit, the neighbor's porch, the communion kid and his mother, the mechanic with the coat hook, a lost driver, the sanitation crew, neighbors talking, a car alarm. |
+| 12th Ave west and east | src/levels/whitestone/12th_ave_west.tscn, 12th_ave_east.tscn | The north edge: houses from 149th St to Clintonville St. Nobody on it yet. |
+| 150th, 149th and Clintonville, north | src/levels/whitestone/150th_north.tscn, 149th_north.tscn, clintonville_north.tscn | The blocks between 12th Rd and 12th Ave. Houses and parked cars. |
 | 12th Rd west | src/levels/whitestone/12th_road.tscn | Pinche Gato: Mrs. Russo's house on the north side, the driveway. Starts at 149th St. |
 | 12th Rd east | src/levels/whitestone/12th_road_east.tscn | Houses, through to Clintonville St. |
 | 149th St | src/levels/whitestone/149th_street.tscn | Joins 12th Rd to 14th Ave on the west side. |
@@ -29,10 +31,10 @@ All scenes are music `150th_street` on the street, carried through rooms. The wh
 
 The streets make two loops west and east of 150th St (ADR 0027). Walking off a map on a street
 that carries on puts you on the same spot of the same curb, with Alex still behind you. Where the
-neighborhood isn't built, a barricade or hedge shows it: 149th St north of 12th Rd and south of
-14th Ave; 14th Ave west of 149th St and east of Clintonville St; 12th Rd and 14th Rd east of
-Clintonville St; Clintonville St north of 12th Rd and south of 14th Rd; 150th Pl south of 14th Rd;
-150th St north of 12th Rd; the parkway service road.
+neighborhood isn't built, a barricade or hedge shows it: 149th St north of 12th Ave and south of
+14th Ave; 12th Ave and 14th Ave west of 149th St and east of
+Clintonville St; 12th Rd and 14th Rd east of Clintonville St; Clintonville St north of 12th Ave and south of 14th Rd; 150th Pl south of 14th Rd;
+150th St north of 12th Ave; the parkway service road.
 
 The neighborhood map opens with M or the pad's Y button on every street and in every shop, and
 closes with the same button, Escape or B. West of 150th Street and south of 14th Ave no map is built;
