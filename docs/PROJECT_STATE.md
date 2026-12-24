@@ -30,6 +30,9 @@ combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, AD
   `tests/unit/test_checkpoint_pad.gd`, with simulated pad input. No physical controller has
   been tried. On a clean 2002 arrival the bag is empty: the test buys the Lucky chain first.
 
+- Blank southwest of the Whitestone map (Playtest 05 section 5): never built, no streets lost.
+  The map now draws the parkway and 149th St there faintly (`docs/levels/whitestone_map_southwest.md`);
+  whether either becomes walkable is James's call. Captures: `thicker-than-blood/playtest-05/map/`.
 - XP and levels (Playtest 05, ADR 0039, 0040, `docs/LEVELING.md`): curve, growth, join levels for
   Tina and Darius, and challenge XP (0 for now) are tuning defaults to review.
 - Queens: the six areas outside Whitestone are built with placeholder art (ADR 0038). James walks

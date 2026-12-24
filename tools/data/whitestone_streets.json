@@ -3,6 +3,7 @@
  "id": "whitestone",
  "name": "Whitestone",
  "music_cue": "150th_street",
+ "context": "res://tools/data/whitestone_context.json",
  "arrivals": [
   {"id": "home", "name": "150th St & 12th Rd", "map": "150th", "spawn": "arrival"}
  ],

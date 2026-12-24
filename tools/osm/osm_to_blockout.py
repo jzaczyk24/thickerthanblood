@@ -43,11 +43,8 @@ EDGE_CLEAR_TILES = 4
 GRASS, SIDEWALK, ASPHALT, PARKING, CONCRETE = ".", "s", "a", "p", "c"
 
 
-def main(src, dst):
-    osm = json.load(open(src))["elements"]
-    nodes = {e["id"]: e for e in osm if e["type"] == "node"}
-    ways = [e for e in osm if e["type"] == "way"]
-
+def projection():
+    """(lat, lon) to tiles in Whitestone's shared frame."""
     k = 111320 * math.cos(math.radians(ORIGIN[0]))
     def xy(lat, lon):
         return ((lon - ORIGIN[1]) * k, (lat - ORIGIN[0]) * 110574)
@@ -58,6 +55,15 @@ def main(src, dst):
         x, y = xy(lat, lon)
         along, side = x * ux + y * uy, x * uy - y * ux   # side > 0 is west
         return (CX - side / M_PER_TILE, Y0 + along / M_PER_TILE)
+    return to_tile
+
+
+def main(src, dst):
+    osm = json.load(open(src))["elements"]
+    nodes = {e["id"]: e for e in osm if e["type"] == "node"}
+    ways = [e for e in osm if e["type"] == "way"]
+
+    to_tile = projection()
     def way_pts(w):
         return [to_tile(nodes[n]["lat"], nodes[n]["lon"]) for n in w["nodes"] if n in nodes]
 
