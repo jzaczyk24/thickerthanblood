@@ -22,6 +22,9 @@ combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, AD
 
 - Results screen (Playtest 05 section 3): replaces the "Victory!" line for fights started from
   the map. Screenshots: `thicker-than-blood/playtest-05/results/` in project files.
+- First Playtest 05 checkpoint (pad-only loop through both fights, then Continue) passes in
+  `tests/unit/test_checkpoint_pad.gd`, with simulated pad input. No physical controller has
+  been tried. On a clean 2002 arrival the bag is empty: the test buys the Lucky chain first.
 
 - XP and levels (Playtest 05, ADR 0039, 0040, `docs/LEVELING.md`): curve, growth, join levels for
   Tina and Darius, and challenge XP (0 for now) are tuning defaults to review.
