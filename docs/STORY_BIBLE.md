@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.13 · James Zaczyk**
+**Story bible · Draft 0.14 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -14,6 +14,10 @@ Queens, New York · 2002 · Full story spoilers
 Its world may be heightened through humor, combat and role-playing mechanics, but its characters must remain emotionally authentic. No character is defined exclusively by their occupation, allegiance or narrative function.
 
 Scale is never a substitute for intimacy. Spectacle is never a substitute for consequence. The player should remember the people long after they have forgotten the mechanics.
+
+### Thematic pillars
+
+**Established canon (2026-12-23).** Found family is the primary theme: family is constituted by the people who choose to love and stand beside one another, not exclusively by blood. The secondary theme is that trauma must be sat with and processed, not merely endured. Survival, competence and productivity are not substitutes for healing. Sergio solves others' problems, Alex assumes responsibility, Giulia keeps busy and Tina works herself into the ground. Darius is comparatively well-adjusted; not everyone needs foundational trauma. Defeating Viktor is not in itself healing. Viktor's own relationship with trauma remains open.
 
 ### Believability over realism
 
@@ -201,7 +205,23 @@ His most consequential mistake might be assuming the boys know what he meant whe
 
 Giulia knows what Ettore does and what he has done. Attends church weekly to pray for his soul, understands the source of their prosperity, hates that Alex is heir apparent but sees no alternative. Loves Sergio as a son and is the first to accept his choice to join the business, not because she approves but because she recognizes he will do it regardless of Ettore's or Alex's blessing.
 
-**Writing guidance, not locked scenes.** Establish the family through ordinary domestic interactions, cooking, gardening and bocce. Malba should feel like a lived-in family home, not a display of criminal power. Giulia's recipe book item, domestic banter, retirement conversations and post-death environmental details are pitches. The wider Queens community relationship, precise succession arrangements, Giulia's own history and post-midpoint arc remain open. A proposed thematic thread is that love should give you a life, not cost you one; the sons need moderation rather than abandonment of their virtues.
+**Writing guidance, not locked scenes.** Establish the family through ordinary domestic interactions, cooking, gardening and bocce. Malba should feel like a lived-in family home, not a display of criminal power. Giulia's recipe book item, domestic banter, retirement conversations and post-death environmental details are pitches. The precise legal succession arrangements and individual scene details remain open; the following foundation establishes Giulia's history and post-midpoint direction. A proposed thematic thread is that love should give you a life, not cost you one; the sons need moderation rather than abandonment of their virtues.
+
+#### Giulia · Expanded foundation (2026-12-23)
+
+**Established canon.** Around Ettore's age, first-generation Italian American, raised in Little Italy. Her family operated a small grocery on Mulberry Street, modestly comfortable with little margin. Ettore worked there as a boy; they met through the shop. She originally intended to inherit it, have a child or two and live quietly. She knows firsthand the extortion and velvet-tongued threats faced by neighborhood businesses. She considers Ettore fundamentally good but operating outside conventional morality; she recognizes that someone far worse might wield his power. His ultimate judgment is between him and God.
+
+Her lifelong friends from the old neighborhood remain central to her life. Weekly Arthur Avenue trips in a chauffeured Adler, a standing table at Park Side in Corona, and an insistence on paying for her friends: if she has the means, she takes care of her people. The benevolent queen holding court. She enjoys her privileges while remembering their origins, and reminds Ettore where they came from, influencing his business conduct.
+
+She is very stubborn, not controlling. Fiercely protective of Alex, she fears his people-pleasing and pressure to live up to his father will consume him. In quiet moments she wishes he could have been someone else's son, spared the burden of being Alex DiStefano. She loves Sergio equally but gives him a longer leash. She knows his black-cat persona is largely an act, does not know how to address it, and reassures herself that surviving his parents' murder means he can handle anything. He calls her Ma, initially because what else would he call her; it has become comfortable and natural.
+
+The Markou and DiStefano families became friends through the children. Giulia quietly hopes for Sergio and Tina to get together, knows Tina would eat Alex alive, and worries about her involvement. Over the game she comes to recognize Tina may be the toughest of the party.
+
+After Ettore dies, Giulia has no idea what to do, so tries to do everything: cooking, cleaning, reorganizing, more Arthur Avenue trips, weekday church visits. She wants Alex to walk away but knows he cannot; fears Sergio will join his parents prematurely but knows she cannot stop him. The right choice and available options do not align. A quiet conversation with Tina about Sergio must include Giulia's appeal, “Maybe he'll listen to you....” Exact scene and surrounding dialogue remain open.
+
+Officially the business passes to Alex. Unofficially Giulia is chairwoman emeritus: consulted on consequential decisions because she watched Ettore build the business from the beginning. This does not displace Alex's authority. She still wants grandchildren, her friends and a quiet twilight, just as before Ettore died.
+
+**Writing guidance, not locked scenes.** Optional Park Side encounter with friends; domestic activity and excessive cooking can convey grief without exposition. Do not turn her into a newly minted criminal mastermind. Her experience and judgment are longstanding. Specific furnishings, conversations and legal ownership details remain open.
 
 #### What Ettore leaves behind
 
@@ -323,7 +343,7 @@ Keep the restaurant offscreen. Hold the shooter’s identity until after the pla
 
 At fourteen, Darius sold Sergio a stereo on his aunt’s stoop in Whitestone. Fifty dollars, one dead speaker, a shoebox of tapes thrown in because his aunt wanted them gone. He warned Sergio about the speaker twice. He’ll remember that part.
 
-In 2002 he’s a Jamaican American reseller with a corner of the Long Island City warehouse, wholesale accounts and about six months to go before he can open his own store in Jamaica. Sneakers, electronics, imported clothes, promo CDs. Ask him for a size he doesn’t carry and he can tell you who has it, what they paid and when they go to lunch. He drives a champagne American car (James will choose it; the Lexus GS300 is out). Cornrows, diamond studs, a rope chain, a throwback jersey over a white tee. Immaculate sneakers.
+In 2002 he’s an African American reseller with warehouse space in Long Island City, wholesale accounts and a storefront in Jamaica, Queens. Sneakers, electronics, imported clothes, promo CDs. Ask him for a size he doesn’t carry and he can tell you who has it, what they paid and when they go to lunch. He drives a black American performance coupe inspired by the Buick Grand National; fictional make and model remain open. Cornrows, diamond studs, a rope chain, a throwback jersey over a white tee. Immaculate sneakers.
 
 **Jamaica, twelve years later.** Let Darius recognize Sergio first.
 
@@ -345,7 +365,21 @@ In 2002 he’s a Jamaican American reseller with a corner of the Long Island Cit
 
 Leave it funny. Much later Darius sees the stereo hooked up in Malba. He offers to get Sergio something better at cost. That’s when he learns what happened the night Sergio bought it. Give him something to do with his hands while he takes that in. He straightens the stack of tapes.
 
-**What keeps him here.** Eviction puts his entire opening budget at risk. Alex wants receipts. Darius has them, down to the last pair, and can show Alex exactly how much a week without deliveries costs. Let them work out a deal together that gets Darius his storefront and his stock out safely. The next morning he shows up with a truck to move somebody else.
+**What keeps him here.** Eviction threatens the business he has built and the community he loves. Alex wants receipts. Darius has them, down to the last pair, and can show Alex exactly how much a week without deliveries costs. A proposed scene has them arrange a safe relocation of his stock; the next morning he shows up with a truck to move somebody else.
+
+#### Darius Campbell · Character foundation (2026-12-23)
+
+**Established canon.** African American, raised in Hollis, Queens, working class. Dad drove an MTA bus; Mom worked odd jobs. Both are alive, retired and comfortable on Dad's pension, not rich and not dependent on Darius. He lived hip-hop culture; neighborhood legends Run-DMC and LL Cool J inspired his ambition. His early scores came from being quicker, smarter and hungrier, not physical intimidation. He discovered he was exceptionally good at acquiring the ungettable.
+
+Electronics, streetwear, sneakers, music and any promising market. His business philosophy is plausible deniability; he does not volunteer whether goods are stolen or what he knows about their provenance. “I connect stuff with people who want stuff. That's it.” MCs and DJs have name-dropped him as the guy who can get anything. Sneakerhead, arbiter of hip-hop taste, genuinely outgoing, if anything restrained in business. Active romantic life: a different girl in every ZIP code and two in Jamaica. Black Grand National-inspired coupe replaces earlier Lexus/champagne-car concepts. No nickname Dee.
+
+He wants to become a mogul in the mold of the contemporary Jay-Z and Puffy business empires: a power broker at the intersection of fashion and music, in the studio and the boardroom. His current operation is a foundation, not his destination. His people, community, the people who built it and the memories in its walls matter deeply.
+
+He is comparatively well-adjusted. He has seen violence and killed once in a deal gone bad, narrowly surviving with a grazing wound. No foundational personal or existential trauma comparable to the others; his central concern is preserving what he has built. His flaw is overconfidence bordering on arrogance. He has never met someone who could out-negotiate or out-hustle him. He is selective about projects but a sufficiently large score can compromise his judgment.
+
+Sergio: admires his lack of entitlement, gratitude and duty to those he loves, but fears that duty will get him killed. Alex: respects him as an ethical businessman. Darius knows LIC waterfront redevelopment is inevitable and considers the DiStefanos' approach the best realistic deal compared with the Russians. He is not categorically opposed to development. Tina: the sister he never had; quick wit meets nuclear temper, with both able to laugh afterward. He routinely calls the others out for failing to enjoy what they have built: “....is that a Catholic thing or do you two just hate enjoying yourselves?”
+
+**Writing guidance, not locked scenes.** Darius's friendship with the established group lets the player experience found family forming in real time. His happiness and charisma are genuine, not a mask for hidden tragedy. His arrogance can lead to bad decisions without making him stupid. Rare merchandise access through his network, fictional music references, sample banter and exact friendship milestones remain proposals. Earlier suggestions of fundamental opposition to Alex's redevelopment plan are superseded. Fictional vehicle name and design remain open.
 
 ### Christina “Tina” Markou · 29 · Astoria, Queens
 
@@ -355,7 +389,7 @@ Dark curls tied back, a little gold Orthodox cross, a green zip sweatshirt off d
 
 She was on duty on September 11. She gets to decide what she talks about and when. Keep the details out of flashbacks.
 
-**The move.** Her father runs a commercial upholstery shop in the LIC warehouse. Tina spends her mornings after night shifts finding him a replacement. When he turns down a space in Jackson Heights that fits his budget, she calls Alex. She expects him to help talk her father into it. Sergio asks her father to walk them through a delivery. At the back stairs Tina gets there first.
+**The move (earlier scene pitch, not locked).** The following upholstery-shop scenario predates the established Jupiter recruitment direction; the Markous' confirmed business is Jupiter Diner. If retained, the upholstery tenant must be reassigned or independently justified. In that earlier pitch, Tina spends her mornings after night shifts finding him a replacement. When he turns down a space in Jackson Heights that fits his budget, she calls Alex. She expects him to help talk her father into it. Sergio asks her father to walk them through a delivery. At the back stairs Tina gets there first.
 
 > **Tina**  Shit.
 >
@@ -367,7 +401,21 @@ She takes the floor plan back from Alex. Now she wants to see every address on t
 
 **Her line.** After a fight, Tina goes to the injured man who was just trying to hurt them. Sergio holds the light for her. Later, after Ettore dies, Alex has to live with the fact that she’ll do it again.
 
-**Sergio and Tina.** Romance stays open. She knows the kid who bought the stereo and likes the adult he became. She has good reason to fear where his work could land him. Let a friendship carry those scenes on its own. If they do get together, try breakfast in Astoria after Gantry. She reaches across the table for his hand. Keep the brothers’ closing scene.
+**Sergio and Tina.** Their romance is established direction; exact milestones remain open. Their friendship must carry scenes independently of romance. Breakfast in Astoria after Gantry remains a scene pitch. Keep the brothers' closing scene.
+
+#### Christina Markou · Character foundation (2026-12-23)
+
+**Established canon.** Greek American, raised by traditional immigrant business owners. Her younger brother is Jupiter's designated successor, giving Tina freedom to pursue the American Dream. Worked at the diner throughout high school; acts of service are the highest expression of love in her family. The Markous fed Sergio free long after his parents' funeral. She, Sergio and Alex were genuine friends in the same Catholic high school group, and she worried Sergio would enter the life.
+
+Emergency medical work is a natural extension of her upbringing. She considered medical school but thrives on pressure and being the person others turn to at their worst moment; the work-life balance of an emergency physician did not appeal. She can splint a friend's leg while calling him a jackass. On September 11 she responded at the towers. The day exposed both human evil and goodness; she knows which she is, still wrestles with the trauma, and feels she had to be there. Exact assignment and experiences remain unspecified.
+
+Coffee snob, frequently crossing into excessive caffeine use. Ideal Saturday: quiet brunch somewhere known for its brew, then a bookstore or record shop. Lives in a small, sparsely furnished apartment a few blocks from Jupiter, usually out or working. Queens is home; staying or leaving has not been seriously considered. Marriage and children are later questions; she is not sold on children. More than anything she wants to switch off. She is unusually self-aware but works herself into the ground, finds it nearly impossible to admit needing help or ask for it, and has a spectacular temper.
+
+Violence is a necessary evil to be applied as ethically as possible. Deliberately killing is a red line; her firearm-mechanic equivalent is a taser. Sergio has killed, Alex has witnessed Ettore authorize killings, Darius has killed once. Her combat and scripted actions must respect her boundary. She joins by choice after seeing Russian muscle imposing on Jupiter and her friends fighting to protect it. They neither ask nor want her involved. She runs toward problems, not away; their permission is not required.
+
+Both Sergio and Tina have dated, neither seriously. Since high school they have orbited one another in a human Fujiwhara effect, close friends without seriously considering romance. Sergio naturally lets his guard down with her, predating romantic feelings. She sees the man he could be if he were free to pursue what he wants instead of what he feels obligated to do. She wants care without being made to feel incapable, without having to ask: a mug of coffee waiting when she wakes, someone already in her quiet ideal inner world. Their relationship is reciprocal; neither is the other's therapist or cure.
+
+**Writing guidance, not locked scenes.** Preserve her independent agency, friendships and professional ethics. Do not reduce her to Sergio's healer or romantic reward. Her trauma should not be cured by romance. The coffee scene, apartment furnishings, recruitment dialogue and precise romantic progression are pitches. The existing EMT designation is retained; exact credential and career progression remain open.
 
 ### Sunday at Sergio’s · Late game
 
@@ -682,4 +730,4 @@ Sergio’s hands settle. The player has had **I Got You** for hours. Now Volkov 
 
 1. **What does the brother do when he gets the chair?** My pick is to have him ask for peace. It gives the adviser a job he’s uniquely qualified to do and every personal reason to hate.
 2. **What does he bring back from his parents’ place?** Pick one ordinary thing the player can find in the Don’s house twelve years later.
-3. **Who raised them alongside the Don?** Decide who else lives in the house and what each boy calls them. Then write dinner.
+3. **Family dinner.** Giulia's role and Sergio calling her Ma are established. Write the dinner scene and settle any remaining household details.
