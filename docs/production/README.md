@@ -9,7 +9,7 @@ rules; each tool has its own page.
 |---|---|---|---|---|
 | Aseprite | Pixel art | `source/art/` | `assets/` | `aseprite.md` |
 | QGIS | Geographic reference | `source/geo/` | `tools/data/geo/` | `qgis.md` |
-| LDtk | Map screen ground (level authoring still a candidate) | `source/levels/` | `data/neighborhoods/whitestone_map.png` | `ldtk.md` |
+| LDtk | Map screen ground; layout of new neighborhoods (ADR 0036) | `source/levels/` | `data/neighborhoods/whitestone_map.png` | `ldtk.md` |
 | Logic Pro | Music projects | `assets/music/v3/Logic/` | `assets/music/v3/OGG/` | `logic.md` |
 | OBS Studio | Playtest evidence | `source/obs/` | recordings, never committed | `obs.md` |
 | Godot 4.8 | Runtime, gameplay, presentation | `src/`, `data/` | builds in `build/` | `../ARCHITECTURE.md` |

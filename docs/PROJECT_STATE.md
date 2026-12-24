@@ -41,7 +41,6 @@ exploration (#57), Fit & Finish (#58) and the production toolchain (#60-#63; ent
 - Play ATB combat (now on main): Wait and Active, mode/speed have no options screen yet; open
   design list in #50 (Darius damage share, win rates against target, which moves charge).
 - Sergio diagonal walk (James, 2026-12-23): approved and switched on. A second painted stride per diagonal is still wanted.
-- LDtk (ADR 0036, proposed): hybrid for new neighborhoods.
 - Whitestone: flagged narration in `pinche_gato_pippo.txt`; art in `docs/ART_REQUEST.md` and
   `docs/MISSING_ASSETS.md`; sidestory scripts; bus route numbers.
 - Substory #01 naming: the script says "12th Avenue" (built as 12th Road), "Jimmy's Pizza" and
@@ -55,6 +54,9 @@ exploration (#57), Fit & Finish (#58) and the production toolchain (#60-#63; ent
 
 ## Important decisions (pointers)
 
+- James, 2026-12-24: LDtk hybrid for new neighborhoods (ADR 0036). Whitestone expands north to
+  12th Avenue, as the story bible has it (not built yet). The account name inside two Logic
+  project files stays.
 - Playtest 04 (James): marked front door, Alex can be talked to before a tape, drawer line on entry, Ettore asks for the plates, walk-off played at Jimmy's, plates line and tape hint approved, portraits per conversation (ADR 0030). Sitting frames are derived stopgaps (`tools/make_sit.gd`).
 - Playtest 03 (James): Alex fights beside Sergio in the street and driveway fights; driveway
   enemies retuned halfway between the solo and two-brother fight (attack 13, HP 50). The
