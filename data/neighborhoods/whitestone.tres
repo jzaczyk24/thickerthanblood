@@ -269,7 +269,7 @@ places = Array[Dictionary]([{
 "interior": "res://src/levels/pizzeria/pizzeria.tscn",
 "kind": "shop",
 "map": "150th",
-"name": "Freddy's",
+"name": "Jimmy's Pizza",
 "requires": ""
 }, {
 "cell": Vector2i(12, 80),
