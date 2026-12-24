@@ -10,10 +10,11 @@ extends Control
 ## and layout.
 ##
 ## Call [method setup] (and optionally [method setup_party]) before adding
-## it to the tree. Otherwise it fights GameState's encounter in progress and
-## then changes scene to wherever [method GameStateNode.finish_encounter]
-## says; with no encounter it fights the placeholder enemy. Emits
-## [signal finished] once the result has been shown and confirmed.
+## it to the tree. Otherwise it fights GameState's encounter in progress: it
+## settles the fight when it ends ([method GameStateNode.finish_encounter]
+## pays there, once), shows the [ResultsScreen], and on leaving changes scene
+## to wherever that said. With no encounter it fights the placeholder enemy.
+## Emits [signal finished] once the result has been shown and confirmed.
 
 signal finished(outcome: Battle.Outcome)
 ## A boss fight's overlay is up ([member boss_hud]).
@@ -106,6 +107,12 @@ var _skills: Array[AbilityData] = []
 var _targets: Array[Combatant] = []
 var _guard := PressGuard.new()
 var _finished: bool = false
+## Fighting GameState's encounter: the end is settled and paid here.
+var _from_map: bool = false
+## Where to go once the result is confirmed, and whether the map's music
+## comes back (both read before the encounter is cleared).
+var _next_scene: String = ""
+var _restore_music: bool = true
 ## Presentations in progress (an action's message, an enemy's turn, the
 ## opening beat): the clock is frozen while any are.
 var _busy: int = 0
@@ -195,6 +202,8 @@ var _no_items: bool = false
 var held: bool = false
 ## A boss fight's overlay (ADR 0021), when the fight has a [BossKit].
 var boss_hud: BossHud
+## The results screen, once a fight from the map has paid something.
+var results_screen: ResultsScreen
 ## Won: leave the music playing (the final battle's cadence plays out).
 var keep_music_on_victory: bool = false
 
@@ -232,6 +241,7 @@ func _ready() -> void:
 		escalation = GameState.encounter.escalation
 		_allies = GameState.get_encounter_allies(GameState.encounter)
 		progression = GameState.progression
+		_from_map = true
 		# Equipment stays put until the fight is over.
 		GameState.party.locked = true
 		finished.connect(_leave)
@@ -358,6 +368,8 @@ func _physics_process(delta: float) -> void:
 		Mode.ENDED:
 			if pick:
 				confirm()
+			elif results_screen != null:
+				results_screen.page_from_input()
 		Mode.WAITING:
 			if pick and _busy == 0 and _started:
 				reopen_menu()
@@ -601,29 +613,52 @@ func is_previewing() -> bool:
 	return _shown_order != battle.get_turn_order() if battle != null and not battle.is_over() else false
 
 
-## Leaves the result screen.
+## A confirm on the result: the first one finishes revealing it, a fresh one
+## after that leaves.
 func confirm() -> void:
 	if mode != Mode.ENDED or _finished:
+		return
+	if results_screen != null and not results_screen.is_revealed():
+		results_screen.complete_reveal()
 		return
 	_finished = true
 	finished.emit(battle.outcome)
 
 
+## Settles a fight from the map, once, as soon as it has ended and before
+## anything is shown: the payment is GameState's, and the screen only reads
+## the record it wrote.
+func _settle_fight(outcome: Battle.Outcome) -> void:
+	_restore_music = GameState.encounter == null or GameState.encounter.restore_music_after
+	GameState.last_battle = {"items_used": battle.items_used, "counters": battle.counters_landed,
+			"turns": battle.turn_count, "peaceful": battle.peaceful}
+	_next_scene = GameState.finish_encounter(outcome == Battle.Outcome.VICTORY) \
+			if outcome != Battle.Outcome.ESCAPED else GameState.leave_encounter()
+	var results: BattleResults = GameState.take_results()
+	# A loss or an escape that earned nothing keeps its own message.
+	if results == null or not (results.is_win() or ResultsScreen.earned_anything(results)):
+		return
+	results_screen = ResultsScreen.new()
+	results_screen.name = "Results"
+	results_screen.z_index = 20
+	results_screen.reveal_seconds = 0.0 if turn_delay <= 0.0 else ResultsScreen.REVEAL_SECONDS
+	add_child(results_screen)
+	# Challenge lines play in the level (Challenges.pending): not twice.
+	results_screen.show_results(results, battle.victory_notes, Challenges.pending)
+
+
 func _leave(outcome: Battle.Outcome) -> void:
 	GameState.party.locked = false
 	var won: bool = outcome == Battle.Outcome.VICTORY
-	var restore: bool = GameState.encounter == null or GameState.encounter.restore_music_after
+	if _next_scene.is_empty():
+		_settle_fight(outcome)
 	# Before the scene changes, so a loss goes straight to the Game Over cue
 	# and exploration music is never heard in between.
 	if won and keep_music_on_victory:
 		MusicManager.clear_overrides()
 	else:
-		MusicManager.end_battle(won or outcome == Battle.Outcome.ESCAPED, restore)
-	GameState.last_battle = {"items_used": battle.items_used, "counters": battle.counters_landed,
-			"turns": battle.turn_count, "peaceful": battle.peaceful}
-	var next: String = GameState.finish_encounter(won) if outcome != Battle.Outcome.ESCAPED \
-			else GameState.leave_encounter()
-	get_tree().change_scene_to_file.call_deferred(next)
+		MusicManager.end_battle(won or outcome == Battle.Outcome.ESCAPED, _restore_music)
+	get_tree().change_scene_to_file.call_deferred(_next_scene)
 
 
 # ---- menus ----------------------------------------------------------------
@@ -1552,6 +1587,8 @@ func _on_ended(outcome: Battle.Outcome) -> void:
 			_show_message("Got away.")
 		_:
 			_show_message("Defeated...")
+	if _from_map:
+		_settle_fight(outcome)
 	mode = Mode.ENDED
 	_guard.arm(&"interact")
 

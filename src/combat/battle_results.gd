@@ -12,6 +12,9 @@ enum Outcome { VICTORY, NEGOTIATED, DEFEAT, ESCAPED }
 class Member extends RefCounted:
 	var id: StringName = &""
 	var display_name: String = ""
+	## For the portrait, and the curve their XP is read on.
+	var data: CharacterData
+	var curve: LevelCurve
 	## Knocked out when the fight ended.
 	var fell: bool = false
 	var xp_gained: int = 0
@@ -32,6 +35,8 @@ class Member extends RefCounted:
 		_state = state
 		id = state.data.id
 		display_name = state.data.display_name
+		data = state.data
+		curve = state.curve
 		fell = state.is_defeated()
 		xp_before = state.xp
 		level_before = state.get_level()

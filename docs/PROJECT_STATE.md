@@ -20,6 +20,9 @@ combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, AD
   No per-skill unlock conditions exist in data, so Skills shows only each ultimate's meter
   requirement. Screenshots: `thicker-than-blood/playtest-05/menu/` in project files.
 
+- Results screen (Playtest 05 section 3): replaces the "Victory!" line for fights started from
+  the map. Screenshots: `thicker-than-blood/playtest-05/results/` in project files.
+
 - XP and levels (Playtest 05, ADR 0039, 0040, `docs/LEVELING.md`): curve, growth, join levels for
   Tina and Darius, and challenge XP (0 for now) are tuning defaults to review.
 - Queens: the six areas outside Whitestone are built with placeholder art (ADR 0038). James walks

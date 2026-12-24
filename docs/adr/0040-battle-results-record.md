@@ -31,3 +31,6 @@ Continue could pay twice or show something that didn't happen.
 - A new kind of reward for winning must go through one of those four functions to appear.
 - Challenge lines still play in the level through `Challenges.pending`; a results screen
   that also lists `unlocks` will repeat them unless it takes those lines over.
+- The combat screen calls `finish_encounter` or `leave_encounter` the moment the fight has
+  ended, takes the record and shows it (`ResultsScreen`). Confirming only leaves. A loss or
+  escape that earned nothing keeps its one-line message and shows no screen.

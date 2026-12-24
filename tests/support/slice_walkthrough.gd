@@ -309,7 +309,10 @@ func _fight(combat: CombatScene) -> void:
 			var outcome: Battle.Outcome = combat.battle.outcome
 			if outcome != Battle.Outcome.VICTORY:
 				fail("lost the first street fight (%s)" % Battle.Outcome.keys()[outcome])
+			# One press completes the results screen, a fresh one leaves it.
 			await press(&"interact")
+			if is_instance_valid(combat) and tree.current_scene == combat:
+				await press(&"interact")
 			await frames(10)
 			return
 		if combat.mode == CombatScene.Mode.COMMAND:

@@ -199,23 +199,24 @@ func test_the_battle_screen_pays_once_and_reports_terms() -> void:
 	for foe: Combatant in combat.battle.enemies:
 		foe.departed = true
 	combat.battle._check_end()
-	assert_true(GameState.last_results == null, "nothing is paid while the result shows")
-	assert_eq(GameState.player.xp, 0)
+	assert_eq(GameState.player.xp, 0, "not before the action is over")
 	for i: int in 240:
 		if combat.mode == CombatScene.Mode.ENDED:
 			break
 		combat.fast_forward()
 		await tree.process_frame
+	assert_eq(GameState.player.xp, 40, "settled when the fight ended, not on the way out")
+	assert_true(GameState.last_results == null, "the screen took the record")
+	var record: BattleResults = combat.results_screen.results
 	combat.confirm()
 	combat.confirm()
 	combat.fast_forward()
-	var record: BattleResults = GameState.last_results
 	assert_eq(record.outcome, BattleResults.Outcome.NEGOTIATED)
 	for i: int in 60:
 		await tree.process_frame
 		if tree.current_scene is Level:
 			break
 	assert_true(tree.current_scene is Level, "back on the street")
-	assert_eq(GameState.take_results(), record, "still there after the scene change")
+	assert_true(GameState.take_results() == null, "nothing left to show or pay again")
 	assert_eq(GameState.player.xp, 40, "once")
 	assert_eq(record.get_member(&"player").xp_gained, 40)
