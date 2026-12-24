@@ -42,7 +42,8 @@ func test_frames_have_idle_and_walk_for_every_direction() -> void:
 
 
 ## Playtest 02: straight north and south are the derived cycle
-## (tools/make_walk_ns.gd); every other row stays James's sheet.
+## (tools/make_walk_ns.gd). Sergio's diagonal walks are the pipeline export
+## James approved on 2026-12-23; every other row stays James's sheet.
 func test_only_the_straight_north_and_south_walks_are_derived() -> void:
 	for who: String in ["sergio", "alex"]:
 		var frames: SpriteFrames = load("res://assets/characters/%s/%s_frames.tres" % [who, who])
@@ -50,10 +51,13 @@ func test_only_the_straight_north_and_south_walks_are_derived() -> void:
 			for moving: bool in [false, true]:
 				var animation: StringName = DirectionalSprite.animation_name(direction, moving)
 				var derived: bool = animation in [&"walk_n", &"walk_s"]
+				var redrawn: bool = who == "sergio" and animation in [&"walk_se", &"walk_sw", &"walk_nw", &"walk_ne"]
 				for i: int in frames.get_frame_count(animation):
 					var atlas := frames.get_frame_texture(animation, i) as AtlasTexture
 					var expected: String = ("res://assets/characters/derived/%s_walk_ns.png" % who if derived
 							else "res://assets/characters/%s/%s_sheet.png" % [who, who])
+					if redrawn:
+						expected = "res://assets/sprites/characters/sergio/sergio_overworld.png"
 					assert_eq(atlas.atlas.resource_path, expected, "%s %s %d" % [who, animation, i])
 					if not derived:
 						var column: int = i + (1 if moving else 0)
