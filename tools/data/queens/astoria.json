@@ -1,0 +1,173 @@
+{
+ "id": "astoria",
+ "name": "Astoria",
+ "bounds": "29th St to Steinway St; 30th Ave to Broadway",
+ "target_seconds": 120,
+ "angle": -31.7,
+ "west_to_east": [
+  {
+   "name": "29th St",
+   "sign": "29 ST",
+   "lat": 40.766433,
+   "lon": -73.924111
+  },
+  {
+   "name": "30th St",
+   "sign": "30 ST",
+   "lat": 40.766072,
+   "lon": -73.923111
+  },
+  {
+   "name": "31st St",
+   "sign": "31 ST",
+   "lat": 40.765027,
+   "lon": -73.922844
+  },
+  {
+   "name": "32nd St",
+   "sign": "32 ST",
+   "lat": 40.764558,
+   "lon": -73.922131
+  },
+  {
+   "name": "33rd St",
+   "sign": "33 ST",
+   "lat": 40.764356,
+   "lon": -73.921243
+  },
+  {
+   "name": "34th St",
+   "sign": "34 ST",
+   "lat": 40.762335,
+   "lon": -73.921783
+  },
+  {
+   "name": "35th St",
+   "sign": "35 ST",
+   "lat": 40.762709,
+   "lon": -73.92038
+  },
+  {
+   "name": "36th St",
+   "sign": "36 ST",
+   "lat": 40.762139,
+   "lon": -73.919738
+  },
+  {
+   "name": "37th St",
+   "sign": "37 ST",
+   "lat": 40.762121,
+   "lon": -73.91864
+  },
+  {
+   "name": "38th St",
+   "sign": "38 ST",
+   "lat": 40.761864,
+   "lon": -73.917743
+  },
+  {
+   "name": "Steinway St",
+   "sign": "STEINWAY ST",
+   "lat": 40.760897,
+   "lon": -73.917446
+  }
+ ],
+ "north_to_south": [
+  {
+   "name": "30th Ave",
+   "sign": "30 AVE",
+   "lat": 40.766057,
+   "lon": -73.919595
+  },
+  {
+   "name": "31st Ave",
+   "sign": "31 AVE",
+   "lat": 40.762238,
+   "lon": -73.919018
+  },
+  {
+   "name": "Broadway",
+   "sign": "BROADWAY",
+   "lat": 40.759588,
+   "lon": -73.920305
+  }
+ ],
+ "arrival": [
+  "31st St",
+  "30th Ave"
+ ],
+ "style": "astoria",
+ "music": "last_stop_on_the_n",
+ "car": {
+  "street": "30th Ave",
+  "at": "31st St",
+  "dx": -9
+ },
+ "buildings": [
+  {
+   "id": "astoria_cafe",
+   "name": "Cafe",
+   "street": "30th Ave",
+   "at": "31st St",
+   "dx": 6,
+   "art": "astoria_cafe",
+   "kind": "food"
+  },
+  {
+   "id": "astoria_stoops",
+   "name": "Friends' stoops",
+   "street": "31st Ave",
+   "at": "33rd St",
+   "dx": 6,
+   "art": "astoria_stoops",
+   "kind": "home"
+  },
+  {
+   "id": "astoria_gym",
+   "name": "Boxing gym",
+   "street": "31st Ave",
+   "at": "Steinway St",
+   "dx": -6,
+   "kind": "venue",
+   "door": "astoria_gym",
+   "sign": "BOXING GYM"
+  },
+  {
+   "id": "taverna_athena",
+   "name": "Taverna Athena",
+   "street": "Broadway",
+   "at": "Steinway St",
+   "dx": -6,
+   "kind": "food",
+   "sign": "TAVERNA ATHENA"
+  },
+  {
+   "id": "jupiter_diner",
+   "name": "Jupiter Diner",
+   "street": "Broadway",
+   "at": "31st St",
+   "dx": 7,
+   "kind": "food",
+   "sign": "JUPITER DINER"
+  },
+  {
+   "id": "prague_hall",
+   "name": "Prague Hall & Beer Garden",
+   "street": "Broadway",
+   "at": "33rd St",
+   "dx": 7,
+   "kind": "food",
+   "sign": "PRAGUE HALL"
+  }
+ ],
+ "spans": [
+  {
+   "art": "elevated_bay",
+   "street": "31st St",
+   "from": "30th Ave",
+   "to": "Broadway",
+   "every": 14
+  }
+ ],
+ "north_extra": 8
+}

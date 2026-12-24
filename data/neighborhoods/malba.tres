@@ -10,14 +10,22 @@ maps = {
 "malba": {
 "blockout": "",
 "origin": Vector2i(0, 0),
-"scene": "res://src/levels/graybox/malba.tscn",
+"scene": "res://src/levels/queens/streets/malba.tscn",
 "size": Vector2i(72, 128)
 }
 }
+places = Array[Dictionary]([{
+"cell": Vector2i(36, 62),
+"id": "distefano_house",
+"interior": "",
+"kind": "home",
+"map": "malba",
+"name": "DiStefano house"
+}])
 arrivals = Array[Dictionary]([{
-"id": "dev",
+"id": "car",
 "map": "malba",
 "name": "Front gate",
-"spawn": "arrival"
+"spawn": "car"
 }])
-graybox = true
+music_cue = &"under_my_roof"

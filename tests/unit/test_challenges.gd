@@ -100,13 +100,18 @@ func test_car_reaches_every_venue_and_their_doors_come_back_by_the_car() -> void
 		assert_true(ResourceLoader.exists(path), path)
 		var level: Level = (load(path) as PackedScene).instantiate() as Level
 		var door: Node = level.get_node(^"World/ExitDoor")
-		assert_eq(door.get(&"target_level"), WEST)
-		assert_eq(door.get(&"target_spawn"), &"car_west")
+		# ADR 0038: a venue in a built neighborhood lets out onto its street.
+		var hood: String = WhitestoneStreet.HOODS.get(venue, "")
+		var out: String = WEST if hood == "" else WhitestoneStreet.HOOD_DIR + hood + ".tscn"
+		assert_eq(door.get(&"target_level"), out)
+		assert_eq(door.get(&"target_spawn"), &"car_west" if hood == "" else venue)
 		level.free()
 	var street := WhitestoneStreet.new()
 	GameState.set_flag(WhitestoneStreet.PARKED_EAST)
+	street.drive_to(&"ems_station")
+	assert_eq(GameState.level_path, WhitestoneStreet.venue_path(&"ems_station"))
 	street.drive_to(&"astoria_gym")
-	assert_eq(GameState.level_path, WhitestoneStreet.venue_path(&"astoria_gym"))
+	assert_eq(GameState.level_path, WhitestoneStreet.HOOD_DIR + "astoria.tscn")
 	assert_true(not GameState.is_flag_set(WhitestoneStreet.PARKED_EAST), "the car comes back to the west end")
 	street.free()
 

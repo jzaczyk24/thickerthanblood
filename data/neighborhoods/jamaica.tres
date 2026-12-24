@@ -10,7 +10,7 @@ maps = {
 "jamaica": {
 "blockout": "",
 "origin": Vector2i(0, 0),
-"scene": "res://src/levels/graybox/jamaica.tscn",
+"scene": "res://src/levels/queens/streets/jamaica.tscn",
 "size": Vector2i(769, 287)
 }
 }
@@ -47,7 +47,7 @@ streets = Array[Dictionary]([{
 }, {
 "id": "165_th_st",
 "name": "165th St",
-"points": PackedVector2Array(627.5, 6, 627.5, 281),
+"points": PackedVector2Array(627.5, 102, 627.5, 183),
 "sign": "165 ST",
 "width": 7.0
 }, {
@@ -87,10 +87,46 @@ streets = Array[Dictionary]([{
 "sign": "ARCHER AVE",
 "width": 7.0
 }])
-arrivals = Array[Dictionary]([{
-"id": "dev",
+places = Array[Dictionary]([{
+"cell": Vector2i(635, 149),
+"id": "jamaica_sneakers",
+"interior": "",
+"kind": "shop",
 "map": "jamaica",
-"name": "150th St & Jamaica Ave",
-"spawn": "arrival"
+"name": "Sneaker shop"
+}, {
+"cell": Vector2i(613, 176),
+"id": "jamaica_records",
+"interior": "",
+"kind": "shop",
+"map": "jamaica",
+"name": "Record shop"
+}, {
+"cell": Vector2i(618, 132),
+"id": "indoor_mall",
+"interior": "",
+"kind": "landmark",
+"map": "jamaica",
+"name": "Indoor mall"
+}, {
+"cell": Vector2i(391, 176),
+"id": "jamaica_storefront",
+"interior": "",
+"kind": "venue",
+"map": "jamaica",
+"name": "Darius's storefront"
+}, {
+"cell": Vector2i(478, 176),
+"id": "kingston_flame",
+"interior": "",
+"kind": "food",
+"map": "jamaica",
+"name": "Kingston Flame"
 }])
-graybox = true
+arrivals = Array[Dictionary]([{
+"id": "car",
+"map": "jamaica",
+"name": "Parsons Blvd & Archer Ave",
+"spawn": "car"
+}])
+music_cue = &"sutphin"
