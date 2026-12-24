@@ -203,7 +203,6 @@ texture = ExtResource("16_lskso")
 position = Vector2(1586, 770)
 dialogue_path = "res://data/dialogue/pinche_gato_driveway.txt"
 dialogue_box = NodePath("../../DialogueBox")
-start_facing = 4
 frames = ExtResource("18_382b9")
 
 [node name="DebugName" type="Label" parent="World/ToughGuy1" unique_id=336727320 groups=["debug_only"]]
@@ -232,7 +231,6 @@ show_if_value = "2"
 position = Vector2(1838, 770)
 dialogue_path = "res://data/dialogue/pinche_gato_driveway.txt"
 dialogue_box = NodePath("../../DialogueBox")
-start_facing = 0
 frames = ExtResource("19_9b4d4")
 
 [node name="DebugName" type="Label" parent="World/ToughGuy2" unique_id=566299630 groups=["debug_only"]]

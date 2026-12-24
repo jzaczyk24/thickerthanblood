@@ -605,7 +605,7 @@ color = Color(0.55, 0.2, 0.2, 1)
 style = &"couch"
 
 [node name="NeighborA" parent="World" unique_id=1131132575 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("15_e6ob7")]
-position = Vector2(738, 672)
+position = Vector2(732, 672)
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
 frames = ExtResource("35_17aef")
@@ -623,7 +623,7 @@ text = "PLACEHOLDER neighbor"
 horizontal_alignment = 1
 
 [node name="NeighborB" parent="World" unique_id=354555636 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("15_e6ob7")]
-position = Vector2(766, 672)
+position = Vector2(772, 672)
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 4
 frames = ExtResource("36_0ecdc")

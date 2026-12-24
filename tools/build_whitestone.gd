@@ -67,14 +67,15 @@ const ROOM_LOOKS: Dictionary = {
 }
 ## Each townsperson's drawn figure (assets/characters/townsfolk) and the way
 ## they stand when the level loads (docs/art05/manifest.json "start"), as
-## [actor, Direction8 index].
+## [actor, Direction8 index]. The two driveway men face front instead: their
+## side views look away from the car from where they stand.
 const ACTORS: Dictionary = {
 	"DeliRegular1": ["deli_regular_1", 0], "DeliRegular2": ["deli_regular_2", 4],
 	"SummitGuy1": ["summit_guy_1", 2], "SummitGuy2": ["summit_guy_2", 2], "SummitGuy3": ["summit_guy_3", 2],
 	"Neighbor": ["porch_neighbor", 2], "CommunionKid": ["communion_kid", 2],
 	"CommunionMother": ["communion_mother", 2], "Mechanic": ["mechanic", 2], "LostDriver": ["lost_driver", 6],
 	"SanitationCrew": ["sanitation_crew", 6], "NeighborA": ["neighbor_a", 0], "NeighborB": ["neighbor_b", 4],
-	"MrsRusso": ["mrs_russo", 2], "ToughGuy1": ["driveway_man_1", 4], "ToughGuy2": ["driveway_man_2", 0],
+	"MrsRusso": ["mrs_russo", 2], "ToughGuy1": ["driveway_man_1", 2], "ToughGuy2": ["driveway_man_2", 2],
 	"OldMan": ["driveway_old_man", 3], "Counter": ["deli_counter_guy", 2], "Barber": ["barber", 2],
 	"Clerk": ["electronics_clerk", 2], "PizzaMan": ["slice_man", 4],
 	"Q14Woman": ["q14_woman", 2], "Q14WomanInCar": ["q14_woman", 2],
@@ -224,8 +225,8 @@ func _east() -> void:
 	_npc("SanitationCrew", pickup + Vector2(0, 4), D + "whitestone_bulk_pickup.txt", 4, "PLACEHOLDER sanitation crew")
 	_prop("CurbCouch", Rect2(pickup + Vector2(24, -18), Vector2(56, 22)), FABRIC, "couch (bulk pickup)", true).set(&"style", &"couch")
 	var chat: Vector2 = _cell_base(_spot(data, "neighbors_chat"))
-	var n1: Node2D = _npc("NeighborA", chat + Vector2(-14, 4), "", 2, "PLACEHOLDER neighbor")
-	var n2: Node2D = _npc("NeighborB", chat + Vector2(14, 4), "", 6, "PLACEHOLDER neighbor")
+	var n1: Node2D = _npc("NeighborA", chat + Vector2(-20, 4), "", 2, "PLACEHOLDER neighbor")
+	var n2: Node2D = _npc("NeighborB", chat + Vector2(20, 4), "", 6, "PLACEHOLDER neighbor")
 	_chatter("NeighborsChatter", Rect2(chat + Vector2(-112, -64), Vector2(224, 128)), [n1, n2], [
 		"NeighborA: PLACEHOLDER overheard: giving directions by a business that closed two years ago.",
 		"NeighborB: PLACEHOLDER overheard: correcting him, then giving the exact same directions.",
