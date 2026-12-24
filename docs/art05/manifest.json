@@ -1,0 +1,3533 @@
+{
+  "base": "1d57513",
+  "files": {
+    "assets/ui/field/party.png": [
+      32,
+      64
+    ],
+    "assets/ui/field/raised.png": [
+      32,
+      64
+    ],
+    "assets/ui/field/plaque.png": [
+      32,
+      64
+    ],
+    "assets/ui/field/cursor.png": [
+      26,
+      16
+    ],
+    "assets/ui/field/track.png": [
+      16,
+      8
+    ],
+    "assets/ui/field/hp.png": [
+      8,
+      4
+    ],
+    "assets/ui/field/sp.png": [
+      8,
+      4
+    ],
+    "assets/ui/field/xp.png": [
+      8,
+      4
+    ],
+    "assets/ui/field/critical.png": [
+      8,
+      4
+    ],
+    "assets/ui/field/previous.png": [
+      8,
+      4
+    ],
+    "assets/ui/field/focus.png": [
+      32,
+      20
+    ],
+    "assets/ui/field/disabled.png": [
+      32,
+      20
+    ],
+    "assets/ui/field/low.png": [
+      10,
+      10
+    ],
+    "assets/ui/field/down.png": [
+      10,
+      10
+    ],
+    "assets/ui/field/up.png": [
+      10,
+      10
+    ],
+    "docs/art05/devices.png": [
+      640,
+      84
+    ],
+    "docs/art05/devices@3x.png": [
+      1920,
+      252
+    ],
+    "docs/art05/party2.png": [
+      640,
+      360
+    ],
+    "docs/art05/party2@3x.png": [
+      1920,
+      1080
+    ],
+    "docs/art05/victory2.png": [
+      640,
+      360
+    ],
+    "docs/art05/victory2@3x.png": [
+      1920,
+      1080
+    ],
+    "docs/art05/party4.png": [
+      640,
+      360
+    ],
+    "docs/art05/party4@3x.png": [
+      1920,
+      1080
+    ],
+    "docs/art05/victory4.png": [
+      640,
+      360
+    ],
+    "docs/art05/victory4@3x.png": [
+      1920,
+      1080
+    ],
+    "docs/art05/party1.png": [
+      640,
+      360
+    ],
+    "docs/art05/party1@3x.png": [
+      1920,
+      1080
+    ],
+    "docs/art05/party3.png": [
+      640,
+      360
+    ],
+    "docs/art05/party3@3x.png": [
+      1920,
+      1080
+    ],
+    "docs/art05/status.png": [
+      640,
+      360
+    ],
+    "docs/art05/status@3x.png": [
+      1920,
+      1080
+    ],
+    "docs/art05/equipment.png": [
+      640,
+      360
+    ],
+    "docs/art05/equipment@3x.png": [
+      1920,
+      1080
+    ],
+    "assets/environment/whitestone/shops/jimmys_blank.png": [
+      256,
+      224
+    ],
+    "assets/environment/whitestone/shops/jimmys_letters.png": [
+      256,
+      224
+    ],
+    "assets/environment/whitestone/shops/freddys.png": [
+      256,
+      224
+    ],
+    "assets/environment/whitestone/shops/jimmys_corner_blank.png": [
+      192,
+      352
+    ],
+    "assets/environment/whitestone/shops/jimmys_corner_letters.png": [
+      192,
+      352
+    ],
+    "assets/environment/whitestone/shops/freddys_corner.png": [
+      192,
+      352
+    ],
+    "assets/environment/whitestone/shops/jimmys_east_blank.png": [
+      192,
+      352
+    ],
+    "assets/environment/whitestone/shops/jimmys_east_letters.png": [
+      192,
+      352
+    ],
+    "assets/environment/whitestone/shops/freddys_east.png": [
+      192,
+      352
+    ],
+    "assets/environment/whitestone/modules/red_awning_blank.png": [
+      192,
+      32
+    ],
+    "assets/environment/whitestone/modules/red_awning_letters.png": [
+      192,
+      32
+    ],
+    "assets/environment/whitestone/modules/red_awning.png": [
+      192,
+      32
+    ],
+    "docs/art05/jimmys.png": [
+      640,
+      352
+    ],
+    "docs/art05/jimmys@3x.png": [
+      1920,
+      1056
+    ],
+    "assets/portraits/npc/mrs_russo_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/slice_man_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/driveway_man_1_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/driveway_man_2_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/driveway_old_man_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/bodega_clerk_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/clothing_clerk_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/pizza_counter_guy_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/deli_counter_guy_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/barber_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/mechanic_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/sanitation_crew_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/communion_kid_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/communion_mother_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/porch_neighbor_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/lost_driver_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/q14_woman_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/summit_guy_1_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/summit_guy_2_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/summit_guy_3_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/electronics_clerk_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/prologue/128/kid_1990_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/bodega_cat_neutral.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/bodega_cat_annoyed.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/mrs_russo_worried.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/mrs_russo_delighted.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/driveway_man_1_angry.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/driveway_man_2_angry.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/driveway_old_man_laugh.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/communion_kid_worried.png": [
+      128,
+      128
+    ],
+    "assets/portraits/npc/communion_mother_worried.png": [
+      128,
+      128
+    ],
+    "docs/art05/reactions.png": [
+      896,
+      128
+    ],
+    "assets/characters/townsfolk/mrs_russo_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/slice_man_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/driveway_man_1_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/driveway_man_2_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/driveway_old_man_sheet.png": [
+      240,
+      576
+    ],
+    "assets/characters/townsfolk/bodega_clerk_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/clothing_clerk_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/pizza_counter_guy_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/deli_counter_guy_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/barber_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/mechanic_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/sanitation_crew_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/communion_kid_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/communion_mother_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/porch_neighbor_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/lost_driver_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/q14_woman_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/summit_guy_1_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/summit_guy_2_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/summit_guy_3_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/electronics_clerk_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/deli_regular_1_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/deli_regular_2_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/neighbor_a_sheet.png": [
+      240,
+      512
+    ],
+    "assets/characters/townsfolk/neighbor_b_sheet.png": [
+      240,
+      512
+    ],
+    "docs/art05/locals.png": [
+      960,
+      650
+    ],
+    "docs/art05/locals@3x.png": [
+      2880,
+      1950
+    ],
+    "docs/art05/pinche-gato.png": [
+      640,
+      360
+    ],
+    "docs/art05/pinche-gato@3x.png": [
+      1920,
+      1080
+    ],
+    "assets/characters/townsfolk/pippo.png": [
+      256,
+      24
+    ],
+    "docs/art05/pippo.png": [
+      320,
+      120
+    ],
+    "docs/art05/pippo@3x.png": [
+      960,
+      360
+    ],
+    "docs/art05/lineup.png": [
+      768,
+      150
+    ],
+    "docs/art05/lineup@3x.png": [
+      2304,
+      450
+    ],
+    "assets/environment/whitestone/interiors/clothing_shop/prop_0.png": [
+      160,
+      84
+    ],
+    "assets/environment/whitestone/interiors/clothing_shop/prop_1.png": [
+      64,
+      86
+    ],
+    "assets/environment/whitestone/interiors/clothing_shop/prop_2.png": [
+      128,
+      58
+    ],
+    "assets/environment/whitestone/interiors/clothing_shop/prop_3.png": [
+      128,
+      56
+    ],
+    "assets/environment/whitestone/interiors/clothing_shop/back.png": [
+      512,
+      384
+    ],
+    "assets/environment/whitestone/interiors/clothing_shop/foreground.png": [
+      512,
+      384
+    ],
+    "docs/art05/clothing_shop.png": [
+      512,
+      384
+    ],
+    "docs/art05/clothing_shop-marks.png": [
+      512,
+      384
+    ],
+    "docs/art05/clothing_shop-checks.png": [
+      1536,
+      384
+    ],
+    "assets/environment/whitestone/interiors/pizzeria/prop_0.png": [
+      384,
+      84
+    ],
+    "assets/environment/whitestone/interiors/pizzeria/prop_1.png": [
+      48,
+      40
+    ],
+    "assets/environment/whitestone/interiors/pizzeria/prop_2.png": [
+      48,
+      40
+    ],
+    "assets/environment/whitestone/interiors/pizzeria/back.png": [
+      640,
+      384
+    ],
+    "assets/environment/whitestone/interiors/pizzeria/foreground.png": [
+      640,
+      384
+    ],
+    "docs/art05/pizzeria.png": [
+      640,
+      384
+    ],
+    "docs/art05/pizzeria-marks.png": [
+      640,
+      384
+    ],
+    "docs/art05/pizzeria-checks.png": [
+      1920,
+      384
+    ],
+    "assets/environment/whitestone/interiors/bodega/prop_0.png": [
+      160,
+      84
+    ],
+    "assets/environment/whitestone/interiors/bodega/prop_1.png": [
+      256,
+      88
+    ],
+    "assets/environment/whitestone/interiors/bodega/prop_2.png": [
+      24,
+      137
+    ],
+    "assets/environment/whitestone/interiors/bodega/prop_3.png": [
+      24,
+      137
+    ],
+    "assets/environment/whitestone/interiors/bodega/prop_4.png": [
+      24,
+      137
+    ],
+    "assets/environment/whitestone/interiors/bodega/back.png": [
+      512,
+      384
+    ],
+    "assets/environment/whitestone/interiors/bodega/foreground.png": [
+      512,
+      384
+    ],
+    "docs/art05/bodega.png": [
+      512,
+      384
+    ],
+    "docs/art05/bodega-marks.png": [
+      512,
+      384
+    ],
+    "docs/art05/bodega-checks.png": [
+      1536,
+      384
+    ],
+    "assets/environment/whitestone/interiors/deli/prop_0.png": [
+      192,
+      84
+    ],
+    "assets/environment/whitestone/interiors/deli/prop_1.png": [
+      160,
+      62
+    ],
+    "assets/environment/whitestone/interiors/deli/prop_2.png": [
+      20,
+      30
+    ],
+    "assets/environment/whitestone/interiors/deli/back.png": [
+      448,
+      320
+    ],
+    "assets/environment/whitestone/interiors/deli/foreground.png": [
+      448,
+      320
+    ],
+    "docs/art05/deli.png": [
+      448,
+      320
+    ],
+    "docs/art05/deli-marks.png": [
+      448,
+      320
+    ],
+    "docs/art05/deli-checks.png": [
+      1344,
+      320
+    ],
+    "assets/environment/whitestone/interiors/barber_shop/prop_0.png": [
+      288,
+      83
+    ],
+    "assets/environment/whitestone/interiors/barber_shop/prop_1.png": [
+      42,
+      51
+    ],
+    "assets/environment/whitestone/interiors/barber_shop/prop_2.png": [
+      42,
+      51
+    ],
+    "assets/environment/whitestone/interiors/barber_shop/prop_3.png": [
+      42,
+      51
+    ],
+    "assets/environment/whitestone/interiors/barber_shop/back.png": [
+      384,
+      320
+    ],
+    "assets/environment/whitestone/interiors/barber_shop/foreground.png": [
+      384,
+      320
+    ],
+    "docs/art05/barber_shop.png": [
+      384,
+      320
+    ],
+    "docs/art05/barber_shop-marks.png": [
+      384,
+      320
+    ],
+    "docs/art05/barber_shop-checks.png": [
+      1152,
+      320
+    ],
+    "assets/environment/whitestone/interiors/electronics_shop/prop_0.png": [
+      192,
+      84
+    ],
+    "assets/environment/whitestone/interiors/electronics_shop/prop_1.png": [
+      128,
+      78
+    ],
+    "assets/environment/whitestone/interiors/electronics_shop/back.png": [
+      384,
+      320
+    ],
+    "assets/environment/whitestone/interiors/electronics_shop/foreground.png": [
+      384,
+      320
+    ],
+    "docs/art05/electronics_shop.png": [
+      384,
+      320
+    ],
+    "docs/art05/electronics_shop-marks.png": [
+      384,
+      320
+    ],
+    "docs/art05/electronics_shop-checks.png": [
+      1152,
+      320
+    ],
+    "docs/art05/audit-alex_room.png": [
+      1920,
+      360
+    ],
+    "docs/art05/audit-sergio_room.png": [
+      1920,
+      360
+    ],
+    "docs/art05/audit-morales_house.png": [
+      1920,
+      360
+    ],
+    "docs/art05/audit-malba_house.png": [
+      1920,
+      360
+    ],
+    "docs/art05/audit-bakery.png": [
+      1920,
+      360
+    ],
+    "docs/art05/driveway.png": [
+      640,
+      360
+    ],
+    "docs/art05/driveway@3x.png": [
+      1920,
+      1080
+    ],
+    "docs/art05/poses.png": [
+      600,
+      96
+    ],
+    "docs/art05/poses@3x.png": [
+      1800,
+      288
+    ],
+    "docs/art05/landmarks.png": [
+      768,
+      150
+    ],
+    "docs/art05/landmarks@3x.png": [
+      2304,
+      450
+    ],
+    "assets/combat/backup/drill.png": [
+      56,
+      62
+    ],
+    "assets/combat/backup/hammer.png": [
+      64,
+      62
+    ],
+    "assets/combat/backup/tow.png": [
+      118,
+      68
+    ],
+    "assets/combat/backup/sedan.png": [
+      108,
+      46
+    ],
+    "assets/combat/backup/hook.png": [
+      14,
+      30
+    ],
+    "assets/combat/backup/coffee.png": [
+      32,
+      26
+    ],
+    "assets/combat/backup/server.png": [
+      48,
+      64
+    ],
+    "assets/combat/backup/debris.png": [
+      60,
+      42
+    ],
+    "assets/combat/backup/phone0.png": [
+      48,
+      64
+    ],
+    "assets/combat/backup/phone1.png": [
+      48,
+      64
+    ],
+    "assets/combat/backup/phone2.png": [
+      48,
+      64
+    ],
+    "assets/combat/backup/ring0.png": [
+      48,
+      32
+    ],
+    "assets/combat/backup/heal0.png": [
+      72,
+      32
+    ],
+    "assets/combat/backup/ring1.png": [
+      48,
+      32
+    ],
+    "assets/combat/backup/heal1.png": [
+      72,
+      32
+    ],
+    "assets/combat/backup/ring2.png": [
+      48,
+      32
+    ],
+    "assets/combat/backup/heal2.png": [
+      72,
+      32
+    ],
+    "docs/art05/site_clearance.png": [
+      640,
+      360
+    ],
+    "docs/art05/on_the_house.png": [
+      640,
+      360
+    ],
+    "docs/art05/alternate_side_parking.png": [
+      640,
+      360
+    ]
+  },
+  "rooms": {
+    "clothing_shop": {
+      "size": [
+        512,
+        384
+      ],
+      "exit": [
+        256,
+        378
+      ],
+      "clerk": [
+        112,
+        186
+      ],
+      "service": [
+        112,
+        235
+      ],
+      "props": [
+        {
+          "id": "prop_0",
+          "base": [
+            112,
+            212
+          ],
+          "pivot": [
+            80,
+            84
+          ],
+          "footprint": [
+            32,
+            188,
+            160,
+            24
+          ],
+          "sortY": 212
+        },
+        {
+          "id": "prop_1",
+          "base": [
+            416,
+            120
+          ],
+          "pivot": [
+            32,
+            86
+          ],
+          "footprint": [
+            384,
+            96,
+            64,
+            24
+          ],
+          "sortY": 120
+        },
+        {
+          "id": "prop_2",
+          "base": [
+            368,
+            192
+          ],
+          "pivot": [
+            64,
+            58
+          ],
+          "footprint": [
+            304,
+            176,
+            128,
+            16
+          ],
+          "sortY": 192
+        },
+        {
+          "id": "prop_3",
+          "base": [
+            368,
+            272
+          ],
+          "pivot": [
+            64,
+            56
+          ],
+          "footprint": [
+            304,
+            256,
+            128,
+            16
+          ],
+          "sortY": 272
+        }
+      ]
+    },
+    "pizzeria": {
+      "size": [
+        640,
+        384
+      ],
+      "exit": [
+        320,
+        378
+      ],
+      "clerk": [
+        320,
+        122
+      ],
+      "service": [
+        320,
+        171
+      ],
+      "props": [
+        {
+          "id": "prop_0",
+          "base": [
+            320,
+            148
+          ],
+          "pivot": [
+            192,
+            84
+          ],
+          "footprint": [
+            128,
+            116,
+            384,
+            32
+          ],
+          "sortY": 148
+        },
+        {
+          "id": "prop_1",
+          "base": [
+            128,
+            272
+          ],
+          "pivot": [
+            24,
+            40
+          ],
+          "footprint": [
+            104,
+            248,
+            48,
+            24
+          ],
+          "sortY": 272
+        },
+        {
+          "id": "prop_2",
+          "base": [
+            512,
+            272
+          ],
+          "pivot": [
+            24,
+            40
+          ],
+          "footprint": [
+            488,
+            248,
+            48,
+            24
+          ],
+          "sortY": 272
+        }
+      ]
+    },
+    "bodega": {
+      "size": [
+        512,
+        384
+      ],
+      "exit": [
+        256,
+        378
+      ],
+      "clerk": [
+        112,
+        186
+      ],
+      "service": [
+        112,
+        235
+      ],
+      "props": [
+        {
+          "id": "prop_0",
+          "base": [
+            112,
+            212
+          ],
+          "pivot": [
+            80,
+            84
+          ],
+          "footprint": [
+            32,
+            188,
+            160,
+            24
+          ],
+          "sortY": 212
+        },
+        {
+          "id": "prop_1",
+          "base": [
+            352,
+            120
+          ],
+          "pivot": [
+            128,
+            88
+          ],
+          "footprint": [
+            224,
+            96,
+            256,
+            24
+          ],
+          "sortY": 120
+        },
+        {
+          "id": "prop_2",
+          "base": [
+            304,
+            256
+          ],
+          "pivot": [
+            12,
+            137
+          ],
+          "footprint": [
+            292,
+            160,
+            24,
+            96
+          ],
+          "sortY": 256
+        },
+        {
+          "id": "prop_3",
+          "base": [
+            368,
+            256
+          ],
+          "pivot": [
+            12,
+            137
+          ],
+          "footprint": [
+            356,
+            160,
+            24,
+            96
+          ],
+          "sortY": 256
+        },
+        {
+          "id": "prop_4",
+          "base": [
+            432,
+            256
+          ],
+          "pivot": [
+            12,
+            137
+          ],
+          "footprint": [
+            420,
+            160,
+            24,
+            96
+          ],
+          "sortY": 256
+        }
+      ]
+    },
+    "deli": {
+      "size": [
+        448,
+        320
+      ],
+      "exit": [
+        224,
+        314
+      ],
+      "clerk": [
+        128,
+        154
+      ],
+      "service": [
+        128,
+        203
+      ],
+      "props": [
+        {
+          "id": "prop_0",
+          "base": [
+            128,
+            180
+          ],
+          "pivot": [
+            96,
+            84
+          ],
+          "footprint": [
+            32,
+            156,
+            192,
+            24
+          ],
+          "sortY": 180
+        },
+        {
+          "id": "prop_1",
+          "base": [
+            336,
+            120
+          ],
+          "pivot": [
+            80,
+            62
+          ],
+          "footprint": [
+            256,
+            96,
+            160,
+            24
+          ],
+          "sortY": 120
+        },
+        {
+          "id": "prop_2",
+          "base": [
+            58,
+            160
+          ],
+          "pivot": [
+            10,
+            30
+          ],
+          "footprint": [
+            48,
+            130,
+            20,
+            30
+          ],
+          "sortY": 160
+        }
+      ]
+    },
+    "barber_shop": {
+      "size": [
+        384,
+        320
+      ],
+      "exit": [
+        192,
+        314
+      ],
+      "clerk": [
+        128,
+        168
+      ],
+      "service": [
+        128,
+        223
+      ],
+      "props": [
+        {
+          "id": "prop_0",
+          "base": [
+            192,
+            104
+          ],
+          "pivot": [
+            144,
+            83
+          ],
+          "footprint": [
+            48,
+            96,
+            288,
+            8
+          ],
+          "sortY": 104
+        },
+        {
+          "id": "prop_1",
+          "base": [
+            96,
+            160
+          ],
+          "pivot": [
+            21,
+            51
+          ],
+          "footprint": [
+            82,
+            140,
+            28,
+            20
+          ],
+          "sortY": 160
+        },
+        {
+          "id": "prop_2",
+          "base": [
+            192,
+            160
+          ],
+          "pivot": [
+            21,
+            51
+          ],
+          "footprint": [
+            178,
+            140,
+            28,
+            20
+          ],
+          "sortY": 160
+        },
+        {
+          "id": "prop_3",
+          "base": [
+            288,
+            160
+          ],
+          "pivot": [
+            21,
+            51
+          ],
+          "footprint": [
+            274,
+            140,
+            28,
+            20
+          ],
+          "sortY": 160
+        }
+      ]
+    },
+    "electronics_shop": {
+      "size": [
+        384,
+        320
+      ],
+      "exit": [
+        192,
+        314
+      ],
+      "clerk": [
+        128,
+        154
+      ],
+      "service": [
+        128,
+        203
+      ],
+      "props": [
+        {
+          "id": "prop_0",
+          "base": [
+            128,
+            180
+          ],
+          "pivot": [
+            96,
+            84
+          ],
+          "footprint": [
+            32,
+            156,
+            192,
+            24
+          ],
+          "sortY": 180
+        },
+        {
+          "id": "prop_1",
+          "base": [
+            304,
+            120
+          ],
+          "pivot": [
+            64,
+            78
+          ],
+          "footprint": [
+            240,
+            96,
+            128,
+            24
+          ],
+          "sortY": 120
+        }
+      ]
+    }
+  },
+  "actors": {
+    "mrs_russo": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ],
+        "idle_se": [
+          [
+            0,
+            1
+          ]
+        ],
+        "idle_sw": [
+          [
+            0,
+            3
+          ]
+        ]
+      }
+    },
+    "slice_man": {
+      "start": "w",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_w": [
+          [
+            0,
+            4
+          ]
+        ],
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ],
+        "idle_n": [
+          [
+            0,
+            6
+          ]
+        ],
+        "pose_point": [
+          [
+            1,
+            6
+          ]
+        ]
+      }
+    },
+    "driveway_man_1": {
+      "start": "w",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_w": [
+          [
+            0,
+            4
+          ]
+        ],
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ],
+        "pose_angry": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "driveway_man_2": {
+      "start": "e",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_e": [
+          [
+            0,
+            0
+          ]
+        ],
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ],
+        "pose_angry": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "driveway_old_man": {
+      "start": "sw",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_e": [
+          [
+            0,
+            0
+          ]
+        ],
+        "walk_e": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "idle_se": [
+          [
+            0,
+            1
+          ]
+        ],
+        "walk_se": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ],
+        "walk_s": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "idle_sw": [
+          [
+            0,
+            3
+          ]
+        ],
+        "walk_sw": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "idle_w": [
+          [
+            0,
+            4
+          ]
+        ],
+        "walk_w": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "idle_nw": [
+          [
+            0,
+            5
+          ]
+        ],
+        "walk_nw": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "idle_n": [
+          [
+            0,
+            6
+          ]
+        ],
+        "walk_n": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "idle_ne": [
+          [
+            0,
+            7
+          ]
+        ],
+        "walk_ne": [
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "pose_laugh": [
+          [
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    "bodega_clerk": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "clothing_clerk": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "pizza_counter_guy": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "deli_counter_guy": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "barber": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "mechanic": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ],
+        "pose_work": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "sanitation_crew": {
+      "start": "n",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_n": [
+          [
+            0,
+            6
+          ]
+        ],
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "communion_kid": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "communion_mother": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "porch_neighbor": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "lost_driver": {
+      "start": "n",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_n": [
+          [
+            0,
+            6
+          ]
+        ],
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "q14_woman": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ],
+        "idle_e": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "summit_guy_1": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "summit_guy_2": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "summit_guy_3": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "electronics_clerk": {
+      "start": "s",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_s": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "deli_regular_1": {
+      "start": "e",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_e": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "deli_regular_2": {
+      "start": "w",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_w": [
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    },
+    "neighbor_a": {
+      "start": "e",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_e": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "neighbor_b": {
+      "start": "w",
+      "pivot": [
+        24,
+        64
+      ],
+      "frames": {
+        "idle_w": [
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    }
+  },
+  "portraits": [
+    "assets/portraits/brothers/64/adviser_neutral.png",
+    "assets/portraits/brothers/64/heir_neutral.png",
+    "assets/portraits/party/64/tina_ems_focused.png",
+    "assets/portraits/party/64/darius_2002_neutral.png"
+  ],
+  "ui": {
+    "slice": 6,
+    "trackSlice": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "cursorTip": [
+      25,
+      3
+    ],
+    "party": [
+      8,
+      24,
+      470,
+      304
+    ],
+    "commands": [
+      470,
+      12,
+      162,
+      228
+    ],
+    "ledger": [
+      470,
+      246,
+      162,
+      66
+    ],
+    "place": [
+      310,
+      316,
+      322,
+      38
+    ],
+    "rows": [
+      [
+        [
+          21,
+          170,
+          128
+        ]
+      ],
+      [
+        [
+          21,
+          102,
+          112
+        ],
+        [
+          21,
+          237,
+          112
+        ]
+      ],
+      [
+        [
+          21,
+          76,
+          80
+        ],
+        [
+          21,
+          170,
+          80
+        ],
+        [
+          21,
+          264,
+          80
+        ]
+      ],
+      [
+        [
+          21,
+          63,
+          64
+        ],
+        [
+          21,
+          134,
+          64
+        ],
+        [
+          21,
+          205,
+          64
+        ],
+        [
+          21,
+          276,
+          64
+        ]
+      ]
+    ]
+  },
+  "pippo": {
+    "cell": [
+      32,
+      24
+    ],
+    "pivot": [
+      16,
+      24
+    ],
+    "states": [
+      "crouch",
+      "hiss",
+      "approach1",
+      "approach2",
+      "idle",
+      "tail",
+      "purr",
+      "pet"
+    ],
+    "ms": [
+      500,
+      280,
+      125,
+      125,
+      500,
+      300,
+      600,
+      500
+    ]
+  },
+  "ruler": [
+    [
+      8,
+      1,
+      32,
+      63
+    ],
+    [
+      9,
+      1,
+      31,
+      63
+    ]
+  ],
+  "backup": {
+    "party": [
+      [
+        470,
+        150
+      ],
+      [
+        530,
+        182
+      ],
+      [
+        458,
+        214
+      ],
+      [
+        518,
+        246
+      ]
+    ],
+    "targets": [
+      [
+        210,
+        196
+      ],
+      [
+        120,
+        196
+      ]
+    ],
+    "line": [
+      165,
+      196
+    ],
+    "pivots": {
+      "drill": [
+        28,
+        62
+      ],
+      "hammer": [
+        32,
+        62
+      ],
+      "tow": [
+        59,
+        68
+      ],
+      "sedan": [
+        54,
+        46
+      ],
+      "hook": [
+        7,
+        30
+      ],
+      "coffee": [
+        16,
+        26
+      ],
+      "server": [
+        24,
+        64
+      ],
+      "debris": [
+        30,
+        42
+      ],
+      "phone0": [
+        24,
+        64
+      ],
+      "phone1": [
+        24,
+        64
+      ],
+      "phone2": [
+        24,
+        64
+      ],
+      "ring0": [
+        48,
+        16
+      ],
+      "heal0": [
+        36,
+        32
+      ],
+      "ring1": [
+        48,
+        16
+      ],
+      "heal1": [
+        36,
+        32
+      ],
+      "ring2": [
+        48,
+        16
+      ],
+      "heal2": [
+        36,
+        32
+      ]
+    },
+    "seq": {
+      "site_clearance": {
+        "frames": [
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone0",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone1",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "ring0",
+                "anchor": "alex",
+                "offset": [
+                  -15,
+                  -55
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "ring1",
+                "anchor": "alex",
+                "offset": [
+                  -15,
+                  -55
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "ring2",
+                "anchor": "alex",
+                "offset": [
+                  -15,
+                  -55
+                ]
+              }
+            ],
+            "event": "connected"
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "drill",
+                "anchor": "line",
+                "offset": [
+                  -258,
+                  11
+                ]
+              },
+              {
+                "key": "hammer",
+                "anchor": "line",
+                "offset": [
+                  -350,
+                  4
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "drill",
+                "anchor": "line",
+                "offset": [
+                  -113,
+                  11
+                ]
+              },
+              {
+                "key": "hammer",
+                "anchor": "line",
+                "offset": [
+                  -205,
+                  4
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "drill",
+                "anchor": "line",
+                "offset": [
+                  -10,
+                  11
+                ]
+              },
+              {
+                "key": "hammer",
+                "anchor": "line",
+                "offset": [
+                  -102,
+                  4
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "drill",
+                "anchor": "line",
+                "offset": [
+                  54,
+                  11
+                ]
+              },
+              {
+                "key": "hammer",
+                "anchor": "line",
+                "offset": [
+                  -38,
+                  4
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "drill",
+                "anchor": "line",
+                "offset": [
+                  102,
+                  11
+                ]
+              },
+              {
+                "key": "hammer",
+                "anchor": "line",
+                "offset": [
+                  10,
+                  4
+                ]
+              },
+              {
+                "key": "debris",
+                "anchor": "line",
+                "offset": [
+                  75,
+                  11
+                ]
+              }
+            ],
+            "event": "impact"
+          },
+          {
+            "ms": 110,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "drill",
+                "anchor": "line",
+                "offset": [
+                  102,
+                  11
+                ]
+              },
+              {
+                "key": "hammer",
+                "anchor": "line",
+                "offset": [
+                  10,
+                  4
+                ]
+              },
+              {
+                "key": "debris",
+                "anchor": "line",
+                "offset": [
+                  27,
+                  11
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "drill",
+                "anchor": "line",
+                "offset": [
+                  102,
+                  11
+                ]
+              },
+              {
+                "key": "hammer",
+                "anchor": "line",
+                "offset": [
+                  10,
+                  4
+                ]
+              },
+              {
+                "key": "debris",
+                "anchor": "line",
+                "offset": [
+                  -21,
+                  11
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "drill",
+                "anchor": "line",
+                "offset": [
+                  -48,
+                  11
+                ]
+              },
+              {
+                "key": "hammer",
+                "anchor": "line",
+                "offset": [
+                  -140,
+                  4
+                ]
+              },
+              {
+                "key": "debris",
+                "anchor": "line",
+                "offset": [
+                  -69,
+                  11
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone1",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "drill",
+                "anchor": "line",
+                "offset": [
+                  -238,
+                  11
+                ]
+              },
+              {
+                "key": "hammer",
+                "anchor": "line",
+                "offset": [
+                  -330,
+                  4
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone0",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 110,
+            "ops": [],
+            "event": "clear"
+          }
+        ],
+        "short": [
+          1,
+          4,
+          9,
+          12,
+          15
+        ],
+        "skip": {
+          "event": "clear",
+          "resolveOnceInCode": true
+        }
+      },
+      "on_the_house": {
+        "frames": [
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone0",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone1",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "ring0",
+                "anchor": "alex",
+                "offset": [
+                  -15,
+                  -55
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "ring1",
+                "anchor": "alex",
+                "offset": [
+                  -15,
+                  -55
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "ring2",
+                "anchor": "alex",
+                "offset": [
+                  -15,
+                  -55
+                ]
+              }
+            ],
+            "event": "connected"
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "server",
+                "anchor": "alex",
+                "offset": [
+                  -295,
+                  6
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "server",
+                "anchor": "alex",
+                "offset": [
+                  -242,
+                  6
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "server",
+                "anchor": "alex",
+                "offset": [
+                  -205,
+                  6
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "server",
+                "anchor": "alex",
+                "offset": [
+                  -182,
+                  6
+                ]
+              },
+              {
+                "key": "coffee",
+                "anchor": "alex",
+                "offset": [
+                  -142,
+                  -26
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "server",
+                "anchor": "alex",
+                "offset": [
+                  -165,
+                  6
+                ]
+              },
+              {
+                "key": "coffee",
+                "anchor": "alex",
+                "offset": [
+                  -130,
+                  -26
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 110,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "server",
+                "anchor": "alex",
+                "offset": [
+                  -165,
+                  6
+                ]
+              },
+              {
+                "key": "coffee",
+                "anchor": "alex",
+                "offset": [
+                  -118,
+                  -26
+                ]
+              },
+              {
+                "key": "heal0",
+                "anchor": "ally0",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "heal0",
+                "anchor": "ally1",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "heal0",
+                "anchor": "ally2",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "heal0",
+                "anchor": "ally3",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": "impact"
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "server",
+                "anchor": "alex",
+                "offset": [
+                  -165,
+                  6
+                ]
+              },
+              {
+                "key": "heal1",
+                "anchor": "ally0",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "heal1",
+                "anchor": "ally1",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "heal1",
+                "anchor": "ally2",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "heal1",
+                "anchor": "ally3",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "server",
+                "anchor": "alex",
+                "offset": [
+                  -219,
+                  6
+                ]
+              },
+              {
+                "key": "heal2",
+                "anchor": "ally0",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "heal2",
+                "anchor": "ally1",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "heal2",
+                "anchor": "ally2",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "heal2",
+                "anchor": "ally3",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone1",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "server",
+                "anchor": "alex",
+                "offset": [
+                  -287,
+                  6
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone0",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 110,
+            "ops": [],
+            "event": "clear"
+          }
+        ],
+        "short": [
+          1,
+          4,
+          9,
+          10,
+          12,
+          15
+        ],
+        "skip": {
+          "event": "clear",
+          "resolveOnceInCode": true
+        }
+      },
+      "alternate_side_parking": {
+        "frames": [
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone0",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone1",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "ring0",
+                "anchor": "alex",
+                "offset": [
+                  -15,
+                  -55
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "ring1",
+                "anchor": "alex",
+                "offset": [
+                  -15,
+                  -55
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "ring2",
+                "anchor": "alex",
+                "offset": [
+                  -15,
+                  -55
+                ]
+              }
+            ],
+            "event": "connected"
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "tow",
+                "anchor": "target",
+                "offset": [
+                  -330,
+                  10
+                ]
+              },
+              {
+                "key": "hook",
+                "anchor": "target",
+                "offset": [
+                  -270,
+                  -4
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "tow",
+                "anchor": "target",
+                "offset": [
+                  -268,
+                  10
+                ]
+              },
+              {
+                "key": "hook",
+                "anchor": "target",
+                "offset": [
+                  -208,
+                  -4
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "tow",
+                "anchor": "target",
+                "offset": [
+                  -210,
+                  10
+                ]
+              },
+              {
+                "key": "hook",
+                "anchor": "target",
+                "offset": [
+                  -150,
+                  -4
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "sedan",
+                "anchor": "target",
+                "offset": [
+                  -42,
+                  10
+                ]
+              },
+              {
+                "key": "tow",
+                "anchor": "target",
+                "offset": [
+                  -157,
+                  10
+                ]
+              },
+              {
+                "key": "hook",
+                "anchor": "target",
+                "offset": [
+                  -97,
+                  -4
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 100,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "sedan",
+                "anchor": "target",
+                "offset": [
+                  0,
+                  10
+                ]
+              },
+              {
+                "key": "tow",
+                "anchor": "target",
+                "offset": [
+                  -115,
+                  10
+                ]
+              },
+              {
+                "key": "hook",
+                "anchor": "target",
+                "offset": [
+                  -55,
+                  -4
+                ]
+              }
+            ],
+            "event": null
+          },
+          {
+            "ms": 110,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "sedan",
+                "anchor": "target",
+                "offset": [
+                  0,
+                  10
+                ]
+              },
+              {
+                "key": "tow",
+                "anchor": "target",
+                "offset": [
+                  -115,
+                  10
+                ]
+              },
+              {
+                "key": "hook",
+                "anchor": "target",
+                "offset": [
+                  -55,
+                  -4
+                ]
+              }
+            ],
+            "event": "impact",
+            "previewTargetOffset": [
+              0,
+              0
+            ]
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "sedan",
+                "anchor": "target",
+                "offset": [
+                  -100,
+                  10
+                ]
+              },
+              {
+                "key": "tow",
+                "anchor": "target",
+                "offset": [
+                  -215,
+                  10
+                ]
+              },
+              {
+                "key": "hook",
+                "anchor": "target",
+                "offset": [
+                  -155,
+                  -4
+                ]
+              }
+            ],
+            "event": null,
+            "previewTargetOffset": [
+              -100,
+              0
+            ]
+          },
+          {
+            "ms": 90,
+            "ops": [
+              {
+                "key": "phone2",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "sedan",
+                "anchor": "target",
+                "offset": [
+                  -200,
+                  10
+                ]
+              },
+              {
+                "key": "tow",
+                "anchor": "target",
+                "offset": [
+                  -315,
+                  10
+                ]
+              },
+              {
+                "key": "hook",
+                "anchor": "target",
+                "offset": [
+                  -255,
+                  -4
+                ]
+              }
+            ],
+            "event": null,
+            "previewTargetOffset": [
+              -200,
+              0
+            ]
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone1",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "key": "sedan",
+                "anchor": "target",
+                "offset": [
+                  -300,
+                  10
+                ]
+              },
+              {
+                "key": "tow",
+                "anchor": "target",
+                "offset": [
+                  -415,
+                  10
+                ]
+              },
+              {
+                "key": "hook",
+                "anchor": "target",
+                "offset": [
+                  -355,
+                  -4
+                ]
+              }
+            ],
+            "event": null,
+            "previewTargetOffset": [
+              -300,
+              0
+            ]
+          },
+          {
+            "ms": 80,
+            "ops": [
+              {
+                "key": "phone0",
+                "anchor": "alex",
+                "offset": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "event": null,
+            "previewTargetOffset": [
+              -400,
+              0
+            ]
+          },
+          {
+            "ms": 110,
+            "ops": [],
+            "event": "clear",
+            "previewTargetOffset": [
+              -500,
+              0
+            ]
+          }
+        ],
+        "short": [
+          1,
+          4,
+          9,
+          10,
+          12,
+          15
+        ],
+        "skip": {
+          "event": "clear",
+          "resolveOnceInCode": true
+        }
+      }
+    }
+  }
+}
