@@ -8,11 +8,12 @@ _Last updated: 2026-12-24._
 
 ## Active work
 
-Open: the six Queens neighborhoods (ADR 0038, branch `claude/project-thread-yztb0d`), waiting on James to walk
-them and say "merge". Before that, on James's "merge all unmerged" (2026-12-23), main took #50 (ATB
-combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, ADR 0031,
-0032), #58 (Fit & Finish), and the production toolchain #63, #60, #61, #62 (ADR 0033 to
-0036; entry point `docs/production/README.md`, run `tools/ttb.sh check` before committing).
+Playtest 05 systems is on branch `claude/project-thread-fovb2f`, waiting on James to play it and
+say "merge": full-party field menu, XP and save version 2, results screen, Alex's calls, southwest
+map context, Jimmy's Pizza, NPC art and shop interiors (James's `art/playtest-05` is merged in).
+Main already has the Queens neighborhoods (#66), Sergio's diagonal walk (#67), ATB combat (#50),
+exploration (#57), Fit & Finish (#58) and the production toolchain (#60-#63; entry point
+`docs/production/README.md`, run `tools/ttb.sh check` before committing).
 
 ## Waiting on James
 
