@@ -16,7 +16,7 @@ func _ready() -> void:
 	await _shot(out, "04_bodega_door", STREET, &"bodega_front")
 	await _shot(out, "05_14th_ave_west", W + "14th_ave_west.tscn", &"")
 	await _shot(out, "06_14th_ave_east", W + "14th_ave_east.tscn", &"")
-	await _shot(out, "07_12th_road", W + "12th_road.tscn", &"")
+	await _shot(out, "07_12th_ave", W + "12th_ave_west.tscn", &"")
 	await _shot(out, "08_149th_st", W + "149th_street.tscn", &"")
 	await _shot(out, "09_clintonville", W + "clintonville_street.tscn", &"")
 	await _shot(out, "10_14th_road", W + "14th_road.tscn", &"")

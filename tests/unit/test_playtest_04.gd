@@ -6,7 +6,7 @@ extends TestCase
 const Walkthrough := preload("res://tests/support/prologue_walkthrough.gd")
 const P := preload("res://src/levels/prologue/prologue_scene.gd")
 const LIFE_STREET: String = GameStateNode.FIRST_LEVEL
-const ROAD: String = "res://src/levels/whitestone/12th_road.tscn"
+const ROAD: String = "res://src/levels/whitestone/12th_ave_west.tscn"
 const QUEST_FLAG: StringName = &"quest_substory_01_pinche_gato"
 
 

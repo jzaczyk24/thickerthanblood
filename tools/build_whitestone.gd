@@ -6,7 +6,7 @@ extends SceneTree
 ##
 ## Writes src/levels/whitestone/: 14th Avenue west (149th St to 150th St)
 ## and east (150th St to Clintonville St), the deli, the barber shop, the
-## electronics shop, the 2002 Morales apartment, 12th Road, the four
+## electronics shop, the 2002 Morales apartment, 12th Avenue's west block, the four
 ## connecting streets, the five maps up to 12th Avenue, and 150th_street_life.tscn (the Q14 stop and the
 ## seams onto the neighboring maps), which
 ## tools/build_150th_street.gd instances into the 150th Street level.
@@ -27,9 +27,9 @@ const BARBER: String = DIR + "barber_shop.tscn"
 const ELECTRONICS: String = DIR + "electronics_shop.tscn"
 const APARTMENT: String = DIR + "morales_apartment.tscn"
 const LIFE: String = DIR + "150th_street_life.tscn"
-const TWELFTH: String = DIR + "12th_road.tscn"
-const TWELFTH_DATA: String = "res://tools/data/12th_road_blockout.json"
-const TWELFTH_ART: String = DIR + "12th_road_art.tscn"
+const TWELFTH: String = DIR + "12th_ave_west.tscn"
+const TWELFTH_DATA: String = "res://tools/data/12th_ave_west_blockout.json"
+const TWELFTH_ART: String = DIR + "12th_ave_west_art.tscn"
 const PET_SCRIPT: String = "res://src/world/neighborhood/pet.gd"
 const WALK_SCRIPT: String = "res://src/world/neighborhood/walk_on_event.gd"
 const WALK_OFF_SCRIPT: String = "res://src/world/neighborhood/pizza_walk_off.gd"
@@ -124,7 +124,7 @@ func _initialize() -> void:
 	_connector("WhitestoneClintonvilleSt", "clintonville", Vector2(34 * TILE, 12 * TILE))
 	_connector("WhitestoneTwelfthRoadEast", "12th_east", Vector2(56.0, 10 * TILE + 16.0))
 	_connector("WhitestoneFourteenthRoad", "14th_road", Vector2(56.0, 53 * TILE + 16.0))
-	_connector("WhitestoneTwelfthAvenueWest", "12th_ave_west", Vector2(94 * TILE, 10 * TILE + 16.0))
+	_connector("WhitestoneTwelfthRoad", "12th_west", Vector2(94 * TILE, 10 * TILE + 16.0))
 	_connector("Whitestone150thStNorth", "150th_north", Vector2(27 * TILE, 59 * TILE))
 	_connector("WhitestoneTwelfthAvenueEast", "12th_ave_east", Vector2(56.0, 10 * TILE + 16.0))
 	_connector("Whitestone149thStNorth", "149th_north", Vector2(14 * TILE, 12 * TILE))
@@ -323,14 +323,14 @@ func _shop_door(door_name: String, cell: Vector2i, level: String, spawn_id: Stri
 	_street_prop(door_name + "Art", "modules/door.png", Vector2(cell.x * TILE + TILE / 2.0, wall_bottom), Vector2i(18, 76), 0.0)
 
 
-## 12th Road, 149th to 150th Street: Substory #01, Pinche Gato (Scenes 1, 3,
+## 12th Avenue, 149th to 150th Street: Substory #01, Pinche Gato (Scenes 1, 3,
 ## 4 and 6). Mrs. Russo's house on the north side, a driveway with a parked
-## car on the south. The east edge walks onto 150th Street's 12th Road.
+## car on the south. The east edge walks onto 150th Street.
 func _twelfth_road() -> void:
-	var data: Dictionary = _street("WhitestoneTwelfthRoad", TWELFTH_DATA, TWELFTH_ART, false, ROOM_SCRIPT)
+	var data: Dictionary = _street("WhitestoneTwelfthAvenueWest", TWELFTH_DATA, TWELFTH_ART, false, ROOM_SCRIPT)
 	var size: Vector2i = _size(data)
 	var right: float = size.x * TILE
-	Parts.add_seams(_root, _world, "12th_west")
+	Parts.add_seams(_root, _world, "12th_ave_west")
 	var arrive := Vector2(right - 56.0, 10 * TILE + 16.0)
 	_player.position = arrive
 	_world.get_node(^"Alex").position = arrive + Vector2(40, 0)

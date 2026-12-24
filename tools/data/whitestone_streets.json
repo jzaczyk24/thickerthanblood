@@ -52,11 +52,11 @@
  ],
  "stories": [
   {"quest": "substory_01_pinche_gato", "stages": {
-   "0": {"map": "12th_west", "cell": [64, 9], "node": "MrsRusso"},
-   "2": {"map": "12th_west", "cell": [48, 15], "area": 18},
-   "3": {"map": "12th_west", "cell": [53, 24], "node": "PippoUnderTheCar"},
-   "5": {"map": "12th_west", "cell": [53, 24], "node": "PippoUnderTheCar"},
-   "6": {"map": "12th_west", "cell": [64, 9], "node": "MrsRusso"}}},
+   "0": {"map": "12th_ave_west", "cell": [64, 9], "node": "MrsRusso"},
+   "2": {"map": "12th_ave_west", "cell": [48, 15], "area": 18},
+   "3": {"map": "12th_ave_west", "cell": [53, 24], "node": "PippoUnderTheCar"},
+   "5": {"map": "12th_ave_west", "cell": [53, 24], "node": "PippoUnderTheCar"},
+   "6": {"map": "12th_ave_west", "cell": [64, 9], "node": "MrsRusso"}}},
   {"quest": "lawn_chair_summit", "stages": {
    "0": {"map": "14th_east", "cell": [63, 9], "node": "Neighbor"},
    "1": {"map": "14th_east", "cell": [55, 9], "node": "SummitGuy1"},

@@ -47,9 +47,8 @@ on branch `claude/project-thread-92xcvz`, waiting for "merge".
 - LDtk (ADR 0036, proposed): hybrid for new neighborhoods.
 - Whitestone: flagged narration in `pinche_gato_pippo.txt`; art in `docs/ART_REQUEST.md` and
   `docs/MISSING_ASSETS.md`; sidestory scripts; bus route numbers.
-- Substory #01 naming: the script says "12th Avenue" (built as 12th Road; 12th Avenue now exists one
-  block north, so whether Mrs. Russo's block moves is James's call), "Jimmy's Pizza" and
-  "Corpodega" (built on the existing pizzeria and bodega).
+- Substory #01 naming: the script says "Jimmy's Pizza" and "Corpodega" (built on the existing pizzeria
+  and bodega). Its "12th Avenue" is now real: the block moved there (James, 2026-12-24).
 - Gantry balance (merged in #45): Movement I length for coordinated play, what exactly
   "Busiest Woman in Queens" requires, HUD window count.
 - Combat evaluation (`docs/COMBAT_EVALUATION.md`): Movement I length, counterplay barely

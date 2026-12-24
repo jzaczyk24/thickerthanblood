@@ -5,7 +5,7 @@ extends TestCase
 const Walkthrough := preload("res://tests/support/prologue_walkthrough.gd")
 const HOUSE: StringName = &"under_my_roof"
 const STREET: String = GameStateNode.FIRST_LEVEL
-const ROAD: String = "res://src/levels/whitestone/12th_road.tscn"
+const ROAD: String = "res://src/levels/whitestone/12th_ave_west.tscn"
 const FIGHTS: Array[Array] = [
 	[STREET, "res://data/encounters/pizzeria_street.tres"],
 	[ROAD, "res://data/encounters/pinche_gato_tough_guys.tres"],

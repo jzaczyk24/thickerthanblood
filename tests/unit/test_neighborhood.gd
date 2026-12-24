@@ -235,13 +235,19 @@ func test_north_to_12th_avenue_and_back_down_150th() -> void:
 ## James's acceptance route: Mrs. Russo's block to 14th Avenue by 149th,
 ## back the same way, then along 14th over 150th to Clintonville.
 func test_the_acceptance_route_on_foot() -> void:
-	var here: Level = await _go("12th_west", &"from_150th")
+	var here: Level = await _go("12th_ave_west", &"from_150th_north")
 	await _place(here, Vector2(64 * 32, 13 * 32))
-	here = await _walk_out(Vector2(18 * 32 + 16, 13 * 32), &"move_down", "149th")
+	here = await _walk_out(Vector2(18 * 32 + 16, 13 * 32), &"move_down", "149th_north")
+	here = await _walk_out(Vector2.INF, &"move_down", "12th_west")
+	here = await _walk_out(Vector2.INF, &"move_down", "149th")
 	here = await _walk_out(Vector2.INF, &"move_down", "14th_west")
 	assert_true(here.player.global_position.y < 100.0, "came in at the top of 14th Avenue west")
 	here = await _walk_out(Vector2.INF, &"move_up", "149th")
 	here = await _walk_out(Vector2.INF, &"move_up", "12th_west")
+	here = await _walk_out(Vector2.INF, &"move_up", "149th_north")
+	here = await _walk_out(Vector2.INF, &"move_up", "12th_ave_west")
+	here = await _walk_out(Vector2.INF, &"move_down", "149th_north")
+	here = await _walk_out(Vector2.INF, &"move_down", "12th_west")
 	here = await _walk_out(Vector2.INF, &"move_down", "149th")
 	here = await _walk_out(Vector2.INF, &"move_down", "14th_west")
 	await _steer(here, Vector2(here.player.global_position.x, 15 * 32 + 16))
@@ -545,10 +551,10 @@ func _pinche(map: NeighborhoodMap) -> Dictionary:
 func test_map_points_to_mrs_russo_without_giving_pippo_away() -> void:
 	var level: Level = await _go("150th", &"pizzeria_front")
 	var map: NeighborhoodMap = level.neighborhood_map
-	var driveway: Vector2 = hood.map_origin("12th_west") + Vector2(53.5, 24.5)
+	var driveway: Vector2 = hood.map_origin("12th_ave_west") + Vector2(53.5, 24.5)
 	var mark: Dictionary = _pinche(map)
 	assert_eq(mark["kind"], "new")
-	assert_eq(mark["at"], hood.map_origin("12th_west") + Vector2(64.5, 9.5), "her house, north side of 12th Rd")
+	assert_eq(mark["at"], hood.map_origin("12th_ave_west") + Vector2(64.5, 9.5), "her house, north side of 12th Ave")
 	assert_true(map.objectives().is_empty(), "nothing said about a cat yet")
 	for stage: int in [1, 2, 3, 4, 5, 6]:
 		GameState.set_flag(Quests.stage_flag(RUSSO_QUEST), stage)
@@ -561,11 +567,11 @@ func test_map_points_to_mrs_russo_without_giving_pippo_away() -> void:
 			1, 4:
 				assert_true(mark.is_empty(), "stage %d: nobody has said where" % stage)
 			2:
-				assert_true(mark["area"] > 10.0, "somewhere down 12th Rd, not the driveway")
+				assert_true(mark["area"] > 10.0, "somewhere down 12th Ave, not the driveway")
 			3, 5:
 				assert_vec_almost_eq(mark["at"], driveway, 0.1)
 			6:
-				assert_eq(mark["at"], hood.map_origin("12th_west") + Vector2(64.5, 9.5))
+				assert_eq(mark["at"], hood.map_origin("12th_ave_west") + Vector2(64.5, 9.5))
 	GameState.set_flag(Quests.done_flag(RUSSO_QUEST))
 	assert_true(_pinche(map).is_empty() and map.objectives().is_empty(), "done")
 

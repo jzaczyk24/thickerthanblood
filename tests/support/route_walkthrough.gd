@@ -7,7 +7,10 @@ extends "res://tests/support/slice_walkthrough.gd"
 
 const WEST: String = "res://src/levels/whitestone/14th_ave_west.tscn"
 const EAST: String = "res://src/levels/whitestone/14th_ave_east.tscn"
-const RUSSO_ROAD: String = "res://src/levels/whitestone/12th_road.tscn"
+const RUSSO_ROAD: String = "res://src/levels/whitestone/12th_ave_west.tscn"
+const UP_150TH: String = "res://src/levels/whitestone/150th_north.tscn"
+const TWELFTH_RD: String = "res://src/levels/whitestone/12th_road.tscn"
+const UP_149TH: String = "res://src/levels/whitestone/149th_north.tscn"
 const NORTH: String = "res://src/levels/whitestone/149th_street.tscn"
 const DELI: String = "res://src/levels/whitestone/deli.tscn"
 const BARBER: String = "res://src/levels/whitestone/barber_shop.tscn"
@@ -26,14 +29,14 @@ func run_route() -> void:
 		fail("the route starts on 150th Street")
 		return
 	await settle()
-	# --- Mrs. Russo, by 12th Road; back by 149th Street ---
-	if not await cross(RUSSO_ROAD):
+	# --- Mrs. Russo, by 150th Street and 12th Avenue; back by 149th Street ---
+	if not await cross(UP_150TH) or not await cross(RUSSO_ROAD):
 		return
-	on_beat.call("20_12th_road")
+	on_beat.call("20_12th_ave")
 	await talk_to("MrsRusso")
 	_expect_stage(1)
 	on_beat.call("21_mrs_russo")
-	if not await cross(NORTH) or not await cross(WEST):
+	if not await cross(UP_149TH) or not await cross(TWELFTH_RD) or not await cross(NORTH) or not await cross(WEST):
 		return
 	on_beat.call("22_14th_ave_by_149th")
 	# --- the avenue's businesses ---
@@ -46,18 +49,18 @@ func run_route() -> void:
 	await talk_to("PizzaMan")
 	_expect_stage(2)
 	on_beat.call("26_man_with_a_slice")
-	if not await cross(RUSSO_ROAD):
+	if not await cross(UP_150TH) or not await cross(RUSSO_ROAD):
 		return
 	await _driveway()
 	_expect_stage(3)
 	await use_node(level().get_node_or_null(^"World/PippoUnderTheCar") as Node2D)
 	_expect_stage(4)
 	on_beat.call("29_pippo_wont_come")
-	if not await cross(STREET):
+	if not await cross(UP_150TH) or not await cross(STREET):
 		return
 	await visit(BODEGA, "30_bodega_tuna", "")
 	_expect_stage(5)
-	if not await cross(RUSSO_ROAD):
+	if not await cross(UP_150TH) or not await cross(RUSSO_ROAD):
 		return
 	await use_node(level().get_node_or_null(^"World/PippoUnderTheCar") as Node2D)
 	_expect_stage(6)
@@ -71,7 +74,7 @@ func run_route() -> void:
 	notes.append("after lunch: HP %d/%d, $%.2f" % [player_state.health, player_state.get_max_health(), game_state().money / 100.0])
 	on_beat.call("32_after_lunch")
 	# --- the rest of the shops, then home ---
-	if not await cross(STREET):
+	if not await cross(UP_150TH) or not await cross(STREET):
 		return
 	await visit(CLOTHING, "33_clothing", "")
 	if not await cross(EAST):

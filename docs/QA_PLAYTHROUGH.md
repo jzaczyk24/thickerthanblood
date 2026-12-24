@@ -29,7 +29,7 @@ are picked by menu presses.
 ## Playtest 02 route (2026-12-22)
 
 `qa_playthrough` now carries on after the first fight (`tests/support/route_walkthrough.gd`):
-12th Road and Mrs. Russo, back by 149th Street, the deli, barber and electronics shop, Pinche
+12th Avenue and Mrs. Russo, back by 149th Street, the deli, barber and electronics shop, Pinche
 Gato to the lunch (with its fight), the bodega, clothing shop, the Morales apartment, save and
 Continue. All on foot with simulated input; 0 walk misses, 0 failures, nothing placed.
 Not covered: a physical gamepad, a person finding the way unaided.

@@ -462,31 +462,31 @@ stories = Array[Dictionary]([{
 0: {
 "area": 0.0,
 "cell": Vector2i(64, 9),
-"map": "12th_west",
+"map": "12th_ave_west",
 "node": "MrsRusso"
 },
 2: {
 "area": 18.0,
 "cell": Vector2i(48, 15),
-"map": "12th_west",
+"map": "12th_ave_west",
 "node": ""
 },
 3: {
 "area": 0.0,
 "cell": Vector2i(53, 24),
-"map": "12th_west",
+"map": "12th_ave_west",
 "node": "PippoUnderTheCar"
 },
 5: {
 "area": 0.0,
 "cell": Vector2i(53, 24),
-"map": "12th_west",
+"map": "12th_ave_west",
 "node": "PippoUnderTheCar"
 },
 6: {
 "area": 0.0,
 "cell": Vector2i(64, 9),
-"map": "12th_west",
+"map": "12th_ave_west",
 "node": "MrsRusso"
 }
 }

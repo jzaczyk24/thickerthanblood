@@ -2,7 +2,7 @@ extends TestCase
 ## The drawn townsfolk, their faces and Pippo (art 05, Playtest 05 section 6).
 
 const ROOMS: Array[String] = [
-	"res://src/levels/whitestone/12th_road.tscn", "res://src/levels/whitestone/14th_ave_east.tscn",
+	"res://src/levels/whitestone/12th_ave_west.tscn", "res://src/levels/whitestone/14th_ave_east.tscn",
 	"res://src/levels/whitestone/14th_ave_west.tscn", "res://src/levels/whitestone/150th_street_life.tscn",
 	"res://src/levels/whitestone/barber_shop.tscn", "res://src/levels/whitestone/deli.tscn",
 	"res://src/levels/whitestone/electronics_shop.tscn", "res://src/levels/bodega/bodega.tscn",

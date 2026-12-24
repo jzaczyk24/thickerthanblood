@@ -12,9 +12,9 @@ and Alex.
 | 150th Street (existing) | src/levels/whitestone_150th_st/ | Freddy's, the bodega, the clothing and gear shop, the Q14 stop. Walk off either end of 14th Avenue to the next two maps. |
 | 14th Ave west | src/levels/whitestone/14th_ave_west.tscn | 149th St crossing, the deli (salumeria), the barber, the electronics shop, houses, the brothers' car, a payphone and news box, regulars talking outside the deli. |
 | 14th Ave east | src/levels/whitestone/14th_ave_east.tscn | The Morales apartment door, the bakery (the street hockey landmark), 150th Pl and Clintonville St crossings, the lawn chair summit, the neighbor's porch, the communion kid and his mother, the mechanic with the coat hook, a lost driver, the sanitation crew, neighbors talking, a car alarm. |
-| 12th Ave west and east | src/levels/whitestone/12th_ave_west.tscn, 12th_ave_east.tscn | The north edge: houses from 149th St to Clintonville St. Nobody on it yet. |
+| 12th Ave west and east | src/levels/whitestone/12th_ave_west.tscn, 12th_ave_east.tscn | The north edge. Pinche Gato: Mrs. Russo's house on the west block's north side, and the driveway. The east block is houses only. |
 | 150th, 149th and Clintonville, north | src/levels/whitestone/150th_north.tscn, 149th_north.tscn, clintonville_north.tscn | The blocks between 12th Rd and 12th Ave. Houses and parked cars. |
-| 12th Rd west | src/levels/whitestone/12th_road.tscn | Pinche Gato: Mrs. Russo's house on the north side, the driveway. Starts at 149th St. |
+| 12th Rd west | src/levels/whitestone/12th_road.tscn | Houses. Starts at 149th St. |
 | 12th Rd east | src/levels/whitestone/12th_road_east.tscn | Houses, through to Clintonville St. |
 | 149th St | src/levels/whitestone/149th_street.tscn | Joins 12th Rd to 14th Ave on the west side. |
 | Clintonville St | src/levels/whitestone/clintonville_street.tscn | Joins 12th Rd to 14th Ave on the east side. |

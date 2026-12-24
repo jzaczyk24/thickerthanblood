@@ -5,7 +5,8 @@ extends TestCase
 
 const QUEST: StringName = &"substory_01_pinche_gato"
 const D: String = "res://data/dialogue/"
-const ROAD: String = "res://src/levels/whitestone/12th_road.tscn"
+const ROAD: String = "res://src/levels/whitestone/12th_ave_west.tscn"
+const NORTH_150TH: String = "res://src/levels/whitestone/150th_north.tscn"
 const LIFE: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
 const BODEGA: String = "res://src/levels/bodega/bodega.tscn"
 const TUNA: ItemData = preload("res://data/items/quest/can_of_tuna.tres")
@@ -423,7 +424,7 @@ func test_runner_hold_blocks_advance() -> void:
 # ---- the map -----------------------------------------------------------------------------
 
 func test_twelfth_road_cast_and_gating() -> void:
-	var level: Level = await _go(ROAD, &"from_150th")
+	var level: Level = await _go(ROAD, &"from_150th_north")
 	assert_true(level.find_child("MrsRusso", true, false) != null, "Mrs. Russo")
 	var guys: Node = level.find_child("ToughGuy1", true, false)
 	var pippo: Node = level.find_child("PippoUnderTheCar", true, false)
@@ -439,21 +440,21 @@ func test_twelfth_road_cast_and_gating() -> void:
 
 func test_twelfth_road_at_stage_two_and_three_and_home() -> void:
 	GameState.set_flag(Quests.stage_flag(QUEST), 2)
-	var level: Level = await _go(ROAD, &"from_150th")
+	var level: Level = await _go(ROAD, &"from_150th_north")
 	assert_true((level.find_child("ToughGuy1", true, false) as CanvasItem).visible, "tough guys at stage 2")
 	assert_true(not (level.find_child("PippoUnderTheCar", true, false) as CanvasItem).visible)
 	level.free()
 	tree.current_scene = null
 	GameState.set_flag(Quests.stage_flag(QUEST), 3)
 	GameState.set_flag(&"pg_after_fight_seen")
-	level = await _go(ROAD, &"from_150th")
+	level = await _go(ROAD, &"from_150th_north")
 	assert_true(not (level.find_child("ToughGuy1", true, false) as CanvasItem).visible, "guys gone after the fight")
 	assert_true((level.find_child("PippoUnderTheCar", true, false) as CanvasItem).visible, "Pippo under the car")
 	assert_true((level.find_child("OldMan", true, false) as CanvasItem).visible, "old man")
 	level.free()
 	tree.current_scene = null
 	GameState.set_flag(&"pg_rescued")
-	level = await _go(ROAD, &"from_150th")
+	level = await _go(ROAD, &"from_150th_north")
 	assert_true(not (level.find_child("PippoUnderTheCar", true, false) as CanvasItem).visible, "Pippo left the car")
 	_assert_pippo_home(level, false)
 
@@ -470,7 +471,7 @@ func _assert_pippo_home(level: Level, there: bool) -> void:
 ## Playtest 03: finding him and giving him back are separate events.
 func test_pippo_appears_at_the_handoff_and_not_before() -> void:
 	_play_to(5)
-	var level: Level = await _go(ROAD, &"from_150th")
+	var level: Level = await _go(ROAD, &"from_150th_north")
 	var car_pippo: CanvasItem = level.find_child("PippoUnderTheCar", true, false) as CanvasItem
 	assert_true(car_pippo.visible, "under the car while he's searched for")
 	_assert_pippo_home(level, false)
@@ -481,11 +482,11 @@ func test_pippo_appears_at_the_handoff_and_not_before() -> void:
 	# Leave and reload between rescue and return.
 	level.free()
 	tree.current_scene = null
-	GameState.set_location(ROAD, &"from_150th")
+	GameState.set_location(ROAD, &"from_150th_north")
 	var saved: Dictionary = JSON.parse_string(JSON.stringify(SaveGame.snapshot(GameState, Vector2.ZERO, Vector2.DOWN)))
 	GameState.reset()
 	assert_true(SaveGame.restore(GameState, saved))
-	level = await _go(ROAD, &"from_150th")
+	level = await _go(ROAD, &"from_150th_north")
 	_assert_pippo_home(level, false)
 	# The reunion: hidden until she has him.
 	var russo: Npc = level.find_child("MrsRusso", true, false) as Npc
@@ -506,7 +507,7 @@ func test_pippo_appears_at_the_handoff_and_not_before() -> void:
 	_assert_pippo_home(level, true)
 	level.free()
 	tree.current_scene = null
-	level = await _go(ROAD, &"from_150th")
+	level = await _go(ROAD, &"from_150th_north")
 	_assert_pippo_home(level, true)
 	assert_true(not (level.find_child("PippoUnderTheCar", true, false) as CanvasItem).visible)
 
@@ -515,13 +516,13 @@ func test_a_completed_save_from_before_the_handoff_still_shows_pippo() -> void:
 	_play_to(6)
 	_talk("pinche_gato_russo.txt")
 	GameState.clear_flag(&"pg_pippo_home")
-	var level: Level = await _go(ROAD, &"from_150th")
+	var level: Level = await _go(ROAD, &"from_150th_north")
 	_assert_pippo_home(level, true)
 
 
 func test_the_old_man_walks_over_when_he_speaks_up() -> void:
 	_play_to(3)
-	var level: Level = await _go(ROAD, &"from_150th")
+	var level: Level = await _go(ROAD, &"from_150th_north")
 	var old_man: Npc = level.find_child("OldMan", true, false) as Npc
 	var yard: Vector2 = old_man.global_position
 	var walk: WalkOnEvent = old_man.get_node(^"WalkOver")
@@ -534,12 +535,12 @@ func test_the_old_man_walks_over_when_he_speaks_up() -> void:
 
 
 func test_streets_connect_both_ways() -> void:
-	var life: Level = await _go(LIFE, &"")
+	var life: Level = await _go(NORTH_150TH, &"")
 	var door: Door = null
 	for node: Node in life.find_children("*", "Door", true, false):
 		if (node as Door).target_level == ROAD:
 			door = node
-	assert_true(door != null, "150th St has a way to 12th Road")
+	assert_true(door != null, "150th St has a way to 12th Avenue")
 	if door != null:
 		assert_true(life.has_node(NodePath(String(door.get_path()).get_file())) or true)
 		var target: Level = null
@@ -547,11 +548,11 @@ func test_streets_connect_both_ways() -> void:
 		life.free()
 		tree.current_scene = null
 		target = await _go(ROAD, spawn)
-		assert_true(target.find_child("Spawn_" + String(spawn), true, false) != null, "spawn exists on 12th Road")
+		assert_true(target.find_child("Spawn_" + String(spawn), true, false) != null, "spawn exists on 12th Avenue")
 	var road: Level = tree.current_scene as Level
 	var back: Door = null
 	for node: Node in road.find_children("*", "Door", true, false):
-		if (node as Door).target_level == LIFE:
+		if (node as Door).target_level == NORTH_150TH:
 			back = node
 	assert_true(back != null, "and back")
 
@@ -568,7 +569,7 @@ func test_pizza_man_and_clerk_in_the_world() -> void:
 
 func test_meow_zone_plays_once_at_stage_two() -> void:
 	GameState.set_flag(Quests.stage_flag(QUEST), 2)
-	var level: Level = await _go(ROAD, &"from_150th")
+	var level: Level = await _go(ROAD, &"from_150th_north")
 	var zone: PincheGatoMeow = level.find_child("MeowZone", true, false) as PincheGatoMeow
 	assert_true(zone != null, "zone")
 	var player: Player = level.find_child("Player", true, false) as Player
@@ -614,7 +615,7 @@ func test_health_and_stamina_are_carried_to_the_fight_and_through_continue() -> 
 	var stamina: int = sergio.stamina
 	await _go(GameState.FIRST_LEVEL)
 	await _go("res://src/levels/bodega/bodega.tscn", &"entrance")
-	await _go("res://src/levels/whitestone/12th_road.tscn", &"from_150th")
+	await _go("res://src/levels/whitestone/12th_ave_west.tscn", &"from_150th_north")
 	GameState.start_encounter(FIGHT, Vector2.ZERO, Vector2.DOWN)
 	assert_eq([_sergio().health, _sergio().stamina], [health, stamina], "at the fight")
 	GameState.leave_encounter()

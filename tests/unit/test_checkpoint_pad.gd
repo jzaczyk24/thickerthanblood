@@ -11,7 +11,8 @@ extends TestCase
 
 const Route: GDScript = preload("res://tests/support/route_walkthrough.gd")
 const STREET: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
-const ROAD: String = "res://src/levels/whitestone/12th_road.tscn"
+const ROAD: String = "res://src/levels/whitestone/12th_ave_west.tscn"
+const UP_150TH: String = "res://src/levels/whitestone/150th_north.tscn"
 const PIZZERIA: String = "res://src/levels/pizzeria/pizzeria.tscn"
 const CLOTHING: String = "res://src/levels/clothing_shop/clothing_shop.tscn"
 const SHOPPING: ItemData = preload("res://data/equipment/lucky_chain.tres")
@@ -101,6 +102,11 @@ func _go_through(level: Level, target: String) -> Level:
 
 ## Walks to the end of the street into [param target].
 func _cross(target: String) -> Level:
+	# 150th Street and Mrs. Russo's 12th Avenue are joined by the block between.
+	var here: String = tree.current_scene.scene_file_path
+	if (here == STREET and target == ROAD) or (here == ROAD and target == STREET):
+		await _route.cross(UP_150TH)
+		await _level(UP_150TH)
 	await _route.cross(target)
 	return await _level(target)
 

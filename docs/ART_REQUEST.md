@@ -17,11 +17,11 @@ placeholder figure or speaks without a face. All are 2002. The party, Ettore and
 
 | Actor | Who | Where | Current figure | Sprite cells | Portrait expressions | Facing |
 |---|---|---|---|---|---|---|
-| `mrs_russo` | Mrs. Russo | 12th Road (12th_road) | widow | idle, S + SW + SE | neutral, worried, delighted | S |
+| `mrs_russo` | Mrs. Russo | 12th Avenue (12th_ave_west) | widow | idle, S + SW + SE | neutral, worried, delighted | S |
 | `slice_man` | Man with a slice | 150th St outside the pizzeria | mustard | idle S + N; pointing up the street (1-2 frames) | neutral | W, turns N |
-| `driveway_man_1` | Driveway man 1 | 12th Road driveway | leather | idle W + S | neutral, angry | W |
-| `driveway_man_2` | Driveway man 2 | 12th Road driveway | tracksuit | idle E + S | neutral, angry | E |
-| `driveway_old_man` | Old man | 12th Road driveway yard | old_man | idle + 4-frame walk, all 8 directions | neutral, laugh | SW, ends N |
+| `driveway_man_1` | Driveway man 1 | 12th Avenue driveway | leather | idle W + S | neutral, angry | W |
+| `driveway_man_2` | Driveway man 2 | 12th Avenue driveway | tracksuit | idle E + S | neutral, angry | E |
+| `driveway_old_man` | Old man | 12th Avenue driveway yard | old_man | idle + 4-frame walk, all 8 directions | neutral, laugh | SW, ends N |
 | `bodega_clerk` | Bodega clerk | Bodega | counter placeholder | idle S | neutral | S |
 | `clothing_clerk` | Clothing shop clerk | Clothing and gear shop | counter placeholder | idle S | neutral | S |
 | `pizza_counter_guy` | Pizza counter guy | Pizzeria | counter placeholder | idle S | neutral | S |
