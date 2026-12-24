@@ -47,6 +47,7 @@ const SPRITE_SCRIPT: GDScript = preload("res://src/actors/directional_sprite.gd"
 const FONT_SIZE: int = 12
 const SMALL_FONT: int = 9
 const CURSOR: String = "> "
+const READY_MARK: String = "READY  "
 const ENEMY_TINT := Color(1, 0.55, 0.55)
 const HEALTH_COLOR := Color(0.35, 0.85, 0.4)
 const STAMINA_COLOR := Color(0.35, 0.65, 1)
@@ -88,6 +89,9 @@ const PARTY_SPOTS: Array[Vector2] = [Vector2(470, 150), Vector2(530, 182), Vecto
 ## (the Gantry finale does); otherwise the encounter's backdrop, otherwise
 ## 150th Street.
 @export var backdrop: Texture2D
+## Alex's calls play out ([CallStage]) whenever messages are shown at all;
+## tests set this to play them with no turn delay.
+var stage_calls: bool = false
 
 var battle: Battle
 var mode: Mode = Mode.WAITING
@@ -194,6 +198,19 @@ var _pending_team: Dictionary = {}
 ## Relationship progress for this fight (story fights: the saved game's).
 var progression: Progression
 var _convoy: Array[ColorRect] = []
+var _convoy_tween: Tween
+## Plays Alex's calls over the field.
+var _stage: CallStage
+## The call being staged, else null, and whether its result is on screen
+## yet: until then the HUD keeps what it showed before.
+var _staged: BattleAction
+var _staged_shown: bool = false
+## Actions that resolved behind a staged call (a ready fighter's lost turn).
+var _behind_call: Array[BattleAction] = []
+## Contacts and lines already staged this fight: repeats are shorter, and
+## only a new line stops a skip.
+var _seen_contacts: Dictionary[StringName, bool] = {}
+var _seen_lines: Dictionary[String, bool] = {}
 ## The encounter's lean toward a shootout (EncounterData.escalation).
 var escalation: int = 0
 ## The encounter bans items (no-items bouts).
@@ -371,7 +388,10 @@ func _physics_process(delta: float) -> void:
 			elif results_screen != null:
 				results_screen.page_from_input()
 		Mode.WAITING:
-			if pick and _busy == 0 and _started:
+			if _staged != null and not held and (pick or back):
+				# Interact: the next beat. Cancel: straight to the result.
+				_stage.skip(back, turn_delay * 1000.0)
+			elif pick and _busy == 0 and _started:
 				reopen_menu()
 			elif Input.is_action_just_pressed(&"battle_switch") and _busy == 0 and _started:
 				switch_member()
@@ -389,6 +409,7 @@ func _physics_process(delta: float) -> void:
 					hold()
 				else:
 					_back()
+	_stage.advance(delta * 1000.0)
 	tick(delta)
 
 
@@ -1243,6 +1264,19 @@ func _present_wait() -> void:
 
 func _on_action(action: BattleAction) -> void:
 	_hide_menu()
+	if _staged != null:
+		_behind_call.append(action)
+		return
+	_log_cut_ins(action)
+	if _stage_call(action):
+		return
+	_show_result(action)
+	_present(action)
+	_present_wait()
+
+
+## The message, bars, numbers and poses of [param action], all at once.
+func _show_result(action: BattleAction) -> void:
 	_show_message(describe(action))
 	_refresh()
 	for hit: BattleAction.Hit in action.hits:
@@ -1255,12 +1289,164 @@ func _on_action(action: BattleAction) -> void:
 		elif healing:
 			_flash(hit.target, false)
 			_popup(hit.target, "+%d" % (hit.healed if hit.healed > 0 else hit.stamina), Color(0.5, 1, 0.5))
-		if hit.departed:
-			_sprites[hit.target].visible = false
+		if hit.departed and not (action == _staged and _stage.is_playing()):
+			_take_away(hit.target)
 	_float_field_notes(action)
-	_present(action)
 	_pose_action(action)
-	_present_wait()
+
+
+# ---- Alex's calls (docs/BACKUP_PLAYBACK.md) -----------------------------------
+
+## Stages [param action] if it is one of Alex's calls, a charged call's
+## phone request or Everybody Eats. The battle has already resolved it; the
+## clock is frozen until the reel ends, and what happened shows at its
+## impact.
+func _stage_call(action: BattleAction) -> bool:
+	if turn_delay <= 0.0 and not stage_calls:
+		return false
+	var reel: CallReel = _call_reel(action)
+	if reel == null:
+		return false
+	_staged = action
+	_staged_shown = false
+	_busy += 1
+	var foes: Array[Node2D] = []
+	var allies: Array[Node2D] = []
+	_stage.removed = null
+	for hit: BattleAction.Hit in action.hits:
+		if hit.source(action) != action.actor or not _sprites.has(hit.target):
+			continue
+		var side: Array[Node2D] = allies if hit.target.is_party() else foes
+		if not side.has(_sprites[hit.target]):
+			side.append(_sprites[hit.target])
+		if hit.departed:
+			_stage.removed = _sprites[hit.target]
+	_stage.caller = _sprites[action.actor]
+	_stage.foes = foes
+	_stage.allies = allies
+	if action.kind == BattleAction.Kind.CHARGE:
+		_show_staged_result()
+	elif action.kind == BattleAction.Kind.CALL:
+		_show_message("%s calls %s: %s." % [action.actor.get_display_name(), action.title, action.ability.display_name])
+	else:
+		_show_message("%s: %s!" % [action.actor.get_display_name(), action.title])
+	if is_result_pending():
+		var numbers: Label = _party_rows[action.actor]["numbers"]
+		numbers.text = numbers.text.trim_prefix(READY_MARK)
+	_stage.play(reel)
+	return true
+
+
+## True while a staged call has resolved but its impact hasn't been shown:
+## the HUD must not give it away.
+func is_result_pending() -> bool:
+	return _staged != null and not _staged_shown
+
+
+## Someone left the fight standing: nothing of theirs stays on the field.
+func _take_away(who: Combatant) -> void:
+	_sprites[who].visible = false
+	if _enemy_names.has(who):
+		_enemy_names[who].visible = false
+		_enemy_bars[who].visible = false
+
+
+## The running order for [param action], or null if it isn't a call.
+func _call_reel(action: BattleAction) -> CallReel:
+	var alex: AlexKit = action.actor.kit as AlexKit
+	if alex == null:
+		return null
+	var reel := CallReel.new()
+	match action.kind:
+		BattleAction.Kind.CHARGE, BattleAction.Kind.CALL:
+			var contact: ContactData = alex.contact_of(action.ability)
+			if contact == null:
+				return null
+			var shot: CallShot = CallShot.for_contact(contact.id, contact.ability)
+			var quick: bool = _seen_contacts.has(contact.id)
+			if not action.charged:
+				reel.add_frames(shot, shot.get_request(quick))
+			_add_call_lines(reel, action.cut_ins)
+			if action.kind == BattleAction.Kind.CALL:
+				reel.add_frames(shot, shot.get_arrival(quick))
+				_seen_contacts[contact.id] = true
+		BattleAction.Kind.ULTIMATE:
+			var banners: Array[Dictionary] = action.cut_ins.filter(func(c: Dictionary) -> bool: return c.has("contact"))
+			if banners.is_empty():
+				return null
+			_add_call_lines(reel, action.cut_ins.filter(func(c: Dictionary) -> bool: return not c.has("contact")))
+			var quick: bool = _seen_contacts.has(&"everybody_eats")
+			for banner: Dictionary in banners:
+				var contact: ContactData = banner["contact"]
+				var shot: CallShot = CallShot.for_contact(contact.id, contact.ability)
+				reel.add_frames(shot, shot.get_arrival(quick), true, banner["text"] as String)
+			reel.add_convoy()
+			_seen_contacts[&"everybody_eats"] = true
+		_:
+			return null
+	reel.close(turn_delay)
+	return reel
+
+
+func _add_call_lines(reel: CallReel, lines: Array[Dictionary]) -> void:
+	for line: Dictionary in lines:
+		var text: String = line["text"]
+		reel.add_line(line, maxf(turn_delay * 1.3, 0.8), not _seen_lines.has(text))
+		_seen_lines[text] = true
+
+
+func _on_call_step(step: Dictionary) -> void:
+	var line: Dictionary = step["line"]
+	if not line.is_empty():
+		_show_cut_in(line)
+	elif _cut_in.visible:
+		_hide_cut_in()
+	if step["caption"] != "":
+		_show_message(step["caption"] as String)
+	match step["event"] as StringName:
+		CallReel.CONVOY:
+			_roll_convoy(0.5)
+		CallShot.IMPACT:
+			_show_staged_result()
+
+
+## Puts the staged call's result on screen, once.
+func _show_staged_result() -> void:
+	if _staged_shown or _staged == null:
+		return
+	_staged_shown = true
+	_show_result(_staged)
+	_show_order(battle.get_turn_order(), false)
+	if boss_hud != null:
+		boss_hud.refresh()
+	if _stage.removed != null:
+		# In full colour while it is being towed.
+		_stage.removed.modulate.a = 1.0
+
+
+func _on_call_finished() -> void:
+	_show_staged_result()
+	_hide_cut_in()
+	if _convoy_tween != null:
+		_convoy_tween.kill()
+		_convoy[0].position.x = -140.0
+		_convoy[1].position.x = 640.0
+	for hit: BattleAction.Hit in _staged.hits:
+		if hit.departed:
+			_take_away(hit.target)
+	if _staged.kind == BattleAction.Kind.CHARGE:
+		_rest(_staged.actor)
+	while held and is_inside_tree():
+		await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	_staged = null
+	var behind: Array[BattleAction] = _behind_call
+	_behind_call = []
+	for action: BattleAction in behind:
+		_on_action(action)
+	_busy -= 1
+	_settle()
 
 
 ## Full status names, in the order they landed: what the party row shows.
@@ -1355,18 +1541,24 @@ func _rest(who: Combatant) -> void:
 		return
 	if who.state.health * 4 < who.state.get_max_health() and sprite.call(&"set_pose", &"winded"):
 		return
+	# Still on the phone until the crew gets here.
+	if who.kit is AlexKit and battle.is_charging(who) and sprite.call(&"set_pose", &"call"):
+		return
 	if _rest_poses.has(who) and sprite.call(&"set_pose", _rest_poses[who]):
 		return
 	sprite.call(&"clear_pose")
 
 
-## Plays an action's cut-ins, backdrops and temporary effects, and makes
-## the next pause wait for them.
-func _present(action: BattleAction) -> void:
+func _log_cut_ins(action: BattleAction) -> void:
 	for line: Dictionary in action.cut_ins:
 		var text: String = line["text"]
 		if text != "":
 			_cut_in_log.append(("%s: %s" % [line["speaker"], text]) if line["speaker"] != "" else text)
+
+
+## Plays an action's cut-ins, backdrops and temporary effects, and makes
+## the next pause wait for them.
+func _present(action: BattleAction) -> void:
 	if action.cut_ins.is_empty() and action.backdrops.is_empty() and action.effects.is_empty() \
 			and action.callouts.is_empty():
 		return
@@ -1449,6 +1641,7 @@ func _show_backdrop(place: String, _index: int) -> void:
 ## The convoy: something blocks both ends of the street, then clears.
 func _roll_convoy(hold: float) -> void:
 	var tween: Tween = create_tween().set_parallel()
+	_convoy_tween = tween
 	tween.tween_property(_convoy[0], ^"position:x", 0.0, 0.4).from(-140.0)
 	tween.tween_property(_convoy[1], ^"position:x", 500.0, 0.4).from(640.0)
 	tween.chain().tween_interval(hold)
@@ -1573,6 +1766,11 @@ static func _describe_hits(action: BattleAction) -> String:
 
 func _on_ended(outcome: Battle.Outcome) -> void:
 	_hide_menu()
+	# A call that ends the fight plays out first.
+	while _staged != null:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 	_show_order([] as Array[Combatant], false)
 	await _pause()
 	if not is_inside_tree():
@@ -1609,6 +1807,8 @@ func _show_message(text: String) -> void:
 
 
 func _refresh() -> void:
+	if is_result_pending():
+		return
 	for member: Combatant in battle.party:
 		var row: Dictionary = _party_rows[member]
 		var s: CharacterState = member.state
@@ -1641,7 +1841,7 @@ func _refresh() -> void:
 			tags.append("<%s" % protector.get_display_name())
 		if battle.timeline.is_recovering(member):
 			tags.append("Rec")
-		var ready_mark: String = "READY  " if battle.ready_party.has(member) else ""
+		var ready_mark: String = READY_MARK if battle.ready_party.has(member) else ""
 		(row["numbers"] as Label).text = "%sHP %d/%d  SP %d/%d  %s" % [ready_mark, s.health, s.get_max_health(),
 				s.stamina, s.get_max_stamina(), " ".join(tags)]
 		var sprite: Node2D = _sprites[member]
@@ -1687,6 +1887,8 @@ func _refresh() -> void:
 ## Redraws the strip: party portraits, enemy initials, the one acting now
 ## framed white; a preview frames changed slots gold.
 func _show_order(order: Array[Combatant], previewing: bool) -> void:
+	if is_result_pending():
+		return
 	_shown_order = order
 	var base: Array[Combatant] = battle.get_turn_order() if previewing else order
 	for i: int in _queue_panels.size():
@@ -1856,6 +2058,11 @@ func _build() -> void:
 		var tint: Color = Color.WHITE if member.state.data.battle_frames != null else Color(0.7, 0.9, 1)
 		_sprites[member] = _sprite(PARTY_SPOTS[member.slot], Direction8.WEST, tint,
 				member.state.data.battle_frames, member.state.data.battle_sprite_height)
+	_stage = CallStage.new()
+	_stage.name = "CallStage"
+	_stage.step_shown.connect(_on_call_step)
+	_stage.finished.connect(_on_call_finished)
+	add_child(_stage)
 
 	var strip_width: float = TurnTimeline.FORECAST_LENGTH * (QUEUE_SLOT.x + QUEUE_GAP) - QUEUE_GAP
 	for i: int in TurnTimeline.FORECAST_LENGTH:
@@ -2018,6 +2225,8 @@ func _build_effects() -> void:
 		truck.size = Vector2(140, 70)
 		truck.position = Vector2(-140.0 if i == 0 else 640.0, 150)
 		add_child(truck)
+		# Behind everyone, so the result stays readable.
+		move_child(truck, _sprites[battle.enemies[0]].get_index())
 		_convoy.append(truck)
 	_flash_rect = ColorRect.new()
 	_flash_rect.color = Color.WHITE

@@ -162,7 +162,7 @@ func _portrait(at: Vector2) -> TextureRect:
 
 ## Redraws the bars, title, intent and target marks.
 func refresh() -> void:
-	if kit == null or kit.owner == null:
+	if kit == null or kit.owner == null or combat.is_result_pending():
 		return
 	for i: int in _bars.size():
 		var bar: ProgressBar = _bars[i]

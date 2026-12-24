@@ -1,0 +1,260 @@
+[gd_resource type="Resource" script_class="CallShot" format=3]
+
+[ext_resource type="Script" path="res://src/combat/calls/call_shot.gd" id="1_0ev7q"]
+
+[resource]
+script = ExtResource("1_0ev7q")
+id = &"site_clearance"
+frames = Array[Dictionary]([{
+"event": &"",
+"ms": 90,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone0",
+"offset": Vector2(0, 0)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 80,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone1",
+"offset": Vector2(0, 0)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 100,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"ring0",
+"offset": Vector2(-15, -55)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 100,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"ring1",
+"offset": Vector2(-15, -55)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"connected",
+"ms": 100,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"alex",
+"key": &"ring2",
+"offset": Vector2(-15, -55)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 100,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"line",
+"key": &"drill",
+"offset": Vector2(-258, 11)
+}, {
+"anchor": &"line",
+"key": &"hammer",
+"offset": Vector2(-350, 4)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 90,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"line",
+"key": &"drill",
+"offset": Vector2(-113, 11)
+}, {
+"anchor": &"line",
+"key": &"hammer",
+"offset": Vector2(-205, 4)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 80,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"line",
+"key": &"drill",
+"offset": Vector2(-10, 11)
+}, {
+"anchor": &"line",
+"key": &"hammer",
+"offset": Vector2(-102, 4)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 90,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"line",
+"key": &"drill",
+"offset": Vector2(54, 11)
+}, {
+"anchor": &"line",
+"key": &"hammer",
+"offset": Vector2(-38, 4)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"impact",
+"ms": 100,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"line",
+"key": &"drill",
+"offset": Vector2(102, 11)
+}, {
+"anchor": &"line",
+"key": &"hammer",
+"offset": Vector2(10, 4)
+}, {
+"anchor": &"line",
+"key": &"debris",
+"offset": Vector2(75, 11)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 110,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"line",
+"key": &"drill",
+"offset": Vector2(102, 11)
+}, {
+"anchor": &"line",
+"key": &"hammer",
+"offset": Vector2(10, 4)
+}, {
+"anchor": &"line",
+"key": &"debris",
+"offset": Vector2(27, 11)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 90,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"line",
+"key": &"drill",
+"offset": Vector2(102, 11)
+}, {
+"anchor": &"line",
+"key": &"hammer",
+"offset": Vector2(10, 4)
+}, {
+"anchor": &"line",
+"key": &"debris",
+"offset": Vector2(-21, 11)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 90,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone2",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"line",
+"key": &"drill",
+"offset": Vector2(-48, 11)
+}, {
+"anchor": &"line",
+"key": &"hammer",
+"offset": Vector2(-140, 4)
+}, {
+"anchor": &"line",
+"key": &"debris",
+"offset": Vector2(-69, 11)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 80,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone1",
+"offset": Vector2(0, 0)
+}, {
+"anchor": &"line",
+"key": &"drill",
+"offset": Vector2(-238, 11)
+}, {
+"anchor": &"line",
+"key": &"hammer",
+"offset": Vector2(-330, 4)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"",
+"ms": 80,
+"ops": Array[Dictionary]([{
+"anchor": &"alex",
+"key": &"phone0",
+"offset": Vector2(0, 0)
+}]),
+"target_offset": Vector2(0, 0)
+}, {
+"event": &"clear",
+"ms": 110,
+"ops": Array[Dictionary]([]),
+"target_offset": Vector2(0, 0)
+}])
+short = PackedInt32Array(1, 4, 9, 12, 15)
+pivots = Dictionary[StringName, Vector2]({
+&"debris": Vector2(30, 42),
+&"drill": Vector2(28, 62),
+&"hammer": Vector2(32, 62),
+&"phone0": Vector2(24, 64),
+&"phone1": Vector2(24, 64),
+&"phone2": Vector2(24, 64),
+&"ring0": Vector2(48, 16),
+&"ring1": Vector2(48, 16),
+&"ring2": Vector2(48, 16)
+})

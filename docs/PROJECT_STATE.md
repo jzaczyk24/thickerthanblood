@@ -22,6 +22,10 @@ combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, AD
 
 - Results screen (Playtest 05 section 3): replaces the "Victory!" line for fights started from
   the map. Screenshots: `thicker-than-blood/playtest-05/results/` in project files.
+- Alex's calls (Playtest 05 section 4, ADR 0041): all ten and Everybody Eats play on screen, three
+  with final art, the rest as stand-ins. Answer to the art owner, with anchors and timing:
+  `docs/BACKUP_PLAYBACK.md`. For James: `phone2` hand, and crew facing on the way in. Pictures:
+  `thicker-than-blood/playtest-05/calls/` in project files.
 - First Playtest 05 checkpoint (pad-only loop through both fights, then Continue) passes in
   `tests/unit/test_checkpoint_pad.gd`, with simulated pad input. No physical controller has
   been tried. On a clean 2002 arrival the bag is empty: the test buys the Lucky chain first.

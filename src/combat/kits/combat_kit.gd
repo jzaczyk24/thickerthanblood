@@ -30,6 +30,12 @@ func on_turn_start() -> void:
 	pass
 
 
+## The owner started charging [param _ability] (ADR 0037): cut-ins to play
+## now rather than when it goes off.
+func on_charge(_ability: AbilityData) -> Array[Dictionary]:
+	return []
+
+
 ## An enemy kit that decides its owner's turns itself (a boss's movements,
 ## ADR 0021). Null leaves the choice to [EnemyMind].
 func take_turn() -> BattleAction:

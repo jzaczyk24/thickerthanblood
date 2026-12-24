@@ -46,6 +46,8 @@ var hits: Array[Hit] = []
 var knocked_out: Array[Combatant] = []
 ## Damage over time taken by the actor at the end of its turn.
 var tick_damage: int = 0
+## Went off after a charge that was announced on its own (ADR 0037).
+var charged: bool = false
 ## Taken on a bonus action (Double or Nothing).
 var bonus: bool = false
 ## Name to show for an ultimate or a call.
@@ -61,7 +63,8 @@ var notes: PackedStringArray = []
 ## is visible where it happened: {"on": Combatant, "text": String}.
 var field_notes: Array[Dictionary] = []
 ## Portrait cut-ins to play, in order: {"speaker": String, "portrait":
-## Texture2D or null, "text": String}. An empty speaker is a stage banner.
+## Texture2D or null, "text": String}. An empty speaker is a stage banner;
+## one of Everybody Eats' also has "contact", the [ContactData] arriving.
 var cut_ins: Array[Dictionary] = []
 ## Temporary presentation effects: &"drain_color", &"convoy", &"flash".
 var effects: Array[StringName] = []

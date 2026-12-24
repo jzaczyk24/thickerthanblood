@@ -140,6 +140,9 @@ Attached to `CharacterData.kit`; written by `tools/build_kits_data.gd`. See ADR
 0012. Kit skills are in `data/abilities/{sergio,alex,darius,tina}/`, kit statuses
 in `data/statuses/kits/`.
 
+`CallShot` in `data/kits/calls/<contact>.tres` is a call's staging (frames, anchors, timing),
+generated from the art manifest by `tools/build_call_shots.gd`. See `docs/BACKUP_PLAYBACK.md`.
+
 ### StatusData — `data/statuses/` (built, 0.2)
 
 Buffs, debuffs and conditions: percent modifiers per stat, `stun`,
