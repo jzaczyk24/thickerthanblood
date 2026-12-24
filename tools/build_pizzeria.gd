@@ -109,7 +109,7 @@ func _initialize() -> void:
 	var shop_menu: CanvasLayer = Parts.add_menus(root, player)
 	# Behind the counter; the talk area reaches over it to the customer side.
 	var counter_guy: Node2D = Parts.add_npc(root, world, "CounterGuy", Vector2(SIZE.x * TILE / 2.0, 5 * TILE - Parts.COUNTER_APRON - Parts.CLERK_BEHIND), COUNTER_DIALOGUE, box, 32.0)
-	counter_guy.set(&"frames", load("res://assets/placeholder/characters/npc/apron_frames.tres"))
+	counter_guy.set(&"frames", load("res://assets/characters/townsfolk/pizza_counter_guy_frames.tres"))
 	counter_guy.set(&"shop", load(SHOP))
 	counter_guy.set(&"shop_menu", shop_menu)
 

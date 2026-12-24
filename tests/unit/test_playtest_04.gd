@@ -165,12 +165,14 @@ func test_the_mans_stage_directions_are_played_not_printed() -> void:
 		await physics_frames(2)
 		man.talk_to(level.player)
 		var box: DialogueBox = level.dialogue_box
+		var pointed: bool = false
 		var lines := PackedStringArray()
 		var moved_during_line: float = 0.0
 		for i: int in 3000:
 			if not box.is_open():
 				break
 			var line: String = (box.get_node("%Text") as Label).text
+			pointed = pointed or (man.get_node(^"%Sprite") as DirectionalSprite).get_pose() == &"point"
 			if lines.is_empty() or lines[-1] != line:
 				lines.append(line)
 			if "litter box" in line and not rushed and moved_during_line == 0.0:
@@ -187,6 +189,7 @@ func test_the_mans_stage_directions_are_played_not_printed() -> void:
 		Input.action_release(&"interact")
 		await physics_frames(5)
 		assert_false(box.is_open())
+		assert_true(pointed or rushed, "he points with his own arm")
 		if not rushed:
 			assert_true(moved_during_line > 5.0, "Sergio is already leaving (%s)" % moved_during_line)
 		assert_true(level.player.global_position.distance_to(walk_off.end_point()) < 2.0,

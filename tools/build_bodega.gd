@@ -114,7 +114,7 @@ func _initialize() -> void:
 	var shop_menu: CanvasLayer = Parts.add_menus(root, player)
 	# Behind the counter; the talk area reaches over it to the customer side.
 	var counter_guy: Node2D = Parts.add_npc(root, world, "Clerk", Vector2(3.5 * TILE, 7 * TILE - Parts.COUNTER_APRON - Parts.CLERK_BEHIND), COUNTER_DIALOGUE, box, 32.0)
-	counter_guy.set(&"frames", load("res://assets/placeholder/characters/npc/mustard_frames.tres"))
+	counter_guy.set(&"frames", load("res://assets/characters/townsfolk/bodega_clerk_frames.tres"))
 	counter_guy.set(&"shop", load(SHOP))
 	counter_guy.set(&"shop_menu", shop_menu)
 	# Substory #01, Pinche Gato (Scene 5): the clerk has the tuna.

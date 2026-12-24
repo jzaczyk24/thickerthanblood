@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="7_ga8ua"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_b413b"]
 [ext_resource type="Resource" path="res://data/shops/clothing_shop.tres" id="9_5ipyd"]
-[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/woman_frames.tres" id="10_76d89"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/clothing_clerk_frames.tres" id="10_6f69c"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="11_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_qpuur"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_tjlrn"]
@@ -136,7 +136,7 @@ dialogue_box = NodePath("../../DialogueBox")
 shop = ExtResource("9_5ipyd")
 shop_menu = NodePath("../../ShopMenu")
 talk_reach = 32.0
-frames = ExtResource("10_76d89")
+frames = ExtResource("10_6f69c")
 
 [node name="Shell" type="Node2D" parent="." unique_id=1256886957]
 z_index = -9
@@ -171,6 +171,7 @@ player = NodePath("../World/Player")
 
 [node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1775416596 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
+process_mode = 3
 layer = 60
 visible = false
 script = ExtResource("14_bvc1v")

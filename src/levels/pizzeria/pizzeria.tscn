@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="7_stn5h"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_vis2f"]
 [ext_resource type="Resource" path="res://data/shops/pizzeria.tres" id="9_y4en2"]
-[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/apron_frames.tres" id="10_c80c6"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/pizza_counter_guy_frames.tres" id="10_55df9"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="11_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_8eeik"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_j6de6"]
@@ -129,7 +129,7 @@ dialogue_box = NodePath("../../DialogueBox")
 shop = ExtResource("9_y4en2")
 shop_menu = NodePath("../../ShopMenu")
 talk_reach = 32.0
-frames = ExtResource("10_c80c6")
+frames = ExtResource("10_55df9")
 
 [node name="Shell" type="Node2D" parent="." unique_id=534170331]
 z_index = -9
@@ -163,6 +163,7 @@ player = NodePath("../World/Player")
 
 [node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1872418905 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
+process_mode = 3
 layer = 60
 visible = false
 script = ExtResource("14_cw0nx")

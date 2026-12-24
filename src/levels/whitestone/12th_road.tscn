@@ -9,17 +9,17 @@
 [ext_resource type="Script" path="res://src/world/street_seam.gd" id="7_36a82"]
 [ext_resource type="Script" path="res://src/world/spawn_point.gd" id="8_rwwyx"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="9_ddb3w"]
-[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/widow_frames.tres" id="10_d3e53"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/mrs_russo_frames.tres" id="10_533ab"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="10_0b3am"]
 [ext_resource type="Script" path="res://src/world/neighborhood/pet.gd" id="11_23qgy"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/props/kitten.png" id="12_vyk3l"]
+[ext_resource type="Script" path="res://src/world/neighborhood/pippo_art.gd" id="13_cb3fd"]
 [ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="13_bkwo2"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="14_xhdis"]
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="15_5h5sf"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="16_lskso"]
-[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/leather_frames.tres" id="18_85dff"]
-[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/tracksuit_frames.tres" id="19_4b345"]
-[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/old_man_frames.tres" id="20_d9874"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/driveway_man_1_frames.tres" id="18_382b9"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/driveway_man_2_frames.tres" id="19_9b4d4"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/driveway_old_man_frames.tres" id="20_52e5b"]
 [ext_resource type="Script" path="res://src/world/neighborhood/walk_on_event.gd" id="21_34860"]
 [ext_resource type="Script" path="res://src/world/neighborhood/pinche_gato_meow.gd" id="17_kt6b6"]
 [ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="18_gltos"]
@@ -143,8 +143,7 @@ facing = Vector2(0, -1)
 position = Vector2(2064, 312)
 dialogue_path = "res://data/dialogue/pinche_gato_russo.txt"
 dialogue_box = NodePath("../../DialogueBox")
-start_facing = 0
-frames = ExtResource("10_d3e53")
+frames = ExtResource("10_533ab")
 
 [node name="DebugName" type="Label" parent="World/MrsRusso" unique_id=1797555733 groups=["debug_only"]]
 z_index = 50
@@ -168,8 +167,11 @@ position = Vector2(2108, 314)
 script = ExtResource("11_23qgy")
 dialogue_path = "res://data/dialogue/pinche_gato_pippo_home.txt"
 dialogue_box = NodePath("../../DialogueBox")
-texture = ExtResource("12_vyk3l")
 verb = "Pet"
+
+[node name="Art" type="Node" parent="World/PippoHome" unique_id=435275586]
+script = ExtResource("13_cb3fd")
+loop = PackedStringArray("idle", "tail")
 
 [node name="FlagGate" type="Node" parent="World/PippoHome" unique_id=590056664]
 script = ExtResource("13_bkwo2")
@@ -201,8 +203,8 @@ texture = ExtResource("16_lskso")
 position = Vector2(1586, 770)
 dialogue_path = "res://data/dialogue/pinche_gato_driveway.txt"
 dialogue_box = NodePath("../../DialogueBox")
-start_facing = 6
-frames = ExtResource("18_85dff")
+start_facing = 4
+frames = ExtResource("18_382b9")
 
 [node name="DebugName" type="Label" parent="World/ToughGuy1" unique_id=336727320 groups=["debug_only"]]
 z_index = 50
@@ -230,7 +232,8 @@ show_if_value = "2"
 position = Vector2(1838, 770)
 dialogue_path = "res://data/dialogue/pinche_gato_driveway.txt"
 dialogue_box = NodePath("../../DialogueBox")
-frames = ExtResource("19_4b345")
+start_facing = 0
+frames = ExtResource("19_9b4d4")
 
 [node name="DebugName" type="Label" parent="World/ToughGuy2" unique_id=566299630 groups=["debug_only"]]
 z_index = 50
@@ -258,8 +261,8 @@ show_if_value = "2"
 position = Vector2(1840, 824)
 dialogue_path = "res://data/dialogue/pinche_gato_old_man.txt"
 dialogue_box = NodePath("../../DialogueBox")
-start_facing = 5
-frames = ExtResource("20_d9874")
+start_facing = 3
+frames = ExtResource("20_52e5b")
 
 [node name="DebugName" type="Label" parent="World/OldMan" unique_id=967928186 groups=["debug_only"]]
 z_index = 50
@@ -285,7 +288,10 @@ position = Vector2(1682, 808)
 script = ExtResource("11_23qgy")
 dialogue_path = "res://data/dialogue/pinche_gato_pippo.txt"
 dialogue_box = NodePath("../../DialogueBox")
-texture = ExtResource("12_vyk3l")
+
+[node name="Art" type="Node" parent="World/PippoUnderTheCar" unique_id=1660801800]
+script = ExtResource("13_cb3fd")
+loop = PackedStringArray("crouch")
 
 [node name="FlagGate" type="Node" parent="World/PippoUnderTheCar" unique_id=1019452174]
 script = ExtResource("13_bkwo2")
@@ -348,6 +354,7 @@ player = NodePath("../World/Player")
 
 [node name="ItemMenu" type="CanvasLayer" parent="." unique_id=880998725 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
+process_mode = 3
 layer = 60
 visible = false
 script = ExtResource("26_bjcwp")

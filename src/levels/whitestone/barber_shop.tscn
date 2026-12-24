@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="6_svd4n"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="7_kv21v"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_4p4dk"]
-[ext_resource type="SpriteFrames" path="res://assets/placeholder/characters/npc/apron_frames.tres" id="9_c80c6"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/barber_frames.tres" id="9_933b4"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="9_5ktt6"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="11_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_x3uil"]
@@ -124,8 +124,7 @@ style = &"mirror"
 position = Vector2(128, 168)
 dialogue_path = "res://data/dialogue/whitestone_barber.txt"
 dialogue_box = NodePath("../../DialogueBox")
-start_facing = 0
-frames = ExtResource("9_c80c6")
+frames = ExtResource("9_933b4")
 
 [node name="DebugName" type="Label" parent="World/Barber" unique_id=358641186 groups=["debug_only"]]
 z_index = 50
@@ -176,6 +175,7 @@ player = NodePath("../World/Player")
 
 [node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1138695010 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
+process_mode = 3
 layer = 60
 visible = false
 script = ExtResource("14_41516")

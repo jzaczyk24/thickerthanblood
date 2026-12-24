@@ -9,6 +9,8 @@ extends CanvasLayer
 ## [signal event_raised] for whoever opened the box (a shop, a fight...).
 
 signal event_raised(event_name: StringName)
+## A [code]~ do sfx_<id>[/code] line was reached, after the sound started.
+signal sound_raised(id: StringName)
 signal closed
 
 const CURSOR: String = "> "
@@ -188,7 +190,9 @@ func _on_runner_event(event_name: StringName) -> void:
 	if name.begins_with(TITLE_CARD_EVENT):
 		_show_title_card(StringName(name.substr(TITLE_CARD_EVENT.length())))
 	elif name.begins_with(SFX_EVENT):
-		Sfx.play(get_tree(), StringName(name.substr(SFX_EVENT.length())))
+		var sound := StringName(name.substr(SFX_EVENT.length()))
+		Sfx.play(get_tree(), sound)
+		sound_raised.emit(sound)
 	else:
 		event_raised.emit(event_name)
 

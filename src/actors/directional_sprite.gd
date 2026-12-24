@@ -86,12 +86,26 @@ func _apply() -> void:
 			frame = 0
 		return
 	flip_h = false
-	var next: StringName = animation_name(_direction, _moving)
-	if sprite_frames == null or not sprite_frames.has_animation(next):
-		push_warning("%s: missing animation %s" % [name, next])
+	var next: StringName = _nearest_animation()
+	if next.is_empty():
+		push_warning("%s: no animation for %s" % [name, animation_name(_direction, _moving)])
 		return
 	var was_walking: bool = String(animation).begins_with("walk_")
 	var keep_frame: int = frame if (was_walking and _moving) else 0
 	var keep_progress: float = frame_progress if (was_walking and _moving) else 0.0
 	play(next)
 	set_frame_and_progress(keep_frame, keep_progress)
+
+
+## The animation for the current state. Townsfolk are only drawn in the
+## directions they use, so a missing one falls back to the closest drawn
+## direction, and a missing walk to standing.
+func _nearest_animation() -> StringName:
+	if sprite_frames == null:
+		return &""
+	for moving: bool in [_moving, false]:
+		for offset: int in [0, 1, -1, 2, -2, 3, -3, 4]:
+			var candidate: StringName = animation_name(posmod(_direction + offset, 8), moving)
+			if sprite_frames.has_animation(candidate):
+				return candidate
+	return &""
