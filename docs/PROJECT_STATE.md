@@ -4,11 +4,12 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-23._
+_Last updated: 2026-12-24._
 
 ## Active work
 
-No open feature PRs. On James's "merge all unmerged" (2026-12-23), main took #50 (ATB
+Open: the six Queens neighborhoods (ADR 0038, branch `claude/project-thread-yztb0d`), waiting on James to walk
+them and say "merge". Before that, on James's "merge all unmerged" (2026-12-23), main took #50 (ATB
 combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, ADR 0031,
 0032), #58 (Fit & Finish), and the production toolchain #63, #60, #61, #62 (ADR 0033 to
 0036; entry point `docs/production/README.md`, run `tools/ttb.sh check` before committing).
