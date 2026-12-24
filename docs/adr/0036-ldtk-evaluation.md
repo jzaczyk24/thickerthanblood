@@ -2,7 +2,9 @@
 
 ## Status
 
-Proposed (2026-12-23). No playable map is migrated.
+Accepted (2026-12-24): James chose the recommendation, the hybrid for new neighborhoods.
+Proposed 2026-12-23. No playable map is migrated; Whitestone keeps its builders, and each map
+that moves still needs James's approval.
 
 James, 2026-12-23, after the evaluation: "let's test getting our art the LDtk maps. At the
 very least, we should be using LDtk for the in game map interfaces." Both were built; see
