@@ -1,9 +1,9 @@
 extends SceneTree
-## Proposal for Sergio's walk (docs/production/aseprite.md), for James to judge
-## before anything in the game changes. Writes a sheet to import into
-## Aseprite; no approved art is written.
+## Sergio's diagonal walk (docs/production/aseprite.md), approved by James
+## 2026-12-23. Built the sheet sergio_overworld.aseprite was imported from; the
+## .aseprite is the source now. No approved art is written.
 ##
-##   godot --headless --path . -s res://tools/aseprite/make_sergio_walk_proposal.gd
+##   godot --headless --path . -s res://tools/aseprite/make_sergio_walk.gd
 ##
 ## Diagonals (se, sw, nw, ne): the second walk frame's head and torso are used
 ## in all four frames, so the arms stop flaring and the head stops drifting.
@@ -15,7 +15,7 @@ extends SceneTree
 
 const SHEET: String = "res://assets/characters/sergio/sergio_sheet.png"
 const WALK_NS: String = "res://assets/characters/derived/sergio_walk_ns.png"
-const OUT: String = "res://source/art/sprites/characters/sergio/sergio_overworld_proposed.input.png"
+const OUT: String = "res://source/art/sprites/characters/sergio/sergio_overworld.input.png"
 const CELL: Vector2i = Vector2i(48, 64)
 const DIAGONAL_ROWS: Array[int] = [1, 3, 5, 7]
 ## Below this row the source frame's legs show; hands reach further down.

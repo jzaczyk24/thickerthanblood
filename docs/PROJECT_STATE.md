@@ -20,7 +20,7 @@ combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, AD
   them and moves any shop spot they want elsewhere (`tools/data/queens/`). Also answered that day: arrive at the corner of 150th and 12th Rd; "Enter" door prompts stay.
 - Play ATB combat (now on main): Wait and Active, mode/speed have no options screen yet; open
   design list in #50 (Darius damage share, win rates against target, which moves charge).
-- Sergio walk proposal (#61): merged as source only, the game still uses the current walk.
+- Sergio diagonal walk (James, 2026-12-23): approved and switched on. A second painted stride per diagonal is still wanted.
 - LDtk (ADR 0036, proposed): hybrid for new neighborhoods.
 - Whitestone: flagged narration in `pinche_gato_pippo.txt`; art in `docs/ART_REQUEST.md` and
   `docs/MISSING_ASSETS.md`; sidestory scripts; bus route numbers.

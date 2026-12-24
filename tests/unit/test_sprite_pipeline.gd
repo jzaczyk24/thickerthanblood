@@ -70,3 +70,13 @@ func test_every_committed_export_is_valid_and_current() -> void:
 	assert_true(specs.size() >= 2, "specs not found")
 	for spec_path: String in specs:
 		assert_eq("; ".join(Pipeline.check_spec(spec_path)), "", spec_path + ":")
+
+
+func test_sergio_walks_his_diagonals_from_the_approved_export() -> void:
+	var frames: SpriteFrames = load("res://assets/characters/sergio/sergio_frames.tres")
+	for dir: String in ["se", "sw", "nw", "ne"]:
+		var animation := StringName("walk_" + dir)
+		for i: int in frames.get_frame_count(animation):
+			var atlas := frames.get_frame_texture(animation, i) as AtlasTexture
+			assert_eq(atlas.atlas.resource_path,
+					"res://assets/sprites/characters/sergio/sergio_overworld.png", animation)
