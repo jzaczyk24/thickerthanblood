@@ -96,7 +96,7 @@ func test_the_context_is_never_a_route() -> void:
 	var ids: PackedStringArray = []
 	for street: Dictionary in hood.streets:
 		ids.append(street["id"])
-	assert_eq(ids, PackedStringArray(["149th_st", "150th_st", "150th_pl", "clintonville_st", "12th_rd", "14th_ave", "14th_rd", "service_rd"]))
+	assert_eq(ids, PackedStringArray(["149th_st", "150th_st", "150th_pl", "clintonville_st", "12th_ave", "12th_rd", "14th_ave", "14th_rd", "service_rd"]))
 	for at: Vector2 in hood.crossings():
 		assert_true(not SOUTHWEST.has_point(Vector2i(at.floor())), "crossing at %s" % at)
 	for entry: Dictionary in hood.places + hood.bus_stops:

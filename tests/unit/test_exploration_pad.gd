@@ -7,7 +7,7 @@ extends TestCase
 
 const QUEST: StringName = &"substory_01_pinche_gato"
 const STREET: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
-const ROAD: String = "res://src/levels/whitestone/12th_road.tscn"
+const ROAD: String = "res://src/levels/whitestone/12th_ave_west.tscn"
 const BODEGA: String = "res://src/levels/bodega/bodega.tscn"
 
 var _old_path: String

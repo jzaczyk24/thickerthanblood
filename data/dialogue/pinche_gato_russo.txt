@@ -1,4 +1,4 @@
-# Substory #01: Pinche Gato. Mrs. Russo, 12th Road (Scenes 1 and 6).
+# Substory #01: Pinche Gato. Mrs. Russo, 12th Avenue (Scenes 1 and 6).
 # The script is James's, approved verbatim (Milestone 0.1, Task 19). Lines marked
 # PLACEHOLDER are not in the script: they only cover talking to her at a moment
 # the script doesn't, so no conversation is ever empty. Replace them as you like.

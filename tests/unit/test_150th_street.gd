@@ -79,14 +79,14 @@ func test_spawn_is_clear_and_sidewalk_runs_south() -> void:
 func test_150th_street_open_from_12th_road_to_the_parkway() -> void:
 	# The southbound lane, one column east of the centre line, must have no
 	# solid tile from the top of the map past 14th Avenue to the parkway service road.
-	# Row 0 is the barricade where the block north isn't built (ADR 0027).
+	# Row 0 carries on to 12th Avenue (150th_north), so it is open too.
 	var lines: Array[Vector2i] = ground.get_used_cells_by_id(0, CENTRE_LINE_ATLAS)
 	assert_true(lines.size() > 100, "centre line painted")
 	var column: int = lines[0].x + 1
 	var height: int = ground.get_used_rect().size.y
 	var open_rows: int = 0
-	assert_true(buildings.get_cell_source_id(Vector2i(column, 0)) != -1, "north end barricaded")
-	for y: int in range(1, height):
+	assert_eq(buildings.get_cell_source_id(Vector2i(column, 0)), -1, "north end open to 12th Avenue")
+	for y: int in range(0, height):
 		if buildings.get_cell_source_id(Vector2i(column, y)) != -1:
 			break
 		open_rows += 1

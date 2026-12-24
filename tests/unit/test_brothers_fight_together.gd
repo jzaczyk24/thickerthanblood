@@ -6,7 +6,7 @@ extends TestCase
 ## then back on the map, saved and continued. Solo encounters stay solo.
 
 const STREET: String = GameStateNode.FIRST_LEVEL
-const ROAD: String = "res://src/levels/whitestone/12th_road.tscn"
+const ROAD: String = "res://src/levels/whitestone/12th_ave_west.tscn"
 const STREET_FIGHT: EncounterData = preload("res://data/encounters/pizzeria_street.tres")
 const DRIVEWAY_FIGHT: EncounterData = preload("res://data/encounters/pinche_gato_tough_guys.tres")
 const SLICE: ItemData = preload("res://data/items/pizza_slice.tres")
@@ -239,7 +239,7 @@ func test_street_fight_with_a_controller() -> void:
 
 func test_driveway_fight_with_a_controller() -> void:
 	GameState.set_flag(Quests.stage_flag(QUEST), 2)
-	var level: Level = await _go(ROAD, &"from_150th")
+	var level: Level = await _go(ROAD, &"from_150th_north")
 	var guy: Npc = level.find_child("ToughGuy1", true, false) as Npc
 	var stood_at: Vector2 = guy.global_position + Vector2(0, 40)
 	level.player.global_position = stood_at
@@ -314,7 +314,7 @@ func test_alex_joins_in_whitestone_not_in_1990() -> void:
 	var alex: CharacterState = GameState.party.get_member(&"alex")
 	assert_true(alex != null, "2002")
 	alex.take_damage(20)
-	await _go(ROAD, &"from_150th")
+	await _go(ROAD, &"from_150th_north")
 	assert_eq(GameState.party.members.size(), 2, "once")
 	assert_eq(GameState.party.get_member(&"alex").health, 80, "the same Alex on the next street")
 

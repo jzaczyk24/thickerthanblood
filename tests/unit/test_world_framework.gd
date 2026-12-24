@@ -4,7 +4,7 @@ extends TestCase
 ## people who stay where they walked to.
 
 const STREET: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
-const ROAD: String = "res://src/levels/whitestone/12th_road.tscn"
+const ROAD: String = "res://src/levels/whitestone/12th_ave_west.tscn"
 const PIZZERIA: String = "res://src/levels/pizzeria/pizzeria.tscn"
 const FIXTURE: String = "user://test_world_fixture.tscn"
 const QUEST: StringName = &"lawn_chair_summit"

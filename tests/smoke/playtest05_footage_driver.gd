@@ -3,7 +3,7 @@ extends Node
 ## tests/unit/test_checkpoint_pad.gd, paced for a person to watch.
 
 const STREET: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
-const ROAD: String = "res://src/levels/whitestone/12th_road.tscn"
+const ROAD: String = "res://src/levels/whitestone/12th_ave_west.tscn"
 const PIZZERIA: String = "res://src/levels/pizzeria/pizzeria.tscn"
 const CLOTHING: String = "res://src/levels/clothing_shop/clothing_shop.tscn"
 ## The call with finished staging that Alex can pay for at the start of a fight.

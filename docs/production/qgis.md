@@ -58,8 +58,9 @@ Known 2002 differences already flagged: the Pepsi-Cola sign stood on the bottlin
 Gantry Plaza State Park was only its first section; AirTrain had not opened; Gantry's ferry
 terminal and the game's bus route numbers are unconfirmed.
 
-**Open for James:** the bible starts Whitestone at 12th Avenue; the game starts it at
-12th Road. Both are in the boundaries layer.
+Whitestone's north edge is 12th Avenue in both the bible and the game (James, 2026-12-24).
+TIGER/Line 2002 names the line at the game's 12th Road "12th Ave" and the one above it
+"11th Ave"; the game follows OpenStreetMap's names.
 
 ## Licensing
 

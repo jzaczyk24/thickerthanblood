@@ -29,6 +29,9 @@ size = Vector2(12, 352)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_34b04"]
 size = Vector2(12, 352)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0157"]
+size = Vector2(352, 12)
+
 [node name="WhitestoneLife" type="Node2D" unique_id=1246243262]
 y_sort_enabled = true
 
@@ -131,6 +134,26 @@ position = Vector2(72, 160)
 script = ExtResource("2_y0xpo")
 id = &"from_12th_west"
 facing = Vector2(1, 0)
+
+[node name="To_150th_north_by_150th_st" type="Area2D" parent="." unique_id=274201298]
+position = Vector2(1008, 6)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_36a82")
+map_offset = Vector2(0, 1984)
+open_range = Vector2(844, 1172)
+runs_east_west = false
+target_level = "res://src/levels/whitestone/150th_north.tscn"
+target_spawn = &"from_150th"
+
+[node name="Shape" type="CollisionShape2D" parent="To_150th_north_by_150th_st" unique_id=933650772]
+shape = SubResource("RectangleShape2D_d0157")
+
+[node name="Spawn_from_150th_north" type="Marker2D" parent="." unique_id=1791402251]
+position = Vector2(848, 96)
+script = ExtResource("2_y0xpo")
+id = &"from_150th_north"
 
 [node name="PincheGatoCast" type="Node2D" parent="." unique_id=41509913]
 y_sort_enabled = true
