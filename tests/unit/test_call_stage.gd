@@ -39,6 +39,9 @@ func _scene(foes: Array[CharacterData], influence: int = 6, funeral: bool = fals
 	kit.start_influence = influence
 	kit.after_funeral = funeral
 	kit.max_equipped = 10
+	# A fresh array: the duplicate shares the resource's own, which the lab reads.
+	# A fresh array: the duplicate shares the resource's own, which the lab reads.
+	kit.equipped = [] as Array[StringName]
 	kit.equipped.assign(kit.contacts.map(func(c: ContactData) -> StringName: return c.id))
 	var states: Array[CharacterState] = [CharacterState.new(load(SERGIO) as CharacterData), CharacterState.new(alex)]
 	for state: CharacterState in states:
@@ -54,6 +57,14 @@ func _scene(foes: Array[CharacterData], influence: int = 6, funeral: bool = fals
 	scratch.add_child(combat)
 	combat.set_physics_process(false)
 	return combat
+
+
+func test_the_fixture_leaves_the_shared_phonebook_alone() -> void:
+	# Held, so the resource stays cached the way it does across the suite.
+	var shared: AlexKitData = (load(ALEX) as CharacterData).kit as AlexKitData
+	var before: Array[StringName] = shared.equipped.duplicate()
+	_scene([_foe(100)])
+	assert_eq(shared.equipped, before, "the data resource is unchanged")
 
 
 func _alex(combat: CombatScene) -> Combatant:

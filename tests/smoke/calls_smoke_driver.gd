@@ -67,6 +67,7 @@ func _scene(book: Array, foes: int) -> CombatScene:
 			var kit: AlexKitData = data.kit.duplicate() as AlexKitData
 			kit.start_influence = 6
 			kit.max_equipped = 10
+			kit.equipped = [] as Array[StringName]
 			kit.equipped.assign(book)
 			data.kit = kit
 		states.append(CharacterState.new(data))
