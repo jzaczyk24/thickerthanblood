@@ -199,7 +199,7 @@ func test_the_mans_stage_directions_are_played_not_printed() -> void:
 		assert_eq(level.player.global_position, stood, "no second walk")
 
 
-func test_sergio_has_his_face_with_mrs_russo_and_narration_has_none() -> void:
+func test_sergio_and_mrs_russo_each_have_their_own_face() -> void:
 	GameState.reset()
 	var level: Level = await _open(ROAD)
 	var box: DialogueBox = level.dialogue_box
@@ -212,7 +212,7 @@ func test_sergio_has_his_face_with_mrs_russo_and_narration_has_none() -> void:
 			seen = true
 			assert_true(box.get_portrait() != null and box.get_portrait().resource_path.ends_with("adviser_neutral.png"), "Sergio's face")
 		if line.begins_with("Oh, Sergio"):
-			assert_true(box.get_portrait() == null, "no art for her yet, and his doesn't linger")
+			assert_true(box.get_portrait() != null and box.get_portrait().resource_path.ends_with("mrs_russo_neutral.png"), "her own face, not his")
 		if not box.is_open():
 			break
 		await physics_frames(2)
