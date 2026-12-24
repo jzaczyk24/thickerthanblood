@@ -68,8 +68,8 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("3_omviu")
-target_level = "res://src/levels/whitestone/14th_ave_west.tscn"
-target_spawn = &"car_west"
+target_level = "res://src/levels/queens/streets/jackson_heights.tscn"
+target_spawn = &"jackson_heights_restaurant"
 
 [node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=2123028357]
 shape = SubResource("RectangleShape2D_qvhh2")

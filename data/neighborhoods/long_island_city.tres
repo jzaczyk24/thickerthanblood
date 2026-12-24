@@ -10,8 +10,8 @@ maps = {
 "long_island_city": {
 "blockout": "",
 "origin": Vector2i(0, 0),
-"scene": "res://src/levels/graybox/long_island_city.tscn",
-"size": Vector2i(478, 635)
+"scene": "res://src/levels/queens/streets/long_island_city.tscn",
+"size": Vector2i(410, 635)
 }
 }
 streets = Array[Dictionary]([{
@@ -23,44 +23,99 @@ streets = Array[Dictionary]([{
 }, {
 "id": "vernon_blvd",
 "name": "Vernon Blvd",
-"points": PackedVector2Array(244.5, 22, 244.5, 629),
+"points": PackedVector2Array(211.5, 22, 211.5, 629),
 "sign": "VERNON BLVD",
 "width": 7.0
 }, {
 "id": "11_th_st",
 "name": "11th St",
-"points": PackedVector2Array(468.5, 22, 468.5, 629),
+"points": PackedVector2Array(400.5, 22, 400.5, 629),
 "sign": "11 ST",
 "width": 7.0
 }, {
 "id": "46_th_ave",
 "name": "46th Ave",
-"points": PackedVector2Array(22, 25.5, 472, 25.5),
+"points": PackedVector2Array(22, 25.5, 404, 25.5),
 "sign": "46 AVE",
 "width": 7.0
 }, {
 "id": "47_th_rd",
 "name": "47th Rd",
-"points": PackedVector2Array(22, 282.5, 472, 282.5),
+"points": PackedVector2Array(22, 243.5, 404, 243.5),
 "sign": "47 RD",
+"width": 7.0
+}, {
+"id": "48_th_ave",
+"name": "48th Ave",
+"points": PackedVector2Array(22, 305.5, 404, 305.5),
+"sign": "48 AVE",
 "width": 7.0
 }, {
 "id": "49_th_ave",
 "name": "49th Ave",
-"points": PackedVector2Array(22, 452.5, 472, 452.5),
+"points": PackedVector2Array(22, 387.5, 404, 387.5),
 "sign": "49 AVE",
 "width": 7.0
 }, {
 "id": "51_st_ave",
 "name": "51st Ave",
-"points": PackedVector2Array(22, 625.5, 472, 625.5),
+"points": PackedVector2Array(22, 533.5, 404, 533.5),
 "sign": "51 AVE",
 "width": 7.0
+}, {
+"id": "borden_ave",
+"name": "Borden Ave",
+"points": PackedVector2Array(22, 625.5, 404, 625.5),
+"sign": "BORDEN AVE",
+"width": 7.0
+}])
+places = Array[Dictionary]([{
+"cell": Vector2i(22, 305),
+"id": "gantry_plaza",
+"interior": "",
+"kind": "landmark",
+"map": "long_island_city",
+"name": "Gantry Plaza"
+}, {
+"cell": Vector2i(34, 588),
+"id": "lic_warehouse",
+"interior": "",
+"kind": "venue",
+"map": "long_island_city",
+"name": "Warehouse"
+}, {
+"cell": Vector2i(197, 302),
+"id": "lic_works",
+"interior": "",
+"kind": "landmark",
+"map": "long_island_city",
+"name": "Works"
+}, {
+"cell": Vector2i(224, 240),
+"id": "vernon_jackson_diner",
+"interior": "",
+"kind": "food",
+"map": "long_island_city",
+"name": "Vernon-Jackson Diner"
+}, {
+"cell": Vector2i(38, 622),
+"id": "tio_pepes",
+"interior": "",
+"kind": "food",
+"map": "long_island_city",
+"name": "Tio Pepe's"
+}, {
+"cell": Vector2i(388, 384),
+"id": "distefano_office",
+"interior": "",
+"kind": "office",
+"map": "long_island_city",
+"name": "DiStefano Construction"
 }])
 arrivals = Array[Dictionary]([{
-"id": "dev",
+"id": "car",
 "map": "long_island_city",
-"name": "Vernon Blvd & 47th Rd",
-"spawn": "arrival"
+"name": "Vernon Blvd & 49th Ave",
+"spawn": "car"
 }])
-graybox = true
+music_cue = &"eminent_domain"

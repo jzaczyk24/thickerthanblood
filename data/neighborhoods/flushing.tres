@@ -10,7 +10,7 @@ maps = {
 "flushing": {
 "blockout": "",
 "origin": Vector2i(0, 0),
-"scene": "res://src/levels/graybox/flushing.tscn",
+"scene": "res://src/levels/queens/streets/flushing.tscn",
 "size": Vector2i(769, 639)
 }
 }
@@ -51,6 +51,12 @@ streets = Array[Dictionary]([{
 "sign": "37 AVE",
 "width": 7.0
 }, {
+"id": "38_th_ave",
+"name": "38th Ave",
+"points": PackedVector2Array(6, 312.5, 763, 312.5),
+"sign": "38 AVE",
+"width": 7.0
+}, {
 "id": "39_th_ave",
 "name": "39th Ave",
 "points": PackedVector2Array(6, 400.5, 763, 400.5),
@@ -69,10 +75,60 @@ streets = Array[Dictionary]([{
 "sign": "41 AVE",
 "width": 7.0
 }])
-arrivals = Array[Dictionary]([{
-"id": "dev",
+places = Array[Dictionary]([{
+"cell": Vector2i(411, 6),
+"id": "closed_palace",
+"interior": "",
+"kind": "landmark",
 "map": "flushing",
-"name": "Main St & Roosevelt Ave",
-"spawn": "arrival"
+"name": "Closed movie palace"
+}, {
+"cell": Vector2i(388, 431),
+"id": "flushing_dumplings",
+"interior": "",
+"kind": "food",
+"map": "flushing",
+"name": "Dumpling house"
+}, {
+"cell": Vector2i(380, 482),
+"id": "flushing_electronics",
+"interior": "",
+"kind": "shop",
+"map": "flushing",
+"name": "Electronics"
+}, {
+"cell": Vector2i(411, 397),
+"id": "flushing_club",
+"interior": "",
+"kind": "venue",
+"map": "flushing",
+"name": "Club"
+}, {
+"cell": Vector2i(410, 482),
+"id": "shanghai_johnnys",
+"interior": "",
+"kind": "food",
+"map": "flushing",
+"name": "Shanghai Johnny's"
+}, {
+"cell": Vector2i(383, 626),
+"id": "kowloon_bakery",
+"interior": "",
+"kind": "food",
+"map": "flushing",
+"name": "Kowloon Bakery"
+}, {
+"cell": Vector2i(746, 482),
+"id": "wushu_tea",
+"interior": "",
+"kind": "food",
+"map": "flushing",
+"name": "Wushu Tea"
 }])
-graybox = true
+arrivals = Array[Dictionary]([{
+"id": "car",
+"map": "flushing",
+"name": "Main St & Northern Blvd",
+"spawn": "car"
+}])
+music_cue = &"cash_only"

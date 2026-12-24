@@ -1,0 +1,150 @@
+extends TestCase
+## The neighborhoods outside Whitestone (ADR 0038): each approved area is
+## built, keeps its street order, holds the places the docs name, can be
+## walked, and the brothers' car gets there and back.
+
+const AREAS: Array[String] = ["astoria", "flushing", "jackson_heights", "jamaica",
+		"long_island_city", "malba"]
+const PLACES: Dictionary = {
+	"astoria": ["astoria_cafe", "astoria_stoops", "astoria_gym", "taverna_athena", "jupiter_diner", "prague_hall"],
+	"flushing": ["closed_palace", "flushing_dumplings", "flushing_electronics", "flushing_club",
+			"shanghai_johnnys", "kowloon_bakery", "wushu_tea"],
+	"jackson_heights": ["jackson_saris", "jackson_bakery", "jackson_heights_restaurant", "spice_lotus", "abuelas"],
+	"jamaica": ["jamaica_sneakers", "jamaica_records", "indoor_mall", "jamaica_storefront", "kingston_flame"],
+	"long_island_city": ["gantry_plaza", "lic_warehouse", "lic_works", "vernon_jackson_diner", "tio_pepes", "distefano_office"],
+	"malba": ["distefano_house"],
+}
+
+
+func before_each() -> void:
+	GameState.reset()
+
+
+func after_each() -> void:
+	for action: StringName in InputMap.get_actions():
+		Input.action_release(action)
+	if tree.current_scene != null:
+		tree.current_scene.free()
+		tree.current_scene = null
+	MusicManager.stop(0.0)
+	GameState.reset()
+
+
+func _built() -> Array[Neighborhood]:
+	var out: Array[Neighborhood] = []
+	for hood: Neighborhood in Neighborhood.get_all():
+		if hood.id != &"whitestone":
+			out.append(hood)
+	return out
+
+
+func _hood(id: String) -> Neighborhood:
+	for hood: Neighborhood in _built():
+		if String(hood.id) == id:
+			return hood
+	return null
+
+
+func _wait_for(path: String) -> Node:
+	for i: int in 240:
+		if tree.current_scene != null and tree.current_scene.scene_file_path == path and tree.current_scene.is_node_ready():
+			await physics_frames(3)
+			return tree.current_scene
+		await tree.process_frame
+	fail("never reached %s" % path)
+	return null
+
+
+func _street(id: String) -> String:
+	return WhitestoneStreet.HOOD_DIR + id + ".tscn"
+
+
+func test_every_approved_area_is_built_with_its_named_places() -> void:
+	var ids: Array[String] = []
+	for hood: Neighborhood in _built():
+		var id := String(hood.id)
+		ids.append(id)
+		var places: Array[String] = []
+		for place: Dictionary in hood.places:
+			places.append(place["id"])
+		places.sort()
+		var expected: Array = PLACES.get(id, []).duplicate()
+		expected.sort()
+		assert_eq(places, Array(expected, TYPE_STRING, &"", null), id)
+		assert_true(hood.stories.is_empty(), "%s adds no story" % id)
+		assert_true(hood.music_cue != &"", "%s has its own music" % id)
+	ids.sort()
+	assert_eq(ids, AREAS)
+
+
+func test_the_streets_keep_the_order_in_the_story_bible() -> void:
+	var expected: Dictionary[String, Array] = {
+		"astoria": ["29th St", "Steinway St", "30th Ave", "Broadway"],
+		"flushing": ["College Point Blvd", "Union St", "Northern Blvd", "41st Ave"],
+		"jackson_heights": ["74th St", "82nd St", "37th Ave", "Roosevelt Ave"],
+		"jamaica": ["Van Wyck Expy", "Merrick Blvd", "Hillside Ave", "Archer Ave"],
+		"long_island_city": ["5th St", "11th St", "46th Ave", "Borden Ave"],
+	}
+	for id: String in expected:
+		var hood: Neighborhood = _hood(id)
+		var edges: Array = expected[id]
+		var at: Array[Vector2] = []
+		for name_: String in edges:
+			at.append(hood.find_street(name_.to_snake_case())["points"][0])
+		for street: Dictionary in hood.streets:
+			var point: Vector2 = street["points"][0]
+			if Neighborhood.runs_north_south(street):
+				assert_true(point.x >= at[0].x and point.x <= at[1].x, "%s %s" % [id, street["name"]])
+			else:
+				assert_true(point.y >= at[2].y and point.y <= at[3].y, "%s %s" % [id, street["name"]])
+
+
+func test_every_neighborhood_passes_the_world_checker() -> void:
+	for hood: Neighborhood in _built():
+		var problems: PackedStringArray = await WorldValidator.new(tree).validate(hood)
+		assert_eq(problems, PackedStringArray(), String(hood.id))
+
+
+func test_the_car_drives_to_each_venue_and_its_door_lets_out_there() -> void:
+	for venue: StringName in [&"astoria_gym", &"flushing_club", &"jackson_heights_restaurant",
+			&"jamaica_storefront", &"lic_warehouse"]:
+		var street: String = _street(WhitestoneStreet.HOODS[venue])
+		tree.change_scene_to_file(WhitestoneStreet.WEST_LEVEL)
+		var home: WhitestoneStreet = await _wait_for(WhitestoneStreet.WEST_LEVEL) as WhitestoneStreet
+		home.drive_to(venue)
+		var level: QueensStreet = await _wait_for(street) as QueensStreet
+		assert_true(level.find_spawn(&"car") != null and level.find_spawn(venue) != null, String(venue))
+		var door: Door = level.get_node("World/Door_" + String(venue))
+		assert_eq(door.target_level, WhitestoneStreet.venue_path(venue))
+		var inside: Node = (load(door.target_level) as PackedScene).instantiate()
+		var exit: Door = inside.get_node("World/ExitDoor")
+		assert_eq(exit.target_level, street)
+		assert_eq(exit.target_spawn, venue)
+		inside.free()
+
+
+func test_the_parked_car_drives_home_and_malbas_gate_opens() -> void:
+	tree.change_scene_to_file(WhitestoneStreet.WEST_LEVEL)
+	var home: WhitestoneStreet = await _wait_for(WhitestoneStreet.WEST_LEVEL) as WhitestoneStreet
+	home.drive_to(&"malba")
+	var level: QueensStreet = await _wait_for(_street("malba")) as QueensStreet
+	var shut: CollisionShape2D = level.get_node("World/Gate/Body/Base1")
+	assert_true(not shut.disabled, "the gate starts closed")
+	level.open_gate()
+	await physics_frames(2)
+	assert_true(shut.disabled, "and opens when asked")
+	level.drive_home()
+	await _wait_for(WhitestoneStreet.WEST_LEVEL)
+	assert_eq(GameState.spawn, &"car_west")
+
+
+func test_the_map_button_on_the_title_opens_the_picker() -> void:
+	tree.change_scene_to_file("res://src/ui/title_screen.tscn")
+	await _wait_for("res://src/ui/title_screen.tscn")
+	var press := InputEventAction.new()
+	press.action = &"map_open"
+	press.pressed = true
+	Input.parse_input_event(press)
+	var picker: QueensPicker = await _wait_for(QueensPicker.PATH) as QueensPicker
+	assert_eq(picker.buttons.size(), AREAS.size())
+	assert_true(picker.buttons[0].has_focus(), "a pad can choose without a mouse")
