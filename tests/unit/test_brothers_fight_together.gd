@@ -58,6 +58,9 @@ func _pad(button: JoyButton) -> void:
 		event.pressed = pressed
 		event.pressure = 1.0 if pressed else 0.0
 		Input.parse_input_event(event)
+		# Input is flushed on process frames; headless can run several physics
+		# ticks without one, and a release the game never saw holds the guard.
+		await tree.process_frame
 		await physics_frames(2)
 
 
