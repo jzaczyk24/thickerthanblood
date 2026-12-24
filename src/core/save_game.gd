@@ -12,7 +12,7 @@ extends RefCounted
 ## saved: a fight in progress (saving is only offered while walking), and
 ## levels and stats, which always come from the XP.
 ##
-## Version 2 (ADR 0038) added XP and playtime. Version 1 files still load:
+## Version 2 (ADR 0039) added XP and playtime. Version 1 files still load:
 ## [method migrate] brings them up to date in memory, the file itself only
 ## changes at the next save.
 

@@ -1,6 +1,6 @@
 class_name BattleResults
 extends RefCounted
-## What one finished fight actually paid (ADR 0039). GameState opens it when
+## What one finished fight actually paid (ADR 0040). GameState opens it when
 ## a fight ends, writes down each award as it hands it over, and closes it:
 ## the screen that shows it reads it and pays nothing. Not saved.
 

@@ -51,7 +51,7 @@ they can be unit tested without scenes.
 | `base_stats` | `StatBlock` | |
 | `special` | `AbilityData` | the one special ability usable in combat, optional (built, task 15) |
 | `special_chance` | `float` | enemies only: 0 to 1 chance to use `special` when affordable (built, task 15) |
-| `growth` | `GrowthData` | what levels add, `data/progression/growth/` (built, ADR 0038); null for enemies |
+| `growth` | `GrowthData` | what levels add, `data/progression/growth/` (built, ADR 0039); null for enemies |
 | `portrait` | `Texture2D` | optional, for dialogue |
 | `overworld_sprites` | `SpriteFrames` | optional |
 

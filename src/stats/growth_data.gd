@@ -1,6 +1,6 @@
 class_name GrowthData
 extends Resource
-## What levels give one character (ADR 0038), in data/progression/growth/.
+## What levels give one character (ADR 0039), in data/progression/growth/.
 ## Read-only at runtime. The total is worked out from the level every time,
 ## never added to stored stats, so nothing can stack twice.
 

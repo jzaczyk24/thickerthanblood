@@ -1,0 +1,161 @@
+{
+ "id": "jackson_heights",
+ "name": "Jackson Heights",
+ "bounds": "74th St to 82nd St; 37th Ave to Roosevelt Ave",
+ "angle": 7.5,
+ "west_to_east": [
+  {
+   "name": "74th St",
+   "sign": "74 ST",
+   "lat": 40.748412,
+   "lon": -73.891692
+  },
+  {
+   "name": "75th St",
+   "sign": "75 ST",
+   "lat": 40.748237,
+   "lon": -73.890723
+  },
+  {
+   "name": "76th St",
+   "sign": "76 ST",
+   "lat": 40.748994,
+   "lon": -73.889896
+  },
+  {
+   "name": "77th St",
+   "sign": "77 ST",
+   "lat": 40.748347,
+   "lon": -73.888865
+  },
+  {
+   "name": "78th St",
+   "sign": "78 ST",
+   "lat": 40.748713,
+   "lon": -73.887931
+  },
+  {
+   "name": "79th St",
+   "sign": "79 ST",
+   "lat": 40.748707,
+   "lon": -73.886962
+  },
+  {
+   "name": "80th St",
+   "sign": "80 ST",
+   "lat": 40.748498,
+   "lon": -73.885981
+  },
+  {
+   "name": "81st St",
+   "sign": "81 ST",
+   "lat": 40.748951,
+   "lon": -73.885112
+  },
+  {
+   "name": "82nd St",
+   "sign": "82 ST",
+   "lat": 40.748755,
+   "lon": -73.88414
+  }
+ ],
+ "north_to_south": [
+  {
+   "name": "37th Ave",
+   "sign": "37 AVE",
+   "lat": 40.749349,
+   "lon": -73.888215
+  },
+  {
+   "name": "37th Rd",
+   "sign": "37 RD",
+   "lat": 40.74828,
+   "lon": -73.89,
+   "from": "74th St",
+   "to": "76th St"
+  },
+  {
+   "name": "Roosevelt Ave",
+   "sign": "ROOSEVELT AVE",
+   "lat": 40.747178,
+   "lon": -73.88827
+  }
+ ],
+ "arrival": [
+  "74th St",
+  "Roosevelt Ave"
+ ],
+ "style": "jackson_heights",
+ "music": "roosevelt_after_five",
+ "west_extra": 24,
+ "diagonal": {
+  "from_x": "74th St",
+  "from_y": "Roosevelt Ave",
+  "steps": 12,
+  "name": "BROADWAY"
+ },
+ "car": {
+  "street": "Roosevelt Ave",
+  "at": "74th St",
+  "dx": 6
+ },
+ "buildings": [
+  {
+   "id": "jackson_saris",
+   "name": "Sari shop",
+   "street": "74th St",
+   "at": "37th Rd",
+   "to": "37th Ave",
+   "side": "east",
+   "t": 0.5,
+   "art": "jackson_saris",
+   "kind": "shop"
+  },
+  {
+   "id": "jackson_bakery",
+   "name": "Bakery",
+   "street": "Roosevelt Ave",
+   "at": "77th St",
+   "dx": -6,
+   "art": "jackson_bakery",
+   "kind": "food"
+  },
+  {
+   "id": "jackson_heights_restaurant",
+   "name": "Restaurant",
+   "street": "37th Rd",
+   "at": "74th St",
+   "dx": 7,
+   "kind": "venue",
+   "door": "jackson_heights_restaurant",
+   "sign": "RESTAURANT"
+  },
+  {
+   "id": "spice_lotus",
+   "name": "Spice Lotus",
+   "street": "37th Ave",
+   "at": "75th St",
+   "dx": 5,
+   "kind": "food",
+   "sign": "SPICE LOTUS"
+  },
+  {
+   "id": "abuelas",
+   "name": "Abuela's Empanadas",
+   "street": "Roosevelt Ave",
+   "at": "80th St",
+   "dx": 5,
+   "kind": "food",
+   "sign": "ABUELA'S EMPANADAS"
+  }
+ ],
+ "spans": [
+  {
+   "art": "elevated_bay",
+   "street": "Roosevelt Ave",
+   "from": "74th St",
+   "to": "82nd St",
+   "every": 14
+  }
+ ]
+}

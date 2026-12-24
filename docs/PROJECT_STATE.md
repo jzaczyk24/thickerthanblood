@@ -8,16 +8,22 @@ _Last updated: 2026-12-24._
 
 ## Active work
 
-No open feature PRs. On James's "merge all unmerged" (2026-12-23), main took #50 (ATB
+Open: the six Queens neighborhoods (ADR 0038, branch `claude/project-thread-yztb0d`), waiting on James to walk
+them and say "merge". Before that, on James's "merge all unmerged" (2026-12-23), main took #50 (ATB
 combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, ADR 0031,
 0032), #58 (Fit & Finish), and the production toolchain #63, #60, #61, #62 (ADR 0033 to
 0036; entry point `docs/production/README.md`, run `tools/ttb.sh check` before committing).
 
 ## Waiting on James
 
-- XP and levels (Playtest 05, ADR 0038, 0039, `docs/LEVELING.md`): curve, growth, join levels for
+<<<<<<< HEAD
+- XP and levels (Playtest 05, ADR 0039, 0040, `docs/LEVELING.md`): curve, growth, join levels for
   Tina and Darius, and challenge XP (0 for now) are tuning defaults to review.
 - World's Borough: James approved the boundaries (docs/STORY_BIBLE.md, "Established map") 2026-12-23; grayboxes built. Next: James walks them and says which area to build first. Also answered that day: arrive at the corner of 150th and 12th Rd; "Enter" door prompts stay.
+=======
+- Queens: the six areas outside Whitestone are built with placeholder art (ADR 0038). James walks
+  them and moves any shop spot they want elsewhere (`tools/data/queens/`). Also answered that day: arrive at the corner of 150th and 12th Rd; "Enter" door prompts stay.
+>>>>>>> origin/main
 - Play ATB combat (now on main): Wait and Active, mode/speed have no options screen yet; open
   design list in #50 (Darius damage share, win rates against target, which moves charge).
 - Sergio walk proposal (#61): merged as source only, the game still uses the current walk.
@@ -57,7 +63,9 @@ combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, AD
 - Combat is ATB (ADR 0037): tests and sims run Wait mode with instant decisions
   (`Battle.realtime` off); a charged move lands later, so a test that needs its result must
   step the fight (see `_landed` in `tests/unit/test_kits.gd`).
-- World's Borough: James walks the grayboxes and says which area to build first.
+- Queens: exploration art, townspeople, shop data and encounters for the six areas.
+- `tools/build_queens_venues.gd` fails on `ROOM_LOOKS` (it did before ADR 0038); venue scenes are
+  edited in place until it is fixed.
 
 ## Known gotchas
 

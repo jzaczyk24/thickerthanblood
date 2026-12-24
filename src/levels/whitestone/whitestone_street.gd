@@ -17,13 +17,16 @@ const DRIVE_PROMPT: String = """== start
 ~ do drive_whitestone_car
 -> END
 == queens
-* PLACEHOLDER: Astoria (the boxing gym). -> astoria_gym
-* PLACEHOLDER: Flushing (the club). -> flushing_club
-* PLACEHOLDER: Jackson Heights (the restaurant). -> jackson_heights_restaurant
+* PLACEHOLDER: Astoria. -> astoria_gym
+* PLACEHOLDER: Flushing. -> flushing_club
+* PLACEHOLDER: Jackson Heights. -> jackson_heights_restaurant
 * PLACEHOLDER: more... -> queens_more
 == queens_more
-* PLACEHOLDER: Jamaica (Darius's storefront). -> jamaica_storefront
-* PLACEHOLDER: Long Island City (the warehouse). -> lic_warehouse
+* PLACEHOLDER: Jamaica. -> jamaica_storefront
+* PLACEHOLDER: Long Island City. -> lic_warehouse
+* PLACEHOLDER: Malba. -> malba
+* PLACEHOLDER: more... -> queens_last
+== queens_last
 * PLACEHOLDER: the EMS station. -> ems_station
 * PLACEHOLDER: the underground wrestling card. -> underground_venue
 * PLACEHOLDER: never mind. -> END
@@ -42,6 +45,9 @@ const DRIVE_PROMPT: String = """== start
 == lic_warehouse
 ~ do drive_to_lic_warehouse
 -> END
+== malba
+~ do drive_to_malba
+-> END
 == ems_station
 ~ do drive_to_ems_station
 -> END
@@ -50,13 +56,19 @@ const DRIVE_PROMPT: String = """== start
 -> END
 """
 ## Where the car goes besides the other end of 14th Avenue (ADR 0020):
-## stand-in interiors for the optional fights, teachers and weapon stories
-## until those neighborhoods are built. Their doors come back to 14th Avenue
-## west, where the car is then parked.
+## the interiors for the optional fights, teachers and weapon stories. A venue
+## in a built neighborhood is reached on foot from where the car stops there
+## (ADR 0038); the others are still driven straight into.
 const VENUES_DIR: String = "res://src/levels/queens/"
 const VENUES: Array[StringName] = [&"astoria_gym", &"flushing_club", &"jackson_heights_restaurant",
 	&"jamaica_storefront", &"lic_warehouse", &"ems_station", &"underground_venue"]
 const DRIVE_TO: String = "drive_to_"
+## Where the car can stop outside Whitestone: the neighborhood each venue (or
+## the drive choice itself) is in.
+const HOODS: Dictionary = {&"astoria_gym": "astoria", &"flushing_club": "flushing",
+	&"jackson_heights_restaurant": "jackson_heights", &"jamaica_storefront": "jamaica",
+	&"lic_warehouse": "long_island_city", &"malba": "malba"}
+const HOOD_DIR: String = "res://src/levels/queens/streets/"
 
 ## True on the east level (150th St to Clintonville St).
 @export var is_east: bool = false
@@ -102,13 +114,18 @@ func drive() -> void:
 		get_tree().change_scene_to_file.call_deferred(target)
 
 
-## Drives to one of [constant VENUES]. Coming back, the car is on the west end.
+## Drives to a place outside Whitestone: onto its neighborhood's street, or
+## straight in where there's none. Coming back, the car is on the west end.
 func drive_to(venue: StringName) -> void:
-	if not VENUES.has(venue):
+	if not VENUES.has(venue) and not HOODS.has(venue):
 		return
 	GameState.set_flag(PARKED_EAST, false)
 	var target: String = venue_path(venue)
-	GameState.set_location(target, &"entrance")
+	var spawn: StringName = &"entrance"
+	if HOODS.has(venue):
+		target = HOOD_DIR + String(HOODS[venue]) + ".tscn"
+		spawn = &"car"
+	GameState.set_location(target, spawn)
 	if is_inside_tree():
 		get_tree().change_scene_to_file.call_deferred(target)
 

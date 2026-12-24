@@ -9,7 +9,7 @@ extends Resource
 @export var reward_money: int = 0
 ## Given once, on the first win.
 @export var reward_items: Array[ItemData] = []
-## XP each fighter gets on the first win, in full, fallen or not (ADR 0038).
+## XP each fighter gets on the first win, in full, fallen or not (ADR 0039).
 ## Leave it at 0 for a challenge: [member ChallengeData.reward_xp] is its own.
 @export var xp_reward: int = 0
 ## The trigger only appears once this story flag is set; empty for always.

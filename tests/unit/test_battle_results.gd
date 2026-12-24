@@ -1,5 +1,5 @@
 extends TestCase
-## The record of what a finished fight paid (ADR 0039): it matches what the
+## The record of what a finished fight paid (ADR 0040): it matches what the
 ## party really received, is handed over once and is never written twice.
 
 const STREET: EncounterData = preload("res://data/encounters/pizzeria_street.tres")

@@ -1,5 +1,5 @@
 extends TestCase
-## XP, levels and growth (ADR 0038): the curve, who earns what and when,
+## XP, levels and growth (ADR 0039): the curve, who earns what and when,
 ## condition through a level up, and saves old and new.
 
 const STREET: EncounterData = preload("res://data/encounters/pizzeria_street.tres")

@@ -44,7 +44,7 @@ extends Resource
 @export var reward_items: Array[ItemData] = []
 @export var reward_money: int = 0
 ## XP for the first counted win. 0 everywhere until James sets numbers;
-## rematches never give any (ADR 0038).
+## rematches never give any (ADR 0039).
 @export var reward_xp: int = 0
 @export var set_flags: Array[StringName] = []
 @export var progression_event: StringName = &""

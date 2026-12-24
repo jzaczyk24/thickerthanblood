@@ -1,6 +1,6 @@
 # XP, levels and growth
 
-Tuning defaults, open to James's review (ADR 0038). Nothing here approves a level cap or an
+Tuning defaults, open to James's review (ADR 0039). Nothing here approves a level cap or an
 endgame curve: the thresholds simply stop at level 50. Print these tables from the live data
 with `godot --headless --path . -s res://tests/sim/leveling_sim.gd`.
 

@@ -1,6 +1,6 @@
 class_name LevelCurve
 extends Resource
-## How much XP each level takes (ADR 0038): one curve for everybody, in
+## How much XP each level takes (ADR 0039): one curve for everybody, in
 ## data/progression/level_curve.tres. Read-only at runtime. Where the list
 ## ends is where the authored data ends, not an approved level cap.
 
