@@ -18,6 +18,7 @@
 [ext_resource type="Resource" path="res://data/abilities/darius/no_refunds.tres" id="15_okxil"]
 [ext_resource type="Resource" path="res://data/abilities/darius/final_sale.tres" id="16_km44k"]
 [ext_resource type="Resource" path="res://data/abilities/darius/run_it_back.tres" id="17_aylo3"]
+[ext_resource type="Resource" path="res://data/progression/growth/darius.tres" id="90_growth"]
 
 [sub_resource type="Resource" id="Resource_i1yoh"]
 script = ExtResource("1_dor16")
@@ -34,6 +35,7 @@ script = ExtResource("3_a5lww")
 id = &"darius"
 display_name = "Darius"
 base_stats = SubResource("Resource_i1yoh")
+growth = ExtResource("90_growth")
 skills = Array[ExtResource("4_1wive")]([ExtResource("6_i1yoh"), ExtResource("7_6v4yx"), ExtResource("8_ve5n3"), ExtResource("9_qcr7y"), ExtResource("10_lyapr"), ExtResource("11_5gnot"), ExtResource("12_f2f4d"), ExtResource("13_p2k7q"), ExtResource("14_1sfjo"), ExtResource("15_okxil"), ExtResource("16_km44k"), ExtResource("17_aylo3")])
 kit = ExtResource("2_omd1x")
 favored_families = Array[int]([9, 1, 4])

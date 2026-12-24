@@ -8,10 +8,23 @@ signal stamina_changed(current: int, maximum: int)
 signal defeated
 ## Something was put on or taken off.
 signal equipment_changed
+## XP reached a higher level.
+signal leveled_up(level: int)
+
+## Where XP stops counting, far past the last level.
+const MAX_XP: int = 9999999
 
 var data: CharacterData
 var health: int
 var stamina: int
+## Total XP earned, never spent; the level comes from it. Setting it heals
+## nobody: use [method gain_xp] for an award.
+var xp: int = 0:
+	set(value):
+		xp = clampi(value, 0, MAX_XP)
+		health = mini(health, get_max_health())
+		stamina = mini(stamina, get_max_stamina())
+var curve: LevelCurve = LevelCurve.get_default()
 ## EquipmentData.Slot -> what's worn there.
 var _equipped: Dictionary[int, EquipmentData] = {}
 ## EquipmentData.Slot -> cosmetic override shown instead of what's worn.
@@ -45,8 +58,47 @@ func _init(character: CharacterData) -> void:
 	stamina = get_max_stamina()
 
 
-## Final stats: base stats (raised by a base-stat piece such as Ettore's
-## Watch, before anything else) plus every worn piece's modifiers.
+func get_level() -> int:
+	return curve.get_level(xp)
+
+
+## XP still missing for the next level, or 0 at the last one.
+func get_xp_to_next() -> int:
+	return curve.get_xp_to_next(xp)
+
+
+## How far through the current level, 0 to 1 (1 at the last one).
+func get_level_progress() -> float:
+	return curve.get_progress(xp)
+
+
+## Earns [param amount] XP (nothing for zero or less), through as many
+## levels as it reaches. Growth heals nothing: whoever is standing is
+## missing exactly as much HP and SP as before, whoever is knocked out stays
+## out. Returns the levels gained.
+func gain_xp(amount: int) -> int:
+	if amount <= 0:
+		return 0
+	var level: int = get_level()
+	var max_health: int = get_max_health()
+	var max_stamina: int = get_max_stamina()
+	# Clamped before adding, so no amount can wrap around.
+	xp += mini(amount, MAX_XP)
+	var gained: int = get_level() - level
+	if gained <= 0:
+		return 0
+	if not is_defeated():
+		health += maxi(get_max_health() - max_health, 0)
+		stamina += maxi(get_max_stamina() - max_stamina, 0)
+	health_changed.emit(health, get_max_health())
+	stamina_changed.emit(stamina, get_max_stamina())
+	leveled_up.emit(get_level())
+	return gained
+
+
+## Final stats: permanent stats (base plus level growth, raised by a
+## base-stat piece such as Ettore's Watch before anything else) plus every
+## worn piece's modifiers.
 func get_stats() -> StatBlock:
 	return _stats_for(_equipped)
 
@@ -62,9 +114,17 @@ func stats_with(slot: EquipmentData.Slot, item: EquipmentData) -> StatBlock:
 	return _stats_for(worn)
 
 
-## Base stats only, with no equipment at all (equipment disabled).
+## Permanent stats: base stats plus level growth, with no equipment at all
+## (equipment disabled). A copy: the character's data never changes.
 func get_base_stats() -> StatBlock:
-	return data.base_stats
+	return _permanent_stats().duplicate() as StatBlock
+
+
+## The authored block itself while there is no growth yet: never hand it out.
+func _permanent_stats() -> StatBlock:
+	if data.growth == null or get_level() == 1:
+		return data.base_stats
+	return StatBlock.sum(data.base_stats, data.growth.get_bonus(get_level()))
 
 
 static func _scaled(block: StatBlock, percent: int) -> StatBlock:
@@ -81,7 +141,7 @@ func _stats_for(worn: Dictionary[int, EquipmentData]) -> StatBlock:
 	var percent: int = 0
 	for item: EquipmentData in worn.values():
 		percent = maxi(percent, item.base_stat_percent)
-	var total: StatBlock = _scaled(data.base_stats, percent)
+	var total: StatBlock = _scaled(_permanent_stats(), percent)
 	for item: EquipmentData in worn.values():
 		total = StatBlock.sum(total, item.modifiers)
 	return total

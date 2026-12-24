@@ -62,6 +62,9 @@ var has_return_point: bool = false
 ## ("facing") and where their companion walks, from them ("companion").
 ## [Level] uses it once on arrival. Never saved.
 var seam_crossing: Dictionary[StringName, Vector2] = {}
+## Time played, in seconds: everything outside the title screen, except
+## while the game is paused. Saved.
+var playtime_seconds: float = 0.0
 ## Tallies from the last fight (items used, counters landed, turns), for
 ## challenge rules. Set by the combat scene before finish_encounter.
 var last_battle: Dictionary = {}
@@ -83,6 +86,12 @@ func _init() -> void:
 		else:
 			set_flag(flag, value))
 	progression.grant_item = func(item: ItemData) -> void: party.acquire(item)
+
+
+func _process(delta: float) -> void:
+	var scene: Node = get_tree().current_scene
+	if scene != null and scene.scene_file_path != TITLE_SCENE:
+		playtime_seconds += delta
 
 
 ## A loot source (a container, a truck box, a prize) already emptied.
@@ -121,6 +130,7 @@ func reset() -> void:
 	Challenges.requested = &""
 	last_battle = {}
 	after_fight_dialogue = ""
+	playtime_seconds = 0.0
 	money = STARTING_MONEY
 	player = _new_player()
 	inventory.clear()
@@ -239,8 +249,9 @@ func set_location(new_level_path: String, new_spawn: StringName) -> void:
 
 
 ## Brings [param id] (a file in data/characters/) into the party for good, at
-## full health and stamina, or finds them if they're already in it. Null if
-## there is no such character.
+## full health and stamina and no lower than the level they join at
+## ([member GrowthData.join_level]), or finds them, unchanged, if they're
+## already in it. Null if there is no such character.
 func join_party(id: StringName) -> CharacterState:
 	var member: CharacterState = party.get_member(id)
 	if member != null:
@@ -250,6 +261,8 @@ func join_party(id: StringName) -> CharacterState:
 	if character == null:
 		return null
 	member = CharacterState.new(character)
+	if character.growth != null:
+		member.gain_xp(member.curve.get_xp_for(character.growth.join_level))
 	party.add_member(member)
 	return member
 
@@ -267,6 +280,21 @@ func get_encounter_allies(fight: EncounterData) -> Array[CharacterState]:
 	return allies
 
 
+## Everyone on the party's side in [param fight]: Sergio, then
+## [method get_encounter_allies].
+func get_encounter_fighters(fight: EncounterData) -> Array[CharacterState]:
+	var fighters: Array[CharacterState] = [player]
+	fighters.append_array(get_encounter_allies(fight))
+	return fighters
+
+
+## Gives each of [param members] [param amount] XP in full: nobody splits
+## it, and nobody who wasn't there gets any.
+func award_xp(members: Array[CharacterState], amount: int) -> void:
+	for member: CharacterState in members:
+		member.gain_xp(amount)
+
+
 ## Remembers the fight and where the player is standing in the current
 ## level. The caller then changes to the combat scene.
 func start_encounter(fight: EncounterData, at: Vector2, facing: Vector2) -> void:
@@ -282,8 +310,7 @@ func start_encounter(fight: EncounterData, at: Vector2, facing: Vector2) -> void
 func finish_encounter(won: bool) -> String:
 	var fight: EncounterData = encounter
 	encounter = null
-	var fighters: Array[CharacterState] = [player]
-	fighters.append_array(get_encounter_allies(fight))
+	var fighters: Array[CharacterState] = get_encounter_fighters(fight)
 	# Optional challenges keep their own record (wins, rematches, rewards).
 	if fight != null:
 		Challenges.on_encounter_finished(fight, won, last_battle)
@@ -295,8 +322,9 @@ func finish_encounter(won: bool) -> String:
 	if not won:
 		has_return_point = false
 		return GAME_OVER_SCENE
-	_back_on_their_feet(fighters)
 	if fight != null and not is_flag_set(fight.get_won_flag()):
+		# Before anyone gets up, so whoever fell still walks away with 1 HP.
+		award_xp(fighters, fight.xp_reward)
 		if fight.reward_money > 0:
 			add_money(fight.reward_money)
 		for item: ItemData in fight.reward_items:
@@ -307,6 +335,7 @@ func finish_encounter(won: bool) -> String:
 				party.acquire(item)
 		set_flag(fight.get_won_flag())
 		after_fight_dialogue = fight.after_dialogue
+	_back_on_their_feet(fighters)
 	# Shared fights build the bonds of everyone who fought.
 	var ids: Array[StringName] = []
 	for member: CharacterState in fighters:
@@ -318,8 +347,7 @@ func finish_encounter(won: bool) -> String:
 ## Ends the fight in progress without a result (the party got away): no
 ## reward, no won flag. Returns the scene to go back to.
 func leave_encounter() -> String:
-	var fighters: Array[CharacterState] = [player]
-	fighters.append_array(get_encounter_allies(encounter))
+	var fighters: Array[CharacterState] = get_encounter_fighters(encounter)
 	_back_on_their_feet(fighters)
 	encounter = null
 	return level_path

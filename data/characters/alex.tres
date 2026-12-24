@@ -16,6 +16,7 @@
 [ext_resource type="Resource" path="res://data/abilities/alex/consider_this_a_warning.tres" id="14_7hltv"]
 [ext_resource type="Resource" path="res://data/abilities/alex/executive_decision.tres" id="15_olfrf"]
 [ext_resource type="Resource" path="res://data/abilities/alex/the_sit_down.tres" id="16_08k7a"]
+[ext_resource type="Resource" path="res://data/progression/growth/alex.tres" id="90_growth"]
 
 [sub_resource type="Resource" id="Resource_lmc5u"]
 script = ExtResource("1_piwjo")
@@ -32,6 +33,7 @@ script = ExtResource("4_11h50")
 id = &"alex"
 display_name = "Alex"
 base_stats = SubResource("Resource_lmc5u")
+growth = ExtResource("90_growth")
 skills = Array[ExtResource("5_eckyb")]([ExtResource("7_jmkkb"), ExtResource("8_ot0nw"), ExtResource("9_i7qhk"), ExtResource("10_qpwdo"), ExtResource("11_qv7ka"), ExtResource("12_ilih5"), ExtResource("13_6fyvu"), ExtResource("14_7hltv"), ExtResource("15_olfrf"), ExtResource("16_08k7a")])
 kit = ExtResource("3_lmc5u")
 favored_families = Array[int]([2, 7])

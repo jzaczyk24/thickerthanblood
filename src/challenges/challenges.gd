@@ -194,6 +194,7 @@ static func _reward(challenge: ChallengeData) -> PackedStringArray:
 	if challenge.reward_money > 0:
 		GameState.add_money(challenge.reward_money)
 		notes.append(_money_line(challenge.reward_money))
+	GameState.award_xp(GameState.get_encounter_fighters(challenge.encounter), challenge.reward_xp)
 	for item: ItemData in challenge.reward_items:
 		GameState.party.acquire(item)
 		notes.append("Received %s." % item.display_name)

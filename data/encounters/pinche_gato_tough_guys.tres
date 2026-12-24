@@ -11,3 +11,4 @@ enemies = Array[Resource]([ExtResource("2_a"), ExtResource("3_b")])
 allies = Array[StringName]([&"alex"])
 escalation = -60
 after_dialogue = "res://data/dialogue/pinche_gato_after_fight.txt"
+xp_reward = 60

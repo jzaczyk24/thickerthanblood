@@ -122,7 +122,7 @@ func test_corrupt_files_read_as_no_save_and_never_crash() -> void:
 	var bad: Array[String] = [
 		"", "not json at all", "[1, 2, 3]", "{}", "null",
 		good.substr(0, good.length() / 2),
-		good.replace("\"version\":1", "\"version\":99"),
+		good.replace("\"version\":%d" % SaveGame.VERSION, "\"version\":99"),
 		good.replace("\"members\"", "\"nobody\""),
 		good.replace(LEVEL, "res://no/such/level.tscn"),
 	]
@@ -137,7 +137,7 @@ func test_corrupt_files_read_as_no_save_and_never_crash() -> void:
 func test_restore_refuses_unusable_data_and_keeps_state() -> void:
 	var state: GameStateNode = _played()
 	assert_true(not SaveGame.restore(state, {}), "empty")
-	assert_true(not SaveGame.restore(state, {"version": 1, "money": 5}), "missing parts")
+	assert_true(not SaveGame.restore(state, {"version": SaveGame.VERSION, "money": 5}), "missing parts")
 	assert_eq(state.money, 1234, "untouched")
 	assert_true(state.is_flag_set(&"met_counter_guy"), "untouched flags")
 

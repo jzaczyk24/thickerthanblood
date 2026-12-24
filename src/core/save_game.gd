@@ -8,10 +8,19 @@ extends RefCounted
 ##
 ## Saved: money, every flag (story, quests, progression and looted sources
 ## all live there), where the player stands, the party with each member's
-## health and stamina, the bag, and who wears what. Not saved: a fight in
-## progress (saving is only offered while walking).
+## XP, health and stamina, the bag, who wears what and the time played. Not
+## saved: a fight in progress (saving is only offered while walking), and
+## levels and stats, which always come from the XP.
+##
+## Version 2 (ADR 0038) added XP and playtime. Version 1 files still load:
+## [method migrate] brings them up to date in memory, the file itself only
+## changes at the next save.
 
-const VERSION: int = 1
+const VERSION: int = 2
+## The fights that existed before XP did: a version 1 save that won them
+## gets their XP, and nothing else, on loading.
+const BEFORE_XP: Array[String] = ["res://data/encounters/pizzeria_street.tres",
+		"res://data/encounters/pinche_gato_tough_guys.tres"]
 
 ## Overridable so tests never touch the player's real save.
 static var path: String = "user://save.json"
@@ -36,6 +45,7 @@ static func snapshot(state: GameStateNode, position: Vector2, facing: Vector2) -
 	for member: CharacterState in state.party.members:
 		members.append({
 			"id": String(member.data.id),
+			"xp": member.xp,
 			"health": member.health,
 			"stamina": member.stamina,
 			"loaded_rounds": member.loaded_rounds,
@@ -47,6 +57,7 @@ static func snapshot(state: GameStateNode, position: Vector2, facing: Vector2) -
 	return {
 		"version": VERSION,
 		"money": state.money,
+		"playtime": state.playtime_seconds,
 		"flags": flags,
 		"location": {
 			"level": state.level_path,
@@ -65,7 +76,9 @@ static func snapshot(state: GameStateNode, position: Vector2, facing: Vector2) -
 static func restore(state: GameStateNode, data: Dictionary) -> bool:
 	if not _is_valid(data):
 		return false
+	data = migrate(data)
 	state.reset()
+	state.playtime_seconds = _number(data.get("playtime"))
 	state.money = int(data["money"])
 	for entry: Variant in data["flags"]:
 		var row: Array = entry
@@ -90,13 +103,18 @@ static func restore(state: GameStateNode, data: Dictionary) -> bool:
 	var equipment: Variant = data.get("equipment", {})
 	if equipment is Dictionary:
 		state.party.load_equipment(equipment, EquipmentCatalog.find)
-	# Health last: worn gear raises the maximum.
+	# Health last: levels and worn gear raise the maximum.
 	for entry: Variant in saved_members:
 		var saved: Dictionary = entry
 		var member: CharacterState = state.party.get_member(StringName(String(saved["id"])))
 		if member != null:
+			# A member whose XP is missing keeps what they joined with.
+			if saved.has("xp"):
+				member.xp = int(_number(saved["xp"], CharacterState.MAX_XP))
 			member.health = clampi(int(saved["health"]), 0, member.get_max_health())
 			member.stamina = clampi(int(saved["stamina"]), 0, member.get_max_stamina())
+			# After the condition, so old wins level up like new ones do.
+			member.gain_xp(int(_number(saved.get("xp_credit"), CharacterState.MAX_XP)))
 			member.health_changed.emit(member.health, member.get_max_health())
 			member.stamina_changed.emit(member.stamina, member.get_max_stamina())
 	var place: Dictionary = data["location"]
@@ -105,6 +123,44 @@ static func restore(state: GameStateNode, data: Dictionary) -> bool:
 	state.return_facing = Vector2(float(place.get("facing_x", 0.0)), float(place.get("facing_y", 1.0)))
 	state.has_return_point = true
 	return true
+
+
+## [param data], a usable save of any known version, in today's format. A
+## new Dictionary: the same file always gives the same result. From version
+## 1: no playtime (0), and each member starts from 0 XP with the XP of every
+## fight in [constant BEFORE_XP] they won as "xp_credit", which
+## [method restore] awards the way a win does. Flags, money, items and
+## drops stay exactly as saved.
+static func migrate(data: Dictionary) -> Dictionary:
+	var out: Dictionary = data.duplicate(true)
+	if int(out["version"]) >= VERSION:
+		return out
+	out["version"] = VERSION
+	out["playtime"] = 0.0
+	var won: Dictionary[StringName, bool] = {}
+	for entry: Variant in out["flags"]:
+		var row: Array = entry
+		if String(row[1]) == "b" and bool(row[2]):
+			won[StringName(String(row[0]))] = true
+	for entry: Variant in out["members"]:
+		var saved: Dictionary = entry
+		var id_ := StringName(String(saved["id"]))
+		var credit: int = 0
+		for fight_path: String in BEFORE_XP:
+			var fight: EncounterData = load(fight_path) as EncounterData
+			if fight != null and won.has(fight.get_won_flag()) and (id_ == &"player" or fight.allies.has(id_)):
+				credit += fight.xp_reward
+		saved["xp"] = 0
+		saved["xp_credit"] = credit
+	return out
+
+
+## A saved number between 0 and [param highest], or 0 if it isn't one.
+static func _number(value: Variant, highest: float = 1.0e12) -> float:
+	if not (value is float or value is int):
+		return 0.0
+	var number: float = value
+	return 0.0 if is_nan(number) else clampf(number, 0.0, highest)
 
 
 ## Writes [param data] to the slot, through a temporary file so a crash
@@ -155,7 +211,8 @@ static func delete() -> void:
 
 
 static func _is_valid(data: Dictionary) -> bool:
-	if int(data.get("version", 0)) != VERSION:
+	var version: int = int(data.get("version", 0))
+	if version < 1 or version > VERSION:
 		return false
 	for key: String in ["money", "flags", "location", "members", "bag"]:
 		if not data.has(key):
