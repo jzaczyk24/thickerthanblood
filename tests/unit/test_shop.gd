@@ -122,9 +122,13 @@ func test_item_menu_opens_and_eats() -> void:
 	await physics_frames(2)
 	await _press(&"menu_open")
 	assert_true(menu.is_open(), "menu_open opens it")
+	await _press(&"interact")  # Items
+	assert_eq(menu.mode, ItemMenu.Mode.ITEMS)
 	await _press(&"interact")
 	assert_eq(GameState.player.health, before + SLICE.restore_health, "healed")
 	assert_eq(GameState.inventory.get_count(SLICE), 0, "eaten")
+	await _press(&"cancel")
+	assert_eq(menu.mode, ItemMenu.Mode.MAIN, "cancel backs out of the items")
 	await _press(&"cancel")
 	assert_true(not menu.is_open(), "cancel closes")
 
@@ -167,7 +171,10 @@ func test_full_pizzeria_loop_buy_and_eat() -> void:
 	assert_true(level.player.controls_enabled, "free to move after leaving the shop")
 	await _press(&"menu_open")
 	assert_true(level.item_menu.is_open(), "item menu")
-	await _press(&"interact")
+	await _press(&"interact")  # Items
+	await _press(&"interact")  # the slice
+	if level.item_menu.mode == ItemMenu.Mode.PICK:
+		await _press(&"interact")  # on Sergio
 	assert_eq(GameState.player.health, start_health + SLICE.restore_health, "recovered HP")
 
 

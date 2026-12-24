@@ -85,7 +85,11 @@ func test_long_choices_wrap_beside_a_portrait() -> void:
 
 
 func test_long_item_menu_scrolls_and_stays_on_screen() -> void:
+	for file: String in DirAccess.get_files_at("res://data/items"):
+		if file.ends_with(".tres"):
+			GameState.inventory.add(load("res://data/items/" + file))
 	var menu: ItemMenu = await _item_menu()
+	await _press(&"interact")  # Items
 	var count: int = menu.get_options().size()
 	assert_true(count > ListMenu.MAX_ROWS, "enough rows to scroll: %d" % count)
 	assert_true(menu.get_visible_rows().size() <= ListMenu.MAX_ROWS)
@@ -116,7 +120,7 @@ func test_long_sell_list_stays_on_screen() -> void:
 
 func test_esc_in_a_submenu_only_steps_back() -> void:
 	var menu: ItemMenu = await _item_menu()
-	var row: int = menu.get_options().size() - 3  # Challenges
+	var row: int = (menu._rows as Array).find("challenges")
 	menu._select(row)
 	await _press(&"interact")
 	assert_eq(menu.mode, ItemMenu.Mode.CHALLENGES)

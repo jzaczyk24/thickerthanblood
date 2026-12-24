@@ -16,6 +16,10 @@ combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, AD
 
 ## Waiting on James
 
+- Field menu (Playtest 05 section 1): built on James's art05 menu pieces with the default font.
+  No per-skill unlock conditions exist in data, so Skills shows only each ultimate's meter
+  requirement. Screenshots: `thicker-than-blood/playtest-05/menu/` in project files.
+
 - XP and levels (Playtest 05, ADR 0039, 0040, `docs/LEVELING.md`): curve, growth, join levels for
   Tina and Darius, and challenge XP (0 for now) are tuning defaults to review.
 - Queens: the six areas outside Whitestone are built with placeholder art (ADR 0038). James walks

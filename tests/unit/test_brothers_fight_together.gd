@@ -360,14 +360,11 @@ func test_the_item_menu_feeds_alex() -> void:
 	var menu := ItemMenu.new()
 	tree.root.add_child(menu)
 	menu.open()
-	var switch: int = -1
-	for i: int in menu.get_options().size():
-		if menu.get_options()[i].contains("pick to switch"):
-			switch = i
-	assert_true(switch >= 0, "a row to choose the brother")
-	menu._on_pick(switch)
-	assert_true(menu.get_options()[switch].contains("Alex"), menu.get_options()[switch])
+	menu._on_pick((menu._rows as Array).find("items"))
 	menu._on_pick(0)
+	assert_eq(menu.mode, ItemMenu.Mode.PICK, "asks which brother")
+	assert_eq(menu.get_options(), PackedStringArray(["Sergio", "Alex"]))
+	menu._on_pick(1)
 	assert_eq(alex.health, 80, "Alex ate it")
 	assert_eq(GameState.player.health, 50, "Sergio didn't")
 	assert_true(menu.get_message().contains("Alex"), menu.get_message())

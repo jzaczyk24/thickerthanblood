@@ -1,38 +1,64 @@
 class_name ItemMenu
 extends ListMenu
-## The party's items and equipment, opened with menu_open while walking.
-## Picking food feeds it to the chosen member; picking a carried piece puts
-## it on them in its usual slot. Below the items: who is chosen (when more
-## than one is in the party; pick to switch), then their eight slots
-## (docs/COMBAT_DESIGN.md, "Equipment"). Picking a slot lists what could go
-## there, with a comparison of stats, passives and the party's next turns
-## for whichever piece is highlighted; it also changes the slot's look.
-## Cancel steps back out. A stand-in for the pause menu (task 13).
+## The field menu, opened with menu_open while walking: every party member
+## on the left, the commands on the right (James, playtest 05; drawn by
+## [FieldMenuView]). Items feeds food or puts a carried piece on a chosen
+## member. Equipment lists their eight slots (docs/COMBAT_DESIGN.md,
+## "Equipment"); picking one lists what could go there, with a comparison of
+## stats, passives and the party's next turns for whichever piece is
+## highlighted; it also changes the slot's look. With company, Equipment,
+## Status and Skills first ask who; the shoulder buttons change who without
+## leaving the section. Cancel steps back one screen. The world is paused
+## while the menu is open.
 ## Resale goods live in their own Valuables category (ADR 0018): one row
 ## opens it, showing each one's base value, rarity and inspection copy.
 ## Valuables do nothing here; picking one twice discards it.
 
 signal used(item: ItemData)
 
-enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS, CHALLENGES, KEY_ITEMS }
+enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS, CHALLENGES, KEY_ITEMS, ITEMS, PICK, EQUIP, STATUS, SKILLS }
+
+## Rows of a list shown at once; the rest scroll.
+const LIST_ROWS: int = 7
+const LIST_ROW_HEIGHT: float = 18.0
+## Button names by pad family, for the help strip.
+const PAD_BACK: Dictionary[String, String] = {"playstation": "○", "nintendo": "A", "xbox": "B"}
+const PAD_SHOULDERS: Dictionary[String, String] = {"playstation": "L1/R1", "nintendo": "L/R", "xbox": "LB/RB"}
 
 var mode: Mode = Mode.MAIN
-## Whose equipment is showing (index into the party).
+## Who Equipment, Status, Skills and Items act on (index into the party).
 var member_index: int = 0
 ## The slot being changed in SLOT and LOOK modes.
 var slot: EquipmentData.Slot = EquipmentData.Slot.HEADGEAR
 
-var _items: Array[ItemData] = []
-## MAIN rows: what each row is. SLOT and LOOK rows: the piece (null for
-## "take off" / "show what's worn") or a command string.
+## What each row is: a command string (MAIN), an item, a slot, a member
+## (PICK), or for SLOT and LOOK the piece (null for "take off" / "show what's
+## worn").
 var _rows: Array = []
 ## The valuable picked once in VALUABLES mode: picked again, it's discarded.
 var _discarding: ItemData
 ## Wired by the level.
 var pause_menu: PauseMenu
+## Wired by the level: names the place and holds the map.
+var level: Level
 ## The row each submenu was opened from, to come back to.
 var _main_row: int = 0
 var _slot_row: int = 0
+var _item_row: int = 0
+## PICK: where the chosen member goes (ITEMS with [member _pending], or a
+## section).
+var _pick_for: Mode = Mode.EQUIP
+var _pending: ItemData
+## The command the open submenu belongs to.
+var _origin: String = ""
+var _view: FieldMenuView
+var _root: Control
+var _hint: Label
+## Set while the menu stays up as another screen (Relationships).
+var _keep_paused: bool = false
+## This menu paused the tree, so it unpauses it.
+var _paused_tree: bool = false
+var _map_up: CanvasLayer
 ## First Broken Titanium Laptop inspection with Darius in the party, verbatim
 ## from docs/QUEENS_DEEP_CUTS.md. Played once (flag).
 const LAPTOP_FLAG: StringName = &"seen_broken_laptop_with_darius"
@@ -41,9 +67,53 @@ const LAPTOP_LINES: String = "DARIUS: Why’s the screen pointing the other way?
 var last_lines: String = ""
 
 
+func _init() -> void:
+	super()
+	# The menu pauses the world; it has to keep running itself.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _build() -> void:
+	_root = Control.new()
+	_root.name = "Panel"
+	_root.size = SCREEN
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_root)
+	_view = FieldMenuView.new()
+	_view.menu = self
+	_view.size = SCREEN
+	_root.add_child(_view)
+	_title = FieldMenuView.make_label(14, FieldMenuView.GOLD)
+	_title.clip_text = true
+	_more_up = FieldMenuView.make_label(11, FieldMenuView.CYAN)
+	_list = VBoxContainer.new()
+	_list.add_theme_constant_override(&"separation", 0)
+	_more_down = FieldMenuView.make_label(11, FieldMenuView.CYAN)
+	_message = FieldMenuView.make_label(12, FieldMenuView.GOLD)
+	_message.clip_text = true
+	_footer = FieldMenuView.make_label(11, FieldMenuView.IVORY)
+	_footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint = FieldMenuView.make_label(12, FieldMenuView.IVORY)
+	_hint.clip_text = true
+	for node: Control in [_title, _more_up, _list, _more_down, _footer, _message, _hint]:
+		_root.add_child(node)
+
+
+func _input(event: InputEvent) -> void:
+	if is_open():
+		InteractPrompt.note_input(event)
+
+
 func _physics_process(delta: float) -> void:
 	if not is_open():
-		if is_instance_valid(player) and player.controls_enabled and _guard.take(&"menu_open"):
+		if _map_up != null:
+			if not _map_up.call(&"is_open") and is_instance_valid(player) and player.controls_enabled:
+				_map_up = null
+				open()
+				_select(maxi(_rows.find("map"), 0))
+			return
+		if is_instance_valid(player) and player.controls_enabled and not get_tree().paused \
+				and _guard.take(&"menu_open"):
 			open()
 		return
 	# Back first: Esc is both cancel and menu_open, and in a submenu it steps
@@ -54,28 +124,74 @@ func _physics_process(delta: float) -> void:
 	if _guard.take(&"menu_open"):
 		close()
 		return
+	if _guard.take(&"menu_prev"):
+		_cycle(-1)
+		return
+	if _guard.take(&"menu_next"):
+		_cycle(1)
+		return
+	if mode == Mode.EQUIP:
+		if Input.is_action_just_pressed(&"move_left"):
+			_select(wrapi(_selected - 1, 0, _options.size()))
+		elif Input.is_action_just_pressed(&"move_right"):
+			_select(wrapi(_selected + 1, 0, _options.size()))
 	super(delta)
 
 
-## The relationship menu, opened from the last row (ADR 0017).
+## The slot grid is two wide: up and down stay in their column.
+func _move(step: int) -> void:
+	super(step * 2 if mode == Mode.EQUIP else step)
+
+
+## Shoulder buttons: the next member, in the same section.
+func _cycle(step: int) -> void:
+	var count: int = get_party().members.size()
+	if count < 2 or mode in [Mode.MAIN, Mode.VALUABLES, Mode.QUESTS, Mode.CHALLENGES, Mode.KEY_ITEMS]:
+		return
+	member_index = wrapi(member_index + step, 0, count)
+	set_message("")
+	match mode:
+		Mode.PICK:
+			_select(member_index)
+		Mode.ITEMS:
+			_update_footer()
+			_layout()
+		Mode.SLOT:
+			var at: int = _selected
+			_show_slot()
+			_select(mini(at, _options.size() - 1))
+		Mode.LOOK:
+			_show_looks()
+		Mode.EQUIP:
+			_show_equip(_selected)
+		Mode.STATUS:
+			_show_status()
+		Mode.SKILLS:
+			_show_skills()
+
+
+## The relationship menu, opened from its command (ADR 0017).
 var relationships: RelationshipMenu
 
 
 func open_relationships() -> RelationshipMenu:
 	if relationships == null:
 		relationships = RelationshipMenu.new()
+		relationships.process_mode = Node.PROCESS_MODE_ALWAYS
 		relationships.player = player
 		relationships.closed.connect(_on_relationships_closed)
 		if get_parent() != null:
 			add_sibling(relationships)
 		else:
 			add_child(relationships)
+	_keep_paused = true
 	close()
+	_keep_paused = false
 	relationships.open()
 	return relationships
 
 
-## Closing Relationships goes back to the item menu, on its row.
+## Closing Relationships goes back to the field menu, on its row.
 func _on_relationships_closed() -> void:
 	if is_open():
 		return
@@ -87,7 +203,7 @@ func get_party() -> Party:
 	return GameState.party
 
 
-## The member whose equipment is showing.
+## The member being looked at.
 func get_member() -> CharacterState:
 	var members: Array[CharacterState] = get_party().members
 	return members[clampi(member_index, 0, members.size() - 1)]
@@ -95,15 +211,118 @@ func get_member() -> CharacterState:
 
 func open() -> void:
 	mode = Mode.MAIN
+	_map_up = null
+	_origin = ""
+	_pending = null
+	member_index = clampi(member_index, 0, get_party().members.size() - 1)
+	if is_inside_tree() and not get_tree().paused:
+		get_tree().paused = true
+		_paused_tree = true
 	_show_main()
 
 
+func close() -> void:
+	if not is_open():
+		return
+	super.close()
+	if _keep_paused or not _paused_tree:
+		return
+	# Unpause a tick later, so the closing press reaches nothing underneath.
+	await get_tree().physics_frame
+	if not is_open() and _paused_tree and (relationships == null or not relationships.is_open()):
+		_unpause()
+
+
+func _unpause() -> void:
+	_paused_tree = false
+	if pause_menu == null or not pause_menu.is_open():
+		get_tree().paused = false
+
+
+func _exit_tree() -> void:
+	if _paused_tree:
+		_unpause()
+
+
+## The command window: [id, label] rows, top to bottom.
+func get_commands() -> Array:
+	var out: Array = [["items", "Items"], ["equipment", "Equipment"], ["status", "Status"],
+			["skills", "Skills"], ["relationships", "Relationships"], ["map", "Map"], ["save", "Save"],
+			["key_items", "Key Items"], ["valuables", "Valuables"], ["quests", "Side stories"],
+			["challenges", "Challenges"]]
+	if pause_menu != null:
+		out.append(["pause", "Pause"])
+	return out
+
+
+## The command whose submenu is open.
+func get_origin() -> String:
+	return _origin
+
+
+## Why command [param id] can't be used now ("" if it can).
+func why_disabled(id: String) -> String:
+	if id == "save" and (GameState.encounter != null or not is_instance_valid(player)
+			or GameState.level_path.is_empty()):
+		return "Can't save here."
+	if id == "map" and _map() == null:
+		return "No map here."
+	return ""
+
+
+func _map() -> NeighborhoodMap:
+	if not is_instance_valid(level):
+		return null
+	return level.neighborhood_map if level.neighborhood_map != null else level.area_map
+
+
+## "Whitestone · 150th St": where the player is standing.
+func location_text() -> String:
+	var map: NeighborhoodMap = _map()
+	if map == null:
+		return ""
+	if map is AreaMap:
+		var area: AreaMap = map as AreaMap
+		return "%s · %s" % [area.area(), area.place()]
+	var spot: String = String(map.inside["name"]) if not map.inside.is_empty() else map.current_street()
+	return map.hood.display_name if spot.is_empty() else "%s · %s" % [map.hood.display_name, spot]
+
+
 func _show_main() -> void:
-	var m: CharacterState = get_member()
-	_items = GameState.inventory.get_non_valuables()
+	mode = Mode.MAIN
+	_origin = ""
+	_pending = null
 	_rows.clear()
 	var options := PackedStringArray()
-	for item: ItemData in _items:
+	for command: Array in get_commands():
+		var id: String = command[0]
+		var label: String = command[1]
+		match id:
+			"relationships":
+				label += "..."
+			"save":
+				label = "Save game"
+			"key_items":
+				label += " (%d)" % GameState.inventory.get_key_items().size()
+			"valuables":
+				label += " (%d)" % GameState.inventory.get_valuables().size()
+			"quests":
+				label += " (%d)..." % Quests.journal().size()
+			"challenges":
+				label += " (%d/%d)..." % [Challenges.done_count(), Challenges.get_all().size()]
+			"pause":
+				label = "Return to title or quit..."
+		options.append(label)
+		_rows.append(id)
+	show_list("", options, "")
+
+
+## The bag, minus valuables.
+func _show_items() -> void:
+	mode = Mode.ITEMS
+	_rows.clear()
+	var options := PackedStringArray()
+	for item: ItemData in GameState.inventory.get_non_valuables():
 		var line: String = "%s   x%d" % [item.display_name, GameState.inventory.get_count(item)]
 		if item is EquipmentData:
 			var gear: EquipmentData = item
@@ -113,33 +332,102 @@ func _show_main() -> void:
 			line += "   (keepsake)"
 		options.append(line)
 		_rows.append(item)
-	if _items.is_empty():
+	if _rows.is_empty():
 		options.append("(nothing)")
 		_rows.append(null)
-	options.append("Valuables (%d)" % GameState.inventory.get_valuables().size())
-	_rows.append("valuables")
-	options.append("Key Items (%d)" % GameState.inventory.get_key_items().size())
-	_rows.append("key_items")
-	if get_party().members.size() > 1:
-		options.append("Items and gear for: %s  (pick to switch)" % m.data.display_name)
-		_rows.append("member")
+	options.append("Back")
+	_rows.append("back")
+	show_list("Items", options, "")
+	_update_footer()
+
+
+## Who? Rows are the party, drawn as the party panel.
+func _show_pick(purpose: Mode) -> void:
+	mode = Mode.PICK
+	_pick_for = purpose
+	_rows.clear()
+	var options := PackedStringArray()
+	for m: CharacterState in get_party().members:
+		options.append(m.data.display_name)
+		_rows.append(m)
+	show_list("", options, "")
+	_select(clampi(member_index, 0, _rows.size() - 1))
+
+
+func _show_equip(row: int = -1) -> void:
+	# The list below moves the cursor first, which would forget the slot.
+	var at_row: int = int(slot) if row < 0 else row
+	mode = Mode.EQUIP
+	var m: CharacterState = get_member()
+	_rows.clear()
+	var options := PackedStringArray()
 	for value: int in EquipmentData.Slot.values():
 		var at := value as EquipmentData.Slot
 		options.append(_slot_line(m, at))
 		_rows.append(at)
-	options.append("Side stories (%d)..." % Quests.journal().size())
-	_rows.append("quests")
-	options.append("Challenges (%d/%d)..." % [Challenges.done_count(), Challenges.get_all().size()])
-	_rows.append("challenges")
-	options.append("Relationships...")
-	_rows.append("relationships")
-	options.append("Save game")
-	_rows.append("save")
-	if pause_menu != null:
-		options.append("Return to title or quit...")
-		_rows.append("pause")
-	show_list("Items", options, _stats_text(m))
-	_update_footer()
+	show_list("", options, "")
+	_select(at_row)
+
+
+func _show_status() -> void:
+	mode = Mode.STATUS
+	_rows.clear()
+	var m: CharacterState = get_member()
+	show_list("", PackedStringArray(), "%s\nLV %d  XP %d  to next %d  %s" % [_stats_text(m), m.get_level(), m.xp,
+			m.get_xp_to_next(), FieldMenuView.condition_of(m)])
+
+
+## Combat skills: cost, and what has to be true to use them.
+func _show_skills() -> void:
+	mode = Mode.SKILLS
+	var m: CharacterState = get_member()
+	_rows.clear()
+	var options := PackedStringArray()
+	var moves: Array[AbilityData] = []
+	moves.assign(m.data.skills)
+	if m.data.special != null and not moves.has(m.data.special) and moves.is_empty():
+		moves.append(m.data.special)
+	for move: AbilityData in moves:
+		options.append("%s   %d SP" % [move.display_name, move.stamina_cost])
+		_rows.append(move)
+	for move: AbilityData in m.get_weapon_skills():
+		options.append("%s   %d SP   (weapon)" % [move.display_name, move.stamina_cost])
+		_rows.append(move)
+	var kit: KitData = m.data.kit
+	if kit is SergioKitData:
+		var sergio: SergioKitData = kit as SergioKitData
+		for i: int in sergio.styles.size():
+			options.append("Style: %s   rank %d" % [sergio.styles[i].display_name,
+					sergio.style_ranks[i] if i < sergio.style_ranks.size() else 1])
+			_rows.append(sergio.styles[i])
+	elif kit is AlexKitData:
+		for contact: ContactData in (kit as AlexKitData).get_equipped():
+			options.append("Call: %s   %d Influence" % [contact.contact_name, contact.influence_cost])
+			_rows.append(contact)
+	if kit != null and kit.ultimate_name != "":
+		options.append("Ultimate: %s" % kit.ultimate_name)
+		_rows.append(kit)
+	options.append("Back")
+	_rows.append("back")
+	show_list("Skills", options, "")
+	_select(0)
+
+
+## What has to be true in a fight before the ultimate can be used.
+static func ultimate_condition(kit: KitData) -> String:
+	if kit is SergioKitData:
+		return "Needs %d marks in a fight." % (kit as SergioKitData).marks_needed
+	if kit is AlexKitData:
+		return "Needs %d Influence in a fight." % (kit as AlexKitData).max_influence
+	if kit is DariusKitData:
+		return "Needs %d Heat in a fight." % (kit as DariusKitData).max_heat
+	if kit is TinaKitData:
+		return "Needs %d golden marks in a fight." % (kit as TinaKitData).golden_marks
+	return ""
+
+
+static func _described(text: String) -> String:
+	return "" if text.begins_with("PLACEHOLDER") else text
 
 
 static func _slot_line(m: CharacterState, at: EquipmentData.Slot) -> String:
@@ -307,30 +595,138 @@ func show_challenges() -> void:
 
 
 func _back() -> void:
-	if mode == Mode.LOOK:
-		_show_slot()
-		_select(_slot_row)
-	else:
-		mode = Mode.MAIN
-		_show_main()
-		_select(clampi(_main_row, 0, _rows.size() - 1))
+	set_message("")
+	match mode:
+		Mode.LOOK:
+			_show_slot()
+			_select(_slot_row)
+		Mode.SLOT:
+			_show_equip()
+		Mode.EQUIP, Mode.STATUS, Mode.SKILLS:
+			if get_party().members.size() > 1:
+				_show_pick(mode)
+			else:
+				_return_to_main()
+		Mode.PICK:
+			if _pending != null:
+				_pending = null
+				_show_items()
+				_select(_item_row)
+			else:
+				_return_to_main()
+		_:
+			_return_to_main()
 
 
-## Back to the main list from a finished change, keeping its message.
-func _finish_change() -> void:
-	mode = Mode.MAIN
-	_reopen()
+func _return_to_main() -> void:
+	_show_main()
 	_select(clampi(_main_row, 0, _rows.size() - 1))
 
 
+## Back to the slot grid from a finished change, keeping its message.
+func _finish_change() -> void:
+	var message: String = get_message()
+	_show_equip()
+	set_message(message)
+
+
 func _select(index: int) -> void:
-	super(index)
+	_selected = index
+	if mode == Mode.PICK and index >= 0 and index < get_party().members.size():
+		member_index = index
+	if mode == Mode.EQUIP and index >= 0 and index < EquipmentData.Slot.size():
+		slot = index as EquipmentData.Slot
+	for i: int in _list.get_child_count():
+		var row: Label = _list.get_child(i) as Label
+		row.text = _options[i]
+		row.add_theme_color_override(&"font_color", FieldMenuView.GOLD if i == _selected else FieldMenuView.IVORY)
 	if is_open():
 		_update_footer()
+	_layout()
+
+
+func show_list(title: String, options: PackedStringArray, footer: String = "") -> void:
+	super(title, options, footer)
+	for child: Node in _list.get_children():
+		var row: Label = child as Label
+		row.add_theme_font_size_override(&"font_size", 13)
+		row.custom_minimum_size = Vector2(408, LIST_ROW_HEIGHT)
+		row.add_theme_color_override(&"font_shadow_color", Color(0.03, 0.02, 0.12, 0.9))
+	_layout()
+
+
+## Places the list and text for the current screen, scrolls the list to the
+## cursor and redraws the windows.
+func _layout() -> void:
+	if _view == null:
+		return
+	var listing: bool = mode in [Mode.SLOT, Mode.LOOK, Mode.VALUABLES, Mode.QUESTS, Mode.CHALLENGES,
+			Mode.KEY_ITEMS, Mode.ITEMS, Mode.SKILLS]
+	_list.visible = listing
+	_title.visible = listing
+	_title.position = Vector2(24, 31)
+	_title.size = Vector2(160 if mode in [Mode.ITEMS, Mode.SLOT, Mode.LOOK, Mode.SKILLS] else 432, 20)
+	_list.position = Vector2(48, 54)
+	_list.size = Vector2(408, LIST_ROW_HEIGHT * LIST_ROWS)
+
+	var count: int = _list.get_child_count()
+	var rows: int = mini(count, LIST_ROWS)
+	_first = clampi(_first, maxi(_selected - rows + 1, 0), maxi(_selected, 0))
+	_first = clampi(_first, 0, maxi(count - rows, 0))
+	for i: int in count:
+		(_list.get_child(i) as Label).visible = i >= _first and i < _first + rows
+	var scrolling: bool = count > rows
+	_more_up.visible = scrolling and listing
+	_more_down.visible = scrolling and listing
+	_more_up.text = MORE_UP if _first > 0 else ""
+	_more_down.text = MORE_DOWN if _first + rows < count else ""
+	_more_up.position = Vector2(398, 52)
+	_more_down.position = Vector2(398, 166)
+
+	var footer_at := Rect2(24, 188, 438, 124)
+	if mode == Mode.EQUIP:
+		footer_at = Rect2(24, 252, 438, 62)
+	_footer.position = footer_at.position
+	_footer.size = footer_at.size
+	_footer.max_lines_visible = floori(footer_at.size.y / 15.0)
+	_footer.visible = not _footer.text.is_empty() and (listing or mode == Mode.EQUIP)
+
+	# The help strip: the latest message, else what the buttons do.
+	_message.position = Vector2(16, 5)
+	_message.size = Vector2(440, 18)
+	_message.visible = not _message.text.is_empty()
+	_hint.position = Vector2(16, 5)
+	_hint.size = Vector2(440, 18)
+	_hint.text = hint_text()
+	_hint.visible = not _message.visible
+
+	_view.redraw()
+	if listing and _selected >= _first and _selected < _first + rows:
+		_view._cursor(Vector2(44, 54 + (_selected - _first) * LIST_ROW_HEIGHT + LIST_ROW_HEIGHT / 2.0))
+
+
+## The help strip: why the highlighted command is off, or the buttons.
+func hint_text() -> String:
+	if mode == Mode.MAIN and _selected >= 0 and _selected < _rows.size() and _rows[_selected] is String:
+		var why: String = why_disabled(_rows[_selected])
+		if why != "":
+			return why
+	var pad: bool = InteractPrompt.using_gamepad
+	var back: String = PAD_BACK[InteractPrompt.pad_family()] if pad else InteractPrompt.key_name(&"cancel").replace("Escape", "Esc")
+	var text: String = "%s Select   %s Back" % [InteractPrompt.interact_glyph(), back]
+	if get_party().members.size() > 1 and mode in [Mode.PICK, Mode.ITEMS, Mode.SLOT, Mode.LOOK, Mode.EQUIP,
+			Mode.STATUS, Mode.SKILLS]:
+		text += "   %s Member" % (PAD_SHOULDERS[InteractPrompt.pad_family()] if pad else "%s/%s" % [
+				InteractPrompt.key_name(&"menu_prev"), InteractPrompt.key_name(&"menu_next")])
+	if mode == Mode.PICK:
+		text = "Choose who.   " + text
+	return text
 
 
 ## The comparison for the highlighted piece, or the member's stats.
 func _update_footer() -> void:
+	if mode in [Mode.MAIN, Mode.PICK, Mode.STATUS]:
+		return
 	var index: int = get_selected()
 	if index < 0 or index >= _rows.size():
 		return
@@ -338,12 +734,17 @@ func _update_footer() -> void:
 	var m: CharacterState = get_member()
 	var text: String = _stats_text(m)
 	match mode:
-		Mode.MAIN:
+		Mode.ITEMS:
 			if row is EquipmentData:
 				var gear: EquipmentData = row
 				text = "%s on %s\n%s" % [gear.display_name, m.data.display_name,
 						EquipmentComparison.make(m, m.default_slot(gear), gear, get_party()).describe()]
-			elif row is int and row == EquipmentData.Slot.WEAPON:
+			elif row is ItemData:
+				var held: ItemData = row
+				text = held.description if held.description != "" \
+						and not held.description.begins_with("PLACEHOLDER") else _stats_text(m)
+		Mode.EQUIP:
+			if row is int and row == EquipmentData.Slot.WEAPON:
 				text = weapon_text(m, m.get_weapon())
 				_maybe_reveal_hands(m)
 		Mode.SLOT:
@@ -357,6 +758,21 @@ func _update_footer() -> void:
 		Mode.LOOK:
 			var worn: EquipmentData = m.get_equipped(slot)
 			text = "Wearing: %s. Looks never change stats." % (worn.display_name if worn else "-")
+		Mode.SKILLS:
+			text = ""
+			if row is AbilityData:
+				var move: AbilityData = row
+				text = "%d SP. %s\n%s" % [move.stamina_cost, "Not enough SP." if m.stamina < move.stamina_cost
+						else "Ready.", _described(move.description)]
+			elif row is StyleData:
+				text = _described((row as StyleData).description)
+			elif row is ContactData:
+				var contact: ContactData = row
+				text = "%s: %s\n%d Influence in a fight. Ready again after %d of Alex's turns." % [contact.contact_name,
+						contact.ability.display_name, contact.influence_cost, contact.cooldown]
+			elif row is KitData:
+				var kit: KitData = row
+				text = "%s\n%s" % [ultimate_condition(kit), _described(kit.ultimate_description)]
 		Mode.QUESTS:
 			text = "Side stories you've taken on."
 			if row is QuestData:
@@ -394,14 +810,22 @@ func _on_pick(index: int) -> void:
 		return
 	match mode:
 		Mode.MAIN:
-			_pick_main(index)
+			_pick_command(index)
+		Mode.ITEMS:
+			_pick_item(index)
+		Mode.PICK:
+			_pick_member(index)
+		Mode.EQUIP:
+			slot = index as EquipmentData.Slot
+			_selected = 0
+			_show_slot()
 		Mode.SLOT:
 			_pick_slot(index)
 		Mode.LOOK:
 			_pick_look(index)
 		Mode.VALUABLES:
 			_pick_valuable(index)
-		Mode.QUESTS, Mode.CHALLENGES, Mode.KEY_ITEMS:
+		Mode.QUESTS, Mode.CHALLENGES, Mode.KEY_ITEMS, Mode.SKILLS:
 			if _rows[index] is String:
 				_back()
 
@@ -436,46 +860,118 @@ func _maybe_laptop_scene(item: ValuableData) -> void:
 		level.dialogue_box.play(DialogueScript.parse("== start\n" + LAPTOP_LINES))
 
 
-func _pick_main(index: int) -> void:
+func _pick_command(index: int) -> void:
+	var id: String = _rows[index]
+	var why: String = why_disabled(id)
+	if why != "":
+		set_message(why)
+		return
+	set_message("")
+	_main_row = index
+	_origin = id
+	# A submenu starts at the top; Back returns to this row.
+	_selected = 0
+	_first = 0
+	match id:
+		"items":
+			_show_items()
+		"equipment":
+			_open_section(Mode.EQUIP)
+		"status":
+			_open_section(Mode.STATUS)
+		"skills":
+			_open_section(Mode.SKILLS)
+		"relationships":
+			open_relationships()
+		"map":
+			_open_map()
+		"save":
+			_origin = ""
+			_selected = index
+			save_game()
+		"key_items":
+			show_key_items()
+		"valuables":
+			show_valuables()
+		"quests":
+			show_quests()
+		"challenges":
+			show_challenges()
+		"pause":
+			close()
+			pause_menu.open()
+
+
+func _open_section(section: Mode) -> void:
+	if get_party().members.size() > 1:
+		_show_pick(section)
+	else:
+		_show_section(section)
+
+
+func _show_section(section: Mode) -> void:
+	match section:
+		Mode.EQUIP:
+			_show_equip()
+		Mode.STATUS:
+			_show_status()
+		Mode.SKILLS:
+			_show_skills()
+
+
+## The map is its own screen: close, open it, come back when it closes.
+func _open_map() -> void:
+	var map: NeighborhoodMap = _map()
+	close()
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if is_open() or not is_instance_valid(map):
+		return
+	map.open()
+	if map.is_open():
+		_map_up = map
+
+
+func _pick_member(index: int) -> void:
+	member_index = index
+	if _pending == null:
+		_show_section(_pick_for)
+		return
+	var item: ItemData = _pending
+	_pending = null
+	_show_items()
+	_select(_item_row)
+	_apply_item(item)
+
+
+func _pick_item(index: int) -> void:
 	var row: Variant = _rows[index]
-	var m: CharacterState = get_member()
-	if row is String and row == "member":
-		member_index = wrapi(member_index + 1, 0, get_party().members.size())
-		_reopen()
-		return
-	if row is String and row == "relationships":
-		open_relationships()
-		return
-	if row is String and row == "pause":
-		close()
-		pause_menu.open()
-		return
-	if row is String and row == "save":
-		save_game()
-		return
-	if row is String and row in ["valuables", "key_items", "quests", "challenges"] or row is int:
-		# A submenu starts at the top; Back returns to this row.
-		_main_row = index
-		_selected = 0
-	if row is String and row == "valuables":
-		show_valuables()
-		return
-	if row is String and row == "key_items":
-		show_key_items()
-		return
-	if row is String and row == "quests":
-		show_quests()
-		return
-	if row is String and row == "challenges":
-		show_challenges()
-		return
-	if row is int:
-		slot = row as EquipmentData.Slot
-		_show_slot()
+	if row is String:
+		_back()
 		return
 	if not row is ItemData:
 		return
 	var item: ItemData = row
+	_item_row = index
+	if not item is EquipmentData:
+		if item.refuse_use_line != "":
+			set_message(item.refuse_use_line)
+			return
+		if item.keepsake or item.quest_item:
+			set_message(item.description if item.description != "" else "%s. Not for sale." % item.display_name)
+			return
+	if get_party().members.size() > 1:
+		_pending = item
+		set_message("")
+		_show_pick(Mode.ITEMS)
+		return
+	_apply_item(item)
+
+
+## Feeds [param item] to the chosen member, or puts it on them.
+func _apply_item(item: ItemData) -> void:
+	var m: CharacterState = get_member()
 	if item is EquipmentData:
 		var gear: EquipmentData = item
 		var why: String = get_party().why_cannot_equip(m, gear)
@@ -483,14 +979,6 @@ func _pick_main(index: int) -> void:
 			set_message("Put on: %s (%s)" % [gear.display_name, gear.describe_modifiers()])
 		else:
 			set_message(why)
-		_reopen()
-		return
-	if item.refuse_use_line != "":
-		set_message(item.refuse_use_line)
-		_reopen()
-		return
-	if item.keepsake or item.quest_item:
-		set_message(item.description if item.description != "" else "%s. Not for sale." % item.display_name)
 		_reopen()
 		return
 	var health_before: int = m.health
@@ -557,10 +1045,12 @@ func _pick_look(index: int) -> void:
 	_finish_change()
 
 
-## Rebuilds the main list, keeping the message.
+## Rebuilds the item list, keeping the message and the row.
 func _reopen() -> void:
 	var message: String = get_message()
-	_show_main()
+	var at: int = _selected
+	_show_items()
+	_select(clampi(at, 0, _rows.size() - 1))
 	set_message(message)
 
 
