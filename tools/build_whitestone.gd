@@ -438,6 +438,7 @@ func _deli() -> void:
 	var counter: Node2D = _npc("Counter", Vector2(4 * TILE, 6 * TILE - Parts.COUNTER_APRON - Parts.CLERK_BEHIND), D + "whitestone_deli_counter.txt", 0, "PLACEHOLDER counter guy", 32.0)
 	counter.set(&"shop", load("res://data/shops/whitestone_deli.tres"))
 	counter.set(&"shop_menu", _shop_menu)
+	Parts.add_room_art(_root, _world, "deli", ["CounterTop", "DeliCase", "CoffeeUrn"])
 	_save(DELI)
 
 
@@ -451,6 +452,7 @@ func _barber() -> void:
 	_block("Mirror", Vector2(6 * TILE, 3 * TILE + 8), Vector2(9 * TILE, 8), 8.0, Color(0.8, 0.9, 0.95), &"mirror")
 	var barber: Node2D = _npc("Barber", Vector2(4 * TILE, 5 * TILE + 8), D + "whitestone_barber.txt", 0, "PLACEHOLDER barber")
 	_marker(barber, &"barbers_story", [0, 1, 2])
+	Parts.add_room_art(_root, _world, "barber_shop", ["Mirror", "Chair1", "Chair2", "Chair3"])
 	_save(BARBER)
 
 
@@ -464,6 +466,7 @@ func _electronics() -> void:
 	clerk.set(&"shop", load("res://data/shops/templates/electronics.tres"))
 	clerk.set(&"shop_menu", _shop_menu)
 	_marker(clerk, &"communion_money", [2])
+	Parts.add_room_art(_root, _world, "electronics_shop", ["CounterTop", "Shelves"])
 	_save(ELECTRONICS)
 
 

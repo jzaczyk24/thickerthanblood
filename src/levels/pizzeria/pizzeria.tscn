@@ -10,12 +10,17 @@
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_vis2f"]
 [ext_resource type="Resource" path="res://data/shops/pizzeria.tres" id="9_y4en2"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/pizza_counter_guy_frames.tres" id="10_55df9"]
+[ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="11_6d53c"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/pizzeria/prop_0.png" id="12_fa26b"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/pizzeria/prop_1.png" id="13_d6a41"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/pizzeria/prop_2.png" id="14_854dd"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="11_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_8eeik"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_j6de6"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="12_ruwow"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="13_8rym0"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="14_cw0nx"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/pizzeria/back.png" id="21_82068"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nayow"]
 normal = Vector2(0, 1)
@@ -69,6 +74,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAY
 tile_set = ExtResource("2_qaer8")
 
 [node name="Counter" parent="World" unique_id=1202129644 instance=ExtResource("3_wlfsy")]
+visible = false
 position = Vector2(320, 148)
 size = Vector2(384, 40)
 footprint_height = 32.0
@@ -83,6 +89,7 @@ collision_mask = 0
 shape = SubResource("RectangleShape2D_c307a")
 
 [node name="Table1" parent="World" unique_id=84258593 instance=ExtResource("3_wlfsy")]
+visible = false
 position = Vector2(128, 272)
 size = Vector2(48, 32)
 footprint_height = 24.0
@@ -90,6 +97,7 @@ color = Color(0.75, 0.7, 0.6, 1)
 style = &"cafe_table"
 
 [node name="Table2" parent="World" unique_id=186806136 instance=ExtResource("3_wlfsy")]
+visible = false
 position = Vector2(512, 272)
 size = Vector2(48, 32)
 footprint_height = 24.0
@@ -131,7 +139,23 @@ shop_menu = NodePath("../../ShopMenu")
 talk_reach = 32.0
 frames = ExtResource("10_55df9")
 
+[node name="CounterArt" parent="World" unique_id=287247757 instance=ExtResource("11_6d53c")]
+position = Vector2(320, 148)
+texture = ExtResource("12_fa26b")
+base = Vector2i(192, 84)
+
+[node name="Table1Art" parent="World" unique_id=497538333 instance=ExtResource("11_6d53c")]
+position = Vector2(128, 272)
+texture = ExtResource("13_d6a41")
+base = Vector2i(24, 40)
+
+[node name="Table2Art" parent="World" unique_id=2003435499 instance=ExtResource("11_6d53c")]
+position = Vector2(512, 272)
+texture = ExtResource("14_854dd")
+base = Vector2i(24, 40)
+
 [node name="Shell" type="Node2D" parent="." unique_id=534170331]
+visible = false
 z_index = -9
 script = ExtResource("11_a68ee")
 size = Vector2(640, 384)
@@ -168,3 +192,8 @@ layer = 60
 visible = false
 script = ExtResource("14_cw0nx")
 player = NodePath("../World/Player")
+
+[node name="RoomArt" type="Sprite2D" parent="." unique_id=1354109791]
+z_index = -9
+texture = ExtResource("21_82068")
+centered = false

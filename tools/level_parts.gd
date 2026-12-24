@@ -256,6 +256,34 @@ static func add_counter_apron(root: Node, parent: Node, bottom_centre: Vector2, 
 	own(root, apron, shape)
 
 
+## James's painted room (art 05) over a placeholder interior: back.png at the
+## origin, and each prop at its base (docs/art05/manifest.json "rooms") so it
+## y-sorts like the block it replaces. [param blocks] names those blocks in
+## prop order; they keep their collision and are only hidden, as is the
+## drawn shell.
+static func add_room_art(root: Node, world: Node, room: String, blocks: PackedStringArray) -> void:
+	var folder: String = "res://assets/environment/whitestone/interiors/%s/" % room
+	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://docs/art05/manifest.json"))
+	var props: Array = manifest["rooms"][room]["props"]
+	assert(props.size() == blocks.size(), "%s: one block for each prop" % room)
+	var back := Sprite2D.new()
+	back.name = "RoomArt"
+	back.texture = load(folder + "back.png")
+	back.centered = false
+	back.z_index = -9
+	own(root, root, back)
+	(root.get_node(^"Shell") as CanvasItem).visible = false
+	var scene: PackedScene = load("res://src/world/props/street_prop.tscn")
+	for i: int in blocks.size():
+		(world.get_node(NodePath(blocks[i])) as CanvasItem).visible = false
+		var prop: Node2D = scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+		prop.name = blocks[i] + "Art"
+		prop.position = Vector2(props[i]["base"][0], props[i]["base"][1])
+		prop.set(&"texture", load(folder + "%s.png" % props[i]["id"]))
+		prop.set(&"base", Vector2i(props[i]["pivot"][0], props[i]["pivot"][1]))
+		own(root, world, prop)
+
+
 ## An NPC that talks through [param box]. [param talk_reach] grows its
 ## Interactable downward, for talking across a counter.
 static func add_npc(root: Node, parent: Node, npc_name: String, at: Vector2, dialogue_path: String, box: Node, talk_reach: float = 0.0) -> Node2D:

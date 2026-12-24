@@ -118,6 +118,8 @@ func _initialize() -> void:
 	counter_guy.set(&"shop", load(SHOP))
 	counter_guy.set(&"shop_menu", shop_menu)
 
+	Parts.add_room_art(root, world, "clothing_shop", ["Counter", "Mirror", "Rack1", "Rack2"])
+
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)
 	if err == OK:

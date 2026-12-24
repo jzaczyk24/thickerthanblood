@@ -125,6 +125,8 @@ func _initialize() -> void:
 	marker.set(&"stages", [4] as Array[int])
 	Parts.own(root, counter_guy, marker)
 
+	Parts.add_room_art(root, world, "bodega", ["Counter", "Cooler", "Shelf1", "Shelf2", "Shelf3"])
+
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)
 	if err == OK:

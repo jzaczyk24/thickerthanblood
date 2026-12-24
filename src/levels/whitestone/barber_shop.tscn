@@ -10,12 +10,18 @@
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_4p4dk"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/barber_frames.tres" id="9_933b4"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="9_5ktt6"]
+[ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="11_6d53c"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/barber_shop/prop_0.png" id="12_15f98"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/barber_shop/prop_1.png" id="13_d8de2"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/barber_shop/prop_2.png" id="14_1e27d"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/barber_shop/prop_3.png" id="15_3b272"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="11_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_x3uil"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_b8jtj"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="12_dxjcu"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="13_tghsb"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="14_41516"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/barber_shop/back.png" id="22_b1332"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oullb"]
 normal = Vector2(0, 1)
@@ -93,6 +99,7 @@ position = Vector2(192, 248)
 leader = NodePath("../Player")
 
 [node name="Chair1" parent="World" unique_id=810054837 instance=ExtResource("7_kv21v")]
+visible = false
 position = Vector2(96, 160)
 size = Vector2(28, 28)
 footprint_height = 20.0
@@ -100,6 +107,7 @@ color = Color(0.55, 0.2, 0.2, 1)
 style = &"barber_chair"
 
 [node name="Chair2" parent="World" unique_id=1271450448 instance=ExtResource("7_kv21v")]
+visible = false
 position = Vector2(192, 160)
 size = Vector2(28, 28)
 footprint_height = 20.0
@@ -107,6 +115,7 @@ color = Color(0.55, 0.2, 0.2, 1)
 style = &"barber_chair"
 
 [node name="Chair3" parent="World" unique_id=1039741036 instance=ExtResource("7_kv21v")]
+visible = false
 position = Vector2(288, 160)
 size = Vector2(28, 28)
 footprint_height = 20.0
@@ -114,6 +123,7 @@ color = Color(0.55, 0.2, 0.2, 1)
 style = &"barber_chair"
 
 [node name="Mirror" parent="World" unique_id=1301707950 instance=ExtResource("7_kv21v")]
+visible = false
 position = Vector2(192, 104)
 size = Vector2(288, 8)
 footprint_height = 8.0
@@ -143,7 +153,28 @@ script = ExtResource("9_5ktt6")
 quest_id = &"barbers_story"
 stages = Array[int]([0, 1, 2])
 
+[node name="MirrorArt" parent="World" unique_id=355886999 instance=ExtResource("11_6d53c")]
+position = Vector2(192, 104)
+texture = ExtResource("12_15f98")
+base = Vector2i(144, 83)
+
+[node name="Chair1Art" parent="World" unique_id=1686054065 instance=ExtResource("11_6d53c")]
+position = Vector2(96, 160)
+texture = ExtResource("13_d8de2")
+base = Vector2i(21, 51)
+
+[node name="Chair2Art" parent="World" unique_id=1747816536 instance=ExtResource("11_6d53c")]
+position = Vector2(192, 160)
+texture = ExtResource("14_1e27d")
+base = Vector2i(21, 51)
+
+[node name="Chair3Art" parent="World" unique_id=61634561 instance=ExtResource("11_6d53c")]
+position = Vector2(288, 160)
+texture = ExtResource("15_3b272")
+base = Vector2i(21, 51)
+
 [node name="Shell" type="Node2D" parent="." unique_id=1404435683]
+visible = false
 z_index = -9
 script = ExtResource("11_a68ee")
 size = Vector2(384, 320)
@@ -180,3 +211,8 @@ layer = 60
 visible = false
 script = ExtResource("14_41516")
 player = NodePath("../World/Player")
+
+[node name="RoomArt" type="Sprite2D" parent="." unique_id=656766758]
+z_index = -9
+texture = ExtResource("22_b1332")
+centered = false
