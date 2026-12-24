@@ -7,12 +7,12 @@ tests/unit/test_challenges.gd.
 
 ## Getting there
 
-The real Astoria, Flushing, Jackson Heights, Jamaica and LIC maps aren't built. Until they are,
-the brothers' car on 14th Avenue (Whitestone) has a second menu, "drive somewhere else in
-Queens", to seven PLACEHOLDER rooms in src/levels/queens/ (written by
-tools/build_queens_venues.gd). Each door comes back to 14th Avenue west by the car. Each room
-plays that neighborhood's exploration cue from docs/MUSIC.md (none for the two whose
-neighborhood the docs don't give).
+The brothers' car on 14th Avenue (Whitestone) has a second menu, "drive somewhere else in
+Queens". For Astoria, Flushing, Jackson Heights, Jamaica and LIC it stops on the neighborhood's
+street (ADR 0038); walk into the venue from there, and its door lets out onto the same street.
+The EMS station and the underground card are driven into directly and let out at 14th Avenue
+west. The rooms are PLACEHOLDERS in src/levels/queens/. Each plays that neighborhood's
+exploration cue from docs/MUSIC.md (none for the two whose neighborhood the docs don't give).
 
 | Room | Who's there |
 |---|---|

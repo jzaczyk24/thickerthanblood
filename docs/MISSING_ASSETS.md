@@ -23,6 +23,15 @@ one in [ART_REQUEST.md](ART_REQUEST.md).
 | Street fight enemy sprite and portrait | tinted placeholder |
 | Interact prompt glyph art | text glyphs (`E`, `A`, `X`, `B`) in a box |
 
+## Queens neighborhoods outside Whitestone (ADR 0038)
+
+| What | Now |
+|---|---|
+| Ground, roads and unnamed buildings | drawn in code |
+| Named places with no art (diners, bakery, tea, gym, club, restaurant, offices, mall, closed palace) | plain signed fronts |
+| DiStefano house interior, 2002 | door shut |
+| Townspeople, traffic, buses | none |
+
 ## Gantry Plaza
 
 | What | Now |
