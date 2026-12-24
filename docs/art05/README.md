@@ -18,7 +18,7 @@ Use assets/ui/field. The StyleBoxTexture resources have six-pixel margins for pa
 
 Use ui.rows entries as [left, centerY, faceSize] indexed by party count minus one. Leave the bottom-right plaque above the party border. Portraits follow the four CharacterData paths in manifest order. Substitute the sibling 128 directory above 64 px. Tina uses EMS focused in both menus and battle. Civilian dialogue is unchanged. Existing art is untouched.
 
-Menlo, fixture values, example prices, sample gear, unlocks, XP threshold of 600, level gains and the full Alex name are for layout testing. Bind names, currency, time, progression and rewards to live data. The bars show HP, SP and current-level XP. After a level-up the after bar shows carryover. Use the actual threshold on each side. Additional rewards need scrolling. The rendered examples are not backgrounds.
+Menlo, fixture values, example prices, sample gear, unlocks, XP threshold of 600, and level gains are for layout testing. Bind names, currency, time, progression and rewards to live data. The bars show HP, SP and current-level XP. After a level-up the after bar shows carryover. Use the actual threshold on each side. Additional rewards need scrolling. The rendered examples are not backgrounds.
 
 ## Interior review
 

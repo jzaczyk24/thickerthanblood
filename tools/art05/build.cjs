@@ -234,7 +234,7 @@ function row(g, n, i, win) {
   put(g, faces[i][+(z == 64)], x, y - z / 2, z, z);
   T(
     g,
-    n == 4 && i == 1 ? "Alessandro DiStefano" : names[i],
+    names[i],
     a,
     y - 21,
     16,
