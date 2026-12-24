@@ -68,23 +68,18 @@ grid (for a character, 5 columns by 8 rows: idle then walk) plus its spec with
 `import_sheet`. Do not scale, smooth or anti-alias. Never change James's approved art:
 propose a new file beside it, with a comparison, and wait for approval.
 
-## Sergio walk proof of concept
+## Sergio walk
 
-`sergio_overworld` is today's sheet, unchanged. `sergio_overworld_proposed` is a proposal,
-not used by the game. Comparison: `docs/images/sergio_walk_comparison.gif` (animated) and
-`docs/images/sergio_walk_frames.png` (now on the left, proposed on the right).
+`sergio_overworld` is the walk James approved on 2026-12-23: its diagonal walk frames are
+what the game shows (`sergio_frames.tres`). Idles, east and west still come from
+`assets/characters/sergio/sergio_sheet.png`, north and south from the derived sheet.
+`sergio_overworld_original` is that first sheet imported unchanged, for comparison.
+Comparison: `docs/images/sergio_walk_comparison.gif` (before and after).
 
-Found in the current walk:
-
-- On the diagonals the arms flare out and back, so Sergio's width swings between 33 and
-  41 px, and the head drifts sideways by up to 2 px between frames.
-- North and south shown in game are the derived frames James approved; east and west are
-  steady. None of these change in the proposal.
-
-The proposal holds one head and torso through each diagonal cycle, draws the elbows in,
-pumps the forearms up and down by turns and keeps the legs as drawn
-(`tools/aseprite/make_sergio_walk_proposal.gd`). James asked for today's alternating swing
-with a shorter reach.
+It fixes the diagonals, where the arms flared out and back (width 33 to 41 px) and the head
+drifted by up to 2 px. It holds one head and torso through each cycle, draws the elbows in,
+pumps the forearms by turns and keeps the legs as drawn
+(`tools/aseprite/make_sergio_walk.gd`).
 
 Still open, and needing painted frames rather than a script:
 

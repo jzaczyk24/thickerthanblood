@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlwc2gbserafk"
-path="res://.godot/imported/sergio_overworld_proposed.png-ed4e0dc6b01559efd8a12b4303680851.ctex"
+uid="uid://wry00j2js7jr"
+path="res://.godot/imported/sergio_overworld_original.png-e7934e348830cb577a0f4c940cb11615.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/sergio/sergio_overworld_proposed.png"
-dest_files=["res://.godot/imported/sergio_overworld_proposed.png-ed4e0dc6b01559efd8a12b4303680851.ctex"]
+source_file="res://assets/sprites/characters/sergio/sergio_overworld_original.png"
+dest_files=["res://.godot/imported/sergio_overworld_original.png-e7934e348830cb577a0f4c940cb11615.ctex"]
 
 [params]
 

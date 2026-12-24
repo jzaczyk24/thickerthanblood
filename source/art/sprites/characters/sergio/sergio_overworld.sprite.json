@@ -9,5 +9,5 @@
 	"walk_frames": 4,
 	"idle_fps": 5,
 	"walk_fps": 8,
-	"import_sheet": "res://assets/characters/sergio/sergio_sheet.png"
+	"import_sheet": "res://source/art/sprites/characters/sergio/sergio_overworld.input.png"
 }
