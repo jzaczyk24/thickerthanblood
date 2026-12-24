@@ -620,7 +620,7 @@ func _leave(outcome: Battle.Outcome) -> void:
 	else:
 		MusicManager.end_battle(won or outcome == Battle.Outcome.ESCAPED, restore)
 	GameState.last_battle = {"items_used": battle.items_used, "counters": battle.counters_landed,
-			"turns": battle.turn_count}
+			"turns": battle.turn_count, "peaceful": battle.peaceful}
 	var next: String = GameState.finish_encounter(won) if outcome != Battle.Outcome.ESCAPED \
 			else GameState.leave_encounter()
 	get_tree().change_scene_to_file.call_deferred(next)

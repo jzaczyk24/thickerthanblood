@@ -4,7 +4,7 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-23._
+_Last updated: 2026-12-24._
 
 ## Active work
 
@@ -15,6 +15,8 @@ combat, ADR 0037), #51 (multi-agent integration), #57 (exploration framework, AD
 
 ## Waiting on James
 
+- XP and levels (Playtest 05, ADR 0038, 0039, `docs/LEVELING.md`): curve, growth, join levels for
+  Tina and Darius, and challenge XP (0 for now) are tuning defaults to review.
 - World's Borough: James approved the boundaries (docs/STORY_BIBLE.md, "Established map") 2026-12-23; grayboxes built. Next: James walks them and says which area to build first. Also answered that day: arrive at the corner of 150th and 12th Rd; "Enter" door prompts stay.
 - Play ATB combat (now on main): Wait and Active, mode/speed have no options screen yet; open
   design list in #50 (Darius damage share, win rates against target, which moves charge).
