@@ -4,19 +4,18 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-24._
+_Last updated: 2026-12-25._
 
 ## Active work
 
-Friends-and-family playtest candidate is on branch `claude/project-thread-aw86pa`, baseline
-921d845, waiting for James to play it and say "merge": visible placeholders removed (with a
-regression check), stereo delivery fixed, Morales kitchen spawn moved, Phonebook availability
-messages, starting outfits (`docs/STARTING_EQUIPMENT.md`), a menu hint on arrival, the drive to
-the rest of Queens closed in exported builds, and a walked New Game to level 2 regression.
+Operation Silent Night (2026-12-25) is on branch `claude/project-thread-8dwkj1`, waiting on
+James: data-driven travel, side-story pieces, save protection, developer tools, combat lab.
+Report, open questions and playtest route: `docs/SPRINT_SILENT_NIGHT.md`. It includes the
+friends-and-family candidate (PR 72), also unmerged.
 
-Main already has Playtest 05 systems (PR 68), the Queens neighborhoods (#66), ATB combat (#50),
-exploration (#57), Fit & Finish (#58) and the production toolchain (#60-#63; entry point
-`docs/production/README.md`, run `tools/ttb.sh check` before committing).
+Main already has the Queens neighborhoods (#66), Sergio's diagonal walk (#67), ATB combat (#50),
+Playtest 05 systems (#68), Whitestone to 12th Avenue (#70) and the production toolchain
+(entry point `docs/production/README.md`, run `tools/ttb.sh check` before committing).
 
 ## Waiting on James
 

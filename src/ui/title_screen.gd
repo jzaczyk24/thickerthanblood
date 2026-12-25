@@ -92,7 +92,7 @@ func _draw() -> void:
 	# Cinzel ExtraBold at 2x keeps the lettering and rules aligned at 1280x720.
 	draw_texture_rect(TITLE, Rect2(34, 62, 260, 148), false)
 	if _save_unreadable:
-		draw_string(font, Vector2(43, 220), UNREADABLE_NOTE, 0, -1, DEV_SIZE, GOLD)
+		draw_string(font, Vector2(43, 211), UNREADABLE_NOTE, 0, -1, DEV_SIZE, GOLD)
 	for i: int in _options.size():
 		var row: Dictionary = row_layout(i)
 		var y: int = row["baseline"]
