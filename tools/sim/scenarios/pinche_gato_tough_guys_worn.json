@@ -23,6 +23,8 @@
 	"seed": 1000,
 	"runs": 200,
 	"policies": [
+		"player",
+		"cautious_newcomer",
 		"skills",
 		"careful"
 	]

@@ -1,0 +1,32 @@
+{
+	"id": "chain_gato_first_lunch",
+	"description": "New Game: the tough guys, then Mrs. Russo's lunch (substory finished), then outside Jimmy's.",
+	"chain": [
+		{
+			"encounter": "res://data/encounters/pinche_gato_tough_guys.tres",
+			"meal_after": true
+		},
+		{
+			"encounter": "res://data/encounters/pizzeria_street.tres"
+		}
+	],
+	"party": [
+		{
+			"character": "player",
+			"level": 1
+		},
+		{
+			"character": "alex",
+			"level": 1
+		}
+	],
+	"bag": {},
+	"seed": 1000,
+	"runs": 200,
+	"policies": [
+		"player",
+		"cautious_newcomer",
+		"attack",
+		"skills"
+	]
+}

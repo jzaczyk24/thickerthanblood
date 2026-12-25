@@ -21,9 +21,10 @@ A scenario is a JSON file in `tools/sim/scenarios/`:
 | `id`, `description` | name (the file name) and note |
 | `encounter` or `enemies` | an `EncounterData` path, or a list of enemy `CharacterData` paths |
 | `party` | up to four of `{character, level, hp_percent, sp_percent, equipment[], loadout, taser_trained}` |
+| `chain` | instead of `encounter`: a list of `{encounter, meal_after}` steps fought in order by one party and bag |
 | `bag` | item id to count |
 | `atb` | `{"mode": "wait", "starting_work": {"party": [], "enemies": []}}`, work 0-160 (0 is a full gauge) |
-| `policies` | `attack`, `skills`, `careful`, `gantry:basic`, `gantry:competent` |
+| `policies` | `player`, `cautious_newcomer`, `attack`, `skills`, `careful`, `gantry:basic`, `gantry:competent` |
 | `seed`, `runs`, `max_turns` | first seed, runs per policy, turn cap (`timeout`) |
 | `progression` | `new_game` (default: a fresh save's kits and contacts) or `none` (authored kits) |
 | `escalation`, `allow_escape`, `escape_below_percent` | override the encounter's lean; let the policy flee below that party HP |
@@ -31,92 +32,146 @@ A scenario is a JSON file in `tools/sim/scenarios/`:
 Headless fights are Wait mode with instant decisions, so Active mode and battle speed cannot
 be simulated. Starting gauges are the only ATB condition a scenario can set.
 
-Policies reuse the existing sims' players. `attack` and `skills` are
-`tests/sim/brothers_sim_driver.gd` (first living enemy; the hardest affordable skill).
-`careful` adds `GantryPolicy`'s revive and heal lines. `gantry:*` is `GantryPolicy` itself,
-for a boss scenario (none is shipped; Gantry has its own sim).
+### Policies
+
+**`player` is the headline policy** (`tools/sim/player_policy.gd`). It reads only what the
+battle screen shows: enemy count and HP, party HP and SP, announced or revealed moves, the
+bag and hits already taken. Each turn, in this order:
+
+1. Revive a fallen ally; First Aid or food for the lowest ally **under 40% HP**.
+2. **Guard** against an announced or revealed move of **150% power or more** aimed at the
+   actor or at everyone.
+3. A fight is **serious** if there are **3 or more** enemies, more enemies than standing
+   party, a boss or an enemy with **90+ max HP**, any ally **under 50% HP**, or an enemy hit
+   has already taken **20% or more** of a member's max HP. In a serious fight: ultimate if
+   ready, else Alex's first ready damaging call, else a drink if the actor has **under 4 SP**.
+4. Target the living enemy with the lowest HP. Never pay SP if a basic attack already
+   finishes it. Against 2+ enemies (or in a serious fight) use the cheapest skill that
+   finishes it; in a serious fight otherwise the hardest affordable skill; else attack.
+   So a single ordinary enemy at full party health costs no SP.
+
+"Would this finish him" uses the damage formula without variance or criticals, standing in
+for a player remembering how hard their moves hit.
+
+`cautious_newcomer` attacks the first enemy, eats only **under 25% HP**, and does nothing
+else.
+
+The old policies stay as bounds. `attack` and `skills` are
+`tests/sim/brothers_sim_driver.gd` (first living enemy; never a skill, or the hardest
+affordable one every turn). `careful` adds `GantryPolicy`'s revive and heal lines.
+`gantry:*` is `GantryPolicy` itself, for a boss scenario (none is shipped).
+
+### Chains
+
+Between fights a chain pays what `GameState.finish_encounter` pays: XP, reward items and
+drops, anyone knocked out back at 1 HP, bond points. **The game restores no HP or SP between
+fights**, and a level-up only adds the maximum it gained to current HP and SP. The one refill
+on this path is Mrs. Russo's lunch (`pinche_gato_russo.txt`, full HP and SP), which comes
+when the substory is finished, after the tough guys. So:
+
+- `chain_pizzeria_first`: outside Jimmy's, then the tough guys.
+- `chain_gato_first`: the other order, with the substory not yet finished.
+- `chain_gato_first_lunch`: tough guys, lunch, then outside Jimmy's.
+
+Both brothers start level 1, full, in their starting clothes (no stats), with the new game's
+empty bag. The $20 is not spent. The two fights give 100 XP, so level 2 arrives after the
+second fight and never between them. Fight n of run i uses seed + i + 10000 (n - 1).
 
 In the interactive lab (title menu, DEV: COMBAT LAB) there are new rows for party level,
 starting HP and SP percent, and the random seed.
 
 ## Results (200 runs per policy, seed 1000)
 
-Means per fight. "Clock" is the battle clock (a SPD 10 standard refill is 10). "HP restored"
-counts every source. "HP missing" is what the party would still have to heal afterwards.
-The CSV also splits damage, healing and SP by member.
+Means per fight, party totals. "Clock" is the battle clock (a SPD 10 standard refill is 10).
+"HP missing" is what the party would still have to heal afterwards. Every run of every
+policy and scenario was won. `attack` and `skills` are the bounds.
 
-| Scenario | Policy | Win | Clock | Turns | Enemy turns | Dealt | Taken | SP spent | HP restored | HP missing |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ai_tier_1 | attack | 100% | 17.8 | 12.2 | 4.0 | 81 | 20 | 0 | 0 | 20 |
-| ai_tier_1 | skills | 100% | 14.2 | 8.9 | 3.2 | 82 | 16 | 64 | 0 | 16 |
-| ai_tier_1 | careful | 100% | 14.2 | 8.9 | 3.2 | 82 | 16 | 64 | 0 | 16 |
-| ai_tier_2 | attack | 100% | 30.2 | 20.6 | 5.4 | 152 | 30 | 0 | 0 | 30 |
-| ai_tier_2 | skills | 100% | 22.1 | 12.6 | 3.1 | 153 | 16 | 83 | 0 | 16 |
-| ai_tier_2 | careful | 100% | 22.1 | 12.6 | 3.1 | 153 | 16 | 83 | 0 | 16 |
-| ai_tier_3 | attack | 100% | 28.1 | 20.7 | 6.6 | 132 | 30 | 0 | 0 | 30 |
-| ai_tier_3 | skills | 100% | 21.1 | 12.9 | 3.8 | 127 | 15 | 83 | 0 | 15 |
-| ai_tier_3 | careful | 100% | 21.1 | 12.9 | 3.8 | 127 | 15 | 83 | 0 | 15 |
-| ai_tier_4 | attack | 100% | 30.2 | 22.0 | 7.1 | 133 | 70 | 0 | 17 | 53 |
-| ai_tier_4 | skills | 100% | 27.4 | 18.1 | 5.7 | 183 | 30 | 93 | 4 | 27 |
-| ai_tier_4 | careful | 100% | 28.2 | 18.3 | 5.8 | 183 | 31 | 96 | 13 | 18 |
-| ai_tier_5 | attack | 100% | 43.7 | 30.2 | 6.9 | 210 | 59 | 0 | 1 | 58 |
-| ai_tier_5 | skills | 100% | 36.4 | 23.3 | 5.9 | 210 | 52 | 108 | 2 | 50 |
-| ai_tier_5 | careful | 100% | 36.9 | 23.5 | 5.9 | 210 | 52 | 109 | 6 | 46 |
-| ai_tier_6 | attack | 100% | 73.7 | 53.7 | 14.5 | 320 | 176 | 0 | 32 | 145 |
-| ai_tier_6 | skills | 100% | 56.6 | 38.9 | 9.7 | 320 | 107 | 132 | 7 | 100 |
-| ai_tier_6 | careful | 100% | 57.6 | 39.2 | 9.8 | 320 | 108 | 137 | 23 | 85 |
-| pinche_gato_tough_guys | attack | 100% | 46.5 | 16.7 | 7.0 | 100 | 56 | 0 | 0 | 56 |
-| pinche_gato_tough_guys | skills | 100% | 35.1 | 9.9 | 4.5 | 100 | 36 | 64 | 0 | 36 |
-| pinche_gato_tough_guys_worn | skills | 100% | 42.1 | 14.0 | 5.9 | 100 | 47 | 29 | 0 | 127 |
-| pinche_gato_tough_guys_worn | careful | 100% | 44.9 | 14.9 | 6.3 | 100 | 50 | 31 | 15 | 115 |
-| pizzeria_street | attack | 100% | 30.7 | 8.0 | 1.9 | 60 | 14 | 0 | 0 | 14 |
-| pizzeria_street | skills | 100% | 22.1 | 3.5 | 0.8 | 60 | 6 | 56 | 0 | 6 |
+### The two street fights and the chains
 
-No run of any scenario ended in defeat, escape or timeout.
+| Scenario, fight | Policy | Clock | Enemy turns | HP lost | SP spent | Items | HP missing |
+|---|---|---|---|---|---|---|---|
+| Pizzeria, fresh | **player** | 30.7 | 1.9 | 14 | **0** | 0 | 14 |
+| | attack | 30.7 | 1.9 | 14 | 0 | 0 | 14 |
+| | skills | 22.1 | 0.8 | 6 | 56 | 0 | 6 |
+| Tough guys, fresh | **player** | 43.0 | 6.2 | 50 | **26** | 0 | 50 |
+| | attack | 46.5 | 7.0 | 56 | 0 | 0 | 56 |
+| | skills | 35.1 | 4.5 | 36 | 64 | 0 | 36 |
+| Tough guys, worn (60% HP, 50% SP, 3 slices) | **player** | 53.6 | 8.5 | 69 | 17 | 1.83 | 94 |
+| | cautious_newcomer | 50.9 | 7.6 | 62 | 0 | 0.71 | 120 |
+| | skills | 42.1 | 5.9 | 47 | 29 | 0 | 127 |
+
+| Chain (both fights added) | Policy | HP lost | SP spent | Items | Sergio ends HP/SP | Alex ends HP/SP |
+|---|---|---|---|---|---|---|
+| Pizzeria first | **player** | 66 | 26 | 0.07 | 69/14 | 65/35 |
+| | cautious_newcomer, attack | 72 | 0 | 0 | 66/30 | 62/36 |
+| | skills | 58 | 83 | 0 | 72/2 | 69/7 |
+| Tough guys first | **player** | 64 | 28 | 0 | 70/25 | 66/36 |
+| | cautious_newcomer, attack | 71 | 0 | 0 | 67/30 | 62/36 |
+| | skills | 50 | 77 | 0 | 77/0 | 73/13 |
+| Tough guys, lunch, pizzeria | **player** | 64 | 26 | 0 | 93/30 | 92/36 |
+| | cautious_newcomer, attack | 71 | 0 | 0 | 93/30 | 92/36 |
+| | skills | 42 | 119 | 0 | 98/2 | 96/9 |
+
+The one item in the pizzeria-first chain is the Spark Cola won outside Jimmy's. The lowest
+Sergio ever ends a `player` chain is 33 HP (pizzeria first) and 37 HP (tough guys first).
+
+### Dev tiers (full party, PLACEHOLDER enemies)
+
+| Scenario | Clock attack / **player** / skills | HP lost attack / **player** / skills | SP attack / **player** / skills |
+|---|---|---|---|
+| ai_tier_1 | 17.8 / **16.8** / 14.2 | 20 / **20** / 16 | 0 / **21** / 64 |
+| ai_tier_2 | 30.2 / **37.6** / 22.1 | 30 / **32** / 16 | 0 / **40** / 83 |
+| ai_tier_3 | 28.1 / **27.1** / 21.1 | 30 / **23** / 15 | 0 / **52** / 83 |
+| ai_tier_4 | 30.2 / **45.2** / 27.4 | 70 / **46** / 30 | 0 / **98** / 93 |
+| ai_tier_5 | 43.7 / **35.3** / 36.4 | 59 / **37** / 52 | 0 / **77** / 108 |
+| ai_tier_6 | 73.7 / **51.5** / 56.6 | 176 / **78** / 107 | 0 / **108** / 132 |
 
 ## Observed problems
 
-1. **Nothing is lost.** 100% wins everywhere, including attack-only play and the tough guys
-   entered at 60% HP / 50% SP. Knockouts happen only in attack-only play (tier VI 0.24 per
-   fight, tier IV 0.01).
-2. **`pizzeria_street` can end before the enemy acts.** With skills, 48 of 200 fights
-   (24%) had no enemy turn; the mean is 0.8 enemy turns and 6 damage against 200 party HP.
-3. **The tough guys cost little.** 36 damage (18% of party HP) with skills, 56 (28%)
-   attack-only.
-4. **SP is nearly all spent in one fight.** Sergio ends the story fights with 2-3 of 30 SP
-   under `skills`, Alex with 6-8 of 36. A second fight without drinks starts almost dry.
-5. **Dev tiers I-III are alike.** Damage taken with skills is 16, 16, 15, then 30 (IV),
-   52 (V), 107 (VI). Each tier also has different enemies, so this does not isolate the
-   enemy mind.
-6. **Darius carries the four-person fights and takes the hits.** He deals about half the
-   damage in most tiers; with 65 max HP he takes 51 of 70 damage in tier IV attack-only and
-   30 of 30 with skills, ending that fight on 31-48 HP.
-7. **Tina contributes little under these policies** (7-42 damage, SP barely used). This is
-   mostly the policy, which only picks damage skills and First Aid.
-8. **The bag barely matters.** From full HP no policy ever eats. In the worn scenario
-   `careful` uses half a slice per fight.
+1. **The street fights cost a sensible player little and are never at risk.** Outside
+   Jimmy's takes no SP and 14 of 200 party HP. The tough guys take 50 HP and 26 of 66 SP.
+2. **SP does not run out between these two fights.** The earlier "nearly all spent in one
+   fight" came from `skills`. A `player` ends the chain with 14-25 of Sergio's 30 SP and
+   nearly all of Alex's.
+3. **HP does carry, but not far enough to matter.** A `player` leaves both fights about a
+   third down without lunch. Food is not needed and the new game's bag is empty anyway.
+4. **The bag matters only when the party arrives hurt.** In the worn scenario `player` eats
+   1.83 of 3 slices.
+5. **Heavy moves lengthen fights.** In tiers II and IV `player` takes longer than plain
+   attacking: it spends turns guarding the announced moves, and aiming at the weakest enemy
+   leaves the Lieutenant alive to heal. Tier IV is also where it spends the most SP for its
+   level (98).
+6. **The dev tiers still do not isolate the enemy mind**: each has different enemies.
+7. **The street fights show no telegraph**, so Guard has nothing to answer in them.
 
-## Limits of these numbers
+## Limits: what still is not human-like
 
-The players are simple: always the first living enemy, no weaknesses on purpose, no
-Signature, Ultimate, Guard (except as a fallback), pair attacks, Holster or Taser, and no
-equipment. A real player will differ in both directions. Read the figures as comparisons
-between scenarios and changes, not as difficulty as felt. The dev enemies are PLACEHOLDER.
+- A new player tries skills and calls out of curiosity; `player` never does.
+- It never uses Read the Room, weaknesses (the tough guys' kick weakness is hidden until
+  then), Sergio's style changes, I Got You, Alex's support skills or non-damaging calls,
+  Tina's support beyond First Aid and revives, pair attacks, Thicker Than Blood, Holster or
+  Taser.
+- It guards only against a visible move, never out of nerves, and never flees.
+- It buys nothing and equips nothing.
+- Its sense of damage is exact where a person's is a guess.
+- Its thresholds are one reasonable person's, not measured from players. `skills` and
+  `attack` bracket it.
 
 ## Proposed (not applied; James decides)
 
 - **If the two 2002 street fights are meant to be tutorials, change nothing.** The design
   intent for them is not something these numbers can settle.
-- If the pizzeria man should get to act: more HP (he has 60), or a higher starting gauge
-  for him. The lab's `starting_work` can try the second without touching the game.
-- If the tough guys should be felt: try attack or HP up, one step at a time, against the 18%
-  and 28% baselines above.
-- If SP should carry between fights: decide whether the walk between them should offer
-  drinks, or skills should cost less. Play-test before changing either.
-- Before tuning the dev tiers, add a lab scenario pair with identical enemies and only the
-  tier changed.
-- Lab improvements first: a player that spreads targets or aims at weaknesses and uses
-  Guard, Signature and Ultimate, so balance changes are not judged on the weakest play.
+- If the pizzeria man should feel like a fight: he already gets about 2 turns against
+  `player`, so the lever is what those turns do (attack 10) more than his HP (60). Try one
+  step at a time against the 14 HP baseline.
+- If the tough guys should be felt: try attack or HP up, one step at a time, against 50 HP
+  and 26 SP.
+- No change to SP costs or drinks is called for by these two fights. Look again once there
+  is a longer run of fights to chain.
+- Before tuning the dev tiers, add a scenario pair with identical enemies and only the tier
+  changed.
+- Play-test the thresholds above: watch one new player through both fights and compare SP
+  spent and turns guarded.
 
 ## Check against the ADRs
 
