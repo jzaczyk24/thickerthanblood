@@ -1,6 +1,6 @@
 # Art request: rooms (2026-12-25)
 
-For ChatGPT. Attach the reference captures (game screens at 640x360) with this file.
+[Placement proof, notes and 640×360 reference captures](#art-handoff-for-claude)
 
 ## Look
 
@@ -57,3 +57,29 @@ Jimmy's Pizza fills the screen and needs none.
 
 `assets/environment/whitestone/interiors/apartment/` for A, and
 `assets/environment/whitestone/interiors/surrounds/` for B. Hand the files to Claude to place.
+
+## Art handoff for Claude
+
+[2002 apartment at 640×360](rooms/apartment.png) is a placement proof. The camera crops 12 pixels at the top and bottom of the 640×384 surround. Keep the PNGs at 1× with nearest filtering. All coordinates in section A are local to the apartment.
+
+| Sprite | PNG size | Local top left |
+|---|---|---|
+| Counter | 192×116 | 288, 4 |
+| Table | 96×65 | 304, 159 |
+| Partition | 16×201 | 200, 23 |
+| TV | 32×50 | 454, 134 |
+| Closet | 32×86 | 48, 42 |
+| Crucifix | 32×71 | 128, 33 |
+
+Place each prop by the bottom center of its **full canvas**. Keep transparent margins. The crucifix hangs above its interaction point. The TV has six clear columns at right so the visible cabinet ends at x 479. Snap the current x 470.4 visual to 470. The closet's existing 28×28 interaction area is separate from the 32×16 art footprint. Leave triggers and collision in place.
+
+Use the surrounds behind the existing rooms at the offsets in B. The apartment uses the same offset as the bodega. The surround center is occluded. Keep the existing foreground and character sorting. Check the exit mat, TV, closet, crucifix, party occlusion at the partition, and both story positions after integration.
+
+## 1990 reference captures
+
+The middle frame of each existing Playtest 05 strip is reproduced here at native game resolution. These screenshots include the player for scale. All new art layers are unoccupied.
+
+![Morales kitchen](rooms/reference-morales_house.png)
+![Sergio’s room](rooms/reference-sergio_room.png)
+![Alex’s room](rooms/reference-alex_room.png)
+![Bakery](rooms/reference-bakery.png)
