@@ -22,6 +22,6 @@ modifiers = SubResource("Resource_1ixe1")
 passives = Array[ExtResource("3_ul7fk")]([SubResource("Resource_asy77")])
 id = &"plastic_couch_cover"
 display_name = "Plastic Couch Cover"
-description = "PLACEHOLDER description."
+description = ""
 price = 800
 usable_in_combat = false

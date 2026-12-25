@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_qsiad")
 passives = Array[ExtResource("3_iiat4")]([SubResource("Resource_cdefo")])
 id = &"switchblade"
 display_name = "Switchblade"
-description = "PLACEHOLDER description."
+description = ""
 price = 2500
 usable_in_combat = false

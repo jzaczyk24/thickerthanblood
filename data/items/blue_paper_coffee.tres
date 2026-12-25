@@ -6,7 +6,7 @@
 script = ExtResource("1_co8t6")
 id = &"blue_paper_coffee"
 display_name = "Coffee (Blue Paper Cup)"
-description = "PLACEHOLDER description."
+description = ""
 restore_health = 10
 restore_stamina = 10
 price = 100

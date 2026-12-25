@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_6n1u4")
 id = &"shaken"
-display_name = "PLACEHOLDER Intimidated"
-description = "PLACEHOLDER: equipment immunity test status."
+display_name = "Intimidated"
+description = ""
 strength_percent = -15
 tags = Array[StringName]([&"intimidation"])

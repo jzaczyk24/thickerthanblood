@@ -15,6 +15,6 @@ family = 7
 modifiers = SubResource("Resource_2yrcn")
 id = &"west_german"
 display_name = "West German"
-description = "PLACEHOLDER description."
+description = ""
 price = 25000
 usable_in_combat = false

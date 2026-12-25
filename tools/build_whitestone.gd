@@ -163,8 +163,8 @@ func _west() -> void:
 	var a: Node2D = _npc("DeliRegular1", Vector2(34 * TILE, 10 * TILE + 20), "", 2, "PLACEHOLDER regular")
 	var b: Node2D = _npc("DeliRegular2", Vector2(35 * TILE + 8, 10 * TILE + 20), "", 6, "PLACEHOLDER regular")
 	_chatter("DeliChatter", Rect2(31 * TILE, 9 * TILE, 7 * TILE, 4 * TILE), [a, b], [
-		"DeliRegular1: PLACEHOLDER overheard: an argument about baseball caps.",
-		"DeliRegular2: PLACEHOLDER overheard: the end of that argument.",
+		"DeliRegular1: So you're telling me the hat doesn't matter?",
+		"DeliRegular2: I'm telling you it's the only thing that matters.",
 	])
 	_save(WEST)
 
@@ -201,9 +201,9 @@ func _east() -> void:
 		chair.set(&"style", &"lawn_chair")
 		chair.visible = false
 	_chatter("SummitChatter", Rect2(chairs + Vector2(-96, -32), Vector2(240, 96)), [guy1, guy2, guy3], [
-		"SummitGuy1: PLACEHOLDER overheard: who came home late.",
-		"SummitGuy2: PLACEHOLDER overheard: who's hiring.",
-		"SummitGuy3: PLACEHOLDER overheard: who's stopped going to Mass.",
+		"SummitGuy1: Guess what time he got in last night.",
+		"SummitGuy2: I hear they're looking for guys.",
+		"SummitGuy3: Haven't seen him at Mass in a while.",
 	])
 	var porch: Vector2 = _cell_base(_spot(data, "neighbor_porch"))
 	var neighbor: Node2D = _npc("Neighbor", porch + Vector2(0, -4), D + "whitestone_neighbor.txt", 0, "PLACEHOLDER neighbor")
@@ -233,8 +233,8 @@ func _east() -> void:
 	var n1: Node2D = _npc("NeighborA", chat + Vector2(-20, 4), "", 2, "PLACEHOLDER neighbor")
 	var n2: Node2D = _npc("NeighborB", chat + Vector2(20, 4), "", 6, "PLACEHOLDER neighbor")
 	_chatter("NeighborsChatter", Rect2(chat + Vector2(-112, -64), Vector2(224, 128)), [n1, n2], [
-		"NeighborA: PLACEHOLDER overheard: giving directions by a business that closed two years ago.",
-		"NeighborB: PLACEHOLDER overheard: correcting him, then giving the exact same directions.",
+		"NeighborA: You make a left where the old video store was.",
+		"NeighborB: No, no. You make a left where the video store was.",
 	])
 	var alarm_cell: Vector2i = _spot(data, "alarm_car")
 	var alarm_car: Node2D = _car("AlarmCar", Vector2(alarm_cell * TILE) + Vector2(0, 28), false, "")

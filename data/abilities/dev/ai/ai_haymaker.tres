@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_3v1lu")
 id = &"ai_haymaker"
-display_name = "PLACEHOLDER Haymaker"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Haymaker"
+description = ""
 stamina_cost = 10
 weight = 2
 power_percent = 220

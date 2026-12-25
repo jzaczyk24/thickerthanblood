@@ -169,6 +169,13 @@ func button_name() -> String:
 	return InteractPrompt.key_name(&"map_open")
 
 
+## "Tab" or the pad's Start, for the party menu (equipment, the Phonebook).
+func menu_button_name() -> String:
+	if level.interact_prompt != null and level.interact_prompt.using_gamepad:
+		return {"playstation": "Options", "nintendo": "+", "xbox": "Menu"}[InteractPrompt.pad_family()]
+	return InteractPrompt.key_name(&"menu_open")
+
+
 func close_button_name() -> String:
 	if level.interact_prompt != null and level.interact_prompt.using_gamepad:
 		return {"playstation": "Circle", "nintendo": "A", "xbox": "B"}[InteractPrompt.pad_family()]
@@ -214,6 +221,8 @@ func _process(delta: float) -> void:
 		parts.append(_street)
 	if not GameState.is_flag_set(OPENED_FLAG):
 		parts.append("%s  Map" % button_name())
+	if level.item_menu != null and not GameState.is_flag_set(ItemMenu.OPENED_FLAG):
+		parts.append("%s  Menu" % menu_button_name())
 	_tag.visible = not parts.is_empty() and can_open()
 	if _tag.visible:
 		_tag_label.text = "     ".join(parts)

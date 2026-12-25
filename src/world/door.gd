@@ -12,7 +12,7 @@ signal used(target_level: String, target_spawn: StringName)
 signal refused
 
 const PROMPT_MARGIN: float = 16.0
-const CLOSED_LINE: String = "PLACEHOLDER: It's closed for now."
+const CLOSED_LINE: String = "It's closed for now."
 
 ## Physics layer 2, the player.
 const PLAYER_LAYER_BIT: int = 1 << 1

@@ -3,5 +3,5 @@
 # says if you talk to him on his own. PLACEHOLDER: replace as you like.
 
 == start
-Old Man: PLACEHOLDER: Nice day for it.
+Old Man: Nice day for it.
 -> END

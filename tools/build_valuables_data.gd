@@ -56,25 +56,25 @@ func _initialize() -> void:
 
 	# Reusable reward events for tournaments and side stories to fire
 	# (GameState.progression_event); which prize is PLACEHOLDER.
-	_event(&"prize_tournament_placeholder", "PLACEHOLDER tournament prize", VALUABLES + "sealed_console.tres")
-	_event(&"reward_side_story_placeholder", "PLACEHOLDER side story reward", VALUABLES + "digital_camera.tres")
+	_event(&"prize_tournament_placeholder", "Tournament prize", VALUABLES + "sealed_console.tres")
+	_event(&"reward_side_story_placeholder", "Side story reward", VALUABLES + "digital_camera.tres")
 
 	var eq: String = "res://data/equipment/"
-	_shop(&"sporting_goods", "PLACEHOLDER sporting goods (Modell's spot)", [
+	_shop(&"sporting_goods", "Sporting Goods", [
 		eq + "weapons/ordinary/wooden_baseball_bat.tres", eq + "aluminum_bat.tres",
 		eq + "weapons/ordinary/hockey_stick.tres", eq + "weapons/ordinary/imported_fighting_gloves.tres",
 		eq + "weapons/ordinary/boxing_wraps.tres", eq + "clothing/basketball_sneakers.tres",
 		eq + "clothing/black_fitted.tres", eq + "clothing/throwback_jersey.tres"], [])
-	_shop(&"sneakers", "PLACEHOLDER sneaker store", [
+	_shop(&"sneakers", "Sneaker Store", [
 		eq + "clothing/basketball_sneakers.tres", eq + "clothing/white_uptowns.tres"], [])
-	_shop(&"jewelry", "PLACEHOLDER jewelry store", [
+	_shop(&"jewelry", "Jewelry Store", [
 		eq + "lucky_chain.tres", eq + "accessories/gold_cuban_link.tres",
 		eq + "accessories/diamond_studs.tres", eq + "accessories/swiss_automatic.tres"], [])
-	_shop(&"electronics", "PLACEHOLDER electronics shop", [
+	_shop(&"electronics", "Electronics Shop", [
 		eq + "accessories/two_way_pager.tres", eq + "accessories/digital_shock_watch.tres"], [&"electronics"])
-	_shop(&"pawnshop", "PLACEHOLDER pawnshop", [
+	_shop(&"pawnshop", "Pawnshop", [
 		eq + "accessories/swiss_automatic.tres", eq + "weapons/ordinary/boombox.tres"], [&"electronics"])
-	var darius: ShopData = _shop(&"darius_storefront", "PLACEHOLDER Darius's storefront", [
+	var darius: ShopData = _shop(&"darius_storefront", "Darius's Storefront", [
 		eq + "wholesale/wholesale_sneakers.tres", eq + "clothing/white_uptowns.tres"], [&"electronics"], false)
 	darius.wholesale_network = true
 	darius.requires_flag = STOREFRONT_FLAG

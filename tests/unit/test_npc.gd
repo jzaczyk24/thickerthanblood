@@ -79,7 +79,7 @@ func test_talking_to_the_counter_guy_reaches_the_shop() -> void:
 	await _press(&"interact")
 	assert_true(box.is_open(), "talking across the counter")
 	assert_eq((box.get_node("%Speaker") as Label).text, "COUNTER GUY")
-	assert_true(_text(box).begins_with("PLACEHOLDER"), "placeholder line")
+	assert_eq(_text(box), "Hey. Welcome to Jimmy's.")
 	await _press(&"interact")
 	await _press(&"interact")
 	assert_true(box.is_choosing(), "menu")
@@ -95,4 +95,4 @@ func test_second_visit_skips_the_first_time_greeting() -> void:
 	box.reveal_speed = 0.0
 	scratch.add_child(box)
 	box.play(DialogueScript.load_file(COUNTER_DIALOGUE))
-	assert_eq(_text(box), "PLACEHOLDER greeting for a returning customer.")
+	assert_eq(_text(box), "Good to see you again.")

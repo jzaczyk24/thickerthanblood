@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_uogn8")
 id = &"favor_sergio_tina"
-display_name = "PLACEHOLDER favor (sergio_tina)"
+display_name = "Favor: Sergio & Tina"
 bond_points = Dictionary[StringName, int]({
 &"sergio_tina": 20
 })

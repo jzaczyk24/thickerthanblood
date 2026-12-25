@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_wcevx")
 id = &"despair"
-display_name = "PLACEHOLDER Despair"
-description = "PLACEHOLDER: equipment immunity test status."
+display_name = "Despair"
+description = ""
 strength_percent = -25
 tags = Array[StringName]([&"despair"])

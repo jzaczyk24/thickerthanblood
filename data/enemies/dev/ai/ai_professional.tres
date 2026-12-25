@@ -22,7 +22,7 @@ luck = 8
 [resource]
 script = ExtResource("2_ebgh1")
 id = &"ai_professional"
-display_name = "PLACEHOLDER professional (V)"
+display_name = "Professional (V)"
 base_stats = SubResource("Resource_stapb")
 special = ExtResource("4_10pip")
 skills = Array[ExtResource("3_4hpyy")]([ExtResource("4_10pip"), ExtResource("5_8jurk"), ExtResource("6_waf8c"), ExtResource("7_0t38j"), ExtResource("8_g6ebw")])

@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_v84yt")
 passives = Array[ExtResource("3_b4pw7")]([SubResource("Resource_an4jv")])
 id = &"claw_hammer"
 display_name = "Claw Hammer"
-description = "PLACEHOLDER description."
+description = ""
 price = 2500
 usable_in_combat = false

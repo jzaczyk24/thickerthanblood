@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("2_jgmtl")
 id = &"side_whitestone_communion_money"
-display_name = "PLACEHOLDER side story (the communion money)"
+display_name = "Side story: The Communion Money"
 bond_points = Dictionary[StringName, int]({
 &"sergio_alex": 20
 })

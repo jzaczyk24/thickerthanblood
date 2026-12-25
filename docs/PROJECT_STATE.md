@@ -8,17 +8,20 @@ _Last updated: 2026-12-24._
 
 ## Active work
 
-Playtest 05 systems is on branch `claude/project-thread-fovb2f`, waiting on James to play it and
-say "merge": full-party field menu, XP and save version 2, results screen, Alex's calls, southwest
-map context, Jimmy's Pizza, NPC art and shop interiors (James's `art/playtest-05` is merged in).
-Main already has the Queens neighborhoods (#66), Sergio's diagonal walk (#67), ATB combat (#50),
+Friends-and-family playtest candidate is on branch `claude/project-thread-aw86pa`, baseline
+921d845, waiting for James to play it and say "merge": visible placeholders removed (with a
+regression check), stereo delivery fixed, Morales kitchen spawn moved, Phonebook availability
+messages, starting outfits (`docs/STARTING_EQUIPMENT.md`), a menu hint on arrival, the drive to
+the rest of Queens closed in exported builds, and a walked New Game to level 2 regression.
+
+Main already has Playtest 05 systems (PR 68), the Queens neighborhoods (#66), ATB combat (#50),
 exploration (#57), Fit & Finish (#58) and the production toolchain (#60-#63; entry point
 `docs/production/README.md`, run `tools/ttb.sh check` before committing).
 
-Whitestone now reaches 12th Avenue (James, 2026-12-24): five placeholder maps north of 12th Road,
-on branch `claude/project-thread-92xcvz`, waiting for "merge".
-
 ## Waiting on James
+
+- Playtest candidate: stand-in lines and names (`docs/WRITING_BACKLOG.md`), visual issues
+  (`docs/ART_REQUEST.md`), a physical controller and a launch of the signed build on a Mac.
 
 - Field menu (Playtest 05 section 1): built on James's art05 menu pieces with the default font.
   No per-skill unlock conditions exist in data, so Skills shows only each ultimate's meter

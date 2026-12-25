@@ -7,9 +7,9 @@
 [resource]
 script = ExtResource("3_uji70")
 id = &"tina_personal_story"
-title = "PLACEHOLDER title: Tina's personal story"
+title = "Tina's personal story"
 neighborhood = "EMS station"
-giver = "PLACEHOLDER Tina's partner"
-objectives = Array[String](["PLACEHOLDER objective: Tina's personal story."])
+giver = "Tina's partner"
+objectives = Array[String](["Tina's personal story."])
 reward_items = Array[ExtResource("1_3ye1p")]([ExtResource("2_pcypi")])
 set_flags = Array[StringName]([&"completed_tina_personal_story"])

@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_mxtcg")
 id = &"boxer_check_hook"
-display_name = "PLACEHOLDER check hook"
-description = "PLACEHOLDER."
+display_name = "Check hook"
+description = ""
 stamina_cost = 6
 weight = 0
 power_percent = 120

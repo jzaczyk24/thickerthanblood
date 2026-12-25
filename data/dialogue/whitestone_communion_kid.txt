@@ -7,22 +7,22 @@
 [if quest_communion_money_done] -> after
 [if quest_communion_money = 3] -> report
 [if quest_communion_money] -> waiting
-KID: PLACEHOLDER: he needs a console, and his communion money is gone.
-ALEX: PLACEHOLDER: Alex refuses to get involved.
-SERGIO: PLACEHOLDER: Sergio is already pricing used consoles.
+KID: I need a console, and my communion money's gone.
+ALEX: Don't look at me. I'm not getting involved.
+SERGIO: What do used ones go for? Let me find out.
 ~ set quest_communion_money = 1
 -> END
 
 == waiting
-KID: PLACEHOLDER: did you find out anything?
+KID: Did you find out anything?
 -> END
 
 == report
-SERGIO: PLACEHOLDER: what a used console costs.
-KID: PLACEHOLDER: the kid's answer.
+SERGIO: So here's what a used console costs.
+KID: Okay. At least now I know.
 ~ do quest_done_communion_money
 -> END
 
 == after
-KID: PLACEHOLDER: the kid, afterwards.
+KID: Thanks for looking into it.
 -> END

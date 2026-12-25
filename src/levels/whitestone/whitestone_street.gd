@@ -10,26 +10,26 @@ const DRIVE_PENDING: StringName = &"whitestone_car_drive_pending"
 const WEST_LEVEL: String = "res://src/levels/whitestone/14th_ave_west.tscn"
 const EAST_LEVEL: String = "res://src/levels/whitestone/14th_ave_east.tscn"
 const DRIVE_PROMPT: String = """== start
-* PLACEHOLDER: drive down 14th Avenue. -> go
-* PLACEHOLDER: drive somewhere else in Queens. -> queens
-* PLACEHOLDER: not yet. -> END
+* Drive down 14th Avenue. -> go
+* Drive somewhere else in Queens. -> queens
+* Not yet. -> END
 == go
 ~ do drive_whitestone_car
 -> END
 == queens
-* PLACEHOLDER: Astoria. -> astoria_gym
-* PLACEHOLDER: Flushing. -> flushing_club
-* PLACEHOLDER: Jackson Heights. -> jackson_heights_restaurant
-* PLACEHOLDER: more... -> queens_more
+* Astoria. -> astoria_gym
+* Flushing. -> flushing_club
+* Jackson Heights. -> jackson_heights_restaurant
+* More... -> queens_more
 == queens_more
-* PLACEHOLDER: Jamaica. -> jamaica_storefront
-* PLACEHOLDER: Long Island City. -> lic_warehouse
-* PLACEHOLDER: Malba. -> malba
-* PLACEHOLDER: more... -> queens_last
+* Jamaica. -> jamaica_storefront
+* Long Island City. -> lic_warehouse
+* Malba. -> malba
+* More... -> queens_last
 == queens_last
-* PLACEHOLDER: the EMS station. -> ems_station
-* PLACEHOLDER: the underground wrestling card. -> underground_venue
-* PLACEHOLDER: never mind. -> END
+* The EMS station. -> ems_station
+* The underground wrestling card. -> underground_venue
+* Never mind. -> END
 == astoria_gym
 ~ do drive_to_astoria_gym
 -> END
@@ -70,6 +70,11 @@ const HOODS: Dictionary = {&"astoria_gym": "astoria", &"flushing_club": "flushin
 	&"lic_warehouse": "long_island_city", &"malba": "malba"}
 const HOOD_DIR: String = "res://src/levels/queens/streets/"
 
+## The rest of Queens is still placeholder rooms and lines, so exported
+## playtest builds drive only up and down 14th Avenue. Development builds
+## (and the tests) keep the whole borough.
+static var queens_open: bool = OS.is_debug_build()
+
 ## True on the east level (150th St to Clintonville St).
 @export var is_east: bool = false
 
@@ -101,7 +106,10 @@ func ask_to_drive() -> void:
 			drive()
 		elif _venue_requested != &"":
 			drive_to(_venue_requested), CONNECT_ONE_SHOT)
-	dialogue_box.play(DialogueScript.parse(DRIVE_PROMPT))
+	var prompt: String = DRIVE_PROMPT
+	if not queens_open:
+		prompt = prompt.replace("* Drive somewhere else in Queens. -> queens\n", "")
+	dialogue_box.play(DialogueScript.parse(prompt))
 
 
 ## Drives to the other end of 14th Avenue and parks there.

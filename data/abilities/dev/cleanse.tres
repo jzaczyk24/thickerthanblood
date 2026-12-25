@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_xcbhd")
 id = &"dev_cleanse"
-display_name = "PLACEHOLDER Cleanse"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Cleanse"
+description = ""
 stamina_cost = 8
 target = 2
 weight = 0

@@ -359,7 +359,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("21_74yyq")
-lines = PackedStringArray("DeliRegular1: PLACEHOLDER overheard: an argument about baseball caps.", "DeliRegular2: PLACEHOLDER overheard: the end of that argument.")
+lines = PackedStringArray("DeliRegular1: So you\'re telling me the hat doesn\'t matter?", "DeliRegular2: I\'m telling you it\'s the only thing that matters.")
 speakers = Array[NodePath]([NodePath("../DeliRegular1"), NodePath("../DeliRegular2")])
 
 [node name="Shape" type="CollisionShape2D" parent="World/DeliChatter" unique_id=782228893]

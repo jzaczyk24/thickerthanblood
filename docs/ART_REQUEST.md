@@ -68,3 +68,16 @@ placeholder figure or speaks without a face. All are 2002. The party, Ettore and
 | Sergio (2002) drying a plate | one or two 48 x 64 cells | stands facing the counter | `assets/characters/sergio/` |
 | Morales front door threshold and doormat | 112 x 26 | drawn in code (`src/world/props/exit_cue.gd`) | `assets/environment/prologue/props/doormat.png` |
 | Street hockey kid, portrait (speaks in 1990) | 128 x 128: neutral | none | `assets/portraits/prologue/128/kid_1990_neutral.png` |
+
+## Playtest candidate: visual issues seen in the build (2026-12-24)
+
+Found by looking at native 640x360 captures of every interior and the first fight.
+Nothing was rescaled or repainted. In priority order for a first-time player:
+
+| Issue | Where | What is needed |
+|---|---|---|
+| The first street fight's enemy is a red placeholder figure | Combat, `pizzeria_street` | A battle sprite for the "Street Guy" (48 x 64, facing right) |
+| 2002 Morales apartment is programmer art, with a placeholder figure standing in for the personal story | `morales_apartment.tscn` | Room background and furniture art |
+| Jimmy's Pizza tables read tiny and the counter low beside 48 x 64 characters | `pizzeria.tscn` | Table, chair and counter art at character scale |
+| Clothing racks carry an interlocked "NY" mark that reads as a real team logo | `clothing_shop.tscn` | A rack without the mark (fictional brands only) |
+| Deli, barber and electronics interiors are flat and sparse | `deli.tscn`, `barber_shop.tscn`, `electronics_shop.tscn` | Room art |

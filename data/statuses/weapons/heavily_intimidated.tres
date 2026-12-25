@@ -6,7 +6,7 @@
 script = ExtResource("1_3up6t")
 id = &"heavily_intimidated"
 display_name = "Heavily intimidated"
-description = "PLACEHOLDER: shaken badly. Weaker and slower."
+description = "Shaken badly. Weaker and slower."
 duration = 3
 strength_percent = -20
 speed_percent = -10

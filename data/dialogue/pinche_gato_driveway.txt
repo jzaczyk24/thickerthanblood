@@ -21,5 +21,5 @@ Sergio: I really don't have time for this shit.
 -> END
 
 == gone
-Man 1: PLACEHOLDER: ...
+Man 1: ...
 -> END

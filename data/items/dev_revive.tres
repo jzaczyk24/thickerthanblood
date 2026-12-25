@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_o1cdb")
 id = &"dev_revive"
-display_name = "PLACEHOLDER revive"
-description = "PLACEHOLDER: brings a fallen ally back with 30 HP. Combat lab only."
+display_name = "Revive"
+description = "Brings a fallen ally back with 30 HP."
 revive_health = 30

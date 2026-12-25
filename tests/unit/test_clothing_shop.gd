@@ -103,7 +103,7 @@ func test_buy_better_clothing_put_it_on_and_see_the_stats() -> void:
 	assert_true(level.item_menu.is_open(), "item menu")
 	var menu: ItemMenu = level.item_menu
 	await _open_command(menu, "equipment")
-	assert_true(menu.get_options().has("Top: -"), "nothing worn yet")
+	assert_true(menu.get_options().has("Top: Teal hoodie"), "still in what he arrived in")
 	await _press(&"cancel")
 	if menu.mode == ItemMenu.Mode.PICK:
 		await _press(&"cancel")

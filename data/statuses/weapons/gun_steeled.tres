@@ -6,7 +6,7 @@
 script = ExtResource("1_s4p56")
 id = &"gun_steeled"
 display_name = "Steeled"
-description = "PLACEHOLDER: negative morale cleared, harder to intimidate."
+description = "Negative morale cleared, harder to intimidate."
 harmful = false
 duration = 9
 tags = Array[StringName]([&"intimidation_resistant"])

@@ -164,11 +164,11 @@ func test_tier_four_saves_sp_until_an_opening() -> void:
 	var foe: Combatant = battle.enemies[0]
 	foe.state.spend_stamina(10)
 	battle.mind.decide(foe)
-	var saving: Dictionary = _candidate(battle, foe, "PLACEHOLDER Bleed on A")
+	var saving: Dictionary = _candidate(battle, foe, "Bleed on A")
 	assert_true(_reasons(saving).contains("saving SP"), _reasons(saving))
 	battle.party[0].exposed = true
 	battle.mind.decide(foe)
-	var spending: Dictionary = _candidate(battle, foe, "PLACEHOLDER Bleed on A")
+	var spending: Dictionary = _candidate(battle, foe, "Bleed on A")
 	assert_true(not _reasons(spending).contains("saving SP"), "an opening is worth the SP")
 
 
@@ -256,7 +256,7 @@ func test_telegraphed_move_waits_for_the_party_and_keeps_its_target() -> void:
 	var windup: BattleAction = battle.run_enemy_turn()
 	assert_eq(windup.kind, BattleAction.Kind.WINDUP, "announced first")
 	var locked: Combatant = foe.commitment["target"]
-	assert_true(battle.describe_intent(foe).begins_with("Winding up PLACEHOLDER Haymaker"))
+	assert_true(battle.describe_intent(foe).begins_with("Winding up Haymaker"))
 	var other: Combatant = battle.party[1] if locked == battle.party[0] else battle.party[0]
 	_hurt(other, 10)
 	while battle.get_current_actor() == foe:
