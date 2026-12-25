@@ -1,0 +1,58 @@
+# Development tools
+
+For playtests. All of these exist only in debug builds (running from the Godot
+editor, or a debug export). A release build never creates them.
+
+**Careful:** the tools change the live game. If you then save (or the game saves
+from the item menu), those changes are in your real save file. Back up
+`save.json` first if you care about your playthrough.
+
+## Tools menu (F2)
+
+Open it while walking around a level:
+
+- Keyboard: **F2** (F2 again closes it).
+- Controller: click **both sticks in** (L3 + R3) and hold for about half a second.
+
+It will not open during a conversation, a staged scene, another menu or a
+fight. The game is paused while it is open.
+
+| To do | Keyboard | Controller |
+|---|---|---|
+| Move | W/S or up/down | D-pad or left stick up/down |
+| Pick | E, Space, Enter | A |
+| Change a value, or jump ten rows | A/D or left/right | D-pad or stick left/right |
+| Back one page | Esc, Backspace | B |
+| Close | Tab | Start |
+
+(Esc is "back"; at the top page it closes.)
+
+| Page | What it does |
+|---|---|
+| Teleport | Every neighborhood arrival point, then every Whitestone map. |
+| Story flags | Every flag that is set. Pick one to toggle it on/off, raise or lower a number, or clear it. |
+| Side stories | Each story and its stage. Stage up/down, Reset, Complete (pays the rewards). Stage up/down ignore prerequisites; going down does not take rewards back. "Load development test stories" adds the two test stories; "Play dialogue" runs their script. Reset on a test story lets it play through again. |
+| Party | Add Alex, Darius or Tina. Pick a member to change level or XP, full heal or knock out. |
+| Inventory | Bag (left removes one, right adds one), Add item, Add equipment. |
+| Encounter test | Starts any fight in `data/encounters`, dev ones included, from where you stand. Winning counts as a real win (XP, rewards, won flag); losing goes to the game over screen (friendly bouts excepted). |
+| Show collision | Draws solid tiles and bodies in red, trigger areas in blue. Stays on between maps until turned off. |
+| Save file | What is in the save file (version, location, party, flag count), and Save now, which asks before overwriting. |
+
+## Other development keys and screens
+
+| Tool | How |
+|---|---|
+| Readout (position, HP, SP, money) and map reference labels | **F3** or controller **Back/Select** |
+| Soundtrack audition panel | **F4** |
+| World inspector (place, stories, flags; read only) | **F7** |
+| Enemy-mind inspector (in a fight) | **F6** |
+| Combat lab | Title screen, "DEV: COMBAT LAB" |
+| Gantry Plaza lab (phase and presets) | Title screen, "DEV: GANTRY PLAZA" |
+| Neighborhood picker | Title screen, map button (**M**, or controller **Y**) |
+| Other shortcuts | Title screen "DEV:" rows (2002 street, 2002 kitchen, His Father's Hands) |
+
+## For developers
+
+`src/debug/dev_menu.gd` (the menu), `dev_tools.gd` (the actions) and
+`dev_collision_view.gd`. `Level` loads the menu by path only when
+`Level.dev_tools_allowed` returns true (`OS.is_debug_build()`; tests override it).

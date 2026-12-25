@@ -12,6 +12,10 @@ extends Node2D
 ## the street picks up where it left off on the way back out. See docs/MUSIC.md.
 @export var music_cue: StringName = &""
 
+## Whether this build gets the development tools menu (docs/DEV_TOOLS.md).
+## Overridable so tests can check a release build gets nothing.
+static var dev_tools_allowed: Callable = OS.is_debug_build
+
 @onready var player: Player = %Player
 @onready var camera: GameCamera = %GameCamera
 ## Shared by everyone in the level who talks (NPCs, shops).
@@ -45,6 +49,9 @@ func _ready() -> void:
 	# Where the item menu has the button, pausing is its last row; over a
 	# conversation that menu can't open, so the button pauses.
 	pause.allowed = func() -> bool:
+		# Something else (the development tools) already has the game paused.
+		if get_tree().paused:
+			return false
 		# A press that is closing a map page is the map's.
 		if (area_map != null and area_map.is_open()) or (neighborhood_map != null and neighborhood_map.is_open()):
 			return false
@@ -59,6 +66,11 @@ func _ready() -> void:
 		inspector.name = "WorldInspector"
 		inspector.level = self
 		add_child(inspector)
+	if dev_tools_allowed.call():
+		# Loaded by path so release builds never touch the menu's code.
+		var tools: CanvasLayer = (load("res://src/debug/dev_menu.gd") as GDScript).new() as CanvasLayer
+		tools.set(&"level", self)
+		add_child(tools)
 	if is_resuming():
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false
