@@ -46,6 +46,7 @@ record; supersede it with a new one and update its status line.
 | [0041](0041-call-playback.md) | Alex's calls are resolved first and staged afterwards | Proposed |
 | [0042](0042-data-driven-travel-and-conditions.md) | Travel destinations and access conditions are data | Proposed |
 | [0043](0043-substory-framework.md) | The reusable side-story pieces | Proposed |
+| [0044](0044-save-protection.md) | An existing save is never silently discarded | Proposed |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.
