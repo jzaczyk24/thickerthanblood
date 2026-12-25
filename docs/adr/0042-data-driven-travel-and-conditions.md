@@ -1,6 +1,6 @@
 # 0042. Travel destinations and access conditions are data
 
-Status: Proposed (Operation Silent Night, 2026-12-25). Builds on ADRs 0031 and 0038.
+Status: Accepted (James, 2026-12-25). Locked destinations stay off the menu until they are accessible. Builds on ADRs 0031 and 0038.
 
 ## Context
 

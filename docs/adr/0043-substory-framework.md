@@ -1,6 +1,6 @@
 # 0043. The reusable side-story pieces
 
-Status: Proposed (Operation Silent Night, 2026-12-25). Builds on ADRs 0019, 0026 and 0031.
+Status: Accepted (James, 2026-12-25). Optional objectives and meals restoring HP and SP are approved. Builds on ADRs 0019, 0026 and 0031.
 
 ## Decision
 

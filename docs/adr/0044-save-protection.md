@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed. Changes the "bad files" rule of 0025; the file format (version 2) is unchanged.
+Accepted (James, 2026-12-25). Changes the "bad files" rule of 0025; the file format (version 2) is unchanged.
 
 ## Context
 

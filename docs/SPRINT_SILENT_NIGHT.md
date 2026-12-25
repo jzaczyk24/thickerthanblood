@@ -50,14 +50,13 @@ brings that commit with it.
 - `tools/build_neighborhood.gd` and `tools/whitestone/` still assume Whitestone's file names.
   The Queens table builder does not, so use that one for the next area.
 
-## Decisions deferred to James
+## Decisions (James, 2026-12-25)
 
-1. The new title screen line for a damaged save: "Your saved game can't be read. A copy will
-   be kept." Keep, reword or drop.
-2. Black around small rooms: keep, or give those rooms art there.
-3. Combat: every simulated story fight is a win, `pizzeria_street` often ends before the enemy
-   acts, and SP is nearly spent after one fight. Proposals are in the lab report; nothing changed.
-4. ADRs 0042 to 0044 are Proposed.
+1. The title screen line for a damaged save stays.
+2. Small rooms get art: `ART_REQUEST_ROOMS.md`.
+3. Combat needed realistic tests: the lab now has a `player` policy and chained fights
+   (`COMBAT_LAB_REPORT.md`). No combat numbers changed.
+4. ADRs 0042 to 0044 are accepted. Locked destinations stay off the drive menu.
 
 ## Changelog
 

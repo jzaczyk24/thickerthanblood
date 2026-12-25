@@ -44,9 +44,9 @@ record; supersede it with a new one and update its status line.
 | [0039](0039-xp-and-levels.md) | XP is stored, levels and growth are derived | Proposed |
 | [0040](0040-battle-results-record.md) | One record of what a fight paid, written by the payment itself | Proposed |
 | [0041](0041-call-playback.md) | Alex's calls are resolved first and staged afterwards | Proposed |
-| [0042](0042-data-driven-travel-and-conditions.md) | Travel destinations and access conditions are data | Proposed |
-| [0043](0043-substory-framework.md) | The reusable side-story pieces | Proposed |
-| [0044](0044-save-protection.md) | An existing save is never silently discarded | Proposed |
+| [0042](0042-data-driven-travel-and-conditions.md) | Travel destinations and access conditions are data | Accepted |
+| [0043](0043-substory-framework.md) | The reusable side-story pieces | Accepted |
+| [0044](0044-save-protection.md) | An existing save is never silently discarded | Accepted |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.
