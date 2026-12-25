@@ -20,7 +20,7 @@ luck = 4
 [resource]
 script = ExtResource("2_g7tsk")
 id = &"dev_heavy"
-display_name = "PLACEHOLDER heavy"
+display_name = "Heavy"
 base_stats = SubResource("Resource_rwaxa")
 special = ExtResource("4_ceawb")
 special_chance = 0.35

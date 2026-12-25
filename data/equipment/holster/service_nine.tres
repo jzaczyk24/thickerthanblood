@@ -15,6 +15,6 @@ family = 7
 modifiers = SubResource("Resource_utlj2")
 id = &"service_nine"
 display_name = "Service Nine"
-description = "PLACEHOLDER description."
+description = ""
 price = 25000
 usable_in_combat = false

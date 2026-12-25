@@ -6,7 +6,7 @@
 script = ExtResource("1_l18dv")
 id = &"gun_rattled"
 display_name = "Rattled"
-description = "PLACEHOLDER: accuracy drops, recovery slows, intimidation lands more easily."
+description = "Accuracy drops, recovery slows, intimidation lands more easily."
 duration = 9
 speed_percent = -15
 technique_percent = -25

@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_ryj8j")
 id = &"dev_flurry"
-display_name = "PLACEHOLDER Flurry"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Flurry"
+description = ""
 stamina_cost = 8
 power_percent = 140
 hits = 4

@@ -93,6 +93,11 @@ func _ready() -> void:
 	_start.call_deferred()
 
 
+## 1990: nobody is wearing his 2002 clothes yet.
+func wears_2002_clothes() -> bool:
+	return false
+
+
 ## 1990: the kid following along isn't in the party yet.
 func companion_id() -> StringName:
 	return &""

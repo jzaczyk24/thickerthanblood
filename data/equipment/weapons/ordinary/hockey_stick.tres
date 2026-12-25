@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_ldq5d")
 passives = Array[ExtResource("3_iylmj")]([SubResource("Resource_admw2")])
 id = &"hockey_stick"
 display_name = "Hockey Stick"
-description = "PLACEHOLDER description."
+description = ""
 price = 2500
 usable_in_combat = false

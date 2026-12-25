@@ -19,7 +19,7 @@ luck = 6
 [resource]
 script = ExtResource("2_kx1pf")
 id = &"dev_punk"
-display_name = "PLACEHOLDER punk"
+display_name = "Punk"
 base_stats = SubResource("Resource_wgilr")
 special = ExtResource("4_krq7u")
 special_chance = 0.3

@@ -4,23 +4,23 @@
 
 == start
 [if not whitestone_deli_met] -> first
-COUNTER: PLACEHOLDER: greets the brothers by name, again.
+COUNTER: The brothers! Good to see you again.
 -> menu
 
 == first
-COUNTER: PLACEHOLDER: greets the brothers by name.
+COUNTER: Hey, the brothers. Come on in.
 ~ set whitestone_deli_met
 -> menu
 
 == menu
-* PLACEHOLDER: buy something. -> buy
-* [if quest_lawn_chair_summit = 2] PLACEHOLDER: three coffees for the guys outside the garage. -> buy
-* PLACEHOLDER: never mind. -> goodbye
+* Buy something. -> buy
+* [if quest_lawn_chair_summit = 2] Three coffees for the guys outside the garage. -> buy
+* Never mind. -> goodbye
 
 == buy
 ~ do open_shop
 -> END
 
 == goodbye
-COUNTER: PLACEHOLDER goodbye.
+COUNTER: Take care now.
 -> END

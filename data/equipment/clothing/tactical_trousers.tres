@@ -16,6 +16,6 @@ kind = 2
 modifiers = SubResource("Resource_stwmv")
 id = &"tactical_trousers"
 display_name = "Tactical trousers"
-description = "PLACEHOLDER description."
+description = ""
 price = 5000
 usable_in_combat = false

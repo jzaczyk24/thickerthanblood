@@ -24,6 +24,6 @@ modifiers = SubResource("Resource_hsbbn")
 passives = Array[ExtResource("3_rsbks")]([SubResource("Resource_27yf1")])
 id = &"the_international"
 display_name = "The International"
-description = "PLACEHOLDER description."
+description = ""
 price = 7000
 usable_in_combat = false

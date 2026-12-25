@@ -22,6 +22,6 @@ modifiers = SubResource("Resource_xfk7i")
 passives = Array[ExtResource("3_tb71n")]([SubResource("Resource_l3qor")])
 id = &"mirrored_aviators"
 display_name = "Mirrored Aviators"
-description = "PLACEHOLDER description."
+description = ""
 price = 6000
 usable_in_combat = false

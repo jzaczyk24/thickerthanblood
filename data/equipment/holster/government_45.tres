@@ -15,6 +15,6 @@ family = 7
 modifiers = SubResource("Resource_tje7j")
 id = &"government_45"
 display_name = "Government .45"
-description = "PLACEHOLDER description."
+description = ""
 price = 25000
 usable_in_combat = false

@@ -22,7 +22,7 @@ const PARTY: String = "res://data/characters/"
 const K := EquipmentData.Kind
 const F := EquipmentData.Family
 const S := EquipmentData.Slot
-const PLACEHOLDER: String = "PLACEHOLDER description."
+const NO_TEXT: String = ""
 
 var _made: Dictionary[String, EquipmentData] = {}
 
@@ -32,6 +32,7 @@ func _initialize() -> void:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(ROOT + dir))
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(LOADOUTS))
 	_prototype()
+	_starting_outfits()
 	_clothing()
 	_accessories()
 	_heirlooms()
@@ -45,65 +46,79 @@ func _initialize() -> void:
 ## slots: jackets in Top, the chain an accessory. The bat is a weapon now
 ## (tools/build_weapons_data.gd).
 func _prototype() -> void:
-	_piece("", "track_jacket", "Track jacket", K.TOP, PLACEHOLDER, 800, {"defense": 2})
-	_piece("", "leather_jacket", "Leather jacket", K.TOP, PLACEHOLDER, 1500, {"defense": 5})
-	_piece("", "lucky_chain", "Lucky chain", K.ACCESSORY, PLACEHOLDER, 600, {"speed": 2, "max_stamina": 5})
+	_piece("", "track_jacket", "Track jacket", K.TOP, NO_TEXT, 800, {"defense": 2})
+	_piece("", "leather_jacket", "Leather jacket", K.TOP, NO_TEXT, 1500, {"defense": 5})
+	_piece("", "lucky_chain", "Lucky chain", K.ACCESSORY, NO_TEXT, 600, {"speed": 2, "max_stamina": 5})
+
+
+## What the brothers have on when they arrive in Whitestone
+## (GameState.ensure_starting_outfits): their established outfits, with no
+## stats, so nothing about a fight changes. Not for sale.
+func _starting_outfits() -> void:
+	for row: Array in [["sergio_teal_hoodie", "Teal hoodie", K.TOP, &"player"],
+			["sergio_cargos", "Olive cargos", K.BOTTOM, &"player"],
+			["sergio_white_sneakers", "White sneakers", K.FOOTWEAR, &"player"],
+			["alex_black_jacket", "Black suit jacket", K.TOP, &"alex"],
+			["alex_black_trousers", "Black suit trousers", K.BOTTOM, &"alex"],
+			["alex_black_shoes", "Black dress shoes", K.FOOTWEAR, &"alex"]]:
+		_piece("starting/", row[0], row[1], row[2], NO_TEXT, 0, {},
+				{"allowed": [row[3]], "sellable": false, "discardable": false})
 
 
 ## What the sample loadouts wear ("Sample loadouts"). Headgear compares VIT,
 ## Top VIT, Bottom VIT and SPD, Footwear SPD.
 func _clothing() -> void:
 	var d: String = "clothing/"
-	_piece(d, "black_fitted", "Black fitted", K.HEADGEAR, PLACEHOLDER, 2500, {"defense": 1})
-	_piece(d, "durag", "Durag", K.HEADGEAR, PLACEHOLDER, 500, {"luck": 2})
-	_piece(d, "ems_cap", "EMS cap", K.HEADGEAR, PLACEHOLDER, 1200, {"defense": 1, "technique": 1})
-	_piece(d, "heavyweight_hoodie", "Heavyweight hoodie", K.TOP, PLACEHOLDER, 4000, {"defense": 3})
+	_piece(d, "black_fitted", "Black fitted", K.HEADGEAR, NO_TEXT, 2500, {"defense": 1})
+	_piece(d, "durag", "Durag", K.HEADGEAR, NO_TEXT, 500, {"luck": 2})
+	_piece(d, "ems_cap", "EMS cap", K.HEADGEAR, NO_TEXT, 1200, {"defense": 1, "technique": 1})
+	_piece(d, "heavyweight_hoodie", "Heavyweight hoodie", K.TOP, NO_TEXT, 4000, {"defense": 3})
 	# "A $150 leather jacket can protect you better than a $5,000 suit."
-	_piece(d, "italian_suit_jacket", "Italian suit jacket", K.TOP, PLACEHOLDER, 500000,
+	_piece(d, "italian_suit_jacket", "Italian suit jacket", K.TOP, NO_TEXT, 500000,
 			{"defense": 2, "technique": 2})
-	_piece(d, "throwback_jersey", "Throwback jersey", K.TOP, PLACEHOLDER, 15000, {"defense": 1, "speed": 1})
-	_piece(d, "ems_duty_jacket", "EMS duty jacket", K.TOP, PLACEHOLDER, 6000, {"defense": 3, "technique": 1})
-	_piece(d, "cargo_pants", "Cargo pants", K.BOTTOM, PLACEHOLDER, 3000, {"defense": 2})
-	_piece(d, "tailored_trousers", "Tailored trousers", K.BOTTOM, PLACEHOLDER, 30000, {"defense": 1, "technique": 1})
-	_piece(d, "baggy_denim", "Baggy denim", K.BOTTOM, PLACEHOLDER, 4500, {"defense": 1, "speed": 1})
-	_piece(d, "tactical_trousers", "Tactical trousers", K.BOTTOM, PLACEHOLDER, 5000, {"defense": 2, "speed": 1})
-	_piece(d, "white_uptowns", "White Uptowns", K.FOOTWEAR, PLACEHOLDER, 8000, {"speed": 2})
-	_piece(d, "italian_loafers", "Italian loafers", K.FOOTWEAR, PLACEHOLDER, 40000, {"speed": 1, "luck": 1})
+	_piece(d, "throwback_jersey", "Throwback jersey", K.TOP, NO_TEXT, 15000, {"defense": 1, "speed": 1})
+	_piece(d, "ems_duty_jacket", "EMS duty jacket", K.TOP, NO_TEXT, 6000, {"defense": 3, "technique": 1})
+	_piece(d, "cargo_pants", "Cargo pants", K.BOTTOM, NO_TEXT, 3000, {"defense": 2})
+	_piece(d, "tailored_trousers", "Tailored trousers", K.BOTTOM, NO_TEXT, 30000, {"defense": 1, "technique": 1})
+	_piece(d, "baggy_denim", "Baggy denim", K.BOTTOM, NO_TEXT, 4500, {"defense": 1, "speed": 1})
+	_piece(d, "tactical_trousers", "Tactical trousers", K.BOTTOM, NO_TEXT, 5000, {"defense": 2, "speed": 1})
+	_piece(d, "white_uptowns", "White Uptowns", K.FOOTWEAR, NO_TEXT, 8000, {"speed": 2})
+	_piece(d, "italian_loafers", "Italian loafers", K.FOOTWEAR, NO_TEXT, 40000, {"speed": 1, "luck": 1})
 	# Darius's Fresh Out the Box reads premium_sneakers.
-	_piece(d, "basketball_sneakers", "Basketball sneakers", K.FOOTWEAR, PLACEHOLDER, 12000, {"speed": 3},
+	_piece(d, "basketball_sneakers", "Basketball sneakers", K.FOOTWEAR, NO_TEXT, 12000, {"speed": 3},
 			{"tags": [&"premium_sneakers"]})
-	_piece(d, "duty_boots", "Duty boots", K.FOOTWEAR, PLACEHOLDER, 7000, {"defense": 1, "speed": 1})
+	_piece(d, "duty_boots", "Duty boots", K.FOOTWEAR, NO_TEXT, 7000, {"defense": 1, "speed": 1})
 
 
 ## "Accessory prototypes": first playtest values.
 func _accessories() -> void:
 	var d: String = "accessories/"
-	_piece(d, "digital_shock_watch", "Digital Shock Watch", K.ACCESSORY, PLACEHOLDER, 3000, {}, {"passives": [
+	_piece(d, "digital_shock_watch", "Digital Shock Watch", K.ACCESSORY, NO_TEXT, 3000, {}, {"passives": [
 		_passive(&"unarmed_damage", "Shock Watch", "+15% unarmed damage.", 15, {"affects": "Unarmed attacks"})]})
-	_piece(d, "swiss_automatic", "Swiss Automatic", K.ACCESSORY, PLACEHOLDER, 250000, {}, {"passives": [
+	_piece(d, "swiss_automatic", "Swiss Automatic", K.ACCESSORY, NO_TEXT, 250000, {}, {"passives": [
 		_passive(&"call_power", "Swiss Automatic",
 				"+20% to damage and recovery from Alex's calls. Fixed outcomes such as removing a foe stay fixed.",
 				20, {"benefits": [&"alex"], "affects": "Alex's calls"})]})
-	_piece(d, "gold_cuban_link", "Gold Cuban Link", K.ACCESSORY, PLACEHOLDER, 120000, {}, {"passives": [
+	_piece(d, "gold_cuban_link", "Gold Cuban Link", K.ACCESSORY, NO_TEXT, 120000, {}, {"passives": [
 		_passive(&"threat", "Gold Cuban Link",
 				"Enemies are more likely to target the wearer when choosing their next target.", 2,
 				{"affects": "Enemy targeting"})]})
-	_piece(d, "mirrored_aviators", "Mirrored Aviators", K.ACCESSORY, PLACEHOLDER, 6000, {}, {"passives": [
+	_piece(d, "mirrored_aviators", "Mirrored Aviators", K.ACCESSORY, NO_TEXT, 6000, {}, {"passives": [
 		_passive(&"immune", "Mirrored Aviators", "Immunity to Blind.", 0, {"tags": [&"blind"]})]})
-	_piece(d, "ems_trauma_shears", "EMS Trauma Shears", K.ACCESSORY, PLACEHOLDER, 2500, {}, {"passives": [
+	_piece(d, "ems_trauma_shears", "EMS Trauma Shears", K.ACCESSORY, NO_TEXT, 2500, {}, {"passives": [
 		_passive(&"item_heal", "Trauma Shears", "Healing items used by the wearer restore 50% more HP.", 50,
 				{"affects": "Healing items the wearer uses"})]})
-	_piece(d, "lucky_metrocard", "Lucky Subway Token", K.ACCESSORY, PLACEHOLDER, 150, {}, {"passives": [
+	_piece(d, "lucky_metrocard", "Lucky Subway Token", K.ACCESSORY, NO_TEXT, 150, {}, {"passives": [
 		_passive(&"bonus_action", "Lucky Subway Token",
 				"10% chance of a bonus action after a normal action. Cannot chain.", 10,
 				{"affects": "Attack, skills, Guard, items"})]})
-	_piece(d, "diamond_studs", "Diamond Studs", K.ACCESSORY, PLACEHOLDER, 90000, {}, {"passives": [
+	_piece(d, "diamond_studs", "Diamond Studs", K.ACCESSORY, NO_TEXT, 90000, {}, {"passives": [
 		_passive(&"crit_points", "Diamond Studs", "+10 percentage points to critical chance.", 10)]})
-	_piece(d, "rosary", "Rosary", K.ACCESSORY, PLACEHOLDER, 2000, {}, {"passives": [
+	_piece(d, "rosary", "Rosary", K.ACCESSORY, NO_TEXT, 2000, {}, {"passives": [
 		_passive(&"survive_fatal", "Rosary",
 				"Survive a fatal blow at 1 HP once per battle. Resolve before Tina spends charges on Emergency Response.",
 				0, {"group": &"rosary"})]})
-	_piece(d, "two_way_pager", "Two-Way Pager", K.ACCESSORY, PLACEHOLDER, 9000, {}, {"passives": [
+	_piece(d, "two_way_pager", "Two-Way Pager", K.ACCESSORY, NO_TEXT, 9000, {}, {"passives": [
 		_passive(&"call_delay", "Two-Way Pager", "Backup arrives one turn sooner. Instant calls stay instant.", 1,
 				{"benefits": [&"alex"], "affects": "Alex's delayed calls",
 				"dormant_reason": "Every call in the phonebook is instant, and instant calls stay instant."})],
@@ -112,11 +127,11 @@ func _accessories() -> void:
 	# TXTR, both handheld communication devices anyone can see in use.
 	# ChirpTec: +15% summon effectiveness. TXTR: summon wait times, amount
 	# not given and Sergio has no calls yet, so it waits. Prices PLACEHOLDER.
-	_piece(d, "chirptec", "ChirpTec", K.ACCESSORY, PLACEHOLDER, 15000, {}, {"allowed": [&"alex"], "passives": [
+	_piece(d, "chirptec", "ChirpTec", K.ACCESSORY, NO_TEXT, 15000, {}, {"allowed": [&"alex"], "passives": [
 		_passive(&"call_power", "ChirpTec", "+15% to damage and recovery from Alex's calls.", 15,
 				{"benefits": [&"alex"], "affects": "Alex's calls"})], "tags": [&"handheld_device"]})
-	_piece(d, "txtr", "TXTR", K.ACCESSORY, PLACEHOLDER, 15000, {}, {"allowed": [&"player"], "passives": [
-		_passive(&"call_delay", "TXTR", "PLACEHOLDER: shortens summon wait times (amount not set).", 0,
+	_piece(d, "txtr", "TXTR", K.ACCESSORY, NO_TEXT, 15000, {}, {"allowed": [&"player"], "passives": [
+		_passive(&"call_delay", "TXTR", "Shortens summon wait times.", 0,
 				{"affects": "Sergio's summons",
 				"dormant_reason": "Sergio has no summons yet."})], "tags": [&"handheld_device"]})
 	_piece(d, "knicks_championship_ring", "Rooks Championship Ring (1973)", K.ACCESSORY,
@@ -135,22 +150,22 @@ func _heirlooms() -> void:
 		_passive(&"auto_intercept", "Automatic interception",
 				"When another living party member drops from at least 25% HP to below 25%, the wearer steps in for the next interceptable single-target attack against that ally.",
 				0, {"affects": "Allies dropping below 25% HP"})]}))
-	_piece(d, "morales_family_rosary", "Morales Family Rosary", K.ACCESSORY, PLACEHOLDER, 0, {},
+	_piece(d, "morales_family_rosary", "Morales Family Rosary", K.ACCESSORY, NO_TEXT, 0, {},
 			_with(keep, {"allowed": [&"player"], "passives": [
 		_passive(&"survive_fatal", "Morales Family Rosary",
 				"Sergio survives a fatal hit at 1 HP once per battle and recovers all SP. Shares the ordinary Rosary's save.",
 				1, {"group": &"rosary"})]}))
-	_piece(d, "ettores_signet_ring", "Ettore’s Signet Ring", K.ACCESSORY, PLACEHOLDER, 0, {},
+	_piece(d, "ettores_signet_ring", "Ettore’s Signet Ring", K.ACCESSORY, NO_TEXT, 0, {},
 			_with(keep, {"allowed": [&"alex"], "passives": [
 		_passive(&"full_influence", "Signet Ring", "Alex starts at full Influence.", 1, {"affects": "Influence"}),
 		_passive(&"terms_odds", "Signet Ring", "Better odds when terms are possible.", 1,
 				{"affects": "The Sit-Down", "dormant_reason": "The Sit-Down always works when terms are possible; there are no odds to improve yet."})]}))
-	_piece(d, "darius_first_chain", "Darius’s First Chain", K.ACCESSORY, PLACEHOLDER, 0, {},
+	_piece(d, "darius_first_chain", "Darius’s First Chain", K.ACCESSORY, NO_TEXT, 0, {},
 			_with(keep, {"allowed": [&"darius"], "passives": [
 		_passive(&"keep_half_heat", "Darius’s First Chain",
 				"Darius keeps half his Heat on a clean hit, rounded down. Spending Heat still empties the meter.", 1,
 				{"affects": "Heat"})]}))
-	_piece(d, "tinas_first_responder_badge", "Tina’s First Responder Badge", K.ACCESSORY, PLACEHOLDER, 0, {},
+	_piece(d, "tinas_first_responder_badge", "Tina’s First Responder Badge", K.ACCESSORY, NO_TEXT, 0, {},
 			_with(keep, {"allowed": [&"tina"], "passives": [
 		_passive(&"free_first_emergency", "First Responder Badge",
 				"Tina's first Emergency Response each battle costs no charges, even if she starts the emergency at zero.",
@@ -166,15 +181,15 @@ func _neighborhood() -> void:
 		_passive(&"immune", "JHS 914 Gym Shirt", "Resistance to intimidation.", 0, {"tags": [&"intimidation"]})]})
 	# The hall closet (QUEENS_DEEP_CUTS.md, Whitestone): prevents Bleeding at a
 	# severe speed cost. The -12 SPD is a first playtest value.
-	_piece(d, "plastic_couch_cover", "Plastic Couch Cover", K.TOP, PLACEHOLDER, 800,
+	_piece(d, "plastic_couch_cover", "Plastic Couch Cover", K.TOP, NO_TEXT, 800,
 			{"speed": -12}, {"passives": [
 		_passive(&"immune", "Plastic Couch Cover", "Prevents Bleeding.", 0, {"tags": [&"bleed"]})]})
-	_piece(d, "forty_seconds_of_anti_skip", "Forty Seconds of Anti-Skip", K.ACCESSORY, PLACEHOLDER, 5000, {},
+	_piece(d, "forty_seconds_of_anti_skip", "Forty Seconds of Anti-Skip", K.ACCESSORY, NO_TEXT, 5000, {},
 			{"passives": [
 		_passive(&"no_interrupt", "Anti-Skip", "Prevent interruptions during preparation. Stun still works.", 1,
 				{"dormant_reason": "No move has a preparation step to interrupt yet."}),
 		_passive(&"low_battery", "Forty Seconds of Anti-Skip", "Occasionally display LOW BATTERY on victory.", 20)]})
-	_piece(d, "the_international", "The International", K.ACCESSORY, PLACEHOLDER, 7000, {}, {"passives": [
+	_piece(d, "the_international", "The International", K.ACCESSORY, NO_TEXT, 7000, {}, {"passives": [
 		_passive(&"first_call_discount", "The International",
 				"Alex's first successful call costs one less Influence, minimum zero.", 1,
 				{"benefits": [&"alex"], "affects": "Alex's first call"})]})
@@ -186,23 +201,23 @@ func _neighborhood() -> void:
 		_passive(&"bluff_odds", "100% Genuine", "Better odds when bluffing.", 1,
 				{"dormant_reason": "There's no bluffing yet."})]})
 	var grail := {"unique": true}
-	_piece(d, "whitestone_athletic_club_jacket", "Whitestone Athletic Club Jacket", K.TOP, PLACEHOLDER, 9000,
+	_piece(d, "whitestone_athletic_club_jacket", "Whitestone Athletic Club Jacket", K.TOP, NO_TEXT, 9000,
 			{"defense": 3}, _with(grail, {"passives": [
 		_passive(&"counter_after_cover", "Whitestone A.C.", "Counter after successfully covering an ally.", 1,
 				{"affects": "Interceptions"})]}))
-	_piece(d, "king_of_main_street", "King of Main Street", K.ACCESSORY, PLACEHOLDER, 9000, {},
+	_piece(d, "king_of_main_street", "King of Main Street", K.ACCESSORY, NO_TEXT, 9000, {},
 			_with(grail, {"passives": [
 		_passive(&"sp_on_strip", "King of Main Street", "Recover SP when stripping an enemy buff.", 5,
 				{"affects": "Hostile Takeover, dispels"})]}))
-	_piece(d, "last_train_home", "Last Train Home", K.ACCESSORY, PLACEHOLDER, 9000, {}, _with(grail, {"passives": [
+	_piece(d, "last_train_home", "Last Train Home", K.ACCESSORY, NO_TEXT, 9000, {}, _with(grail, {"passives": [
 		_passive(&"advance_on_fall", "Last Train Home", "Advance the wearer's turn when a teammate falls.", 35,
 				{"affects": "Turn order"})]}))
-	_piece(d, "jamaica_avenue_exclusive", "Jamaica Avenue Exclusive", K.FOOTWEAR, PLACEHOLDER, 15000,
+	_piece(d, "jamaica_avenue_exclusive", "Jamaica Avenue Exclusive", K.FOOTWEAR, NO_TEXT, 15000,
 			{"speed": 2}, _with(grail, {"passives": [
 		_passive(&"heat_on_crit", "Jamaica Avenue Exclusive",
 				"Darius earns one additional Heat on a critical, capped at five.", 1,
 				{"benefits": [&"darius"], "affects": "Heat"})]}))
-	_piece(d, "local_79_work_boots", "Local 912 Work Boots", K.FOOTWEAR, PLACEHOLDER, 11000, {"defense": 2},
+	_piece(d, "local_79_work_boots", "Local 912 Work Boots", K.FOOTWEAR, NO_TEXT, 11000, {"defense": 2},
 			_with(grail, {"passives": [
 		_passive(&"steady_footing", "Local 912", "Resist all knockback, stagger and turn delay.", 1,
 				{"affects": "Stagger, delays"})]}))

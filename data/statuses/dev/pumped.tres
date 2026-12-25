@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_3on3s")
 id = &"pumped"
-display_name = "PLACEHOLDER Pumped"
-description = "PLACEHOLDER: shared-rule test status."
+display_name = "Pumped"
+description = ""
 harmful = false
 duration = 3
 strength_percent = 30

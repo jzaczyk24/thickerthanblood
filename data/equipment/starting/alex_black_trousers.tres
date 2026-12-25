@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_t733x"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_ingtk"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_ojrlm"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_44kni"]
+
+[sub_resource type="Resource" id="Resource_xuom0"]
+script = ExtResource("2_ingtk")
+
+[resource]
+script = ExtResource("4_44kni")
+kind = 2
+modifiers = SubResource("Resource_xuom0")
+allowed_characters = Array[StringName]([&"alex"])
+sellable = false
+discardable = false
+id = &"alex_black_trousers"
+display_name = "Black suit trousers"
+usable_in_combat = false

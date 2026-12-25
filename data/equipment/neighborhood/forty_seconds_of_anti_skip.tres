@@ -30,6 +30,6 @@ modifiers = SubResource("Resource_35tnn")
 passives = Array[ExtResource("3_tsiti")]([SubResource("Resource_wtwgy"), SubResource("Resource_663ur")])
 id = &"forty_seconds_of_anti_skip"
 display_name = "Forty Seconds of Anti-Skip"
-description = "PLACEHOLDER description."
+description = ""
 price = 5000
 usable_in_combat = false

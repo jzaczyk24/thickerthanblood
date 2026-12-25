@@ -21,7 +21,7 @@ luck = 6
 [resource]
 script = ExtResource("2_43kri")
 id = &"ai_enforcer"
-display_name = "PLACEHOLDER enforcer (III)"
+display_name = "Enforcer (III)"
 base_stats = SubResource("Resource_jdqw3")
 special = ExtResource("4_esixu")
 skills = Array[ExtResource("3_04fv8")]([ExtResource("4_esixu"), ExtResource("5_ithoj"), ExtResource("6_d53ml"), ExtResource("7_b1jy7")])

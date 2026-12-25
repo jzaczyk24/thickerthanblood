@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_u22bb")
 id = &"bleeding"
-display_name = "PLACEHOLDER Bleeding"
-description = "PLACEHOLDER: shared-rule test status."
+display_name = "Bleeding"
+description = ""
 duration = 3
 tick_percent = 5

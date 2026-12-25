@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_byet4")
 id = &"slowed"
-display_name = "PLACEHOLDER Slowed"
-description = "PLACEHOLDER: shared-rule test status."
+display_name = "Slowed"
+description = ""
 speed_percent = -30

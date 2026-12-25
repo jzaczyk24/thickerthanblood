@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_ak5l6")
 passives = Array[ExtResource("3_tr5lj")]([SubResource("Resource_e7jnt")])
 id = &"steering_wheel_lock"
 display_name = "Steering Wheel Lock"
-description = "PLACEHOLDER description."
+description = ""
 price = 2000
 usable_in_combat = false

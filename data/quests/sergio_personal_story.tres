@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("2_jjhdp")
 id = &"sergio_personal_story"
-title = "PLACEHOLDER title: Sergio's personal story"
+title = "Sergio's personal story"
 neighborhood = "Whitestone"
-giver = "PLACEHOLDER"
-objectives = Array[String](["PLACEHOLDER objective: Sergio's personal story."])
+giver = "Sergio"
+objectives = Array[String](["Sergio's personal story."])
 set_flags = Array[StringName]([&"completed_sergio_personal_story"])

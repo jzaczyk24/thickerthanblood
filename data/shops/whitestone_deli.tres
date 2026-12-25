@@ -11,5 +11,5 @@
 [resource]
 script = ExtResource("1_smm8n")
 id = &"whitestone_deli"
-display_name = "PLACEHOLDER salumeria"
+display_name = "Salumeria"
 stock = Array[ExtResource("2_5m0cf")]([ExtResource("3_j147w"), ExtResource("4_3f13d"), ExtResource("5_ct068"), ExtResource("6_w61lr"), ExtResource("7_atsty")])

@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_xqeq6")
 passives = Array[ExtResource("3_sqcw6")]([SubResource("Resource_mwct2")])
 id = &"wooden_baton"
 display_name = "Wooden Baton"
-description = "PLACEHOLDER description."
+description = ""
 price = 1500
 usable_in_combat = false

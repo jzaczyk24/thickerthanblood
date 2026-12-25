@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_ug2od")
 id = &"boxer_body_shot"
-display_name = "PLACEHOLDER body shot"
-description = "PLACEHOLDER."
+display_name = "Body shot"
+description = ""
 stamina_cost = 8
 guard_break = true
 cooldown_turns = 2

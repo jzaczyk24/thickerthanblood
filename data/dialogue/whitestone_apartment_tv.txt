@@ -3,5 +3,5 @@
 # fictional one. PLACEHOLDER for James.
 
 == start
-PLACEHOLDER: the local news, on low.
+The local news is on, low.
 -> END

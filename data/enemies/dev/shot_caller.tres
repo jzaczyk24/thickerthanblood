@@ -21,7 +21,7 @@ luck = 8
 [resource]
 script = ExtResource("2_2km7j")
 id = &"dev_shot_caller"
-display_name = "PLACEHOLDER shot caller"
+display_name = "Shot caller"
 base_stats = SubResource("Resource_d1kvu")
 special = ExtResource("4_rxe27")
 special_chance = 0.6

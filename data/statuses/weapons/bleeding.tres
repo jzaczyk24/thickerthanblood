@@ -6,7 +6,7 @@
 script = ExtResource("1_6qmix")
 id = &"bleeding"
 display_name = "Bleeding"
-description = "PLACEHOLDER: loses HP each turn."
+description = "Loses HP each turn."
 duration = 3
 tags = Array[StringName]([&"bleed"])
 tick_percent = 5

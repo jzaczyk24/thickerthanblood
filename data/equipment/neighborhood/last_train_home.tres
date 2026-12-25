@@ -24,6 +24,6 @@ passives = Array[ExtResource("3_enyp1")]([SubResource("Resource_g6yxf")])
 unique = true
 id = &"last_train_home"
 display_name = "Last Train Home"
-description = "PLACEHOLDER description."
+description = ""
 price = 9000
 usable_in_combat = false

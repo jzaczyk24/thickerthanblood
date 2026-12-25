@@ -15,6 +15,6 @@ family = 7
 modifiers = SubResource("Resource_bc3sl")
 id = &"brighton"
 display_name = "Brighton"
-description = "PLACEHOLDER description."
+description = ""
 price = 25000
 usable_in_combat = false

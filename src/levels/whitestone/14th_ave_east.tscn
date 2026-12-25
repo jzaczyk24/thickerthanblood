@@ -423,7 +423,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("19_5tsgx")
-lines = PackedStringArray("SummitGuy1: PLACEHOLDER overheard: who came home late.", "SummitGuy2: PLACEHOLDER overheard: who\'s hiring.", "SummitGuy3: PLACEHOLDER overheard: who\'s stopped going to Mass.")
+lines = PackedStringArray("SummitGuy1: Guess what time he got in last night.", "SummitGuy2: I hear they\'re looking for guys.", "SummitGuy3: Haven\'t seen him at Mass in a while.")
 speakers = Array[NodePath]([NodePath("../SummitGuy1"), NodePath("../SummitGuy2"), NodePath("../SummitGuy3")])
 
 [node name="Shape" type="CollisionShape2D" parent="World/SummitChatter" unique_id=520257716]
@@ -646,7 +646,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("19_5tsgx")
-lines = PackedStringArray("NeighborA: PLACEHOLDER overheard: giving directions by a business that closed two years ago.", "NeighborB: PLACEHOLDER overheard: correcting him, then giving the exact same directions.")
+lines = PackedStringArray("NeighborA: You make a left where the old video store was.", "NeighborB: No, no. You make a left where the video store was.")
 speakers = Array[NodePath]([NodePath("../NeighborA"), NodePath("../NeighborB")])
 
 [node name="Shape" type="CollisionShape2D" parent="World/NeighborsChatter" unique_id=1235146949]

@@ -5,7 +5,7 @@
 
 == start
 [if amb_wrong_whitestone_done] -> again
-GUY: PLACEHOLDER: he asks for Whitestone Lanes.
+GUY: Excuse me, is this the way to Whitestone Lanes?
 SERGIO: Flushing.
 GUY: But it’s called Whitestone Lanes.
 SERGIO: I know what it’s fucking called.
@@ -13,5 +13,5 @@ SERGIO: I know what it’s fucking called.
 -> END
 
 == again
-GUY: PLACEHOLDER: still looking at his map.
+GUY: I'm still looking at my map.
 -> END

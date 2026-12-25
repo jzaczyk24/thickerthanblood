@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_ml4r6")
 passives = Array[ExtResource("3_gkqco")]([SubResource("Resource_6bguk")])
 id = &"police_nightstick"
 display_name = "Police Nightstick"
-description = "PLACEHOLDER description."
+description = ""
 price = 3000
 usable_in_combat = false

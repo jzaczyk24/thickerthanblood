@@ -5,23 +5,23 @@
 [if quest_lawn_chair_summit_done] -> after
 [if quest_lawn_chair_summit = 3] -> return
 [if quest_lawn_chair_summit] -> waiting
-NEIGHBOR: PLACEHOLDER: a delivery went missing.
+NEIGHBOR: My delivery never showed up.
 ~ set quest_lawn_chair_summit = 1
 -> END
 
 == waiting
-NEIGHBOR: PLACEHOLDER: any luck?
+NEIGHBOR: Any luck?
 -> END
 
 == return
 ~ do check_missing_delivery
-[if not has_missing_delivery] NEIGHBOR: PLACEHOLDER: where's the package?
+[if not has_missing_delivery] NEIGHBOR: Where's the package?
 [if not has_missing_delivery] -> END
 ~ do hand_over_missing_delivery
-NEIGHBOR: PLACEHOLDER: thanks.
+NEIGHBOR: That's the one. Thank you.
 ~ do quest_done_lawn_chair_summit
 -> END
 
 == after
-NEIGHBOR: PLACEHOLDER: the package is on the porch where it belongs.
+NEIGHBOR: It's on the porch where it belongs.
 -> END

@@ -16,6 +16,9 @@ extends ListMenu
 
 signal used(item: ItemData)
 
+## Set the first time the menu opens, which retires the corner tag's hint.
+const OPENED_FLAG: StringName = &"menu_opened"
+
 enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS, CHALLENGES, KEY_ITEMS, ITEMS, PICK, EQUIP, STATUS, SKILLS }
 
 ## Rows of a list shown at once; the rest scroll.
@@ -210,6 +213,7 @@ func get_member() -> CharacterState:
 
 
 func open() -> void:
+	GameState.set_flag(OPENED_FLAG)
 	mode = Mode.MAIN
 	_map_up = null
 	_origin = ""

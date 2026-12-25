@@ -6,7 +6,7 @@
 script = ExtResource("1_8c0wd")
 id = &"ai_enraged"
 display_name = "Enraged"
-description = "PLACEHOLDER: hits harder, guards worse."
+description = "Hits harder, guards worse."
 harmful = false
 duration = 9
 strength_percent = 20

@@ -26,6 +26,6 @@ passives = Array[ExtResource("3_p1krw")]([SubResource("Resource_u23pn")])
 basic_recovery = 120.0
 id = &"snow_shovel"
 display_name = "Snow Shovel"
-description = "PLACEHOLDER description."
+description = ""
 price = 1500
 usable_in_combat = false

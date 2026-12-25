@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("2_lqfo8")
 id = &"side_whitestone_lawn_chair_summit"
-display_name = "PLACEHOLDER side story (the lawn chair summit)"
+display_name = "Side story: The Lawn Chair Summit"
 bond_points = Dictionary[StringName, int]({
 &"sergio_alex": 20
 })

@@ -100,6 +100,8 @@ func _ready() -> void:
 		arrival.play(self)
 	if get_node_or_null(^"World/Alex") is Follower and companion_id() != &"":
 		GameState.join_party(companion_id())
+	if wears_2002_clothes():
+		GameState.ensure_starting_outfits()
 	var cue: StringName = music_cue
 	# A street with no cue of its own takes its neighborhood's; rooms keep
 	# whatever is playing, except the title screen's music (Continue).
@@ -113,6 +115,12 @@ func _ready() -> void:
 				MusicManager.stop(MusicManager.config.crossfade)
 	MusicManager.play_area(cue)
 	_play_after_fight.call_deferred()
+
+
+## The brothers are dressed on arrival in any 2002 level; the 1990 prologue
+## says otherwise.
+func wears_2002_clothes() -> bool:
+	return true
 
 
 ## True when this load puts the player back where they stood (Continue, the

@@ -33,6 +33,6 @@ modifiers = SubResource("Resource_aq46s")
 passives = Array[ExtResource("3_wfsmg")]([SubResource("Resource_8s3u1"), SubResource("Resource_dm5kq")])
 id = &"pool_cue"
 display_name = "Pool Cue"
-description = "PLACEHOLDER description."
+description = ""
 price = 1500
 usable_in_combat = false

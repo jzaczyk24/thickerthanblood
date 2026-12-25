@@ -214,7 +214,7 @@ func test_calls_cost_influence_and_cool_down() -> void:
 	assert_eq(call.cut_ins[0]["text"], "It's me. My father needs a favor.")
 	assert_true(_turn_of(battle, alex))
 	assert_true(not battle.get_signature_options()[sunday].enabled, "cooling down")
-	assert_true(battle.get_signature_options()[sunday].why.contains("1 more"), "one more Alex turn")
+	assert_true(battle.get_signature_options()[sunday].why.contains("in 1 Alex turn"), "one more Alex turn")
 	battle.guard()
 	assert_true(_turn_of(battle, alex))
 	assert_true(battle.get_signature_options()[sunday].enabled, "ready after two Alex turns")
@@ -243,7 +243,7 @@ func test_everybody_eats() -> void:
 	var alex: Combatant = battle.party[0]
 	var kit := alex.kit as AlexKit
 	assert_true(_turn_of(battle, alex))
-	assert_true(battle.why_no_ultimate().contains("6 Influence"), "shows the missing condition")
+	assert_eq(battle.why_no_ultimate(), "Requires 6 Influence. Available 5.", "shows the missing condition")
 	battle.use_signature(5)
 	assert_true(_turn_of(battle, alex))
 	kit.influence = 6

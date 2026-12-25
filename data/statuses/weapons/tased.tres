@@ -6,6 +6,6 @@
 script = ExtResource("1_5tthv")
 id = &"tased"
 display_name = "Tased"
-description = "PLACEHOLDER: down for a few turns."
+description = "Down for a few turns."
 duration = 9
 stun = true
