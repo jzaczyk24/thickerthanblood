@@ -1,5 +1,7 @@
 # Art request: townspeople (playtest 04)
 
+Room art (apartment and shop surrounds, 2026-12-25) is in `ART_REQUEST_ROOMS.md`.
+
 One deduplicated list for James and ChatGPT, covering every NPC who is drawn with a
 placeholder figure or speaks without a face. All are 2002. The party, Ettore and the whole
 1990 cast already have art. Nothing here blocks play: the game runs with placeholders.
