@@ -80,6 +80,7 @@ func _ready() -> void:
 	var place: Neighborhood = Neighborhood.for_level(scene_file_path)
 	if place != null:
 		GameState.set_flag(place.found_flag())
+		_count_visit(place)
 		_apply_access(place)
 		neighborhood_map = NeighborhoodMap.new()
 		neighborhood_map.name = "NeighborhoodMap"
@@ -115,6 +116,16 @@ func _ready() -> void:
 				MusicManager.stop(MusicManager.config.crossfade)
 	MusicManager.play_area(cue)
 	_play_after_fight.call_deferred()
+
+
+## Counts each time the party comes into a neighborhood from another one, in
+## [code]hood_<id>_visits[/code]. Its own maps and rooms don't count again.
+func _count_visit(place: Neighborhood) -> void:
+	if String(GameState.get_flag(&"hood_current", "")) == String(place.id):
+		return
+	GameState.set_flag(&"hood_current", String(place.id))
+	var visits: StringName = place.state_flag("visits")
+	GameState.set_flag(visits, int(GameState.get_flag(visits, 0)) + 1)
 
 
 ## The brothers are dressed on arrival in any 2002 level; the 1990 prologue

@@ -9,65 +9,29 @@ const PARKED_EAST: StringName = &"whitestone_car_parked_east"
 const DRIVE_PENDING: StringName = &"whitestone_car_drive_pending"
 const WEST_LEVEL: String = "res://src/levels/whitestone/14th_ave_west.tscn"
 const EAST_LEVEL: String = "res://src/levels/whitestone/14th_ave_east.tscn"
-const DRIVE_PROMPT: String = """== start
+const DRIVE_HEAD: String = """== start
 * Drive down 14th Avenue. -> go
 * Drive somewhere else in Queens. -> queens
 * Not yet. -> END
 == go
 ~ do drive_whitestone_car
 -> END
-== queens
-* Astoria. -> astoria_gym
-* Flushing. -> flushing_club
-* Jackson Heights. -> jackson_heights_restaurant
-* More... -> queens_more
-== queens_more
-* Jamaica. -> jamaica_storefront
-* Long Island City. -> lic_warehouse
-* Malba. -> malba
-* More... -> queens_last
-== queens_last
-* The EMS station. -> ems_station
-* The underground wrestling card. -> underground_venue
-* Never mind. -> END
-== astoria_gym
-~ do drive_to_astoria_gym
--> END
-== flushing_club
-~ do drive_to_flushing_club
--> END
-== jackson_heights_restaurant
-~ do drive_to_jackson_heights_restaurant
--> END
-== jamaica_storefront
-~ do drive_to_jamaica_storefront
--> END
-== lic_warehouse
-~ do drive_to_lic_warehouse
--> END
-== malba
-~ do drive_to_malba
--> END
-== ems_station
-~ do drive_to_ems_station
--> END
-== underground_venue
-~ do drive_to_underground_venue
--> END
 """
+const ELSEWHERE: String = "* Drive somewhere else in Queens. -> queens\n"
 ## Where the car goes besides the other end of 14th Avenue (ADR 0020):
 ## the interiors for the optional fights, teachers and weapon stories. A venue
 ## in a built neighborhood is reached on foot from where the car stops there
 ## (ADR 0038); the others are still driven straight into.
 const VENUES_DIR: String = "res://src/levels/queens/"
-const VENUES: Array[StringName] = [&"astoria_gym", &"flushing_club", &"jackson_heights_restaurant",
-	&"jamaica_storefront", &"lic_warehouse", &"ems_station", &"underground_venue"]
-const DRIVE_TO: String = "drive_to_"
-## Where the car can stop outside Whitestone: the neighborhood each venue (or
-## the drive choice itself) is in.
-const HOODS: Dictionary = {&"astoria_gym": "astoria", &"flushing_club": "flushing",
-	&"jackson_heights_restaurant": "jackson_heights", &"jamaica_storefront": "jamaica",
-	&"lic_warehouse": "long_island_city", &"malba": "malba"}
+const DRIVE_TO: String = WorldTravel.EVENT
+## The venue interiors and, for each destination that is one, the
+## neighborhood it stands in. Both come from data/travel/ ([WorldTravel]).
+static var VENUES: Array[StringName] = _venues()
+static var HOODS: Dictionary = _hoods()
+## The whole menu with every destination; [method drive_prompt] is what is
+## offered at a given moment.
+static var DRIVE_PROMPT: String = DRIVE_HEAD + WorldTravel.menu_sections(WorldTravel.get_all())
+
 const HOOD_DIR: String = "res://src/levels/queens/streets/"
 
 ## The rest of Queens is still placeholder rooms and lines, so exported
@@ -106,10 +70,7 @@ func ask_to_drive() -> void:
 			drive()
 		elif _venue_requested != &"":
 			drive_to(_venue_requested), CONNECT_ONE_SHOT)
-	var prompt: String = DRIVE_PROMPT
-	if not queens_open:
-		prompt = prompt.replace("* Drive somewhere else in Queens. -> queens\n", "")
-	dialogue_box.play(DialogueScript.parse(prompt))
+	dialogue_box.play(DialogueScript.parse(drive_prompt()))
 
 
 ## Drives to the other end of 14th Avenue and parks there.
@@ -122,20 +83,46 @@ func drive() -> void:
 		get_tree().change_scene_to_file.call_deferred(target)
 
 
+## The drive menu as it stands: the destinations whose requirements are met,
+## and none at all where the rest of Queens is closed.
+static func drive_prompt() -> String:
+	var entries: Array[TravelDestination] = []
+	if queens_open:
+		entries = WorldTravel.open_destinations()
+	if entries.is_empty():
+		return DRIVE_HEAD.replace(ELSEWHERE, "")
+	return DRIVE_HEAD + WorldTravel.menu_sections(entries)
+
+
 ## Drives to a place outside Whitestone: onto its neighborhood's street, or
 ## straight in where there's none. Coming back, the car is on the west end.
-func drive_to(venue: StringName) -> void:
-	if not VENUES.has(venue) and not HOODS.has(venue):
+func drive_to(destination: StringName) -> void:
+	var entry: TravelDestination = WorldTravel.find(destination)
+	if entry == null or not Requirements.met(entry.requires):
+		return
+	var target: Dictionary = WorldTravel.target_of(entry)
+	if target.is_empty():
 		return
 	GameState.set_flag(PARKED_EAST, false)
-	var target: String = venue_path(venue)
-	var spawn: StringName = &"entrance"
-	if HOODS.has(venue):
-		target = HOOD_DIR + String(HOODS[venue]) + ".tscn"
-		spawn = &"car"
-	GameState.set_location(target, spawn)
+	GameState.set_location(target["scene"], target["spawn"])
 	if is_inside_tree():
-		get_tree().change_scene_to_file.call_deferred(target)
+		get_tree().change_scene_to_file.call_deferred(String(target["scene"]))
+
+
+static func _venues() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for entry: TravelDestination in WorldTravel.get_all():
+		if entry.is_venue:
+			out.append(entry.id)
+	return out
+
+
+static func _hoods() -> Dictionary:
+	var out: Dictionary = {}
+	for entry: TravelDestination in WorldTravel.get_all():
+		if entry.neighborhood != &"":
+			out[entry.id] = String(entry.neighborhood)
+	return out
 
 
 static func venue_path(venue: StringName) -> String:

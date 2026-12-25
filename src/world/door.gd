@@ -76,7 +76,7 @@ func use() -> void:
 
 
 func is_open() -> bool:
-	return requires_flag == &"" or FlagGate.truthy(GameState.get_flag(requires_flag))
+	return Requirements.met_one(String(requires_flag))
 
 
 func _say_closed() -> void:

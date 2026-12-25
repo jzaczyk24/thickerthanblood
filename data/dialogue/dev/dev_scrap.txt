@@ -1,0 +1,28 @@
+# DEVELOPMENT TEST STORY, not part of the game. A party requirement, a
+# prerequisite story and a fight in the middle.
+
+== start
+~ do check_quest_dev_scrap
+[if quest_dev_scrap_done] -> after
+[if quest_dev_scrap] -> report
+[if quest_dev_scrap_open] -> offer
+TEST: Not available yet.
+-> END
+
+== offer
+~ set quest_dev_scrap = 1
+TEST: Fight starts.
+~ do fight_ai_tier_1
+-> END
+
+== report
+[if not encounter_ai_tier_1_won] -> offer
+~ set quest_dev_scrap = 2
+~ do meal
+~ do quest_done_dev_scrap
+TEST: Done.
+-> END
+
+== after
+TEST: Already done.
+-> END

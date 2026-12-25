@@ -782,6 +782,8 @@ func _update_footer() -> void:
 			if row is QuestData:
 				var quest: QuestData = row
 				text = "%s · %s\n%s" % [quest.neighborhood, quest.giver, Quests.objective(quest.id)]
+				for line: String in Quests.optional_lines(quest.id):
+					text += "\n" + line
 				if quest.fund_label != "" and Quests.is_started(quest.id):
 					var cents: int = Quests.fund(quest.id)
 					text += "\n%s: $%d.%02d" % [quest.fund_label, cents / 100, cents % 100]
