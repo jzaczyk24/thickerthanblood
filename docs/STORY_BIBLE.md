@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.14 · James Zaczyk**
+**Story bible · Draft 0.15 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -277,7 +277,7 @@ At Gantry he can carry his mother’s rosary, wear Ettore’s watch and fight wi
 
 ### Viktor Andreyevich Volkov · Виктор Андреевич Волков
 
-**Principal antagonist.** Volkov’s Brighton Beach crew is the Russian mob presence the brothers keep running into throughout the game. In 1990 he’s the man the crew hires to solve a problem. In 2002 he runs it. At thirty-two he did for them what Sergio now does for the DiStefanos.
+**Principal antagonist.** The Brighton Beach organization is the Russian mob presence the brothers keep running into throughout the game. In 1990 Viktor is the man the crew hires to solve a problem. In 2002 he remains its specialist fixer, not its boss or underboss. His employer sends him when a problem absolutely must be resolved with extreme prejudice. His authority derives from professional competence rather than leadership of the organization. At thirty-two he did for them what Sergio now does for the DiStefanos; the parallel remains in 2002. The boss and underboss are distinct characters. Viktor's personal ambitions and reasons for remaining a specialist are not yet established.
 
 #### How he got here
 
@@ -333,7 +333,7 @@ Volkov fired the shots that killed both of Sergio’s parents. His intended targ
 
 The client paid. Volkov reviewed what went wrong and changed how he worked. In his mind that settled his responsibility. That same evening Ettore sat down on the edge of Alex’s bed.
 
-Keep the restaurant offscreen. Hold the shooter’s identity until after the player has had time to grieve Ettore. The crew is responsible for Ettore’s death. Who ordered each killing and who killed Ettore remain open.
+Keep the restaurant offscreen. Hold the shooter’s identity until after the player has had time to grieve Ettore. The Brighton Beach organization is responsible for Ettore’s death. Who ordered each killing and who killed Ettore remain open.
 
 ## The rest of the party
 
@@ -472,7 +472,7 @@ Darius and Tina have spent half the night giving each other shit. It’s three i
 
 ## What everyone wants in Long Island City
 
-**Proposed deal.** A group of small businesses leases a waterfront warehouse. The family controls the remaining years on the lease and has promised the tenants time to relocate. A developer will pay handsomely for early possession of the entire building. Volkov’s crew has already promised it can deliver the building empty.
+**Proposed deal.** A group of small businesses leases a waterfront warehouse. The family controls the remaining years on the lease and has promised the tenants time to relocate. A developer will pay handsomely for early possession of the entire building. The Brighton Beach organization has already promised it can deliver the building empty. Viktor acts on its behalf.
 
 The Don wants replacement space secured before anybody signs. His son sees enough money in the offer to move every business twice over. The adviser knows one tenant who can’t afford to close for even a week. All three can be right about the numbers.
 
