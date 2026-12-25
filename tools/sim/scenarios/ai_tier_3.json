@@ -1,0 +1,34 @@
+{
+	"id": "ai_tier_3",
+	"description": "DEV enemy intelligence tier 3 (PLACEHOLDER enemies): all four, level 1, no equipment.",
+	"encounter": "res://data/encounters/dev/ai_tier_3.tres",
+	"party": [
+		{
+			"character": "player",
+			"level": 1
+		},
+		{
+			"character": "alex",
+			"level": 1
+		},
+		{
+			"character": "darius",
+			"level": 1
+		},
+		{
+			"character": "tina",
+			"level": 1
+		}
+	],
+	"bag": {
+		"pizza_slice": 3,
+		"dev_revive": 3
+	},
+	"seed": 1000,
+	"runs": 200,
+	"policies": [
+		"attack",
+		"skills",
+		"careful"
+	]
+}

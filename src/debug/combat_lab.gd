@@ -52,6 +52,8 @@ const MORALE_NAMES: Array[String] = ["random coin", "Panic", "Resolve"]
 ## Rows shown at once; the list scrolls with the cursor.
 const VISIBLE_ROWS: int = 21
 const RELATIONSHIP_STEPS: Array[int] = [100, 125, 150]
+const HP_STEPS: Array[int] = [100, 75, 50, 25, 10]
+const SP_STEPS: Array[int] = [100, 75, 50, 25, 0]
 
 var party_on: Array[bool] = [true, true, false, false]
 var enemy_counts: Array[int] = [0, 1, 0, 0, 0, 0, 0, 0, 0]
@@ -59,6 +61,10 @@ var allow_escape: bool = true
 ## Each fight uses this seed, then it goes up by one.
 var fight_seed: int = 2002
 var combat: CombatScene
+## Everyone's level, and the HP and SP they start with, in percent.
+var level: int = 1
+var hp_percent: int = 100
+var sp_percent: int = 100
 
 ## Kit settings.
 var sergio_style: int = 0
@@ -202,6 +208,7 @@ func start_fight() -> CombatScene:
 	for i: int in PARTY.size():
 		if party_on[i]:
 			var state := CharacterState.new(_for_fight(_party_data[i]))
+			state.gain_xp(state.curve.get_xp_for(level))
 			if i == 0:
 				state.taser_trained = GameState.player.taser_trained
 				# The saved game's weapon progress (developer unlocks).
@@ -221,6 +228,8 @@ func start_fight() -> CombatScene:
 		state.restore_stamina(state.get_max_stamina())
 		state.loaded_rounds = rules.capacity
 		state.taser_cartridges = rules.taser_capacity
+		state.health = maxi(state.get_max_health() * hp_percent / 100, 1)
+		state.stamina = state.get_max_stamina() * sp_percent / 100
 	last_party = group
 	var rng := RandomNumberGenerator.new()
 	rng.seed = fight_seed
@@ -374,6 +383,14 @@ func _step(index: int, step: int) -> void:
 				_note.text = "Somebody has to fight."
 		"enemy":
 			_change_enemy(i, step)
+		"level":
+			level = wrapi(level - 1 + step, 0, LevelCurve.get_default().thresholds.size() + 1) + 1
+		"hp":
+			hp_percent = HP_STEPS[wrapi(HP_STEPS.find(hp_percent) + step, 0, HP_STEPS.size())]
+		"sp":
+			sp_percent = SP_STEPS[wrapi(SP_STEPS.find(sp_percent) + step, 0, SP_STEPS.size())]
+		"seed":
+			fight_seed = maxi(fight_seed + step, 0)
 		"style":
 			sergio_style = wrapi(sergio_style + step, 0, _sergio_styles().size())
 		"rank":
@@ -499,6 +516,10 @@ func _redraw() -> void:
 		_add("party", i, "[%s] %-6s HP %d SP %d STR %d VIT %d SPD %d TEC %d LCK %d" % ["x" if party_on[i] else " ",
 				_party_data[i].display_name, s.max_health, s.max_stamina,
 				s.attack, s.defense, s.speed, s.technique, s.luck])
+	_add("level", 0, "Party level: %d" % level)
+	_add("hp", 0, "Party starts at HP: %d%%" % hp_percent)
+	_add("sp", 0, "Party starts at SP: %d%%" % sp_percent)
+	_add("seed", 0, "Random seed: %d (up by one after each fight)" % fight_seed)
 	var styles: Array[StyleData] = _sergio_styles()
 	if not styles.is_empty():
 		_add("style", 0, "  Sergio starts in: %s" % styles[sergio_style].display_name)

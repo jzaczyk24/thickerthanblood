@@ -1,0 +1,29 @@
+{
+	"id": "pinche_gato_tough_guys_worn",
+	"description": "The same fight arriving at 60% HP and 50% SP with three slices and a revive.",
+	"encounter": "res://data/encounters/pinche_gato_tough_guys.tres",
+	"party": [
+		{
+			"character": "player",
+			"level": 1,
+			"hp_percent": 60,
+			"sp_percent": 50
+		},
+		{
+			"character": "alex",
+			"level": 1,
+			"hp_percent": 60,
+			"sp_percent": 50
+		}
+	],
+	"bag": {
+		"pizza_slice": 3,
+		"dev_revive": 1
+	},
+	"seed": 1000,
+	"runs": 200,
+	"policies": [
+		"skills",
+		"careful"
+	]
+}
