@@ -15,6 +15,6 @@ kind = 3
 modifiers = SubResource("Resource_kjx0u")
 id = &"white_uptowns"
 display_name = "White Uptowns"
-description = "PLACEHOLDER description."
+description = ""
 price = 8000
 usable_in_combat = false

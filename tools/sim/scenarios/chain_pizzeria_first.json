@@ -1,0 +1,33 @@
+{
+	"id": "chain_pizzeria_first",
+	"description": "New Game: outside Jimmy's, then Pinche Gato's two tough guys; HP, SP, XP and bag carry over.",
+	"chain": [
+		{
+			"encounter": "res://data/encounters/pizzeria_street.tres"
+		},
+		{
+			"encounter": "res://data/encounters/pinche_gato_tough_guys.tres"
+		}
+	],
+	"party": [
+		{
+			"character": "player",
+			"level": 1
+		},
+		{
+			"character": "alex",
+			"level": 1
+		}
+	],
+	"bag": {},
+	"seed": 1000,
+	"runs": 200,
+	"policies": [
+		"player",
+		"skilled",
+		"masher",
+		"cautious_newcomer",
+		"attack",
+		"skills"
+	]
+}

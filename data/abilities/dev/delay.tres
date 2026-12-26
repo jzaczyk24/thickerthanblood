@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_1rmc0")
 id = &"dev_delay"
-display_name = "PLACEHOLDER Delay"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Delay"
+description = ""
 stamina_cost = 8
 power_percent = 0
 shift_work = 35

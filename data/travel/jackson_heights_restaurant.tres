@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TravelDestination" format=3]
+
+[ext_resource type="Script" path="res://src/world/travel/travel_destination.gd" id="1_dest"]
+
+[resource]
+script = ExtResource("1_dest")
+id = &"jackson_heights_restaurant"
+prompt = "Jackson Heights."
+order = 30
+neighborhood = &"jackson_heights"
+arrival = &"car"
+is_venue = true

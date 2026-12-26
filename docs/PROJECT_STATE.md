@@ -4,21 +4,25 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-24._
+_Last updated: 2026-12-25._
 
 ## Active work
 
-Playtest 05 systems is on branch `claude/project-thread-fovb2f`, waiting on James to play it and
-say "merge": full-party field menu, XP and save version 2, results screen, Alex's calls, southwest
-map context, Jimmy's Pizza, NPC art and shop interiors (James's `art/playtest-05` is merged in).
-Main already has the Queens neighborhoods (#66), Sergio's diagonal walk (#67), ATB combat (#50),
-exploration (#57), Fit & Finish (#58) and the production toolchain (#60-#63; entry point
-`docs/production/README.md`, run `tools/ttb.sh check` before committing).
+[Apartment and shop art](ART_REQUEST_ROOMS.md#art-handoff-for-claude) is ready on `art/morales-rooms`, stacked on #73. Claude owns placement and in-game checks.
 
-Whitestone now reaches 12th Avenue (James, 2026-12-24): five placeholder maps north of 12th Road,
-on branch `claude/project-thread-92xcvz`, waiting for "merge".
+Operation Silent Night (2026-12-25) is on branch `claude/project-thread-8dwkj1`, waiting on
+James: data-driven travel, side-story pieces, save protection, developer tools, combat lab.
+Report, open questions and playtest route: `docs/SPRINT_SILENT_NIGHT.md`. It includes the
+friends-and-family candidate (PR 72), also unmerged.
+
+Main already has the Queens neighborhoods (#66), Sergio's diagonal walk (#67), ATB combat (#50),
+Playtest 05 systems (#68), Whitestone to 12th Avenue (#70) and the production toolchain
+(entry point `docs/production/README.md`, run `tools/ttb.sh check` before committing).
 
 ## Waiting on James
+
+- Playtest candidate: stand-in lines and names (`docs/WRITING_BACKLOG.md`), visual issues
+  (`docs/ART_REQUEST.md`), a physical controller and a launch of the signed build on a Mac.
 
 - Field menu (Playtest 05 section 1): built on James's art05 menu pieces with the default font.
   No per-skill unlock conditions exist in data, so Skills shows only each ultimate's meter
@@ -67,7 +71,7 @@ on branch `claude/project-thread-92xcvz`, waiting for "merge".
 - A new game starts at full HP (James, playtest 02).
 - Map scale (James, playtest 02): characters 1.25x, vehicles 1.6x, ADR 0028. Derived N/S walks approved.
 - Playtest 03 (same branch): title drum opening (revert: clear `title_render`), house cue in the 2002 kitchen, 1990 N/S walks, hockey ball outline and ring, map button in every walkable scene. Replayed and merged.
-- Engine, rendering, structure: ADRs 0001-0009. Combat: ADRs 0010-0016, 0021-0023,
+- Engine, rendering, structure: ADRs 0001-0009. Combat: ADRs 0010-0016, 0021-0023, 0037 (ATB),
   authority `docs/COMBAT_DESIGN.md`. Progression, economy, side stories, challenges:
   ADRs 0017-0020. Interact prompt: ADR 0024.
 - Losing a fight is game over, back to the title.

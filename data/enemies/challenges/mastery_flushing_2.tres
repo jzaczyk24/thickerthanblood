@@ -19,7 +19,7 @@ luck = 6
 [resource]
 script = ExtResource("3_nqa3l")
 id = &"mastery_flushing_2"
-display_name = "PLACEHOLDER rowdy club crowd 2"
+display_name = "Rowdy club crowd 2"
 base_stats = SubResource("Resource_44md0")
 special = ExtResource("5_dhfht")
 skills = Array[ExtResource("4_6fwp0")]([ExtResource("5_dhfht")])

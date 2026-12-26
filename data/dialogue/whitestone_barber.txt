@@ -11,32 +11,32 @@
 -> part_one
 
 == part_one
-BARBER: PLACEHOLDER: the barber's story, part one.
+BARBER: Pull up a chair. This one takes a while, so I'll start at the beginning.
 ~ set quest_barbers_story = 1
 ~ do barber_chapter_heard
 -> END
 
 == part_two
-BARBER: PLACEHOLDER: the barber's story, part two.
+BARBER: So, where was I. Right. The middle part.
 ~ set quest_barbers_story = 2
 ~ do barber_chapter_heard
 -> END
 
 == part_three
-BARBER: PLACEHOLDER: the barber's story, how it ends.
-BARBER: PLACEHOLDER: he hands over the razor.
+BARBER: All right. Here's how it ends.
+BARBER: And take this. You'll get more use out of it than I will.
 ~ do quest_done_barbers_story
 -> END
 
 == later
-BARBER: PLACEHOLDER: come back another day for the rest.
+BARBER: Come back another day for the rest.
 -> END
 
 # Keep the shop open for gossip and side leads.
 == gossip
-BARBER: PLACEHOLDER: gossip of the day.
-[if not quest_lawn_chair_summit] BARBER: PLACEHOLDER side lead: somebody on 14th Avenue past 150th Place is missing a delivery.
+BARBER: You wouldn't believe what I heard in this chair today.
+[if not quest_lawn_chair_summit] BARBER: Somebody on 14th Avenue past 150th Place is missing a delivery.
 [if not quest_lawn_chair_summit] ~ set whitestone_lead_summit
-[if not quest_communion_money] BARBER: PLACEHOLDER side lead: a kid on 14th Avenue is after a game console.
+[if not quest_communion_money] BARBER: There's a kid on 14th Avenue after a game console.
 [if not quest_communion_money] ~ set whitestone_lead_communion
 -> END

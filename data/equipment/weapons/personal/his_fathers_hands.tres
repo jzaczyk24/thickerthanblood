@@ -37,7 +37,7 @@ affects = "Disarms"
 script = ExtResource("3_dtqkq")
 effect = &"ultimate_note"
 display_name = "His Father’s Hands"
-description = "PLACEHOLDER: Sergio finishes with the little combination his father taught him."
+description = "Sergio finishes with the little combination his father taught him."
 affects = "Made in Queens"
 
 [resource]

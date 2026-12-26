@@ -3,16 +3,16 @@
 # PLACEHOLDER: every line below is a stand-in for James to replace.
 
 == start
-COUNTER: PLACEHOLDER greeting.
-* PLACEHOLDER: buy or sell. -> shop
-* [if quest_communion_money = 2] PLACEHOLDER: what's a used console go for? -> price
-* PLACEHOLDER: never mind. -> END
+COUNTER: Help you with something?
+* Buy or sell. -> shop
+* [if quest_communion_money = 2] What's a used console go for? -> price
+* Never mind. -> END
 
 == shop
 ~ do open_shop
 -> END
 
 == price
-COUNTER: PLACEHOLDER: the price of a used console.
+COUNTER: A used one? About what you'd expect. I've written it down for you.
 ~ set quest_communion_money = 3
 -> END

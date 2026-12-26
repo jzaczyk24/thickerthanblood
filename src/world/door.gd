@@ -12,7 +12,7 @@ signal used(target_level: String, target_spawn: StringName)
 signal refused
 
 const PROMPT_MARGIN: float = 16.0
-const CLOSED_LINE: String = "PLACEHOLDER: It's closed for now."
+const CLOSED_LINE: String = "It's closed for now."
 
 ## Physics layer 2, the player.
 const PLAYER_LAYER_BIT: int = 1 << 1
@@ -76,7 +76,7 @@ func use() -> void:
 
 
 func is_open() -> bool:
-	return requires_flag == &"" or FlagGate.truthy(GameState.get_flag(requires_flag))
+	return Requirements.met_one(String(requires_flag))
 
 
 func _say_closed() -> void:

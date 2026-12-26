@@ -18,7 +18,7 @@ const QUESTS: String = "res://data/quests/"
 const EVENTS: String = "res://data/progression/events/"
 const SHOPS: String = "res://data/shops/"
 const SUNDAY_BEST: String = "res://data/equipment/weapons/grails/sunday_best.tres"
-const PLACEHOLDER: String = "PLACEHOLDER description."
+const NO_TEXT: String = ""
 ## Bond points per side story: first playtest value, like the rest of ADR 0017.
 const SIDE_POINTS: int = 20
 
@@ -28,31 +28,31 @@ func _initialize() -> void:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 
 	# "Around the borough": a blue paper coffee cup restores a little HP and SP.
-	var coffee := _item(ITEMS + "blue_paper_coffee.tres", &"blue_paper_coffee", "Coffee (Blue Paper Cup)", PLACEHOLDER, 100)
+	var coffee := _item(ITEMS + "blue_paper_coffee.tres", &"blue_paper_coffee", "Coffee (Blue Paper Cup)", NO_TEXT, 100)
 	coffee.restore_health = 10
 	coffee.restore_stamina = 10
 	coffee.is_drink = true
 	_save(coffee, coffee.resource_path)
 
 	# The hall closet.
-	var towels := _item(KEEPSAKES + "the_good_towels.tres", &"the_good_towels", "The Good Towels", PLACEHOLDER, 0)
+	var towels := _item(KEEPSAKES + "the_good_towels.tres", &"the_good_towels", "The Good Towels", NO_TEXT, 0)
 	towels.refuse_use_line = "Those are for company."
 	towels.usable_in_combat = false
 	_save(towels, towels.resource_path)
-	var palm := _item(KEEPSAKES + "last_years_palm.tres", &"last_years_palm", "Last Year’s Palm", PLACEHOLDER, 0)
+	var palm := _item(KEEPSAKES + "last_years_palm.tres", &"last_years_palm", "Last Year’s Palm", NO_TEXT, 0)
 	palm.keepsake = true
 	palm.usable_in_combat = false
 	_save(palm, palm.resource_path)
 
 	# The lawn chair summit.
-	var package := _item(QUEST_ITEMS + "missing_delivery.tres", &"missing_delivery", "Missing Delivery", PLACEHOLDER, 0)
+	var package := _item(QUEST_ITEMS + "missing_delivery.tres", &"missing_delivery", "Missing Delivery", NO_TEXT, 0)
 	package.quest_item = true
 	package.usable_in_combat = false
 	_save(package, package.resource_path)
 
 	var deli := ShopData.new()
 	deli.id = &"whitestone_deli"
-	deli.display_name = "PLACEHOLDER salumeria"
+	deli.display_name = "Salumeria"
 	var stock: Array[ItemData] = [coffee]
 	for id_: String in ["sandwich", "spark_cola", "diet_spark", "chillsteep_lemon"]:
 		stock.append(load(ITEMS + id_ + ".tres") as ItemData)
@@ -60,30 +60,30 @@ func _initialize() -> void:
 	_save(deli, SHOPS + "whitestone_deli.tres")
 
 	var sunday_best: ItemData = load(SUNDAY_BEST)
-	_event(&"side_whitestone_communion_money", "PLACEHOLDER side story (the communion money)", [])
-	_event(&"side_whitestone_lawn_chair_summit", "PLACEHOLDER side story (the lawn chair summit)", [])
-	_event(&"side_whitestone_barbers_story", "PLACEHOLDER side story (the barber's story)", [sunday_best])
+	_event(&"side_whitestone_communion_money", "Side story: The Communion Money", [])
+	_event(&"side_whitestone_lawn_chair_summit", "Side story: The Lawn Chair Summit", [])
+	_event(&"side_whitestone_barbers_story", "Side story: The Barber's Story", [sunday_best])
 
-	var communion := _quest(&"communion_money", "The communion money", "PLACEHOLDER kid on 14th Avenue", [
-		"PLACEHOLDER objective: ask the kid's mother about the communion money.",
-		"PLACEHOLDER objective: price a used console.",
-		"PLACEHOLDER objective: tell the kid what a used console costs.",
+	var communion := _quest(&"communion_money", "The communion money", "Kid on 14th Avenue", [
+		"Ask the kid's mother about the communion money.",
+		"Price a used console.",
+		"Tell the kid what a used console costs.",
 	], &"side_whitestone_communion_money")
 	# The kid's money, kept apart from the player's (QUEENS_DEEP_CUTS.md).
 	communion.fund_label = "Communion money (not yours)"
 	communion.fund_cents = 0
 	_save(communion, communion.resource_path)
-	var summit := _quest(&"lawn_chair_summit", "The lawn chair summit", "PLACEHOLDER neighbor waiting on a delivery", [
-		"PLACEHOLDER objective: ask the guys in lawn chairs outside the garage.",
-		"PLACEHOLDER objective: bring them coffee, one each (3).",
-		"PLACEHOLDER objective: take the package back to the neighbor.",
+	var summit := _quest(&"lawn_chair_summit", "The lawn chair summit", "Neighbor waiting on a delivery", [
+		"Ask the guys in lawn chairs outside the garage.",
+		"Bring them coffee, one each (3).",
+		"Take the package back to the neighbor.",
 	], &"side_whitestone_lawn_chair_summit")
 	summit.set_flags = [&"whitestone_package_delivered"]
 	_save(summit, summit.resource_path)
-	var barber := _quest(&"barbers_story", "PLACEHOLDER title: the barber's story", "PLACEHOLDER barber on 14th Avenue", [
-		"PLACEHOLDER objective: come back for the next part of the barber's story (2 of 3).",
-		"PLACEHOLDER objective: come back for the end of the barber's story (3 of 3).",
-		"PLACEHOLDER objective: hear how it ends.",
+	var barber := _quest(&"barbers_story", "The barber's story", "Barber on 14th Avenue", [
+		"Come back for the next part of the barber's story (2 of 3).",
+		"Come back for the end of the barber's story (3 of 3).",
+		"Hear how it ends.",
 	], &"side_whitestone_barbers_story")
 	# "Keep the shop open for gossip and side leads" (COMBAT_DESIGN.md).
 	barber.set_flags = [&"barber_shop_open"]

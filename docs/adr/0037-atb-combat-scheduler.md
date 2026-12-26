@@ -1,6 +1,6 @@
 # 0037: Combat runs on an ATB clock, on the same rules and the same gauges
 
-Status: Proposed (2026-12-21, James's ATB migration brief). Supersedes the "turns come
+Status: Accepted (James, 2026-12-26; proposed 2026-12-21, his ATB migration brief). Supersedes the "turns come
 from a queue the system steps" part of ADR 0010; the work-and-speed arithmetic stays.
 
 ## Context

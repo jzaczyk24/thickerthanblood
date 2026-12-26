@@ -16,5 +16,5 @@
 [resource]
 script = ExtResource("1_shop")
 id = &"bodega"
-display_name = "PLACEHOLDER bodega"
+display_name = "Bodega"
 stock = Array[Resource]([ExtResource("2_sandwich"), ExtResource("3_chips"), ExtResource("4_candy_bar"), ExtResource("5_spark_cola"), ExtResource("6_spark_orange"), ExtResource("7_spark_citrus"), ExtResource("8_diet_spark"), ExtResource("9_chillsteep_lemon"), ExtResource("10_chillsteep_peach"), ExtResource("11_chillsteep_raspberry"), ExtResource("12_turbolixr")])

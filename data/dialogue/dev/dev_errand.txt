@@ -1,0 +1,43 @@
+# DEVELOPMENT TEST STORY, not part of the game. Prerequisites, discovery,
+# stages, a key item taken and used up, an optional objective, a meal ending.
+
+== start
+~ do check_quest_dev_errand
+[if quest_dev_errand_done] -> after
+[if quest_dev_errand = 2] -> deliver
+[if quest_dev_errand] -> waiting
+[if quest_dev_errand_open] -> offer
+TEST: Not available yet.
+-> END
+
+== offer
+TEST: Errand offered.
+* Chat first. -> chat
+* Just take it. -> take
+
+== chat
+~ set dev_errand_chatted
+-> take
+
+== take
+~ set quest_dev_errand = 1
+~ do give_item_blue_paper_coffee
+TEST: Now find the spot.
+-> END
+
+== waiting
+TEST: Not there yet.
+-> END
+
+== deliver
+~ do check_item_blue_paper_coffee
+[if not has_item_blue_paper_coffee] -> waiting
+~ do take_item_blue_paper_coffee
+~ do meal
+~ do quest_done_dev_errand
+TEST: Done.
+-> END
+
+== after
+TEST: Already done.
+-> END

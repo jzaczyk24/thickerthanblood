@@ -21,7 +21,7 @@ luck = 6
 [resource]
 script = ExtResource("3_x55ry")
 id = &"mastery_lic"
-display_name = "PLACEHOLDER LIC sparring opponent"
+display_name = "LIC sparring opponent"
 base_stats = SubResource("Resource_ck1hu")
 special = ExtResource("5_ra0xd")
 skills = Array[ExtResource("4_c8ur2")]([ExtResource("5_ra0xd"), ExtResource("6_gdh0o"), ExtResource("7_b3871")])

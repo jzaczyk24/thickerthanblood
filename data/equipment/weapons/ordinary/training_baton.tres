@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_e53ey")
 passives = Array[ExtResource("3_f1up3")]([SubResource("Resource_7ni3c")])
 id = &"training_baton"
 display_name = "Training Baton"
-description = "PLACEHOLDER description."
+description = ""
 price = 2000
 usable_in_combat = false

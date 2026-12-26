@@ -27,6 +27,6 @@ basic_power_percent = 110
 basic_recovery = 140.0
 id = &"frozen_turkey"
 display_name = "Frozen Turkey"
-description = "PLACEHOLDER description."
+description = ""
 price = 2000
 usable_in_combat = false

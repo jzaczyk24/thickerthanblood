@@ -15,6 +15,6 @@ script = ExtResource("4_3lnaj")
 modifiers = SubResource("Resource_feavg")
 id = &"ems_duty_jacket"
 display_name = "EMS duty jacket"
-description = "PLACEHOLDER description."
+description = ""
 price = 6000
 usable_in_combat = false

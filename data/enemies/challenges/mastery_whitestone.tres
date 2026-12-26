@@ -20,7 +20,7 @@ luck = 6
 [resource]
 script = ExtResource("3_myahb")
 id = &"mastery_whitestone"
-display_name = "PLACEHOLDER garage brawler"
+display_name = "Garage brawler"
 base_stats = SubResource("Resource_1kc20")
 special = ExtResource("5_pgarj")
 skills = Array[ExtResource("4_7m2ce")]([ExtResource("5_pgarj"), ExtResource("6_h7eh7")])

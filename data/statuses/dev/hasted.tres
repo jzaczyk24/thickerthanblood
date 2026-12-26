@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_pfj2k")
 id = &"hasted"
-display_name = "PLACEHOLDER Hasted"
-description = "PLACEHOLDER: shared-rule test status."
+display_name = "Hasted"
+description = ""
 harmful = false
 speed_percent = 30

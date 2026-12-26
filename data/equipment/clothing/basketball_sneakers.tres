@@ -16,6 +16,6 @@ modifiers = SubResource("Resource_ouvik")
 tags = Array[StringName]([&"premium_sneakers"])
 id = &"basketball_sneakers"
 display_name = "Basketball sneakers"
-description = "PLACEHOLDER description."
+description = ""
 price = 12000
 usable_in_combat = false

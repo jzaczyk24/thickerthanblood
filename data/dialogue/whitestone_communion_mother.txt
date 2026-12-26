@@ -4,10 +4,10 @@
 
 == start
 [if quest_communion_money = 1] -> savings
-MOTHER: PLACEHOLDER greeting.
+MOTHER: Hi there.
 -> END
 
 == savings
-MOTHER: PLACEHOLDER: every last communion envelope went into a savings account.
+MOTHER: Every last communion envelope went into a savings account.
 ~ set quest_communion_money = 2
 -> END

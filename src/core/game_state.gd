@@ -277,6 +277,35 @@ func join_party(id: StringName) -> CharacterState:
 	return member
 
 
+## What the brothers have on in 2002 (member id -> pieces under
+## [constant OUTFIT_DIR]). No stats: starting clothes, not starting power.
+const STARTING_OUTFITS: Dictionary[StringName, Array] = {
+	&"player": ["sergio_teal_hoodie", "sergio_cargos", "sergio_white_sneakers"],
+	&"alex": ["alex_black_jacket", "alex_black_trousers", "alex_black_shoes"],
+}
+const OUTFIT_DIR: String = "res://data/equipment/starting/"
+## Set per member once dressed, so it happens once: "outfit_given_<id>".
+const OUTFIT_FLAG_PREFIX: String = "outfit_given_"
+
+
+## Puts each brother's own clothes on him, once: only into empty slots, so a
+## save from before this keeps whatever the player chose to wear, and nothing
+## is handed out twice.
+func ensure_starting_outfits() -> void:
+	for id: StringName in STARTING_OUTFITS:
+		var member: CharacterState = party.get_member(id)
+		var flag := StringName(OUTFIT_FLAG_PREFIX + String(id))
+		if member == null or is_flag_set(flag):
+			continue
+		for file: String in STARTING_OUTFITS[id]:
+			var piece: EquipmentData = load(OUTFIT_DIR + file + ".tres") as EquipmentData
+			if piece == null or party.owns(piece) or member.get_equipped(member.default_slot(piece)) != null:
+				continue
+			party.acquire(piece)
+			party.equip(member, piece)
+		set_flag(flag)
+
+
 ## Who fights beside Sergio in [param fight] ([member EncounterData.allies]),
 ## as the party's own live states. Nobody in a solo fight.
 func get_encounter_allies(fight: EncounterData) -> Array[CharacterState]:

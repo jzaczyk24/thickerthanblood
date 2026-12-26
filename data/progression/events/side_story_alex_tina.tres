@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_8of1m")
 id = &"side_story_alex_tina"
-display_name = "PLACEHOLDER side story (alex_tina)"
+display_name = "Side story: Alex & Tina"
 bond_points = Dictionary[StringName, int]({
 &"alex_tina": 40
 })

@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_bvm4s")
 id = &"weakened"
-display_name = "PLACEHOLDER Weakened"
-description = "PLACEHOLDER: shared-rule test status."
+display_name = "Weakened"
+description = ""
 strength_percent = -25

@@ -23,6 +23,6 @@ modifiers = SubResource("Resource_eprg1")
 passives = Array[ExtResource("3_cfg5o")]([SubResource("Resource_l4vyq")])
 id = &"gold_cuban_link"
 display_name = "Gold Cuban Link"
-description = "PLACEHOLDER description."
+description = ""
 price = 120000
 usable_in_combat = false

@@ -18,7 +18,7 @@ luck = 6
 [resource]
 script = ExtResource("2_awv5m")
 id = &"ai_street_punk"
-display_name = "PLACEHOLDER street punk (I)"
+display_name = "Street punk (I)"
 base_stats = SubResource("Resource_m3xbf")
 special = ExtResource("4_hhm0u")
 special_chance = 0.3

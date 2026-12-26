@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_v6dup")
 passives = Array[ExtResource("3_roolw")]([SubResource("Resource_81usu")])
 id = &"demolition_hammer"
 display_name = "Demolition Hammer"
-description = "PLACEHOLDER description."
+description = ""
 price = 6000
 usable_in_combat = false

@@ -1,0 +1,26 @@
+{
+	"id": "pinche_gato_tough_guys",
+	"description": "Pinche Gato's two tough guys: Sergio and Alex, level 1, full HP/SP, empty bag.",
+	"encounter": "res://data/encounters/pinche_gato_tough_guys.tres",
+	"party": [
+		{
+			"character": "player",
+			"level": 1
+		},
+		{
+			"character": "alex",
+			"level": 1
+		}
+	],
+	"bag": {},
+	"seed": 1000,
+	"runs": 200,
+	"policies": [
+		"player",
+		"skilled",
+		"masher",
+		"cautious_newcomer",
+		"attack",
+		"skills"
+	]
+}

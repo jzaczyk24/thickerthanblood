@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TravelDestination" format=3]
+
+[ext_resource type="Script" path="res://src/world/travel/travel_destination.gd" id="1_dest"]
+
+[resource]
+script = ExtResource("1_dest")
+id = &"underground_venue"
+prompt = "The underground wrestling card."
+order = 80
+scene = "res://src/levels/queens/underground_venue.tscn"
+is_venue = true

@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_at4pi")
 id = &"pawnshop"
-display_name = "PLACEHOLDER pawnshop"
+display_name = "Pawnshop"
 stock = Array[ExtResource("2_8cghm")]([ExtResource("3_t2lc7"), ExtResource("4_ikfln")])
 buys = Array[StringName]([&"electronics"])
 template = &"pawnshop"

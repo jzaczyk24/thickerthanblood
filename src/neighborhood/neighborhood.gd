@@ -174,6 +174,12 @@ func found_flag() -> StringName:
 	return StringName("hood_found_" + String(id))
 
 
+## The persistent flag holding [param key] about this neighborhood. Saved
+## with every other flag, so a neighborhood needs no save code of its own.
+func state_flag(key: String) -> StringName:
+	return StringName("hood_%s_%s" % [id, key])
+
+
 ## The arrival point [param arrival_id], or the default one; {} if the table
 ## names none.
 func arrival(arrival_id: StringName = &"") -> Dictionary:
@@ -189,6 +195,11 @@ static func is_open(entry: Dictionary, flags: Callable) -> bool:
 	var requires: String = entry.get("requires", "")
 	if requires == "":
 		return true
+	# A condition ([Requirements]) rather than a bare flag name.
+	if requires.contains(":"):
+		# Loaded, not named: tool scripts compile this class before the
+		# autoloads that [Requirements] reads exist.
+		return (load("res://src/world/requirements.gd") as GDScript).call(&"met_one", requires)
 	var value: Variant = flags.call(StringName(requires))
 	return value != null and str(value) not in ["", "false", "0"]
 

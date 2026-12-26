@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="14_8mnmr"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="15_yyl1o"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/deli/back.png" id="22_ed47d"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_deli.png" id="23_d08cc"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vrjb6"]
 normal = Vector2(0, 1)
@@ -217,4 +218,10 @@ player = NodePath("../World/Player")
 [node name="RoomArt" type="Sprite2D" parent="." unique_id=2041337457]
 z_index = -9
 texture = ExtResource("22_ed47d")
+centered = false
+
+[node name="Surround" type="Sprite2D" parent="." unique_id=2054656140]
+z_index = -10
+position = Vector2(-96, -32)
+texture = ExtResource("23_d08cc")
 centered = false

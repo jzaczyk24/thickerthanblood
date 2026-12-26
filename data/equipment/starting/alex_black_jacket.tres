@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_qiiee"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_4jrg3"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_xhtbl"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_mgglo"]
+
+[sub_resource type="Resource" id="Resource_dhmop"]
+script = ExtResource("2_4jrg3")
+
+[resource]
+script = ExtResource("4_mgglo")
+modifiers = SubResource("Resource_dhmop")
+allowed_characters = Array[StringName]([&"alex"])
+sellable = false
+discardable = false
+id = &"alex_black_jacket"
+display_name = "Black suit jacket"
+usable_in_combat = false

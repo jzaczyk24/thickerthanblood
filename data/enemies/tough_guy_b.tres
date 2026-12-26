@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_tska3"]
 [ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="4_krq7u"]
 [ext_resource type="Resource" path="res://data/items/candy_bar.tres" id="5_m8p4q"]
+[ext_resource type="Resource" path="res://data/abilities/street/big_swing.tres" id="6_swing"]
 
 [sub_resource type="Resource" id="Resource_tgb"]
 script = ExtResource("1_tw2o5")
@@ -23,6 +24,7 @@ display_name = "Tough Guy"
 base_stats = SubResource("Resource_tgb")
 special = ExtResource("4_krq7u")
 special_chance = 0.3
-skills = Array[ExtResource("3_tska3")]([ExtResource("4_krq7u")])
+skills = Array[ExtResource("3_tska3")]([ExtResource("4_krq7u"), ExtResource("6_swing")])
+intelligence_tier = 2
 weaknesses = Array[StringName]([&"kick"])
 steal_item = ExtResource("5_m8p4q")

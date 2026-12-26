@@ -27,6 +27,6 @@ passives = Array[ExtResource("3_an3sh")]([SubResource("Resource_nnyng")])
 basic_recovery = 120.0
 id = &"boombox"
 display_name = "Boombox"
-description = "PLACEHOLDER description."
+description = ""
 price = 4000
 usable_in_combat = false

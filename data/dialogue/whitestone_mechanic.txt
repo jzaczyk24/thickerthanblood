@@ -9,30 +9,30 @@
 [if mastered_whitestone] -> trained
 [if lessons_done_whitestone] -> mastery
 [if lesson_today_whitestone] -> tomorrow
-MECHANIC: PLACEHOLDER: offers a lesson (improvised weapons).
-* PLACEHOLDER: take the lesson. -> lesson
-* PLACEHOLDER: not now. -> END
+MECHANIC: You want a lesson? Improvised weapons.
+* Take the lesson. -> lesson
+* Not now. -> END
 
 == lesson
-MECHANIC: PLACEHOLDER: the lesson.
+MECHANIC: Watch my hands. Now you try it.
 ~ do lesson_whitestone
 -> END
 
 == tomorrow
-MECHANIC: PLACEHOLDER: that's enough for today.
+MECHANIC: That's enough for today. Come back.
 -> END
 
 == mastery
-MECHANIC: PLACEHOLDER: one last lesson, and it's a fight. (Improvised weapons only.)
-MECHANIC: PLACEHOLDER: grab something off the bench.
+MECHANIC: One last lesson, and it's a fight. Improvised weapons only.
+MECHANIC: Grab something off the bench.
 ~ do mechanic_bench
-* PLACEHOLDER: step in. -> mastery_go
-* PLACEHOLDER: not yet. -> END
+* Step in. -> mastery_go
+* Not yet. -> END
 
 == mastery_go
 ~ do challenge_whitestone_mastery
 -> END
 
 == trained
-MECHANIC: PLACEHOLDER: nothing left to teach you.
+MECHANIC: Nothing left for me to teach you.
 -> END

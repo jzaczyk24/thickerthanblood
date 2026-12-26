@@ -16,6 +16,6 @@ kind = 3
 modifiers = SubResource("Resource_lv83j")
 id = &"italian_loafers"
 display_name = "Italian loafers"
-description = "PLACEHOLDER description."
+description = ""
 price = 40000
 usable_in_combat = false

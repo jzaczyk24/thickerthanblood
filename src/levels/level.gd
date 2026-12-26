@@ -12,6 +12,10 @@ extends Node2D
 ## the street picks up where it left off on the way back out. See docs/MUSIC.md.
 @export var music_cue: StringName = &""
 
+## Whether this build gets the development tools menu (docs/DEV_TOOLS.md).
+## Overridable so tests can check a release build gets nothing.
+static var dev_tools_allowed: Callable = OS.is_debug_build
+
 @onready var player: Player = %Player
 @onready var camera: GameCamera = %GameCamera
 ## Shared by everyone in the level who talks (NPCs, shops).
@@ -45,6 +49,9 @@ func _ready() -> void:
 	# Where the item menu has the button, pausing is its last row; over a
 	# conversation that menu can't open, so the button pauses.
 	pause.allowed = func() -> bool:
+		# Something else (the development tools) already has the game paused.
+		if get_tree().paused:
+			return false
 		# A press that is closing a map page is the map's.
 		if (area_map != null and area_map.is_open()) or (neighborhood_map != null and neighborhood_map.is_open()):
 			return false
@@ -59,6 +66,11 @@ func _ready() -> void:
 		inspector.name = "WorldInspector"
 		inspector.level = self
 		add_child(inspector)
+	if dev_tools_allowed.call():
+		# Loaded by path so release builds never touch the menu's code.
+		var tools: CanvasLayer = (load("res://src/debug/dev_menu.gd") as GDScript).new() as CanvasLayer
+		tools.set(&"level", self)
+		add_child(tools)
 	if is_resuming():
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false
@@ -80,6 +92,7 @@ func _ready() -> void:
 	var place: Neighborhood = Neighborhood.for_level(scene_file_path)
 	if place != null:
 		GameState.set_flag(place.found_flag())
+		_count_visit(place)
 		_apply_access(place)
 		neighborhood_map = NeighborhoodMap.new()
 		neighborhood_map.name = "NeighborhoodMap"
@@ -100,6 +113,8 @@ func _ready() -> void:
 		arrival.play(self)
 	if get_node_or_null(^"World/Alex") is Follower and companion_id() != &"":
 		GameState.join_party(companion_id())
+	if wears_2002_clothes():
+		GameState.ensure_starting_outfits()
 	var cue: StringName = music_cue
 	# A street with no cue of its own takes its neighborhood's; rooms keep
 	# whatever is playing, except the title screen's music (Continue).
@@ -113,6 +128,22 @@ func _ready() -> void:
 				MusicManager.stop(MusicManager.config.crossfade)
 	MusicManager.play_area(cue)
 	_play_after_fight.call_deferred()
+
+
+## Counts each time the party comes into a neighborhood from another one, in
+## [code]hood_<id>_visits[/code]. Its own maps and rooms don't count again.
+func _count_visit(place: Neighborhood) -> void:
+	if String(GameState.get_flag(&"hood_current", "")) == String(place.id):
+		return
+	GameState.set_flag(&"hood_current", String(place.id))
+	var visits: StringName = place.state_flag("visits")
+	GameState.set_flag(visits, int(GameState.get_flag(visits, 0)) + 1)
+
+
+## The brothers are dressed on arrival in any 2002 level; the 1990 prologue
+## says otherwise.
+func wears_2002_clothes() -> bool:
+	return true
 
 
 ## True when this load puts the player back where they stood (Continue, the

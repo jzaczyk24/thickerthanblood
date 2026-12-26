@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_uejs8")
 passives = Array[ExtResource("3_4gdci")]([SubResource("Resource_v6xc1")])
 id = &"boxing_wraps"
 display_name = "Boxing Wraps"
-description = "PLACEHOLDER description."
+description = ""
 price = 1500
 usable_in_combat = false

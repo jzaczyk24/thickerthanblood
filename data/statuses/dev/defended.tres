@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_4jusf")
 id = &"defended"
-display_name = "PLACEHOLDER Defended"
-description = "PLACEHOLDER: shared-rule test status."
+display_name = "Defended"
+description = ""
 harmful = false
 vitality_percent = 50

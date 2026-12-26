@@ -23,6 +23,6 @@ modifiers = SubResource("Resource_rvsaa")
 passives = Array[ExtResource("3_ltwym")]([SubResource("Resource_61s6w")])
 id = &"digital_shock_watch"
 display_name = "Digital Shock Watch"
-description = "PLACEHOLDER description."
+description = ""
 price = 3000
 usable_in_combat = false

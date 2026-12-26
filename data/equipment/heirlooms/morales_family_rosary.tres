@@ -27,5 +27,5 @@ sellable = false
 discardable = false
 id = &"morales_family_rosary"
 display_name = "Morales Family Rosary"
-description = "PLACEHOLDER description."
+description = ""
 usable_in_combat = false

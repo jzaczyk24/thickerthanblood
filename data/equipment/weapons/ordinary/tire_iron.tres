@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_idrx8")
 passives = Array[ExtResource("3_k2ncu")]([SubResource("Resource_66opy")])
 id = &"tire_iron"
 display_name = "Tire Iron"
-description = "PLACEHOLDER description."
+description = ""
 price = 2000
 usable_in_combat = false

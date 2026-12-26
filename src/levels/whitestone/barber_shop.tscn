@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="13_tghsb"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="14_41516"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/barber_shop/back.png" id="22_b1332"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_barber_shop.png" id="23_99843"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oullb"]
 normal = Vector2(0, 1)
@@ -215,4 +216,10 @@ player = NodePath("../World/Player")
 [node name="RoomArt" type="Sprite2D" parent="." unique_id=656766758]
 z_index = -9
 texture = ExtResource("22_b1332")
+centered = false
+
+[node name="Surround" type="Sprite2D" parent="." unique_id=1791456440]
+z_index = -10
+position = Vector2(-128, -32)
+texture = ExtResource("23_99843")
 centered = false

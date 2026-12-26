@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_uel4n")
 id = &"dev_jab"
-display_name = "PLACEHOLDER Jab"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Jab"
+description = ""
 stamina_cost = 4
 weight = 0
 power_percent = 80
