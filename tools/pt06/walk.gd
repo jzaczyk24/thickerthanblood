@@ -125,7 +125,7 @@ func stage() -> void:
 			dir = key
 		elif key in ["pizza_counter_guy","bodega_clerk"]:
 			dir = "townsfolk"
-		var frames: SpriteFrames = load("res://assets/characters/%s/%s_frames.tres" % [dir,key])
+		var frames: SpriteFrames = load("res://assets/sprites/pt06/juniper_counter.frames.tres") if key == "juniper_counter" else load("res://assets/characters/%s/%s_frames.tres" % [dir,key])
 		if key.begins_with("sergio"):
 			player = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate()
 			var ps: AnimatedSprite2D = player.get_node("Sprite")

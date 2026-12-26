@@ -325,7 +325,7 @@ static func add_scaled_shop(root: Node, world: Node, room: String, blocks: Dicti
 	var back: Sprite2D = add_scaled_back(root, root, room, "RoomArt")
 	back.z_index = -9
 	(root.get_node(^"Shell") as CanvasItem).visible = false
-	add_room_surround(root, room, back.texture.get_size())
+	add_room_surround(root, "deli" if room == "juniper_valley" else room, back.texture.get_size())
 	for piece: Dictionary in scaled_room(room)["objects"]:
 		var id: String = piece["id"]
 		if skip.has(id):

@@ -1,0 +1,21 @@
+{
+  "source": "juniper_counter.aseprite",
+  "export": "pt06/juniper_counter",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 5,
+  "required_tags": {
+    "idle_s": 1,
+    "pose_blink": 2,
+    "pose_serve": 1,
+    "pose_gesture": 1
+  },
+  "grounded": true
+}

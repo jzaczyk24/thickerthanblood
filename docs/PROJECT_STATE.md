@@ -8,6 +8,9 @@ _Last updated: 2026-12-26._
 
 ## Active work
 
+[Corpodega and Juniper interiors](ART_REQUEST_ROOMS.md#shop-handoff-for-claude) are in review on
+`art/pt06-shop-interiors` over #76. Juniper now has its own counter man. Check both shops in play.
+
 Playtest 06 (James's brief of 2026-12-26) is on `claude/project-thread-ufvb46`, in review:
 people-size rooms ([standard](production/scale.md)), opening and Pinche Gato repairs, enemy art,
 Juniper and Corpodega fronts, small street loops, kitchen and win cues, and a roaming-group
@@ -23,9 +26,8 @@ Playtest 05 systems (#68), Whitestone to 12th Avenue (#70) and the production to
 ## Waiting on James
 
 - Playtest 06: whether the roaming groups go
-  further, and the lines under "New from Playtest 06" in `docs/WRITING_BACKLOG.md`. Missing art:
-  Corpodega's and Juniper's interiors (James is supplying both,
-  specs in `docs/ART_REQUEST_ROOMS.md`), Juniper's counter man and open-door states; the clothing shop ledge (30 px).
+  further, and the lines under "New from Playtest 06" in `docs/WRITING_BACKLOG.md`. Remaining art
+  work includes open-door states and the clothing shop ledge (30 px).
 
 - Playtest candidate: stand-in lines and names (`docs/WRITING_BACKLOG.md`), visual issues
   (`docs/ART_REQUEST.md`), a physical controller and a launch of the signed build on a Mac.
