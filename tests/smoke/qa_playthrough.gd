@@ -5,7 +5,8 @@ extends SceneTree
 ## first street fight, played through the combat menus, then the playtest 02
 ## route (tests/support/route_walkthrough.gd): Mrs. Russo, the 14th Avenue
 ## shops, Pinche Gato to the end, home, save and Continue. Saves a screenshot
-## at each beat plus report.txt (transcript, walk misses, timings).
+## at each beat plus report.txt (transcript, walk misses, timings) and audio.csv
+## (every cue asked for and heard, and left and right levels; audio_log.gd).
 ## Needs a display for screenshots (xvfb-run); runs headless without them.
 ##
 ##   xvfb-run godot --path . -s res://tests/smoke/qa_playthrough.gd -- <output dir> [wait|slice]

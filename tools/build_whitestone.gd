@@ -680,9 +680,9 @@ func _loops(map_id: String) -> void:
 			_loop("Sweeper", &"sweeper", "sweeper", Vector2(944, 372), [[], [], bagging], true)
 			_loop_prop("BaggedLeaves", &"sweeper", "leaves", Vector2(1000, 374), Vector2i(28, 54), [0])
 		"12th_east":
-			Parts.add_feet(_root, _world, "OpenTrunkFeet", Rect2(1156, 286, 104, 28))
-			_street_prop("OpenTrunk", PT06_STREET + "trunk.png", Vector2(1208, 314), Vector2i(55, 90), 0.0)
-			_loop("Groceries", &"groceries", "neighbor", Vector2(1288, 316), [bags, [], []], true)
+			Parts.add_feet(_root, _world, "OpenTrunkFeet", Rect2(1132, 286, 104, 28))
+			_street_prop("OpenTrunk", PT06_STREET + "trunk.png", Vector2(1184, 314), Vector2i(55, 90), 0.0)
+			_loop("Groceries", &"groceries", "neighbor", Vector2(1264, 316), [bags, [], []], true)
 		"12th_ave_east":
 			_loop("PorchCoat", &"porch", "porch_coat", Vector2(1430, 312), [[
 				{"cels": ["pose_talk:0", "pose_talk:1", "pose_talk:2", "pose_talk:3", "pose_talk:4"], "seconds": 5.0, "fps": 2.2},

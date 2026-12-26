@@ -37,8 +37,10 @@ func game_state() -> Node:
 
 
 ## The clock the waits below give up by. A film renders slower than real
-## time, so it counts game time instead (tests/smoke/review_film_driver.gd).
+## time, so it counts game time instead.
 func now_ms() -> int:
+	if OS.has_feature("movie"):
+		return Engine.get_physics_frames() * 1000 / Engine.physics_ticks_per_second
 	return Time.get_ticks_msec()
 
 

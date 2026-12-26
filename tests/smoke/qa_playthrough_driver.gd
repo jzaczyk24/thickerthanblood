@@ -7,6 +7,7 @@ var _out: String = "user://qa_playthrough"
 var _game_state: GameStateNode
 var _report: PackedStringArray = []
 var _started: int = 0
+var _audio: Node = (load("res://tests/smoke/audio_log.gd") as GDScript).new()
 
 
 func _ready() -> void:
@@ -14,6 +15,7 @@ func _ready() -> void:
 	if not args.is_empty():
 		_out = args[0]
 	DirAccess.make_dir_recursive_absolute(_out)
+	add_child(_audio)
 	_run.call_deferred(args.size() > 1 and args[1] == "wait", args.size() > 1 and args[1] == "slice")
 
 
@@ -66,6 +68,7 @@ func _run(other_branch: bool, slice_only: bool = false) -> void:
 	report.store_string("\n\nFAILURES\n" + "\n".join(walk.get(&"failures")) + "\n" + "\n".join(slice_failures))
 	report.store_string("\n\nTRANSCRIPT\n" + "\n".join(walk.get(&"transcript")))
 	report.close()
+	_audio.call(&"save", _out.path_join("audio.csv"))
 	var total: int = (walk.get(&"failures") as PackedStringArray).size() + slice_failures.size()
 	print("qa playthrough: %d failures -> %s" % [total, ProjectSettings.globalize_path(_out)])
 	tree.quit(0 if total == 0 else 1)
@@ -87,11 +90,14 @@ func _slice_only(tree: SceneTree) -> void:
 	report.store_string("QA playthrough (slice only), %d s\n\nTIMELINE\n%s\n\nFREDDY'S AND THE FIRST FIGHT\n%s\n\nFAILURES\n%s\n" % [
 			(Time.get_ticks_msec() - _started) / 1000, "\n".join(_report), "\n".join(slice.get(&"notes")), "\n".join(failures)])
 	report.close()
+	_audio.call(&"save", _out.path_join("audio.csv"))
 	print("qa playthrough (slice): %d failures -> %s" % [failures.size(), ProjectSettings.globalize_path(_out)])
 	tree.quit(0 if failures.is_empty() else 1)
 
 
 func _note(text: String) -> void:
+	if text.begins_with("beat "):
+		_audio.set(&"beat", text.trim_prefix("beat "))
 	var line: String = "%6.1fs  %s" % [(Time.get_ticks_msec() - _started) / 1000.0, text]
 	_report.append(line)
 	print(line)

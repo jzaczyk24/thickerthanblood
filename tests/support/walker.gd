@@ -59,9 +59,16 @@ func walk_to(player: Player, goal: Vector2, tolerance: float = 8.0) -> String:
 	if path.is_empty():
 		return _miss("%s -> %s: no route" % [_v(start), _v(goal)])
 	var scene: Node = player.get_tree().current_scene
-	for waypoint: Vector2 in path:
-		if not await _step_to(player, waypoint):
+	for attempt: int in 2:
+		for waypoint: Vector2 in path:
+			if not await _step_to(player, waypoint):
+				break
+		# Someone may have walked into the way since the route was planned (Dad,
+		# crossing the kitchen). Look again once and step round, as a player would.
+		if attempt == 1 or not is_instance_valid(player) or not player.is_inside_tree() or tree.current_scene != scene \
+				or not player.controls_enabled or player.global_position.distance_to(goal) <= tolerance:
 			break
+		path = plan(player, player.global_position, goal)
 	# Routes stay out of every door and zone but the goal's, so leaving the
 	# scene or being stopped by the story means the walk got where it meant to.
 	if not is_instance_valid(player) or not player.is_inside_tree() or tree.current_scene != scene:

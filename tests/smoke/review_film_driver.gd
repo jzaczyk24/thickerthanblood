@@ -30,9 +30,6 @@ class PrologueReader:
 			await load("res://tests/smoke/review_film_driver.gd").read(level())
 		await super(action)
 
-	func now_ms() -> int:
-		return Engine.get_physics_frames() * 1000 / Engine.physics_ticks_per_second
-
 
 class RouteReader:
 	extends "res://tests/support/route_walkthrough.gd"
@@ -41,9 +38,6 @@ class RouteReader:
 		if action == &"interact" and level() != null:
 			await load("res://tests/smoke/review_film_driver.gd").read(level())
 		await super(action)
-
-	func now_ms() -> int:
-		return Engine.get_physics_frames() * 1000 / Engine.physics_ticks_per_second
 
 
 func _ready() -> void:
