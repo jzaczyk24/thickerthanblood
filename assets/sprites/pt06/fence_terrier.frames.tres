@@ -1,0 +1,94 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pt06/fence_terrier.png" id="1_0rye5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wq3d"]
+atlas = ExtResource("1_0rye5")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_us2lg"]
+atlas = ExtResource("1_0rye5")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjl1q"]
+atlas = ExtResource("1_0rye5")
+region = Rect2(0, 128, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwkih"]
+atlas = ExtResource("1_0rye5")
+region = Rect2(48, 128, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rryrq"]
+atlas = ExtResource("1_0rye5")
+region = Rect2(96, 128, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fruvl"]
+atlas = ExtResource("1_0rye5")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqgko"]
+atlas = ExtResource("1_0rye5")
+region = Rect2(0, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qrlj"]
+atlas = ExtResource("1_0rye5")
+region = Rect2(48, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4g2fr"]
+atlas = ExtResource("1_0rye5")
+region = Rect2(96, 64, 48, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wq3d")
+}],
+"loop": 1,
+"name": &"idle_e",
+"speed": 1.5625
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_us2lg")
+}],
+"loop": 1,
+"name": &"idle_w",
+"speed": 1.5625
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sjl1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwkih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rryrq")
+}],
+"loop": 0,
+"name": &"pose_sniff",
+"speed": 3.278688524590164
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fruvl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqgko")
+}],
+"loop": 1,
+"name": &"walk_e",
+"speed": 8.19672131147541
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qrlj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4g2fr")
+}],
+"loop": 1,
+"name": &"walk_w",
+"speed": 8.19672131147541
+}]

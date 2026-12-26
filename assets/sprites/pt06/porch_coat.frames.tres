@@ -1,0 +1,84 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pt06/porch_coat.png" id="1_m41aq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axs5a"]
+atlas = ExtResource("1_m41aq")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n75lf"]
+atlas = ExtResource("1_m41aq")
+region = Rect2(0, 128, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8r7m"]
+atlas = ExtResource("1_m41aq")
+region = Rect2(48, 128, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uubpl"]
+atlas = ExtResource("1_m41aq")
+region = Rect2(96, 128, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvh7c"]
+atlas = ExtResource("1_m41aq")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuks5"]
+atlas = ExtResource("1_m41aq")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilocv"]
+atlas = ExtResource("1_m41aq")
+region = Rect2(0, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0b8dl"]
+atlas = ExtResource("1_m41aq")
+region = Rect2(48, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00vyr"]
+atlas = ExtResource("1_m41aq")
+region = Rect2(96, 64, 48, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axs5a")
+}],
+"loop": 1,
+"name": &"idle_e",
+"speed": 1.3888888888888888
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n75lf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8r7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uubpl")
+}],
+"loop": 0,
+"name": &"pose_listen",
+"speed": 1.5625
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvh7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xuks5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ilocv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0b8dl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00vyr")
+}],
+"loop": 0,
+"name": &"pose_talk",
+"speed": 2.1739130434782608
+}]

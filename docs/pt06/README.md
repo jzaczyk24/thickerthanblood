@@ -46,10 +46,10 @@ In `tools/build_prologue.gd`, give the selected rooms a native path through `_ba
 [Street coordinates](street.json) distinguish map pixels from facade-local coordinates. [Corpodega](corpodega.png) uses a separate canopy. The return spawn is north of the trigger, inside the proposed footprint. Use a cutaway or surveyed facing before adopting. The sign and threshold patches are replacements for the same regions. [Juniper Valley](juniper.png) has side, front, sign, closed, ajar and open states. Its final position and interior need Claude's northeast corner extents, occlusion mask, shell and door. Keep the western deli. The lettering and prices are drafts.
 
 * Driveway routes were tested against the west avenue map with the player footprint. Turn both runners at y608. Earlier turns hit the houses. Place the elder at (1700,902), behind the car and beside the gate. His separate approach ends at (1818,810). Confirm the animated walk, cue, gate and visibility on reload with the quest active.
-* Use the independent delivery, neighbor, sweeper and ball kid actions with the door, leaves, trunk and ball. The terrier is a static pause prop. Dog motion, the porch exchange, final civilian loops and outdoor trigger checks remain open.
+* Use the independent delivery, neighbor, sweeper and ball kid actions with the door, leaves, trunk and ball. Use the [eight-second porch study](porch.mp4) for the paired gestures and dog stop. Keep the three actors independent. The static terrier prop is an alternate. Final civilian timing and outdoor trigger checks remain open.
 * [Cast](cast.png) and [grayscale](q14_value.png) show the first pass. Keep the Seller binding for young Darius. His actions are for the stoop, with limited directional poses. Keep the prior walking fallback for any missing direction. Remove the exterior clock in the builder. Q14 has watch and drive poses. Test the existing old man's cane and walk in scene.
 * For the three enemies, use the matching `assets/sprites/pt06/*.frames.tres`, portrait and height 64. Use `idle_e`, `pose_windup`, `pose_strike`, `pose_hit` and `pose_defeat` at the existing timing. The two-enemy [layout](battle_base.png) uses real combat nodes with local resource copies. HP bars clear the five tested frames. [Label extents](battle.json) show a risk at y162. Tough Guy A's name ends at x198, inside his x191–229 silhouette bounds. Adding OPEN takes its left edge to x113, across B. Check actual text pixels and telegraphs before adoption. No combat UI or timing changes here.
-* The 16 action and battle sheets use 48 × 64 cells with (24,64) foot pivots. Source specs, tag order and per-frame milliseconds are in the sprite specs and export JSON. Editable Aseprite cels were serialized and read back independently. Godot generated the resources and validated all 18 specs including two existing sheets. The desktop Aseprite export round trip is still pending.
+* The 19 action and battle sheets use 48 × 64 cells with (24,64) foot pivots. Source specs, tag order and per-frame milliseconds are in the sprite specs and export JSON. Editable Aseprite cels were serialized and read back independently. Godot generated the resources and validated all 21 specs including two existing sheets. The desktop Aseprite export round trip is still pending.
 
 ## 04 | Sound
 
@@ -79,6 +79,7 @@ Run from the checkout using Godot 4.8. Brackets change rooms. Space switches pai
 ```sh
 godot --headless --import
 godot -s tools/pt06/walk.gd -- pizzeria
+godot --headless -s tools/pt06/verify.gd
 godot --headless -s tools/pt06/walk.gd
 godot --headless -s tools/pt06/street.gd
 godot --headless -s tools/pt06/battle.gd
