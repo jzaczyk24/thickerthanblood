@@ -36,6 +36,7 @@ fight. The game is paused while it is open.
 | Inventory | Bag (left removes one, right adds one), Add item, Add equipment. |
 | Encounter test | Starts any fight in `data/encounters`, dev ones included, from where you stand. Winning counts as a real win (XP, rewards, won flag); losing goes to the game over screen (friendly bouts excepted). |
 | Show collision | Draws solid tiles and bodies in red, trigger areas in blue. Stays on between maps until turned off. |
+| Roaming groups (prototype) | Off by default. Visible, avoidable groups on Whitestone streets, one per 4 to 6 minutes of active walking. "Next timed route" starts a new route. Opportunities, contacts, avoided groups and XP go to `user://roaming_prototype_log.csv`. Not approved for shipping. |
 | Save file | What is in the save file (version, location, party, flag count), and Save now, which asks before overwriting. |
 
 ## Other development keys and screens
