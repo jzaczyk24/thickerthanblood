@@ -593,6 +593,28 @@ func test_stabilize_and_reserve() -> void:
 	assert_true(_noted(action, "Stabilize"), "Stabilize answered")
 	assert_eq(tina.charges, 2)
 	assert_true(sergio.health * 100 / sergio.get_max_health() >= 25, "back above the line")
+	# Counted for Tina, but still not one of the enemy action's own hits.
+	assert_eq(action.other_healing.size(), 1, "the heal is reported")
+	assert_eq(action.other_healing[0]["by"], battle.party[0])
+	assert_eq(action.other_healing[0]["on"], battle.party[1])
+	assert_eq(int(action.other_healing[0]["amount"]), sergio.health - (40 - action.hits[0].damage))
+	assert_eq(action.amount, action.hits[0].damage, "the action's own total is only its damage")
+	assert_true(action.hits.all(func(h: BattleAction.Hit) -> bool: return h.healed == 0))
+
+
+func test_regeneration_reports_who_gave_it() -> void:
+	var sergio: CharacterState = _member(SERGIO)
+	sergio.take_damage(50)
+	var battle := _battle([_member(TINA), sergio] as Array[CharacterState], [_foe(900, 1, 5)] as Array[CharacterState])
+	battle.party[1].add_status(_status("second_wind"), battle.party[0])
+	assert_true(_turn_of(battle, battle.party[1]))
+	var before: int = sergio.health
+	var action: BattleAction = battle.guard()
+	assert_true(sergio.health > before, "it healed")
+	assert_eq(action.other_healing.size(), 1)
+	assert_eq(action.other_healing[0]["by"], battle.party[0], "Tina's")
+	assert_eq(int(action.other_healing[0]["amount"]), sergio.health - before)
+	assert_eq(action.amount, 0, "Guard itself healed nothing")
 
 
 func test_reserve_holds_charges_for_emergencies() -> void:

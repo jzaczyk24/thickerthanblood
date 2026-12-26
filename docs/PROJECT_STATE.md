@@ -71,7 +71,7 @@ Playtest 05 systems (#68), Whitestone to 12th Avenue (#70) and the production to
 - A new game starts at full HP (James, playtest 02).
 - Map scale (James, playtest 02): characters 1.25x, vehicles 1.6x, ADR 0028. Derived N/S walks approved.
 - Playtest 03 (same branch): title drum opening (revert: clear `title_render`), house cue in the 2002 kitchen, 1990 N/S walks, hockey ball outline and ring, map button in every walkable scene. Replayed and merged.
-- Engine, rendering, structure: ADRs 0001-0009. Combat: ADRs 0010-0016, 0021-0023,
+- Engine, rendering, structure: ADRs 0001-0009. Combat: ADRs 0010-0016, 0021-0023, 0037 (ATB),
   authority `docs/COMBAT_DESIGN.md`. Progression, economy, side stories, challenges:
   ADRs 0017-0020. Interact prompt: ADR 0024.
 - Losing a fight is game over, back to the title.

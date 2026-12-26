@@ -7,6 +7,8 @@ None of them shows a developer tag, and none is meant to be canon. James writes 
 
 - Jimmy's Pizza counter (`data/dialogue/pizzeria_counter.txt`): greeting, menu and goodbye.
 - The first street fight's enemy is named "Street Guy" (`data/enemies/placeholder_enemy.tres`).
+- The driveway tough guy's announced punch is named "Big Swing" (`data/abilities/street/big_swing.tres`).
+  The battle says "Tough Guy B winds up: Big Swing at Sergio."
 - Bodega and clothing counters (`bodega_counter.txt`, `clothing_shop_counter.txt`). The bodega also has no fictional name yet.
 - Ettore upstairs during packing: "Take your time." (`prologue_6_the_ride.txt`).
 

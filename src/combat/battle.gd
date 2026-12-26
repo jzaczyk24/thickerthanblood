@@ -1636,7 +1636,9 @@ func _end_turn(actor: Combatant, recovery: float, action: BattleAction) -> void:
 		if tick > 0:
 			action.tick_damage = actor.state.take_damage(tick)
 		elif tick < 0:
-			actor.state.heal(-tick)
+			var back: int = actor.state.heal(-tick)
+			if back > 0:
+				action.other_healing.append({"by": _regeneration_source(actor), "on": actor, "amount": back})
 		actor.tick_statuses()
 	_tick_dread(actor, action)
 	# Put It on My Tab expires after the recipient's next normal turn, even
@@ -1658,6 +1660,16 @@ func _end_turn(actor: Combatant, recovery: float, action: BattleAction) -> void:
 		if actor.kit != null:
 			recovering += actor.kit.recovering_extra(action)
 		timeline.finish_turn(actor, recovery, recovering)
+
+
+## Who gave [param actor] its strongest regeneration (itself if nobody did),
+## for [member BattleAction.other_healing].
+func _regeneration_source(actor: Combatant) -> Combatant:
+	var best: StatusEffect = null
+	for effect: StatusEffect in actor.statuses:
+		if effect.data.tick_percent < 0 and (best == null or effect.data.tick_percent < best.data.tick_percent):
+			best = effect
+	return best.source if best != null and best.source != null else actor
 
 
 func _collect_knockouts(action: BattleAction) -> void:

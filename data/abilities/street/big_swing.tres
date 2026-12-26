@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_ability"]
+
+[resource]
+script = ExtResource("1_ability")
+id = &"big_swing"
+display_name = "Big Swing"
+stamina_cost = 4
+tags = Array[StringName]([&"strike"])
+weight = 2
+power_percent = 170
+cooldown_turns = 2

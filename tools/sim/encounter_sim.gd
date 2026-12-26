@@ -13,18 +13,26 @@ const BROTHERS: String = "res://tests/sim/brothers_sim_driver.gd"
 const CHARACTER: String = "res://data/characters/%s.tres"
 const ITEM: String = "res://data/items/%s.tres"
 const PLAYER_POLICY: String = "res://tools/sim/player_policy.gd"
-const POLICIES: PackedStringArray = ["player", "cautious_newcomer", "attack", "skills", "careful", "gantry:basic",
-		"gantry:competent"]
+const POLICIES: PackedStringArray = ["player", "skilled", "masher", "cautious_newcomer", "attack", "skills", "careful",
+		"gantry:basic", "gantry:competent"]
+## The policies player_policy.gd plays.
+const HUMANS: PackedStringArray = ["player", "skilled", "masher", "cautious_newcomer"]
 const KEYS: PackedStringArray = ["id", "description", "encounter", "enemies", "party", "bag", "atb",
 		"seed", "runs", "policies", "max_turns", "progression", "escalation", "allow_escape",
-		"escape_below_percent", "chain"]
+		"escape_below_percent", "chain", "enemy_mind"]
 const STEP_KEYS: PackedStringArray = ["encounter", "meal_after"]
 const MEMBER_KEYS: PackedStringArray = ["character", "level", "hp_percent", "sp_percent", "equipment",
 		"loadout", "taser_trained"]
+const MIND_KEYS: PackedStringArray = ["tier", "special_chance"]
 const MEMBER_STATS: PackedStringArray = ["actions", "damage_dealt", "damage_taken", "healing_done",
-		"healing_received", "sp_spent", "knockouts", "hp_start", "sp_start", "hp_end", "sp_end", "healing_needed"]
+		"healing_received", "sp_spent", "knockouts", "hp_start", "sp_start", "hp_end", "sp_end", "hp_min", "healing_needed"]
 const TOTALS: PackedStringArray = ["clock", "turns", "party_turns", "enemy_turns", "damage_dealt",
-		"damage_taken", "sp_spent", "healing_done", "healing_received", "items_used", "healing_needed", "knockouts"]
+		"damage_taken", "sp_spent", "healing_done", "healing_received", "items_used", "healing_needed", "knockouts",
+		"party_hp_min", "telegraphs", "telegraphs_landed", "telegraphs_answerable", "telegraphs_guarded",
+		"telegraph_damage"]
+## Measured at the end or as a lowest point: a chain doesn't add these up.
+const LOWEST: PackedStringArray = ["hp_min", "party_hp_min"]
+const LAST: PackedStringArray = ["hp_end", "sp_end", "healing_needed"]
 
 var _brothers: RefCounted = (load(BROTHERS) as GDScript).new()
 ## Set by a signal during the current command: the policy did something.
@@ -32,6 +40,11 @@ var _moved: bool = false
 var _record: Dictionary
 var _ids: Dictionary = {}
 var _human: RefCounted
+## Enemy -> its announced move: {"on": Combatant or null, "move": AbilityData,
+## "answered": bool}.
+var _announced: Dictionary = {}
+## HP of the members who sit this fight out.
+var _resting_hp: int = 0
 
 
 ## The scenario in [param path], checked. {"error": why} if it can't be run.
@@ -85,6 +98,12 @@ func check(scenario: Dictionary) -> String:
 			return "unknown atb key '%s' (battle speed is pacing only and has no headless meaning)" % key
 	if atb.get("mode", "wait") != "wait":
 		return "only atb mode 'wait' can run headless"
+	var mind: Dictionary = scenario.get("enemy_mind", {})
+	for key: String in mind:
+		if not MIND_KEYS.has(key):
+			return "unknown enemy_mind key '%s'" % key
+	if not mind.is_empty() and (int(mind.get("tier", 0)) < 1 or int(mind.get("tier", 0)) > 6):
+		return "enemy_mind needs a tier from 1 to 6"
 	if not ["new_game", "none"].has(scenario.get("progression", "new_game")):
 		return "progression is 'new_game' or 'none'"
 	return ""
@@ -117,19 +136,33 @@ func play_chain(scenario: Dictionary, policy: String, fight_seed: int, index: in
 		var fight: EncounterData = load(step["encounter"]) as EncounterData
 		var foes: Array[CharacterData] = []
 		foes.assign(fight.enemies)
-		var record: Dictionary = _fight(scenario, policy, fight_seed + n * 10000, index, fight, foes, kit)
+		var fighters: Array[CharacterState] = _fighters(fight, kit["members"])
+		var record: Dictionary = _fight(scenario, policy, fight_seed + n * 10000, index, fight, foes, kit, fighters)
 		record["fight"] = n + 1
 		record["encounter"] = String(fight.id)
 		out.append(record)
 		if record["outcome"] != "victory":
 			break
-		_pay(fight, kit)
+		_pay(fight, kit, fighters)
 		if bool(step.get("meal_after", false)):
 			# WorldEvents.share_meal(), which works on GameState's party.
 			for member: CharacterState in kit["members"]:
 				member.heal(member.get_max_health())
 				member.restore_stamina(member.get_max_stamina())
 		record["level_after"] = (kit["members"] as Array[CharacterState])[0].get_level()
+	return out
+
+
+## Who fights in a chain's [param fight], as GameState.get_encounter_fighters
+## has it: only the first member in a solo fight, else the allies it names. A
+## development encounter names nobody: everyone fights.
+func _fighters(fight: EncounterData, members: Array[CharacterState]) -> Array[CharacterState]:
+	if not fight.solo and fight.allies.is_empty():
+		return members
+	var out: Array[CharacterState] = [members[0]]
+	for member: CharacterState in members.slice(1):
+		if not fight.solo and fight.allies.has(member.data.id):
+			out.append(member)
 	return out
 
 
@@ -151,8 +184,7 @@ func _outfit(scenario: Dictionary) -> Dictionary:
 ## What a won fight pays, in GameState.finish_encounter's order: XP (level-ups
 ## raise current HP/SP by the gain), reward items and drops, the fallen back on
 ## their feet at 1 HP, bond points.
-func _pay(fight: EncounterData, kit: Dictionary) -> void:
-	var members: Array[CharacterState] = kit["members"]
+func _pay(fight: EncounterData, kit: Dictionary, members: Array[CharacterState]) -> void:
 	for member: CharacterState in members:
 		member.gain_xp(fight.xp_reward)
 	var items: Array[ItemData] = fight.reward_items.duplicate()
@@ -177,16 +209,28 @@ func play(scenario: Dictionary, policy: String, fight_seed: int, index: int = 0)
 	else:
 		for path: String in scenario["enemies"]:
 			foes.append(load(path) as CharacterData)
-	return _fight(scenario, policy, fight_seed, index, fight, foes, _outfit(scenario))
+	var kit: Dictionary = _outfit(scenario)
+	return _fight(scenario, policy, fight_seed, index, fight, foes, kit, kit["members"])
+
+
+## The same enemy with another mind: a copy whose tier (and, for tier I, which
+## has no other way to pick a skill, skill chance) is the scenario's. Stats,
+## moves, job and traits stay.
+func _with_mind(data: CharacterData, mind: Dictionary) -> CharacterData:
+	if mind.is_empty():
+		return data
+	var copy: CharacterData = data.duplicate() as CharacterData
+	copy.intelligence_tier = int(mind["tier"])
+	copy.special_chance = float(mind.get("special_chance", data.special_chance))
+	return copy
 
 
 func _fight(scenario: Dictionary, policy: String, fight_seed: int, index: int, fight: EncounterData,
-		foes: Array[CharacterData], kit: Dictionary) -> Dictionary:
+		foes: Array[CharacterData], kit: Dictionary, members: Array[CharacterState]) -> Dictionary:
 	var bag: Inventory = kit["bag"]
-	var members: Array[CharacterState] = kit["members"]
 	var enemy_states: Array[CharacterState] = []
 	for data: CharacterData in foes:
-		enemy_states.append(CharacterState.new(data))
+		enemy_states.append(CharacterState.new(_with_mind(data, scenario.get("enemy_mind", {}))))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = fight_seed
 	var allies: Array[CharacterState] = []
@@ -203,12 +247,16 @@ func _fight(scenario: Dictionary, policy: String, fight_seed: int, index: int, f
 			"outcome": "", "clock": 0.0, "turns": 0, "party_turns": 0, "enemy_turns": 0,
 			"damage_dealt": 0, "damage_taken": 0, "sp_spent": 0, "healing_done": 0,
 			"healing_received": 0, "items_used": 0,
-			"healing_needed": 0, "knockouts": 0, "members": {}}
+			"healing_needed": 0, "knockouts": 0, "party_hp_min": 0, "telegraphs": 0,
+			"telegraphs_landed": 0, "telegraphs_answerable": 0, "telegraphs_guarded": 0,
+			"telegraph_damage": 0, "members": {}}
 	_ids = {}
+	_announced = {}
+	_resting_hp = 0
 	_human = null
-	if policy in ["player", "cautious_newcomer"]:
+	if HUMANS.has(policy):
 		_human = (load(PLAYER_POLICY) as GDScript).new()
-		_human.set(&"newcomer", policy == "cautious_newcomer")
+		_human.call(&"setup", policy, fight_seed)
 		battle.action_resolved.connect(_human.observe)
 	var stock: Dictionary = {}
 	for item: ItemData in bag.get_items():
@@ -231,7 +279,15 @@ func _fight(scenario: Dictionary, policy: String, fight_seed: int, index: int, f
 			row[key] = 0
 		row["hp_start"] = who.state.health
 		row["sp_start"] = who.state.stamina
+		row["hp_min"] = who.state.health
+		_record["party_hp_min"] = int(_record["party_hp_min"]) + who.state.health
 		(_record["members"] as Dictionary)[id_] = row
+	# Whoever sits this one out keeps what they have.
+	for state: CharacterState in kit["members"]:
+		if not members.has(state):
+			(_record["members"] as Dictionary)[String(state.data.id)] = _resting(state)
+			_record["party_hp_min"] = int(_record["party_hp_min"]) + state.health
+			_resting_hp += state.health
 	battle.firearms.escalation_bias = int(scenario.get("escalation", fight.escalation if fight != null else 0))
 	if not gauges.is_empty():
 		_set_gauges(battle, battle.party, gauges.get("party", []))
@@ -256,6 +312,9 @@ func _fight(scenario: Dictionary, policy: String, fight_seed: int, index: int, f
 			continue
 		var actor: Combatant = battle.get_current_actor()
 		var turn: int = battle.turn_count
+		for told: Dictionary in _announced.values():
+			if told["on"] == null or told["on"] == actor:
+				told["answered"] = true
 		_moved = false
 		_act(battle, policy, chooser)
 		# A refused command would leave the same turn open for ever.
@@ -271,8 +330,7 @@ func _fight(scenario: Dictionary, policy: String, fight_seed: int, index: int, f
 		row["hp_end"] = who.state.health
 		row["sp_end"] = who.state.stamina
 		row["healing_needed"] = who.state.get_max_health() - who.state.health
-		# Every source: hits, but also Stabilize and regeneration, which
-		# report no hit (so "healing_done" by caster misses them).
+		# Worked out from HP, as a check on "healing_done" (from reports).
 		row["healing_received"] = who.state.health - start_hp[battle.party.find(who)] + int(row["damage_taken"])
 		_record["healing_received"] = int(_record["healing_received"]) + int(row["healing_received"])
 		_record["healing_needed"] = int(_record["healing_needed"]) + int(row["healing_needed"])
@@ -282,6 +340,18 @@ func _fight(scenario: Dictionary, policy: String, fight_seed: int, index: int, f
 	if _human != null:
 		battle.action_resolved.disconnect(_human.observe)
 	return _record
+
+
+func _resting(state: CharacterState) -> Dictionary:
+	var row: Dictionary = {}
+	for key: String in MEMBER_STATS:
+		row[key] = 0
+	for key: String in ["hp_start", "hp_end", "hp_min"]:
+		row[key] = state.health
+	for key: String in ["sp_start", "sp_end"]:
+		row[key] = state.stamina
+	row["healing_needed"] = state.get_max_health() - state.health
+	return row
 
 
 func _member(group: Party, spec: Dictionary) -> CharacterState:
@@ -319,7 +389,7 @@ func _party_percent(battle: Battle) -> int:
 	return now * 100 / maxi(top, 1)
 
 
-## "player" and "cautious_newcomer" are player_policy.gd. The bounds are the
+## [constant HUMANS] are player_policy.gd. The bounds are the
 ## existing sims' players: brothers_sim ("attack", "skills") and GantryPolicy (healing for "careful", all of it for
 ## "gantry:*").
 func _act(battle: Battle, policy: String, chooser: GantryPolicy) -> void:
@@ -368,9 +438,58 @@ func _saw(action: BattleAction) -> void:
 				_count("damage_dealt", by, hit.damage)
 		if hit.healed > 0 and _ids.has(by):
 			_count("healing_done", by, hit.healed)
+	for heal: Dictionary in action.other_healing:
+		if _ids.has(heal["by"]):
+			_count("healing_done", heal["by"], heal["amount"])
+	_low_points(action)
+	_telegraph(action)
 	for fallen: Combatant in action.knocked_out:
 		if _ids.has(fallen):
 			_count("knockouts", fallen, 1)
+
+
+## Lowest HP so far. A heal in the same action (Stabilize) came after the hurt,
+## so it is taken off again to find the low point.
+func _low_points(action: BattleAction) -> void:
+	var total: int = _resting_hp
+	for who: Combatant in _ids:
+		var low: int = who.state.health
+		for hit: BattleAction.Hit in action.hits:
+			if hit.target == who:
+				low -= hit.healed
+		for heal: Dictionary in action.other_healing:
+			if heal["on"] == who:
+				low -= int(heal["amount"])
+		low = maxi(low, 0)
+		total += low
+		var row: Dictionary = (_record["members"] as Dictionary)[_ids[who]]
+		row["hp_min"] = mini(int(row["hp_min"]), low)
+	_record["party_hp_min"] = mini(int(_record["party_hp_min"]), total)
+
+
+## Announced enemy moves: how many, how many landed, and of those how many
+## their target had a turn to answer, and met with Guard up.
+func _telegraph(action: BattleAction) -> void:
+	var by: Combatant = action.actor
+	if action.kind == BattleAction.Kind.WINDUP:
+		if not _announced.has(by):
+			_record["telegraphs"] = int(_record["telegraphs"]) + 1
+			_announced[by] = {"on": by.commitment.get("target") as Combatant, "move": action.ability,
+					"answered": false}
+		return
+	if not _announced.has(by):
+		return
+	var told: Dictionary = _announced[by]
+	_announced.erase(by)
+	if action.ability == null or action.ability != told["move"]:
+		return
+	_record["telegraphs_landed"] = int(_record["telegraphs_landed"]) + 1
+	_record["telegraphs_answerable"] = int(_record["telegraphs_answerable"]) + int(told["answered"])
+	_record["telegraphs_guarded"] = int(_record["telegraphs_guarded"]) \
+			+ int(action.hits.any(func(h: BattleAction.Hit) -> bool: return h.guarded))
+	for hit: BattleAction.Hit in action.hits:
+		if _ids.has(hit.target):
+			_record["telegraph_damage"] = int(_record["telegraph_damage"]) + hit.damage
 
 
 func _count(key: String, who: Combatant, amount: int) -> void:
@@ -447,13 +566,15 @@ func _parts(scenario: Dictionary, policy: String, records: Array) -> Array:
 			continue
 		var sum: Dictionary = whole[run_]
 		for key: String in TOTALS:
-			sum[key] = sum[key] + record[key]
+			sum[key] = mini(sum[key], record[key]) if LOWEST.has(key) else sum[key] + record[key]
 		for id_: String in record["members"]:
 			for key: String in MEMBER_STATS:
 				# What they ended on is the last fight's, not a sum.
 				if key in ["hp_start", "sp_start"]:
 					continue
-				if key in ["hp_end", "sp_end", "healing_needed"]:
+				if LOWEST.has(key):
+					sum["members"][id_][key] = mini(sum["members"][id_][key], record["members"][id_][key])
+				elif LAST.has(key):
 					sum["members"][id_][key] = record["members"][id_][key]
 				else:
 					sum["members"][id_][key] += record["members"][id_][key]
@@ -469,23 +590,28 @@ func _table(scenario: Dictionary, title: String, mine: Array, lines: PackedStrin
 	for outcome: String in ["victory", "defeat", "escaped", "timeout"]:
 		var hits: int = mine.filter(func(r: Dictionary) -> bool: return r["outcome"] == outcome).size()
 		rates.append("%s %.1f%%" % [outcome, 100.0 * hits / n])
+	var fell: int = mine.filter(func(r: Dictionary) -> bool: return int(r["knockouts"]) > 0).size()
+	rates.append("someone knocked out %.1f%%" % (100.0 * fell / n))
 	lines.append_array(["", "## %s (%d runs)" % [title, n], "", ", ".join(rates), "",
 			"| Measure | mean | p10 | median | p90 |", "|---|---|---|---|---|"])
 	for key: String in TOTALS:
-		var values: Array = mine.map(func(r: Dictionary) -> float: return float(r[key]))
-		values.sort()
-		var total: float = 0.0
-		for value: float in values:
-			total += value
-		lines.append("| %s | %.1f | %.0f | %.0f | %.0f |" % [key, total / n, values[(n - 1) / 10],
-				values[(n - 1) / 2], values[(n - 1) * 9 / 10]])
-	lines.append_array(["", "| Member | " + " | ".join(MEMBER_STATS) + " |",
-			"|---" .repeat(MEMBER_STATS.size() + 1) + "|"])
+		lines.append("| %s | %s |" % [key, _spread(mine.map(func(r: Dictionary) -> float: return float(r[key])))])
 	for spec: Dictionary in scenario["party"]:
-		var cells := PackedStringArray()
+		var id_: String = spec["character"]
+		var rows: Array = mine.map(func(r: Dictionary) -> Dictionary: return r["members"][id_])
+		var down: int = rows.filter(func(row: Dictionary) -> bool: return int(row["knockouts"]) > 0).size()
+		lines.append_array(["", "### %s: knocked out in %.1f%% of runs" % [id_, 100.0 * down / n], "",
+				"| Measure | mean | p10 | median | p90 |", "|---|---|---|---|---|"])
 		for key: String in MEMBER_STATS:
-			var total: float = 0.0
-			for r: Dictionary in mine:
-				total += float((r["members"] as Dictionary)[spec["character"]][key])
-			cells.append("%.1f" % (total / n))
-		lines.append("| %s | %s |" % [spec["character"], " | ".join(cells)])
+			lines.append("| %s | %s |" % [key, _spread(rows.map(func(row: Dictionary) -> float: return float(row[key])))])
+
+
+## "mean | p10 | median | p90" (nearest rank).
+func _spread(values: Array) -> String:
+	values.sort()
+	var n: int = values.size()
+	var total: float = 0.0
+	for value: float in values:
+		total += value
+	return "%.1f | %.0f | %.0f | %.0f" % [total / n, values[(n - 1) / 10], values[(n - 1) / 2],
+			values[(n - 1) * 9 / 10]]

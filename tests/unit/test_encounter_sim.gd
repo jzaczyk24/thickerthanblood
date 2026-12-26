@@ -55,6 +55,82 @@ func test_records_add_up_and_files_are_written() -> void:
 	assert_true(FileAccess.get_file_as_string(out + "/summary.md").contains("victory"))
 
 
+func test_caster_healing_matches_what_was_received() -> void:
+	# Tina's Stabilize answers these; before BattleAction.other_healing it
+	# went missing from her healing_done.
+	var sim: RefCounted = SIM.new()
+	var healed: int = 0
+	for i: int in 6:
+		var result: Dictionary = sim.play(_scenario("ai_tier_6"), "attack", 1000 + i, i)
+		assert_eq(int(result["healing_done"]), int(result["healing_received"]), "seed %d" % (1000 + i))
+		healed += int(result["members"]["tina"]["healing_done"])
+	assert_true(healed > 0, "Tina's reactions are counted")
+
+
+func test_lowest_hp_and_knockouts() -> void:
+	var sim: RefCounted = SIM.new()
+	var scenario: Dictionary = _scenario("pinche_gato_tough_guys_worn")
+	for spec: Dictionary in scenario["party"]:
+		spec["hp_percent"] = 25
+	var fell: int = 0
+	var results: Array[Dictionary] = []
+	for i: int in 8:
+		var result: Dictionary = sim.play(scenario, "masher", 1000 + i, i)
+		results.append(result)
+		for id_: String in result["members"]:
+			var row: Dictionary = result["members"][id_]
+			assert_true(int(row["hp_min"]) <= mini(int(row["hp_start"]), int(row["hp_end"])))
+			assert_eq(int(row["knockouts"]) > 0, int(row["hp_min"]) == 0, "down is 0 HP")
+			fell += int(row["knockouts"])
+	assert_true(fell > 0, "someone went down")
+	scenario["policies"] = ["masher"]
+	var text: String = sim.summary(scenario, results)
+	assert_true(text.contains("### alex: knocked out in "), "each member's own rate")
+	assert_true(text.contains("| hp_min | "))
+
+
+func test_enemy_mind_changes_only_the_mind() -> void:
+	var sim: RefCounted = SIM.new()
+	var first: Dictionary = _scenario("mind_tier_1")
+	for tier: int in range(2, 7):
+		var other: Dictionary = _scenario("mind_tier_%d" % tier)
+		assert_eq(int(other["enemy_mind"]["tier"]), tier)
+		for key: String in ["enemies", "party", "bag", "seed", "runs", "policies"]:
+			assert_eq(JSON.stringify(other[key]), JSON.stringify(first[key]), "%d %s" % [tier, key])
+	var plain: CharacterData = load(first["enemies"][0])
+	var before: int = plain.intelligence_tier
+	var changed: CharacterData = sim._with_mind(plain, {"tier": 6})
+	assert_eq(changed.intelligence_tier, 6)
+	assert_eq(changed.base_stats, plain.base_stats)
+	assert_eq(changed.skills, plain.skills)
+	assert_eq(changed.traits, plain.traits)
+	assert_eq(plain.intelligence_tier, before, "the game's own data is untouched")
+	first["enemy_mind"] = {"tier": 7}
+	assert_true(sim.check(first).contains("enemy_mind"))
+
+
+func test_masher_repeats_and_skilled_answers_the_telegraph() -> void:
+	var scenario: Dictionary = _scenario("pinche_gato_tough_guys")
+	var first: Dictionary = SIM.new().play(scenario, "masher", 1003)
+	assert_eq(JSON.stringify(first), JSON.stringify(SIM.new().play(scenario, "masher", 1003)))
+	var guarded: int = 0
+	for i: int in 10:
+		var result: Dictionary = SIM.new().play(scenario, "skilled", 1000 + i, i)
+		assert_true(int(result["telegraphs"]) > 0, "every fight shows one")
+		guarded += int(result["telegraphs_guarded"])
+	assert_true(guarded > 0)
+
+
+func test_solo_fights_in_a_chain_bench_the_others() -> void:
+	var results: Array[Dictionary] = SIM.new().play_chain(_scenario("chain_fresh_full"), "player", 1000)
+	assert_true(results.size() >= 3, "reached the ladder")
+	var bout: Dictionary = results[2]
+	assert_eq(bout["encounter"], "challenge_wrestling_bout_1")
+	assert_eq(int(bout["members"]["alex"]["actions"]), 0, "Alex watches")
+	assert_eq(int(bout["members"]["alex"]["hp_end"]), int(bout["members"]["alex"]["hp_start"]), "unhurt")
+	assert_true(int(bout["members"]["player"]["actions"]) > 0)
+
+
 func test_player_keeps_sp_against_the_lone_man_at_full_health() -> void:
 	var sim: RefCounted = SIM.new()
 	var scenario: Dictionary = _scenario("pizzeria_street")
@@ -76,7 +152,7 @@ func test_player_spends_sp_when_hurt() -> void:
 func test_chain_carries_hp_and_sp_unless_fed() -> void:
 	var sim: RefCounted = SIM.new()
 	for name: String in ["chain_gato_first", "chain_gato_first_lunch"]:
-		var results: Array[Dictionary] = sim.play_chain(_scenario(name), "player", 1000)
+		var results: Array[Dictionary] = sim.play_chain(_scenario(name), "player", 1001)
 		assert_eq(results.size(), 2, name)
 		for id_: String in results[0]["members"]:
 			var before: Dictionary = results[0]["members"][id_]

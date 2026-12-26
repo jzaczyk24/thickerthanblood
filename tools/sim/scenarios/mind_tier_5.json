@@ -1,0 +1,42 @@
+{
+	"id": "mind_tier_5",
+	"description": "The same three enemies (PLACEHOLDER Lieutenant, Enforcer and Thug: stats, moves, job and traits unchanged) with a tier 5 mind. Compare mind_tier_1 to 6. Tier I picks a skill by chance, so its skill chance is set to 0.5.",
+	"enemies": [
+		"res://data/enemies/dev/ai/ai_lieutenant.tres",
+		"res://data/enemies/dev/ai/ai_enforcer.tres",
+		"res://data/enemies/dev/ai/ai_thug.tres"
+	],
+	"enemy_mind": {
+		"tier": 5
+	},
+	"party": [
+		{
+			"character": "player",
+			"level": 1
+		},
+		{
+			"character": "alex",
+			"level": 1
+		},
+		{
+			"character": "darius",
+			"level": 1
+		},
+		{
+			"character": "tina",
+			"level": 1
+		}
+	],
+	"bag": {
+		"pizza_slice": 3,
+		"dev_revive": 3
+	},
+	"seed": 1000,
+	"runs": 200,
+	"policies": [
+		"player",
+		"skilled",
+		"masher",
+		"cautious_newcomer"
+	]
+}

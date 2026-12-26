@@ -191,7 +191,8 @@ func test_combat_menu_arrows_names_and_no_banner() -> void:
 	var names := PackedStringArray()
 	for label: Label in combat._enemy_names.values():
 		names.append(label.text)
-	assert_eq(Array(names), ["Tough Guy A", "Tough Guy B"])
+	# The second one is already winding up his Big Swing: "!" is that marker.
+	assert_eq(Array(names), ["Tough Guy A", "Tough Guy B  !"])
 
 
 func test_a_conversation_opening_on_a_choice_shows_no_stale_text() -> void:

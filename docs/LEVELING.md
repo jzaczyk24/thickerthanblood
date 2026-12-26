@@ -121,8 +121,8 @@ The two story fights at level 1 and at level 2 (both brothers at full health, 40
 |---|---|---|---|---|---|
 | pizzeria_street | 1 | 400 | 6.1 | 1.9 | 14 |
 | pizzeria_street | 2 | 400 | 5.7 | 1.8 | 13 |
-| pinche_gato_tough_guys | 1 | 400 | 9.7 | 7.0 | 57 |
-| pinche_gato_tough_guys | 2 | 400 | 9.4 | 6.8 | 56 |
+| pinche_gato_tough_guys | 1 | 400 | 9.8 | 6.7 | 54 |
+| pinche_gato_tough_guys | 2 | 400 | 9.5 | 6.5 | 51 |
 
 Everything past the slice is untuned: enemies are still built for level 1 stats, which is
 why late levels barely notice this one.

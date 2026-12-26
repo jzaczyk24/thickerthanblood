@@ -24,6 +24,8 @@
 	"runs": 200,
 	"policies": [
 		"player",
+		"skilled",
+		"masher",
 		"cautious_newcomer",
 		"skills",
 		"careful"

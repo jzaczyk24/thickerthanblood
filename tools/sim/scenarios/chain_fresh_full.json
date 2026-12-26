@@ -1,0 +1,46 @@
+{
+	"id": "chain_fresh_full",
+	"description": "Every fight open to a new game with no lessons learned, in order: outside Jimmy's, the tough guys, Mrs. Russo's lunch, then the wrestling ladder (Sergio alone) with nothing eaten between bouts. The ladder is in Queens, which exported builds keep closed.",
+	"chain": [
+		{
+			"encounter": "res://data/encounters/pizzeria_street.tres"
+		},
+		{
+			"encounter": "res://data/encounters/pinche_gato_tough_guys.tres",
+			"meal_after": true
+		},
+		{
+			"encounter": "res://data/encounters/challenges/wrestling_bout_1.tres"
+		},
+		{
+			"encounter": "res://data/encounters/challenges/wrestling_bout_2.tres"
+		},
+		{
+			"encounter": "res://data/encounters/challenges/wrestling_bout_3.tres"
+		},
+		{
+			"encounter": "res://data/encounters/challenges/wrestling_championship.tres"
+		}
+	],
+	"party": [
+		{
+			"character": "player",
+			"level": 1
+		},
+		{
+			"character": "alex",
+			"level": 1
+		}
+	],
+	"bag": {
+		"pizza_slice": 3
+	},
+	"seed": 1000,
+	"runs": 200,
+	"policies": [
+		"player",
+		"skilled",
+		"masher",
+		"cautious_newcomer"
+	]
+}
