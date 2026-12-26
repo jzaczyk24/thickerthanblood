@@ -4,9 +4,11 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-25._
+_Last updated: 2026-12-26._
 
 ## Active work
+
+[Whitestone 06 art and sound](pt06/README.md) is staged on `art/whitestone-06`. James reviews the scale pair and opening music. Claude owns live placement, Juniper corner geometry and cue integration.
 
 [Apartment and shop art](ART_REQUEST_ROOMS.md#art-handoff-for-claude) is ready on `art/morales-rooms`, stacked on #73. Claude owns placement and in-game checks.
 
