@@ -69,6 +69,131 @@ func test_mom_answers_again_after_the_shoes_but_the_hand_truck_comes_first() -> 
 	assert_eq(await _said_by(level, mom), &"mom_again")
 
 
+func test_the_stereo_seller_is_darius_and_no_clock_floats_on_the_wall() -> void:
+	var level: PrologueScene = await _open(P.STREET, [&"pro_alex_met", &"pro_hockey_done", &"pro_lou_met", &"pro_fridge_done"], "street", &"lou_stoop")
+	assert_true(level.get_node_or_null(^"World/Clock") == null, "no clock")
+	var seller: Npc = level.get_node(^"%Seller")
+	assert_true(seller.frames.resource_path.ends_with("pt06/darius_1990.frames.tres"), "his own sheet")
+	for direction: int in Direction8.COUNT:
+		seller.face(direction)
+		var sprite: AnimatedSprite2D = seller.get_node(^"%Sprite")
+		assert_true(sprite.sprite_frames.has_animation(sprite.animation), "a cell for every facing (%d)" % direction)
+
+
+func test_the_groceries_end_up_on_the_counter_and_stay_there() -> void:
+	var level: PrologueScene = await _open(P.MALBA_HOUSE, [], "evening", &"kitchen")
+	var groceries: StoryProp = level.get_node(^"%Groceries")
+	var ettore: Npc = level.get_node(^"%Ettore")
+	assert_true(groceries.visible, "set down")
+	assert_true(ettore.get_node_or_null(^"Groceries") == null, "out of his arms")
+	var bottom: float = groceries.global_position.y + groceries.art_sprite.position.y + groceries.art_sprite.texture.get_height()
+	assert_almost_eq(bottom, 134.0, 1.0, "on the worktop")
+	var rests_at: Vector2 = groceries.art_sprite.global_position
+	for i: int in 700:
+		await tree.physics_frame
+		if not ettore.visible:
+			break
+	assert_true(not ettore.visible, "he went up")
+	assert_eq(groceries.art_sprite.global_position, rests_at)
+
+
+const PLATES_HELD: Array[StringName] = [&"pro_keys_hung", &"pro_plates_asked", &"pro_mirror_passed", &"pro_plates_held"]
+
+
+## Playtest 06: setting the stack down and pressing again picked an ending.
+func test_setting_the_plates_down_chooses_nothing() -> void:
+	for held: bool in [true, false]:
+		GameState.reset()
+		var level: PrologueScene = await _open(P.MALBA_HOUSE, PLATES_HELD, "2002", &"back_step")
+		await _stand(level, Vector2(384, 192), Vector2.UP)
+		assert_true(level.interact_prompt.get_text().ends_with("Set down"), level.interact_prompt.get_text())
+		if held:
+			Input.action_press(&"interact")
+			await physics_frames(90)
+			assert_true(GameState.is_flag_set(&"pro_plates_down"), "down")
+			Input.action_release(&"interact")
+			await physics_frames(20)
+		for i: int in 10:
+			await _tap(&"interact")
+			await physics_frames(5)
+		assert_true(GameState.is_flag_set(&"pro_plates_down"), "down")
+		assert_true(level.player.controls_enabled, "free to choose")
+		assert_true(not GameState.is_flag_set(&"pro_kitchen_choice"), "nothing chosen (%s)" % ("held" if held else "tapped"))
+		# A word with Ettore, and a walk past Alex to the edge of the room.
+		(level.get_node(^"%Ettore") as Npc).talk_to(level.player)
+		for at: Vector2 in [Vector2(520, 290), Vector2(628, 320), Vector2(560, 200)]:
+			await _stand(level, at, Vector2.RIGHT)
+		assert_true(not GameState.is_flag_set(&"pro_kitchen_choice"), "still nothing chosen")
+		tree.current_scene.free()
+		tree.current_scene = null
+
+
+func test_drying_and_following_are_two_places_with_their_own_prompts() -> void:
+	for entry: Array in [["Towel", "Dry dishes", "stay"], ["FollowAlex", "Follow Alex", "follow"]]:
+		GameState.reset()
+		# As a save made with the plates down comes back.
+		var level: PrologueScene = await _open(P.MALBA_HOUSE, PLATES_HELD + ([&"pro_plates_down"] as Array[StringName]), "2002", &"back_step")
+		var alex: Npc = level.get_node(^"%Alex")
+		assert_true(Rect2(20, 80, 600, 280).has_point(alex.global_position), "Alex is in the picture")
+		var at := Vector2(278, 192) if entry[0] == "Towel" else Vector2(568, 254)
+		await _stand(level, at, Vector2.UP if entry[0] == "Towel" else Vector2.RIGHT)
+		assert_true(level.interact_prompt.get_text().ends_with(entry[1]), "%s: %s" % [entry[0], level.interact_prompt.get_text()])
+		await _tap(&"interact")
+		assert_eq(GameState.get_flag(&"pro_kitchen_choice"), entry[2])
+		tree.current_scene.free()
+		tree.current_scene = null
+
+
+func test_both_rooms_hint_only_when_someone_stops() -> void:
+	var level: PrologueScene = await _open(P.ALEX_ROOM, [], "evening", &"door")
+	var nudge: IdleNudge = level.get(&"nudge")
+	nudge.patience = 0.4
+	var alex: Npc = level.get_node(^"%Alex")
+	Input.action_press(&"move_left")
+	await physics_frames(50)
+	assert_eq(level.hint.get_text(), "", "nothing while he's walking")
+	Input.action_release(&"move_left")
+	await physics_frames(45)
+	assert_true("wire" in level.hint.get_text(), level.hint.get_text())
+	assert_true(Direction8.VECTORS[alex.facing].x < 0.0, "Alex looks over at it")
+	GameState.set_flag(&"pro_wire_held")
+	assert_eq(level.call(&"next_step"), &"tapes")
+	level.set(&"tape", &"cash_only")
+	assert_eq(level.call(&"next_step"), &"turn_up")
+	GameState.set_flag(&"pro_turned_up")
+	assert_eq(level.call(&"next_step"), &"sit")
+
+
+func test_the_stereo_says_what_is_missing() -> void:
+	var level: PrologueScene = await _open(P.ALEX_ROOM, [], "evening", &"door")
+	await _stand(level, Vector2(128, 216), Vector2.UP)
+	await _tap(&"interact")
+	assert_true(not level.hint.get_text().is_empty(), "the wire or the tape first")
+	assert_true(not GameState.is_flag_set(&"pro_turned_up"))
+
+
+func test_a_half_packed_bag_is_still_packed_after_continue() -> void:
+	for up: bool in [true, false]:
+		GameState.reset()
+		var flags: Array[StringName] = [&"pro_shirts_packed", &"pro_socks_packed", &"pro_good_tape_taken"]
+		if up:
+			flags.append(&"pro_ride_come_up")
+		var level: PrologueScene = await _open(P.SERGIO_ROOM, flags, "packing", &"door")
+		var bag: StoryProp = level.get_node(^"%Bag")
+		assert_true(bag.visible and bag.is_interactive(), "ready to zip")
+		assert_true(not (level.get_node(^"%DeskTape") as StoryProp).visible, "the tape is in it")
+		tree.current_scene.free()
+		tree.current_scene = null
+
+
+func _stand(level: PrologueScene, at: Vector2, facing: Vector2) -> void:
+	level.player.global_position = at
+	level.player.facing = facing
+	level.player.reset_physics_interpolation()
+	await physics_frames(4)
+	level.interact_prompt.refresh()
+
+
 ## Talks to [param who] and plays the conversation out; returns its section.
 func _said_by(level: PrologueScene, who: Npc) -> StringName:
 	who.talk_to(level.player)

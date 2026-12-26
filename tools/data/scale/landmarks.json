@@ -291,6 +291,543 @@
 					"prompt": "Talk"
 				}
 			]
+		},
+		"malba_house": {
+			"scene": "res://src/levels/prologue/malba_house.tscn",
+			"spawn": "kitchen",
+			"stage": "evening",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						200,
+						300
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "sink",
+					"at": [
+						384,
+						192
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "phone",
+					"at": [
+						144,
+						192
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						600,
+						230
+					],
+					"face": [
+						0,
+						-1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "garden",
+					"kind": "door",
+					"x": 80,
+					"floor": 176,
+					"edge": 78,
+					"beside": 126,
+					"before": 181
+				},
+				{
+					"id": "sink",
+					"kind": "counter",
+					"x": 320,
+					"floor": 180,
+					"edge": 137,
+					"before": 76
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						144,
+						192
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Check"
+				}
+			]
+		},
+		"malba_house_2002": {
+			"scene": "res://src/levels/prologue/malba_house.tscn",
+			"spawn": "back_step",
+			"art": "malba_house",
+			"stage": "2002",
+			"flags": [
+				"pro_keys_hung",
+				"pro_plates_asked",
+				"pro_mirror_passed",
+				"pro_plates_held",
+				"pro_plates_down"
+			],
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						82,
+						206
+					],
+					"face": [
+						1,
+						0
+					]
+				},
+				{
+					"name": "cupboard",
+					"at": [
+						436,
+						192
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "mirror",
+					"at": [
+						522,
+						192
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "towel",
+					"at": [
+						278,
+						192
+					],
+					"face": [
+						0,
+						-1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "garden",
+					"kind": "door",
+					"x": 80,
+					"floor": 176,
+					"edge": 78,
+					"beside": 126,
+					"before": 181
+				},
+				{
+					"id": "sink",
+					"kind": "counter",
+					"x": 320,
+					"floor": 180,
+					"edge": 137,
+					"before": 76
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						278,
+						192
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Dry dishes"
+				},
+				{
+					"at": [
+						570,
+						254
+					],
+					"face": [
+						1,
+						0
+					],
+					"prompt": "Follow Alex"
+				}
+			]
+		},
+		"alex_room": {
+			"scene": "res://src/levels/prologue/alex_room.tscn",
+			"spawn": "door",
+			"stage": "evening",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						299,
+						311
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "wire",
+					"at": [
+						86,
+						216
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "crate",
+					"at": [
+						42,
+						238
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "bed",
+					"at": [
+						520,
+						320
+					],
+					"face": [
+						0,
+						-1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "mattress",
+					"kind": "seat",
+					"x": 554,
+					"floor": 296,
+					"edge": 274,
+					"beside": 600,
+					"before": 29
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						42,
+						238
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Pick tape"
+				},
+				{
+					"at": [
+						86,
+						216
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Check wire"
+				},
+				{
+					"at": [
+						128,
+						216
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Turn up"
+				},
+				{
+					"at": [
+						168,
+						216
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Look"
+				}
+			]
+		},
+		"sergio_room": {
+			"scene": "res://src/levels/prologue/sergio_room.tscn",
+			"spawn": "door",
+			"stage": "packing",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						395,
+						336
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "desk",
+					"at": [
+						388,
+						224
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "closet",
+					"at": [
+						80,
+						224
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "bed",
+					"at": [
+						480,
+						260
+					],
+					"face": [
+						1,
+						0
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "desktop",
+					"kind": "tabletop",
+					"x": 405,
+					"floor": 204,
+					"edge": 168,
+					"beside": 451,
+					"before": 85
+				},
+				{
+					"id": "seat",
+					"kind": "seat",
+					"x": 345,
+					"floor": 211,
+					"edge": 187,
+					"before": 50
+				},
+				{
+					"id": "backrest",
+					"kind": "chair_back",
+					"x": 346,
+					"floor": 211,
+					"edge": 166,
+					"before": 106
+				},
+				{
+					"id": "mattress",
+					"kind": "seat",
+					"x": 572,
+					"floor": 293,
+					"edge": 271,
+					"before": 28
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						388,
+						224
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Look"
+				},
+				{
+					"at": [
+						80,
+						224
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Get bag"
+				},
+				{
+					"at": [
+						201,
+						224
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Pack socks"
+				}
+			]
+		},
+		"bakery": {
+			"scene": "res://src/levels/prologue/bakery.tscn",
+			"spawn": "entry",
+			"stage": "street",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						166,
+						266
+					],
+					"face": [
+						0,
+						1
+					]
+				},
+				{
+					"name": "case",
+					"at": [
+						292,
+						272
+					],
+					"face": [
+						1,
+						0
+					]
+				},
+				{
+					"name": "front",
+					"at": [
+						420,
+						284
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						166,
+						240
+					],
+					"face": [
+						0,
+						-1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "street door",
+					"kind": "door",
+					"x": 162,
+					"floor": 184,
+					"edge": 87,
+					"beside": 208,
+					"before": 133
+				},
+				{
+					"id": "service",
+					"kind": "service",
+					"x": 400,
+					"floor": 262,
+					"edge": 216,
+					"before": 66
+				}
+			],
+			"uses": []
+		},
+		"lou_landing": {
+			"scene": "res://src/levels/prologue/lou_landing.tscn",
+			"spawn": "stairs",
+			"stage": "carry",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						450,
+						340
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "flat",
+					"at": [
+						314,
+						206
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						200,
+						240
+					],
+					"face": [
+						-1,
+						0
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "flat door",
+					"kind": "door",
+					"x": 314,
+					"floor": 184,
+					"edge": 86,
+					"beside": 360,
+					"before": 137
+				}
+			],
+			"uses": []
 		}
 	}
 }

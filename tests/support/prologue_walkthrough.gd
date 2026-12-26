@@ -25,6 +25,9 @@ const GARAGE_YARD: Vector2 = Vector2(272, 236)
 const GARAGE_DOOR: Vector2 = Vector2(90, 186)
 const GARAGE_MOM: Vector2 = Vector2(200, 240)
 const GARAGE_MAT: Vector2 = Vector2(320, 352)
+## In Malba: the foot of the stairs and of the garden door.
+const MALBA_STAIRS: Vector2 = Vector2(606, 196)
+const MALBA_BACK_DOOR: Vector2 = Vector2(78, 196)
 
 var tree: SceneTree
 ## Called with a beat name at moments worth a screenshot.
@@ -508,14 +511,14 @@ func kitchen_evening() -> void:
 	await settle()
 	if not flag(&"pro_called_home"):
 		fail("never called home")
-	await place(Vector2(610, 262), Vector2.RIGHT)
+	await place(MALBA_STAIRS, Vector2.RIGHT)
 
 
 func left_channel(options: Dictionary) -> void:
 	if not await arrive(P.ALEX_ROOM):
 		return
 	on_beat.call("5_alex_room")
-	await use_prop(node("Wire"), Vector2.RIGHT)
+	await use_prop(node("Wire"), Vector2.DOWN)
 	await settle()
 	if not flag(&"pro_wire_held"):
 		fail("Alex isn't holding the wire")
@@ -563,7 +566,7 @@ func morning(options: Dictionary) -> void:
 	var start: int = Time.get_ticks_msec()
 	while not level().get("_ettore_waiting") and Time.get_ticks_msec() - start < 20000:
 		await tree.physics_frame
-	await place(Vector2(352, 300))
+	await place(Vector2(352, 250))
 	if await until_talking():
 		await talk()
 	if await until_talking():
@@ -608,7 +611,7 @@ func bakery_stop() -> void:
 func drawer() -> void:
 	if not await arrive(P.MALBA_HOUSE, 60.0):
 		return
-	await place(Vector2(610, 262), Vector2.RIGHT)
+	await place(MALBA_STAIRS, Vector2.RIGHT)
 	# Alex says it as Sergio comes in, before he has control.
 	if not await reach(P.ALEX_ROOM):
 		return
@@ -637,7 +640,7 @@ func twelve_years_later(options: Dictionary) -> void:
 	await settle()
 	if not flag(&"pro_plates_asked"):
 		fail("Ettore never asked for the plates")
-	await place(Vector2(530, 275))
+	await place(Vector2(530, 196))
 	await settle()
 	if not flag(&"pro_mirror_passed"):
 		fail("didn't stop at the mirror")
@@ -656,8 +659,7 @@ func twelve_years_later(options: Dictionary) -> void:
 	if options.get("exit", "stay") == "stay":
 		await use_prop(node("Towel"), Vector2.DOWN)
 	else:
-		await place(Vector2(600, 300))
-		await place(Vector2(632, 300), Vector2.RIGHT)
+		await use_prop(node("FollowAlex"), Vector2.LEFT)
 	var start: int = Time.get_ticks_msec()
 	while not flag(&"pro_complete") and Time.get_ticks_msec() - start < 40000:
 		if level().dialogue_box.is_open():
@@ -670,4 +672,4 @@ func twelve_years_later(options: Dictionary) -> void:
 	await settle()
 	if not options.get("leave", true):
 		return
-	await place(Vector2(118, 264), Vector2.UP)
+	await place(MALBA_BACK_DOOR, Vector2.UP)

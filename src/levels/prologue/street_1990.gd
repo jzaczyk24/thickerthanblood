@@ -57,7 +57,6 @@ const SET_DOWN_RANGE: float = 64.0
 @onready var _ettore: Npc = %Ettore
 @onready var _baker: Npc = %Baker
 @onready var _stereo: StoryProp = %Stereo
-@onready var _clock: StoryProp = %Clock
 @onready var _seller_spot: StoryProp = %SellerSpot
 @onready var _car: StoryProp = %Car
 @onready var _trunk: StoryProp = %Trunk
@@ -121,8 +120,6 @@ func _begin() -> void:
 	_stereo.set_present(not GameState.is_flag_set(&"pro_stereo_loaded"))
 	_stereo.set_interactive(GameState.is_flag_set(&"pro_fridge_done"))
 	_cart_in_window.set_present(get_cart_place() == "bakery")
-	# The 3:58 clock belongs to the seller's beat.
-	_clock.set_present(GameState.is_flag_set(&"pro_fridge_done"))
 	_baker.set_present(false)
 	_place_cart()
 	if GameState.is_flag_set(&"pro_fridge_done"):
@@ -819,7 +816,6 @@ func _bakery_stop() -> void:
 		prop.set_present(false)
 	_puck.visible = false
 	_stereo.set_present(false)
-	_clock.set_present(false)
 	_seller_spot.set_present(false)
 	cart.visible = false
 	cart.grabbable = false

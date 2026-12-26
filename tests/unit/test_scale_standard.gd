@@ -91,7 +91,7 @@ func test_painted_pieces_stand_on_their_footprints() -> void:
 			if at.get_parent() is StaticBody2D and at.shape is RectangleShape2D and not at.disabled:
 				var rect: Rect2 = at.shape.get_rect()
 				solids.append(Rect2(rect.position + at.global_position, rect.size))
-		for piece: Dictionary in rooms[id]["objects"]:
+		for piece: Dictionary in rooms[_data["rooms"][id].get("art", id)]["objects"]:
 			var feet: Array = piece["footprint"]
 			# The board starts on the floor and is carried to its place.
 			if feet.is_empty() or not piece["visible"] or piece["id"] == "board":

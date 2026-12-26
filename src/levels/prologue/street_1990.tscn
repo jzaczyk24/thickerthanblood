@@ -7,10 +7,9 @@
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="5_xymvo"]
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="6_88vb5"]
 [ext_resource type="Texture2D" path="res://assets/environment/prologue/before_eleven/props/cart_turns.png" id="7_nejt5"]
-[ext_resource type="Texture2D" path="res://assets/environment/prologue/before_eleven/props/clock.png" id="8_ubc4a"]
 [ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/props/stereo.png" id="9_txo88"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="10_og1ed"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/prologue/seller_frames.tres" id="11_djfau"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/pt06/darius_1990.frames.tres" id="10_91c41"]
 [ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/props/car.png" id="12_iwaku"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/ettore_1990_frames.tres" id="13_op71n"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/baker_frames.tres" id="14_46bb4"]
@@ -215,20 +214,6 @@ art_modulate = Color(1, 1, 1, 1)
 size = Vector2(240, 184)
 color = Color(0, 0, 0, 0)
 
-[node name="Clock" parent="World" unique_id=235160027 instance=ExtResource("5_xymvo")]
-unique_name_in_owner = true
-position = Vector2(1400, 170)
-script = ExtResource("6_88vb5")
-label_text = ""
-solid = false
-interactive = false
-reach = Vector2(40, 40)
-art = ExtResource("8_ubc4a")
-art_rect = Rect2(-16, -20, 32, 20)
-art_modulate = Color(1, 1, 1, 1)
-size = Vector2(32, 20)
-color = Color(0, 0, 0, 0)
-
 [node name="Stereo" parent="World" unique_id=1908439614 instance=ExtResource("5_xymvo")]
 unique_name_in_owner = true
 position = Vector2(1374, 258)
@@ -261,7 +246,7 @@ color = Color(0, 0, 0, 0)
 unique_name_in_owner = true
 position = Vector2(1312, 222)
 dialogue_box = NodePath("../../DialogueBox")
-frames = ExtResource("11_djfau")
+frames = ExtResource("10_91c41")
 
 [node name="Car" parent="World" unique_id=1733555079 instance=ExtResource("5_xymvo")]
 unique_name_in_owner = true

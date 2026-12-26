@@ -18,17 +18,21 @@ const LOW_DB: float = -14.0
 const HOUSE_CUE: StringName = &"under_my_roof"
 ## Where each of them sits, along the foot of the bed: hips on the blanket,
 ## feet on the carpet. Ettore takes the end; Sergio moves up beside him.
-const ETTORE_SEAT: Vector2 = Vector2(527, 320)
-const SERGIO_SEAT: Vector2 = Vector2(555, 320)
-const ALEX_SEAT: Vector2 = Vector2(584, 320)
+const ETTORE_SEAT: Vector2 = Vector2(518, 300)
+const SERGIO_SEAT: Vector2 = Vector2(557, 300)
+const ALEX_SEAT: Vector2 = Vector2(596, 300)
 ## The floor just in front of the bed, to walk to a seat by.
-const BEFORE_BED_Y: float = 336.0
+const BEFORE_BED_Y: float = 320.0
 ## Where Sergio gets out of the way while Ettore sits down.
-const SERGIO_STANDS: Vector2 = Vector2(484, 322)
+const SERGIO_STANDS: Vector2 = Vector2(470, 306)
+## Where Alex holds the wire, between the milk crate and the left speaker, and
+## where he backs off to once it cuts in.
+const AT_THE_WIRE: Vector2 = Vector2(66, 220)
+const LETS_GO: Vector2 = Vector2(80, 240)
 ## Where Sergio stops as he comes back with the bag.
-const COMES_IN_TO: Vector2 = Vector2(344, 240)
+const COMES_IN_TO: Vector2 = Vector2(344, 250)
 ## The folded clothes once they're on Alex's lap.
-const ON_THE_LAP: Rect2 = Rect2(-15, -39, 30, 22)
+const ON_THE_LAP: Rect2 = Rect2(-18, -39, 36, 22)
 
 @onready var _alex: Npc = %Alex
 @onready var _ettore: Npc = %Ettore
@@ -38,10 +42,11 @@ const ON_THE_LAP: Rect2 = Rect2(-15, -39, 30, 22)
 @onready var _case: StoryProp = %CassetteCase
 @onready var _bed: StoryProp = %Bed
 @onready var _laundry: StoryProp = %Laundry
-@onready var _window_dim: ColorRect = %WindowDim
+@onready var _window_dim: StoryProp = %WindowDim
 @onready var _dresser: StoryProp = %Dresser
 @onready var _top_drawer: StoryProp = %TopDrawer
 
+var nudge: IdleNudge
 ## The tape in the deck, as a music cue key; empty before the first pick.
 var tape: StringName = &""
 ## The stereo on the Music bus: the dead left channel, then the volume knob.
@@ -65,10 +70,46 @@ func _begin() -> void:
 	_bed.used.connect(func(_by: Node2D) -> void: _sit_down())
 	_bed.interactable.prompt_verb = "Sit"
 	_bed.set_interactive(false)
+	_wire.interactable.prompt_verb = "Check wire"
+	_crate.interactable.prompt_verb = "Pick tape"
+	_stereo.interactable.prompt_verb = "Turn up"
+	_case.interactable.prompt_verb = "Look"
 	_alex.talked.connect(_on_alex_talked)
 	dialogue_box.event_raised.connect(_on_dialogue_event)
 	await fade_in(0.8)
 	unlock()
+	_watch_for_idling()
+
+
+## A player who stops gets a look from Alex toward the next thing, and a line
+## at the top of the screen.
+func _watch_for_idling() -> void:
+	nudge = IdleNudge.new(player, next_step)
+	nudge.name = "IdleNudge"
+	nudge.idled.connect(_on_idled)
+	add_child(nudge)
+
+
+## The hint for whatever is next: the wire and the tape go in either order,
+## then the volume, then the bed. With the bag, the top drawer.
+func next_step() -> StringName:
+	if get_stage() == &"bag":
+		return &"" if GameState.is_flag_set(&"pro_bag_down") else &"top_drawer"
+	if not GameState.is_flag_set(&"pro_wire_held"):
+		return &"wire"
+	if tape.is_empty():
+		return &"tapes"
+	if not GameState.is_flag_set(&"pro_turned_up"):
+		return &"turn_up"
+	return &"" if GameState.is_flag_set(&"pro_sat_down") else &"sit"
+
+
+func _on_idled(step: StringName) -> void:
+	show_hint(step, 5.0)
+	var toward: Dictionary[StringName, StoryProp] = {&"wire": _wire, &"tapes": _crate, &"turn_up": _stereo, &"top_drawer": _dresser}
+	# Not while his hands are full of wire or he's sitting down.
+	if toward.has(step) and (_alex.get_node(^"%Sprite") as DirectionalSprite).get_pose().is_empty():
+		_alex.face(Direction8.to_index(toward[step].global_position - _alex.global_position))
 
 
 func _exit_tree() -> void:
@@ -89,7 +130,7 @@ func _on_alex_talked() -> void:
 		_sit_down()
 	else:
 		# Still holding the wire: he keeps facing it.
-		pose(_alex, &"hold_wire", true)
+		pose(_alex, &"hold_wire")
 		if tape.is_empty():
 			show_hint(&"tapes")
 
@@ -101,9 +142,9 @@ func _hold_this() -> void:
 	lock()
 	await say(&"start")
 	lock()
-	await _alex.walk_to(Vector2(84, 228), 60.0)
-	_alex.face(Direction8.NORTH)
-	pose(_alex, &"hold_wire", true)
+	await _alex.walk_to(AT_THE_WIRE, 60.0)
+	_alex.face(Direction8.EAST)
+	pose(_alex, &"hold_wire")
 	_wire.set_interactive(false)
 	unlock()
 
@@ -128,7 +169,11 @@ func _play_tape(cue: StringName) -> void:
 ## Turn up the volume. The left speaker cuts in. Alex lets go very slowly.
 ## It keeps playing.
 func _turn_it_up() -> void:
-	if is_locked() or tape.is_empty() or not GameState.is_flag_set(&"pro_wire_held") or GameState.is_flag_set(&"pro_turned_up"):
+	if is_locked() or GameState.is_flag_set(&"pro_turned_up"):
+		return
+	if tape.is_empty() or not GameState.is_flag_set(&"pro_wire_held"):
+		# Nothing to turn up yet, or nobody on the wire: say which.
+		show_hint(next_step())
 		return
 	GameState.set_flag(&"pro_turned_up")
 	lock()
@@ -138,8 +183,9 @@ func _turn_it_up() -> void:
 	_panner.pan = 0.0
 	PlaceholderSfx.play(self, &"click", -20.0)
 	await wait(0.8)
+	unpose(_alex)
 	_alex.face(Direction8.SOUTH)
-	await _alex.walk_to(Vector2(96, 250), 12.0)
+	await _alex.walk_to(LETS_GO, 12.0)
 	await wait(0.6)
 	await say(&"fifty_bucks")
 	lock()
@@ -171,7 +217,7 @@ func _sit_down() -> void:
 	await wait(1.5)
 	await fade_out(1.4)
 	await wait(1.0)
-	_window_dim.color.a = 0.8
+	_window_dim.visible = true
 	_laundry.set_label("LAUNDRY (FOLDED)")
 	_laundry.size = Vector2(30, 14)
 	_ettore.set_present(true)
@@ -256,7 +302,7 @@ func _bag() -> void:
 	# Already up from the kitchen door; asked for again in case of Continue.
 	MusicManager.play(HOUSE_CUE, 2.5)
 	carry("BAG")
-	_alex.global_position = Vector2(396, 262)
+	_alex.global_position = Vector2(392, 236)
 	_alex.reset_physics_interpolation()
 	_alex.face(Direction8.NORTH)
 	_laundry.set_present(false)
@@ -265,8 +311,10 @@ func _bag() -> void:
 	await fade_in(0.8)
 	if not GameState.is_flag_set(&"pro_top_drawer"):
 		await _top_ones_yours()
+	_dresser.interactable.prompt_verb = "Put bag away"
 	_dresser.set_interactive(not GameState.is_flag_set(&"pro_bag_down"))
 	unlock()
+	_watch_for_idling()
 
 
 ## He turns from the dresser and says it as Sergio comes in.

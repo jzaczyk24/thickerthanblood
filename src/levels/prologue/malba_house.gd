@@ -23,14 +23,23 @@ const HOUSE_CUE_FADE: float = 2.5
 const ADULT_ALEX: String = "res://assets/characters/alex/alex_frames.tres"
 ## The painted mirror's glass; the nearest Sergio can stand to it (the counter
 ## run's floor line and his feet); and where his feet show in the glass there.
-const MIRROR_GLASS := Rect2(503, 55, 41, 155)
-const MIRROR_NEAR_FEET: float = 266.0
-const MIRROR_NEAR_IMAGE: float = 207.0
+const MIRROR_GLASS := Rect2(502, 84, 41, 77)
+const MIRROR_NEAR_FEET: float = 189.0
+const MIRROR_NEAR_IMAGE: float = 170.0
 ## Where Ettore stands to wash up, where Sergio dries beside him (under the
 ## stack on the counter), and the glass cupboard Ettore looks to.
-const AT_THE_SINK: Vector2 = Vector2(318, 256)
-const DRYING: Vector2 = Vector2(382, 262)
-const CUPBOARD: Vector2 = Vector2(436, 100)
+const AT_THE_SINK: Vector2 = Vector2(326, 182)
+const DRYING: Vector2 = Vector2(383, 190)
+const CUPBOARD: Vector2 = Vector2(436, 86)
+## Where Alex stands in 2002: at the mirror, then at the edge of the next room
+## with the phone, in plain sight.
+const AT_THE_PHONE: Vector2 = Vector2(612, 250)
+const FOLLOWS_TO: Vector2 = Vector2(574, 252)
+## The bag against his chest, facing east.
+const IN_HIS_ARMS: Vector2 = Vector2(20, -44)
+## At the counter with the groceries.
+const AT_THE_COUNTER: Vector2 = Vector2(196, 186)
+const GROCERIES: String = "res://assets/environment/pt06/malba_house/groceries.png"
 
 @onready var _ettore: Npc = %Ettore
 @onready var _alex: Npc = %Alex
@@ -46,7 +55,7 @@ const CUPBOARD: Vector2 = Vector2(436, 100)
 @onready var _towel: StoryProp = %Towel
 @onready var _stairs_zone: StoryZone = %StairsZone
 @onready var _mirror_zone: StoryZone = %MirrorZone
-@onready var _next_room_zone: StoryZone = %NextRoomZone
+@onready var _follow_spot: StoryProp = %FollowAlex
 @onready var _back_door_zone: StoryZone = %BackDoorZone
 
 var _dial_tone: AudioStreamPlayer
@@ -67,9 +76,9 @@ func _hang_mirror() -> void:
 
 
 func _begin() -> void:
-	for zone: StoryZone in [_stairs_zone, _mirror_zone, _next_room_zone, _back_door_zone]:
+	for zone: StoryZone in [_stairs_zone, _mirror_zone, _back_door_zone]:
 		zone.enabled = false
-	for prop: StoryProp in [_cabinet, _by_sink, _hook, _phone]:
+	for prop: StoryProp in [_cabinet, _by_sink, _hook, _phone, _follow_spot]:
 		prop.set_interactive(false)
 	_towel.set_present(false)
 	_groceries.set_present(false)
@@ -101,19 +110,51 @@ func _evening() -> void:
 	_phone.used.connect(func(_by: Node2D) -> void: _call_home())
 	await fade_in(1.0)
 	# Ettore comes in with a bag of groceries and hooks his keys by the door.
-	await _ettore.walk_to(Vector2(145, 262), 60.0)
+	_carry_groceries(true)
+	pose(_ettore, &"carry", false, true)
+	await _ettore.walk_to(Vector2(145, 190), 60.0)
 	_ettore.face(Direction8.NORTH)
 	await wait(0.3)
 	_keys.set_present(true)
 	PlaceholderSfx.play(self, &"keys", -14.0)
 	await wait(0.4)
-	await _ettore.walk_to(Vector2(209, 262), 60.0)
-	_ettore.face(Direction8.NORTH)
-	_groceries.set_present(true)
-	await wait(0.5)
+	await _ettore.walk_to(AT_THE_COUNTER, 60.0)
+	await _set_the_groceries_down()
 	unlock()
-	await _ettore.walk_to(Vector2(604, 262), 60.0)
+	await _ettore.walk_to(Vector2(240, 226), 60.0)
+	await _ettore.walk_to(Vector2(604, 200), 60.0)
 	_ettore.set_present(false)
+
+
+## The bag in Ettore's arms on the way in: the same art that ends up on the
+## counter.
+func _carry_groceries(value: bool) -> void:
+	var held: Node = _ettore.get_node_or_null(^"Groceries")
+	if held != null:
+		held.free()
+	if not value:
+		return
+	var bag := Sprite2D.new()
+	bag.name = "Groceries"
+	bag.texture = load(GROCERIES)
+	bag.position = IN_HIS_ARMS
+	_ettore.add_child(bag)
+
+
+## From his arms up onto the worktop, where it stays when he walks away.
+func _set_the_groceries_down() -> void:
+	_carry_groceries(false)
+	_groceries.set_present(true)
+	var rests_at: Vector2 = _groceries.art_sprite.position
+	_groceries.art_sprite.position = (_ettore.global_position + IN_HIS_ARMS - _groceries.global_position
+			- _groceries.art_sprite.texture.get_size() / 2.0)
+	var over: Tween = create_tween()
+	over.tween_property(_groceries.art_sprite, ^"position", rests_at, 0.35).set_ease(Tween.EASE_OUT)
+	await over.finished
+	unpose(_ettore)
+	_ettore.face(Direction8.NORTH)
+	PlaceholderSfx.play(self, &"bump", -18.0)
+	await wait(0.4)
 
 
 ## Dial home. The empty beat after "Where is it?" is the player's to advance.
@@ -156,10 +197,10 @@ func _morning() -> void:
 	unlock()
 	await wait(3.0)
 	# Ettore comes down.
-	_ettore.global_position = Vector2(604, 262)
+	_ettore.global_position = Vector2(604, 200)
 	_ettore.reset_physics_interpolation()
 	_ettore.set_present(true)
-	await _ettore.walk_to(Vector2(380, 280), 60.0)
+	await _ettore.walk_to(Vector2(380, 226), 60.0)
 	_ettore.face(Direction8.to_index(player.global_position - _ettore.global_position))
 	_ettore_waiting = true
 
@@ -198,7 +239,7 @@ func _on_ettore_approached() -> void:
 	await say(&"start", RIDE)
 	# Ettore takes his keys off the hook.
 	lock()
-	await _ettore.walk_to(Vector2(170, 264), 70.0)
+	await _ettore.walk_to(Vector2(160, 190), 70.0)
 	_ettore.face(Direction8.NORTH)
 	await wait(0.3)
 	_keys.set_present(false)
@@ -251,8 +292,10 @@ func _twelve_years_later() -> void:
 	_alex.talked.connect(_check_watch)
 	_cabinet.used.connect(func(_by: Node2D) -> void: _pick_up_plates())
 	_by_sink.used.connect(func(_by: Node2D) -> void: _put_plates_down())
+	_towel.interactable.prompt_verb = "Dry dishes"
+	_follow_spot.interactable.prompt_verb = "Follow Alex"
 	_towel.used.connect(func(_by: Node2D) -> void: _stay_at_sink())
-	_next_room_zone.entered.connect(func(_p: Player) -> void: _follow_alex())
+	_follow_spot.used.connect(func(_by: Node2D) -> void: _follow_alex())
 	_back_door_zone.entered.connect(func(_p: Player) -> void: _out_the_back_door())
 	if GameState.is_flag_set(&"pro_complete"):
 		_after_the_chapter()
@@ -272,7 +315,8 @@ func _resume_the_chapter() -> void:
 		_cabinet.set_interactive(true)
 		return
 	_mirror_zone.enabled = false
-	_alex.global_position = Vector2(632, 320)
+	_alex.set_talkable(false)
+	_alex.global_position = AT_THE_PHONE
 	_alex.reset_physics_interpolation()
 	_alex.face(Direction8.EAST)
 	if GameState.is_flag_set(&"pro_plates_down"):
@@ -322,7 +366,7 @@ func _pass_the_mirror() -> void:
 		return
 	GameState.set_flag(&"pro_mirror_passed")
 	lock()
-	await walk_player_to(Vector2(520, 268), 80.0, Vector2.UP)
+	await walk_player_to(Vector2(522, 191), 80.0, Vector2.UP)
 	await wait(0.4)
 	var sprite: Node2D = player.get_node(^"%Sprite")
 	var rub: Tween = create_tween()
@@ -357,24 +401,31 @@ func _pick_up_plates() -> void:
 	carry("GOOD PLATES")
 	await wait(0.4)
 	PlaceholderSfx.play(self, &"ring", -14.0)
-	await _alex.walk_to(Vector2(600, 300), 80.0)
-	await _alex.walk_to(Vector2(632, 320), 80.0)
+	_alex.set_talkable(false)
+	await _alex.walk_to(AT_THE_PHONE, 80.0)
 	_alex.face(Direction8.EAST)
 	await say(&"phone", LATER)
 	_by_sink.set_interactive(true)
 	unlock()
 
 
-## Put the plates by the sink. Ettore offers a towel; the player chooses by
-## moving: take it, or walk after Alex.
+## Put the plates by the sink. Ettore offers a towel. The press that sets them
+## down does nothing else: the towel and the way after Alex are two places to
+## go, each with its own prompt, and nothing is chosen until one is used.
 func _put_plates_down() -> void:
-	if not GameState.is_flag_set(&"pro_plates_held") or GameState.is_flag_set(&"pro_plates_down"):
+	if is_locked() or not GameState.is_flag_set(&"pro_plates_held") or GameState.is_flag_set(&"pro_plates_down"):
 		return
 	GameState.set_flag(&"pro_plates_down")
+	lock()
 	carry("")
 	_show_the_stack()
+	PlaceholderSfx.play(self, &"bump", -20.0)
 	unpose(_ettore)
 	_ettore.face(Direction8.to_index(player.global_position - _ettore.global_position))
+	await wait(0.4)
+	while Input.is_action_pressed(&"interact"):
+		await get_tree().physics_frame
+	unlock()
 
 
 ## The stack on the counter, a towel held out, and the way after Alex.
@@ -383,14 +434,19 @@ func _show_the_stack() -> void:
 	_plates.set_label("GOOD PLATES")
 	_by_sink.set_interactive(false)
 	_towel.set_present(true)
-	_next_room_zone.enabled = true
+	_follow_spot.set_interactive(true)
+	var arrow := StageMarker.new()
+	arrow.name = "FollowMarker"
+	arrow.position = AT_THE_PHONE + Vector2(0, -88)
+	add_child(arrow)
+	arrow.start(4.0)
 
 
 func _stay_at_sink() -> void:
 	if is_locked() or GameState.is_flag_set(&"pro_kitchen_choice"):
 		return
 	GameState.set_flag(&"pro_kitchen_choice", "stay")
-	_next_room_zone.enabled = false
+	_follow_spot.set_interactive(false)
 	lock()
 	_towel.set_present(false)
 	unpose(_ettore)
@@ -409,17 +465,18 @@ func _stay_at_sink() -> void:
 
 
 func _alex_crosses_the_kitchen() -> void:
-	await _alex.walk_to(Vector2(420, 300), 70.0)
-	await _alex.walk_to(Vector2(112, 262), 70.0)
+	await _alex.walk_to(Vector2(420, 240), 70.0)
+	await _alex.walk_to(Vector2(112, 204), 70.0)
 
 
 func _follow_alex() -> void:
 	if is_locked() or GameState.is_flag_set(&"pro_kitchen_choice"):
 		return
 	GameState.set_flag(&"pro_kitchen_choice", "follow")
+	_follow_spot.set_interactive(false)
 	_towel.set_present(false)
 	lock()
-	await walk_player_to(Vector2(596, 318), 80.0, Vector2.RIGHT)
+	await walk_player_to(FOLLOWS_TO, 80.0, Vector2.RIGHT)
 	_alex.face(Direction8.to_index(player.global_position - _alex.global_position))
 	await say(&"busy", LATER)
 	# Sergio looks down at the stack of plates he just put down.
@@ -468,10 +525,9 @@ func _end_prologue() -> void:
 
 ## Turns off everything that leads to the chapter card.
 func _retire_the_chapter() -> void:
-	_next_room_zone.enabled = false
 	_mirror_zone.enabled = false
 	_towel.set_present(false)
-	for prop: StoryProp in [_cabinet, _by_sink, _hook]:
+	for prop: StoryProp in [_cabinet, _by_sink, _hook, _follow_spot]:
 		prop.set_interactive(false)
 
 
@@ -484,10 +540,10 @@ func _after_the_chapter() -> void:
 	_back_door_zone.enabled = true
 	if str(GameState.get_flag(&"pro_kitchen_choice", "")) == "stay":
 		_plates.set_label("GOOD PLATES (TWO DRY)")
-		_alex.global_position = Vector2(112, 262)
+		_alex.global_position = Vector2(112, 204)
 	else:
 		_plates.set_label("GOOD PLATES")
-		_alex.global_position = Vector2(632, 320)
+		_alex.global_position = AT_THE_PHONE
 		_alex.face(Direction8.EAST)
 	_ettore.reset_physics_interpolation()
 	_alex.reset_physics_interpolation()

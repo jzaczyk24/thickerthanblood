@@ -104,18 +104,19 @@ func test_shop_counters() -> void:
 
 
 func test_bakery_staff_and_cart_stand_behind_the_counter() -> void:
-	const CASE_TOP: float = 139.0
 	GameState.set_flag(&"pro_speakers_in_car")
 	GameState.set_location("res://src/levels/prologue/bakery.tscn", &"entry")
 	var level: Level = (load("res://src/levels/prologue/bakery.tscn") as PackedScene).instantiate()
 	tree.root.add_child(level)
 	tree.current_scene = level
 	await physics_frames(5)
+	var case: StoryProp = level.get_node(^"World/DisplayCase")
+	var top: float = case.global_position.y + case.art_rect.position.y
 	var baker: Npc = level.get_node(^"World/Baker") as Npc
-	var sprite: Node2D = baker.get_node(^"%Sprite") as Node2D
-	assert_true(baker.global_position.y + sprite.position.y > CASE_TOP + 20.0, "the case cuts him off")
+	assert_true(baker.global_position.y > top + 20.0 and baker.global_position.y < case.global_position.y, "the case cuts him off")
 	var consts: Dictionary = (load("res://src/levels/prologue/bakery.gd") as GDScript).get_script_constant_map()
-	assert_true((consts["BEHIND_SPOT"] as Vector2).y > CASE_TOP + 15.0, "the cart too")
+	var spot: Vector2 = consts["BEHIND_SPOT"]
+	assert_true(spot.y > top + 15.0 and spot.y < case.global_position.y, "the cart too")
 
 
 ## Walked in from the next map, stopped: he steps up beside rather than
