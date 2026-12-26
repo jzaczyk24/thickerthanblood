@@ -78,20 +78,28 @@ func test_standing_places_are_clear_and_what_is_there_can_be_used() -> void:
 						"%s at %s: '%s'" % [id, at, level.interact_prompt.get_text()])
 
 
-## The bases the art stands on are the ones that block the way, and the ones
-## the landmarks were measured from.
-func test_painted_shop_props_stand_on_their_footprints() -> void:
-	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://docs/art05/manifest.json"))
-	var room: Node = (load("res://src/levels/pizzeria/pizzeria.tscn") as PackedScene).instantiate()
-	var arts: Array[Node] = room.get_node(^"World").find_children("*Art", "StreetProp", false, false)
-	var props: Array = manifest["rooms"]["pizzeria"]["props"]
-	assert_eq(arts.size(), props.size())
-	for i: int in arts.size():
-		var block: PlaceholderBlock = room.get_node(NodePath("World/" + String(arts[i].name).trim_suffix("Art")))
-		assert_vec_almost_eq((arts[i] as Node2D).position, block.position, 0.01, "%s: art and block share a base" % block.name)
-		var print_size := Vector2(props[i]["footprint"][2], props[i]["footprint"][3])
-		assert_vec_almost_eq(Vector2(block.size.x, block.footprint_height), print_size, 0.01, "%s footprint" % block.name)
-	room.free()
+## The bases the art stands on are the ones that block the way: both come
+## from docs/pt06/rooms.json.
+func test_painted_pieces_stand_on_their_footprints() -> void:
+	var rooms: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://docs/pt06/rooms.json"))
+	for id: String in _data["rooms"]:
+		var room: Node2D = (load(_data["rooms"][id]["scene"]) as PackedScene).instantiate()
+		tree.root.add_child(room)
+		var solids: Array[Rect2] = []
+		for shape: Node in room.get_node(^"World").find_children("*", "CollisionShape2D", true, false):
+			var at: CollisionShape2D = shape
+			if at.get_parent() is StaticBody2D and at.shape is RectangleShape2D and not at.disabled:
+				var rect: Rect2 = at.shape.get_rect()
+				solids.append(Rect2(rect.position + at.global_position, rect.size))
+		for piece: Dictionary in rooms[id]["objects"]:
+			var feet: Array = piece["footprint"]
+			# The board starts on the floor and is carried to its place.
+			if feet.is_empty() or not piece["visible"] or piece["id"] == "board":
+				continue
+			var want := Rect2(feet[0], feet[1], feet[2], feet[3])
+			assert_true(solids.any(func(solid: Rect2) -> bool: return solid.grow(1.0).encloses(want)),
+					"%s: %s has solid feet at %s" % [id, piece["id"], want])
+		room.free()
 
 
 func _open(room: Dictionary) -> Level:

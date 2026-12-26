@@ -271,6 +271,22 @@ func unpose(actor: Node2D) -> void:
 		sprite.clear_pose()
 
 
+## Holds one cell of another sheet on [param npc], for a moment of contact
+## (a drawer pulled, a plate dried) their own sheet doesn't have.
+func hold_cell(npc: Npc, sheet: String, animation: StringName, cell: int) -> void:
+	var sprite: DirectionalSprite = npc.get_node(^"%Sprite")
+	sprite.sprite_frames = load(sheet)
+	sprite.play(animation)
+	sprite.pause()
+	sprite.frame = cell
+
+
+## Back to their own sheet, standing.
+func release_cell(npc: Npc) -> void:
+	(npc.get_node(^"%Sprite") as DirectionalSprite).sprite_frames = npc.frames
+	npc.face(npc.facing)
+
+
 ## Takes Alex off the leader, to stage him by hand.
 func hold_alex() -> void:
 	if alex != null:

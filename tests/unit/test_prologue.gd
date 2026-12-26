@@ -416,6 +416,10 @@ func test_point_blank_route_dad_goalpost_lou() -> void:
 	assert_true(GameState.is_flag_set(&"pro_mom_hint"), "Mom's hint")
 	var lvl: PrologueScene = walk.call(&"level")
 	var dad: Npc = walk.call(&"node", "Dad")
+	# He walks round to the board's other end after the garage.
+	assert_true(await _until_true(func() -> bool:
+			return dad.global_position.is_equal_approx(lvl.get_script().get_script_constant_map()["RIGHT_END"]), 20.0),
+			"Dad is measuring")
 	await walk.call(&"walk_into", dad.global_position + Vector2(0, -8), Vector2(20, 20), Vector2.UP)
 	assert_true(await _until_true(func() -> bool: return lvl.get(&"drill") != null, 20.0),
 			"Dad walks to the stove and the palms come up")
@@ -698,7 +702,7 @@ func test_painted_furniture_covers_whoever_is_behind_it_and_blocks_its_feet() ->
 	for path: String in [P.MORALES_HOUSE, FathersHandsMemory.SCENE]:
 		var kitchen: Node = (load(path) as PackedScene).instantiate()
 		assert_true((kitchen.get_node(^"World") as Node2D).y_sort_enabled)
-		for piece: String in ["Table", "NearChair"]:
+		for piece: String in ["Table", "TableChairLeft", "TableChairRight"]:
 			var prop: StoryProp = kitchen.get_node(NodePath("World/" + piece))
 			assert_true(prop.art != null and prop.solid and prop.art_rect.end.y == 0.0, "%s stands on its base" % piece)
 		kitchen.free()

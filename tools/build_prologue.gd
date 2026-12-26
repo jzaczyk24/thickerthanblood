@@ -28,11 +28,6 @@ const GLASS: Color = Color(0.6, 0.8, 0.9, 0.35)
 const WOOD: Color = Color(0.5, 0.36, 0.24)
 const APPLIANCE: Color = Color(0.85, 0.85, 0.82)
 const ROOM: Vector2 = Vector2(640, 360)
-## How far the Morales board's art rides above its base, resting.
-const BOARD_LIFT: float = 34.0
-const MORALES: String = "res://assets/environment/prologue/derived/morales/"
-## The Morales kitchen's floor and wall, in the 640 x 360 frame.
-const KITCHEN: Rect2 = Rect2(96, 30, 448, 300)
 const ENV: String = "res://assets/environment/prologue/"
 ## James's sheets are vertical pairs of 1182 x 665 rooms.
 const SHEET_ROOM: Vector2 = Vector2(1182, 665)
@@ -80,69 +75,44 @@ func _initialize() -> void:
 # --- 1 / The garage: the Morales kitchen -------------------------------------------
 
 func _morales_house() -> bool:
-	_begin("MoralesHouse", "morales_house", ROOM, "prologue_1_garage", false, Vector2(330, 280))
+	_begin("MoralesHouse", "morales_house", ROOM, "prologue_1_garage", false, Vector2(340, 302))
 	_morales_kitchen()
 	# The board rides above its base, at hand height and then on the chairs'
 	# seats; morales_house.gd moves the art, not the base, between the two.
-	var board: Node2D = _prop("Board", Rect2(149, 180, 112, 8), Color(0.82, 0.68, 0.44), "BOARD", true, true, Vector2(132, 44))
-	_art(board, PACK + "props/board.png", Rect2(board.position + Vector2(-56, -BOARD_LIFT), Vector2(112, 9)))
-	_painted(_prop("Chair1", Rect2(197, 224, 20, 12), WOOD, "CHAIR", true), "wood_chair")
-	_painted(_prop("Chair2", Rect2(269, 224, 20, 12), WOOD, "CHAIR", true), "wood_chair")
-	_spot("Shoes", Vector2(470, 214), Vector2(150, 90))
+	var board: Node2D = _prop("Board", Rect2(92, 189, 180, 23), Color(0.82, 0.68, 0.44), "BOARD", true, true, Vector2(200, 44))
+	_scaled_art(board, "morales_house", "board")
+	for chair: String in ["l", "r"]:
+		_scaled("Chair1" if chair == "l" else "Chair2", "morales_house", "chair_" + chair)
+	_spot("Shoes", Vector2(540, 270), Vector2(130, 96))
 	# Labelled stand-ins until there's art (docs/PROLOGUE.md, missing art).
-	_prop("Coffee", Rect2(362, 92, 18, 12), CLEAR, "COFFEE", false)
-	_prop("GloriaPlate", Rect2(298, 100, 12, 4), CLEAR, "GLORIA PIZZA PLATE", false)
-	_prop("GymShirt", Rect2(474, 162, 14, 12), CLEAR, "JHS 914 GYM SHIRT (MORALES)", false)
-	_npc("Dad", Vector2(138, 172), "dad", Direction8.EAST)
-	# Low enough that she never covers Dad, who waits above and left of her.
-	_npc("Mom", Vector2(414, 262), "mom", Direction8.EAST)
-	_zone("YardZone", Rect2(104, 146, 160, 52))
-	_zone("GarageZone", Rect2(114, 146, 54, 14))
-	_zone("MomZone", Rect2(186, 146, 90, 184))
+	_prop("Coffee", Rect2(506, 118, 18, 12), CLEAR, "COFFEE", false)
+	_prop("GloriaPlate", Rect2(424, 122, 12, 4), CLEAR, "GLORIA PIZZA PLATE", false)
+	_prop("GymShirt", Rect2(596, 236, 18, 14), CLEAR, "JHS 914 GYM SHIRT (MORALES)", false)
+	_npc("Dad", Vector2(70, 204), "dad", Direction8.EAST)
+	_npc("Mom", Vector2(456, 292), "mom", Direction8.EAST)
+	_zone("YardZone", Rect2(30, 174, 250, 76))
+	_zone("GarageZone", Rect2(40, 174, 100, 16))
+	_zone("MomZone", Rect2(150, 174, 130, 186))
 	# The way out, drawn: the painting has none, and the garage door reads as one.
 	var exit := Node2D.new()
 	exit.set_script(load("res://src/world/props/exit_cue.gd"))
 	exit.name = "FrontDoor"
-	exit.position = Vector2(320, KITCHEN.end.y)
+	exit.position = Vector2(320, ROOM.y)
 	Parts.own(_root, _root, exit)
 	exit.unique_name_in_owner = true
-	_zone("FrontDoorZone", Rect2(272, KITCHEN.end.y - 24, 96, 24))   # the mat and sill
-	_spawn(&"kitchen", Vector2(330, 280), Vector2.LEFT)
+	_zone("FrontDoorZone", Rect2(272, 336, 96, 24))   # the mat and sill
+	_spawn(&"kitchen", Vector2(340, 302), Vector2.LEFT)
 	return _save("morales_house")
 
 
-## The Morales kitchen at people scale (Playtest 06): James's painting laid out
-## again by tools/scale/bake_morales_kitchen.py, whose layout these follow.
-## Walls 30 px or so past the floor line, so feet can come right up to it.
-func _morales_kitchen(tint: Color = Color.WHITE) -> void:
-	var art := Sprite2D.new()
-	art.name = "Backdrop"
-	art.texture = load(MORALES + "room.png")
-	art.centered = false
-	art.scale = Vector2(0.5, 0.5)
-	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	Parts.own(_root, _ground, art)
-	_solid(Rect2(0, 0, 640, 146))                 # back wall, counters, garage door
-	_solid(Rect2(0, 0, KITCHEN.position.x, 360))
-	_solid(Rect2(KITCHEN.end.x, 0, 640 - KITCHEN.end.x, 360))
-	_solid(Rect2(0, KITCHEN.end.y, 640, 360 - KITCHEN.end.y))
-	# The dinette, against the back and right walls, and the chair pulled out.
-	var table: Node2D = _prop("Table", Rect2(428, 146, 116, 86), CLEAR, "", true)
-	table.position.x = 482
-	table.set(&"size", Vector2(108, 86))
-	_painted(table, "table", tint)
-	_painted(_prop("NearChair", Rect2(496, 240, 30, 12), CLEAR, "", true), "near_chair", tint)
-	_solid(Rect2(530, 146, 14, 86))
-
-
-## A piece from the Morales bake, standing on [param prop]'s base. Baked at two
-## texels per room pixel.
-func _painted(prop: Node2D, piece: String, tint: Color = Color.WHITE) -> void:
-	var texture: Texture2D = load(MORALES + piece + ".png")
-	var size: Vector2 = texture.get_size() / 2.0
-	prop.set(&"art", texture)
-	prop.set(&"art_rect", Rect2(Vector2(-size.x / 2.0, -size.y), size))
-	prop.set(&"art_modulate", tint)
+## The Morales kitchen at people size (docs/pt06/rooms.json): the room, the
+## dinette with its two chairs, and the silverware drawer, shown when open.
+func _morales_kitchen() -> void:
+	_scaled_backdrop("morales_house")
+	_scaled("Table", "morales_house", "shoes_table")
+	_scaled("TableChairLeft", "morales_house", "vinyl_l")
+	_scaled("TableChairRight", "morales_house", "vinyl_r")
+	_scaled("DrawerOpen", "morales_house", "drawer_open")
 
 
 # --- 2 and 3 / 150th Street, 1990 ----------------------------------------------------------
@@ -358,19 +328,18 @@ func _sergio_room() -> bool:
 # --- His Father's Hands (2002): the Morales kitchen again ------------------------------
 
 func _fathers_hands_memory() -> bool:
-	_begin("FathersHandsMemory", "fathers_hands_memory", ROOM, "memory_his_fathers_hands", false, Vector2(290, 292))
+	_begin("FathersHandsMemory", "fathers_hands_memory", ROOM, "memory_his_fathers_hands", false, Vector2(290, 315))
 	_root.set(&"teen_cast", false)
-	# The tint's colour over the dinette too: it stands in front of the wash.
 	_morales_kitchen()
 	# The memory: a warm tint over the kitchen and a labelled armchair until
 	# there's living room art (docs/PROLOGUE.md, missing art).
 	_overlay("MemoryTint", Rect2(0, 0, 640, 360), Color(0.58, 0.38, 0.16, 0.5))
-	_prop("Armchair", Rect2(270, 256, 48, 20), Color(0.45, 0.22, 0.2), "ARMCHAIR (LIVING ROOM STAND-IN)", false)
-	_npc("Father", Vector2(290, 280), "dad", Direction8.SOUTH)
-	_npc("YoungSergio", Vector2(324, 300), "sergio_1990", Direction8.WEST)
-	_zone("FatherSpot", Rect2(340, 160, 32, 28))
-	_zone("ExitZone", Rect2(220, 320, 200, 10))
-	_spawn(&"home", Vector2(290, 292), Vector2.UP)
+	_prop("Armchair", Rect2(270, 272, 48, 20), Color(0.45, 0.22, 0.2), "ARMCHAIR (LIVING ROOM STAND-IN)", false)
+	_npc("Father", Vector2(290, 296), "dad", Direction8.SOUTH)
+	_npc("YoungSergio", Vector2(324, 316), "sergio_1990", Direction8.WEST)
+	_zone("FatherSpot", Rect2(420, 174, 32, 32))
+	_zone("ExitZone", Rect2(180, 350, 260, 10))
+	_spawn(&"home", Vector2(290, 315), Vector2.UP)
 	return _save("fathers_hands_memory")
 
 
@@ -426,6 +395,36 @@ func _backdrop(sheet: String, half: int) -> void:
 	art.scale = ROOM / SHEET_ROOM
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	Parts.own(_root, _ground, art)
+
+
+## A room from the Playtest 06 set: its painting pixel for pixel, and the
+## walls and fixtures nobody walks into.
+func _scaled_backdrop(room: String) -> void:
+	Parts.add_scaled_back(_root, _ground, room, "Backdrop")
+	for solid: Array in Parts.scaled_room(room)["solids"]:
+		_solid(Rect2(solid[0], solid[1], solid[2], solid[3]))
+
+
+## One of that room's painted pieces as a prop: solid on its footprint, and
+## hidden at the start if the story brings it in later.
+func _scaled(prop_name: String, room: String, id: String, interactive: bool = false, reach: Vector2 = Vector2(40, 40)) -> Node2D:
+	var piece: Dictionary = Parts.scaled_piece(room, id)
+	var feet: Array = piece["footprint"]
+	var width: float = piece["size"][0] if feet.is_empty() else feet[2]
+	var tall: float = 12.0 if feet.is_empty() else float(piece["sort_y"]) - float(feet[1])
+	var prop: Node2D = _prop(prop_name, Rect2(piece["base"][0] - width / 2.0, piece["sort_y"] - tall, width, tall),
+			CLEAR, "", not feet.is_empty(), interactive, reach)
+	_scaled_art(prop, room, id)
+	prop.visible = piece["visible"]
+	return prop
+
+
+## Draws the piece on [param prop], from its own base and pivot.
+func _scaled_art(prop: Node2D, room: String, id: String) -> void:
+	var piece: Dictionary = Parts.scaled_piece(room, id)
+	var texture: Texture2D = load(Parts.SCALED_ART % [room, id])
+	prop.set(&"art", texture)
+	prop.set(&"art_rect", Rect2(Vector2(-piece["pivot"][0], piece["base"][1] - piece["sort_y"] - piece["pivot"][1]), texture.get_size()))
 
 
 ## A piece of the painted room redrawn above actors: whoever stands behind it

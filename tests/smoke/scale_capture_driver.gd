@@ -204,6 +204,8 @@ class Guide:
 			draw_line(feet + Vector2(-5, 0), feet + Vector2(5, 0), Color.CYAN)
 			draw_line(feet + Vector2(0, -5), feet + Vector2(0, 5), Color.CYAN)
 		var rows: Array = load("res://tests/smoke/scale_capture_driver.gd").call(&"judge", _room, _data["standard"])
+		var view: Rect2 = get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()
+		var taken: Array[Rect2] = []
 		for i: int in rows.size():
 			var mark: Dictionary = _room["landmarks"][i]
 			var row: Dictionary = rows[i]
@@ -227,5 +229,12 @@ class Guide:
 				at = Vector2(x + 3, (floor_y + edge_y) / 2.0)
 			at += Vector2(mark["label"][0], mark["label"][1]) if mark.has("label") else Vector2.ZERO
 			var size: Vector2 = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8)
-			draw_rect(Rect2(at + Vector2(-1, -8), size + Vector2(2, 0)), Color(0, 0, 0, 0.75))
+			at.x = minf(at.x, view.end.x - size.x - 2.0)
+			# Labels never cover one another: each moves down to the next free line.
+			var plate := Rect2(at + Vector2(-1, -8), size + Vector2(2, 0))
+			while taken.any(func(other: Rect2) -> bool: return other.intersects(plate)):
+				plate.position.y += 2.0
+				at.y += 2.0
+			taken.append(plate)
+			draw_rect(plate, Color(0, 0, 0, 0.75))
 			draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, color)

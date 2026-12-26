@@ -146,6 +146,12 @@ func set_present(value: bool) -> void:
 	_interactable.enabled = value
 
 
+## Stops the player starting a conversation (they're on their way somewhere).
+func set_talkable(value: bool) -> void:
+	_interactable.enabled = value
+	_interactable.collision_layer = Interactable.LAYER_BIT if value and is_visible_in_tree() else 0
+
+
 ## Plays the walk cycle in place while facing [param direction] (backing up).
 func show_walking(direction: int, walking: bool) -> void:
 	facing = direction

@@ -2,9 +2,8 @@ extends PrologueScene
 ## Prologue 1 / The garage. Saturday afternoon in the Morales kitchen.
 ##
 ## Dad is fighting a long board in through the garage door; Mom is at the
-## table with a new pair of shoes. James's kitchen, laid out again at
-## people scale (tools/scale/bake_morales_kitchen.py); the garage is the open
-## door on the left. The way out is the bottom of the room. Help Dad, ask for the hand truck, find the garage
+## table with a new pair of shoes. The Playtest 06 kitchen (docs/pt06),
+## at people size; the garage is the open door on the left. The way out is the bottom of the room. Help Dad, ask for the hand truck, find the garage
 ## empty, hear from Mom where it went, then head out the front door to meet
 ## Alex. Shoes and a second word with Dad are optional. No music.
 ##
@@ -16,21 +15,29 @@ extends PrologueScene
 ## counter, a Gloria Pizza plate; a JHS 914 gym shirt over a chair.
 
 ## Where Dad waits for the coffee, and where Sergio squares up to him.
-const COFFEE_SPOT: Vector2 = Vector2(364, 180)
-const SQUARE_UP: Vector2 = Vector2(312, 180)
-## The silverware drawer, right between them.
-const DRAWER: Vector2 = Vector2(338, 180)
+const COFFEE_SPOT: Vector2 = Vector2(436, 190)
+const SQUARE_UP: Vector2 = Vector2(384, 190)
+## The silverware drawer, right between them: where Mom stands to reach it.
+const DRAWER: Vector2 = Vector2(379, 186)
+const MOM_CONTACT: String = "res://assets/sprites/pt06/mom_contact.frames.tres"
+const MOM_REACHING: int = 1
 const LESSON: Array[StringName] = [PalmDrill.LEFT, PalmDrill.LEFT, PalmDrill.RIGHT]
-## Where Dad stands to measure the board once it is on the chairs: each end.
-const LEFT_END: Vector2 = Vector2(174, 242)
-const RIGHT_END: Vector2 = Vector2(312, 242)
+## Where Dad stands to measure the board once it is on the chairs: each end,
+## and the way round behind the chairs from one to the other.
+const LEFT_END: Vector2 = Vector2(105, 319)
+const RIGHT_END: Vector2 = Vector2(329, 319)
+const BEHIND_LEFT: Vector2 = Vector2(105, 259)
+const BEHIND_RIGHT: Vector2 = Vector2(327, 259)
 ## Where the board's base ends up, between the two chairs (above them in the
 ## draw order), and where its art rides: in two pairs of hands while it's
 ## carried, then down on the seats.
-const BOARD_ON_CHAIRS: Vector2 = Vector2(243, 238)
-const BOARD_ON_FLOOR_Y: float = -5.0
-const BOARD_HELD_Y: float = -36.0
-const BOARD_RESTING_Y: float = -31.0
+const BOARD_ON_CHAIRS: Vector2 = Vector2(217, 318)
+const BOARD_ON_FLOOR_Y: float = -10.0
+const BOARD_HELD_Y: float = -42.0
+const BOARD_RESTING_Y: float = -35.0
+const DAD_SPEED: float = 70.0
+## From the middle of the board to whoever has each end of it.
+const RIGHT_HOLD: Vector2 = Vector2(107, 2)
 
 @onready var _dad: Npc = %Dad
 @onready var _mom: Npc = %Mom
@@ -41,6 +48,7 @@ const BOARD_RESTING_Y: float = -31.0
 @onready var _mom_zone: StoryZone = %MomZone
 @onready var _front_door_zone: StoryZone = %FrontDoorZone
 @onready var _front_door: ExitCue = %FrontDoor
+@onready var _drawer_open: StoryProp = %DrawerOpen
 @onready var _coffee: StoryProp = %Coffee
 
 ## Tries at the lesson so far (the first always goes sailing past).
@@ -58,9 +66,10 @@ func _begin() -> void:
 		# Back in the kitchen after the board: it's on the chairs.
 		_board.global_position = BOARD_ON_CHAIRS
 		_board.set_interactive(false)
-		_dad.global_position = LEFT_END
+		var measured: bool = GameState.is_flag_set(&"pro_garage_checked")
+		_dad.global_position = RIGHT_END if measured else LEFT_END
 		_dad.reset_physics_interpolation()
-		_dad.face(Direction8.EAST)
+		_dad.face(Direction8.WEST if measured else Direction8.EAST)
 	else:
 		# Just in from the garage, waiting on a second pair of hands.
 		_board.art_sprite.position.y = BOARD_ON_FLOOR_Y
@@ -123,8 +132,7 @@ func boxing_lesson() -> void:
 	if is_locked() or GameState.is_flag_set(&"pro_lesson_done"):
 		return
 	lock()
-	var dad_was: Vector2 = _dad.global_position
-	await _dad.walk_to(COFFEE_SPOT, 70.0)
+	await _dad_goes_to(COFFEE_SPOT)
 	_dad.face(Direction8.WEST)
 	await walk_player_to(SQUARE_UP, 90.0, Vector2.RIGHT)
 	pose(_dad, &"reach_high", true)
@@ -160,9 +168,21 @@ func boxing_lesson() -> void:
 	PrologueMemory.record(PrologueMemory.LESSON, lesson_tries)
 	await wait(0.6)
 	if GameState.is_flag_set(&"pro_garage_checked"):
-		await _dad.walk_to(dad_was, 70.0)
+		await _dad_goes_to(RIGHT_END)
 		_dad.face(Direction8.WEST)
 	unlock()
+
+
+## Dad walks to [param point], round behind the chairs if the board is in the
+## way, never through it. Nobody can talk to him on the way.
+func _dad_goes_to(point: Vector2) -> void:
+	_dad.set_talkable(false)
+	if _dad.global_position.x < BOARD_ON_CHAIRS.x and point.x > BOARD_ON_CHAIRS.x:
+		await _dad.walk_to(BEHIND_LEFT, DAD_SPEED)
+		if point.y > BEHIND_RIGHT.y:
+			await _dad.walk_to(BEHIND_RIGHT, DAD_SPEED)
+	await _dad.walk_to(point, DAD_SPEED)
+	_dad.set_talkable(true)
 
 
 ## A quick tap on the palm.
@@ -192,20 +212,24 @@ func _sail_past() -> void:
 func _mom_needs_the_drawer() -> void:
 	unpose(_dad)
 	var mom_was: Vector2 = _mom.global_position
-	await _mom.walk_to(DRAWER + Vector2(0, 30), 80.0)
+	await _mom.walk_to(DRAWER + Vector2(8, 34), 90.0)
 	var apart: Tween = create_tween().set_parallel()
-	apart.tween_property(player, ^"global_position:x", SQUARE_UP.x - 14.0, 0.3)
-	apart.tween_property(_dad, ^"global_position:x", COFFEE_SPOT.x + 14.0, 0.3)
+	apart.tween_property(player, ^"global_position:x", SQUARE_UP.x - 54.0, 0.5)
+	apart.tween_property(_dad, ^"global_position:x", COFFEE_SPOT.x + 26.0, 0.4)
 	await apart.finished
-	await _mom.walk_to(DRAWER + Vector2(0, 4), 60.0)
-	_mom.face(Direction8.NORTH)
+	await _mom.walk_to(DRAWER, 60.0)
+	hold_cell(_mom, MOM_CONTACT, &"pose_dishes", MOM_REACHING)
+	_drawer_open.visible = true
 	PlaceholderSfx.play(self, &"click", -10.0)
 	await wait(0.8)
-	await _mom.walk_to(mom_was, 80.0)
+	_drawer_open.visible = false
+	release_cell(_mom)
+	await _mom.walk_to(DRAWER + Vector2(8, 34), 80.0)
+	await _mom.walk_to(mom_was, 90.0)
 	_mom.face(Direction8.EAST)
 	var together: Tween = create_tween().set_parallel()
-	together.tween_property(player, ^"global_position:x", SQUARE_UP.x, 0.3)
-	together.tween_property(_dad, ^"global_position:x", COFFEE_SPOT.x, 0.3)
+	together.tween_property(player, ^"global_position:x", SQUARE_UP.x, 0.5)
+	together.tween_property(_dad, ^"global_position:x", COFFEE_SPOT.x, 0.4)
 	await together.finished
 	player.facing = Vector2.RIGHT
 	_dad.face(Direction8.WEST)
@@ -223,7 +247,7 @@ func _carry_board() -> void:
 		await say(&"start")
 		lock()
 	_board.set_interactive(false)
-	await walk_player_to(_board.global_position + Vector2(66, 6), 90.0, Vector2.LEFT)
+	await walk_player_to(_board.global_position + RIGHT_HOLD, 90.0, Vector2.LEFT)
 	_dad.face(Direction8.EAST)
 	# Each takes an end.
 	pose(player, &"carry", true, true)
@@ -249,7 +273,7 @@ func _carry_board() -> void:
 	player.scripted_moving = true
 	_dad.show_walking(Direction8.EAST, true)
 	for who: Node2D in [_board, player, _dad]:
-		drop.tween_property(who, ^"global_position", who.global_position + bring, 0.8)
+		drop.tween_property(who, ^"global_position", who.global_position + bring, 1.3)
 	await drop.finished
 	player.scripted_moving = false
 	_dad.show_walking(Direction8.EAST, false)
@@ -272,10 +296,9 @@ func _check_garage() -> void:
 	if not GameState.is_flag_set(&"pro_hand_truck_asked") or GameState.is_flag_set(&"pro_garage_checked"):
 		return
 	GameState.set_flag(&"pro_garage_checked")
-	_dad.global_position = RIGHT_END
-	_dad.reset_physics_interpolation()
-	_dad.face(Direction8.WEST)
 	_mom_zone.enabled = true
+	await _dad_goes_to(RIGHT_END)
+	_dad.face(Direction8.WEST)
 
 
 func _mom_explains() -> void:
@@ -289,8 +312,17 @@ func _mom_explains() -> void:
 	_open_front_door()
 
 
+## Where the hand truck went comes first, then the shoes, once each. After
+## that she has a line of her own (James's to write).
 func _on_mom_talked() -> void:
-	_look_at_shoes()
+	if is_locked():
+		return
+	if GameState.is_flag_set(&"pro_garage_checked") and not GameState.is_flag_set(&"pro_mom_hint"):
+		await _mom_explains()
+	elif not GameState.is_flag_set(&"pro_shoes_seen"):
+		await _look_at_shoes()
+	else:
+		await say(&"mom_again")
 
 
 ## Optional. Look at the shoes.

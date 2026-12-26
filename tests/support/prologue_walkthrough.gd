@@ -21,10 +21,10 @@ const P := preload("res://src/levels/prologue/prologue_scene.gd")
 
 ## Where to stand in the Morales kitchen: by Dad and the board, at the garage
 ## door, on the way back past Mom, and on the mat.
-const GARAGE_YARD: Vector2 = Vector2(236, 210)
-const GARAGE_DOOR: Vector2 = Vector2(141, 168)
-const GARAGE_MOM: Vector2 = Vector2(230, 290)
-const GARAGE_MAT: Vector2 = Vector2(320, 322)
+const GARAGE_YARD: Vector2 = Vector2(272, 236)
+const GARAGE_DOOR: Vector2 = Vector2(90, 186)
+const GARAGE_MOM: Vector2 = Vector2(200, 240)
+const GARAGE_MAT: Vector2 = Vector2(320, 352)
 
 var tree: SceneTree
 ## Called with a beat name at moments worth a screenshot.
