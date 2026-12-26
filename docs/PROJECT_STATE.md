@@ -22,9 +22,10 @@ Playtest 05 systems (#68), Whitestone to 12th Avenue (#70) and the production to
 
 ## Waiting on James
 
-- Playtest 06: kitchen music take A or B, which way Corpodega faces, whether the roaming groups go
+- Playtest 06: kitchen music take A or B, whether the roaming groups go
   further, and the lines under "New from Playtest 06" in `docs/WRITING_BACKLOG.md`. Missing art:
-  Juniper's interior, counter man and open-door states; the clothing shop ledge (30 px).
+  Corpodega's and Juniper's interiors (James is supplying both,
+  specs in `docs/ART_REQUEST_ROOMS.md`), Juniper's counter man and open-door states; the clothing shop ledge (30 px).
 
 - Playtest candidate: stand-in lines and names (`docs/WRITING_BACKLOG.md`), visual issues
   (`docs/ART_REQUEST.md`), a physical controller and a launch of the signed build on a Mac.

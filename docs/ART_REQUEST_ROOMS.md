@@ -55,6 +55,29 @@ shadow). Nothing bright or detailed enough to look walkable. No signs.
 The apartment covers 64, 0, 512, 384; `surround_apartment.png` if you want one for it too.
 Jimmy's Pizza fills the screen and needs none.
 
+## Corpodega and Juniper interiors (James is supplying both, 2026-12-26)
+
+Corpodega's door stays on the lot side, so its painted front can't be seen from the street.
+Its interior carries the look instead. Until the new art arrives, Corpodega keeps its current
+room and Juniper borrows the western deli's.
+
+| | Corpodega | Juniper Valley Deli and Grill |
+|---|---|---|
+| Room size now | 512 x 384 | 448 x 320 |
+| Exit | bottom centre | bottom centre |
+| Needs | counter, clerk's side, coolers, shelves | counter, clerk's side, whatever the deli should show, plus the counter man |
+
+Either room can change size or layout to suit the painting. What the game needs from the art:
+
+- Native pixels, no scaling. An adult stands 79 px tall ([scale standard](production/scale.md)).
+- Near edge of the service counter 43 to 51 px above the counter's own floor line.
+- Empty floor and walls as one picture (`back.png`), and each thing a person can stand behind or
+  in front of as its own transparent PNG.
+- Clear floor in front of the counter for two people, and a clear way to the exit.
+- Fictional brands only. Leave a sign, price or notice blank if its words aren't settled.
+
+Put them in `assets/environment/pt06/bodega/` and `assets/environment/pt06/juniper_valley/`.
+
 ## Where to put them
 
 `assets/environment/whitestone/interiors/apartment/` for A, and
