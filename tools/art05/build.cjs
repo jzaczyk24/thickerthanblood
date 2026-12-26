@@ -707,19 +707,37 @@ async function residents() {
   counter(contact, 554, 354, 130);
   proof(contact, "pinche-gato");
 }
-function counter(g, x, y, w) {
+// `lift` raises the ledge without touching its top: 12 gives the 47 px service
+// ledge of the Playtest 06 scale standard (docs/production/scale.md).
+function counter(g, x, y, w, lift = 0) {
   x -= w / 2;
-  R(g, x, y - 47, w, 47, "#251825");
-  R(g, x + 2, y - 43, w - 4, 39, "#82412f");
+  R(g, x, y - 47 - lift, w, 47 + lift, "#251825");
+  R(g, x + 2, y - 43 - lift, w - 4, 39 + lift, "#82412f");
   for (let i = 4; i < w - 8; i += 10) {
-    R(g, x + i, y - 31, 2, 26, "#ac6340");
-    R(g, x + i + 3, y - 29, 1, 21, "#5b3733");
+    R(g, x + i, y - 31 - lift, 2, 26 + lift, "#ac6340");
+    R(g, x + i + 3, y - 29 - lift, 1, 21 + lift, "#5b3733");
   }
+  y -= lift;
   R(g, x + 1, y - 46, w - 2, 12, "#cc9566");
   R(g, x + 1, y - 35, w - 2, 2, "#ffda96");
   R(g, x + 2, y - 32, w - 4, 3, "#472838");
   for (let i = 6; i < w - 10; i += 17)
     R(g, x + i, y - 42 + (i % 6), 6, 1, "#aa714c");
+}
+// The bentwood chair (props cell 14), 29 x 46: seat 20 px up, back 46. From
+// behind there is only the seat's rear edge between the back and the legs.
+function chair(g, x, y, behind) {
+  let c = props[14],
+    w = c.canvas.width,
+    at = (a, b, top, h) => put(g, c, 0, a, w, b - a, x - 15, y - top, 29, h);
+  if (behind) {
+    at(126, 172, 27, 9);
+    at(172, 270, 20, 20);
+    at(0, 126, 46, 23);
+  } else {
+    at(0, 164, 46, 26);
+    at(164, 270, 20, 20);
+  }
 }
 let kit, props, cat;
 const roomDir = "assets/environment/whitestone/interiors/";
@@ -822,8 +840,11 @@ async function rooms() {
       122,
       384,
       [
-        [13, 128, 272, 48, 24, 40],
-        [13, 512, 272, 48, 24, 40],
+        ...[128, 512].flatMap((x) => [
+          [13, x, 280, 72, 30, 67],
+          [-3, x, 254, 30, 10, 46],
+          [-4, x, 302, 30, 10, 46],
+        ]),
       ],
     ],
     [
@@ -959,24 +980,29 @@ async function rooms() {
       for (let u of [56, 324])
         for (let t = 0; t < 10; t++)
           R(g, u, 16 + t * 7, 7, 7, [red, white, cyan, white][t % 4]);
-    if (cw) items.unshift([-1, x, y + 26, cw, j == 1 ? 32 : 24, 84]);
+    // Jimmy's counter stands 12 px taller, its foot that much nearer.
+    let lift = j == 1 ? 12 : 0;
+    if (cw)
+      items.unshift([-1, x, y + 26 + lift, cw, j == 1 ? 44 : 24, 84 + lift]);
     let meta = (M.rooms[id] = {
       size: [w, h],
       exit: [w / 2, h - 6],
       clerk: [x, y],
-      service: [x, y + (cw ? 49 : 55)],
+      service: [x, y + (cw ? 49 + lift : 55)],
       props: [],
     });
     for (let [i, px, py, pw, depth, ph] of items) {
       let artW = i == 10 ? 42 : pw,
         a = C(artW, ph);
       if (i == -1) {
-        counter(a, pw / 2, ph, pw);
-        stock(a, 4, pw - 24, ph - 40, 30, 29);
+        counter(a, pw / 2, ph, pw, lift);
+        stock(a, 4, pw - 24, ph - 40 - lift, 30, 29);
         if (j == 1) {
-          stock(a, 5, 73, ph - 38, 130, 46);
-          stock(a, 7, pw - 91, ph - 39, 44, 30);
+          stock(a, 5, 73, ph - 38 - lift, 130, 46);
+          stock(a, 7, pw - 91, ph - 39 - lift, 44, 30);
         }
+      } else if (i == -3 || i == -4) {
+        chair(a, 15, ph, i == -4);
       } else if (i == -2) {
         R(a, 2, 1, 16, 29, ink);
         R(a, 4, 3, 12, 20, "#a5a7be");
@@ -1004,7 +1030,7 @@ async function rooms() {
       list.push([py, a, px - artW / 2, py - ph]);
       R(guide, px - pw / 2, py - depth, pw, depth, "#ff547055");
       R(guide, px - pw / 2, py - 1, pw, 2, cyan);
-      if (i == -1) R(guide, px - pw / 2, py - 40, pw, 2, gold);
+      if (i == -1) R(guide, px - pw / 2, py - 40 - lift, pw, 2, gold);
     }
     list.sort((a, b) => a[0] - b[0]);
     for (let [, a, l, t] of list) put(front, a, l, t);

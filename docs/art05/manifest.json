@@ -491,15 +491,31 @@
     ],
     "assets/environment/whitestone/interiors/pizzeria/prop_0.png": [
       384,
-      84
+      96
     ],
     "assets/environment/whitestone/interiors/pizzeria/prop_1.png": [
-      48,
-      40
+      72,
+      67
     ],
     "assets/environment/whitestone/interiors/pizzeria/prop_2.png": [
-      48,
-      40
+      30,
+      46
+    ],
+    "assets/environment/whitestone/interiors/pizzeria/prop_3.png": [
+      30,
+      46
+    ],
+    "assets/environment/whitestone/interiors/pizzeria/prop_4.png": [
+      72,
+      67
+    ],
+    "assets/environment/whitestone/interiors/pizzeria/prop_5.png": [
+      30,
+      46
+    ],
+    "assets/environment/whitestone/interiors/pizzeria/prop_6.png": [
+      30,
+      46
     ],
     "assets/environment/whitestone/interiors/pizzeria/back.png": [
       640,
@@ -890,62 +906,134 @@
       ],
       "service": [
         320,
-        171
+        183
       ],
       "props": [
         {
           "id": "prop_0",
           "base": [
             320,
-            148
+            160
           ],
           "pivot": [
             192,
-            84
+            96
           ],
           "footprint": [
             128,
             116,
             384,
-            32
+            44
           ],
-          "sortY": 148
+          "sortY": 160
         },
         {
           "id": "prop_1",
           "base": [
             128,
-            272
+            280
           ],
           "pivot": [
-            24,
-            40
+            36,
+            67
           ],
           "footprint": [
-            104,
-            248,
-            48,
-            24
+            92,
+            250,
+            72,
+            30
           ],
-          "sortY": 272
+          "sortY": 280
         },
         {
           "id": "prop_2",
           "base": [
-            512,
-            272
+            128,
+            254
           ],
           "pivot": [
-            24,
-            40
+            15,
+            46
           ],
           "footprint": [
-            488,
-            248,
-            48,
-            24
+            113,
+            244,
+            30,
+            10
           ],
-          "sortY": 272
+          "sortY": 254
+        },
+        {
+          "id": "prop_3",
+          "base": [
+            128,
+            302
+          ],
+          "pivot": [
+            15,
+            46
+          ],
+          "footprint": [
+            113,
+            292,
+            30,
+            10
+          ],
+          "sortY": 302
+        },
+        {
+          "id": "prop_4",
+          "base": [
+            512,
+            280
+          ],
+          "pivot": [
+            36,
+            67
+          ],
+          "footprint": [
+            476,
+            250,
+            72,
+            30
+          ],
+          "sortY": 280
+        },
+        {
+          "id": "prop_5",
+          "base": [
+            512,
+            254
+          ],
+          "pivot": [
+            15,
+            46
+          ],
+          "footprint": [
+            497,
+            244,
+            30,
+            10
+          ],
+          "sortY": 254
+        },
+        {
+          "id": "prop_6",
+          "base": [
+            512,
+            302
+          ],
+          "pivot": [
+            15,
+            46
+          ],
+          "footprint": [
+            497,
+            292,
+            30,
+            10
+          ],
+          "sortY": 302
         }
       ]
     },

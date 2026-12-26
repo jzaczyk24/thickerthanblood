@@ -64,6 +64,7 @@ var _leaving: bool = false
 
 func _ready() -> void:
 	super()
+	_step_out_of_the_walls()
 	alex = get_node_or_null(^"World/Alex") as Follower
 	cart = get_node_or_null(^"%HandTruck") as HandTruck
 	if cart != null and get_cart_place() == "pushed":
@@ -91,6 +92,19 @@ func _ready() -> void:
 	layer.add_child(_fade_rect)
 	lock()
 	_start.call_deferred()
+
+
+## A save made before a room was laid out again can stand him inside a wall:
+## he comes back at the room's own spawn instead.
+func _step_out_of_the_walls() -> void:
+	var feet: Vector2 = player.global_position + Vector2(0.0, -8.0)
+	for node: Node in get_node(^"World").find_children("Solid*", "PlaceholderBlock", false, false):
+		var block: PlaceholderBlock = node
+		var solid := Rect2(block.global_position - Vector2(block.size.x / 2.0, block.size.y), block.size)
+		if solid.has_point(feet):
+			for spawn: Node in get_node(^"World").find_children("Spawn_*", "SpawnPoint", false, false):
+				place_player(spawn as SpawnPoint)
+				return
 
 
 ## 1990: nobody is wearing his 2002 clothes yet.

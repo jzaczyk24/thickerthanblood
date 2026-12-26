@@ -1,10 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/levels/prologue/fathers_hands_memory.gd" id="1_i3ilt"]
-[ext_resource type="Texture2D" path="res://assets/environment/prologue/kitchens.png" id="2_h3eye"]
+[ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/morales/room.png" id="2_a29d9"]
 [ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_mvtta"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="4_vworv"]
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="5_r30u2"]
+[ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/morales/table.png" id="6_f156e"]
+[ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/morales/near_chair.png" id="7_ca440"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="6_d61h8"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/dad_frames.tres" id="7_b04gi"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/sergio_1990_frames.tres" id="8_u0ptf"]
@@ -13,10 +15,6 @@
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_6u44f"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="12_7g2io"]
 [ext_resource type="Script" path="res://src/world/story_zone.gd" id="13_4x7au"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3caf2"]
-atlas = ExtResource("2_h3eye")
-region = Rect2(0, 0, 1182, 665)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t3spt"]
 normal = Vector2(0, 1)
@@ -35,7 +33,7 @@ distance = -640.0
 size = Vector2(32, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h8rmq"]
-size = Vector2(260, 10)
+size = Vector2(200, 10)
 
 [node name="FathersHandsMemory" type="Node2D" unique_id=801626943]
 script = ExtResource("1_i3ilt")
@@ -53,8 +51,8 @@ color = Color(0.08, 0.08, 0.09, 1)
 
 [node name="Backdrop" type="Sprite2D" parent="Ground" unique_id=1207270555]
 texture_filter = 2
-scale = Vector2(0.54145515, 0.5413534)
-texture = SubResource("AtlasTexture_3caf2")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_a29d9")
 centered = false
 
 [node name="MemoryTint" type="ColorRect" parent="Ground" unique_id=953261650]
@@ -84,32 +82,64 @@ y_sort_enabled = true
 
 [node name="Player" parent="World" unique_id=2131333779 instance=ExtResource("3_mvtta")]
 unique_name_in_owner = true
-position = Vector2(290, 315)
+position = Vector2(290, 292)
 
 [node name="Solid1" parent="World" unique_id=1978518749 instance=ExtResource("4_vworv")]
-position = Vector2(320, 234)
-size = Vector2(640, 234)
+position = Vector2(320, 146)
+size = Vector2(640, 146)
 color = Color(0, 0, 0, 0)
 
 [node name="Solid2" parent="World" unique_id=1154853330 instance=ExtResource("4_vworv")]
-position = Vector2(554, 360)
-size = Vector2(172, 164)
+position = Vector2(48, 360)
+size = Vector2(96, 360)
 color = Color(0, 0, 0, 0)
 
-[node name="ForeChair" type="Polygon2D" parent="World" unique_id=1406880500]
-texture_filter = 2
-position = Vector2(0, 320)
-texture = ExtResource("2_h3eye")
-polygon = PackedVector2Array(468, -118, 473, -123, 492, -127, 499, -123, 501, -108, 494, -103, 496, -85, 497, -66, 507, -67, 524, -45, 528, -40, 498, -36, 494, 15, 488, 15, 490, -32, 482, -43, 475, -6, 467, -5, 473, -40, 479, -50, 475, -70)
-uv = PackedVector2Array(864.33746, 373.1389, 873.57184, 363.90277, 908.6625, 356.5139, 921.5906, 363.90277, 925.28436, 391.6111, 912.3562, 400.84723, 916.05, 434.09723, 917.89685, 469.19443, 936.3656, 467.34723, 967.76245, 507.9861, 975.14996, 517.2222, 919.7437, 524.6111, 912.3562, 618.81946, 901.27496, 618.81946, 904.96875, 532, 890.1937, 511.68054, 877.2656, 580.0278, 862.4906, 581.875, 873.57184, 517.2222, 884.6531, 498.75, 877.2656, 461.80554)
+[node name="Solid3" parent="World" unique_id=1874588459 instance=ExtResource("4_vworv")]
+position = Vector2(592, 360)
+size = Vector2(96, 360)
+color = Color(0, 0, 0, 0)
 
-[node name="Wash" type="Polygon2D" parent="World/ForeChair" unique_id=999672170]
-color = Color(0.58, 0.38, 0.16, 0.5)
-polygon = PackedVector2Array(468, -118, 473, -123, 492, -127, 499, -123, 501, -108, 494, -103, 496, -85, 497, -66, 507, -67, 524, -45, 528, -40, 498, -36, 494, 15, 488, 15, 490, -32, 482, -43, 475, -6, 467, -5, 473, -40, 479, -50, 475, -70)
+[node name="Solid4" parent="World" unique_id=1639058431 instance=ExtResource("4_vworv")]
+position = Vector2(320, 360)
+size = Vector2(640, 30)
+color = Color(0, 0, 0, 0)
+
+[node name="Table" parent="World" unique_id=1833598669 instance=ExtResource("4_vworv")]
+unique_name_in_owner = true
+position = Vector2(482, 232)
+script = ExtResource("5_r30u2")
+label_text = ""
+solid = true
+interactive = false
+reach = Vector2(40, 40)
+art = ExtResource("6_f156e")
+art_rect = Rect2(-51.75, -71, 103.5, 71)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(108, 86)
+color = Color(0, 0, 0, 0)
+
+[node name="NearChair" parent="World" unique_id=1376894784 instance=ExtResource("4_vworv")]
+unique_name_in_owner = true
+position = Vector2(511, 252)
+script = ExtResource("5_r30u2")
+label_text = ""
+solid = true
+interactive = false
+reach = Vector2(40, 40)
+art = ExtResource("7_ca440")
+art_rect = Rect2(-15.25, -43.5, 30.5, 43.5)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(30, 12)
+color = Color(0, 0, 0, 0)
+
+[node name="Solid7" parent="World" unique_id=399006795 instance=ExtResource("4_vworv")]
+position = Vector2(537, 232)
+size = Vector2(14, 86)
+color = Color(0, 0, 0, 0)
 
 [node name="Armchair" parent="World" unique_id=1081095844 instance=ExtResource("4_vworv")]
 unique_name_in_owner = true
-position = Vector2(302, 296)
+position = Vector2(294, 276)
 script = ExtResource("5_r30u2")
 label_text = "ARMCHAIR (LIVING ROOM STAND-IN)"
 solid = false
@@ -118,24 +148,24 @@ reach = Vector2(40, 40)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(64, 24)
+size = Vector2(48, 20)
 color = Color(0.45, 0.22, 0.2, 1)
 
 [node name="Father" parent="World" unique_id=1864974617 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("6_d61h8")]
 unique_name_in_owner = true
-position = Vector2(296, 300)
+position = Vector2(290, 280)
 dialogue_box = NodePath("../../DialogueBox")
 frames = ExtResource("7_b04gi")
 
 [node name="YoungSergio" parent="World" unique_id=1938943353 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("6_d61h8")]
 unique_name_in_owner = true
-position = Vector2(330, 326)
+position = Vector2(324, 300)
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 4
 frames = ExtResource("8_u0ptf")
 
 [node name="Spawn_home" type="Marker2D" parent="World" unique_id=1511750097]
-position = Vector2(290, 315)
+position = Vector2(290, 292)
 script = ExtResource("9_e6jah")
 id = &"home"
 facing = Vector2(0, -1)
@@ -157,7 +187,7 @@ player = NodePath("../World/Player")
 
 [node name="FatherSpot" type="Area2D" parent="." unique_id=45442558]
 unique_name_in_owner = true
-position = Vector2(432, 262)
+position = Vector2(356, 174)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -168,7 +198,7 @@ shape = SubResource("RectangleShape2D_44xei")
 
 [node name="ExitZone" type="Area2D" parent="." unique_id=658421193]
 unique_name_in_owner = true
-position = Vector2(310, 355)
+position = Vector2(320, 325)
 collision_layer = 0
 collision_mask = 2
 monitorable = false

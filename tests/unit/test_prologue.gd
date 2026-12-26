@@ -404,14 +404,14 @@ func test_point_blank_route_dad_goalpost_lou() -> void:
 	# Board, hand truck, garage, Mom's hint; no lesson yet (the walkthrough's
 	# garage steps, minus its walk out the door).
 	assert_true(await walk.call(&"arrive", P.MORALES_HOUSE), "the kitchen")
-	await walk.call(&"place", Vector2(270, 276))
+	await walk.call(&"place", Walkthrough.GARAGE_YARD)
 	await walk.call(&"settle")
 	await walk.call(&"use_prop", walk.call(&"node", "Board"), Vector2.DOWN)
 	await walk.call(&"settle")
 	assert_true(GameState.is_flag_set(&"pro_hand_truck_asked"), "asked about the hand truck")
-	await walk.call(&"place", Vector2(90, 256), Vector2.UP)
+	await walk.call(&"place", Walkthrough.GARAGE_DOOR, Vector2.UP)
 	assert_true(GameState.is_flag_set(&"pro_garage_checked"), "garage checked")
-	await walk.call(&"place", Vector2(200, 300))
+	await walk.call(&"place", Walkthrough.GARAGE_MOM)
 	await walk.call(&"settle")
 	assert_true(GameState.is_flag_set(&"pro_mom_hint"), "Mom's hint")
 	var lvl: PrologueScene = walk.call(&"level")
@@ -436,7 +436,7 @@ func test_point_blank_route_dad_goalpost_lou() -> void:
 	await walk.call(&"until_free")
 	assert_true(GameState.is_flag_set(&"pro_lesson_done"), "the second sequence lands")
 	await walk.call(&"settle")
-	await walk.call(&"place", Vector2(300, 352), Vector2.DOWN)
+	await walk.call(&"place", Walkthrough.GARAGE_MAT, Vector2.DOWN)
 	# The street: "CAR!", the west post at point-blank, GAME ON!, the net back.
 	assert_true(await walk.call(&"reach", P.STREET), "out the door onto the street")
 	await walk.call(&"settle")
@@ -687,13 +687,21 @@ func test_no_art_backed_prop_shows_its_placeholder_after_a_resize() -> void:
 ## get behind is redrawn in front of him, and its feet are solid.
 func test_painted_furniture_covers_whoever_is_behind_it_and_blocks_its_feet() -> void:
 	for entry: Array in [[P.MALBA_HOUSE, "ForeTable", "kitchens"], [P.MALBA_HOUSE, "ForeNearChair", "kitchens"],
-			[P.MORALES_HOUSE, "ForeChair", "kitchens"], [P.BAKERY, "ForeCase", "whitestone"], [FathersHandsMemory.SCENE, "ForeChair", "kitchens"]]:
+			[P.BAKERY, "ForeCase", "whitestone"]]:
 		var room: Node = (load(entry[0]) as PackedScene).instantiate()
 		var piece: Polygon2D = room.get_node_or_null(NodePath("World/" + str(entry[1]))) as Polygon2D
 		assert_true(piece != null and (room.get_node(^"World") as Node2D).y_sort_enabled, "%s in the y-sort" % [entry])
 		if piece != null:
 			assert_true(piece.texture.resource_path.ends_with("%s.png" % entry[2]), "cut from the backdrop, no copy")
 		room.free()
+	# The Morales kitchen's furniture stands on its own, not cut from the backdrop.
+	for path: String in [P.MORALES_HOUSE, FathersHandsMemory.SCENE]:
+		var kitchen: Node = (load(path) as PackedScene).instantiate()
+		assert_true((kitchen.get_node(^"World") as Node2D).y_sort_enabled)
+		for piece: String in ["Table", "NearChair"]:
+			var prop: StoryProp = kitchen.get_node(NodePath("World/" + piece))
+			assert_true(prop.art != null and prop.solid and prop.art_rect.end.y == 0.0, "%s stands on its base" % piece)
+		kitchen.free()
 	for entry: Array in [[P.MALBA_HOUSE, [Vector2(60, 310), Vector2(110, 290)]], [P.ALEX_ROOM, [Vector2(100, 222), Vector2(440, 220)]],
 			[P.SERGIO_ROOM, [Vector2(345, 275)]], [P.BAKERY, [Vector2(400, 258)]]]:
 		var room: Node2D = (load(entry[0]) as PackedScene).instantiate()

@@ -28,7 +28,8 @@ const SCENE: String = PROLOGUE_DIR + "fathers_hands_memory.tscn"
 ## Where his father stood waiting for the coffee in 1990 (morales_house.gd).
 ## The 2002 Morales apartment on 14th Avenue (tools/build_whitestone.gd).
 const APARTMENT_LEVEL: String = "res://src/levels/whitestone/morales_apartment.tscn"
-const FATHER_SPOT: Vector2 = Vector2(432, 262)
+const FATHER_SPOT: Vector2 = Vector2(364, 180)
+const MEMORY_WASH: Color = Color(0.79, 0.69, 0.58)
 const CATCHES: Array[StringName] = [PalmDrill.RIGHT, PalmDrill.RIGHT, PalmDrill.LEFT]
 const MEMORY_PORTRAITS: Dictionary[String, String] = {
 	"father": PORTRAITS + "dad_1990_", "sergio": PORTRAITS + "sergio_1990_",
@@ -186,6 +187,9 @@ func _leave() -> void:
 
 func _set_memory_visible(value: bool) -> void:
 	_memory_tint.visible = value
+	# The dinette stands in front of the wash, so it takes the colour itself.
+	for piece: StringName in [&"Table", &"NearChair"]:
+		(world_node(piece) as CanvasItem).modulate = MEMORY_WASH if value else Color.WHITE
 	_armchair.set_present(value)
 	_father.set_present(value)
 	_young_sergio.set_present(value)

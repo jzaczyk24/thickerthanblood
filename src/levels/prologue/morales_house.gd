@@ -2,8 +2,9 @@ extends PrologueScene
 ## Prologue 1 / The garage. Saturday afternoon in the Morales kitchen.
 ##
 ## Dad is fighting a long board in through the garage door; Mom is at the
-## table with a new pair of shoes. James's kitchen background; the garage is
-## the open door on the left. The way out is the bottom of the room. Help Dad, ask for the hand truck, find the garage
+## table with a new pair of shoes. James's kitchen, laid out again at
+## people scale (tools/scale/bake_morales_kitchen.py); the garage is the open
+## door on the left. The way out is the bottom of the room. Help Dad, ask for the hand truck, find the garage
 ## empty, hear from Mom where it went, then head out the front door to meet
 ## Alex. Shoes and a second word with Dad are optional. No music.
 ##
@@ -15,18 +16,21 @@ extends PrologueScene
 ## counter, a Gloria Pizza plate; a JHS 914 gym shirt over a chair.
 
 ## Where Dad waits for the coffee, and where Sergio squares up to him.
-const COFFEE_SPOT: Vector2 = Vector2(432, 262)
-const SQUARE_UP: Vector2 = Vector2(380, 262)
+const COFFEE_SPOT: Vector2 = Vector2(364, 180)
+const SQUARE_UP: Vector2 = Vector2(312, 180)
 ## The silverware drawer, right between them.
-const DRAWER: Vector2 = Vector2(406, 266)
+const DRAWER: Vector2 = Vector2(338, 180)
 const LESSON: Array[StringName] = [PalmDrill.LEFT, PalmDrill.LEFT, PalmDrill.RIGHT]
+## Where Dad stands to measure the board once it is on the chairs: each end.
+const LEFT_END: Vector2 = Vector2(174, 242)
+const RIGHT_END: Vector2 = Vector2(312, 242)
 ## Where the board's base ends up, between the two chairs (above them in the
 ## draw order), and where its art rides: in two pairs of hands while it's
 ## carried, then down on the seats.
-const BOARD_ON_CHAIRS: Vector2 = Vector2(217, 318)
-const BOARD_ON_FLOOR_Y: float = -6.0
-const BOARD_HELD_Y: float = -34.0
-const BOARD_RESTING_Y: float = -55.0
+const BOARD_ON_CHAIRS: Vector2 = Vector2(243, 238)
+const BOARD_ON_FLOOR_Y: float = -5.0
+const BOARD_HELD_Y: float = -36.0
+const BOARD_RESTING_Y: float = -31.0
 
 @onready var _dad: Npc = %Dad
 @onready var _mom: Npc = %Mom
@@ -54,7 +58,7 @@ func _begin() -> void:
 		# Back in the kitchen after the board: it's on the chairs.
 		_board.global_position = BOARD_ON_CHAIRS
 		_board.set_interactive(false)
-		_dad.global_position = Vector2(120, 322)
+		_dad.global_position = LEFT_END
 		_dad.reset_physics_interpolation()
 		_dad.face(Direction8.EAST)
 	else:
@@ -190,8 +194,8 @@ func _mom_needs_the_drawer() -> void:
 	var mom_was: Vector2 = _mom.global_position
 	await _mom.walk_to(DRAWER + Vector2(0, 30), 80.0)
 	var apart: Tween = create_tween().set_parallel()
-	apart.tween_property(player, ^"global_position:x", SQUARE_UP.x - 26.0, 0.3)
-	apart.tween_property(_dad, ^"global_position:x", COFFEE_SPOT.x + 26.0, 0.3)
+	apart.tween_property(player, ^"global_position:x", SQUARE_UP.x - 14.0, 0.3)
+	apart.tween_property(_dad, ^"global_position:x", COFFEE_SPOT.x + 14.0, 0.3)
 	await apart.finished
 	await _mom.walk_to(DRAWER + Vector2(0, 4), 60.0)
 	_mom.face(Direction8.NORTH)
@@ -219,7 +223,7 @@ func _carry_board() -> void:
 		await say(&"start")
 		lock()
 	_board.set_interactive(false)
-	await walk_player_to(_board.global_position + Vector2(98, 8), 90.0, Vector2.LEFT)
+	await walk_player_to(_board.global_position + Vector2(66, 6), 90.0, Vector2.LEFT)
 	_dad.face(Direction8.EAST)
 	# Each takes an end.
 	pose(player, &"carry", true, true)
@@ -239,14 +243,22 @@ func _carry_board() -> void:
 		player.scripted_moving = false
 		_dad.show_walking(Direction8.EAST, false)
 		await wait(0.12)
-	# Down onto the two chairs.
+	# Down onto the two chairs, each of them still holding an end.
+	var bring: Vector2 = BOARD_ON_CHAIRS - _board.global_position
 	var drop: Tween = create_tween().set_parallel()
-	drop.tween_property(_board, ^"global_position", BOARD_ON_CHAIRS, 0.7)
-	drop.tween_property(_board.art_sprite, ^"position:y", BOARD_RESTING_Y, 0.7)
+	player.scripted_moving = true
+	_dad.show_walking(Direction8.EAST, true)
+	for who: Node2D in [_board, player, _dad]:
+		drop.tween_property(who, ^"global_position", who.global_position + bring, 0.8)
 	await drop.finished
+	player.scripted_moving = false
+	_dad.show_walking(Direction8.EAST, false)
+	var down: Tween = create_tween()
+	down.tween_property(_board.art_sprite, ^"position:y", BOARD_RESTING_Y, 0.25)
+	await down.finished
 	unpose(player)
 	unpose(_dad)
-	await _dad.walk_to(Vector2(120, 322), 60.0)
+	await _dad.walk_to(LEFT_END, 60.0)
 	_dad.face(Direction8.EAST)
 	GameState.set_flag(&"pro_board_carried")
 	await say(&"hand_truck")
@@ -260,7 +272,7 @@ func _check_garage() -> void:
 	if not GameState.is_flag_set(&"pro_hand_truck_asked") or GameState.is_flag_set(&"pro_garage_checked"):
 		return
 	GameState.set_flag(&"pro_garage_checked")
-	_dad.global_position = Vector2(312, 322)
+	_dad.global_position = RIGHT_END
 	_dad.reset_physics_interpolation()
 	_dad.face(Direction8.WEST)
 	_mom_zone.enabled = true

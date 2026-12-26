@@ -33,6 +33,14 @@ const SHOP: String = "res://data/shops/pizzeria.tres"
 const COUNTER_COLOR: Color = Color(0.55, 0.35, 0.2)
 const TABLE_COLOR: Color = Color(0.75, 0.7, 0.6)
 
+## The counter's foot: 12 px nearer than its old one, for a 47 px ledge
+## (Playtest 06 scale standard, docs/production/scale.md). The clerk stays put.
+const COUNTER_BASE: Vector2 = Vector2(SIZE.x * TILE / 2.0, 160.0)
+const CLERK_Y: float = 122.0
+const TABLES: Array[Vector2] = [Vector2(128, 280), Vector2(512, 280)]
+const CHAIR_BEHIND: Vector2 = Vector2(0, -26)
+const CHAIR_BEFORE: Vector2 = Vector2(0, 22)
+
 
 func _initialize() -> void:
 	var tile_set: TileSet = load("res://assets/placeholder/tiles/street_tiles.tres")
@@ -73,10 +81,17 @@ func _initialize() -> void:
 			InteriorShell.Floor.TILE_CHECK, Color(0.86, 0.82, 0.74), Color(0.72, 0.36, 0.3))
 
 	var block_scene: PackedScene = load("res://src/world/props/placeholder_block.tscn")
-	_add_block(root, world, block_scene, "Counter", Vector2(SIZE.x * TILE / 2.0, 5 * TILE - Parts.COUNTER_APRON), Vector2(12 * TILE, 40), 32.0, COUNTER_COLOR, &"pizza_counter")
-	Parts.add_counter_apron(root, world, Vector2(SIZE.x * TILE / 2.0, 5 * TILE - Parts.COUNTER_APRON), 12 * TILE)
-	_add_block(root, world, block_scene, "Table1", Vector2(4 * TILE, 8.5 * TILE), Vector2(48, 32), 24.0, TABLE_COLOR, &"cafe_table")
-	_add_block(root, world, block_scene, "Table2", Vector2(16 * TILE, 8.5 * TILE), Vector2(48, 32), 24.0, TABLE_COLOR, &"cafe_table")
+	# Every block's base and footprint is the one in docs/art05/manifest.json.
+	_add_block(root, world, block_scene, "Counter", COUNTER_BASE, Vector2(12 * TILE, 52), 44.0, COUNTER_COLOR, &"pizza_counter")
+	Parts.add_counter_apron(root, world, COUNTER_BASE, 12 * TILE)
+	var blocks: PackedStringArray = ["Counter"]
+	for n: int in TABLES.size():
+		var at: Vector2 = TABLES[n]
+		var table: String = "Table%d" % (n + 1)
+		_add_block(root, world, block_scene, table, at, Vector2(72, 38), 30.0, TABLE_COLOR, &"cafe_table")
+		_add_block(root, world, block_scene, table + "BackChair", at + CHAIR_BEHIND, Vector2(30, 46), 10.0, TABLE_COLOR)
+		_add_block(root, world, block_scene, table + "FrontChair", at + CHAIR_BEFORE, Vector2(30, 46), 10.0, TABLE_COLOR)
+		blocks.append_array([table, table + "BackChair", table + "FrontChair"])
 
 	# Exit: a strip at the bottom of the doorway; the arrival spawn sits above it.
 	var door_left: float = DOOR_COLUMNS[0] * TILE
@@ -108,12 +123,12 @@ func _initialize() -> void:
 	var box: CanvasLayer = Parts.add_dialogue_box(root, player)
 	var shop_menu: CanvasLayer = Parts.add_menus(root, player)
 	# Behind the counter; the talk area reaches over it to the customer side.
-	var counter_guy: Node2D = Parts.add_npc(root, world, "CounterGuy", Vector2(SIZE.x * TILE / 2.0, 5 * TILE - Parts.COUNTER_APRON - Parts.CLERK_BEHIND), COUNTER_DIALOGUE, box, 32.0)
+	var counter_guy: Node2D = Parts.add_npc(root, world, "CounterGuy", Vector2(COUNTER_BASE.x, CLERK_Y), COUNTER_DIALOGUE, box, 44.0)
 	counter_guy.set(&"frames", load("res://assets/characters/townsfolk/pizza_counter_guy_frames.tres"))
 	counter_guy.set(&"shop", load(SHOP))
 	counter_guy.set(&"shop_menu", shop_menu)
 
-	Parts.add_room_art(root, world, "pizzeria", ["Counter", "Table1", "Table2"])
+	Parts.add_room_art(root, world, "pizzeria", blocks)
 
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)

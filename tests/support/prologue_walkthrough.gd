@@ -19,6 +19,13 @@ extends RefCounted
 
 const P := preload("res://src/levels/prologue/prologue_scene.gd")
 
+## Where to stand in the Morales kitchen: by Dad and the board, at the garage
+## door, on the way back past Mom, and on the mat.
+const GARAGE_YARD: Vector2 = Vector2(236, 210)
+const GARAGE_DOOR: Vector2 = Vector2(141, 168)
+const GARAGE_MOM: Vector2 = Vector2(230, 290)
+const GARAGE_MAT: Vector2 = Vector2(320, 322)
+
 var tree: SceneTree
 ## Called with a beat name at moments worth a screenshot.
 var on_beat: Callable = func(_name: String) -> void: pass
@@ -287,7 +294,7 @@ func garage(options: Dictionary) -> void:
 		if not flag(&"pro_shoes_seen"):
 			fail("didn't look at the shoes")
 	# Toward Dad and the board: "Get that end, would you?"
-	await place(Vector2(270, 276))
+	await place(GARAGE_YARD)
 	await settle()
 	await use_prop(node("Board"), Vector2.DOWN)
 	await settle()
@@ -299,15 +306,15 @@ func garage(options: Dictionary) -> void:
 		if options.get("dad_again", true):
 			await use_npc(node("Dad"), Vector2.LEFT)
 			await settle()
-	await place(Vector2(90, 256), Vector2.UP)
+	await place(GARAGE_DOOR, Vector2.UP)
 	if not flag(&"pro_garage_checked"):
 		fail("garage not checked")
-	await place(Vector2(200, 300))
+	await place(GARAGE_MOM)
 	await settle()
 	if not flag(&"pro_mom_hint"):
 		fail("Mom never said where the hand truck is")
 	on_beat.call("1_way_out")
-	await place(Vector2(300, 352), Vector2.DOWN)
+	await place(GARAGE_MAT, Vector2.DOWN)
 
 
 ## Dad's palms by the stove: left, left, right. The first right sails past;

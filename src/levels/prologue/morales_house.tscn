@@ -1,12 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/levels/prologue/morales_house.gd" id="1_c1009"]
-[ext_resource type="Texture2D" path="res://assets/environment/prologue/kitchens.png" id="2_e464e"]
+[ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/morales/room.png" id="2_a29d9"]
 [ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_d652d"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="4_db2e3"]
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="5_2d5c3"]
+[ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/morales/table.png" id="6_f156e"]
+[ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/morales/near_chair.png" id="7_ca440"]
 [ext_resource type="Texture2D" path="res://assets/environment/prologue/before_eleven/props/board.png" id="6_0acee"]
-[ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/props/chair.png" id="7_8bbff"]
+[ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/morales/wood_chair.png" id="9_83965"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_1c9b1"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/dad_frames.tres" id="9_b9217"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/mom_frames.tres" id="10_0eecc"]
@@ -16,10 +18,6 @@
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="14_c1306"]
 [ext_resource type="Script" path="res://src/world/story_zone.gd" id="15_1f72f"]
 [ext_resource type="Script" path="res://src/world/props/exit_cue.gd" id="16_2b71b"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bff8d"]
-atlas = ExtResource("2_e464e")
-region = Rect2(0, 0, 1182, 665)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_e7719"]
 normal = Vector2(0, 1)
@@ -35,13 +33,13 @@ normal = Vector2(-1, 0)
 distance = -640.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_22596"]
-size = Vector2(250, 50)
+size = Vector2(160, 52)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b52dd"]
-size = Vector2(100, 16)
+size = Vector2(54, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c8cfc"]
-size = Vector2(130, 126)
+size = Vector2(90, 184)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_61723"]
 size = Vector2(96, 24)
@@ -61,8 +59,8 @@ color = Color(0.08, 0.08, 0.09, 1)
 
 [node name="Backdrop" type="Sprite2D" parent="Ground" unique_id=578900438]
 texture_filter = 2
-scale = Vector2(0.54145515, 0.5413534)
-texture = SubResource("AtlasTexture_bff8d")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_a29d9")
 centered = false
 
 [node name="Bounds" type="StaticBody2D" parent="." unique_id=595708180]
@@ -85,75 +83,111 @@ y_sort_enabled = true
 
 [node name="Player" parent="World" unique_id=1177115197 instance=ExtResource("3_d652d")]
 unique_name_in_owner = true
-position = Vector2(340, 302)
+position = Vector2(330, 280)
 
 [node name="Solid1" parent="World" unique_id=823419900 instance=ExtResource("4_db2e3")]
-position = Vector2(320, 234)
-size = Vector2(640, 234)
+position = Vector2(320, 146)
+size = Vector2(640, 146)
 color = Color(0, 0, 0, 0)
 
 [node name="Solid2" parent="World" unique_id=199268839 instance=ExtResource("4_db2e3")]
-position = Vector2(554, 360)
-size = Vector2(172, 164)
+position = Vector2(48, 360)
+size = Vector2(96, 360)
 color = Color(0, 0, 0, 0)
 
-[node name="ForeChair" type="Polygon2D" parent="World" unique_id=81303060]
-texture_filter = 2
-position = Vector2(0, 320)
-texture = ExtResource("2_e464e")
-polygon = PackedVector2Array(468, -118, 473, -123, 492, -127, 499, -123, 501, -108, 494, -103, 496, -85, 497, -66, 507, -67, 524, -45, 528, -40, 498, -36, 494, 15, 488, 15, 490, -32, 482, -43, 475, -6, 467, -5, 473, -40, 479, -50, 475, -70)
-uv = PackedVector2Array(864.33746, 373.1389, 873.57184, 363.90277, 908.6625, 356.5139, 921.5906, 363.90277, 925.28436, 391.6111, 912.3562, 400.84723, 916.05, 434.09723, 917.89685, 469.19443, 936.3656, 467.34723, 967.76245, 507.9861, 975.14996, 517.2222, 919.7437, 524.6111, 912.3562, 618.81946, 901.27496, 618.81946, 904.96875, 532, 890.1937, 511.68054, 877.2656, 580.0278, 862.4906, 581.875, 873.57184, 517.2222, 884.6531, 498.75, 877.2656, 461.80554)
+[node name="Solid3" parent="World" unique_id=1012942623 instance=ExtResource("4_db2e3")]
+position = Vector2(592, 360)
+size = Vector2(96, 360)
+color = Color(0, 0, 0, 0)
+
+[node name="Solid4" parent="World" unique_id=388381120 instance=ExtResource("4_db2e3")]
+position = Vector2(320, 360)
+size = Vector2(640, 30)
+color = Color(0, 0, 0, 0)
+
+[node name="Table" parent="World" unique_id=1706883017 instance=ExtResource("4_db2e3")]
+unique_name_in_owner = true
+position = Vector2(482, 232)
+script = ExtResource("5_2d5c3")
+label_text = ""
+solid = true
+interactive = false
+reach = Vector2(40, 40)
+art = ExtResource("6_f156e")
+art_rect = Rect2(-51.75, -71, 103.5, 71)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(108, 86)
+color = Color(0, 0, 0, 0)
+
+[node name="NearChair" parent="World" unique_id=879094987 instance=ExtResource("4_db2e3")]
+unique_name_in_owner = true
+position = Vector2(511, 252)
+script = ExtResource("5_2d5c3")
+label_text = ""
+solid = true
+interactive = false
+reach = Vector2(40, 40)
+art = ExtResource("7_ca440")
+art_rect = Rect2(-15.25, -43.5, 30.5, 43.5)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(30, 12)
+color = Color(0, 0, 0, 0)
+
+[node name="Solid7" parent="World" unique_id=1927906145 instance=ExtResource("4_db2e3")]
+position = Vector2(537, 232)
+size = Vector2(14, 86)
+color = Color(0, 0, 0, 0)
 
 [node name="Board" parent="World" unique_id=1293458096 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(187, 254)
+position = Vector2(205, 188)
 script = ExtResource("5_2d5c3")
 label_text = "BOARD"
 solid = true
 interactive = true
-reach = Vector2(200, 44)
+reach = Vector2(132, 44)
 art = ExtResource("6_0acee")
-art_rect = Rect2(-90, -42, 180, 14)
+art_rect = Rect2(-56, -34, 112, 9)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(180, 8)
+size = Vector2(112, 8)
 color = Color(0.82, 0.68, 0.44, 1)
 
 [node name="Chair1" parent="World" unique_id=310377184 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(157, 316)
+position = Vector2(207, 236)
 script = ExtResource("5_2d5c3")
 label_text = "CHAIR"
 solid = true
 interactive = false
 reach = Vector2(40, 40)
-art = ExtResource("7_8bbff")
-art_rect = Rect2(-27, -88, 54, 88)
+art = ExtResource("9_83965")
+art_rect = Rect2(-13.25, -47.5, 26.5, 47.5)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(26, 16)
+size = Vector2(20, 12)
 color = Color(0.5, 0.36, 0.24, 1)
 
 [node name="Chair2" parent="World" unique_id=1664226555 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(277, 316)
+position = Vector2(279, 236)
 script = ExtResource("5_2d5c3")
 label_text = "CHAIR"
 solid = true
 interactive = false
 reach = Vector2(40, 40)
-art = ExtResource("7_8bbff")
-art_rect = Rect2(-27, -88, 54, 88)
+art = ExtResource("9_83965")
+art_rect = Rect2(-13.25, -47.5, 26.5, 47.5)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(26, 16)
+size = Vector2(20, 12)
 color = Color(0.5, 0.36, 0.24, 1)
 
 [node name="Shoes" parent="World" unique_id=601369480 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(567, 250)
+position = Vector2(470, 214)
 script = ExtResource("5_2d5c3")
 label_text = ""
 solid = false
 interactive = true
-reach = Vector2(260, 100)
+reach = Vector2(150, 90)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
@@ -162,7 +196,7 @@ color = Color(0, 0, 0, 0)
 
 [node name="Coffee" parent="World" unique_id=2028652633 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(521, 144)
+position = Vector2(371, 104)
 script = ExtResource("5_2d5c3")
 label_text = "COFFEE"
 solid = false
@@ -176,7 +210,7 @@ color = Color(0, 0, 0, 0)
 
 [node name="GloriaPlate" parent="World" unique_id=947981366 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(418, 145)
+position = Vector2(304, 104)
 script = ExtResource("5_2d5c3")
 label_text = "GLORIA PIZZA PLATE"
 solid = false
@@ -185,12 +219,12 @@ reach = Vector2(40, 40)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(20, 5)
+size = Vector2(12, 4)
 color = Color(0, 0, 0, 0)
 
 [node name="GymShirt" parent="World" unique_id=2110507865 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(565, 204)
+position = Vector2(481, 174)
 script = ExtResource("5_2d5c3")
 label_text = "JHS 914 GYM SHIRT (MORALES)"
 solid = false
@@ -199,25 +233,25 @@ reach = Vector2(40, 40)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(22, 18)
+size = Vector2(14, 12)
 color = Color(0, 0, 0, 0)
 
 [node name="Dad" parent="World" unique_id=1792967552 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_1c9b1")]
 unique_name_in_owner = true
-position = Vector2(89, 240)
+position = Vector2(138, 172)
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
 frames = ExtResource("9_b9217")
 
 [node name="Mom" parent="World" unique_id=1005118446 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_1c9b1")]
 unique_name_in_owner = true
-position = Vector2(446, 330)
+position = Vector2(414, 262)
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
 frames = ExtResource("10_0eecc")
 
 [node name="Spawn_kitchen" type="Marker2D" parent="World" unique_id=566250215]
-position = Vector2(340, 302)
+position = Vector2(330, 280)
 script = ExtResource("11_2ebb3")
 id = &"kitchen"
 facing = Vector2(-1, 0)
@@ -239,7 +273,7 @@ player = NodePath("../World/Player")
 
 [node name="YardZone" type="Area2D" parent="." unique_id=758263615]
 unique_name_in_owner = true
-position = Vector2(155, 259)
+position = Vector2(184, 172)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -250,7 +284,7 @@ shape = SubResource("RectangleShape2D_22596")
 
 [node name="GarageZone" type="Area2D" parent="." unique_id=1154973378]
 unique_name_in_owner = true
-position = Vector2(90, 242)
+position = Vector2(141, 153)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -261,7 +295,7 @@ shape = SubResource("RectangleShape2D_b52dd")
 
 [node name="MomZone" type="Area2D" parent="." unique_id=660671380]
 unique_name_in_owner = true
-position = Vector2(215, 297)
+position = Vector2(231, 238)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -272,12 +306,12 @@ shape = SubResource("RectangleShape2D_c8cfc")
 
 [node name="FrontDoor" type="Node2D" parent="." unique_id=1269872344]
 unique_name_in_owner = true
-position = Vector2(320, 360)
+position = Vector2(320, 330)
 script = ExtResource("16_2b71b")
 
 [node name="FrontDoorZone" type="Area2D" parent="." unique_id=1072444080]
 unique_name_in_owner = true
-position = Vector2(320, 348)
+position = Vector2(320, 318)
 collision_layer = 0
 collision_mask = 2
 monitorable = false

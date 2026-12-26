@@ -1,0 +1,356 @@
+{
+	"about": "Playtest 06 shared scale standard: what each room's furniture should measure beside an adult, and where to measure it. Read by tests/smoke/scale_capture.gd (pictures and the measured table) and tests/unit/test_scale_standard.gd. Room pixels at 640 x 360. floor = the object's own floor contact, edge = its near working edge (never the back of a tabletop or the top of the PNG). Verdicts are worked out from the ranges; status is only for a landmark that can't be judged by them.",
+	"ruler": {
+		"frames": "res://assets/characters/sergio/sergio_frames.tres",
+		"height": 79
+	},
+	"standard": {
+		"door": {
+			"what": "Door opening, sill to inside lintel",
+			"range": [
+				92,
+				104
+			]
+		},
+		"counter": {
+			"what": "Kitchen counter or sink rim",
+			"range": [
+				39,
+				46
+			]
+		},
+		"service": {
+			"what": "Retail service ledge",
+			"range": [
+				43,
+				51
+			]
+		},
+		"tabletop": {
+			"what": "Desk or dining tabletop",
+			"range": [
+				32,
+				38
+			]
+		},
+		"seat": {
+			"what": "Chair seat or mattress edge",
+			"range": [
+				19,
+				25
+			]
+		},
+		"chair_back": {
+			"what": "Dining chair back",
+			"range": [
+				38,
+				47
+			]
+		},
+		"table_width": {
+			"what": "Two-person tabletop width",
+			"range": [
+				68,
+				84
+			]
+		}
+	},
+	"rooms": {
+		"morales_kitchen": {
+			"scene": "res://src/levels/prologue/morales_house.tscn",
+			"spawn": "kitchen",
+			"stage": "garage",
+			"flags": [
+				"pro_dad_asked",
+				"pro_board_carried",
+				"pro_hand_truck_asked"
+			],
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						330,
+						280
+					],
+					"face": [
+						-1,
+						0
+					]
+				},
+				{
+					"name": "sink",
+					"at": [
+						284,
+						166
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "board",
+					"at": [
+						326,
+						242
+					],
+					"face": [
+						-1,
+						0
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						320,
+						300
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "garage door",
+					"kind": "door",
+					"x": 121,
+					"floor": 152,
+					"edge": 53.7,
+					"beside": 108,
+					"before": 186.8,
+					"label": [
+						-22,
+						-40
+					]
+				},
+				{
+					"id": "sink rim",
+					"kind": "counter",
+					"x": 262,
+					"floor": 152.3,
+					"edge": 107.3,
+					"beside": 240,
+					"before": 85.6
+				},
+				{
+					"id": "dinette top",
+					"kind": "tabletop",
+					"x": 470,
+					"floor": 232,
+					"edge": 197.6,
+					"before": 86.6,
+					"label": [
+						-6,
+						12
+					]
+				},
+				{
+					"id": "dinette width",
+					"kind": "table_width",
+					"x": 482,
+					"edge": 176,
+					"width": 78.1,
+					"before": 148,
+					"note": "before: cut off by the frame"
+				},
+				{
+					"id": "red chair seat",
+					"kind": "seat",
+					"x": 441,
+					"floor": 226.5,
+					"edge": 205.5,
+					"before": 54.2,
+					"label": [
+						-90,
+						12
+					]
+				},
+				{
+					"id": "red chair back",
+					"kind": "chair_back",
+					"x": 528,
+					"floor": 252,
+					"edge": 209,
+					"before": 111,
+					"label": [
+						-30,
+						24
+					]
+				},
+				{
+					"id": "wood chair seat",
+					"kind": "seat",
+					"x": 207,
+					"floor": 236,
+					"edge": 216.8,
+					"before": 34.9,
+					"label": [
+						-90,
+						16
+					]
+				},
+				{
+					"id": "wood chair back",
+					"kind": "chair_back",
+					"x": 279,
+					"floor": 236,
+					"edge": 189.5,
+					"before": 84,
+					"beside": 336,
+					"label": [
+						4,
+						-8
+					]
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						388,
+						236
+					],
+					"face": [
+						1,
+						0
+					],
+					"prompt": "Check"
+				}
+			]
+		},
+		"jimmys_pizza": {
+			"scene": "res://src/levels/pizzeria/pizzeria.tscn",
+			"spawn": "entrance",
+			"references": [
+				{
+					"what": "seated diner (reference only)",
+					"frames": "res://assets/characters/prologue/ettore_1990_frames.tres",
+					"animation": "pose_sit",
+					"at": [
+						128,
+						255
+					]
+				}
+			],
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						320,
+						350
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "counter",
+					"at": [
+						330,
+						188
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "table",
+					"at": [
+						190,
+						282
+					],
+					"face": [
+						-1,
+						0
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						320,
+						340
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "service ledge",
+					"kind": "service",
+					"x": 430,
+					"floor": 160,
+					"edge": 113,
+					"beside": 470,
+					"before": 35
+				},
+				{
+					"id": "table top",
+					"kind": "tabletop",
+					"x": 512,
+					"floor": 280,
+					"edge": 243,
+					"before": 21,
+					"label": [
+						30,
+						0
+					]
+				},
+				{
+					"id": "table width",
+					"kind": "table_width",
+					"x": 512,
+					"edge": 226,
+					"width": 72,
+					"before": 48,
+					"label": [
+						-10,
+						-34
+					]
+				},
+				{
+					"id": "chair seat",
+					"kind": "seat",
+					"x": 120,
+					"floor": 302,
+					"edge": 282,
+					"note": "before: no chairs",
+					"label": [
+						-80,
+						8
+					]
+				},
+				{
+					"id": "chair back",
+					"kind": "chair_back",
+					"x": 512,
+					"floor": 302,
+					"edge": 256,
+					"note": "before: no chairs",
+					"label": [
+						20,
+						22
+					]
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						320,
+						190
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		}
+	}
+}

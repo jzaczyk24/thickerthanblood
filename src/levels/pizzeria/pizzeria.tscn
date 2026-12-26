@@ -14,6 +14,10 @@
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/pizzeria/prop_0.png" id="12_fa26b"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/pizzeria/prop_1.png" id="13_d6a41"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/pizzeria/prop_2.png" id="14_854dd"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/pizzeria/prop_3.png" id="15_da2a3"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/pizzeria/prop_4.png" id="16_92c78"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/pizzeria/prop_5.png" id="17_74905"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/pizzeria/prop_6.png" id="18_b7e1e"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="11_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_8eeik"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_j6de6"]
@@ -75,14 +79,14 @@ tile_set = ExtResource("2_qaer8")
 
 [node name="Counter" parent="World" unique_id=1202129644 instance=ExtResource("3_wlfsy")]
 visible = false
-position = Vector2(320, 148)
-size = Vector2(384, 40)
-footprint_height = 32.0
+position = Vector2(320, 160)
+size = Vector2(384, 52)
+footprint_height = 44.0
 color = Color(0.55, 0.35, 0.2, 1)
 style = &"pizza_counter"
 
 [node name="CounterApron" type="StaticBody2D" parent="World" unique_id=717694994]
-position = Vector2(320, 154)
+position = Vector2(320, 166)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="World/CounterApron" unique_id=255910729]
@@ -90,19 +94,47 @@ shape = SubResource("RectangleShape2D_c307a")
 
 [node name="Table1" parent="World" unique_id=84258593 instance=ExtResource("3_wlfsy")]
 visible = false
-position = Vector2(128, 272)
-size = Vector2(48, 32)
-footprint_height = 24.0
+position = Vector2(128, 280)
+size = Vector2(72, 38)
+footprint_height = 30.0
 color = Color(0.75, 0.7, 0.6, 1)
 style = &"cafe_table"
 
+[node name="Table1BackChair" parent="World" unique_id=1189819195 instance=ExtResource("3_wlfsy")]
+visible = false
+position = Vector2(128, 254)
+size = Vector2(30, 46)
+footprint_height = 10.0
+color = Color(0.75, 0.7, 0.6, 1)
+
+[node name="Table1FrontChair" parent="World" unique_id=671715468 instance=ExtResource("3_wlfsy")]
+visible = false
+position = Vector2(128, 302)
+size = Vector2(30, 46)
+footprint_height = 10.0
+color = Color(0.75, 0.7, 0.6, 1)
+
 [node name="Table2" parent="World" unique_id=186806136 instance=ExtResource("3_wlfsy")]
 visible = false
-position = Vector2(512, 272)
-size = Vector2(48, 32)
-footprint_height = 24.0
+position = Vector2(512, 280)
+size = Vector2(72, 38)
+footprint_height = 30.0
 color = Color(0.75, 0.7, 0.6, 1)
 style = &"cafe_table"
+
+[node name="Table2BackChair" parent="World" unique_id=691540067 instance=ExtResource("3_wlfsy")]
+visible = false
+position = Vector2(512, 254)
+size = Vector2(30, 46)
+footprint_height = 10.0
+color = Color(0.75, 0.7, 0.6, 1)
+
+[node name="Table2FrontChair" parent="World" unique_id=1859169404 instance=ExtResource("3_wlfsy")]
+visible = false
+position = Vector2(512, 302)
+size = Vector2(30, 46)
+footprint_height = 10.0
+color = Color(0.75, 0.7, 0.6, 1)
 
 [node name="ExitDoor" type="Area2D" parent="World" unique_id=973029289]
 position = Vector2(320, 378)
@@ -136,23 +168,43 @@ dialogue_path = "res://data/dialogue/pizzeria_counter.txt"
 dialogue_box = NodePath("../../DialogueBox")
 shop = ExtResource("9_y4en2")
 shop_menu = NodePath("../../ShopMenu")
-talk_reach = 32.0
+talk_reach = 44.0
 frames = ExtResource("10_55df9")
 
 [node name="CounterArt" parent="World" unique_id=287247757 instance=ExtResource("11_6d53c")]
-position = Vector2(320, 148)
+position = Vector2(320, 160)
 texture = ExtResource("12_fa26b")
-base = Vector2i(192, 84)
+base = Vector2i(192, 96)
 
 [node name="Table1Art" parent="World" unique_id=497538333 instance=ExtResource("11_6d53c")]
-position = Vector2(128, 272)
+position = Vector2(128, 280)
 texture = ExtResource("13_d6a41")
-base = Vector2i(24, 40)
+base = Vector2i(36, 67)
+
+[node name="Table1BackChairArt" parent="World" unique_id=1870597573 instance=ExtResource("11_6d53c")]
+position = Vector2(128, 254)
+texture = ExtResource("14_854dd")
+base = Vector2i(15, 46)
+
+[node name="Table1FrontChairArt" parent="World" unique_id=1656438045 instance=ExtResource("11_6d53c")]
+position = Vector2(128, 302)
+texture = ExtResource("15_da2a3")
+base = Vector2i(15, 46)
 
 [node name="Table2Art" parent="World" unique_id=2003435499 instance=ExtResource("11_6d53c")]
-position = Vector2(512, 272)
-texture = ExtResource("14_854dd")
-base = Vector2i(24, 40)
+position = Vector2(512, 280)
+texture = ExtResource("16_92c78")
+base = Vector2i(36, 67)
+
+[node name="Table2BackChairArt" parent="World" unique_id=64689738 instance=ExtResource("11_6d53c")]
+position = Vector2(512, 254)
+texture = ExtResource("17_74905")
+base = Vector2i(15, 46)
+
+[node name="Table2FrontChairArt" parent="World" unique_id=734749317 instance=ExtResource("11_6d53c")]
+position = Vector2(512, 302)
+texture = ExtResource("18_b7e1e")
+base = Vector2i(15, 46)
 
 [node name="Shell" type="Node2D" parent="." unique_id=534170331]
 visible = false
