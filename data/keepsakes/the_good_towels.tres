@@ -6,6 +6,6 @@
 script = ExtResource("1_oh46d")
 id = &"the_good_towels"
 display_name = "The Good Towels"
-description = "PLACEHOLDER description."
+description = ""
 usable_in_combat = false
 refuse_use_line = "Those are for company."

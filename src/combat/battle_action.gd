@@ -44,6 +44,11 @@ var item: ItemData
 var hits: Array[Hit] = []
 ## Fighters knocked out by this action, including by damage over time.
 var knocked_out: Array[Combatant] = []
+## Healing that no [member hits] entry carries, because it isn't what the
+## action did: Tina's Stabilize answering it, regeneration at the end of the
+## actor's turn. {"by": Combatant who gave it, "on": Combatant, "amount": int}.
+## For counting only: nothing decides or shows anything from it.
+var other_healing: Array[Dictionary] = []
 ## Damage over time taken by the actor at the end of its turn.
 var tick_damage: int = 0
 ## Went off after a charge that was announced on its own (ADR 0037).

@@ -24,6 +24,6 @@ passives = Array[ExtResource("3_m77qj")]([SubResource("Resource_xf4xm")])
 unique = true
 id = &"whitestone_athletic_club_jacket"
 display_name = "Whitestone Athletic Club Jacket"
-description = "PLACEHOLDER description."
+description = ""
 price = 9000
 usable_in_combat = false

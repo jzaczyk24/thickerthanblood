@@ -25,6 +25,6 @@ passives = Array[ExtResource("3_0k0aq")]([SubResource("Resource_u2bs4")])
 unique = true
 id = &"local_79_work_boots"
 display_name = "Local 912 Work Boots"
-description = "PLACEHOLDER description."
+description = ""
 price = 11000
 usable_in_combat = false

@@ -175,6 +175,8 @@ func _respond(order: StringName, action: BattleAction) -> bool:
 					worst = ally
 			var amount: int = worst.state.get_max_health() * kit().stabilize_heal_percent / 100
 			var healed: int = battle.heal(worst, amount * (100 + owner.get_stat(&"technique")) / 100)
+			if healed > 0:
+				action.other_healing.append({"by": owner, "on": worst, "amount": healed})
 			action.notes.append("Stabilize: %s recovers %d HP." % [worst.get_display_name(), healed])
 			var shown: Dictionary = cut_in(owner.get_display_name(), kit().stabilize_portrait, "")
 			shown["title"] = "Stabilize"

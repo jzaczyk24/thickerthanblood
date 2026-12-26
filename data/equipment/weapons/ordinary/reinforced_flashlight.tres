@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_31xmp")
 passives = Array[ExtResource("3_muh63")]([SubResource("Resource_xa5s1")])
 id = &"reinforced_flashlight"
 display_name = "Reinforced Flashlight"
-description = "PLACEHOLDER description."
+description = ""
 price = 2500
 usable_in_combat = false

@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_grrb7")
 passives = Array[ExtResource("3_tv3oe")]([SubResource("Resource_wjnlm")])
 id = &"folding_chair"
 display_name = "Folding Chair"
-description = "PLACEHOLDER description."
+description = ""
 price = 1500
 usable_in_combat = false

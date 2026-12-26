@@ -85,7 +85,7 @@ y_sort_enabled = true
 
 [node name="Player" parent="World" unique_id=1177115197 instance=ExtResource("3_d652d")]
 unique_name_in_owner = true
-position = Vector2(290, 315)
+position = Vector2(340, 302)
 
 [node name="Solid1" parent="World" unique_id=823419900 instance=ExtResource("4_db2e3")]
 position = Vector2(320, 234)
@@ -217,7 +217,7 @@ start_facing = 0
 frames = ExtResource("10_0eecc")
 
 [node name="Spawn_kitchen" type="Marker2D" parent="World" unique_id=566250215]
-position = Vector2(290, 315)
+position = Vector2(340, 302)
 script = ExtResource("11_2ebb3")
 id = &"kitchen"
 facing = Vector2(-1, 0)

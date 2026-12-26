@@ -17,6 +17,6 @@ modifiers = SubResource("Resource_tt73b")
 defense_bypass_percent = 30
 id = &"stiletto"
 display_name = "Stiletto"
-description = "PLACEHOLDER description."
+description = ""
 price = 4000
 usable_in_combat = false

@@ -15,6 +15,6 @@ kind = 0
 modifiers = SubResource("Resource_0nua0")
 id = &"durag"
 display_name = "Durag"
-description = "PLACEHOLDER description."
+description = ""
 price = 500
 usable_in_combat = false

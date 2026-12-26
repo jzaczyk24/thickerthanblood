@@ -12,7 +12,7 @@ script = ExtResource("2_pfbik")
 script = ExtResource("3_xl3kh")
 effect = &"call_delay"
 display_name = "TXTR"
-description = "PLACEHOLDER: shortens summon wait times (amount not set)."
+description = "Shortens summon wait times."
 affects = "Sergio's summons"
 dormant_reason = "Sergio has no summons yet."
 
@@ -25,6 +25,6 @@ tags = Array[StringName]([&"handheld_device"])
 allowed_characters = Array[StringName]([&"player"])
 id = &"txtr"
 display_name = "TXTR"
-description = "PLACEHOLDER description."
+description = ""
 price = 15000
 usable_in_combat = false

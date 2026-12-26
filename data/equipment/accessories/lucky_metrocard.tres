@@ -23,6 +23,6 @@ modifiers = SubResource("Resource_ior17")
 passives = Array[ExtResource("3_nfccc")]([SubResource("Resource_4jhek")])
 id = &"lucky_metrocard"
 display_name = "Lucky Subway Token"
-description = "PLACEHOLDER description."
+description = ""
 price = 150
 usable_in_combat = false

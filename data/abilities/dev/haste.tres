@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_dmesq")
 id = &"dev_haste"
-display_name = "PLACEHOLDER Haste"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Haste"
+description = ""
 stamina_cost = 8
 target = 2
 power_percent = 0

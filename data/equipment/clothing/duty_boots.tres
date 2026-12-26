@@ -16,6 +16,6 @@ kind = 3
 modifiers = SubResource("Resource_14jls")
 id = &"duty_boots"
 display_name = "Duty boots"
-description = "PLACEHOLDER description."
+description = ""
 price = 7000
 usable_in_combat = false

@@ -15,6 +15,6 @@ kind = 0
 modifiers = SubResource("Resource_vwe2p")
 id = &"black_fitted"
 display_name = "Black fitted"
-description = "PLACEHOLDER description."
+description = ""
 price = 2500
 usable_in_combat = false

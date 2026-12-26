@@ -16,6 +16,6 @@ kind = 4
 modifiers = SubResource("Resource_vt05g")
 id = &"lucky_chain"
 display_name = "Lucky chain"
-description = "PLACEHOLDER description."
+description = ""
 price = 600
 usable_in_combat = false

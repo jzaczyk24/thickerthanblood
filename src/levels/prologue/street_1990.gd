@@ -87,6 +87,23 @@ var _drag_toward: float = 0.0
 ## The post Sergio holds: -1 west, +1 east.
 var _grip: float = -1.0
 var _camera_rig: Node2D
+## Anywhere the loaded hand truck counts as "at the car": the sidewalk beside
+## it, both ends and the street side, as far out as the car's own collision
+## lets the cart get (playtest: pushed against the trunk, it asked to be
+## wheeled to the car).
+const CAR_LOAD_AREA := Rect2(640, 262, 354, 142)
+
+
+## The "Load stereo" offer around Ettore's car.
+class CarLoadSpot:
+	extends Interactable
+	var cart: HandTruck
+
+	func get_prompt_anchor() -> Vector2:
+		return cart.get_prompt_anchor()
+
+
+var _load_spot: CarLoadSpot
 var _door_marker: StageMarker
 var _spot_marker: StageMarker
 ## True once Sergio has answered at the front door, until he steps away.
@@ -152,6 +169,19 @@ func _setup_guidance() -> void:
 	_spot_marker.kind = StageMarker.Kind.SPOT
 	_spot_marker.position = SELLER_CART + Vector2(0, -4)
 	add_child(_spot_marker)
+	_load_spot = CarLoadSpot.new()
+	_load_spot.name = "CarLoadSpot"
+	_load_spot.cart = cart
+	_load_spot.prompt_verb = "Load stereo"
+	_load_spot.position = CAR_LOAD_AREA.get_center()
+	var load_shape := CollisionShape2D.new()
+	var load_box := RectangleShape2D.new()
+	load_box.size = CAR_LOAD_AREA.size
+	load_shape.shape = load_box
+	_load_spot.add_child(load_shape)
+	_load_spot.interacted.connect(func(_by: Node2D) -> void: _speakers_in_car())
+	add_child(_load_spot)
+	_offer_car_load()
 	for post: StoryProp in [_post_west, _post_east]:
 		post.interactable.prompt_verb = "Grab post"
 	_stereo.interactable.prompt_verb = "Load stereo"
@@ -400,6 +430,7 @@ func _physics_process(delta: float) -> void:
 		player.global_position.x = clampf(player.global_position.x, shot.position.x, shot.end.x)
 	if _spot_marker != null:
 		_guide_at_seller()
+		_offer_car_load()
 		_check_front_door()
 	_last_position = player.global_position
 
@@ -671,9 +702,30 @@ func _load_stereo() -> void:
 	_show_car(true)
 
 
+## The one test behind both the "Load stereo" prompt and the delivery: the
+## stereo is on the hand truck, in his hands, and either of them is at the car.
+func can_load_car() -> bool:
+	if not _car_zone.enabled or not cart.is_pushed() or cart.cargo != HandTruck.Cargo.STEREO:
+		return false
+	return CAR_LOAD_AREA.has_point(player.global_position) or CAR_LOAD_AREA.has_point(cart.global_position)
+
+
+## While the load is on offer it stands in for the trunk and the door, which
+## would otherwise only say to wheel the stereo over.
+func _offer_car_load() -> void:
+	var offered: bool = can_load_car()
+	if offered == _load_spot.enabled and _load_spot.collision_layer == (Interactable.LAYER_BIT if offered else 0):
+		return
+	_load_spot.enabled = offered
+	_load_spot.collision_layer = Interactable.LAYER_BIT if offered else 0
+	if _car_zone.enabled:
+		_trunk.set_interactive(not offered)
+		_car_door.set_interactive(not offered)
+
+
 ## The speakers fill the back seat. The cart won't fit.
 func _speakers_in_car() -> void:
-	if not cart.is_pushed() or cart.cargo != HandTruck.Cargo.STEREO:
+	if is_locked() or not can_load_car():
 		return
 	lock()
 	GameState.set_flag(&"pro_speakers_in_car")

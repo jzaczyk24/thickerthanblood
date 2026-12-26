@@ -26,6 +26,6 @@ passives = Array[ExtResource("3_tb3cl")]([SubResource("Resource_iq7iy")])
 unique = true
 id = &"jamaica_avenue_exclusive"
 display_name = "Jamaica Avenue Exclusive"
-description = "PLACEHOLDER description."
+description = ""
 price = 15000
 usable_in_combat = false

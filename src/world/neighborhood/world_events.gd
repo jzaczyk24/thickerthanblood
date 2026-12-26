@@ -30,7 +30,7 @@ const CODE_FLAGS: Array[StringName] = [
 ]
 const CODE_PREFIXES: Array[String] = ["quest_", "training_", "bond_rank_", "looted_", "acquired_",
 	"challenge_", "lesson_today_", "lessons_done_", "mastered_", "completed_", "completion_",
-	"walking_stick_move_", "has_item_", "moved_"]
+	"walking_stick_move_", "has_item_", "moved_", "hood_", "encounter_"]
 
 ## Teachers (ADR 0020): [code]~ do lesson_<tree>[/code] teaches one lesson a
 ## visit, up to the tree's last step; the last step is only won in that
@@ -56,6 +56,13 @@ const CHECK_ITEM: String = "check_item_"
 const GIVE_ITEM: String = "give_item_"
 const TAKE_ITEM: String = "take_item_"
 const CHECK_QUEST: String = "check_quest_"
+## [code]~ do fight_<encounter>[/code] starts data/encounters/<encounter>.tres
+## (or a dev one in a debug build) once the talking is done, unless it has
+## already been won. [code]~ do meal[/code] is a meal shared to end a story:
+## everyone's HP and SP come back.
+const FIGHT: String = "fight_"
+const ENCOUNTERS: String = "res://data/encounters/"
+const MEAL: String = "meal"
 
 ## Substory #01, Pinche Gato (Milestone 0.1, Task 19).
 const CAN_OF_TUNA: String = "res://data/items/quest/can_of_tuna.tres"
@@ -87,6 +94,12 @@ static func handle(event: StringName) -> PackedStringArray:
 		return notes
 	if name.begins_with(CHECK_ITEM) or name.begins_with(GIVE_ITEM) or name.begins_with(TAKE_ITEM):
 		return _item_event(name)
+	if name.begins_with(FIGHT):
+		request_fight(name.substr(FIGHT.length()))
+		return notes
+	if name == MEAL:
+		share_meal()
+		return notes
 	if name.begins_with(CHECK_TRAINING):
 		check_training(StringName(name.substr(CHECK_TRAINING.length())))
 		return notes
@@ -104,9 +117,7 @@ static func handle(event: StringName) -> PackedStringArray:
 	var package: ItemData = load(MISSING_DELIVERY)
 	match name:
 		"pinche_gato_fight":
-			var fight: EncounterData = load(TOUGH_GUYS)
-			if not GameState.is_flag_set(fight.get_won_flag()):
-				requested_fight = fight
+			_ask_for(load(TOUGH_GUYS) as EncounterData)
 		"give_can_of_tuna":
 			# Free, and once: the loot flag guards it, not the player's money.
 			notes.append_array(GameState.award_loot(TUNA_LOOT, [load(CAN_OF_TUNA) as ItemData]))
@@ -121,9 +132,7 @@ static func handle(event: StringName) -> PackedStringArray:
 			GameState.inventory.remove(load(CAN_OF_TUNA) as ItemData)
 		"pinche_gato_lunch":
 			# Mrs. Russo's lunch: everyone back to full health and stamina. No cash.
-			for member: CharacterState in GameState.party.members:
-				member.heal(member.get_max_health())
-				member.restore_stamina(member.get_max_stamina())
+			share_meal()
 		"check_coffee_round":
 			GameState.set_flag(&"summit_has_coffee", GameState.inventory.has(coffee, SUMMIT_ROUND))
 		"pour_coffee_round":
@@ -152,6 +161,25 @@ static func handle(event: StringName) -> PackedStringArray:
 		_:
 			push_warning("unknown world event %s" % name)
 	return notes
+
+
+static func share_meal() -> void:
+	for member: CharacterState in GameState.party.members:
+		member.heal(member.get_max_health())
+		member.restore_stamina(member.get_max_stamina())
+
+
+static func request_fight(id: String) -> void:
+	for path: String in [ENCOUNTERS + id + ".tres", ENCOUNTERS + "dev/" + id + ".tres"]:
+		if ResourceLoader.exists(path) and (not path.contains("/dev/") or OS.is_debug_build()):
+			_ask_for(load(path) as EncounterData)
+			return
+	push_warning("unknown encounter %s" % id)
+
+
+static func _ask_for(fight: EncounterData) -> void:
+	if fight != null and not GameState.is_flag_set(fight.get_won_flag()):
+		requested_fight = fight
 
 
 static func _item_event(name: String) -> PackedStringArray:

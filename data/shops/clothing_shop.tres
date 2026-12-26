@@ -9,5 +9,5 @@
 [resource]
 script = ExtResource("1_shop")
 id = &"clothing_shop"
-display_name = "PLACEHOLDER clothing and gear"
+display_name = "Clothing & Gear"
 stock = Array[Resource]([ExtResource("2_track_jacket"), ExtResource("3_leather_jacket"), ExtResource("4_aluminum_bat"), ExtResource("5_lucky_chain")])

@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_x4ty8")
 id = &"dev_dispel"
-display_name = "PLACEHOLDER Dispel"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Dispel"
+description = ""
 stamina_cost = 8
 power_percent = 0
 dispel = true

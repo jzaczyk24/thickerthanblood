@@ -3,5 +3,5 @@
 # PLACEHOLDER: a stand-in for James to replace.
 
 == start
-CREW: PLACEHOLDER: the sanitation crew, wrestling a couch onto the truck.
+CREW: Watch it. This couch isn't getting any lighter.
 -> END

@@ -3,7 +3,7 @@
 
 == start
 [if quest_substory_01_pinche_gato = 1] -> scene_2
-Man: PLACEHOLDER: Nice day.
+Man: Nice day.
 -> END
 
 == scene_2

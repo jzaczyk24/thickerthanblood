@@ -27,6 +27,6 @@ basic_power_percent = 70
 basic_recovery = 70.0
 id = &"rolled_up_newspaper"
 display_name = "Rolled-Up Newspaper"
-description = "PLACEHOLDER description."
+description = ""
 price = 100
 usable_in_combat = false

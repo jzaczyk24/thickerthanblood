@@ -109,3 +109,20 @@ func test_signature_menus_and_kit_settings() -> void:
 	assert_true(combat.get_message().contains("Boxer"))
 	assert_eq((combat.battle.party[0].kit as SergioKit).kit().neighborhoods_completed, 1, "lab settings reach the kit")
 	lab.free()
+
+
+func test_level_health_stamina_and_seed_rows() -> void:
+	var lab: CombatLab = LAB.instantiate()
+	scratch.add_child(lab)
+	lab.activate(lab.find_row("level"))
+	lab.activate(lab.find_row("hp"))
+	lab.activate(lab.find_row("sp"))
+	lab.activate(lab.find_row("seed"))
+	assert_eq(lab.fight_seed, 2003)
+	var combat: CombatScene = lab.start_fight()
+	var sergio: CharacterState = lab.last_party.members[0]
+	assert_eq(sergio.get_level(), 2)
+	assert_eq(sergio.health, sergio.get_max_health() * 75 / 100)
+	assert_eq(sergio.stamina, sergio.get_max_stamina() * 75 / 100)
+	combat.free()
+	lab.free()

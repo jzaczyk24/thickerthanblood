@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_eph4p")
 id = &"ai_guard_break"
-display_name = "PLACEHOLDER Guard Break"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Guard Break"
+description = ""
 stamina_cost = 8
 power_percent = 100
 guard_break = true

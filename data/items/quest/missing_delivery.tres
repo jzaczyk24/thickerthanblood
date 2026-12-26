@@ -6,6 +6,6 @@
 script = ExtResource("1_2hg2y")
 id = &"missing_delivery"
 display_name = "Missing Delivery"
-description = "PLACEHOLDER description."
+description = ""
 usable_in_combat = false
 quest_item = true

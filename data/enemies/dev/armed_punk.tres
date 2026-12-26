@@ -18,7 +18,7 @@ luck = 4
 [resource]
 script = ExtResource("3_pepmq")
 id = &"armed_punk"
-display_name = "PLACEHOLDER armed punk"
+display_name = "Armed punk"
 base_stats = SubResource("Resource_bmpw8")
 carries_handgun = true
 aggression = 35

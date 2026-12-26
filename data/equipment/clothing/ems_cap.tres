@@ -16,6 +16,6 @@ kind = 0
 modifiers = SubResource("Resource_yrjma")
 id = &"ems_cap"
 display_name = "EMS cap"
-description = "PLACEHOLDER description."
+description = ""
 price = 1200
 usable_in_combat = false

@@ -6,7 +6,7 @@
 [if quest_substory_01_pinche_gato = 3] -> scene_4
 [if quest_substory_01_pinche_gato = 4] -> stubborn
 [if quest_substory_01_pinche_gato = 5] -> tuna
-Pippo: PLACEHOLDER: Meow.
+Pippo: Meow.
 -> END
 
 == scene_4
@@ -33,7 +33,7 @@ OBJECTIVE: How do you bribe a cat...
 -> END
 
 == stubborn
-Sergio: PLACEHOLDER: He's not coming out for me.
+Sergio: He's not coming out for me.
 -> END
 
 == tuna

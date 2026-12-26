@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_t0yf4")
 id = &"lesson_flushing"
-display_name = "PLACEHOLDER lesson (flushing)"
+display_name = "Lesson: Flushing"
 repeatable = true
 training = Dictionary[StringName, int]({
 &"flushing": 1

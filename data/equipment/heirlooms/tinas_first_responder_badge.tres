@@ -27,5 +27,5 @@ sellable = false
 discardable = false
 id = &"tinas_first_responder_badge"
 display_name = "Tina’s First Responder Badge"
-description = "PLACEHOLDER description."
+description = ""
 usable_in_combat = false

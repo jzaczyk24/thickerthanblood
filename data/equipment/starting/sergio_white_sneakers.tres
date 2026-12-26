@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_4sn4l"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_s4bgv"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_eq2ak"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_qenjm"]
+
+[sub_resource type="Resource" id="Resource_nvicv"]
+script = ExtResource("2_s4bgv")
+
+[resource]
+script = ExtResource("4_qenjm")
+kind = 3
+modifiers = SubResource("Resource_nvicv")
+allowed_characters = Array[StringName]([&"player"])
+sellable = false
+discardable = false
+id = &"sergio_white_sneakers"
+display_name = "White sneakers"
+usable_in_combat = false

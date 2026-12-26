@@ -16,6 +16,6 @@ kind = 2
 modifiers = SubResource("Resource_lkl80")
 id = &"baggy_denim"
 display_name = "Baggy denim"
-description = "PLACEHOLDER description."
+description = ""
 price = 4500
 usable_in_combat = false

@@ -2,9 +2,14 @@ class_name SaveGame
 extends RefCounted
 ## The one save slot (milestone 0.1, task 20). [method snapshot] turns the
 ## live [GameStateNode] into plain data, [method restore] puts it back, and
-## [method write] / [method read] keep it in a JSON file. A missing, corrupt
-## or newer-than-known file reads as empty ({}): the game then carries on as
-## if there were no save, and never crashes.
+## [method write] / [method read] keep it in a JSON file, and never crash.
+##
+## An existing save is never silently discarded (ADR 0044). Each write keeps
+## the save before it in ".prev", and [method read] falls back to the ".tmp"
+## or ".prev" when the main file is missing or corrupt. A file this build
+## can't read is copied to ".unreadable-N" before anything overwrites it. A
+## newer-version save is never loaded. A save whose level is gone loads at
+## Whitestone's arrival point.
 ##
 ## Saved: money, every flag (story, quests, progression and looted sources
 ## all live there), where the player stands, the party with each member's
@@ -21,6 +26,8 @@ const VERSION: int = 2
 ## gets their XP, and nothing else, on loading.
 const BEFORE_XP: Array[String] = ["res://data/encounters/pizzeria_street.tres",
 		"res://data/encounters/pinche_gato_tough_guys.tres"]
+## Where a save lands whose level no longer exists: its first arrival.
+const FALLBACK_HOOD: String = "res://data/neighborhoods/whitestone.tres"
 
 ## Overridable so tests never touch the player's real save.
 static var path: String = "user://save.json"
@@ -118,11 +125,23 @@ static func restore(state: GameStateNode, data: Dictionary) -> bool:
 			member.health_changed.emit(member.health, member.get_max_health())
 			member.stamina_changed.emit(member.stamina, member.get_max_stamina())
 	var place: Dictionary = data["location"]
+	if not ResourceLoader.exists(String(place["level"])):
+		_arrive_at_fallback(state)
+		return true
 	state.set_location(String(place["level"]), StringName(String(place.get("spawn", ""))))
 	state.return_position = Vector2(float(place["x"]), float(place["y"]))
 	state.return_facing = Vector2(float(place.get("facing_x", 0.0)), float(place.get("facing_y", 1.0)))
 	state.has_return_point = true
 	return true
+
+
+static func _arrive_at_fallback(state: GameStateNode) -> void:
+	var hood: Neighborhood = load(FALLBACK_HOOD) as Neighborhood
+	var arrival: Dictionary = hood.arrival()
+	var map: Dictionary = hood.maps[String(arrival["map"])]
+	# The saved position belongs to the old level: stand at the spawn instead.
+	state.set_location(String(map["scene"]), StringName(String(arrival["spawn"])))
+	state.has_return_point = false
 
 
 ## [param data], a usable save of any known version, in today's format. A
@@ -164,54 +183,117 @@ static func _number(value: Variant, highest: float = 1.0e12) -> float:
 
 
 ## Writes [param data] to the slot, through a temporary file so a crash
-## mid-write can't leave half a save. False if it couldn't be written.
+## mid-write can't leave half a save. False if it couldn't be written, or if
+## what is there now couldn't be kept first.
 static func write(data: Dictionary) -> bool:
+	if not _keep_existing():
+		return false
 	var temp: String = path + ".tmp"
 	var file: FileAccess = FileAccess.open(temp, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(JSON.stringify(data))
+	var stored: bool = file.store_string(JSON.stringify(data))
 	file.close()
+	if not stored:
+		return false
 	# Rename straight over the old save: there is never a moment without one.
 	if rename.call(temp, path) == OK:
 		return true
 	# A platform or filesystem that won't overwrite: set the old save aside,
 	# and put it back if the new one still can't take its place.
-	var backup: String = path + ".bak"
-	if not FileAccess.file_exists(path) or rename.call(path, backup) != OK:
+	var aside: String = path + ".bak"
+	if not FileAccess.file_exists(path):
+		return false
+	# A leftover from a crash: _keep_existing has already dealt with it.
+	if FileAccess.file_exists(aside):
+		DirAccess.remove_absolute(aside)
+	if rename.call(path, aside) != OK:
 		return false
 	if rename.call(temp, path) != OK:
-		rename.call(backup, path)
+		rename.call(aside, path)
 		return false
-	DirAccess.remove_absolute(backup)
+	DirAccess.remove_absolute(aside)
 	return true
 
 
-## The saved data, or {} if there is no slot, it can't be parsed or it isn't
-## a save this version understands.
+## The saved data, or {} if there is no slot or nothing in it this version
+## understands. A newer-version save is not skipped over for an older copy.
 static func read() -> Dictionary:
-	# Windows has no atomic overwrite (Godot removes the old file, then moves):
-	# a crash in between leaves the finished new save in the temporary file.
-	var slot: String = path if FileAccess.file_exists(path) else path + ".tmp"
-	if not FileAccess.file_exists(slot):
-		return {}
-	var text: String = FileAccess.get_file_as_string(slot)
-	# A JSON instance reports a bad file as an error code, without logging.
-	var json := JSON.new()
-	if json.parse(text) != OK or not json.data is Dictionary:
-		return {}
-	var parsed: Dictionary = json.data
-	return parsed if _is_valid(parsed) else {}
+	# The temporary file comes before the backup: left behind, it is a newer
+	# save that never got renamed (Windows has no atomic overwrite).
+	for slot: String in _slots():
+		if not FileAccess.file_exists(slot):
+			continue
+		var data: Dictionary = _parse(slot)
+		if _is_valid(data):
+			return data
+		if _version(data) > VERSION:
+			break
+	return {}
 
 
+## True if there are save files but none that [method read] can load.
+static func has_unreadable() -> bool:
+	return _slots().any(FileAccess.file_exists) and read().is_empty()
+
+
+## Removes the slot. Copies of unreadable files stay.
 static func delete() -> void:
-	for file: String in [path, path + ".tmp"]:
+	for file: String in _slots():
 		if FileAccess.file_exists(file):
 			DirAccess.remove_absolute(file)
 
 
+## The files that can hold the save, in the order they're tried.
+static func _slots() -> Array[String]:
+	return [path, path + ".tmp", path + ".prev", path + ".bak"]
+
+
+## Before a write: copies aside every file this version can't read, then keeps
+## the newest good save as the backup.
+static func _keep_existing() -> bool:
+	var newest: String = ""
+	for slot: String in _slots():
+		if not FileAccess.file_exists(slot):
+			continue
+		if not _is_valid(_parse(slot)):
+			if not _preserve(slot):
+				return false
+		elif newest.is_empty():
+			newest = slot
+	var backup: String = path + ".prev"
+	if newest.is_empty() or newest == backup:
+		return true
+	return DirAccess.copy_absolute(newest, backup) == OK
+
+
+## Copies [param file] to the first free ".unreadable-N" name, unless an
+## identical copy is already there. Never overwrites one.
+static func _preserve(file: String) -> bool:
+	var digest: String = FileAccess.get_md5(file)
+	var number: int = 1
+	while FileAccess.file_exists("%s.unreadable-%d" % [path, number]):
+		if FileAccess.get_md5("%s.unreadable-%d" % [path, number]) == digest:
+			return true
+		number += 1
+	return DirAccess.copy_absolute(file, "%s.unreadable-%d" % [path, number]) == OK
+
+
+## The file's JSON object, or {} if it isn't one.
+static func _parse(file: String) -> Dictionary:
+	# A JSON instance reports a bad file as an error code, without logging.
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(file)) != OK or not json.data is Dictionary:
+		return {}
+	return json.data
+
+
+static func _version(data: Dictionary) -> int:
+	return int(_number(data.get("version")))
+
+
 static func _is_valid(data: Dictionary) -> bool:
-	var version: int = int(data.get("version", 0))
+	var version: int = _version(data)
 	if version < 1 or version > VERSION:
 		return false
 	for key: String in ["money", "flags", "location", "members", "bag"]:
@@ -224,7 +306,7 @@ static func _is_valid(data: Dictionary) -> bool:
 	for key: String in ["level", "x", "y"]:
 		if not place.has(key):
 			return false
-	if String(place["level"]).is_empty() or not ResourceLoader.exists(String(place["level"])):
+	if String(place["level"]).is_empty():
 		return false
 	for entry: Variant in data["flags"]:
 		if not entry is Array or (entry as Array).size() != 3:

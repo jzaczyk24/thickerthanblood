@@ -7,7 +7,7 @@
 script = ExtResource("1_kjplj")
 id = &"tr_lic"
 title = "Enforcer style rank +1 more"
-description = "PLACEHOLDER."
+description = ""
 rank = 0
 kind = &"style_rank"
 character = &"player"
@@ -18,5 +18,5 @@ index = 2
 script = ExtResource("2_hgle1")
 id = &"lic"
 neighborhood = "LIC"
-teacher = "PLACEHOLDER LIC teacher"
+teacher = "LIC teacher"
 rewards = Array[ExtResource("1_kjplj")]([SubResource("Resource_f31vk")])

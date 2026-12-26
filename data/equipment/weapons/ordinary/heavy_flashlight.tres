@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_k3be2")
 passives = Array[ExtResource("3_cwr32")]([SubResource("Resource_67kvv")])
 id = &"heavy_flashlight"
 display_name = "Heavy Flashlight"
-description = "PLACEHOLDER description."
+description = ""
 price = 1500
 usable_in_combat = false

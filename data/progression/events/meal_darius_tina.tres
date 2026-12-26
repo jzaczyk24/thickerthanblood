@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_jvhcs")
 id = &"meal_darius_tina"
-display_name = "PLACEHOLDER shared meal (darius_tina)"
+display_name = "Shared meal: Darius & Tina"
 repeatable = true
 bond_points = Dictionary[StringName, int]({
 &"darius_tina": 10

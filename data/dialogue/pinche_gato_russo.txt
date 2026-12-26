@@ -26,7 +26,7 @@ SUBSTORY #01 OBJECTIVE: Find Pippo.
 -> END
 
 == waiting
-Mrs. Russo: PLACEHOLDER: Please, find Pippo.
+Mrs. Russo: Please, find Pippo.
 -> END
 
 == homecoming
@@ -50,5 +50,5 @@ SUBSTORY COMPLETE
 -> END
 
 == after
-Mrs. Russo: PLACEHOLDER: Hello, Sergio.
+Mrs. Russo: Hello, Sergio.
 -> END

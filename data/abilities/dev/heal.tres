@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_7l06p")
 id = &"dev_heal"
-display_name = "PLACEHOLDER Heal"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Heal"
+description = ""
 stamina_cost = 6
 target = 2
 power_percent = 0

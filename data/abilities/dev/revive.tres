@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_trtac")
 id = &"dev_revive"
-display_name = "PLACEHOLDER Revive"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Revive"
+description = ""
 stamina_cost = 20
 target = 6
 weight = 2

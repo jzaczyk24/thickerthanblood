@@ -1,0 +1,33 @@
+{
+	"id": "chain_gato_first",
+	"description": "New Game: the tough guys first, then outside Jimmy's, with no meal between.",
+	"chain": [
+		{
+			"encounter": "res://data/encounters/pinche_gato_tough_guys.tres"
+		},
+		{
+			"encounter": "res://data/encounters/pizzeria_street.tres"
+		}
+	],
+	"party": [
+		{
+			"character": "player",
+			"level": 1
+		},
+		{
+			"character": "alex",
+			"level": 1
+		}
+	],
+	"bag": {},
+	"seed": 1000,
+	"runs": 200,
+	"policies": [
+		"player",
+		"skilled",
+		"masher",
+		"cautious_newcomer",
+		"attack",
+		"skills"
+	]
+}

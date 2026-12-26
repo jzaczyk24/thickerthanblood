@@ -308,6 +308,10 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("22_c4190")
+quest_id = &"substory_01_pinche_gato"
+at_stage = 2
+once_flag = &"pg_meow_heard"
+sound = &"meow"
 
 [node name="Shape" type="CollisionShape2D" parent="World/MeowZone" unique_id=1788456174]
 shape = SubResource("RectangleShape2D_886c2")

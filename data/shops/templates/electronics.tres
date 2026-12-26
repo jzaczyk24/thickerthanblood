@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_wfbg1")
 id = &"electronics"
-display_name = "PLACEHOLDER electronics shop"
+display_name = "Electronics Shop"
 stock = Array[ExtResource("2_jypx1")]([ExtResource("3_5pg37"), ExtResource("4_ropwb")])
 buys = Array[StringName]([&"electronics"])
 template = &"electronics"

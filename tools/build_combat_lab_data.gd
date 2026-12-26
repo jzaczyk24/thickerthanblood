@@ -46,15 +46,15 @@ func _initialize() -> void:
 	_enemies()
 	var revive := ItemData.new()
 	revive.id = &"dev_revive"
-	revive.display_name = "PLACEHOLDER revive"
-	revive.description = "PLACEHOLDER: brings a fallen ally back with 30 HP. Combat lab only."
+	revive.display_name = "Revive"
+	revive.description = "Brings a fallen ally back with 30 HP."
 	revive.revive_health = 30
 	_save(revive, ITEMS + "dev_revive.tres")
 	# Darius's Fresh Out the Box reads this tag.
 	var sneakers := EquipmentData.new()
 	sneakers.id = &"dev_premium_sneakers"
-	sneakers.display_name = "PLACEHOLDER premium sneakers"
-	sneakers.description = "PLACEHOLDER: combat lab only. Tagged premium_sneakers."
+	sneakers.display_name = "Premium sneakers"
+	sneakers.description = "Premium sneakers."
 	sneakers.kind = EquipmentData.Kind.FOOTWEAR
 	var tags: Array[StringName] = [&"premium_sneakers"]
 	sneakers.tags = tags
@@ -99,19 +99,19 @@ func _statuses() -> Dictionary:
 	var out: Dictionary = {}
 	for row: Array in [
 		# id, name, harmful, duration, str, vit, spd, tec, lck, stun, tick
-		["slowed", "PLACEHOLDER Slowed", true, 2, 0, 0, -30, 0, 0, false, 0],
-		["hasted", "PLACEHOLDER Hasted", false, 2, 0, 0, 30, 0, 0, false, 0],
-		["weakened", "PLACEHOLDER Weakened", true, 2, -25, 0, 0, 0, 0, false, 0],
-		["defended", "PLACEHOLDER Defended", false, 2, 0, 50, 0, 0, 0, false, 0],
-		["stunned", "PLACEHOLDER Stunned", true, 1, 0, 0, 0, 0, 0, true, 0],
-		["bleeding", "PLACEHOLDER Bleeding", true, 3, 0, 0, 0, 0, 0, false, 5],
-		["regen", "PLACEHOLDER Regen", false, 3, 0, 0, 0, 0, 0, false, -5],
-		["pumped", "PLACEHOLDER Pumped", false, 3, 30, 0, 0, 0, 0, false, 0],
+		["slowed", "Slowed", true, 2, 0, 0, -30, 0, 0, false, 0],
+		["hasted", "Hasted", false, 2, 0, 0, 30, 0, 0, false, 0],
+		["weakened", "Weakened", true, 2, -25, 0, 0, 0, 0, false, 0],
+		["defended", "Defended", false, 2, 0, 50, 0, 0, 0, false, 0],
+		["stunned", "Stunned", true, 1, 0, 0, 0, 0, 0, true, 0],
+		["bleeding", "Bleeding", true, 3, 0, 0, 0, 0, 0, false, 5],
+		["regen", "Regen", false, 3, 0, 0, 0, 0, 0, false, -5],
+		["pumped", "Pumped", false, 3, 30, 0, 0, 0, 0, false, 0],
 	]:
 		var s := StatusData.new()
 		s.id = StringName(row[0])
 		s.display_name = row[1]
-		s.description = "PLACEHOLDER: shared-rule test status."
+		s.description = ""
 		s.harmful = row[2]
 		s.duration = row[3]
 		s.strength_percent = row[4]
@@ -126,14 +126,14 @@ func _statuses() -> Dictionary:
 	# Tagged statuses the equipment immunities answer (Mirrored Aviators,
 	# the Rooks ring, the gym shirt).
 	for row: Array in [
-		["blinded", "PLACEHOLDER Blind", [&"blind"], {"technique_percent": -50}],
-		["despair", "PLACEHOLDER Despair", [&"despair"], {"strength_percent": -25}],
-		["shaken", "PLACEHOLDER Intimidated", [&"intimidation"], {"strength_percent": -15}],
+		["blinded", "Blind", [&"blind"], {"technique_percent": -50}],
+		["despair", "Despair", [&"despair"], {"strength_percent": -25}],
+		["shaken", "Intimidated", [&"intimidation"], {"strength_percent": -15}],
 	]:
 		var s := StatusData.new()
 		s.id = StringName(row[0])
 		s.display_name = row[1]
-		s.description = "PLACEHOLDER: equipment immunity test status."
+		s.description = ""
 		s.harmful = true
 		s.duration = 2
 		var tags: Array[StringName] = []
@@ -177,8 +177,8 @@ func _abilities(st: Dictionary) -> void:
 	]:
 		var a := AbilityData.new()
 		a.id = StringName("dev_" + row[0])
-		a.display_name = "PLACEHOLDER " + row[1]
-		a.description = "PLACEHOLDER: shared-rule test move, not a character kit."
+		a.display_name = row[1]
+		a.description = ""
 		a.stamina_cost = row[2]
 		a.target = row[3]
 		a.weight = row[4]
@@ -198,12 +198,12 @@ func _abilities(st: Dictionary) -> void:
 func _enemies() -> void:
 	for row: Array in [
 		# id, name, stats [hp sp str vit spd tec lck], skills, chance, weak to, steal, boss
-		["punk", "PLACEHOLDER punk", [45, 10, 9, 3, 11, 6, 6], ["jab"], 0.3, [&"kick"], "candy_bar", false],
-		["heavy", "PLACEHOLDER heavy", [140, 20, 16, 9, 6, 6, 4], ["haymaker", "guard_break"], 0.35, [&"grapple"], "sandwich", false],
-		["quick", "PLACEHOLDER quick", [55, 20, 8, 3, 22, 10, 10], ["jab", "bleed"], 0.3, [&"sweep"], "chips", false],
-		["shot_caller", "PLACEHOLDER shot caller", [80, 40, 10, 6, 10, 12, 8], ["haste", "slow", "stun"], 0.6, [&"ranged"], "spark_cola", false],
-		["heckler", "PLACEHOLDER heckler", [60, 40, 9, 4, 12, 10, 8], ["flash", "bad_news", "stare_down", "delay"], 0.7, [&"strike"], "chips", false],
-		["boss", "PLACEHOLDER boss", [420, 60, 15, 10, 11, 12, 8], ["pump", "haymaker", "stun"], 0.5, [&"blunt"], "turbolixr", true],
+		["punk", "Punk", [45, 10, 9, 3, 11, 6, 6], ["jab"], 0.3, [&"kick"], "candy_bar", false],
+		["heavy", "Heavy", [140, 20, 16, 9, 6, 6, 4], ["haymaker", "guard_break"], 0.35, [&"grapple"], "sandwich", false],
+		["quick", "Quick", [55, 20, 8, 3, 22, 10, 10], ["jab", "bleed"], 0.3, [&"sweep"], "chips", false],
+		["shot_caller", "Shot caller", [80, 40, 10, 6, 10, 12, 8], ["haste", "slow", "stun"], 0.6, [&"ranged"], "spark_cola", false],
+		["heckler", "Heckler", [60, 40, 9, 4, 12, 10, 8], ["flash", "bad_news", "stare_down", "delay"], 0.7, [&"strike"], "chips", false],
+		["boss", "Boss", [420, 60, 15, 10, 11, 12, 8], ["pump", "haymaker", "stun"], 0.5, [&"blunt"], "turbolixr", true],
 	]:
 		var data := CharacterData.new()
 		data.id = StringName("dev_" + row[0])

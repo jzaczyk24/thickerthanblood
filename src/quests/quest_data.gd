@@ -22,6 +22,11 @@ extends Resource
 ## with [code]~ do check_quest_<id>[/code] and reads [code]quest_<id>_open[/code].
 @export var requires_flags: Array[StringName] = []
 @export var requires_quests: Array[StringName] = []
+## Further prerequisites as [Requirements] conditions (party member, level,
+## a flag that must be unset, ...).
+@export var requires: PackedStringArray = []
+## Bonuses for doing more than the story asks.
+@export var optional: Array[QuestOptional] = []
 ## One line per stage: objectives[0] is stage 1.
 @export var objectives: Array[String] = []
 @export var reward_money: int = 0

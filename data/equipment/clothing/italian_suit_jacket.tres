@@ -15,6 +15,6 @@ script = ExtResource("4_3ct43")
 modifiers = SubResource("Resource_pfoxb")
 id = &"italian_suit_jacket"
 display_name = "Italian suit jacket"
-description = "PLACEHOLDER description."
+description = ""
 price = 500000
 usable_in_combat = false

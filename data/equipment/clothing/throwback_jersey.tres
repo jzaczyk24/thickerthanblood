@@ -15,6 +15,6 @@ script = ExtResource("4_oyp0m")
 modifiers = SubResource("Resource_vy058")
 id = &"throwback_jersey"
 display_name = "Throwback jersey"
-description = "PLACEHOLDER description."
+description = ""
 price = 15000
 usable_in_combat = false

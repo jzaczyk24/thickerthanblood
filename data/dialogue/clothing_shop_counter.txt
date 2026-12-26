@@ -3,18 +3,18 @@
 # Format guide: docs/DIALOGUE_FORMAT.md
 
 == start
-CLERK: PLACEHOLDER greeting.
+CLERK: Hey. Take a look around.
 -> menu
 
 == menu
-CLERK: PLACEHOLDER asks what you want.
-* PLACEHOLDER: buy something. -> buy
-* PLACEHOLDER: never mind. -> goodbye
+CLERK: What can I get you?
+* Buy something. -> buy
+* Never mind. -> goodbye
 
 == buy
 ~ do open_shop
 -> END
 
 == goodbye
-CLERK: PLACEHOLDER goodbye.
+CLERK: All right. Come back anytime.
 -> END

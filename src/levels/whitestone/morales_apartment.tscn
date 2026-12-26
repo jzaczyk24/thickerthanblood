@@ -8,21 +8,30 @@
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="6_gtjri"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="7_yu5nh"]
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="8_qwdg8"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/apartment/prop_tv.png" id="9_82cc8"]
 [ext_resource type="PackedScene" path="res://src/world/props/loot_container.tscn" id="9_ivh2k"]
 [ext_resource type="Script" path="res://src/items/item_data.gd" id="10_codi1"]
 [ext_resource type="Resource" path="res://data/equipment/neighborhood/jhs_194_gym_shirt.tres" id="11_d6aoi"]
 [ext_resource type="Resource" path="res://data/equipment/neighborhood/plastic_couch_cover.tres" id="12_ec2ge"]
 [ext_resource type="Resource" path="res://data/keepsakes/the_good_towels.tres" id="13_bhpxw"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/apartment/prop_closet.png" id="15_17fbe"]
 [ext_resource type="Resource" path="res://data/keepsakes/last_years_palm.tres" id="14_11324"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/apartment/prop_crucifix.png" id="17_c6789"]
 [ext_resource type="Script" path="res://src/world/story_zone.gd" id="15_a2tn6"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="16_jx8mi"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="17_gsoti"]
+[ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="21_6d53c"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/apartment/prop_counter.png" id="22_fd711"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/apartment/prop_table.png" id="23_8cc58"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/apartment/prop_partition.png" id="24_b7857"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="18_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="18_56wsa"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="19_i6rcb"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="20_fsc4v"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="21_f35tk"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="22_2ypud"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/apartment/back.png" id="31_700b8"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_apartment.png" id="32_f7792"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7nf5w"]
 normal = Vector2(0, 1)
@@ -102,6 +111,7 @@ position = Vector2(256, 312)
 leader = NodePath("../Player")
 
 [node name="KitchenCounter" parent="World" unique_id=1342726135 instance=ExtResource("7_yu5nh")]
+visible = false
 position = Vector2(384, 120)
 size = Vector2(192, 24)
 footprint_height = 24.0
@@ -109,6 +119,7 @@ color = Color(0.85, 0.85, 0.82, 1)
 style = &"cabinets"
 
 [node name="KitchenTable" parent="World" unique_id=1729450909 instance=ExtResource("7_yu5nh")]
+visible = false
 position = Vector2(352, 224)
 size = Vector2(96, 40)
 footprint_height = 30.0
@@ -116,6 +127,7 @@ color = Color(0.5, 0.36, 0.24, 1)
 style = &"table"
 
 [node name="HallWall" parent="World" unique_id=125199522 instance=ExtResource("7_yu5nh")]
+visible = false
 position = Vector2(208, 224)
 size = Vector2(16, 128)
 footprint_height = 128.0
@@ -124,14 +136,14 @@ style = &"partition"
 
 [node name="TV" parent="World" unique_id=638890140 instance=ExtResource("7_yu5nh")]
 unique_name_in_owner = true
-position = Vector2(470.4, 184)
+position = Vector2(470, 184)
 script = ExtResource("8_qwdg8")
 label_text = "TV"
 solid = true
 interactive = true
 reach = Vector2(40, 40)
-art = null
-art_rect = Rect2(0, 0, 0, 0)
+art = ExtResource("9_82cc8")
+art_rect = Rect2(-16, -50, 32, 50)
 art_modulate = Color(1, 1, 1, 1)
 size = Vector2(32, 24)
 footprint_height = 24.0
@@ -143,6 +155,8 @@ position = Vector2(64, 128)
 loot_id = &"morales_hall_closet"
 contents = Array[ExtResource("10_codi1")]([ExtResource("11_d6aoi"), ExtResource("12_ec2ge"), ExtResource("13_bhpxw")])
 label_text = "hall closet"
+art = ExtResource("15_17fbe")
+art_rect = Rect2(-16, -86, 32, 86)
 size = Vector2(28, 28)
 footprint_height = 16.0
 color = Color(0.5, 0.36, 0.24, 1)
@@ -153,6 +167,8 @@ position = Vector2(144, 104)
 loot_id = &"morales_crucifix_palm"
 contents = Array[ExtResource("10_codi1")]([ExtResource("14_11324")])
 label_text = "crucifix"
+art = ExtResource("17_c6789")
+art_rect = Rect2(-16, -71, 32, 71)
 size = Vector2(28, 28)
 footprint_height = 16.0
 color = Color(0.5, 0.36, 0.24, 1)
@@ -196,7 +212,23 @@ horizontal_alignment = 1
 script = ExtResource("17_gsoti")
 quest_id = &"sergio_personal_story"
 
+[node name="KitchenCounterArt" parent="World" unique_id=1527216978 instance=ExtResource("21_6d53c")]
+position = Vector2(384, 120)
+texture = ExtResource("22_fd711")
+base = Vector2i(96, 116)
+
+[node name="KitchenTableArt" parent="World" unique_id=159301291 instance=ExtResource("21_6d53c")]
+position = Vector2(352, 224)
+texture = ExtResource("23_8cc58")
+base = Vector2i(48, 65)
+
+[node name="HallWallArt" parent="World" unique_id=2128311234 instance=ExtResource("21_6d53c")]
+position = Vector2(208, 224)
+texture = ExtResource("24_b7857")
+base = Vector2i(8, 201)
+
 [node name="Shell" type="Node2D" parent="." unique_id=2114502099]
+visible = false
 z_index = -9
 script = ExtResource("18_a68ee")
 size = Vector2(512, 384)
@@ -234,3 +266,14 @@ layer = 60
 visible = false
 script = ExtResource("22_2ypud")
 player = NodePath("../World/Player")
+
+[node name="RoomArt" type="Sprite2D" parent="." unique_id=1161367878]
+z_index = -9
+texture = ExtResource("31_700b8")
+centered = false
+
+[node name="Surround" type="Sprite2D" parent="." unique_id=82531952]
+z_index = -10
+position = Vector2(-64, 0)
+texture = ExtResource("32_f7792")
+centered = false

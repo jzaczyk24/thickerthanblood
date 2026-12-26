@@ -78,7 +78,7 @@ func _initialize() -> void:
 # --- 1 / The garage: the Morales kitchen -------------------------------------------
 
 func _morales_house() -> bool:
-	_begin("MoralesHouse", "morales_house", ROOM, "prologue_1_garage", false, Vector2(290, 315))
+	_begin("MoralesHouse", "morales_house", ROOM, "prologue_1_garage", false, Vector2(340, 302))
 	_backdrop("kitchens", 0)
 	_solid(Rect2(0, 0, 640, 234))                 # back wall, counters, garage door
 	_solid(Rect2(468, 196, 172, 164))             # table and red chairs
@@ -108,7 +108,7 @@ func _morales_house() -> bool:
 	Parts.own(_root, _root, exit)
 	exit.unique_name_in_owner = true
 	_zone("FrontDoorZone", Rect2(272, 336, 96, 24))   # the mat and sill
-	_spawn(&"kitchen", Vector2(290, 315), Vector2.LEFT)
+	_spawn(&"kitchen", Vector2(340, 302), Vector2.LEFT)
 	return _save("morales_house")
 
 

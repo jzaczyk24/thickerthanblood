@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_8wb88")
 id = &"dev_weaken"
-display_name = "PLACEHOLDER Weaken"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Weaken"
+description = ""
 stamina_cost = 6
 power_percent = 0
 statuses = Array[ExtResource("2_wy0gu")]([ExtResource("3_hsovv")])

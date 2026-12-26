@@ -6,6 +6,6 @@
 script = ExtResource("1_jg2eo")
 id = &"blinded"
 display_name = "Blinded"
-description = "PLACEHOLDER: can't see straight. Worse accuracy."
+description = "Can't see straight. Worse accuracy."
 technique_percent = -50
 tags = Array[StringName]([&"blind"])

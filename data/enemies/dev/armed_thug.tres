@@ -18,7 +18,7 @@ luck = 4
 [resource]
 script = ExtResource("3_4rgn2")
 id = &"armed_thug"
-display_name = "PLACEHOLDER armed thug"
+display_name = "Armed thug"
 base_stats = SubResource("Resource_sg0bk")
 carries_handgun = true
 draw_trigger = &"hurt_or_outnumbered"

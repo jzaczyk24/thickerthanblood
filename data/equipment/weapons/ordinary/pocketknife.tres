@@ -17,6 +17,6 @@ modifiers = SubResource("Resource_ilre8")
 basic_recovery = 70.0
 id = &"pocketknife"
 display_name = "Pocketknife"
-description = "PLACEHOLDER description."
+description = ""
 price = 1000
 usable_in_combat = false

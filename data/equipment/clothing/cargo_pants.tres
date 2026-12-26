@@ -15,6 +15,6 @@ kind = 2
 modifiers = SubResource("Resource_6xa5k")
 id = &"cargo_pants"
 display_name = "Cargo pants"
-description = "PLACEHOLDER description."
+description = ""
 price = 3000
 usable_in_combat = false

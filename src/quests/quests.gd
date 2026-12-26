@@ -5,20 +5,43 @@ extends RefCounted
 
 const DIR: String = "res://data/quests/"
 const PREFIX: String = "quest_"
+## Development-only test stories. Never read unless [method include_dir] asks
+## for them, so they are not part of the game.
+const DEV_DIR: String = "res://data/dev/substories/"
 
 static var _cache: Array[QuestData] = []
+static var _extra_dirs: Array[String] = []
 
 
 static func get_all() -> Array[QuestData]:
 	if _cache.is_empty():
-		for file: String in DirAccess.get_files_at(DIR):
-			var path: String = DIR + file.trim_suffix(".remap")
-			if path.ends_with(".tres"):
-				var quest: QuestData = load(path) as QuestData
-				if quest != null:
-					_cache.append(quest)
+		_load_dir(DIR)
+		for extra: String in _extra_dirs:
+			_load_dir(extra)
 		_cache.sort_custom(func(a: QuestData, b: QuestData) -> bool: return String(a.id) < String(b.id))
 	return _cache
+
+
+## Adds the stories in [param path] (development tools and tests only).
+static func include_dir(path: String) -> void:
+	if OS.is_debug_build() and not _extra_dirs.has(path):
+		_extra_dirs.append(path)
+		_cache.clear()
+
+
+## Back to the game's own stories.
+static func exclude_extra_dirs() -> void:
+	_extra_dirs.clear()
+	_cache.clear()
+
+
+static func _load_dir(dir: String) -> void:
+	for file: String in DirAccess.get_files_at(dir):
+		var path: String = dir + file.trim_suffix(".remap")
+		if path.ends_with(".tres"):
+			var quest: QuestData = load(path) as QuestData
+			if quest != null:
+				_cache.append(quest)
 
 
 static func find(id: StringName) -> QuestData:
@@ -70,7 +93,7 @@ static func is_available(id: StringName) -> bool:
 	for other: StringName in quest.requires_quests:
 		if not is_done(other):
 			return false
-	return true
+	return Requirements.met(quest.requires)
 
 
 ## Every mistake in the side stories' own data: unknown prerequisites or
@@ -87,6 +110,13 @@ static func data_problems() -> PackedStringArray:
 			problems.append("%s can never start: it requires itself" % quest.id)
 		if quest.reward_items.any(func(item: ItemData) -> bool: return item == null):
 			problems.append("%s has a missing reward item" % quest.id)
+		for condition: String in quest.requires:
+			var why: String = Requirements.problem(condition)
+			if why != "":
+				problems.append("%s: %s" % [quest.id, why])
+		for extra: QuestOptional in quest.optional:
+			if extra == null or extra.flag == &"" or extra.text == "":
+				problems.append("%s has an optional objective without a flag or a line" % quest.id)
 		if quest.achievement != &"" and Achievements.find(quest.achievement) == null:
 			problems.append("%s gives unknown achievement %s" % [quest.id, quest.achievement])
 	return problems
@@ -166,7 +196,33 @@ static func complete(id: StringName) -> PackedStringArray:
 		notes.append_array(GameState.progression_event(quest.progression_event))
 	if quest.achievement != &"":
 		Achievements.unlock(quest.achievement)
+	for extra: QuestOptional in quest.optional:
+		if GameState.is_flag_set(extra.flag):
+			notes.append_array(_pay_optional(extra))
 	return notes
+
+
+static func _pay_optional(extra: QuestOptional) -> PackedStringArray:
+	var notes := PackedStringArray(["Bonus · %s" % extra.text])
+	if extra.reward_money > 0:
+		GameState.add_money(extra.reward_money)
+		notes.append("Received $%d.%02d." % [extra.reward_money / 100, extra.reward_money % 100])
+	for item: ItemData in extra.reward_items:
+		GameState.party.acquire(item)
+		notes.append("Received %s." % item.display_name)
+	if extra.achievement != &"":
+		Achievements.unlock(extra.achievement)
+	return notes
+
+
+## The log's lines for [param id]'s optional objectives, ticked when done.
+static func optional_lines(id: StringName) -> PackedStringArray:
+	var lines := PackedStringArray()
+	var quest: QuestData = find(id)
+	if quest != null and is_started(id):
+		for extra: QuestOptional in quest.optional:
+			lines.append("Optional%s: %s" % [" (done)" if GameState.is_flag_set(extra.flag) else "", extra.text])
+	return lines
 
 
 ## Started quests for the log: active ones first.

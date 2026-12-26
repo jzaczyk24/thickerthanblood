@@ -4,23 +4,23 @@
 
 == start
 [if not sub_pizzeria_met] -> first_time
-COUNTER GUY: PLACEHOLDER greeting for a returning customer.
+COUNTER GUY: Good to see you again.
 -> menu
 
 == first_time
-COUNTER GUY: PLACEHOLDER greeting the first time you walk in.
+COUNTER GUY: Hey. Welcome to Jimmy's.
 ~ set sub_pizzeria_met
 -> menu
 
 == menu
-COUNTER GUY: PLACEHOLDER asks what you want.
-* PLACEHOLDER: buy a slice. -> buy
-* PLACEHOLDER: never mind. -> goodbye
+COUNTER GUY: What can I get you?
+* Buy a slice. -> buy
+* Never mind. -> goodbye
 
 == buy
 ~ do open_shop
 -> END
 
 == goodbye
-COUNTER GUY: PLACEHOLDER goodbye.
+COUNTER GUY: All right. Take it easy.
 -> END

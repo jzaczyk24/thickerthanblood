@@ -7,5 +7,5 @@
 [resource]
 script = ExtResource("3_g7w4b")
 id = &"reward_side_story_placeholder"
-display_name = "PLACEHOLDER side story reward"
+display_name = "Side story reward"
 reward_items = Array[ExtResource("1_0lprx")]([ExtResource("2_0okjk")])

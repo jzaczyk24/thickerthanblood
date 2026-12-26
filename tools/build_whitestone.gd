@@ -163,8 +163,8 @@ func _west() -> void:
 	var a: Node2D = _npc("DeliRegular1", Vector2(34 * TILE, 10 * TILE + 20), "", 2, "PLACEHOLDER regular")
 	var b: Node2D = _npc("DeliRegular2", Vector2(35 * TILE + 8, 10 * TILE + 20), "", 6, "PLACEHOLDER regular")
 	_chatter("DeliChatter", Rect2(31 * TILE, 9 * TILE, 7 * TILE, 4 * TILE), [a, b], [
-		"DeliRegular1: PLACEHOLDER overheard: an argument about baseball caps.",
-		"DeliRegular2: PLACEHOLDER overheard: the end of that argument.",
+		"DeliRegular1: So you're telling me the hat doesn't matter?",
+		"DeliRegular2: I'm telling you it's the only thing that matters.",
 	])
 	_save(WEST)
 
@@ -201,9 +201,9 @@ func _east() -> void:
 		chair.set(&"style", &"lawn_chair")
 		chair.visible = false
 	_chatter("SummitChatter", Rect2(chairs + Vector2(-96, -32), Vector2(240, 96)), [guy1, guy2, guy3], [
-		"SummitGuy1: PLACEHOLDER overheard: who came home late.",
-		"SummitGuy2: PLACEHOLDER overheard: who's hiring.",
-		"SummitGuy3: PLACEHOLDER overheard: who's stopped going to Mass.",
+		"SummitGuy1: Guess what time he got in last night.",
+		"SummitGuy2: I hear they're looking for guys.",
+		"SummitGuy3: Haven't seen him at Mass in a while.",
 	])
 	var porch: Vector2 = _cell_base(_spot(data, "neighbor_porch"))
 	var neighbor: Node2D = _npc("Neighbor", porch + Vector2(0, -4), D + "whitestone_neighbor.txt", 0, "PLACEHOLDER neighbor")
@@ -233,8 +233,8 @@ func _east() -> void:
 	var n1: Node2D = _npc("NeighborA", chat + Vector2(-20, 4), "", 2, "PLACEHOLDER neighbor")
 	var n2: Node2D = _npc("NeighborB", chat + Vector2(20, 4), "", 6, "PLACEHOLDER neighbor")
 	_chatter("NeighborsChatter", Rect2(chat + Vector2(-112, -64), Vector2(224, 128)), [n1, n2], [
-		"NeighborA: PLACEHOLDER overheard: giving directions by a business that closed two years ago.",
-		"NeighborB: PLACEHOLDER overheard: correcting him, then giving the exact same directions.",
+		"NeighborA: You make a left where the old video store was.",
+		"NeighborB: No, no. You make a left where the video store was.",
 	])
 	var alarm_cell: Vector2i = _spot(data, "alarm_car")
 	var alarm_car: Node2D = _car("AlarmCar", Vector2(alarm_cell * TILE) + Vector2(0, 28), false, "")
@@ -485,7 +485,7 @@ func _apartment() -> void:
 	_block("KitchenCounter", Vector2(12 * TILE, 3 * TILE + 24), Vector2(6 * TILE, 24), 24.0, Color(0.85, 0.85, 0.82), &"cabinets")
 	_block("KitchenTable", Vector2(11 * TILE, 7 * TILE), Vector2(3 * TILE, 40), 30.0, WOOD, &"table")
 	_block("HallWall", Vector2(6.5 * TILE, 7 * TILE), Vector2(16, 4 * TILE), 4 * TILE, Color(0.55, 0.5, 0.45), &"partition")
-	_prop("TV", Rect2(Vector2(14.2 * TILE, 5 * TILE), Vector2(32, 24)), Color(0.15, 0.15, 0.2), "TV", true, true).set(&"style", &"tv_shelf")
+	_prop("TV", Rect2(Vector2(454, 5 * TILE), Vector2(32, 24)), Color(0.15, 0.15, 0.2), "TV", true, true).set(&"style", &"tv_shelf")
 	_loot("HallCloset", Vector2(2 * TILE, 4 * TILE), &"morales_hall_closet", "hall closet", [
 		"res://data/equipment/neighborhood/jhs_194_gym_shirt.tres",
 		"res://data/equipment/neighborhood/plastic_couch_cover.tres",
@@ -502,7 +502,31 @@ func _apartment() -> void:
 	var story: Node2D = _npc("PersonalStory", Vector2(3 * TILE, 8 * TILE), D + "whitestone_sergio_story.txt", 0,
 			"PLACEHOLDER Sergio's personal story")
 	_marker(story, &"sergio_personal_story", [0])
+	_paint_apartment(Vector2(size * TILE))
 	_save(APARTMENT)
+
+
+## The painted apartment (docs/ART_REQUEST_ROOMS.md): floor and walls, the
+## surround, and each prop by the bottom centre of its canvas. Collision,
+## triggers and interaction areas stay as built.
+func _paint_apartment(size: Vector2) -> void:
+	var folder: String = "res://assets/environment/whitestone/interiors/apartment/"
+	var back := Sprite2D.new()
+	back.name = "RoomArt"
+	back.texture = load(folder + "back.png")
+	back.centered = false
+	back.z_index = -9
+	Parts.own(_root, _root, back)
+	(_root.get_node(^"Shell") as CanvasItem).visible = false
+	Parts.add_room_surround(_root, "apartment", size)
+	for block: Array in [["KitchenCounter", "prop_counter", Vector2(384, 120)],
+			["KitchenTable", "prop_table", Vector2(352, 224)], ["HallWall", "prop_partition", Vector2(208, 224)]]:
+		Parts.add_painted_block(_root, _world, block[0], load(folder + "%s.png" % block[1]), block[2])
+	for entry: Array in [["TV", "prop_tv"], ["HallCloset", "prop_closet"], ["Crucifix", "prop_crucifix"]]:
+		var prop: StoryProp = _world.get_node(NodePath(String(entry[0]))) as StoryProp
+		var art: Texture2D = load(folder + "%s.png" % entry[1])
+		prop.art = art
+		prop.art_rect = Rect2(Vector2(-art.get_width() / 2.0, -art.get_height()), art.get_size())
 
 
 # ---- 150th Street --------------------------------------------------------------------

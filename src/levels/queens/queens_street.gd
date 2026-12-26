@@ -5,8 +5,8 @@ extends NeighborhoodLevel
 ## opens on request and overhead steel is drawn see-through.
 
 const DRIVE_PROMPT: String = """== start
-* PLACEHOLDER: drive back to 14th Avenue. -> go
-* PLACEHOLDER: not yet. -> END
+* Drive back to 14th Avenue. -> go
+* Not yet. -> END
 == go
 ~ do drive_home
 -> END

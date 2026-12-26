@@ -2,5 +2,5 @@
 # PLACEHOLDER: a stand-in for James to replace.
 
 == start
-GUY: PLACEHOLDER: the third guy in a lawn chair.
+GUY: Third chair. I've been here since lunch.
 -> END

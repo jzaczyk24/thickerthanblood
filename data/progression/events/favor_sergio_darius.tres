@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_vpbx4")
 id = &"favor_sergio_darius"
-display_name = "PLACEHOLDER favor (sergio_darius)"
+display_name = "Favor: Sergio & Darius"
 bond_points = Dictionary[StringName, int]({
 &"sergio_darius": 20
 })

@@ -22,7 +22,7 @@ luck = 8
 [resource]
 script = ExtResource("2_x81cu")
 id = &"dev_heckler"
-display_name = "PLACEHOLDER heckler"
+display_name = "Heckler"
 base_stats = SubResource("Resource_dertg")
 special = ExtResource("4_3bb4k")
 special_chance = 0.7

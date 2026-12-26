@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_12mvw")
 id = &"regen"
-display_name = "PLACEHOLDER Regen"
-description = "PLACEHOLDER: shared-rule test status."
+display_name = "Regen"
+description = ""
 harmful = false
 duration = 3
 tick_percent = -5

@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_3lnhn")
 passives = Array[ExtResource("3_8ylfn")]([SubResource("Resource_orrvk")])
 id = &"aluminum_bat"
 display_name = "Aluminum Baseball Bat"
-description = "PLACEHOLDER description."
+description = ""
 price = 1200
 usable_in_combat = false

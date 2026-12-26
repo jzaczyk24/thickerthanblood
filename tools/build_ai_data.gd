@@ -27,7 +27,7 @@ func _initialize() -> void:
 	var enraged := StatusData.new()
 	enraged.id = &"ai_enraged"
 	enraged.display_name = "Enraged"
-	enraged.description = "PLACEHOLDER: hits harder, guards worse."
+	enraged.description = "Hits harder, guards worse."
 	enraged.harmful = false
 	enraged.duration = 9
 	enraged.strength_percent = 20
@@ -45,17 +45,17 @@ func _initialize() -> void:
 	var heal: AbilityData = load(DEV + "heal.tres")
 	var delay: AbilityData = load(DEV + "delay.tres")
 	var flash: AbilityData = load(DEV + "flash.tres")
-	var punk: CharacterData = _enemy("ai_street_punk", "PLACEHOLDER street punk (I)", 1, &"street_punk",
+	var punk: CharacterData = _enemy("ai_street_punk", "Street punk (I)", 1, &"street_punk",
 			[&"coward"], StatBlock.make(45, 10, 9, 3, 11, 6, 6), [jab], 0.3)
-	var thug: CharacterData = _enemy("ai_thug", "PLACEHOLDER thug (II)", 2, &"thug",
+	var thug: CharacterData = _enemy("ai_thug", "Thug (II)", 2, &"thug",
 			[&"hired"], StatBlock.make(70, 24, 11, 5, 9, 8, 5), [jab, haymaker])
-	var enforcer: CharacterData = _enemy("ai_enforcer", "PLACEHOLDER enforcer (III)", 3, &"enforcer",
+	var enforcer: CharacterData = _enemy("ai_enforcer", "Enforcer (III)", 3, &"enforcer",
 			[&"loyal"], StatBlock.make(90, 30, 11, 7, 9, 9, 6), [jab, cover, stun, breaker])
-	var lieutenant: CharacterData = _enemy("ai_lieutenant", "PLACEHOLDER lieutenant (IV)", 4, &"lieutenant",
+	var lieutenant: CharacterData = _enemy("ai_lieutenant", "Lieutenant (IV)", 4, &"lieutenant",
 			[&"leader", &"loyal"], StatBlock.make(110, 40, 12, 6, 10, 10, 7), [haste, weaken, bleed, sweep, heal])
-	var pro: CharacterData = _enemy("ai_professional", "PLACEHOLDER professional (V)", 5, &"professional",
+	var pro: CharacterData = _enemy("ai_professional", "Professional (V)", 5, &"professional",
 			[&"professional"], StatBlock.make(120, 40, 13, 7, 12, 12, 8), [jab, breaker, sweep, delay, flash])
-	var boss: CharacterData = _enemy("ai_mastermind", "PLACEHOLDER mastermind (VI)", 6, &"mastermind",
+	var boss: CharacterData = _enemy("ai_mastermind", "Mastermind (VI)", 6, &"mastermind",
 			[&"never_surrenders", &"leader"], StatBlock.make(200, 60, 14, 8, 12, 14, 8), [haymaker, sweep, delay, weaken, stun])
 	boss.ignores_morale = true
 	boss.is_boss = true

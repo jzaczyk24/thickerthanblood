@@ -26,6 +26,6 @@ passives = Array[ExtResource("3_2mfbx")]([SubResource("Resource_neew0")])
 tags = Array[StringName]([&"handheld_device"])
 id = &"two_way_pager"
 display_name = "Two-Way Pager"
-description = "PLACEHOLDER description."
+description = ""
 price = 9000
 usable_in_combat = false

@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_iuele")
 id = &"dev_cover"
-display_name = "PLACEHOLDER Cover"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Cover"
+description = ""
 stamina_cost = 6
 target = 3
 weight = 0

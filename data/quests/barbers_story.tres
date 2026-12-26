@@ -6,9 +6,9 @@
 [resource]
 script = ExtResource("2_wb3np")
 id = &"barbers_story"
-title = "PLACEHOLDER title: the barber's story"
+title = "The barber's story"
 neighborhood = "Whitestone"
-giver = "PLACEHOLDER barber on 14th Avenue"
-objectives = Array[String](["PLACEHOLDER objective: come back for the next part of the barber's story (2 of 3).", "PLACEHOLDER objective: come back for the end of the barber's story (3 of 3).", "PLACEHOLDER objective: hear how it ends."])
+giver = "Barber on 14th Avenue"
+objectives = Array[String](["Come back for the next part of the barber's story (2 of 3).", "Come back for the end of the barber's story (3 of 3).", "Hear how it ends."])
 progression_event = &"side_whitestone_barbers_story"
 set_flags = Array[StringName]([&"barber_shop_open"])

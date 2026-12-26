@@ -78,6 +78,12 @@ func _shows_rectangle() -> bool:
 	return art == null and super()
 
 
+## Painted art replaces the drawn furniture too.
+func _draw() -> void:
+	if art == null:
+		super()
+
+
 func set_label(text: String) -> void:
 	label_text = text
 	if _label != null:

@@ -61,7 +61,7 @@ func get_breakdown() -> String:
 func _refresh() -> void:
 	var options := PackedStringArray()
 	if not is_open_now():
-		show_list(_shop.display_name, PackedStringArray(["Leave"]), "PLACEHOLDER: not open yet.")
+		show_list(_shop.display_name, PackedStringArray(["Leave"]), "Not open yet.")
 		return
 	if not _basket.is_empty():
 		var q: Dictionary = Resale.quote(_basket, Resale.bonus_percent(GameState.progression, _shop))

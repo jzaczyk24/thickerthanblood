@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_d1yl5")
 id = &"stunned"
-display_name = "PLACEHOLDER Stunned"
-description = "PLACEHOLDER: shared-rule test status."
+display_name = "Stunned"
+description = ""
 duration = 1
 stun = true

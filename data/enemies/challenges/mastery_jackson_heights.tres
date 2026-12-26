@@ -21,7 +21,7 @@ luck = 6
 [resource]
 script = ExtResource("3_kom15")
 id = &"mastery_jackson_heights"
-display_name = "PLACEHOLDER kitchen brawler"
+display_name = "Kitchen brawler"
 base_stats = SubResource("Resource_jnw8b")
 special = ExtResource("5_hwy0g")
 skills = Array[ExtResource("4_apxnv")]([ExtResource("5_hwy0g"), ExtResource("6_rlr4j"), ExtResource("7_kid46")])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TravelDestination" format=3]
+
+[ext_resource type="Script" path="res://src/world/travel/travel_destination.gd" id="1_dest"]
+
+[resource]
+script = ExtResource("1_dest")
+id = &"ems_station"
+prompt = "The EMS station."
+order = 70
+scene = "res://src/levels/queens/ems_station.tscn"
+is_venue = true

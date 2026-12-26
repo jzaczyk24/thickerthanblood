@@ -17,7 +17,7 @@ luck = 6
 [resource]
 script = ExtResource("1_data")
 id = &"placeholder_enemy"
-display_name = "PLACEHOLDER enemy"
+display_name = "Street Guy"
 base_stats = SubResource("Resource_stats")
 special = ExtResource("3_special")
 special_chance = 0.3

@@ -23,7 +23,7 @@ luck = 7
 [resource]
 script = ExtResource("3_74a2c")
 id = &"wrestling_champion"
-display_name = "PLACEHOLDER underground champion"
+display_name = "Underground champion"
 base_stats = SubResource("Resource_wb7vs")
 special = ExtResource("5_nc6na")
 skills = Array[ExtResource("4_nkey3")]([ExtResource("5_nc6na"), ExtResource("6_n2s6o"), ExtResource("7_fb47w"), ExtResource("8_qo54a"), ExtResource("9_mkjy7")])

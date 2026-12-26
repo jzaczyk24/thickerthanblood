@@ -7,5 +7,5 @@
 [resource]
 script = ExtResource("3_ldu4h")
 id = &"prize_tournament_placeholder"
-display_name = "PLACEHOLDER tournament prize"
+display_name = "Tournament prize"
 reward_items = Array[ExtResource("1_18eg8")]([ExtResource("2_lihbp")])

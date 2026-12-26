@@ -136,6 +136,68 @@ func test_every_script_is_valid() -> void:
 	assert_true(Sfx.exists(&"meow") and Sfx.exists(&"hiss") and Sfx.exists(&"purr"), "cat sounds exist")
 
 
+# ---- the fight -------------------------------------------------------------------------
+
+func _tough_guys(fight_seed: int) -> Battle:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = fight_seed
+	var foes: Array[CharacterState] = []
+	for data: CharacterData in FIGHT.enemies:
+		foes.append(CharacterState.new(data))
+	var alex := CharacterState.new(load("res://data/characters/alex.tres") as CharacterData)
+	var battle := Battle.new(CharacterState.new(load("res://data/characters/player.tres") as CharacterData), foes,
+			Inventory.new(), rng, [alex] as Array[CharacterState])
+	battle.start()
+	return battle
+
+
+func test_tough_guys_keep_their_stats() -> void:
+	for data: CharacterData in FIGHT.enemies:
+		var s: StatBlock = data.base_stats
+		assert_eq([s.max_health, s.max_stamina, s.attack, s.defense, s.speed, s.technique, s.luck],
+				[50, 10, 13, 3, 11, 6, 6], String(data.id))
+
+
+## Plays until the announced swing lands on whoever it was aimed at.
+## [param guard]: the target answers with Guard. Returns the landing hit.
+func _swing(fight_seed: int, guard: bool) -> BattleAction.Hit:
+	var battle: Battle = _tough_guys(fight_seed)
+	var aimed: Combatant = null
+	for i: int in 60:
+		if battle.is_player_turn():
+			var me: Combatant = battle.get_current_actor()
+			# The target drops his guard to attack the other one, who can take it.
+			if aimed == me and not guard:
+				battle.attack(battle.enemies[0])
+			else:
+				battle.guard()
+			continue
+		var action: BattleAction = battle.run_enemy_turn()
+		if action.kind == BattleAction.Kind.WINDUP and aimed == null:
+			aimed = action.target
+			assert_true(" ".join(action.notes).contains("winds up: Big Swing at %s." % aimed.get_display_name()),
+					"it says what and at whom")
+			assert_true(battle.describe_intent(action.actor).contains("Big Swing on"), "and the target panel does")
+		elif action.ability != null and action.ability.id == &"big_swing":
+			assert_eq(action.target, aimed, "on the one it was announced for")
+			return action.hits[0]
+	fail("no swing in seed %d" % fight_seed)
+	return null
+
+
+func test_a_tough_guy_announces_a_swing_worth_guarding() -> void:
+	var open_total: int = 0
+	var guarded_total: int = 0
+	for i: int in 12:
+		var open: BattleAction.Hit = _swing(100 + i, false)
+		var met: BattleAction.Hit = _swing(100 + i, true)
+		assert_true(met.guarded or met.missed, "there is time to guard, seed %d" % (100 + i))
+		assert_true(open.damage <= 40, "never close to a full bar: %d" % open.damage)
+		open_total += open.damage
+		guarded_total += met.damage
+	assert_true(guarded_total * 100 <= open_total * 65, "Guard clearly matters: %d against %d" % [guarded_total, open_total])
+
+
 # ---- the story -------------------------------------------------------------------------
 
 func test_full_playthrough_stage_by_stage() -> void:

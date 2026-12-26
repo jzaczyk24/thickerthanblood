@@ -17,6 +17,6 @@ modifiers = SubResource("Resource_0n1px")
 defense_bypass_percent = 25
 id = &"brass_knuckles"
 display_name = "Brass Knuckles"
-description = "PLACEHOLDER description."
+description = ""
 price = 3500
 usable_in_combat = false

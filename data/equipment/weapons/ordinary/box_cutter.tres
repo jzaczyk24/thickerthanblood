@@ -27,6 +27,6 @@ passives = Array[ExtResource("3_4gm2u")]([SubResource("Resource_1eju7")])
 basic_power_percent = 85
 id = &"box_cutter"
 display_name = "Box Cutter"
-description = "PLACEHOLDER description."
+description = ""
 price = 800
 usable_in_combat = false

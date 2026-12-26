@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_a2o8d")
 id = &"dev_fortify"
-display_name = "PLACEHOLDER Fortify"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Fortify"
+description = ""
 stamina_cost = 14
 target = 5
 power_percent = 0

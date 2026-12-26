@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_1ew7h")
 id = &"dev_flash"
-display_name = "PLACEHOLDER Flash"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Flash"
+description = ""
 stamina_cost = 6
 power_percent = 0
 statuses = Array[ExtResource("2_d50bj")]([ExtResource("3_f33yh")])

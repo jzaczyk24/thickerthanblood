@@ -124,7 +124,6 @@ func test_corrupt_files_read_as_no_save_and_never_crash() -> void:
 		good.substr(0, good.length() / 2),
 		good.replace("\"version\":%d" % SaveGame.VERSION, "\"version\":99"),
 		good.replace("\"members\"", "\"nobody\""),
-		good.replace(LEVEL, "res://no/such/level.tscn"),
 	]
 	for text: String in bad:
 		var file: FileAccess = FileAccess.open(SaveGame.path, FileAccess.WRITE)

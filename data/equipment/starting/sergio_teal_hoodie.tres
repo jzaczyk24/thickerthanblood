@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_uh4bt"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_krc84"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_gtftq"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_ycpq6"]
+
+[sub_resource type="Resource" id="Resource_o11pw"]
+script = ExtResource("2_krc84")
+
+[resource]
+script = ExtResource("4_ycpq6")
+modifiers = SubResource("Resource_o11pw")
+allowed_characters = Array[StringName]([&"player"])
+sellable = false
+discardable = false
+id = &"sergio_teal_hoodie"
+display_name = "Teal hoodie"
+usable_in_combat = false

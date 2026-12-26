@@ -23,24 +23,24 @@ const ITEMS: String = "res://data/items/"
 const ENEMIES: String = "res://data/enemies/dev/"
 const T := AbilityData.Target
 const W := AbilityData.Weight
-const PLACEHOLDER: String = "PLACEHOLDER description."
+const NO_TEXT: String = ""
 
 
 func _initialize() -> void:
 	for dir: String in [HOLSTER, STATUSES, TASER_MOVES, ENEMIES, "res://data/weapons/"]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	var rules := FirearmRules.new()
-	rules.enemy_panic = _status("gun_panic", "Panicked", "PLACEHOLDER: morale broken by the first draw.", true,
+	rules.enemy_panic = _status("gun_panic", "Panicked", "Morale broken by the first draw.", true,
 			{"strength_percent": -15, "speed_percent": -10, "tags": [&"panic", &"intimidation"]})
-	rules.enemy_resolve = _status("gun_resolve", "Steady", "PLACEHOLDER: morale restored to maximum by the first draw.",
+	rules.enemy_resolve = _status("gun_resolve", "Steady", "Morale restored to maximum by the first draw.",
 			false, {"immune_tags": [&"intimidation", &"panic"], "tags": [&"intimidation_resistant"]})
 	rules.party_panic = _status("gun_rattled", "Rattled",
-			"PLACEHOLDER: accuracy drops, recovery slows, intimidation lands more easily.", true,
+			"Accuracy drops, recovery slows, intimidation lands more easily.", true,
 			{"technique_percent": -25, "speed_percent": -15, "tags": [&"panic", &"intimidation_vulnerable"]})
 	rules.party_resolve = _status("gun_steeled", "Steeled",
-			"PLACEHOLDER: negative morale cleared, harder to intimidate.", false,
+			"Negative morale cleared, harder to intimidate.", false,
 			{"tags": [&"intimidation_resistant"]})
-	_status("tased", "Tased", "PLACEHOLDER: down for a few turns.", true, {"stun": true})
+	_status("tased", "Tased", "Down for a few turns.", true, {"stun": true})
 	_save(rules, RULES)
 	_items()
 	_handguns()
@@ -69,8 +69,8 @@ func _status(id_: String, title: String, text: String, harmful: bool, extra: Dic
 
 
 func _items() -> void:
-	for row: Array in [["handgun_rounds", "Handgun rounds", "PLACEHOLDER: one round. Scarce.", 1500],
-			["taser_cartridge", "Taser cartridge", "PLACEHOLDER: one Taser cartridge.", 1000]]:
+	for row: Array in [["handgun_rounds", "Handgun rounds", "One round. Scarce.", 1500],
+			["taser_cartridge", "Taser cartridge", "One Taser cartridge.", 1000]]:
 		var item := ItemData.new()
 		item.id = StringName(row[0])
 		item.display_name = row[1]
@@ -86,7 +86,7 @@ func _handguns() -> void:
 	for row: Array in [["service_nine", "Service Nine"], ["metropolitan", "Metropolitan"],
 			["detective_special", "Detective Special"], ["government_45", "Government .45"],
 			["west_german", "West German"], ["brighton", "Brighton"]]:
-		_holster(row[0], row[1], EquipmentData.Family.HANDGUN, PLACEHOLDER, 25000, {})
+		_holster(row[0], row[1], EquipmentData.Family.HANDGUN, NO_TEXT, 25000, {})
 	# One copy, unsellable, completion credit. Performs like the Service Nine.
 	_holster("the_gentlemans_45", "The Gentleman’s .45", EquipmentData.Family.HANDGUN,
 			"Ivory grips. Blued steel. His initials engraved beneath the slide. You’ve seen it exactly twice in your life.",
@@ -95,7 +95,7 @@ func _handguns() -> void:
 
 
 func _taser() -> void:
-	_holster("taser", "Taser", EquipmentData.Family.TASER, PLACEHOLDER, 8000, {})
+	_holster("taser", "Taser", EquipmentData.Family.TASER, NO_TEXT, 8000, {})
 	for row: Array in [
 		["ride_the_lightning", "Ride the Lightning", "Basic ranged incapacitation for three target turns against ordinary enemies."],
 		["drop_it", "Drop It", "Interrupt a visible weapon preparation or disarm a readied shooter before they fire."],
@@ -139,8 +139,8 @@ func _holster(id_: String, title: String, family: EquipmentData.Family, text: St
 ## draw when losing, panics into flight) and an experienced thug (when hurt
 ## or outnumbered). Whether they draw is the escalation roll.
 func _enemies() -> void:
-	for row: Array in [["armed_punk", "PLACEHOLDER armed punk", 40, 6, 9, &"losing", &"flee", false, 35, 40],
-			["armed_thug", "PLACEHOLDER armed thug", 70, 8, 7, &"hurt_or_outnumbered", &"hesitate", true, 45, 55]]:
+	for row: Array in [["armed_punk", "Armed punk", 40, 6, 9, &"losing", &"flee", false, 35, 40],
+			["armed_thug", "Armed thug", 70, 8, 7, &"hurt_or_outnumbered", &"hesitate", true, 45, 55]]:
 		var data := CharacterData.new()
 		data.id = StringName(row[0])
 		data.display_name = row[1]

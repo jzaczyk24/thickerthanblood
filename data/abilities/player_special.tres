@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ability")
 id = &"player_special"
-display_name = "PLACEHOLDER special"
-description = "PLACEHOLDER description."
+display_name = "Haymaker Swing"
+description = ""
 stamina_cost = 8
 power_percent = 180

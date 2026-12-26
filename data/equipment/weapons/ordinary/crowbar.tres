@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_b05kj")
 passives = Array[ExtResource("3_r3b4v")]([SubResource("Resource_4wj4o")])
 id = &"crowbar"
 display_name = "Crowbar"
-description = "PLACEHOLDER description."
+description = ""
 price = 2500
 usable_in_combat = false

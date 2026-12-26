@@ -6,6 +6,6 @@
 script = ExtResource("1_532jh")
 id = &"taser_cartridge"
 display_name = "Taser cartridge"
-description = "PLACEHOLDER: one Taser cartridge."
+description = "One Taser cartridge."
 price = 1000
 usable_in_combat = false

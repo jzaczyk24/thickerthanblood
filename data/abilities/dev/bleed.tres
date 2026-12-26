@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_vuror")
 id = &"dev_bleed"
-display_name = "PLACEHOLDER Bleed"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Bleed"
+description = ""
 stamina_cost = 6
 weight = 0
 power_percent = 50

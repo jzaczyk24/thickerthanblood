@@ -15,6 +15,6 @@ family = 8
 modifiers = SubResource("Resource_1tans")
 id = &"taser"
 display_name = "Taser"
-description = "PLACEHOLDER description."
+description = ""
 price = 8000
 usable_in_combat = false

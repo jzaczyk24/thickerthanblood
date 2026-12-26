@@ -27,5 +27,5 @@ sellable = false
 discardable = false
 id = &"darius_first_chain"
 display_name = "Darius’s First Chain"
-description = "PLACEHOLDER description."
+description = ""
 usable_in_combat = false

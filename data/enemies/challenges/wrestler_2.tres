@@ -21,7 +21,7 @@ luck = 6
 [resource]
 script = ExtResource("3_udspg")
 id = &"wrestler_2"
-display_name = "PLACEHOLDER wrestler (midcard)"
+display_name = "Wrestler (midcard)"
 base_stats = SubResource("Resource_r7u7x")
 special = ExtResource("5_abpfs")
 skills = Array[ExtResource("4_eh03d")]([ExtResource("5_abpfs"), ExtResource("6_04qig"), ExtResource("7_hqe8a")])

@@ -26,6 +26,6 @@ tags = Array[StringName]([&"handheld_device"])
 allowed_characters = Array[StringName]([&"alex"])
 id = &"chirptec"
 display_name = "ChirpTec"
-description = "PLACEHOLDER description."
+description = ""
 price = 15000
 usable_in_combat = false

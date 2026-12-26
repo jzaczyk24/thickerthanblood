@@ -6,6 +6,6 @@
 script = ExtResource("1_oncgp")
 id = &"disarmed"
 display_name = "Disarmed"
-description = "PLACEHOLDER: weapon knocked loose. Weaker attacks."
+description = "Weapon knocked loose. Weaker attacks."
 strength_percent = -25
 tags = Array[StringName]([&"disarm"])

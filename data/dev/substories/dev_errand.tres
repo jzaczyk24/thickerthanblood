@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://src/quests/quest_data.gd" id="1_quest"]
+[ext_resource type="Script" path="res://src/quests/quest_optional.gd" id="2_opt"]
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_opt")
+flag = &"dev_errand_chatted"
+text = "Chat first."
+reward_money = 100
+
+[resource]
+script = ExtResource("1_quest")
+id = &"dev_errand"
+title = "DEV TEST: Errand"
+neighborhood = "Development"
+giver = "Test"
+objectives = Array[String](["Find the spot.", "Hand over the coffee."])
+requires = PackedStringArray("level:1", "not_flag:dev_errand_blocked")
+reward_money = 500
+optional = Array[ExtResource("2_opt")]([SubResource("o1")])

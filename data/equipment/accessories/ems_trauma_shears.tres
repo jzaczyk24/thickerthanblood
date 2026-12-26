@@ -23,6 +23,6 @@ modifiers = SubResource("Resource_2vyul")
 passives = Array[ExtResource("3_vb4rc")]([SubResource("Resource_a3at1")])
 id = &"ems_trauma_shears"
 display_name = "EMS Trauma Shears"
-description = "PLACEHOLDER description."
+description = ""
 price = 2500
 usable_in_combat = false

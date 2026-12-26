@@ -4,6 +4,9 @@ extends TestCase
 ## buyers and shop templates, persistent loot, drops, theft and rewards,
 ## and Sergio's stereo, which never sells.
 
+## Plain names until James picks fictional brands.
+const GENERIC_SHOP_NAMES: PackedStringArray = ["Bodega", "Clothing & Gear", "Salumeria", "Electronics Shop",
+		"Jewelry Store", "Pawnshop", "Sneaker Store", "Sporting Goods", "Darius's Storefront"]
 const CATALOG: String = "res://docs/data/valuables.json"
 const DIR: String = "res://data/valuables/"
 const STEREO: ItemData = preload("res://data/keepsakes/secondhand_stereo.tres")
@@ -162,7 +165,7 @@ func test_shop_templates() -> void:
 		var shop: ShopData = load("res://data/shops/templates/%s.tres" % t)
 		assert_true(shop != null and not shop.stock.is_empty(), t)
 		assert_eq(String(shop.template), t)
-		assert_true(shop.display_name.begins_with("PLACEHOLDER"), "%s has no real brand" % t)
+		assert_true(shop.display_name in GENERIC_SHOP_NAMES, "%s has no real brand: %s" % [t, shop.display_name])
 	var sporting: ShopData = load("res://data/shops/templates/sporting_goods.tres")
 	for item: ItemData in sporting.stock:
 		assert_true(not "/grails/" in item.resource_path, "no grails in %s" % item.id)

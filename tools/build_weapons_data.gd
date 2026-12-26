@@ -25,7 +25,7 @@ const K := EquipmentData.Kind
 const F := EquipmentData.Family
 const T := AbilityData.Target
 const W := AbilityData.Weight
-const PLACEHOLDER: String = "PLACEHOLDER description."
+const NO_TEXT: String = ""
 
 ## Letter grades as numbers: basic power (percent of STR), recovery (work),
 ## stagger chance.
@@ -58,16 +58,16 @@ func _initialize() -> void:
 # ---- statuses ---------------------------------------------------------------
 
 func _statuses() -> void:
-	_status("disarmed", "Disarmed", "PLACEHOLDER: weapon knocked loose. Weaker attacks.", 2,
+	_status("disarmed", "Disarmed", "Weapon knocked loose. Weaker attacks.", 2,
 			{"strength_percent": -25, "tags": [&"disarm"]})
-	_status("bleeding", "Bleeding", "PLACEHOLDER: loses HP each turn.", 3,
+	_status("bleeding", "Bleeding", "Loses HP each turn.", 3,
 			{"tick_percent": 5, "tags": [&"bleed"]})
-	_status("blinded", "Blinded", "PLACEHOLDER: can't see straight. Worse accuracy.", 2,
+	_status("blinded", "Blinded", "Can't see straight. Worse accuracy.", 2,
 			{"technique_percent": -50, "tags": [&"blind"]})
-	_status("confused", "Confused", "PLACEHOLDER: rattled. Worse accuracy and luck (no confusion behavior yet).", 2,
+	_status("confused", "Confused", "Rattled. Worse accuracy and luck.", 2,
 			{"technique_percent": -25, "luck_percent": -25, "tags": [&"confusion"]})
-	_status("stunned", "Stunned", "PLACEHOLDER: loses the next turn.", 1, {"stun": true})
-	_status("heavily_intimidated", "Heavily intimidated", "PLACEHOLDER: shaken badly. Weaker and slower.", 3,
+	_status("stunned", "Stunned", "Loses the next turn.", 1, {"stun": true})
+	_status("heavily_intimidated", "Heavily intimidated", "Shaken badly. Weaker and slower.", 3,
 			{"strength_percent": -20, "speed_percent": -10, "tags": [&"intimidation"]})
 
 
@@ -367,7 +367,7 @@ func _personal() -> void:
 		_passive(&"immune", "His Father’s Hands", "Cannot be sold, taken or disarmed.", 0,
 				{"tags": [&"disarm"], "affects": "Disarms"}),
 		_passive(&"ultimate_note", "His Father’s Hands",
-				"PLACEHOLDER: Sergio finishes with the little combination his father taught him.", 0,
+				"Sergio finishes with the little combination his father taught him.", 0,
 				{"affects": "Made in Queens"})],
 			_with(mine, {"unarmed": true, "allowed": [&"player"], "tags": [&"mastery"],
 				"text": "He taught you more than you realized."}))
@@ -428,7 +428,7 @@ func _favored() -> void:
 
 # ---- helpers ----------------------------------------------------------------
 
-## A melee weapon. [param extra]: "text" (description, else PLACEHOLDER),
+## A melee weapon. [param extra]: "text" (description, else NO_TEXT),
 ## "power"/"recovery"/"stagger" (basic attack overrides), "bypass",
 ## "unarmed", "speed", "skills" (ids), "inscription", "allowed", "tags",
 ## "unique", "sellable", "discardable", "bulk_sellable", "tracks".
@@ -437,7 +437,7 @@ func _weapon(dir: String, id_: String, title: String, family: EquipmentData.Fami
 	var item := EquipmentData.new()
 	item.id = StringName(id_)
 	item.display_name = title
-	item.description = extra.get("text", PLACEHOLDER)
+	item.description = extra.get("text", NO_TEXT)
 	item.kind = K.WEAPON
 	item.family = family
 	item.price = price

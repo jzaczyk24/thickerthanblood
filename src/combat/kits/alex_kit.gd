@@ -113,21 +113,24 @@ func get_signature() -> Array[KitOption]:
 			label += " (was %d)" % contact.influence_cost
 		if cooling > 0:
 			label += "  (%d)" % cooling
-		var info: String = "%s (%s): %s Cost %d Influence, cooldown %d Alex turns.%s" % [
+		var info: String = "%s (%s): %s Cost %d Influence, cooldown %d Alex turns." % [
 				call.display_name, contact.contact_name, call.description, cost,
-				contact.cooldown, " Ready." if cooling == 0 else " Cooling: %d more." % cooling]
+				contact.cooldown]
 		var option := KitOption.make(label, info)
 		option.target = call.target
 		option.ability = call
+		# Every restriction that applies, and "Ready" only when none does.
+		var blocked := PackedStringArray()
+		if influence < cost:
+			blocked.append(_short_of_influence(cost))
 		if cooling > 0:
-			option.enabled = false
-			option.why = "%s is cooling down: %d more Alex turn%s." % [contact.contact_name, cooling, "" if cooling == 1 else "s"]
-		elif influence < cost:
-			option.enabled = false
-			option.why = "Needs %d Influence (%d now)." % [cost, influence]
-		elif battle.get_targets(call).is_empty():
-			option.enabled = false
-			option.why = "Nobody to send them after."
+			blocked.append("Available in %d Alex turn%s." % [cooling, "" if cooling == 1 else "s"])
+		if battle.get_targets(call).is_empty():
+			blocked.append("Nobody to send them after.")
+		option.enabled = blocked.is_empty()
+		option.why = " ".join(blocked)
+		if option.enabled:
+			option.detail += " Ready."
 		options.append(option)
 	return options
 
@@ -207,7 +210,11 @@ func ultimate_ready() -> bool:
 func why_no_ultimate() -> String:
 	if ultimate_ready():
 		return ""
-	return "%s needs %d Influence (%d now)." % [kit().ultimate_name, kit().max_influence, influence]
+	return _short_of_influence(kit().max_influence)
+
+
+func _short_of_influence(needed: int) -> String:
+	return "Requires %d Influence. Available %d." % [needed, influence]
 
 
 ## The whole roster, cooling contacts included, as one area attack, one

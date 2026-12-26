@@ -1,0 +1,55 @@
+{
+	"id": "chain_dev_gauntlet",
+	"description": "All four at level 5 through the six development encounters in order, with nothing restored between them. No story fight has four in it yet except Gantry, so this stands in for a long day (PLACEHOLDER enemies).",
+	"chain": [
+		{
+			"encounter": "res://data/encounters/dev/ai_tier_1.tres"
+		},
+		{
+			"encounter": "res://data/encounters/dev/ai_tier_2.tres"
+		},
+		{
+			"encounter": "res://data/encounters/dev/ai_tier_3.tres"
+		},
+		{
+			"encounter": "res://data/encounters/dev/ai_tier_4.tres"
+		},
+		{
+			"encounter": "res://data/encounters/dev/ai_tier_5.tres"
+		},
+		{
+			"encounter": "res://data/encounters/dev/ai_tier_6.tres"
+		}
+	],
+	"party": [
+		{
+			"character": "player",
+			"level": 5
+		},
+		{
+			"character": "alex",
+			"level": 5
+		},
+		{
+			"character": "darius",
+			"level": 5
+		},
+		{
+			"character": "tina",
+			"level": 5
+		}
+	],
+	"bag": {
+		"pizza_slice": 6,
+		"spark_cola": 4,
+		"dev_revive": 3
+	},
+	"seed": 1000,
+	"runs": 200,
+	"policies": [
+		"player",
+		"skilled",
+		"masher",
+		"cautious_newcomer"
+	]
+}

@@ -237,7 +237,7 @@ func victory_note() -> String:
 		if friend == null or (member.is_out() and not friend.is_out()) \
 				or (member.is_out() == friend.is_out() and _fraction(member) < _fraction(friend)):
 			friend = member
-	return "PLACEHOLDER: %s offers %s a hand." % [owner.get_display_name(),
+	return "%s offers %s a hand." % [owner.get_display_name(),
 			friend.get_display_name() if friend != null else "the crew"]
 
 

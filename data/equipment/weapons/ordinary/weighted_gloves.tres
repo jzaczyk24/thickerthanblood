@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_k1tls")
 passives = Array[ExtResource("3_fo32h")]([SubResource("Resource_3cqph")])
 id = &"weighted_gloves"
 display_name = "Weighted Gloves"
-description = "PLACEHOLDER description."
+description = ""
 price = 3000
 usable_in_combat = false

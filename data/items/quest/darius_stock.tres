@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_anfvr")
 id = &"darius_stock"
-display_name = "PLACEHOLDER Darius's stock"
-description = "PLACEHOLDER."
+display_name = "Darius's stock"
+description = ""
 usable_in_combat = false
 quest_item = true

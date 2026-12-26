@@ -44,8 +44,8 @@ func _initialize() -> void:
 	}
 	var sneakers: EquipmentData = (load("res://data/equipment/clothing/basketball_sneakers.tres") as EquipmentData).duplicate() as EquipmentData
 	sneakers.id = &"wholesale_sneakers"
-	sneakers.display_name = "PLACEHOLDER wholesale sneakers"
-	sneakers.description = "PLACEHOLDER: only through Darius's wholesale connections."
+	sneakers.display_name = "Wholesale sneakers"
+	sneakers.description = "Only through Darius's wholesale connections."
 	if not sneakers.tags.has(&"premium_sneakers"):
 		var tags: Array[StringName] = sneakers.tags.duplicate()
 		tags.append(&"premium_sneakers")
@@ -111,25 +111,30 @@ func _initialize() -> void:
 		_r("tr_whitestone", 0, &"flag", "Improvised weapon mastery", &"player", {"field": &"weapon_mastery_improvised"})])
 	_tree("flushing", "Flushing", "Flushing bouncer (crowd control)", [
 		_r("tr_flushing", 0, &"style_rank", "Brawler style rank +1", &"player", {"index": 0, "amount": 1})])
-	_tree("jamaica", "Jamaica", "PLACEHOLDER Jamaica teacher", [
+	_tree("jamaica", "Jamaica", "Jamaica teacher", [
 		_r("tr_jamaica", 0, &"style_rank", "Enforcer style rank +1", &"player", {"index": 2, "amount": 1})])
 	_tree("jackson_heights", "Jackson Heights", "Jackson Heights restaurant owner (better use of food)", [
 		_r("tr_jackson_heights", 0, &"style_rank", "Operator style rank +1", &"player", {"index": 3, "amount": 1})])
 	_tree("astoria", "Astoria", "Retired Astoria boxer (advanced counters)", [
 		_r("tr_astoria", 0, &"style_rank", "Boxer style rank +1", &"player", {"index": 1, "amount": 1})])
-	_tree("lic", "LIC", "PLACEHOLDER LIC teacher", [
+	_tree("lic", "LIC", "LIC teacher", [
 		_r("tr_lic", 0, &"style_rank", "Enforcer style rank +1 more", &"player", {"index": 2, "amount": 1})])
 	# Reusable events. Quests fire these by id.
 	for bond_id: String in ["sergio_alex", "sergio_darius", "sergio_tina", "alex_darius", "alex_tina", "darius_tina"]:
-		_event("meal_" + bond_id, "PLACEHOLDER shared meal (%s)" % bond_id, true, {StringName(bond_id): 10}, {})
-		_event("favor_" + bond_id, "PLACEHOLDER favor (%s)" % bond_id, false, {StringName(bond_id): 20}, {})
-		_event("side_story_" + bond_id, "PLACEHOLDER side story (%s)" % bond_id, false, {StringName(bond_id): 40}, {})
-	_event("crew_dinner", "PLACEHOLDER whole crew dinner", true, {&"sergio_alex": 5, &"sergio_darius": 5,
+		_event("meal_" + bond_id, "Shared meal: " + _pair(bond_id), true, {StringName(bond_id): 10}, {})
+		_event("favor_" + bond_id, "Favor: " + _pair(bond_id), false, {StringName(bond_id): 20}, {})
+		_event("side_story_" + bond_id, "Side story: " + _pair(bond_id), false, {StringName(bond_id): 40}, {})
+	_event("crew_dinner", "Whole crew dinner", true, {&"sergio_alex": 5, &"sergio_darius": 5,
 			&"sergio_tina": 5, &"alex_darius": 5, &"alex_tina": 5, &"darius_tina": 5}, {})
 	for tree_id: String in ["whitestone", "flushing", "jamaica", "jackson_heights", "astoria", "lic"]:
-		_event("lesson_" + tree_id, "PLACEHOLDER lesson (%s)" % tree_id, true, {}, {StringName(tree_id): 1})
+		_event("lesson_" + tree_id, "Lesson: " + ("Long Island City" if tree_id == "lic" else tree_id.capitalize()), true, {}, {StringName(tree_id): 1})
 	print("progression data written")
 	quit()
+
+
+## "sergio_alex" as players read it: "Sergio & Alex".
+func _pair(bond_id: String) -> String:
+	return " & ".join(Array(bond_id.split("_")).map(func(n: String) -> String: return n.capitalize()))
 
 
 func _duo(id_: String, title: String, target: AbilityData.Target, power: int, text: String, extra: Dictionary) -> AbilityData:
@@ -163,7 +168,7 @@ func _r(id_: String, rank: int, kind: StringName, title: String, character: Stri
 	reward.rank = rank
 	reward.kind = kind
 	reward.title = title
-	reward.description = "PLACEHOLDER."
+	reward.description = ""
 	reward.character = character
 	for key: String in extra:
 		reward.set(key, extra[key])

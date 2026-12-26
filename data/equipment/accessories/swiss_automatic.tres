@@ -24,6 +24,6 @@ modifiers = SubResource("Resource_14rmd")
 passives = Array[ExtResource("3_umg60")]([SubResource("Resource_mguur")])
 id = &"swiss_automatic"
 display_name = "Swiss Automatic"
-description = "PLACEHOLDER description."
+description = ""
 price = 250000
 usable_in_combat = false

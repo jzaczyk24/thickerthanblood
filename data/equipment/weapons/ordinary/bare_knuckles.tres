@@ -25,5 +25,5 @@ modifiers = SubResource("Resource_rfr3d")
 passives = Array[ExtResource("3_jlvrp")]([SubResource("Resource_ansn8")])
 id = &"bare_knuckles"
 display_name = "Bare Knuckles"
-description = "PLACEHOLDER description."
+description = ""
 usable_in_combat = false

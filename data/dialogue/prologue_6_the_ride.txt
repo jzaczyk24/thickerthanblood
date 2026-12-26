@@ -25,7 +25,7 @@ Sergio (downcast): Top shelf.
 
 # Optional: talking to him while Sergio packs. No line of James's fits here.
 == upstairs_talk
-Ettore (neutral): PLACEHOLDER: Take your time.
+Ettore (neutral): Take your time.
 
 # The blank tape labeled in Dad's handwriting.
 == good_tape

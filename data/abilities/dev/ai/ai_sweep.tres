@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_63c8d")
 id = &"ai_sweep"
-display_name = "PLACEHOLDER Sweep"
-description = "PLACEHOLDER: shared-rule test move, not a character kit."
+display_name = "Sweep"
+description = ""
 stamina_cost = 12
 target = 1
 power_percent = 90

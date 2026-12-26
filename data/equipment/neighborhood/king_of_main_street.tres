@@ -24,6 +24,6 @@ passives = Array[ExtResource("3_jk4tm")]([SubResource("Resource_sygkq")])
 unique = true
 id = &"king_of_main_street"
 display_name = "King of Main Street"
-description = "PLACEHOLDER description."
+description = ""
 price = 9000
 usable_in_combat = false

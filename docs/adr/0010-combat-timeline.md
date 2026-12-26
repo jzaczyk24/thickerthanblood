@@ -1,6 +1,7 @@
 # 0010: Combat turns come from a work-and-speed timeline
 
-Status: Accepted (2026-12-18, Milestone 0.2 step 1)
+Status: Accepted (2026-12-18, Milestone 0.2 step 1). Superseded in part by ADR 0037 (the
+system stepping a queue of turns); the work-and-speed arithmetic stays.
 
 ## Context
 Milestone 0.1 combat ran in rounds: everyone standing acted once, fastest first. James's

@@ -4,7 +4,7 @@
 
 == start
 [if quest_substory_01_pinche_gato = 4] -> pinche_gato_tuna
-CLERK: PLACEHOLDER greeting.
+CLERK: What's up.
 -> menu
 
 # Substory #01: Pinche Gato, Scene 5 (James's script, verbatim). Only while
@@ -23,14 +23,14 @@ The clerk gives Sergio the tuna free of charge on this occasion.
 -> END
 
 == menu
-CLERK: PLACEHOLDER asks what you want.
-* PLACEHOLDER: buy something. -> buy
-* PLACEHOLDER: never mind. -> goodbye
+CLERK: What do you need?
+* Buy something. -> buy
+* Never mind. -> goodbye
 
 == buy
 ~ do open_shop
 -> END
 
 == goodbye
-CLERK: PLACEHOLDER goodbye.
+CLERK: All right. Take it easy.
 -> END

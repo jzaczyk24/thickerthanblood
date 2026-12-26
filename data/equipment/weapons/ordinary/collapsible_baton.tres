@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_cd1nw")
 passives = Array[ExtResource("3_bfroq")]([SubResource("Resource_175bv")])
 id = &"collapsible_baton"
 display_name = "Collapsible Baton"
-description = "PLACEHOLDER description."
+description = ""
 price = 3000
 usable_in_combat = false

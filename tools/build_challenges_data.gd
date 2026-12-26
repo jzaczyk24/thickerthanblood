@@ -2,7 +2,7 @@ extends SceneTree
 ## Writes the optional challenges and personal weapon stories (ADR 0020;
 ## docs/COMBAT_DESIGN.md "Other neighborhood grails", "Personal ultimate
 ## weapons", "Teachers"): the retired boxer's exhibition, the underground
-## wrestling ladder, a mastery bout per training tree, their PLACEHOLDER
+## wrestling ladder, a mastery bout per training tree, their NO_TEXT
 ## opponents and encounters, and the QuestData for the weapon stories.
 ##
 ## Runs after the rest of the data tools (it reads the weapons, the dev
@@ -24,7 +24,7 @@ const QUESTS: String = "res://data/quests/"
 const QUEST_ITEMS: String = "res://data/items/quest/"
 const GRAILS: String = "res://data/equipment/weapons/grails/"
 const PERSONAL: String = "res://data/equipment/weapons/personal/"
-const PLACEHOLDER: String = "PLACEHOLDER."
+const NO_TEXT: String = ""
 const IMPROVISED: int = 6  # EquipmentData.Family.IMPROVISED
 
 
@@ -43,46 +43,46 @@ func _initialize() -> void:
 	# counters and footwork, and reads_patterns: repeat a move on him and the
 	# counter is almost certain ("Break a predictable pattern before the
 	# counter"). HP sits with ordinary veterans, well under the dev boss.
-	var check_hook := _move("boxer_check_hook", "PLACEHOLDER check hook", jab, {
+	var check_hook := _move("boxer_check_hook", "Check hook", jab, {
 		"power_percent": 120, "weight": AbilityData.Weight.QUICK, "stamina_cost": 6, "cooldown_turns": 1,
 		"defense_bypass_percent": 20})
-	var body_shot := _move("boxer_body_shot", "PLACEHOLDER body shot", jab, {
+	var body_shot := _move("boxer_body_shot", "Body shot", jab, {
 		"power_percent": 150, "weight": AbilityData.Weight.STANDARD, "stamina_cost": 8, "cooldown_turns": 2,
 		"guard_break": true})
-	var boxer := _enemy("retired_boxer", "PLACEHOLDER retired Astoria boxer", 6, &"boxer",
+	var boxer := _enemy("retired_boxer", "Retired Astoria boxer", 6, &"boxer",
 			[&"reads_patterns", &"never_surrenders"], StatBlock.make(110, 70, 12, 7, 13, 15, 12),
 			[jab, check_hook, body_shot, flurry])
 	boxer.innate_points = {&"counter": 28, &"evasion": 20, &"crit": 10}
 	boxer.ignores_morale = true
 	_save(boxer, boxer.resource_path)
-	var sparring := _enemy("sparring_partner", "PLACEHOLDER sparring partner", 2, &"boxer",
+	var sparring := _enemy("sparring_partner", "Sparring partner", 2, &"boxer",
 			[], StatBlock.make(80, 30, 10, 6, 11, 9, 6), [jab, flurry])
 
 	# The underground wrestling card: three rungs, then the champion.
 	var wrestlers: Array[CharacterData] = [
-		_enemy("wrestler_1", "PLACEHOLDER wrestler (opener)", 2, &"heavy", [], StatBlock.make(90, 30, 12, 7, 8, 7, 5), [jab, haymaker]),
-		_enemy("wrestler_2", "PLACEHOLDER wrestler (midcard)", 3, &"heavy", [], StatBlock.make(115, 40, 13, 8, 8, 8, 6), [jab, haymaker, stun]),
-		_enemy("wrestler_3", "PLACEHOLDER wrestler (contender)", 4, &"heavy", [&"never_surrenders"], StatBlock.make(140, 50, 14, 9, 9, 9, 6), [jab, haymaker, stun, breaker]),
+		_enemy("wrestler_1", "Wrestler (opener)", 2, &"heavy", [], StatBlock.make(90, 30, 12, 7, 8, 7, 5), [jab, haymaker]),
+		_enemy("wrestler_2", "Wrestler (midcard)", 3, &"heavy", [], StatBlock.make(115, 40, 13, 8, 8, 8, 6), [jab, haymaker, stun]),
+		_enemy("wrestler_3", "Wrestler (contender)", 4, &"heavy", [&"never_surrenders"], StatBlock.make(140, 50, 14, 9, 9, 9, 6), [jab, haymaker, stun, breaker]),
 	]
-	var champion := _enemy("wrestling_champion", "PLACEHOLDER underground champion", 5, &"heavy",
+	var champion := _enemy("wrestling_champion", "Underground champion", 5, &"heavy",
 			[&"never_surrenders"], StatBlock.make(170, 60, 15, 9, 9, 10, 7), [jab, haymaker, stun, breaker, sweep])
 	champion.ignores_morale = true
 	_save(champion, champion.resource_path)
 
 	# Mastery opponents, one per tree (PLACEHOLDER: the docs name the
 	# teachers, not who they put you in with).
-	var garage := _enemy("mastery_whitestone", "PLACEHOLDER garage brawler", 3, &"thug", [], StatBlock.make(95, 30, 12, 8, 10, 8, 6), [jab, haymaker])
+	var garage := _enemy("mastery_whitestone", "Garage brawler", 3, &"thug", [], StatBlock.make(95, 30, 12, 8, 10, 8, 6), [jab, haymaker])
 	var crowd: Array[CharacterData] = []
 	for i: int in 4:
-		crowd.append(_enemy("mastery_flushing_%d" % (i + 1), "PLACEHOLDER rowdy club crowd %d" % (i + 1), 2, &"street_punk", [],
+		crowd.append(_enemy("mastery_flushing_%d" % (i + 1), "Rowdy club crowd %d" % (i + 1), 2, &"street_punk", [],
 				StatBlock.make(40, 15, 9, 4, 9 + i, 6, 6), [jab]))
-	var kitchen := _enemy("mastery_jackson_heights", "PLACEHOLDER kitchen brawler", 3, &"heavy", [], StatBlock.make(120, 30, 14, 8, 9, 8, 6), [jab, haymaker, stun])
-	var jamaica := _enemy("mastery_jamaica", "PLACEHOLDER Jamaica sparring opponent", 3, &"hustler", [], StatBlock.make(95, 35, 12, 7, 12, 10, 8), [jab, flurry])
-	var lic := _enemy("mastery_lic", "PLACEHOLDER LIC sparring opponent", 3, &"enforcer", [], StatBlock.make(110, 35, 13, 9, 9, 8, 6), [jab, breaker, haymaker])
+	var kitchen := _enemy("mastery_jackson_heights", "Kitchen brawler", 3, &"heavy", [], StatBlock.make(120, 30, 14, 8, 9, 8, 6), [jab, haymaker, stun])
+	var jamaica := _enemy("mastery_jamaica", "Jamaica sparring opponent", 3, &"hustler", [], StatBlock.make(95, 35, 12, 7, 12, 10, 8), [jab, flurry])
+	var lic := _enemy("mastery_lic", "LIC sparring opponent", 3, &"enforcer", [], StatBlock.make(110, 35, 13, 9, 9, 8, 6), [jab, breaker, haymaker])
 
 	# Exhibition: solo, bare hands, no items, no backup (COMBAT_DESIGN.md).
 	var exhibition := _challenge(&"astoria_exhibition", "The retired boxer's exhibition", &"exhibition", "Astoria",
-			"PLACEHOLDER retired Astoria boxer", _encounter("astoria_exhibition", [boxer], true, true))
+			"Retired Astoria boxer", _encounter("astoria_exhibition", [boxer], true, true))
 	exhibition.bare_hands = true
 	exhibition.rule_text = "Solo. Bare hands, no items, no backup."
 	exhibition.requires_mastered = [&"astoria"]
@@ -100,7 +100,7 @@ func _initialize() -> void:
 	for i: int in wrestlers.size():
 		var id_: StringName = StringName("wrestling_bout_%d" % (i + 1))
 		var bout := _challenge(id_, "Underground card · bout %d" % (i + 1), &"bout", "Queens",
-				"PLACEHOLDER promoter", _encounter(String(id_), [wrestlers[i]], true, false))
+				"Promoter", _encounter(String(id_), [wrestlers[i]], true, false))
 		bout.rule_text = "One on one."
 		if before != &"":
 			bout.requires_challenges = [before]
@@ -110,7 +110,7 @@ func _initialize() -> void:
 		_save(bout, bout.resource_path)
 		before = id_
 	var title := _challenge(&"wrestling_championship", "Underground championship", &"championship", "Queens",
-			"PLACEHOLDER promoter", _encounter("wrestling_championship", [champion], true, false))
+			"Promoter", _encounter("wrestling_championship", [champion], true, false))
 	title.rule_text = "One on one, for the belt."
 	title.requires_challenges = [before]
 	title.reward_items = [load(GRAILS + "fold_the_world.tres") as ItemData]
@@ -120,24 +120,24 @@ func _initialize() -> void:
 	_save(title, title.resource_path)
 
 	# Mastery bouts: each tree's last lesson. Teachers give the rest.
-	_mastery(&"whitestone", "Whitestone", "PLACEHOLDER mechanic", [garage], func(c: ChallengeData) -> void:
+	_mastery(&"whitestone", "Whitestone", "Mechanic", [garage], func(c: ChallengeData) -> void:
 		c.required_family = IMPROVISED
 		c.rule_text = "Improvised weapons only.")
-	_mastery(&"astoria", "Astoria", "PLACEHOLDER retired Astoria boxer", [sparring], func(c: ChallengeData) -> void:
+	_mastery(&"astoria", "Astoria", "Retired Astoria boxer", [sparring], func(c: ChallengeData) -> void:
 		c.bare_hands = true
 		c.min_counters = 2
 		c.rule_text = "Bare hands. Land two counters.")
-	_mastery(&"flushing", "Flushing", "PLACEHOLDER Flushing bouncer", crowd, func(c: ChallengeData) -> void:
+	_mastery(&"flushing", "Flushing", "Flushing bouncer", crowd, func(c: ChallengeData) -> void:
 		c.rule_text = "Clear the crowd: four at once.")
-	_mastery(&"jackson_heights", "Jackson Heights", "PLACEHOLDER Jackson Heights restaurant owner", [kitchen], func(c: ChallengeData) -> void:
+	_mastery(&"jackson_heights", "Jackson Heights", "Jackson Heights restaurant owner", [kitchen], func(c: ChallengeData) -> void:
 		c.min_items_used = 1
 		c.rule_text = "Use food or drink in the fight."
 		# "Finish the restaurant owner's lessons" (The Sunday Gravy).
 		c.reward_items = [load(GRAILS + "the_sunday_gravy.tres") as ItemData])
-	_mastery(&"jamaica", "Jamaica", "PLACEHOLDER Jamaica teacher", [jamaica], func(c: ChallengeData) -> void:
-		c.rule_text = "PLACEHOLDER rule.")
-	_mastery(&"lic", "Long Island City", "PLACEHOLDER LIC teacher", [lic], func(c: ChallengeData) -> void:
-		c.rule_text = "PLACEHOLDER rule.")
+	_mastery(&"jamaica", "Jamaica", "Jamaica teacher", [jamaica], func(c: ChallengeData) -> void:
+		c.rule_text = "")
+	_mastery(&"lic", "Long Island City", "LIC teacher", [lic], func(c: ChallengeData) -> void:
+		c.rule_text = "")
 
 	_weapon_stories()
 	print("challenges data written")
@@ -147,26 +147,26 @@ func _initialize() -> void:
 func _weapon_stories() -> void:
 	var stock := ItemData.new()
 	stock.id = &"darius_stock"
-	stock.display_name = "PLACEHOLDER Darius's stock"
-	stock.description = PLACEHOLDER
+	stock.display_name = "Darius's stock"
+	stock.description = NO_TEXT
 	stock.quest_item = true
 	stock.usable_in_combat = false
 	_save(stock, QUEST_ITEMS + "darius_stock.tres")
 
-	var stick := _quest(&"the_walking_stick", "The Walking Stick", "Long Island City", "PLACEHOLDER older tenant", [
-		"PLACEHOLDER objective: help the tenant mark the missing businesses on the relocation plan.",
-		"PLACEHOLDER objective: finish every tenant move (3).",
-		"PLACEHOLDER objective: go back for the last set of keys.",
+	var stick := _quest(&"the_walking_stick", "The Walking Stick", "Long Island City", "Older tenant", [
+		"Help the tenant mark the missing businesses on the relocation plan.",
+		"Finish every tenant move (3).",
+		"Go back for the last set of keys.",
 	])
 	stick.reward_items = [load(PERSONAL + "the_walking_stick.tres") as ItemData]
 	_save(stick, stick.resource_path)
 
 	var gloves := _quest(&"paid_in_full", "Paid in Full", "Jamaica", "Darius", [
-		"PLACEHOLDER objective: secure Darius's Jamaica storefront.",
-		"PLACEHOLDER objective: get Darius's stock out of LIC.",
-		"PLACEHOLDER objective: come back the next morning.",
-		"PLACEHOLDER objective: load the next tenant's boxes (4).",
-		"PLACEHOLDER objective: settle up with the next tenant.",
+		"Secure Darius's Jamaica storefront.",
+		"Get Darius's stock out of LIC.",
+		"Come back the next morning.",
+		"Load the next tenant's boxes (4).",
+		"Settle up with the next tenant.",
 	])
 	gloves.reward_items = [load(PERSONAL + "paid_in_full.tres") as ItemData]
 	gloves.set_flags = [&"darius_storefront_open"]
@@ -174,15 +174,15 @@ func _weapon_stories() -> void:
 
 	# Tina's and Sergio's personal stories aren't written yet: one
 	# PLACEHOLDER step each, so the rewards stay reachable in play.
-	var tina := _quest(&"tina_personal_story", "PLACEHOLDER title: Tina's personal story", "EMS station", "PLACEHOLDER Tina's partner", [
-		"PLACEHOLDER objective: Tina's personal story.",
+	var tina := _quest(&"tina_personal_story", "Tina's personal story", "EMS station", "Tina's partner", [
+		"Tina's personal story.",
 	])
 	tina.reward_items = [load(PERSONAL + "night_shift.tres") as ItemData]
 	tina.set_flags = [&"completed_tina_personal_story"]
 	_save(tina, tina.resource_path)
 
-	var sergio := _quest(&"sergio_personal_story", "PLACEHOLDER title: Sergio's personal story", "Whitestone", "PLACEHOLDER", [
-		"PLACEHOLDER objective: Sergio's personal story.",
+	var sergio := _quest(&"sergio_personal_story", "Sergio's personal story", "Whitestone", "Sergio", [
+		"Sergio's personal story.",
 	])
 	sergio.set_flags = [&"completed_sergio_personal_story"]
 	_save(sergio, sergio.resource_path)
@@ -225,7 +225,7 @@ func _move(id_: String, title: String, base: AbilityData, fields: Dictionary) ->
 	var move: AbilityData = base.duplicate() as AbilityData
 	move.id = StringName(id_)
 	move.display_name = title
-	move.description = PLACEHOLDER
+	move.description = NO_TEXT
 	for key: String in fields:
 		move.set(key, fields[key])
 	_save(move, MOVES + id_ + ".tres")

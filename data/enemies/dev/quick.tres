@@ -20,7 +20,7 @@ luck = 10
 [resource]
 script = ExtResource("2_ws87g")
 id = &"dev_quick"
-display_name = "PLACEHOLDER quick"
+display_name = "Quick"
 base_stats = SubResource("Resource_suuhi")
 special = ExtResource("4_y340x")
 special_chance = 0.3

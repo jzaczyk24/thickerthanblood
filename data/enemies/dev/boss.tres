@@ -21,7 +21,7 @@ luck = 8
 [resource]
 script = ExtResource("2_28nfk")
 id = &"dev_boss"
-display_name = "PLACEHOLDER boss"
+display_name = "Boss"
 base_stats = SubResource("Resource_n2ye2")
 special = ExtResource("4_32tqt")
 special_chance = 0.5

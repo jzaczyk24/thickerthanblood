@@ -24,6 +24,7 @@
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="14_ygufn"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="15_dbmbp"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/back.png" id="24_24958"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_bodega.png" id="25_dd92d"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_v2re8"]
 normal = Vector2(0, 1)
@@ -231,4 +232,10 @@ player = NodePath("../World/Player")
 [node name="RoomArt" type="Sprite2D" parent="." unique_id=343812036]
 z_index = -9
 texture = ExtResource("24_24958")
+centered = false
+
+[node name="Surround" type="Sprite2D" parent="." unique_id=1410613868]
+z_index = -10
+position = Vector2(-64, 0)
+texture = ExtResource("25_dd92d")
 centered = false

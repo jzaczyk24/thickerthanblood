@@ -31,6 +31,8 @@ const DEBUG_SAVE_MAIN_STEP: int = 17
 ## Left edge of a row's hover and click area, and its width.
 const ROW_LEFT: int = 39
 const ROW_WIDTH: int = 190
+## Shown when there is a save this build can't load (ADR 0044).
+const UNREADABLE_NOTE: String = "Your saved game can't be read. A copy will be kept."
 var _selected: int = 0
 var _options: PackedStringArray = OPTIONS
 ## The rows that are not developer shortcuts: 2, or 3 with a Continue row.
@@ -39,9 +41,11 @@ var _main_count: int = OPTIONS.size()
 var _actions: Array[StringName] = [&"new", &"quit"]
 var _guard := PressGuard.new()
 var _time: float = 0.0
+var _save_unreadable: bool = false
 
 
 func _ready() -> void:
+	_save_unreadable = SaveGame.has_unreadable()
 	_build_rows(SaveGame.exists(), OS.is_debug_build())
 	_guard.arm(&"interact")
 	# Across the River, through the music system (MusicConfig.title_cue), so
@@ -87,6 +91,8 @@ func _draw() -> void:
 	draw_string(font, Vector2(43, 46), "Q U E E N S ,   N Y     /     2 0 0 2", 0, -1, 10, GOLD)
 	# Cinzel ExtraBold at 2x keeps the lettering and rules aligned at 1280x720.
 	draw_texture_rect(TITLE, Rect2(34, 62, 260, 148), false)
+	if _save_unreadable:
+		draw_string(font, Vector2(43, 211), UNREADABLE_NOTE, 0, -1, DEV_SIZE, GOLD)
 	for i: int in _options.size():
 		var row: Dictionary = row_layout(i)
 		var y: int = row["baseline"]
@@ -208,6 +214,7 @@ func choose(index: int) -> void:
 func continue_game() -> void:
 	if not SaveGame.restore(GameState, SaveGame.read()):
 		GameState.reset()
+		_save_unreadable = SaveGame.has_unreadable()
 		_build_rows(false, OS.is_debug_build())
 		return
 	# The level's own music waits for the cue to finish.

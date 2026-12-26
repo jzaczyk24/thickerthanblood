@@ -1,0 +1,64 @@
+{
+	"id": "chain_developed_full",
+	"description": "A developed Sergio (level 5, Street Brawler clothes) through every challenge, alone as they all are: a full meal between neighborhoods, nothing between ladder bouts. Win conditions (weapon family, counters, items used) are not checked.",
+	"chain": [
+		{
+			"encounter": "res://data/encounters/challenges/whitestone_mastery.tres",
+			"meal_after": true
+		},
+		{
+			"encounter": "res://data/encounters/challenges/astoria_mastery.tres"
+		},
+		{
+			"encounter": "res://data/encounters/challenges/astoria_exhibition.tres",
+			"meal_after": true
+		},
+		{
+			"encounter": "res://data/encounters/challenges/flushing_mastery.tres",
+			"meal_after": true
+		},
+		{
+			"encounter": "res://data/encounters/challenges/jackson_heights_mastery.tres",
+			"meal_after": true
+		},
+		{
+			"encounter": "res://data/encounters/challenges/jamaica_mastery.tres",
+			"meal_after": true
+		},
+		{
+			"encounter": "res://data/encounters/challenges/lic_mastery.tres",
+			"meal_after": true
+		},
+		{
+			"encounter": "res://data/encounters/challenges/wrestling_bout_1.tres"
+		},
+		{
+			"encounter": "res://data/encounters/challenges/wrestling_bout_2.tres"
+		},
+		{
+			"encounter": "res://data/encounters/challenges/wrestling_bout_3.tres"
+		},
+		{
+			"encounter": "res://data/encounters/challenges/wrestling_championship.tres"
+		}
+	],
+	"party": [
+		{
+			"character": "player",
+			"level": 5,
+			"loadout": "res://data/loadouts/sergio_street_brawler.tres"
+		}
+	],
+	"bag": {
+		"pizza_slice": 6,
+		"spark_cola": 3
+	},
+	"seed": 1000,
+	"runs": 200,
+	"policies": [
+		"player",
+		"skilled",
+		"masher",
+		"cautious_newcomer"
+	]
+}

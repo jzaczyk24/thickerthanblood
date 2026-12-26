@@ -7,7 +7,7 @@
 script = ExtResource("1_uaseq")
 id = &"tr_jamaica"
 title = "Enforcer style rank +1"
-description = "PLACEHOLDER."
+description = ""
 rank = 0
 kind = &"style_rank"
 character = &"player"
@@ -18,5 +18,5 @@ index = 2
 script = ExtResource("2_8kpix")
 id = &"jamaica"
 neighborhood = "Jamaica"
-teacher = "PLACEHOLDER Jamaica teacher"
+teacher = "Jamaica teacher"
 rewards = Array[ExtResource("1_uaseq")]([SubResource("Resource_gpg7y")])

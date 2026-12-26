@@ -7,7 +7,7 @@
 script = ExtResource("1_08d0i")
 id = &"tr_flushing"
 title = "Brawler style rank +1"
-description = "PLACEHOLDER."
+description = ""
 rank = 0
 kind = &"style_rank"
 character = &"player"

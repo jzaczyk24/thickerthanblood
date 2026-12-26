@@ -4,7 +4,7 @@
 # The "post_*", "drag_*" lines are from James's playtest brief.
 
 == start
-PLACEHOLDER
+Hints
 
 == play
 Skate into the puck to shoot it at the net. {move}

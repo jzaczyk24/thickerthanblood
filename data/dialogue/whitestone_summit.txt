@@ -9,29 +9,29 @@
 [if quest_lawn_chair_summit = 3] -> got_it
 [if quest_lawn_chair_summit = 2] -> coffee
 [if quest_lawn_chair_summit = 1] -> ask
-GUY: PLACEHOLDER: who came home late, who's hiring, who's stopped going to Mass.
+GUY: We're talking about who came home late, who's hiring, who quit going to Mass.
 -> END
 
 == ask
-GUY: PLACEHOLDER: they'll think better with coffee.
+GUY: We'd think better with coffee.
 ~ set quest_lawn_chair_summit = 2
 -> END
 
 == coffee
 ~ do check_coffee_round
-[if not summit_has_coffee] GUY: PLACEHOLDER: no coffee, no summit (one each, three).
+[if not summit_has_coffee] GUY: No coffee, no summit. One each, three coffees.
 [if not summit_has_coffee] -> END
 ~ do pour_coffee_round
-GUY: PLACEHOLDER: they ask their wives.
-GUY: PLACEHOLDER: one of them already has the package.
+GUY: Let us ask our wives.
+GUY: One of them already has your package.
 ~ do give_missing_delivery
 ~ set quest_lawn_chair_summit = 3
 -> END
 
 == got_it
-GUY: PLACEHOLDER: go on, take it back.
+GUY: Go on, take it back.
 -> END
 
 == after
-GUY: PLACEHOLDER: the summit, back in session.
+GUY: The summit's back in session.
 -> END

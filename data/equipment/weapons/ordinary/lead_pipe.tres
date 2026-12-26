@@ -25,6 +25,6 @@ modifiers = SubResource("Resource_8a4vd")
 passives = Array[ExtResource("3_ai327")]([SubResource("Resource_hj0mh")])
 id = &"lead_pipe"
 display_name = "Lead Pipe"
-description = "PLACEHOLDER description."
+description = ""
 price = 2500
 usable_in_combat = false
