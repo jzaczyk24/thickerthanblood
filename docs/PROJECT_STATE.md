@@ -8,6 +8,8 @@ _Last updated: 2026-12-25._
 
 ## Active work
 
+[Apartment and shop art](ART_REQUEST_ROOMS.md#art-handoff-for-claude) is ready on `art/morales-rooms`, stacked on #73. Claude owns placement and in-game checks.
+
 Operation Silent Night (2026-12-25) is on branch `claude/project-thread-8dwkj1`, waiting on
 James: data-driven travel, side-story pieces, save protection, developer tools, combat lab.
 Report, open questions and playtest route: `docs/SPRINT_SILENT_NIGHT.md`. It includes the
