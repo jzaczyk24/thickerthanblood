@@ -1,0 +1,56 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pt06/ball_kid.png" id="1_f3082"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4h6h"]
+atlas = ExtResource("1_f3082")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u57f0"]
+atlas = ExtResource("1_f3082")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4tb3"]
+atlas = ExtResource("1_f3082")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2j4e4"]
+atlas = ExtResource("1_f3082")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o675j"]
+atlas = ExtResource("1_f3082")
+region = Rect2(192, 0, 48, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4h6h")
+}],
+"loop": 1,
+"name": &"idle_e",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u57f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q4tb3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2j4e4")
+}],
+"loop": 0,
+"name": &"pose_ball_kid",
+"speed": 2.6315789473684212
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o675j")
+}],
+"loop": 1,
+"name": &"pose_exit",
+"speed": 5.0
+}]

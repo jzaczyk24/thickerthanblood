@@ -1,0 +1,18 @@
+{
+  "source": "counter_guy_contact.aseprite",
+  "export": "pt06/counter_guy_contact",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 3,
+  "required_tags": {
+    "pose_pass": 3
+  },
+  "grounded": true
+}

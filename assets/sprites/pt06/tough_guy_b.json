@@ -1,0 +1,298 @@
+{
+  "frames": [
+    {
+      "filename": "tough_guy_b 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 200,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "tough_guy_b 1",
+      "frame": {
+        "x": 48,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 200,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "tough_guy_b 2",
+      "frame": {
+        "x": 96,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 200,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "tough_guy_b 3",
+      "frame": {
+        "x": 144,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 95,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "tough_guy_b 4",
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 95,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "tough_guy_b 5",
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 120,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "tough_guy_b 6",
+      "frame": {
+        "x": 48,
+        "y": 64,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 200,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "tough_guy_b 7",
+      "frame": {
+        "x": 96,
+        "y": 64,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 200,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "tough_guy_b 8",
+      "frame": {
+        "x": 144,
+        "y": 64,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 200,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "tough_guy_b 9",
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 200,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    }
+  ],
+  "meta": {
+    "image": "tough_guy_b.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 240,
+      "h": 128
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "idle_e",
+        "from": 0,
+        "to": 0,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "combat_idle",
+        "from": 1,
+        "to": 1,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "pose_windup",
+        "from": 2,
+        "to": 2,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "attack",
+        "from": 3,
+        "to": 4,
+        "direction": "forward",
+        "repeat": "1"
+      },
+      {
+        "name": "hurt",
+        "from": 5,
+        "to": 5,
+        "direction": "forward",
+        "repeat": "1"
+      },
+      {
+        "name": "ko",
+        "from": 6,
+        "to": 6,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "pose_strike",
+        "from": 7,
+        "to": 7,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "pose_hit",
+        "from": 8,
+        "to": 8,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "pose_defeat",
+        "from": 9,
+        "to": 9,
+        "direction": "forward",
+        "repeat": "0"
+      }
+    ]
+  }
+}

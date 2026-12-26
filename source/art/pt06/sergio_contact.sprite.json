@@ -1,0 +1,18 @@
+{
+  "source": "sergio_contact.aseprite",
+  "export": "pt06/sergio_contact",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 4,
+  "required_tags": {
+    "pose_receive": 4
+  },
+  "grounded": true
+}

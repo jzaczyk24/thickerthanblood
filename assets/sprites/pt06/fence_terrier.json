@@ -1,0 +1,248 @@
+{
+  "frames": [
+    {
+      "filename": "fence_terrier 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 640,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "fence_terrier 1",
+      "frame": {
+        "x": 48,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 640,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "fence_terrier 2",
+      "frame": {
+        "x": 96,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 122,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "fence_terrier 3",
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 122,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "fence_terrier 4",
+      "frame": {
+        "x": 48,
+        "y": 64,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 122,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "fence_terrier 5",
+      "frame": {
+        "x": 96,
+        "y": 64,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 122,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "fence_terrier 6",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 305,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "fence_terrier 7",
+      "frame": {
+        "x": 48,
+        "y": 128,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 305,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "fence_terrier 8",
+      "frame": {
+        "x": 96,
+        "y": 128,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 305,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    }
+  ],
+  "meta": {
+    "image": "fence_terrier.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 144,
+      "h": 192
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "idle_e",
+        "from": 0,
+        "to": 0,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "idle_w",
+        "from": 1,
+        "to": 1,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "walk_e",
+        "from": 2,
+        "to": 3,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "walk_w",
+        "from": 4,
+        "to": 5,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "pose_sniff",
+        "from": 6,
+        "to": 8,
+        "direction": "forward",
+        "repeat": "1"
+      }
+    ]
+  }
+}

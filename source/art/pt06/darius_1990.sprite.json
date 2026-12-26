@@ -1,0 +1,29 @@
+{
+  "source": "darius_1990.aseprite",
+  "export": "pt06/darius_1990",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 5,
+  "required_tags": {
+    "idle_s": 1,
+    "idle_e": 1,
+    "idle_n": 1,
+    "idle_w": 1,
+    "pose_carry": 1,
+    "pose_cradle": 1,
+    "pose_hold_wire": 1,
+    "pose_reach_back": 1,
+    "pose_reach_high": 1,
+    "pose_push": 2,
+    "pose_seated": 1,
+    "pose_handoff": 3
+  },
+  "grounded": true
+}

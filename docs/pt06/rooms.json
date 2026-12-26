@@ -1,0 +1,3157 @@
+{
+  "morales_house": {
+    "canvas": [
+      640,
+      360
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        340,
+        338
+      ],
+      [
+        340,
+        243
+      ],
+      [
+        308,
+        191
+      ],
+      [
+        308,
+        191
+      ],
+      [
+        340,
+        243
+      ],
+      [
+        340,
+        339
+      ]
+    ],
+    "objects": [
+      {
+        "id": "chair_l",
+        "base": [
+          157,
+          316
+        ],
+        "pivot": [
+          13,
+          46
+        ],
+        "size": [
+          26,
+          46
+        ],
+        "footprint": [
+          145,
+          302,
+          24,
+          14
+        ],
+        "hand": [
+          157,
+          294
+        ],
+        "sort_y": 316,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "chair_r",
+        "base": [
+          277,
+          316
+        ],
+        "pivot": [
+          13,
+          46
+        ],
+        "size": [
+          26,
+          46
+        ],
+        "footprint": [
+          265,
+          302,
+          24,
+          14
+        ],
+        "hand": [
+          277,
+          294
+        ],
+        "sort_y": 316,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "board",
+        "base": [
+          217,
+          293
+        ],
+        "pivot": [
+          90,
+          10
+        ],
+        "size": [
+          180,
+          10
+        ],
+        "footprint": [
+          127,
+          295,
+          180,
+          18
+        ],
+        "hand": [
+          217,
+          289
+        ],
+        "sort_y": 318,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "vinyl_l",
+        "base": [
+          491,
+          287
+        ],
+        "pivot": [
+          14,
+          45
+        ],
+        "size": [
+          28,
+          45
+        ],
+        "footprint": [
+          479,
+          273,
+          24,
+          14
+        ],
+        "hand": [
+          491,
+          265
+        ],
+        "sort_y": 287,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "vinyl_r",
+        "base": [
+          605,
+          287
+        ],
+        "pivot": [
+          14,
+          45
+        ],
+        "size": [
+          28,
+          45
+        ],
+        "footprint": [
+          593,
+          273,
+          24,
+          14
+        ],
+        "hand": [
+          605,
+          265
+        ],
+        "sort_y": 287,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "shoes_table",
+        "base": [
+          548,
+          289
+        ],
+        "pivot": [
+          41,
+          59
+        ],
+        "size": [
+          82,
+          59
+        ],
+        "footprint": [
+          507,
+          264,
+          82,
+          25
+        ],
+        "hand": [
+          540,
+          239
+        ],
+        "sort_y": 289,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "drawer_open",
+        "base": [
+          406,
+          149
+        ],
+        "pivot": [
+          19,
+          17
+        ],
+        "size": [
+          38,
+          17
+        ],
+        "footprint": [],
+        "hand": [
+          406,
+          137
+        ],
+        "sort_y": 175,
+        "visible": false,
+        "occlusion": "state"
+      }
+    ],
+    "casts": [
+      [
+        "dad",
+        105,
+        319,
+        "idle_e",
+        319
+      ],
+      [
+        "mom",
+        322,
+        181,
+        "mom_contact:2",
+        181
+      ],
+      [
+        "sergio_1990",
+        324,
+        320,
+        "idle_w",
+        320
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "garage",
+        "type": "door",
+        "x": 60,
+        "floor": 174,
+        "edge": 76,
+        "px": 98,
+        "previous": 188,
+        "limits": [
+          92,
+          104
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "sink",
+        "type": "work",
+        "x": 370,
+        "floor": 174,
+        "edge": 131,
+        "px": 43,
+        "previous": 84,
+        "limits": [
+          39,
+          46
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "stove",
+        "type": "work",
+        "x": 481,
+        "floor": 174,
+        "edge": 131,
+        "px": 43,
+        "previous": 84,
+        "limits": [
+          39,
+          46
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "plank supports",
+        "type": "seat",
+        "x": 157,
+        "floor": 316,
+        "edge": 293,
+        "px": 23,
+        "previous": 53,
+        "limits": [
+          19,
+          25
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "wood back",
+        "type": "back",
+        "x": 277,
+        "floor": 316,
+        "edge": 270,
+        "px": 46,
+        "previous": null,
+        "limits": [
+          38,
+          47
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "dining",
+        "type": "table",
+        "x": 571,
+        "floor": 289,
+        "edge": 254,
+        "px": 35,
+        "previous": 80,
+        "limits": [
+          32,
+          38
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "dining top",
+        "type": "width",
+        "x": 507,
+        "floor": 254,
+        "edge": 589,
+        "px": 82,
+        "previous": null,
+        "limits": [
+          68,
+          84
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "vinyl",
+        "type": "seat",
+        "x": 605,
+        "floor": 287,
+        "edge": 265,
+        "px": 22,
+        "previous": 52,
+        "limits": [
+          19,
+          25
+        ],
+        "status": "PASS"
+      }
+    ],
+    "solids": [
+      [
+        0,
+        0,
+        640,
+        163
+      ]
+    ],
+    "targets": {
+      "garage": [
+        89,
+        184
+      ],
+      "sink": [
+        338,
+        131
+      ],
+      "drawer": [
+        406,
+        137
+      ],
+      "stove": [
+        476,
+        131
+      ],
+      "coffee": [
+        515,
+        130
+      ],
+      "shoes": [
+        540,
+        239
+      ],
+      "board_left": [
+        127,
+        290
+      ],
+      "board_right": [
+        307,
+        290
+      ]
+    },
+    "zones": {
+      "GarageZone": [
+        40,
+        174,
+        100,
+        16
+      ],
+      "YardZone": [
+        30,
+        174,
+        250,
+        76
+      ],
+      "MomZone": [
+        150,
+        174,
+        130,
+        186
+      ]
+    },
+    "dad_route": [
+      [
+        105,
+        319
+      ],
+      [
+        105,
+        259
+      ],
+      [
+        327,
+        259
+      ],
+      [
+        327,
+        319
+      ]
+    ],
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "display_extents": []
+  },
+  "pizzeria": {
+    "canvas": [
+      640,
+      384
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        320,
+        352
+      ],
+      [
+        320,
+        270
+      ],
+      [
+        320,
+        179
+      ],
+      [
+        320,
+        179
+      ],
+      [
+        320,
+        266
+      ],
+      [
+        320,
+        369
+      ]
+    ],
+    "objects": [
+      {
+        "id": "notices",
+        "base": [
+          391,
+          78
+        ],
+        "pivot": [
+          24,
+          40
+        ],
+        "size": [
+          48,
+          40
+        ],
+        "footprint": [],
+        "hand": [],
+        "sort_y": 78,
+        "visible": true,
+        "occlusion": "overlay"
+      },
+      {
+        "id": "bin",
+        "base": [
+          63,
+          168
+        ],
+        "pivot": [
+          17,
+          53
+        ],
+        "size": [
+          34,
+          53
+        ],
+        "footprint": [
+          46,
+          144,
+          34,
+          24
+        ],
+        "hand": [],
+        "sort_y": 168,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "counter",
+        "base": [
+          320,
+          148
+        ],
+        "pivot": [
+          192,
+          97
+        ],
+        "size": [
+          384,
+          97
+        ],
+        "footprint": [
+          128,
+          116,
+          384,
+          32
+        ],
+        "hand": [
+          320,
+          102
+        ],
+        "sort_y": 148,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "chair_1l",
+        "base": [
+          77,
+          271
+        ],
+        "pivot": [
+          14,
+          45
+        ],
+        "size": [
+          28,
+          45
+        ],
+        "footprint": [
+          65,
+          257,
+          24,
+          14
+        ],
+        "hand": [
+          77,
+          249
+        ],
+        "sort_y": 271,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "chair_1r",
+        "base": [
+          181,
+          271
+        ],
+        "pivot": [
+          14,
+          45
+        ],
+        "size": [
+          28,
+          45
+        ],
+        "footprint": [
+          169,
+          257,
+          24,
+          14
+        ],
+        "hand": [
+          181,
+          249
+        ],
+        "sort_y": 271,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "table_1",
+        "base": [
+          128,
+          272
+        ],
+        "pivot": [
+          38,
+          57
+        ],
+        "size": [
+          76,
+          57
+        ],
+        "footprint": [
+          90,
+          249,
+          76,
+          23
+        ],
+        "hand": [
+          128,
+          237
+        ],
+        "sort_y": 272,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "chair_2l",
+        "base": [
+          461,
+          271
+        ],
+        "pivot": [
+          14,
+          45
+        ],
+        "size": [
+          28,
+          45
+        ],
+        "footprint": [
+          449,
+          257,
+          24,
+          14
+        ],
+        "hand": [
+          461,
+          249
+        ],
+        "sort_y": 271,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "chair_2r",
+        "base": [
+          573,
+          278
+        ],
+        "pivot": [
+          14,
+          45
+        ],
+        "size": [
+          28,
+          45
+        ],
+        "footprint": [
+          561,
+          264,
+          24,
+          14
+        ],
+        "hand": [
+          573,
+          256
+        ],
+        "sort_y": 278,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "table_2",
+        "base": [
+          512,
+          272
+        ],
+        "pivot": [
+          38,
+          57
+        ],
+        "size": [
+          76,
+          57
+        ],
+        "footprint": [
+          474,
+          249,
+          76,
+          23
+        ],
+        "hand": [
+          512,
+          237
+        ],
+        "sort_y": 272,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "regular",
+        "base": [
+          86,
+          271
+        ],
+        "pivot": [
+          23,
+          71
+        ],
+        "size": [
+          46,
+          71
+        ],
+        "footprint": [
+          62,
+          241,
+          49,
+          30
+        ],
+        "hand": [
+          94,
+          220
+        ],
+        "sort_y": 271,
+        "visible": true,
+        "occlusion": "y_sort"
+      }
+    ],
+    "casts": [
+      [
+        "pizza_counter_guy",
+        320,
+        122,
+        "idle_s",
+        122
+      ],
+      [
+        "sergio",
+        284,
+        179,
+        "idle_ne",
+        179
+      ],
+      [
+        "alex",
+        379,
+        220,
+        "idle_nw",
+        220
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "handoff",
+        "type": "ledge",
+        "x": 395,
+        "floor": 148,
+        "edge": 102,
+        "px": 46,
+        "previous": 33,
+        "limits": [
+          43,
+          51
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "dining",
+        "type": "table",
+        "x": 526,
+        "floor": 272,
+        "edge": 237,
+        "px": 35,
+        "previous": 18,
+        "limits": [
+          32,
+          38
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "tabletop",
+        "type": "width",
+        "x": 474,
+        "floor": 237,
+        "edge": 550,
+        "px": 76,
+        "previous": 48,
+        "limits": [
+          68,
+          84
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "chair",
+        "type": "seat",
+        "x": 573,
+        "floor": 278,
+        "edge": 256,
+        "px": 22,
+        "previous": null,
+        "limits": [
+          19,
+          25
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "vinyl back",
+        "type": "back",
+        "x": 573,
+        "floor": 278,
+        "edge": 233,
+        "px": 45,
+        "previous": null,
+        "limits": [
+          38,
+          47
+        ],
+        "status": "PASS"
+      }
+    ],
+    "solids": [
+      [
+        128,
+        148,
+        384,
+        12
+      ]
+    ],
+    "targets": {
+      "ledge": [
+        [
+          269,
+          102
+        ],
+        [
+          391,
+          102
+        ]
+      ],
+      "clerk": [
+        320,
+        122
+      ],
+      "service": [
+        320,
+        171
+      ],
+      "exit": [
+        320,
+        378
+      ],
+      "nearest_feet": [
+        320,
+        179
+      ]
+    },
+    "seated_sweep": [
+      [
+        60,
+        197,
+        52,
+        77
+      ],
+      [
+        555,
+        207,
+        47,
+        74
+      ]
+    ],
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "display_extents": []
+  },
+  "malba_house": {
+    "canvas": [
+      640,
+      360
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        300,
+        340
+      ],
+      [
+        260,
+        249
+      ],
+      [
+        383,
+        190
+      ],
+      [
+        383,
+        190
+      ],
+      [
+        294,
+        234
+      ],
+      [
+        305,
+        350
+      ]
+    ],
+    "objects": [
+      {
+        "id": "groceries",
+        "base": [
+          214,
+          134
+        ],
+        "pivot": [
+          15,
+          34
+        ],
+        "size": [
+          30,
+          34
+        ],
+        "footprint": [],
+        "hand": [
+          214,
+          126
+        ],
+        "sort_y": 136,
+        "visible": true,
+        "occlusion": "overlay"
+      },
+      {
+        "id": "plates",
+        "base": [
+          384,
+          135
+        ],
+        "pivot": [
+          13,
+          14
+        ],
+        "size": [
+          26,
+          14
+        ],
+        "footprint": [],
+        "hand": [
+          384,
+          128
+        ],
+        "sort_y": 135,
+        "visible": true,
+        "occlusion": "overlay"
+      },
+      {
+        "id": "towel",
+        "base": [
+          278,
+          137
+        ],
+        "pivot": [
+          13,
+          15
+        ],
+        "size": [
+          26,
+          15
+        ],
+        "footprint": [],
+        "hand": [
+          278,
+          132
+        ],
+        "sort_y": 137,
+        "visible": true,
+        "occlusion": "overlay"
+      },
+      {
+        "id": "keys",
+        "base": [
+          143,
+          99
+        ],
+        "pivot": [
+          5.5,
+          13
+        ],
+        "size": [
+          11,
+          13
+        ],
+        "footprint": [],
+        "hand": [
+          143,
+          98
+        ],
+        "sort_y": 99,
+        "visible": true,
+        "occlusion": "overlay"
+      },
+      {
+        "id": "breakfast",
+        "base": [
+          46,
+          360
+        ],
+        "pivot": [
+          46,
+          90
+        ],
+        "size": [
+          92,
+          90
+        ],
+        "footprint": [
+          0,
+          321,
+          90,
+          39
+        ],
+        "hand": [],
+        "sort_y": 360,
+        "visible": true,
+        "occlusion": "y_sort"
+      }
+    ],
+    "casts": [
+      [
+        "ettore_1990",
+        179,
+        189,
+        "pose_carry",
+        189
+      ],
+      [
+        "alex_1990",
+        109,
+        190,
+        "idle_e",
+        190
+      ],
+      [
+        "sergio_1990",
+        380,
+        192,
+        "idle_n",
+        192
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "garden",
+        "type": "door",
+        "x": 80,
+        "floor": 176,
+        "edge": 78,
+        "px": 98,
+        "previous": 181,
+        "limits": [
+          92,
+          104
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "sink",
+        "type": "work",
+        "x": 320,
+        "floor": 180,
+        "edge": 137,
+        "px": 43,
+        "previous": 76,
+        "limits": [
+          39,
+          46
+        ],
+        "status": "PASS"
+      }
+    ],
+    "solids": [
+      [
+        0,
+        0,
+        572,
+        171
+      ],
+      [
+        572,
+        0,
+        68,
+        170
+      ]
+    ],
+    "targets": {
+      "phone": [
+        144,
+        111
+      ],
+      "mirror": [
+        502,
+        84,
+        41,
+        77
+      ],
+      "sink": [
+        321,
+        137
+      ],
+      "towel": [
+        278,
+        137
+      ],
+      "groceries": [
+        214,
+        134
+      ],
+      "plates": [
+        384,
+        135
+      ],
+      "cabinet": [
+        432,
+        132
+      ],
+      "stairs": [
+        601,
+        190
+      ],
+      "door": [
+        78,
+        186
+      ],
+      "keys": [
+        143,
+        99
+      ]
+    },
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "display_extents": [
+      "mirror glass 77"
+    ]
+  },
+  "alex_room": {
+    "canvas": [
+      640,
+      360
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        338,
+        334
+      ],
+      [
+        274,
+        260
+      ],
+      [
+        48,
+        237
+      ],
+      [
+        48,
+        237
+      ],
+      [
+        274,
+        260
+      ],
+      [
+        338,
+        334
+      ]
+    ],
+    "objects": [
+      {
+        "id": "window_dim",
+        "base": [
+          295,
+          149
+        ],
+        "pivot": [
+          46,
+          113
+        ],
+        "size": [
+          92,
+          113
+        ],
+        "footprint": [],
+        "hand": [],
+        "sort_y": 0,
+        "visible": false,
+        "occlusion": "state"
+      },
+      {
+        "id": "top_drawer",
+        "base": [
+          445,
+          163
+        ],
+        "pivot": [
+          26,
+          17
+        ],
+        "size": [
+          52,
+          17
+        ],
+        "footprint": [],
+        "hand": [
+          445,
+          154
+        ],
+        "sort_y": 160,
+        "visible": false,
+        "occlusion": "state"
+      },
+      {
+        "id": "laundry",
+        "base": [
+          598,
+          268
+        ],
+        "pivot": [
+          18,
+          22
+        ],
+        "size": [
+          36,
+          22
+        ],
+        "footprint": [],
+        "hand": [
+          598,
+          258
+        ],
+        "sort_y": 270,
+        "visible": true,
+        "occlusion": "overlay"
+      },
+      {
+        "id": "tape",
+        "base": [
+          162,
+          195
+        ],
+        "pivot": [
+          8,
+          10
+        ],
+        "size": [
+          16,
+          10
+        ],
+        "footprint": [],
+        "hand": [
+          162,
+          192
+        ],
+        "sort_y": 201,
+        "visible": true,
+        "occlusion": "overlay"
+      }
+    ],
+    "casts": [
+      [
+        "alex_1990",
+        117,
+        226,
+        "pose_hold_wire",
+        226
+      ],
+      [
+        "sergio_1990",
+        46,
+        237,
+        "idle_n",
+        231
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "mattress",
+        "type": "seat",
+        "x": 554,
+        "floor": 296,
+        "edge": 274,
+        "px": 22,
+        "previous": 29,
+        "limits": [
+          19,
+          25
+        ],
+        "status": "PASS"
+      }
+    ],
+    "solids": [
+      [
+        0,
+        0,
+        640,
+        196
+      ],
+      [
+        23,
+        196,
+        37,
+        22
+      ],
+      [
+        409,
+        196,
+        72,
+        7
+      ],
+      [
+        501,
+        190,
+        118,
+        106
+      ]
+    ],
+    "targets": {
+      "seats": [
+        [
+          518,
+          295
+        ],
+        [
+          557,
+          295
+        ],
+        [
+          596,
+          295
+        ]
+      ],
+      "wire": [
+        88,
+        184
+      ],
+      "stereo": [
+        115,
+        163
+      ],
+      "crate": [
+        43,
+        215
+      ],
+      "dresser": [
+        446,
+        155
+      ],
+      "tape": [
+        162,
+        195
+      ]
+    },
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "display_extents": []
+  },
+  "sergio_room": {
+    "canvas": [
+      640,
+      360
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        336,
+        339
+      ],
+      [
+        308,
+        262
+      ],
+      [
+        389,
+        223
+      ],
+      [
+        389,
+        223
+      ],
+      [
+        310,
+        266
+      ],
+      [
+        336,
+        339
+      ]
+    ],
+    "objects": [
+      {
+        "id": "bag",
+        "base": [
+          78,
+          194
+        ],
+        "pivot": [
+          18,
+          21
+        ],
+        "size": [
+          36,
+          21
+        ],
+        "footprint": [],
+        "hand": [
+          78,
+          184
+        ],
+        "sort_y": 201,
+        "visible": true,
+        "occlusion": "overlay"
+      },
+      {
+        "id": "drawer",
+        "base": [
+          190,
+          171
+        ],
+        "pivot": [
+          23,
+          18
+        ],
+        "size": [
+          46,
+          18
+        ],
+        "footprint": [],
+        "hand": [
+          190,
+          162
+        ],
+        "sort_y": 203,
+        "visible": false,
+        "occlusion": "state"
+      },
+      {
+        "id": "desk_tape",
+        "base": [
+          370,
+          165
+        ],
+        "pivot": [
+          10,
+          10
+        ],
+        "size": [
+          20,
+          10
+        ],
+        "footprint": [],
+        "hand": [
+          370,
+          162
+        ],
+        "sort_y": 202,
+        "visible": true,
+        "occlusion": "overlay"
+      }
+    ],
+    "casts": [
+      [
+        "sergio_1990",
+        403,
+        223,
+        "idle_n",
+        223
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "desktop",
+        "type": "table",
+        "x": 405,
+        "floor": 204,
+        "edge": 168,
+        "px": 36,
+        "previous": 85,
+        "limits": [
+          32,
+          38
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "seat",
+        "type": "seat",
+        "x": 345,
+        "floor": 211,
+        "edge": 187,
+        "px": 24,
+        "previous": 50,
+        "limits": [
+          19,
+          25
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "backrest",
+        "type": "back",
+        "x": 346,
+        "floor": 211,
+        "edge": 166,
+        "px": 45,
+        "previous": 106,
+        "limits": [
+          38,
+          47
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "mattress",
+        "type": "seat",
+        "x": 572,
+        "floor": 293,
+        "edge": 271,
+        "px": 22,
+        "previous": 28,
+        "limits": [
+          19,
+          25
+        ],
+        "status": "PASS"
+      }
+    ],
+    "solids": [
+      [
+        0,
+        0,
+        640,
+        204
+      ],
+      [
+        325,
+        204,
+        43,
+        8
+      ],
+      [
+        509,
+        201,
+        114,
+        92
+      ]
+    ],
+    "targets": {
+      "tape": [
+        370,
+        162
+      ],
+      "drawer": [
+        190,
+        162
+      ],
+      "bag": [
+        78,
+        184
+      ]
+    },
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "display_extents": []
+  },
+  "bakery": {
+    "canvas": [
+      640,
+      360
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        160,
+        340
+      ],
+      [
+        178,
+        300
+      ],
+      [
+        289,
+        277
+      ],
+      [
+        289,
+        277
+      ],
+      [
+        163,
+        258
+      ],
+      [
+        163,
+        204
+      ]
+    ],
+    "objects": [
+      {
+        "id": "case",
+        "base": [
+          476,
+          262
+        ],
+        "pivot": [
+          164,
+          100
+        ],
+        "size": [
+          328,
+          100
+        ],
+        "footprint": [
+          312,
+          228,
+          328,
+          34
+        ],
+        "hand": [
+          328,
+          216
+        ],
+        "sort_y": 262,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "cart_ref",
+        "base": [
+          248,
+          264
+        ],
+        "pivot": [
+          30,
+          100
+        ],
+        "size": [
+          60,
+          100
+        ],
+        "footprint": [],
+        "hand": [],
+        "sort_y": 264,
+        "visible": true,
+        "occlusion": "overlay"
+      }
+    ],
+    "casts": [
+      [
+        "baker",
+        479,
+        208,
+        "idle_s",
+        208
+      ],
+      [
+        "sergio_1990",
+        220,
+        265,
+        "pose_push",
+        265
+      ],
+      [
+        "ettore_1990",
+        158,
+        201,
+        "idle_s",
+        201
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "street door",
+        "type": "door",
+        "x": 162,
+        "floor": 184,
+        "edge": 87,
+        "px": 97,
+        "previous": 133,
+        "limits": [
+          92,
+          104
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "service",
+        "type": "ledge",
+        "x": 400,
+        "floor": 262,
+        "edge": 216,
+        "px": 46,
+        "previous": 66,
+        "limits": [
+          43,
+          51
+        ],
+        "status": "PASS"
+      }
+    ],
+    "solids": [
+      [
+        0,
+        0,
+        640,
+        184
+      ],
+      [
+        0,
+        150,
+        57,
+        147
+      ]
+    ],
+    "targets": {
+      "baker": [
+        479,
+        208
+      ],
+      "service": [
+        296,
+        262
+      ],
+      "door": [
+        162,
+        184
+      ]
+    },
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "display_extents": []
+  },
+  "lou_landing": {
+    "canvas": [
+      640,
+      360
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        446,
+        339
+      ],
+      [
+        401,
+        288
+      ],
+      [
+        311,
+        269
+      ],
+      [
+        311,
+        269
+      ],
+      [
+        195,
+        244
+      ],
+      [
+        105,
+        246
+      ]
+    ],
+    "objects": [
+      {
+        "id": "fridge_ref",
+        "base": [
+          281,
+          248
+        ],
+        "pivot": [
+          30,
+          100
+        ],
+        "size": [
+          60,
+          100
+        ],
+        "footprint": [],
+        "hand": [],
+        "sort_y": 248,
+        "visible": true,
+        "occlusion": "overlay"
+      }
+    ],
+    "casts": [
+      [
+        "sergio_1990",
+        309,
+        249,
+        "idle_w",
+        249
+      ],
+      [
+        "alex_1990",
+        247,
+        243,
+        "idle_e",
+        243
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "flat door",
+        "type": "door",
+        "x": 314,
+        "floor": 184,
+        "edge": 86,
+        "px": 98,
+        "previous": 137,
+        "limits": [
+          92,
+          104
+        ],
+        "status": "PASS"
+      }
+    ],
+    "solids": [
+      [
+        0,
+        0,
+        640,
+        184
+      ],
+      [
+        0,
+        184,
+        40,
+        176
+      ],
+      [
+        135,
+        184,
+        22,
+        36
+      ],
+      [
+        486,
+        235,
+        154,
+        125
+      ]
+    ],
+    "targets": {
+      "flat": [
+        318,
+        184
+      ],
+      "stairs": [
+        101,
+        229
+      ]
+    },
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "display_extents": []
+  },
+  "bodega": {
+    "canvas": [
+      512,
+      384
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        256,
+        349
+      ],
+      [
+        256,
+        259
+      ],
+      [
+        112,
+        243
+      ],
+      [
+        112,
+        243
+      ],
+      [
+        256,
+        259
+      ],
+      [
+        256,
+        370
+      ]
+    ],
+    "objects": [
+      {
+        "id": "prop_0",
+        "base": [
+          112,
+          212
+        ],
+        "pivot": [
+          80,
+          99
+        ],
+        "size": [
+          160,
+          99
+        ],
+        "footprint": [
+          32,
+          188,
+          160,
+          24
+        ],
+        "hand": [
+          112,
+          167
+        ],
+        "sort_y": 212,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_1",
+        "base": [
+          352,
+          120
+        ],
+        "pivot": [
+          128,
+          88
+        ],
+        "size": [
+          256,
+          88
+        ],
+        "footprint": [
+          224,
+          96,
+          256,
+          24
+        ],
+        "hand": [],
+        "sort_y": 120,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_2",
+        "base": [
+          304,
+          256
+        ],
+        "pivot": [
+          12,
+          137
+        ],
+        "size": [
+          24,
+          137
+        ],
+        "footprint": [
+          292,
+          160,
+          24,
+          96
+        ],
+        "hand": [],
+        "sort_y": 256,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_3",
+        "base": [
+          368,
+          256
+        ],
+        "pivot": [
+          12,
+          137
+        ],
+        "size": [
+          24,
+          137
+        ],
+        "footprint": [
+          356,
+          160,
+          24,
+          96
+        ],
+        "hand": [],
+        "sort_y": 256,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_4",
+        "base": [
+          432,
+          256
+        ],
+        "pivot": [
+          12,
+          137
+        ],
+        "size": [
+          24,
+          137
+        ],
+        "footprint": [
+          420,
+          160,
+          24,
+          96
+        ],
+        "hand": [],
+        "sort_y": 256,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "coffee",
+        "base": [
+          74,
+          99
+        ],
+        "pivot": [
+          33,
+          54
+        ],
+        "size": [
+          66,
+          54
+        ],
+        "footprint": [
+          41,
+          86,
+          66,
+          13
+        ],
+        "hand": [
+          74,
+          86
+        ],
+        "sort_y": 99,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "breakfast",
+        "base": [
+          57,
+          164
+        ],
+        "pivot": [
+          14,
+          12
+        ],
+        "size": [
+          28,
+          12
+        ],
+        "footprint": [],
+        "hand": [
+          57,
+          161
+        ],
+        "sort_y": 213,
+        "visible": true,
+        "occlusion": "overlay"
+      },
+      {
+        "id": "trays",
+        "base": [
+          157,
+          94
+        ],
+        "pivot": [
+          19,
+          29
+        ],
+        "size": [
+          38,
+          29
+        ],
+        "footprint": [
+          138,
+          82,
+          38,
+          12
+        ],
+        "hand": [],
+        "sort_y": 94,
+        "visible": true,
+        "occlusion": "y_sort"
+      }
+    ],
+    "casts": [
+      [
+        "bodega_clerk",
+        112,
+        186,
+        "idle_s",
+        186
+      ],
+      [
+        "sergio",
+        112,
+        243,
+        "idle_n",
+        243
+      ],
+      [
+        "alex",
+        167,
+        270,
+        "idle_nw",
+        270
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "register",
+        "type": "ledge",
+        "x": 144,
+        "floor": 212,
+        "edge": 167,
+        "px": 45,
+        "previous": 30,
+        "limits": [
+          43,
+          51
+        ],
+        "status": "PASS"
+      }
+    ],
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "targets": {
+      "service": [
+        112,
+        235
+      ],
+      "exit": [
+        256,
+        378
+      ],
+      "clerk": [
+        112,
+        186
+      ],
+      "nearest_feet": [
+        112,
+        243
+      ]
+    },
+    "solids": [
+      [
+        32,
+        212,
+        160,
+        12
+      ]
+    ],
+    "display_extents": [
+      "cooler 88",
+      "shelves 136"
+    ]
+  },
+  "clothing_shop": {
+    "canvas": [
+      512,
+      384
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        256,
+        349
+      ],
+      [
+        256,
+        259
+      ],
+      [
+        112,
+        243
+      ],
+      [
+        112,
+        243
+      ],
+      [
+        256,
+        259
+      ],
+      [
+        256,
+        370
+      ]
+    ],
+    "objects": [
+      {
+        "id": "prop_0",
+        "base": [
+          112,
+          212
+        ],
+        "pivot": [
+          80,
+          84
+        ],
+        "size": [
+          160,
+          84
+        ],
+        "footprint": [
+          32,
+          188,
+          160,
+          24
+        ],
+        "hand": [
+          112,
+          182
+        ],
+        "sort_y": 212,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_1",
+        "base": [
+          416,
+          120
+        ],
+        "pivot": [
+          32,
+          86
+        ],
+        "size": [
+          64,
+          86
+        ],
+        "footprint": [
+          384,
+          96,
+          64,
+          24
+        ],
+        "hand": [],
+        "sort_y": 120,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_2",
+        "base": [
+          368,
+          192
+        ],
+        "pivot": [
+          64,
+          58
+        ],
+        "size": [
+          128,
+          58
+        ],
+        "footprint": [
+          304,
+          176,
+          128,
+          16
+        ],
+        "hand": [],
+        "sort_y": 192,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_3",
+        "base": [
+          368,
+          272
+        ],
+        "pivot": [
+          64,
+          56
+        ],
+        "size": [
+          128,
+          56
+        ],
+        "footprint": [
+          304,
+          256,
+          128,
+          16
+        ],
+        "hand": [],
+        "sort_y": 272,
+        "visible": true,
+        "occlusion": "y_sort"
+      }
+    ],
+    "casts": [
+      [
+        "sergio",
+        112,
+        243,
+        "idle_n",
+        243
+      ],
+      [
+        "alex",
+        167,
+        270,
+        "idle_nw",
+        270
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "approved control",
+        "type": "ledge",
+        "x": 144,
+        "floor": 212,
+        "edge": 182,
+        "px": 30,
+        "previous": 30,
+        "limits": [
+          43,
+          51
+        ],
+        "status": "REWORK"
+      }
+    ],
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "targets": {
+      "service": [
+        112,
+        235
+      ],
+      "exit": [
+        256,
+        378
+      ],
+      "clerk": [
+        112,
+        186
+      ],
+      "nearest_feet": [
+        112,
+        243
+      ]
+    },
+    "solids": [
+      [
+        32,
+        212,
+        160,
+        12
+      ]
+    ],
+    "display_extents": [
+      "mirror 86",
+      "shirt rack 58",
+      "jeans rack 56"
+    ]
+  },
+  "barber_shop": {
+    "canvas": [
+      384,
+      320
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        192,
+        285
+      ],
+      [
+        192,
+        247
+      ],
+      [
+        142,
+        188
+      ],
+      [
+        142,
+        188
+      ],
+      [
+        192,
+        247
+      ],
+      [
+        192,
+        306
+      ]
+    ],
+    "objects": [
+      {
+        "id": "prop_0",
+        "base": [
+          192,
+          104
+        ],
+        "pivot": [
+          144,
+          83
+        ],
+        "size": [
+          288,
+          83
+        ],
+        "footprint": [
+          48,
+          96,
+          288,
+          8
+        ],
+        "hand": [],
+        "sort_y": 104,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_1",
+        "base": [
+          96,
+          160
+        ],
+        "pivot": [
+          21,
+          51
+        ],
+        "size": [
+          42,
+          51
+        ],
+        "footprint": [
+          82,
+          140,
+          28,
+          20
+        ],
+        "hand": [],
+        "sort_y": 160,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_2",
+        "base": [
+          192,
+          160
+        ],
+        "pivot": [
+          21,
+          51
+        ],
+        "size": [
+          42,
+          51
+        ],
+        "footprint": [
+          178,
+          140,
+          28,
+          20
+        ],
+        "hand": [],
+        "sort_y": 160,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_3",
+        "base": [
+          288,
+          160
+        ],
+        "pivot": [
+          21,
+          51
+        ],
+        "size": [
+          42,
+          51
+        ],
+        "footprint": [
+          274,
+          140,
+          28,
+          20
+        ],
+        "hand": [],
+        "sort_y": 160,
+        "visible": true,
+        "occlusion": "y_sort"
+      }
+    ],
+    "casts": [
+      [
+        "sergio",
+        142,
+        223,
+        "idle_n",
+        223
+      ],
+      [
+        "alex",
+        197,
+        258,
+        "idle_nw",
+        258
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "barber seat",
+        "type": "seat",
+        "x": 192,
+        "floor": 160,
+        "edge": 139,
+        "px": 21,
+        "previous": 21,
+        "limits": [
+          19,
+          25
+        ],
+        "status": "PASS"
+      }
+    ],
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "targets": {
+      "service": [
+        128,
+        223
+      ],
+      "exit": [
+        192,
+        314
+      ],
+      "clerk": [
+        128,
+        168
+      ]
+    },
+    "display_extents": [
+      "mirrors 84"
+    ]
+  },
+  "electronics_shop": {
+    "canvas": [
+      384,
+      320
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        192,
+        285
+      ],
+      [
+        192,
+        227
+      ],
+      [
+        128,
+        211
+      ],
+      [
+        128,
+        211
+      ],
+      [
+        192,
+        227
+      ],
+      [
+        192,
+        306
+      ]
+    ],
+    "objects": [
+      {
+        "id": "prop_0",
+        "base": [
+          128,
+          180
+        ],
+        "pivot": [
+          96,
+          99
+        ],
+        "size": [
+          192,
+          99
+        ],
+        "footprint": [
+          32,
+          156,
+          192,
+          24
+        ],
+        "hand": [
+          128,
+          135
+        ],
+        "sort_y": 180,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_1",
+        "base": [
+          304,
+          120
+        ],
+        "pivot": [
+          64,
+          78
+        ],
+        "size": [
+          128,
+          78
+        ],
+        "footprint": [
+          240,
+          96,
+          128,
+          24
+        ],
+        "hand": [],
+        "sort_y": 120,
+        "visible": true,
+        "occlusion": "y_sort"
+      }
+    ],
+    "casts": [
+      [
+        "sergio",
+        128,
+        211,
+        "idle_n",
+        211
+      ],
+      [
+        "alex",
+        183,
+        238,
+        "idle_nw",
+        238
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "register",
+        "type": "ledge",
+        "x": 160,
+        "floor": 180,
+        "edge": 135,
+        "px": 45,
+        "previous": 30,
+        "limits": [
+          43,
+          51
+        ],
+        "status": "PASS"
+      }
+    ],
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "targets": {
+      "service": [
+        128,
+        203
+      ],
+      "exit": [
+        192,
+        314
+      ],
+      "clerk": [
+        128,
+        154
+      ],
+      "nearest_feet": [
+        128,
+        211
+      ]
+    },
+    "solids": [
+      [
+        32,
+        180,
+        192,
+        12
+      ]
+    ],
+    "display_extents": []
+  },
+  "deli": {
+    "canvas": [
+      448,
+      320
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        224,
+        285
+      ],
+      [
+        224,
+        227
+      ],
+      [
+        128,
+        211
+      ],
+      [
+        128,
+        211
+      ],
+      [
+        224,
+        227
+      ],
+      [
+        224,
+        306
+      ]
+    ],
+    "objects": [
+      {
+        "id": "prop_0",
+        "base": [
+          128,
+          180
+        ],
+        "pivot": [
+          96,
+          99
+        ],
+        "size": [
+          192,
+          99
+        ],
+        "footprint": [
+          32,
+          156,
+          192,
+          24
+        ],
+        "hand": [
+          128,
+          135
+        ],
+        "sort_y": 180,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_1",
+        "base": [
+          336,
+          120
+        ],
+        "pivot": [
+          80,
+          62
+        ],
+        "size": [
+          160,
+          62
+        ],
+        "footprint": [
+          256,
+          96,
+          160,
+          24
+        ],
+        "hand": [],
+        "sort_y": 120,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_2",
+        "base": [
+          58,
+          160
+        ],
+        "pivot": [
+          10,
+          30
+        ],
+        "size": [
+          20,
+          30
+        ],
+        "footprint": [
+          48,
+          130,
+          20,
+          30
+        ],
+        "hand": [],
+        "sort_y": 160,
+        "visible": true,
+        "occlusion": "y_sort"
+      }
+    ],
+    "casts": [
+      [
+        "sergio",
+        128,
+        211,
+        "idle_n",
+        211
+      ],
+      [
+        "alex",
+        183,
+        238,
+        "idle_nw",
+        238
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "register",
+        "type": "ledge",
+        "x": 160,
+        "floor": 180,
+        "edge": 135,
+        "px": 45,
+        "previous": 30,
+        "limits": [
+          43,
+          51
+        ],
+        "status": "PASS"
+      }
+    ],
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "targets": {
+      "service": [
+        128,
+        203
+      ],
+      "exit": [
+        224,
+        314
+      ],
+      "clerk": [
+        128,
+        154
+      ],
+      "nearest_feet": [
+        128,
+        211
+      ]
+    },
+    "solids": [
+      [
+        32,
+        180,
+        192,
+        12
+      ]
+    ],
+    "display_extents": []
+  },
+  "apartment": {
+    "canvas": [
+      512,
+      384
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        256,
+        352
+      ],
+      [
+        262,
+        246
+      ],
+      [
+        266,
+        140
+      ],
+      [
+        266,
+        140
+      ],
+      [
+        262,
+        246
+      ],
+      [
+        256,
+        368
+      ]
+    ],
+    "objects": [
+      {
+        "id": "counter",
+        "base": [
+          384,
+          120
+        ],
+        "pivot": [
+          96,
+          116
+        ],
+        "size": [
+          192,
+          116
+        ],
+        "footprint": [
+          288,
+          96,
+          192,
+          24
+        ],
+        "hand": [],
+        "sort_y": 120,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "partition",
+        "base": [
+          208,
+          224
+        ],
+        "pivot": [
+          8,
+          201
+        ],
+        "size": [
+          16,
+          201
+        ],
+        "footprint": [
+          200,
+          96,
+          16,
+          128
+        ],
+        "hand": [],
+        "sort_y": 224,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "closet",
+        "base": [
+          64,
+          128
+        ],
+        "pivot": [
+          16,
+          86
+        ],
+        "size": [
+          32,
+          86
+        ],
+        "footprint": [
+          50,
+          112,
+          28,
+          16
+        ],
+        "hand": [],
+        "sort_y": 128,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "tv",
+        "base": [
+          470,
+          184
+        ],
+        "pivot": [
+          16,
+          50
+        ],
+        "size": [
+          32,
+          50
+        ],
+        "footprint": [
+          454,
+          160,
+          32,
+          24
+        ],
+        "hand": [],
+        "sort_y": 184,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "table",
+        "base": [
+          352,
+          224
+        ],
+        "pivot": [
+          48,
+          65
+        ],
+        "size": [
+          96,
+          65
+        ],
+        "footprint": [
+          304,
+          194,
+          96,
+          30
+        ],
+        "hand": [],
+        "sort_y": 224,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "crucifix",
+        "base": [
+          144,
+          104
+        ],
+        "pivot": [
+          16,
+          71
+        ],
+        "size": [
+          32,
+          71
+        ],
+        "footprint": [],
+        "hand": [],
+        "sort_y": 104,
+        "visible": true,
+        "occlusion": "overlay"
+      }
+    ],
+    "casts": [
+      [
+        "sergio",
+        272,
+        145,
+        "idle_e",
+        145
+      ],
+      [
+        "alex",
+        248,
+        228,
+        "idle_n",
+        228
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "sink",
+        "type": "work",
+        "x": 423,
+        "floor": 120,
+        "edge": 80,
+        "px": 40,
+        "previous": 40,
+        "limits": [
+          39,
+          46
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "table",
+        "type": "table",
+        "x": 352,
+        "floor": 224,
+        "edge": 190,
+        "px": 34,
+        "previous": 34,
+        "limits": [
+          32,
+          38
+        ],
+        "status": "PASS"
+      }
+    ],
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "targets": {
+      "closet": [
+        64,
+        128
+      ],
+      "crucifix": [
+        144,
+        104
+      ],
+      "tv": [
+        470,
+        184
+      ],
+      "table": [
+        352,
+        190
+      ],
+      "sink": [
+        384,
+        80
+      ],
+      "exit": [
+        256,
+        378
+      ]
+    },
+    "display_extents": [
+      "closet 86",
+      "partition 201"
+    ]
+  }
+}

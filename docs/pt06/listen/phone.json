@@ -1,0 +1,182 @@
+[
+	{
+		"event": "Malba / under_my_roof",
+		"fade_s": 0.4,
+		"manager": "under_my_roof",
+		"rms": [
+			0.0717864288405516,
+			0.0640804477709872
+		],
+		"start_s": 0.0
+	},
+	{
+		"event": "keys",
+		"fade_s": 0.0,
+		"manager": "under_my_roof",
+		"rms": [
+			0.0438828167301275,
+			0.0428296402590038
+		],
+		"start_s": 1.579
+	},
+	{
+		"event": "phone",
+		"fade_s": 0.0,
+		"manager": "under_my_roof",
+		"rms": [
+			0.0536725401688115,
+			0.0548972666782122
+		],
+		"start_s": 3.158
+	},
+	{
+		"event": "leave kitchen",
+		"fade_s": 0.5,
+		"manager": "",
+		"rms": [
+			0.0137844057395285,
+			0.0077025198218088
+		],
+		"start_s": 4.737
+	},
+	{
+		"event": "tape / cash_only",
+		"fade_s": 0.15,
+		"manager": "cash_only",
+		"rms": [
+			0.0,
+			0.0430330217473574
+		],
+		"start_s": 5.573
+	},
+	{
+		"event": "volume up",
+		"fade_s": 1.2,
+		"manager": "cash_only",
+		"rms": [
+			0.0,
+			0.126453973604911
+		],
+		"start_s": 7.616
+	},
+	{
+		"event": "connection",
+		"fade_s": 0.0,
+		"manager": "cash_only",
+		"rms": [
+			0.150834024871496,
+			0.151277059067617
+		],
+		"start_s": 8.916
+	},
+	{
+		"event": "turn down",
+		"fade_s": 0.9,
+		"manager": "cash_only",
+		"rms": [
+			0.00521182332549657,
+			0.0056395489594965
+		],
+		"start_s": 11.424
+	},
+	{
+		"event": "click and pause",
+		"fade_s": 0.0,
+		"manager": "",
+		"rms": [
+			0.00213766125795709,
+			0.00213761124189147
+		],
+		"start_s": 12.446
+	},
+	{
+		"event": "post-room / under_my_roof",
+		"fade_s": 0.1,
+		"manager": "under_my_roof",
+		"rms": [
+			0.0727754650560418,
+			0.0666173468760448
+		],
+		"start_s": 14.118
+	},
+	{
+		"event": "reset",
+		"fade_s": 0.2,
+		"manager": "",
+		"rms": [
+			0.00653864126717306,
+			0.0068895451884708
+		],
+		"start_s": 15.975
+	},
+	{
+		"event": "tape / sutphin",
+		"fade_s": 0.15,
+		"manager": "sutphin",
+		"rms": [
+			0.0,
+			0.0115680231000373
+		],
+		"start_s": 16.44
+	},
+	{
+		"event": "volume up",
+		"fade_s": 1.2,
+		"manager": "sutphin",
+		"rms": [
+			0.0,
+			0.0437930117076009
+		],
+		"start_s": 18.483
+	},
+	{
+		"event": "connection",
+		"fade_s": 0.0,
+		"manager": "sutphin",
+		"rms": [
+			0.0342737910712,
+			0.0426814932467594
+		],
+		"start_s": 19.783
+	},
+	{
+		"event": "turn down",
+		"fade_s": 0.9,
+		"manager": "sutphin",
+		"rms": [
+			0.0039442740512273,
+			0.00533850815601961
+		],
+		"start_s": 22.291
+	},
+	{
+		"event": "click and pause",
+		"fade_s": 0.0,
+		"manager": "",
+		"rms": [
+			0.00213786405212922,
+			0.00213781186637636
+		],
+		"start_s": 23.313
+	},
+	{
+		"event": "post-room / under_my_roof",
+		"fade_s": 0.1,
+		"manager": "under_my_roof",
+		"rms": [
+			0.0731263045047897,
+			0.0668632629157383
+		],
+		"start_s": 24.985
+	},
+	{
+		"event": "reset",
+		"fade_s": 0.2,
+		"manager": "",
+		"rms": [
+			0.00653862301783555,
+			0.00688950695802319
+		],
+		"start_s": 26.842
+	}
+]

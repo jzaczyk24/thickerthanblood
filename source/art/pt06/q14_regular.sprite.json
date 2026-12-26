@@ -1,0 +1,23 @@
+{
+  "source": "q14_regular.aseprite",
+  "export": "pt06/q14_regular",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 3,
+  "required_tags": {
+    "idle_s": 1,
+    "idle_e": 1,
+    "idle_n": 1,
+    "idle_w": 1,
+    "pose_watch": 4,
+    "pose_drive": 1
+  },
+  "grounded": true
+}

@@ -1,0 +1,20 @@
+{
+  "source": "porch_paper.aseprite",
+  "export": "pt06/porch_paper",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 3,
+  "required_tags": {
+    "idle_w": 1,
+    "pose_reply": 4,
+    "pose_listen": 2
+  },
+  "grounded": true
+}

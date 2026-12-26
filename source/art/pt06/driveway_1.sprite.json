@@ -1,0 +1,25 @@
+{
+  "source": "driveway_1.aseprite",
+  "export": "pt06/driveway_1",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 7,
+  "required_tags": {
+    "idle_s": 1,
+    "idle_e": 1,
+    "idle_n": 1,
+    "idle_w": 1,
+    "pose_turn": 3,
+    "walk_e": 2,
+    "walk_w": 2,
+    "pose_leave": 3
+  },
+  "grounded": true
+}
