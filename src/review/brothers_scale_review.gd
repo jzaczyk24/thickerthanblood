@@ -18,17 +18,17 @@ const STREET: PackedScene = preload("res://src/levels/whitestone_150th_st/whites
 const PLAYER_FRAMES: SpriteFrames = preload("res://assets/placeholder/characters/player_frames.tres")
 const SPRITE_SCRIPT: GDScript = preload("res://src/actors/directional_sprite.gd")
 
-## The storefront OSM tags 12-23 150th Street, across 12th Road from Jumbo 99
-## Cent Discount: front wall on row 3, sidewalk row 4, curb row 5.
+## The storefront east of Juniper Valley Deli on 12th Road: front wall on
+## row 3, sidewalk row 4, curb row 5.
 ## Feet sit near the bottom of the sidewalk row, both on the pavement.
-const SERGIO_FEET := Vector2(1312, 152)
-const ALEX_FEET := Vector2(1376, 152)
+const SERGIO_FEET := Vector2(1728, 152)
+const ALEX_FEET := Vector2(1792, 152)
 ## A doorway in that storefront, left of Sergio, for scale (this scene only).
-const DOOR_CELL := Vector2i(39, 3)
+const DOOR_CELL := Vector2i(52, 3)
 ## Retail palette row, column 3 is "wall with door" (tools/make_placeholder_tiles.gd).
 const RETAIL_DOOR_ATLAS := Vector2i(3, 2)
 ## Fixed camera centre: the pair, the storefront and the curb in view.
-const CAMERA_CENTRE := Vector2(1344, 180)
+const CAMERA_CENTRE := Vector2(1760, 180)
 
 ## Every art slot: who, which view, file, expected size.
 const SLOTS: Array[Dictionary] = [

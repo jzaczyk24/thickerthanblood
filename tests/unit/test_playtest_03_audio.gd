@@ -111,7 +111,7 @@ func test_house_cue_under_both_kitchen_endings_the_card_and_the_drive() -> void:
 		# Out the back: no cut to silence; Whitestone crossfades from it.
 		walk = Walkthrough.new(tree)
 		await walk.call(&"settle")
-		await walk.call(&"place", Vector2(118, 264), Vector2.UP)
+		await walk.call(&"place", Walkthrough.MALBA_BACK_DOOR, Vector2.UP)
 		assert_true(await walk.call(&"reach", TravelHome.SCENE), "the drive")
 		assert_eq(MusicManager.get_current_key(), HOUSE, "%s: carries into the drive" % choice)
 		await _await_scene(STREET, 1200)

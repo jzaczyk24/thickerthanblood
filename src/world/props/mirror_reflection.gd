@@ -11,7 +11,10 @@ extends Control
 var near_feet_y: float = 0.0
 ## Room y of his reflected feet from there: low on the floor in the glass.
 var near_image_y: float = 0.0
+## His size in the glass from there, so all of him fits a short mirror.
+var near_scale: float = 1.0
 ## Pixels the reflected feet climb per pixel walked away.
+var depth: float = DEPTH
 const DEPTH: float = 0.32
 ## How much smaller the reflection gets per pixel walked away, and the limit.
 const SHRINK: float = 0.0018
@@ -24,12 +27,14 @@ var _item := Sprite2D.new()
 
 
 func _init(player: Player = null, glass: Rect2 = Rect2(), near_feet: float = 0.0,
-		near_image: float = 0.0) -> void:
+		near_image: float = 0.0, scale_near: float = 1.0, climb: float = DEPTH) -> void:
 	_player = player
 	position = glass.position
 	size = glass.size
 	near_feet_y = near_feet
 	near_image_y = near_image
+	near_scale = scale_near
+	depth = climb
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# Behind glass: a shade darker and cooler than the room.
@@ -64,12 +69,12 @@ func get_item() -> Sprite2D:
 
 ## Where in the room the glass shows feet standing at [param feet].
 func image_of(feet: Vector2) -> Vector2:
-	return Vector2(feet.x, near_image_y - (feet.y - near_feet_y) * DEPTH)
+	return Vector2(feet.x, near_image_y - (feet.y - near_feet_y) * depth)
 
 
 ## The size he is in the glass, standing at [param feet], relative to the room.
 func shrink_at(feet: Vector2) -> float:
-	return clampf(1.0 - (feet.y - near_feet_y) * SHRINK, SMALLEST, 1.0)
+	return near_scale * clampf(1.0 - (feet.y - near_feet_y) * SHRINK, SMALLEST, 1.0)
 
 
 func update() -> void:

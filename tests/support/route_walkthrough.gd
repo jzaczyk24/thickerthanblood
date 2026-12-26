@@ -234,18 +234,23 @@ func _leave_shop() -> void:
 		fail("couldn't leave the shop")
 
 
+## Up to someone on the street: from the front if there's a way round,
+## otherwise from whichever side is open (the men in the driveway stand with
+## the car behind them).
+func approach(npc: Npc) -> void:
+	for side: Vector2 in [Vector2(0, 40), Vector2(0, -40), Vector2(40, 0), Vector2(-40, 0)]:
+		var spot: Vector2 = _walker.call(&"nearest_free", level().player, npc.global_position + side)
+		if not _coarse(level().player, spot).is_empty():
+			await go(spot)
+			return
+
+
 func talk_to(npc_name: String) -> void:
 	var npc: Npc = level().find_child(npc_name, true, false) as Npc
 	if npc == null:
 		fail("%s isn't on %s" % [npc_name, level().scene_file_path.get_file()])
 		return
-	# From the front if there's a way round, otherwise from whichever side is
-	# open (the men in the driveway stand with the car behind them).
-	for side: Vector2 in [Vector2(0, 40), Vector2(0, -40), Vector2(40, 0), Vector2(-40, 0)]:
-		var spot: Vector2 = _walker.call(&"nearest_free", level().player, npc.global_position + side)
-		if not _coarse(level().player, spot).is_empty():
-			await go(spot)
-			break
+	await approach(npc)
 	await _face_and_use(npc.global_position + Vector2(0, -8), npc)
 	if not level().dialogue_box.is_open():
 		fail("%s didn't answer" % npc_name)

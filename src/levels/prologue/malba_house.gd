@@ -30,7 +30,10 @@ const ADULT_ALEX: String = "res://assets/characters/alex/alex_frames.tres"
 ## run's floor line and his feet); and where his feet show in the glass there.
 const MIRROR_GLASS := Rect2(502, 84, 41, 77)
 const MIRROR_NEAR_FEET: float = 189.0
-const MIRROR_NEAR_IMAGE: float = 170.0
+const MIRROR_NEAR_IMAGE: float = 160.0
+## The people-size mirror is shorter than he is, so he's smaller in it.
+const MIRROR_NEAR_SCALE: float = 0.86
+const MIRROR_CLIMB: float = 0.16
 ## Where Ettore stands to wash up, where Sergio dries beside him (under the
 ## stack on the counter), and the glass cupboard Ettore looks to.
 const AT_THE_SINK: Vector2 = Vector2(326, 182)
@@ -75,7 +78,8 @@ func _ready() -> void:
 
 
 func _hang_mirror() -> void:
-	var mirror := MirrorReflection.new(player, MIRROR_GLASS, MIRROR_NEAR_FEET, MIRROR_NEAR_IMAGE)
+	var mirror := MirrorReflection.new(player, MIRROR_GLASS, MIRROR_NEAR_FEET, MIRROR_NEAR_IMAGE,
+			MIRROR_NEAR_SCALE, MIRROR_CLIMB)
 	mirror.name = "Reflection"
 	$Ground.add_child(mirror)
 

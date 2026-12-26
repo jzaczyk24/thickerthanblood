@@ -77,7 +77,8 @@ func test_he_is_whole_in_the_glass_from_near_to_far_and_at_both_edges() -> void:
 	var glass := Rect2(mirror.global_position, mirror.size)
 	player.lock_controls(&"test")
 	var last_feet: float = INF
-	for y: float in [266.0, 310.0, 355.0]:
+	# As near as he can stand, then 44 and 89 px out into the room.
+	for y: float in [mirror.near_feet_y, mirror.near_feet_y + 44.0, mirror.near_feet_y + 89.0]:
 		for x: float in [glass.position.x, glass.get_center().x, glass.end.x]:
 			for facing: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
 				player.global_position = Vector2(x, y)
