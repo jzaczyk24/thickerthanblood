@@ -43,12 +43,13 @@ plays Before Eleven at -3 dB, and New Game fades it out over 1.5 s as the 1990 p
 opens; to change it, set `title_cue` and `title_volume_db` there
 (add a new composition to the manifest first). No code changes.
 
-Four short cues for Playtest 06 are in the game for James to judge (`docs/pt06/README.md`):
+Short cues from Playtest 06. James approved take A for the kitchen and the win and results mix; the
+approved recordings are in PR 77 (`docs/pt06/README.md`):
 
 | Key | Where |
 |---|---|
-| `kitchen_keys` (take A, playing now) | The Morales kitchen on the first morning |
-| `kitchen_pulse` (take B) | The same place: set `morning_cue` in `music_config.tres` to hear it |
+| `kitchen_keys` (take A, approved) | The Morales kitchen on the first morning |
+| `kitchen_pulse` (take B) | Unused prototype, kept so its number stays taken |
 | `ordinary_win` | Once, when an ordinary fight is won |
 | `results_bed` | Loops quietly under the results screen, after `ordinary_win` |
 

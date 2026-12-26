@@ -23,13 +23,13 @@ extends Resource
 @export var continue_cue: StringName = &"continue"
 @export var return_to_title_cue: StringName = &"return_to_title"
 ## An ordinary win, while Results is open: a short opening phrase, once, into
-## a quiet loop. For audition (docs/pt06/README.md). A cue the soundtrack
+## a quiet loop. See docs/pt06/README.md. A cue the soundtrack
 ## doesn't have is skipped and the battle music simply carries on.
 @export var victory_cue: StringName = &"ordinary_win"
 @export var victory_bed_cue: StringName = &"results_bed"
 @export var victory_cue_volume_db: float = 0.0
-## The Morales kitchen on the first morning. James picks: [code]kitchen_keys[/code]
-## (A, leaves the pulse for Alex) or [code]kitchen_pulse[/code] (B).
+## The Morales kitchen on the first morning. James approved take A,
+## which leaves the pulse for Alex.
 @export var morning_cue: StringName = &"kitchen_keys"
 
 @export_group("Fades (seconds)")
