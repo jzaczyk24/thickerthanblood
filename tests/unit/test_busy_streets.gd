@@ -164,8 +164,7 @@ func test_a_second_pass_finds_something_different_and_never_changes_in_view() ->
 	await _stand(level, Vector2(1500, 400))
 	assert_true(not sweeper.visible and bags.visible, "second pass: bagged, and she has moved on")
 	var next: Level = await _go(WHITESTONE + "12th_ave_west.tscn")
-	assert_eq(int(GameState.get_flag(SWEEPER, 0)), 2)
-	assert_true((next.get_node(^"World/Sweeper") as StreetLoop).stages[1] != [], "12th Avenue is hers second")
+	assert_true((next.get_node(^"World/Sweeper") as StreetLoop).visible, "12th Avenue is where she's gone")
 
 
 func test_a_fight_or_continue_comes_back_to_the_same_pass() -> void:

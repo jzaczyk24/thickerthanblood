@@ -12,6 +12,7 @@ extends Node2D
 ## A stage only ever changes off screen; a fight or Continue comes back to the
 ## one that was showing.
 
+const GROUP: StringName = &"street_loops"
 const FLAG_PREFIX: String = "amb_loop_"
 ## How far off screen the whole loop must be before it changes.
 const MARGIN: float = 72.0
@@ -51,6 +52,7 @@ var _reach: Rect2
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_home = position
 	_time = lead
 	_sprite = Sprite2D.new()
@@ -69,6 +71,12 @@ func _ready() -> void:
 		shape.position = Vector2(0, -FEET)
 		_body.add_child(shape)
 		add_child(_body)
+	# Every stage's ground, so that a new one can't start in view either.
+	_reach = extent
+	for steps: Array in stages:
+		for step: Dictionary in steps:
+			_reach = _reach.merge(Rect2(extent.position + (step.get("to", Vector2.ZERO) as Vector2), extent.size))
+	_reach.position += _home
 	var level: Level = get_tree().current_scene as Level
 	var passes: int = int(GameState.get_flag(flag(), 0))
 	# A fight or Continue: the pass that was going on, not the next one.
@@ -85,7 +93,7 @@ func is_here() -> bool:
 	return not stages.is_empty() and not (stages[stage] as Array).is_empty()
 
 
-## Everything the loop covers, in level pixels.
+## Everything the loop covers in any stage, in level pixels.
 func reach() -> Rect2:
 	return _reach
 
@@ -101,11 +109,12 @@ func on_screen() -> bool:
 	return view.grow(MARGIN).intersects(_reach)
 
 
-## Counts a pass once it is in view, and moves on to the next stage once it
-## has gone.
+## Counts a pass once they are in view, and moves on to the next stage once
+## they have gone. An empty spot doesn't count: whoever it is stays where they
+## are until they've been passed there.
 func _watch(visible_now: bool) -> void:
 	if visible_now:
-		if not _seen:
+		if is_here() and not _seen:
 			_seen = true
 			GameState.set_flag(flag(), _passes + 1)
 	else:
@@ -121,11 +130,6 @@ func _show_stage(passes: int) -> void:
 	visible = is_here()
 	if _body != null:
 		_body.collision_layer = NPC_LAYER_BIT if visible else 0
-	_reach = extent
-	if is_here():
-		for step: Dictionary in stages[stage]:
-			_reach = _reach.merge(Rect2(extent.position + (step.get("to", Vector2.ZERO) as Vector2), extent.size))
-	_reach.position += _home
 	# What they leave lying about, out in some stages and not in others.
 	for child: Node in get_parent().get_children():
 		if child is CanvasItem and child.has_meta(LOOP_ID) and child.get_meta(LOOP_ID) == id:
