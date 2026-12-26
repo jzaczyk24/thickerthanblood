@@ -197,7 +197,9 @@ static func is_open(entry: Dictionary, flags: Callable) -> bool:
 		return true
 	# A condition ([Requirements]) rather than a bare flag name.
 	if requires.contains(":"):
-		return Requirements.met_one(requires)
+		# Loaded, not named: tool scripts compile this class before the
+		# autoloads that [Requirements] reads exist.
+		return (load("res://src/world/requirements.gd") as GDScript).call(&"met_one", requires)
 	var value: Variant = flags.call(StringName(requires))
 	return value != null and str(value) not in ["", "false", "0"]
 

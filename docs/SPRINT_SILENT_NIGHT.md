@@ -53,7 +53,7 @@ brings that commit with it.
 ## Decisions (James, 2026-12-25)
 
 1. The title screen line for a damaged save stays.
-2. Small rooms get art: `ART_REQUEST_ROOMS.md`.
+2. Small rooms get art: delivered in PR 74 and placed (the apartment and the shop surrounds).
 3. Combat needed realistic tests: the lab now has a `player` policy and chained fights
    (`COMBAT_LAB_REPORT.md`). No combat numbers changed.
 4. ADRs 0042 to 0044 are accepted. Locked destinations stay off the drive menu.

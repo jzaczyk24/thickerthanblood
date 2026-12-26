@@ -485,7 +485,7 @@ func _apartment() -> void:
 	_block("KitchenCounter", Vector2(12 * TILE, 3 * TILE + 24), Vector2(6 * TILE, 24), 24.0, Color(0.85, 0.85, 0.82), &"cabinets")
 	_block("KitchenTable", Vector2(11 * TILE, 7 * TILE), Vector2(3 * TILE, 40), 30.0, WOOD, &"table")
 	_block("HallWall", Vector2(6.5 * TILE, 7 * TILE), Vector2(16, 4 * TILE), 4 * TILE, Color(0.55, 0.5, 0.45), &"partition")
-	_prop("TV", Rect2(Vector2(14.2 * TILE, 5 * TILE), Vector2(32, 24)), Color(0.15, 0.15, 0.2), "TV", true, true).set(&"style", &"tv_shelf")
+	_prop("TV", Rect2(Vector2(454, 5 * TILE), Vector2(32, 24)), Color(0.15, 0.15, 0.2), "TV", true, true).set(&"style", &"tv_shelf")
 	_loot("HallCloset", Vector2(2 * TILE, 4 * TILE), &"morales_hall_closet", "hall closet", [
 		"res://data/equipment/neighborhood/jhs_194_gym_shirt.tres",
 		"res://data/equipment/neighborhood/plastic_couch_cover.tres",
@@ -502,7 +502,31 @@ func _apartment() -> void:
 	var story: Node2D = _npc("PersonalStory", Vector2(3 * TILE, 8 * TILE), D + "whitestone_sergio_story.txt", 0,
 			"PLACEHOLDER Sergio's personal story")
 	_marker(story, &"sergio_personal_story", [0])
+	_paint_apartment(Vector2(size * TILE))
 	_save(APARTMENT)
+
+
+## The painted apartment (docs/ART_REQUEST_ROOMS.md): floor and walls, the
+## surround, and each prop by the bottom centre of its canvas. Collision,
+## triggers and interaction areas stay as built.
+func _paint_apartment(size: Vector2) -> void:
+	var folder: String = "res://assets/environment/whitestone/interiors/apartment/"
+	var back := Sprite2D.new()
+	back.name = "RoomArt"
+	back.texture = load(folder + "back.png")
+	back.centered = false
+	back.z_index = -9
+	Parts.own(_root, _root, back)
+	(_root.get_node(^"Shell") as CanvasItem).visible = false
+	Parts.add_room_surround(_root, "apartment", size)
+	for block: Array in [["KitchenCounter", "prop_counter", Vector2(384, 120)],
+			["KitchenTable", "prop_table", Vector2(352, 224)], ["HallWall", "prop_partition", Vector2(208, 224)]]:
+		Parts.add_painted_block(_root, _world, block[0], load(folder + "%s.png" % block[1]), block[2])
+	for entry: Array in [["TV", "prop_tv"], ["HallCloset", "prop_closet"], ["Crucifix", "prop_crucifix"]]:
+		var prop: StoryProp = _world.get_node(NodePath(String(entry[0]))) as StoryProp
+		var art: Texture2D = load(folder + "%s.png" % entry[1])
+		prop.art = art
+		prop.art_rect = Rect2(Vector2(-art.get_width() / 2.0, -art.get_height()), art.get_size())
 
 
 # ---- 150th Street --------------------------------------------------------------------

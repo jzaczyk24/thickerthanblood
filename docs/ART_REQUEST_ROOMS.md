@@ -1,5 +1,7 @@
 # Art request: rooms (2026-12-25)
 
+**Delivered and placed, 2026-12-26** (PR 74): the apartment and all six surrounds are in the game.
+
 [Placement proof, notes and 640×360 reference captures](#art-handoff-for-claude)
 
 ## Look

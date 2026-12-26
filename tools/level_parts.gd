@@ -273,6 +273,7 @@ static func add_room_art(root: Node, world: Node, room: String, blocks: PackedSt
 	back.z_index = -9
 	own(root, root, back)
 	(root.get_node(^"Shell") as CanvasItem).visible = false
+	add_room_surround(root, room, back.texture.get_size())
 	var scene: PackedScene = load("res://src/world/props/street_prop.tscn")
 	for i: int in blocks.size():
 		(world.get_node(NodePath(blocks[i])) as CanvasItem).visible = false
@@ -282,6 +283,38 @@ static func add_room_art(root: Node, world: Node, room: String, blocks: PackedSt
 		prop.set(&"texture", load(folder + "%s.png" % props[i]["id"]))
 		prop.set(&"base", Vector2i(props[i]["pivot"][0], props[i]["pivot"][1]))
 		own(root, world, prop)
+
+
+const SURROUND_SIZE := Vector2(640, 384)
+const SURROUND: String = "res://assets/environment/whitestone/interiors/surrounds/surround_%s.png"
+
+
+## The backdrop around a room smaller than the screen, centred on it and
+## drawn under it (docs/ART_REQUEST_ROOMS.md). A room without one (the
+## pizzeria fills the screen) gets nothing.
+static func add_room_surround(root: Node, room: String, size: Vector2) -> void:
+	if not ResourceLoader.exists(SURROUND % room):
+		return
+	var around := Sprite2D.new()
+	around.name = "Surround"
+	around.texture = load(SURROUND % room)
+	around.centered = false
+	around.position = -((SURROUND_SIZE - size) / 2.0)
+	around.z_index = -10
+	own(root, root, around)
+
+
+## A prop painted on its own canvas, placed by the canvas's bottom centre at
+## [param at], in place of the block [param blocks_name] (which keeps its
+## collision and is only hidden).
+static func add_painted_block(root: Node, world: Node, block_name: String, texture: Texture2D, at: Vector2) -> void:
+	(world.get_node(NodePath(block_name)) as CanvasItem).visible = false
+	var prop: Node2D = (load("res://src/world/props/street_prop.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	prop.name = block_name + "Art"
+	prop.position = at
+	prop.set(&"texture", texture)
+	prop.set(&"base", Vector2i(int(texture.get_width() / 2.0), texture.get_height()))
+	own(root, world, prop)
 
 
 ## An NPC that talks through [param box]. [param talk_reach] grows its
