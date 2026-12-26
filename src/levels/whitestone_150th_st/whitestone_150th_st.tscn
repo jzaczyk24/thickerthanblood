@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://src/world/spawn_point.gd" id="10_o485d"]
 [ext_resource type="Script" path="res://src/world/encounter_trigger.gd" id="11_3wsyb"]
 [ext_resource type="Resource" path="res://data/encounters/pizzeria_street.tres" id="12_k8hfv"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/pt06/street_guy_field.frames.tres" id="16_d33a3"]
 [ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="13_53ktf"]
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="14_4a7kp"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="15_gk8qp"]
@@ -210,6 +211,7 @@ collision_mask = 2
 monitorable = false
 script = ExtResource("11_3wsyb")
 encounter = ExtResource("12_k8hfv")
+field_frames = ExtResource("16_d33a3")
 
 [node name="Shape" type="CollisionShape2D" parent="World/PizzeriaStreetFight" unique_id=884102503]
 position = Vector2(0, -8)

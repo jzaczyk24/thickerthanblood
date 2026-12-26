@@ -190,7 +190,8 @@ func _add_pizzeria_door(root: Node, world: Node, solids: TileMapLayer) -> void:
 	var cell: Vector2i = PIZZERIA_DOOR_CELL
 	solids.set_cell(cell, SOURCE, FOOD_DOOR_ATLAS)
 	var front: Vector2 = _add_east_door(root, world, cell, "PizzeriaDoor", PIZZERIA_LEVEL, &"pizzeria_front")
-	Parts.add_encounter(root, world, "PizzeriaStreetFight", front + ENCOUNTER_OFFSET, PIZZERIA_ENCOUNTER)
+	Parts.add_encounter(root, world, "PizzeriaStreetFight", front + ENCOUNTER_OFFSET, PIZZERIA_ENCOUNTER,
+			Vector2(28, 28), "res://assets/sprites/pt06/street_guy_field.frames.tres")
 
 
 ## Walk-in door on the east wall of [param cell], facing the 150th Street

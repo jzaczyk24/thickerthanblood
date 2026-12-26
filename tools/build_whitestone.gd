@@ -35,6 +35,7 @@ const WALK_SCRIPT: String = "res://src/world/neighborhood/walk_on_event.gd"
 const WALK_OFF_SCRIPT: String = "res://src/world/neighborhood/pizza_walk_off.gd"
 const MEOW_SCRIPT: String = "res://src/world/neighborhood/pinche_gato_meow.gd"
 const CAST_SCRIPT: String = "res://src/world/neighborhood/street_cast.gd"
+const EXIT_SCRIPT: String = "res://src/world/neighborhood/tough_guy_exit.gd"
 const PIPPO_ART: String = "res://src/world/neighborhood/pippo_art.gd"
 const PG_QUEST: StringName = &"substory_01_pinche_gato"
 const PG_STAGE_FLAG: StringName = &"quest_substory_01_pinche_gato"
@@ -75,13 +76,17 @@ const ACTORS: Dictionary = {
 	"Neighbor": ["porch_neighbor", 2], "CommunionKid": ["communion_kid", 2],
 	"CommunionMother": ["communion_mother", 2], "Mechanic": ["mechanic", 2], "LostDriver": ["lost_driver", 6],
 	"SanitationCrew": ["sanitation_crew", 6], "NeighborA": ["neighbor_a", 0], "NeighborB": ["neighbor_b", 4],
-	"MrsRusso": ["mrs_russo", 2], "ToughGuy1": ["driveway_man_1", 2], "ToughGuy2": ["driveway_man_2", 2],
-	"OldMan": ["driveway_old_man", 3], "Counter": ["deli_counter_guy", 2], "Barber": ["barber", 2],
+	"MrsRusso": ["mrs_russo", 2], "ToughGuy1": [PT06 + "driveway_1.frames.tres", 2],
+	"ToughGuy2": [PT06 + "driveway_2.frames.tres", 2],
+	"OldMan": [PT06 + "driveway_elder.frames.tres", 5], "Counter": ["deli_counter_guy", 2], "Barber": ["barber", 2],
 	"Clerk": ["electronics_clerk", 2], "PizzaMan": ["slice_man", 4],
 	"Q14Woman": ["q14_woman", 2], "Q14WomanInCar": ["q14_woman", 2],
 }
+## The playtest 06 cast (docs/pt06/README.md).
+const PT06: String = "res://assets/sprites/pt06/"
 const TOWNSFOLK: String = "res://assets/characters/townsfolk/%s_frames.tres"
 const ART: String = "res://assets/environment/whitestone/"
+const PT06_STREET: String = "res://assets/environment/pt06/street/"
 ## Alex's Adler B32: the brothers' car, parked, driven and arriving. Other
 ## drivers (and the car Pippo hides under) keep the generic sedan. Sergio's
 ## Majima stays his own (assets/vehicles/2002/README.md).
@@ -351,17 +356,32 @@ func _twelfth_road() -> void:
 	var men: Vector2 = car_base
 	var man1: Node2D = _npc("ToughGuy1", men + Vector2(-126, -26), D + "pinche_gato_driveway.txt", 6, "PLACEHOLDER tough guy (Man 1)")
 	var man2: Node2D = _npc("ToughGuy2", men + Vector2(126, -26), D + "pinche_gato_driveway.txt", 2, "PLACEHOLDER tough guy (Man 2)")
-	for man: Node2D in [man1, man2]:
+	# After the fight they run round the car to the street and off toward
+	# 150th Street (ToughGuyExit): the east edge is the way out of the map.
+	var street_y: float = 20.0 * TILE + 24.0
+	var man_bases: Array[Node2D] = [man1, man2]
+	for i: int in man_bases.size():
+		var man: Node2D = man_bases[i]
 		_marker(man, PG_QUEST, [2])
-		_gate_value(man, PG_STAGE_FLAG, "2")
-	# In the yard at the back of the driveway from the first visit, watching
-	# the car; he walks over when he speaks up (pinche_gato_pippo.txt).
-	var old_man: Node2D = _npc("OldMan", _cell_base(_spot(data, "driveway_old_man")) + Vector2(0, -4), D + "pinche_gato_old_man.txt", 5, "PLACEHOLDER old man")
+		var exit := Node.new()
+		exit.set_script(load(EXIT_SCRIPT))
+		exit.name = "Exit"
+		var lane: float = street_y + 16.0 * i
+		exit.set(&"route", PackedVector2Array([Vector2(man.position.x, lane), Vector2(right + 48.0, lane)]))
+		Parts.own(_root, man, exit)
+		exit.set(&"dialogue_box", _box)
+	# In the backyard behind the driveway from the first visit, watching the
+	# car past the open gate; he walks round it when he speaks up
+	# (pinche_gato_pippo.txt) and is there from then on.
+	var yard: Vector2 = car_base + Vector2(16, 109)
+	_street_prop("BackyardGate", PT06_STREET + "gate.png", car_base + Vector2(88, 102), Vector2i(40, 80), 0.0)
+	var old_man: Node2D = _npc("OldMan", yard, D + "pinche_gato_old_man.txt", 5, "PLACEHOLDER old man")
 	var walk := Node.new()
 	walk.set_script(load(WALK_SCRIPT))
 	walk.name = "WalkOver"
 	walk.set(&"event", &"pg_old_man_walks_over")
-	walk.set(&"to", car_base + Vector2(64, 44))
+	walk.set(&"via", PackedVector2Array([Vector2(yard.x, car_base.y + 44.0), car_base + Vector2(106, 44)]))
+	walk.set(&"to", car_base + Vector2(106, 16))
 	walk.set(&"facing_after", 4)
 	Parts.own(_root, old_man, walk)
 	walk.set(&"dialogue_box", _box)
@@ -651,7 +671,8 @@ func _npc(npc_name: String, at: Vector2, dialogue: String, facing: int, debug_na
 	npc.set(&"start_facing", facing)
 	if ACTORS.has(npc_name):
 		npc.set(&"start_facing", ACTORS[npc_name][1])
-		npc.set(&"frames", load(TOWNSFOLK % ACTORS[npc_name][0]))
+		var actor: String = ACTORS[npc_name][0]
+		npc.set(&"frames", load(actor if actor.begins_with("res://") else TOWNSFOLK % actor))
 	_debug_name(npc, debug_name)
 	return npc
 
@@ -689,16 +710,6 @@ func _gate(node: Node, show_if: StringName, hide_if: StringName, live: bool = tr
 	gate.set(&"show_if", show_if)
 	gate.set(&"hide_if", hide_if)
 	gate.set(&"live", live)
-	Parts.own(_root, node, gate)
-
-
-## Shown only while [param flag] equals [param value] (as text).
-func _gate_value(node: Node, flag: StringName, value: String) -> void:
-	var gate := Node.new()
-	gate.set_script(load(GATE_SCRIPT))
-	gate.name = "FlagGate"
-	gate.set(&"show_if", flag)
-	gate.set(&"show_if_value", value)
 	Parts.own(_root, node, gate)
 
 
@@ -824,7 +835,7 @@ func _street_prop(prop_name: String, texture: String, at: Vector2, base: Vector2
 	var prop: Node2D = (load(PROP_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	prop.name = prop_name
 	prop.position = at
-	prop.set(&"texture", load(ART + texture))
+	prop.set(&"texture", load(texture if texture.begins_with("res://") else ART + texture))
 	prop.set(&"base", base)
 	prop.set(&"footprint_radius", radius)
 	Parts.own(_root, _world, prop)

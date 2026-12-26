@@ -54,10 +54,20 @@ def west():
     for i, x in enumerate((58, 67, 76, 85)):
         b.building("House S%d" % (i + 4), x, x + 6 if x < 85 else 94, "residential_b" if i % 2 else "residential_a",
                    north=False)
+    # The old man's backyard, behind the far end of the driveway: grass, a
+    # hedge across it with a two-cell gate (cells 53-54), and a hedge at each
+    # end. The gate is the way in, from the driveway.
+    for x in range(50, 57):
+        for y in range(28, base.SOUTH_FRONT + 4):
+            b.set(x, y, ".")
+    for x in (49, 50, 51, 52, 55, 56, 57, 58):
+        b.solid[(x, 27)] = list(base.world.HEDGE) + [-1]
+    for x in (50, 59):
+        b.solid[(x, 28)] = list(base.world.HEDGE) + [-1]
     b.spot("russo_house", 64, base.NORTH_FRONT + 1)
     b.spot("driveway_car", 53, 24)
     b.spot("driveway_men", 53, 22)
-    b.spot("driveway_old_man", 57, 25)
+    b.spot("driveway_old_man", 53, 28)
     return b
 
 

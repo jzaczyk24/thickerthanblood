@@ -151,12 +151,14 @@ static func add_lamp_sign(root: Node, lamp: Node2D, hood: Neighborhood, at: Vect
 
 
 ## A walk-in EncounterTrigger at [param at] with a [param size] touch area.
-static func add_encounter(root: Node, parent: Node, trigger_name: String, at: Vector2, encounter_path: String, size: Vector2 = Vector2(28, 28)) -> Area2D:
+static func add_encounter(root: Node, parent: Node, trigger_name: String, at: Vector2, encounter_path: String, size: Vector2 = Vector2(28, 28), field_frames: String = "") -> Area2D:
 	var trigger := Area2D.new()
 	trigger.set_script(load(ENCOUNTER_SCRIPT))
 	trigger.name = trigger_name
 	trigger.position = at
 	trigger.set(&"encounter", load(encounter_path))
+	if not field_frames.is_empty():
+		trigger.set(&"field_frames", load(field_frames))
 	own(root, parent, trigger)
 	var shape := CollisionShape2D.new()
 	shape.name = "Shape"

@@ -656,6 +656,7 @@ func twelve_years_later(options: Dictionary) -> void:
 	await settle()
 	await use_prop(node("BySink"), Vector2.DOWN)
 	await frames(4)
+	await until_free()
 	if options.get("exit", "stay") == "stay":
 		await use_prop(node("Towel"), Vector2.DOWN)
 	else:

@@ -26,7 +26,7 @@ const Q14_VISITS_BEFORE_LIFT: int = 3
 const CODE_FLAGS: Array[StringName] = [
 	&"summit_has_coffee", &"has_missing_delivery", &"has_darius_stock",
 	&"amb_q14_line", &"amb_q14_visits", &"amb_q14_lift_ready", &"barber_heard_this_visit",
-	&"whitestone_car_parked_east", QuestEvents.OVERNIGHT,
+	&"whitestone_car_parked_east", QuestEvents.OVERNIGHT, TUNA_WAIVED,
 ]
 const CODE_PREFIXES: Array[String] = ["quest_", "training_", "bond_rank_", "looted_", "acquired_",
 	"challenge_", "lesson_today_", "lessons_done_", "mastered_", "completed_", "completion_",
@@ -67,6 +67,11 @@ const MEAL: String = "meal"
 ## Substory #01, Pinche Gato (Milestone 0.1, Task 19).
 const CAN_OF_TUNA: String = "res://data/items/quest/can_of_tuna.tres"
 const TUNA_LOOT: StringName = &"pinche_gato_tuna"
+## The clerk's price, in cents. Someone who can't cover all of it pays nothing
+## (never part) and gets the can anyway: [constant TUNA_WAIVED] is set.
+const TUNA_PRICE: int = 100
+const TUNA_WAIVED: StringName = &"pg_tuna_waived"
+const PINCHE_GATO: StringName = &"substory_01_pinche_gato"
 const TOUGH_GUYS: String = "res://data/encounters/pinche_gato_tough_guys.tres"
 
 ## A fight a conversation asked for with [code]~ do pinche_gato_fight[/code]:
@@ -119,8 +124,7 @@ static func handle(event: StringName) -> PackedStringArray:
 		"pinche_gato_fight":
 			_ask_for(load(TOUGH_GUYS) as EncounterData)
 		"give_can_of_tuna":
-			# Free, and once: the loot flag guards it, not the player's money.
-			notes.append_array(GameState.award_loot(TUNA_LOOT, [load(CAN_OF_TUNA) as ItemData]))
+			notes.append_array(sell_tuna())
 		"pinche_gato_handoff":
 			# Pippo is in Mrs. Russo's arms: he shows beside her from here on.
 			GameState.set_flag(&"pg_pippo_home")
@@ -160,6 +164,26 @@ static func handle(event: StringName) -> PackedStringArray:
 			GameState.set_flag(&"amb_q14_lift_done")
 		_:
 			push_warning("unknown world event %s" % name)
+	return notes
+
+
+## The bodega sale (Substory #01, Scene 5): payment, can and stage 4 to 5 in
+## one step, once. Anywhere but stage 4 it does nothing.
+static func sell_tuna() -> PackedStringArray:
+	var notes := PackedStringArray()
+	if Quests.stage(PINCHE_GATO) != 4:
+		return notes
+	var tuna: ItemData = load(CAN_OF_TUNA)
+	if not GameState.is_looted(TUNA_LOOT):
+		var paid: bool = GameState.spend_money(TUNA_PRICE)
+		GameState.set_flag(TUNA_WAIVED, not paid)
+		notes.append_array(GameState.award_loot(TUNA_LOOT, [tuna]))
+		if paid:
+			notes.append("Paid %s." % ShopData.format_money(TUNA_PRICE))
+	elif not GameState.inventory.has(tuna):
+		# Already paid for once but not carried: hand it back, no charge.
+		GameState.inventory.add(tuna)
+	Quests.advance(PINCHE_GATO, 5)
 	return notes
 
 
