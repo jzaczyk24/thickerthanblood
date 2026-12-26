@@ -1,0 +1,56 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pt06/delivery.png" id="1_7p1wv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61lrf"]
+atlas = ExtResource("1_7p1wv")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cot84"]
+atlas = ExtResource("1_7p1wv")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2v6lu"]
+atlas = ExtResource("1_7p1wv")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rihyi"]
+atlas = ExtResource("1_7p1wv")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceypf"]
+atlas = ExtResource("1_7p1wv")
+region = Rect2(192, 0, 48, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61lrf")
+}],
+"loop": 1,
+"name": &"idle_e",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cot84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2v6lu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rihyi")
+}],
+"loop": 0,
+"name": &"pose_delivery",
+"speed": 2.6315789473684212
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ceypf")
+}],
+"loop": 1,
+"name": &"pose_exit",
+"speed": 5.0
+}]

@@ -1,0 +1,20 @@
+{
+  "source": "neighbor.aseprite",
+  "export": "pt06/neighbor",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 5,
+  "required_tags": {
+    "idle_e": 1,
+    "pose_neighbor": 3,
+    "pose_exit": 1
+  },
+  "grounded": true
+}

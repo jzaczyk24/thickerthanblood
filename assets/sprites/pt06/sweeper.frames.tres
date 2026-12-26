@@ -1,0 +1,56 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pt06/sweeper.png" id="1_0juln"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjq6k"]
+atlas = ExtResource("1_0juln")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8601d"]
+atlas = ExtResource("1_0juln")
+region = Rect2(192, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6prsn"]
+atlas = ExtResource("1_0juln")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1i6e"]
+atlas = ExtResource("1_0juln")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kex6e"]
+atlas = ExtResource("1_0juln")
+region = Rect2(144, 0, 48, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjq6k")
+}],
+"loop": 1,
+"name": &"idle_e",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8601d")
+}],
+"loop": 1,
+"name": &"pose_exit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6prsn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1i6e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kex6e")
+}],
+"loop": 0,
+"name": &"pose_sweeper",
+"speed": 2.6315789473684212
+}]

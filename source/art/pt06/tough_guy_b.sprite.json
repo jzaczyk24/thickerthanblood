@@ -1,0 +1,26 @@
+{
+  "source": "tough_guy_b.aseprite",
+  "export": "pt06/tough_guy_b",
+  "kind": "combat",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 5,
+  "required_tags": {
+    "idle_e": 1,
+    "combat_idle": 1,
+    "pose_windup": 1,
+    "attack": 2,
+    "hurt": 1,
+    "ko": 1,
+    "pose_strike": 1,
+    "pose_hit": 1,
+    "pose_defeat": 1
+  },
+  "grounded": true
+}

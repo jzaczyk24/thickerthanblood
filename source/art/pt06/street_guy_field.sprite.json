@@ -1,0 +1,20 @@
+{
+  "source": "street_guy_field.aseprite",
+  "export": "pt06/street_guy_field",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 3,
+  "required_tags": {
+    "idle_e": 1,
+    "idle_w": 1,
+    "pose_guard": 1
+  },
+  "grounded": true
+}

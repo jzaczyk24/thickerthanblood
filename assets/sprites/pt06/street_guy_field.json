@@ -1,0 +1,102 @@
+{
+  "frames": [
+    {
+      "filename": "street_guy_field 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 200,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "street_guy_field 1",
+      "frame": {
+        "x": 48,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 200,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    },
+    {
+      "filename": "street_guy_field 2",
+      "frame": {
+        "x": 96,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      },
+      "duration": 200,
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 48,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 64
+      }
+    }
+  ],
+  "meta": {
+    "image": "street_guy_field.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 144,
+      "h": 64
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "idle_e",
+        "from": 0,
+        "to": 0,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "idle_w",
+        "from": 1,
+        "to": 1,
+        "direction": "forward",
+        "repeat": "0"
+      },
+      {
+        "name": "pose_guard",
+        "from": 2,
+        "to": 2,
+        "direction": "forward",
+        "repeat": "0"
+      }
+    ]
+  }
+}

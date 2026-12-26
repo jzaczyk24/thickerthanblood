@@ -1,0 +1,27 @@
+{
+  "units": "scene-local px unless marked local to facade",
+  "bodega": {
+    "scene": "whitestone_150th_st",
+    "trigger": [400,2558],
+    "return": [400,2540],
+    "proposal_origin": [176,2392],
+    "facade_local": {"canvas":[448,172],"front":[0,51],"canopy":[0,0],"sign":[134,15],"threshold":[177,162],"contact":[224,166]},
+    "status":"BLOCKED pending approach mask and in-game proof. Return is north of trigger."
+  },
+  "juniper": {
+    "site":"NE corner of 150th and 12th Road",
+    "facade_local":{"canvas":[480,176],"side":[0,0],"front":[68,0],"sign":[68,12],"door":[94,56,60,104],"contact":[124,160]},
+    "status":"BLOCKED pending surveyed corner mask, shell, door anchor and sign copy"
+  },
+  "driveway": {
+    "scene":"12th_ave_west",
+    "car":[1712,796],
+    "elder_old":[1840,824],
+    "gate_base":[1768,871],
+    "routes":{
+      "driveway_1":[[1586,770],[1586,608],[1392,608]],
+      "driveway_2":[[1838,770],[1838,608],[2016,608]],
+      "elder":[[1700,902],[1700,836],[1818,836],[1818,810]]
+    }
+  }
+}
