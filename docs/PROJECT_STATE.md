@@ -63,6 +63,8 @@ Playtest 05 systems (#68), Whitestone to 12th Avenue (#70) and the production to
 
 ## Important decisions (pointers)
 
+- 2026-12-26 · James approved [Opening A and the ordinary victory and Results mix](pt06/README.md#04--sound). This resolves the morning music choice for #76.
+
 - James, 2026-12-24: LDtk hybrid for new neighborhoods (ADR 0036). Whitestone expands north to
   12th Avenue, as the story bible has it (not built yet). The account name inside two Logic
   project files stays.
