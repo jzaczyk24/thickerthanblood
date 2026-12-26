@@ -1,0 +1,60 @@
+{
+  "kitchen_keys": {
+    "frames": 1024000,
+    "LUFS": -22.01,
+    "peak_db": -7.25,
+    "wrap_delta": 0.00036
+  },
+  "kitchen_pulse": {
+    "frames": 1024000,
+    "LUFS": -24.01,
+    "peak_db": -9.76,
+    "wrap_delta": 0.00044
+  },
+  "ordinary_win": {
+    "frames": 480000,
+    "LUFS": -16.86,
+    "peak_db": -3.54,
+    "wrap_delta": 0.00107
+  },
+  "results_bed": {
+    "frames": 960000,
+    "LUFS": -23.04,
+    "peak_db": -8.86,
+    "wrap_delta": 0.00169
+  },
+  "brake": {
+    "frames": 62400,
+    "LUFS": -30.2,
+    "peak_db": -17.86,
+    "wrap_delta": 3e-05
+  },
+  "vehicle": {
+    "frames": 206400,
+    "LUFS": -30.34,
+    "peak_db": -17.74,
+    "wrap_delta": 0.0
+  },
+  "leaves": {
+    "frames": 57600,
+    "LUFS": -34.36,
+    "peak_db": -21.83,
+    "wrap_delta": 0.0
+  },
+  "shop_bell": {
+    "frames": 67200,
+    "LUFS": -28.0,
+    "peak_db": -15.16,
+    "wrap_delta": 0.00805
+  },
+  "08": {
+    "LUFS": -16.74
+  },
+  "01": {
+    "LUFS": -16.78
+  },
+  "06": {
+    "LUFS": -16.19
+  },
+  "intro_to_bed_delta": 0.0013823816261719912
+}

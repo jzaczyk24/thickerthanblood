@@ -1,0 +1,50 @@
+[
+  {
+    "id": 18,
+    "title": "Kitchen Keys",
+    "scene": "PT06 audition",
+    "bpm": 90,
+    "bars": 8,
+    "loop": true,
+    "frames": 1024000,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "kitchen_keys.ogg"
+  },
+  {
+    "id": 19,
+    "title": "Kitchen Pulse",
+    "scene": "PT06 audition",
+    "bpm": 90,
+    "bars": 8,
+    "loop": true,
+    "frames": 1024000,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "kitchen_pulse.ogg"
+  },
+  {
+    "id": 20,
+    "title": "Ordinary Win",
+    "scene": "PT06 audition",
+    "bpm": 96,
+    "bars": 4,
+    "loop": false,
+    "frames": 480000,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "ordinary_win.ogg"
+  },
+  {
+    "id": 21,
+    "title": "Results Bed",
+    "scene": "PT06 audition",
+    "bpm": 96,
+    "bars": 8,
+    "loop": true,
+    "frames": 960000,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "results_bed.ogg"
+  }
+]
