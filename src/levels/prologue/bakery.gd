@@ -36,6 +36,7 @@ func _begin() -> void:
 	if get_stage() == &"pickup":
 		await _pickup()
 		return
+	MusicManager.play(STREET_CUE, STREET_CUE_FADE)
 	if not cart.is_pushed():
 		if get_cart_place() == "bakery":
 			cart.global_position = BEHIND_SPOT

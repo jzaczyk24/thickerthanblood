@@ -237,3 +237,56 @@ func _open(path: String, flags: Array[StringName], stage: String = "", spawn: St
 			return level
 	assert_true(false, "%s never gave control" % path)
 	return tree.current_scene as PrologueScene
+
+
+# --- Sound plan ---------------------------------------------------------------------------
+
+func test_the_first_morning_has_its_own_light_cue() -> void:
+	await _open(P.MORALES_HOUSE, [])
+	assert_eq(MusicManager.get_current_key(), MusicManager.config.morning_cue)
+	for key: StringName in [&"kitchen_keys", &"kitchen_pulse"]:
+		assert_true(MusicManager.manifest.has_cue(key), "both takes are there to choose from")
+
+
+func test_the_errand_plays_150th_street_after_continue_and_indoors() -> void:
+	for room: Array in [[P.STREET, &"morales_front"], [P.BAKERY, &"entry"], [P.LOU_LANDING, &"stairs"]]:
+		MusicManager.stop(0.0)
+		await _open(room[0], [&"pro_alex_met"], "street", room[1])
+		assert_eq(MusicManager.get_current_key(), &"150th_street", str(room[0]))
+		tree.current_scene.free()
+		tree.current_scene = null
+
+
+func test_under_my_roof_comes_in_on_arrival_and_is_gone_before_the_stereo() -> void:
+	var level: PrologueScene = await _open(P.MALBA_HOUSE, [], "evening", &"kitchen")
+	assert_eq(MusicManager.get_current_key(), &"under_my_roof")
+	level.call(&"_go_upstairs")
+	assert_eq(MusicManager.get_current_key(), &"", "faded before Alex's room")
+	assert_true(await Walkthrough.new(tree).arrive(P.ALEX_ROOM))
+	assert_eq(MusicManager.get_current_key(), &"", "no underscore")
+	# Leaving the room takes the one-sided effects off the bus.
+	tree.current_scene.free()
+	tree.current_scene = null
+	var bus: int = AudioServer.get_bus_index(&"Music")
+	for i: int in AudioServer.get_bus_effect_count(bus):
+		var effect: AudioEffect = AudioServer.get_bus_effect(bus, i)
+		assert_true(not (effect is AudioEffectPanner or effect is AudioEffectAmplify), "bus left clean")
+
+
+func test_the_morning_after_is_quiet() -> void:
+	MusicManager.play(&"under_my_roof", 0.0)
+	await _open(P.MALBA_HOUSE, [], "morning", &"kitchen")
+	assert_eq(MusicManager.get_current_key(), &"")
+
+
+## The button that sat Sergio down, still held, reads nothing of the news.
+func test_the_press_that_sits_down_never_reaches_the_first_line() -> void:
+	var level: PrologueScene = await _open(P.ALEX_ROOM, [&"pro_wire_held", &"pro_turned_up"], "evening", &"door")
+	level.dialogue_box.reveal_speed = 0.0
+	Input.action_press(&"interact")
+	level.call(&"_sit_down")
+	assert_true(await Walkthrough.new(tree).until_talking(30.0))
+	await physics_frames(60)
+	assert_eq((level.dialogue_box.get_node("%Text") as Label).text, "Alex. Turn that down for me.")
+	assert_true((level.dialogue_box.get_node(^"Panel") as Control).get_global_rect().end.y < 200.0, "clear of the bed")
+	Input.action_release(&"interact")

@@ -676,7 +676,8 @@ func _play_victory_cue() -> void:
 	var key: StringName = MusicManager.config.victory_cue
 	if keep_music_on_victory or not _restore_music or MusicManager.manifest.get_cue(key) == null:
 		return
-	MusicManager.play(key, MusicManager.config.victory_cue_fade, MusicManager.config.victory_cue_volume_db, 0.0, true)
+	MusicManager.play_then(key, MusicManager.config.victory_bed_cue, MusicManager.config.victory_cue_fade,
+			MusicManager.config.victory_cue_volume_db)
 
 
 func _leave(outcome: Battle.Outcome) -> void:

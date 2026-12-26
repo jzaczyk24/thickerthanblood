@@ -5,7 +5,7 @@ extends PrologueScene
 ## table with a new pair of shoes. The Playtest 06 kitchen (docs/pt06),
 ## at people size; the garage is the open door on the left. The way out is the bottom of the room. Help Dad, ask for the hand truck, find the garage
 ## empty, hear from Mom where it went, then head out the front door to meet
-## Alex. Shoes and a second word with Dad are optional. No music.
+## Alex. Shoes and a second word with Dad are optional. A light kitchen cue plays.
 ##
 ## After the hand truck is asked for, Dad waits by the stove for the coffee
 ## with his palms up (docs/STORY_BIBLE.md, "His Father's Hands"): two quick
@@ -57,7 +57,7 @@ var drill: PalmDrill
 
 
 func _begin() -> void:
-	MusicManager.stop(1.5)
+	MusicManager.play(MusicManager.config.morning_cue, STREET_CUE_FADE)
 	PrologueMemory.record(PrologueMemory.GLORIA_PLATE)
 	PrologueMemory.record(PrologueMemory.GYM_SHIRT, "morales_kitchen")
 	if GameState.is_flag_set(&"pro_lesson_done"):

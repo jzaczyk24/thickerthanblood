@@ -224,6 +224,8 @@ func _sit_down() -> void:
 	_ettore.global_position = Vector2(300, 338)
 	_ettore.reset_physics_interpolation()
 	_ettore.face(Direction8.NORTH)
+	# The three of them on the bed stay in sight through the news.
+	dialogue_box.set_at_top(true)
 	await fade_in(1.0)
 	await wait(1.2)
 	await say(&"turn_down")

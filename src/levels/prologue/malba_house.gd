@@ -20,6 +20,11 @@ const LATER: String = "res://data/dialogue/prologue_7_twelve_years.txt"
 ## The established Malba cue, cue 06 (not the Game Over piano).
 const HOUSE_CUE: StringName = &"under_my_roof"
 const HOUSE_CUE_FADE: float = 2.5
+## On the first evening it is there as he walks in, held under the keys, the
+## groceries and the phone, and gone before the stereo.
+const EVENING_FADE: float = 0.4
+const EVENING_DB: float = -4.0
+const BEFORE_THE_STEREO: float = 0.5
 const ADULT_ALEX: String = "res://assets/characters/alex/alex_frames.tres"
 ## The painted mirror's glass; the nearest Sergio can stand to it (the counter
 ## run's floor line and his feet); and where his feet show in the glass there.
@@ -108,6 +113,7 @@ func _evening() -> void:
 	_keys.set_present(false)
 	_phone.set_interactive(true)
 	_phone.used.connect(func(_by: Node2D) -> void: _call_home())
+	MusicManager.play(HOUSE_CUE, EVENING_FADE, EVENING_DB)
 	await fade_in(1.0)
 	# Ettore comes in with a bag of groceries and hooks his keys by the door.
 	_carry_groceries(true)
@@ -183,12 +189,15 @@ func _go_upstairs() -> void:
 		&"bag":
 			go_to(ALEX_ROOM, &"door", &"bag")
 		_:
+			MusicManager.stop(BEFORE_THE_STEREO)
 			go_to(ALEX_ROOM, &"door", &"evening")
 
 
 # --- 6 / The ride ---------------------------------------------------------------------------
 
 func _morning() -> void:
+	# The morning after the news is quiet, on purpose.
+	MusicManager.stop(0.0)
 	_ettore.set_present(false)
 	_phone.set_interactive(true)
 	_phone.used.connect(func(_by: Node2D) -> void: _pick_up_phone())

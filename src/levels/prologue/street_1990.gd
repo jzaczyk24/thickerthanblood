@@ -140,7 +140,10 @@ func _begin() -> void:
 	_car_door.used.connect(func(_by: Node2D) -> void: _get_in_car())
 	if not GameState.is_flag_set(&"pro_alex_met"):
 		await _meet_alex()
-	elif get_cart_place() == "lou_stoop" and not GameState.is_flag_set(&"pro_back_down"):
+		return
+	# The errand's music carries on (and comes back on Continue).
+	MusicManager.play(STREET_CUE, STREET_CUE_FADE)
+	if get_cart_place() == "lou_stoop" and not GameState.is_flag_set(&"pro_back_down"):
 		await _back_down()
 	else:
 		await fade_in(0.5)
@@ -221,7 +224,7 @@ func _meet_alex() -> void:
 	await wait(0.4)
 	await _walk_alex_to(player.global_position + Vector2(28, 6))
 	alex.face(Vector2.LEFT)
-	MusicManager.play(&"150th_street", 2.0)
+	MusicManager.play(STREET_CUE, STREET_CUE_FADE)
 	GameState.set_flag(&"pro_alex_met")
 	await say(&"start")
 	release_alex()

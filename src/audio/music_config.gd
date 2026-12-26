@@ -22,11 +22,15 @@ extends Resource
 @export var game_over_cue: StringName = &"shouldve_been_home_by_now"
 @export var continue_cue: StringName = &"continue"
 @export var return_to_title_cue: StringName = &"return_to_title"
-## An ordinary win, while Results is open: one short opening phrase into a
-## quiet loop. PROPOSED name, not composed yet; while cues.json has no such
-## cue the battle music simply carries on.
+## An ordinary win, while Results is open: a short opening phrase, once, into
+## a quiet loop. For audition (docs/pt06/README.md). A cue the soundtrack
+## doesn't have is skipped and the battle music simply carries on.
 @export var victory_cue: StringName = &"ordinary_win"
+@export var victory_bed_cue: StringName = &"results_bed"
 @export var victory_cue_volume_db: float = 0.0
+## The Morales kitchen on the first morning. James picks: [code]kitchen_keys[/code]
+## (A, leaves the pulse for Alex) or [code]kitchen_pulse[/code] (B).
+@export var morning_cue: StringName = &"kitchen_keys"
 
 @export_group("Fades (seconds)")
 ## Ordinary music changes, such as walking into a place with other music.
@@ -37,7 +41,9 @@ extends Resource
 ## Exploration out, battle in: quick.
 @export var battle_fade: float = 0.3
 ## Battle music out, the win cue in.
-@export var victory_cue_fade: float = 0.1
+@export var victory_cue_fade: float = 0.02
+## The quiet loop in, under the end of the opening phrase.
+@export var bed_fade: float = 0.02
 ## Exploration coming back after a win.
 @export var victory_fade: float = 1.5
 ## Battle music out, Game Over in, after a loss.

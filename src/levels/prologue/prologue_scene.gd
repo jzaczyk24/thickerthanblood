@@ -45,6 +45,10 @@ const CARRIED_ART: Dictionary[String, String] = {
 }
 ## Where New Game starts.
 const START: String = MORALES_HOUSE
+## Playtest 06 sound plan: a light kitchen cue at home on the first morning,
+## then 150th Street in full from meeting Alex until the car.
+const STREET_CUE: StringName = &"150th_street"
+const STREET_CUE_FADE: float = 0.4
 
 ## The main dialogue file for this place.
 @export_file("*.txt") var dialogue_path: String = ""

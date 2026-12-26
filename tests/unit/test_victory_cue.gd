@@ -1,10 +1,10 @@
 extends TestCase
-## Playtest 06: an ordinary win plays its cue once while Results is open and
-## leaving brings the field music back where it was. No cue is composed yet,
-## so an existing one stands in here.
+## Playtest 06: an ordinary win plays its opening phrase once while Results is
+## open, then a quiet loop, and leaving brings the field music back where it was.
 
 const STREET: EncounterData = preload("res://data/encounters/pizzeria_street.tres")
-const STAND_IN: StringName = &"across_the_river"
+const WIN: StringName = &"ordinary_win"
+const BED: StringName = &"results_bed"
 const FIELD: StringName = &"150th_street"
 
 var _old_config: MusicConfig
@@ -20,7 +20,6 @@ func before_each() -> void:
 	SaveGame.delete()
 	_old_config = MusicManager.config
 	MusicManager.config = _old_config.duplicate()
-	MusicManager.config.victory_cue = STAND_IN
 	MusicManager.set_process(false)
 	MusicManager.stop(0.0)
 	MusicManager.play(FIELD, 0.0, 0.0, 12.0)
@@ -94,9 +93,8 @@ func _leave(combat: CombatScene) -> void:
 	fail("never left")
 
 
-func test_the_default_cue_is_not_composed_yet_and_is_skipped() -> void:
-	MusicManager.config.victory_cue = _old_config.victory_cue
-	assert_true(MusicManager.manifest.get_cue(_old_config.victory_cue) == null, "update this when it arrives")
+func test_a_missing_cue_is_skipped() -> void:
+	MusicManager.config.victory_cue = &"never_composed"
 	var combat: CombatScene = await _fight()
 	await _finish(combat, true)
 	assert_eq(MusicManager.get_current_key(), MusicManager.config.battle_cue, "battle music carries on")
@@ -104,16 +102,21 @@ func test_the_default_cue_is_not_composed_yet_and_is_skipped() -> void:
 	assert_eq(MusicManager.get_current_key(), FIELD)
 
 
-func test_a_win_plays_it_once_and_confirm_restores_the_field_position() -> void:
+func test_a_win_plays_it_once_then_the_bed_and_confirm_restores_the_field_position() -> void:
 	var combat: CombatScene = await _fight()
 	var saved: MusicCue = MusicManager.get_saved_cue()
 	assert_eq(saved.key, FIELD)
 	await _finish(combat, true)
-	assert_eq([MusicManager.get_current_key(), _wins()], [STAND_IN, 1])
+	assert_eq([MusicManager.get_current_key(), _wins()], [WIN, 1])
 	assert_eq(MusicManager.get_override_depth(), 1, "the field stays saved")
-	MusicManager.advance(120.0)
+	MusicManager.advance(9.9)
+	assert_eq(MusicManager.get_current_key(), WIN, "the phrase plays out")
+	MusicManager.advance(0.2)
+	assert_eq([MusicManager.get_current_key(), _wins(), _started.count(BED)], [BED, 1, 1])
+	for i: int in 12:
+		MusicManager.advance(10.0)
 	await physics_frames(10)
-	assert_eq([MusicManager.get_current_key(), _wins()], [STAND_IN, 1], "a long idle: still looping, not restarted")
+	assert_eq([MusicManager.get_current_key(), _wins(), _started.count(BED)], [BED, 1, 1], "a long idle: still looping, not restarted")
 	await _leave(combat)
 	assert_eq([MusicManager.get_current_key(), MusicManager.get_override_depth(), _wins()], [FIELD, 0, 1])
 	assert_true(MusicManager.get_position() >= 11.9, "from where it was: %f" % MusicManager.get_position())
@@ -124,6 +127,8 @@ func test_rapid_confirm_skips_at_once() -> void:
 	await _finish(combat, true)
 	await _leave(combat)
 	assert_eq(MusicManager.get_current_key(), FIELD)
+	MusicManager.advance(15.0)
+	assert_eq([MusicManager.get_current_key(), _started.count(BED)], [FIELD, 0], "the bed never comes in late")
 
 
 func test_repeated_wins_play_it_once_each() -> void:
