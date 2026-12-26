@@ -189,3 +189,9 @@ Not built. It will need:
 - results per movement (length, knockouts, lowest HP, revives, items), not only per fight, and
   telegraph counts that understand marks and multi-turn windups;
 - James's target win rates for each competency level, and the level a player really has by then.
+
+What it is judged against (James, 2026-12-25): Viktor is an "I hope you've been paying attention"
+moment. "Someone who invested in the systems should find a challenging but enjoyable final boss.
+Someone who hasn't is gonna be in for a rough time." So the result to look for is a wide gap
+between the skilled and careless policies, not one win rate. Boss numbers stay as they are until
+the simulation has been run and James has read it.
