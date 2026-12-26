@@ -321,13 +321,15 @@ static func add_scaled_back(root: Node, parent: Node, room: String, back_name: S
 ## [param blocks] names the block each piece replaces: the block is hidden and
 ## takes the piece's footprint, so the two can't drift apart. A piece with no
 ## block gets a footprint of its own ("<Piece>Feet").
-static func add_scaled_shop(root: Node, world: Node, room: String, blocks: Dictionary[String, String]) -> void:
+static func add_scaled_shop(root: Node, world: Node, room: String, blocks: Dictionary[String, String], skip: Array[String] = []) -> void:
 	var back: Sprite2D = add_scaled_back(root, root, room, "RoomArt")
 	back.z_index = -9
 	(root.get_node(^"Shell") as CanvasItem).visible = false
 	add_room_surround(root, room, back.texture.get_size())
 	for piece: Dictionary in scaled_room(room)["objects"]:
 		var id: String = piece["id"]
+		if skip.has(id):
+			continue
 		var piece_name: String = blocks.get(id, id.to_pascal_case())
 		var feet: Array = piece["footprint"]
 		if blocks.has(id):

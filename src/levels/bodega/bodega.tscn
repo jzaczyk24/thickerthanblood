@@ -12,18 +12,21 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/bodega_clerk_frames.tres" id="10_2ff49"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="10_rauea"]
 [ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="12_6d53c"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/prop_0.png" id="13_13e87"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/prop_1.png" id="14_79ece"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/prop_2.png" id="15_3f098"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/prop_3.png" id="16_8e92c"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/prop_4.png" id="17_9aa04"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/prop_0.png" id="13_0e9b2"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/prop_1.png" id="14_c3885"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/prop_2.png" id="15_10390"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/prop_3.png" id="16_12cb5"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/prop_4.png" id="17_9ad3e"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/coffee.png" id="18_d97fa"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/breakfast.png" id="19_75d00"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/trays.png" id="20_fb98f"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="12_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="11_4dmca"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="12_xnad4"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="13_rejb5"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="14_ygufn"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="15_dbmbp"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/bodega/back.png" id="24_24958"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/back.png" id="27_aa72a"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_bodega.png" id="25_dd92d"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_v2re8"]
@@ -44,6 +47,12 @@ size = Vector2(160, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48ph4"]
 size = Vector2(64, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ee44"]
+size = Vector2(66, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_71424"]
+size = Vector2(38, 12)
 
 [node name="Bodega" type="Node2D" unique_id=1996004756]
 script = ExtResource("1_n043b")
@@ -166,28 +175,57 @@ stages = Array[int]([4])
 
 [node name="CounterArt" parent="World" unique_id=1368620325 instance=ExtResource("12_6d53c")]
 position = Vector2(112, 212)
-texture = ExtResource("13_13e87")
-base = Vector2i(80, 84)
+texture = ExtResource("13_0e9b2")
+base = Vector2i(80, 99)
 
 [node name="CoolerArt" parent="World" unique_id=381385441 instance=ExtResource("12_6d53c")]
 position = Vector2(352, 120)
-texture = ExtResource("14_79ece")
+texture = ExtResource("14_c3885")
 base = Vector2i(128, 88)
 
 [node name="Shelf1Art" parent="World" unique_id=199738004 instance=ExtResource("12_6d53c")]
 position = Vector2(304, 256)
-texture = ExtResource("15_3f098")
+texture = ExtResource("15_10390")
 base = Vector2i(12, 137)
 
 [node name="Shelf2Art" parent="World" unique_id=1623192985 instance=ExtResource("12_6d53c")]
 position = Vector2(368, 256)
-texture = ExtResource("16_8e92c")
+texture = ExtResource("16_12cb5")
 base = Vector2i(12, 137)
 
 [node name="Shelf3Art" parent="World" unique_id=75021541 instance=ExtResource("12_6d53c")]
 position = Vector2(432, 256)
-texture = ExtResource("17_9aa04")
+texture = ExtResource("17_9ad3e")
 base = Vector2i(12, 137)
+
+[node name="CoffeeFeet" type="StaticBody2D" parent="World" unique_id=1064847503]
+position = Vector2(74, 92.5)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="World/CoffeeFeet" unique_id=1364056725]
+shape = SubResource("RectangleShape2D_6ee44")
+
+[node name="CoffeeArt" parent="World" unique_id=472523370 instance=ExtResource("12_6d53c")]
+position = Vector2(74, 99)
+texture = ExtResource("18_d97fa")
+base = Vector2i(33, 54)
+
+[node name="BreakfastArt" parent="World" unique_id=1556349988 instance=ExtResource("12_6d53c")]
+position = Vector2(57, 213)
+texture = ExtResource("19_75d00")
+base = Vector2i(14, 61)
+
+[node name="TraysFeet" type="StaticBody2D" parent="World" unique_id=792920000]
+position = Vector2(157, 88)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="World/TraysFeet" unique_id=859528780]
+shape = SubResource("RectangleShape2D_71424")
+
+[node name="TraysArt" parent="World" unique_id=77370558 instance=ExtResource("12_6d53c")]
+position = Vector2(157, 94)
+texture = ExtResource("20_fb98f")
+base = Vector2i(19, 29)
 
 [node name="Shell" type="Node2D" parent="." unique_id=683590492]
 visible = false
@@ -231,7 +269,7 @@ player = NodePath("../World/Player")
 
 [node name="RoomArt" type="Sprite2D" parent="." unique_id=343812036]
 z_index = -9
-texture = ExtResource("24_24958")
+texture = ExtResource("27_aa72a")
 centered = false
 
 [node name="Surround" type="Sprite2D" parent="." unique_id=1410613868]

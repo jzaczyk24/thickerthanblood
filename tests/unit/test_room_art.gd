@@ -31,6 +31,7 @@ func after_each() -> void:
 
 func test_every_prop_stands_on_a_solid_footprint_and_nothing_is_drawn_twice() -> void:
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://docs/art05/manifest.json"))
+	var scaled: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://docs/pt06/rooms.json"))
 	for room: String in ROOMS:
 		var level: Node = (load(ROOMS[room]) as PackedScene).instantiate()
 		scratch.add_child(level)
@@ -42,15 +43,26 @@ func test_every_prop_stands_on_a_solid_footprint_and_nothing_is_drawn_twice() ->
 				func(n: Node) -> bool: return n is PlaceholderBlock)
 		for block: PlaceholderBlock in blocks:
 			assert_true(not block.visible, "%s/%s drawn twice" % [room, block.name])
-		for prop: Dictionary in manifest["rooms"][room]["props"]:
+		# The clothing shop is the control and keeps the art 05 painting; the
+		# others are at people size, drawn from their sort line.
+		var size_table: Array = manifest["rooms"][room]["props"]
+		if room != "clothing_shop":
+			size_table = scaled[room]["objects"]
+		for prop: Dictionary in size_table:
 			var at: Vector2 = _vec(prop["base"])
+			var pivot: Vector2 = _vec(prop["pivot"])
+			if prop.has("sort_y"):
+				pivot.y += float(prop["sort_y"]) - at.y
+				at.y = float(prop["sort_y"])
 			var art: StreetProp = null
 			for node: Node in level.get_node(^"World").get_children():
 				if node is StreetProp and (node as StreetProp).position == at:
 					art = node
 			assert_true(art != null, "%s: no prop at %s" % [room, at])
 			if art != null:
-				assert_eq(Vector2(art.base), _vec(prop["pivot"]), room)
+				assert_eq(Vector2(art.base), pivot, "%s: %s" % [room, prop["id"]])
+			if (prop["footprint"] as Array).is_empty():
+				continue
 			var print_rect := Rect2(prop["footprint"][0], prop["footprint"][1], prop["footprint"][2], prop["footprint"][3])
 			var solid: bool = false
 			for block: PlaceholderBlock in blocks:
@@ -58,6 +70,12 @@ func test_every_prop_stands_on_a_solid_footprint_and_nothing_is_drawn_twice() ->
 				var size: Vector2 = (collision.shape as RectangleShape2D).size
 				if Rect2(block.position + collision.position - size / 2.0, size) == print_rect and not collision.disabled:
 					solid = true
+			# A piece with no block of its own stands on bare feet.
+			for feet: Node in level.get_node(^"World").get_children():
+				if feet is StaticBody2D and feet.has_node(^"Shape"):
+					var shape: CollisionShape2D = feet.get_node(^"Shape")
+					if shape.shape is RectangleShape2D and Rect2((feet as Node2D).position + shape.position - shape.shape.get_rect().size / 2.0, shape.shape.get_rect().size) == print_rect:
+						solid = true
 			assert_true(solid, "%s: footprint %s not solid" % [room, print_rect])
 		level.free()
 

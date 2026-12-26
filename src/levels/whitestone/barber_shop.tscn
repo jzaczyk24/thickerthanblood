@@ -1,105 +1,105 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://src/levels/neighborhood_level.gd" id="1_v5dpo"]
-[ext_resource type="TileSet" path="res://assets/placeholder/tiles/street_tiles.tres" id="2_2egjg"]
-[ext_resource type="Script" path="res://src/world/door.gd" id="3_52si5"]
-[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="4_1wmok"]
-[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="5_dtnh7"]
-[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="6_svd4n"]
-[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="7_kv21v"]
-[ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_4p4dk"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/barber_frames.tres" id="9_933b4"]
-[ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="9_5ktt6"]
-[ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="11_6d53c"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/barber_shop/prop_0.png" id="12_15f98"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/barber_shop/prop_1.png" id="13_d8de2"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/barber_shop/prop_2.png" id="14_1e27d"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/barber_shop/prop_3.png" id="15_3b272"]
-[ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="11_a68ee"]
-[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_x3uil"]
-[ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="11_b8jtj"]
-[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="12_dxjcu"]
-[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="13_tghsb"]
-[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="14_41516"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/barber_shop/back.png" id="22_b1332"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_barber_shop.png" id="23_99843"]
+[ext_resource type="Script" path="res://src/levels/neighborhood_level.gd" id="1_x3uil"]
+[ext_resource type="TileSet" path="res://assets/placeholder/tiles/street_tiles.tres" id="2_b8jtj"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="3_dxjcu"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="4_tghsb"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="5_41516"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="6_oullb"]
+[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="7_f7j7c"]
+[ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="8_tyiq5"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/barber_frames.tres" id="9_5cid3"]
+[ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="10_q0ahh"]
+[ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="11_g0aik"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/barber_shop/prop_0.png" id="12_3ward"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/barber_shop/prop_1.png" id="13_e6pro"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/barber_shop/prop_2.png" id="14_fp0yp"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/barber_shop/prop_3.png" id="15_5tr60"]
+[ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="16_5cu6v"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="17_i8y4h"]
+[ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="18_lf8g4"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="19_q0hf6"]
+[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="20_b103x"]
+[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="21_0akw1"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/barber_shop/back.png" id="22_rmnjl"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_barber_shop.png" id="23_ek26v"]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oullb"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kaq1c"]
 normal = Vector2(0, 1)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_f7j7c"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wtyb5"]
 distance = -320.0
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tyiq5"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_riait"]
 normal = Vector2(1, 0)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5cid3"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4nenw"]
 normal = Vector2(-1, 0)
 distance = -384.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q0ahh"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hf1r7"]
 size = Vector2(64, 12)
 
-[node name="WhitestoneBarber" type="Node2D" unique_id=1645024984]
-script = ExtResource("1_v5dpo")
+[node name="WhitestoneBarber" type="Node2D" unique_id=1057610298]
+script = ExtResource("1_x3uil")
 visit_flags = Array[StringName]([&"barber_heard_this_visit"])
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=1920979548]
+[node name="Ground" type="TileMapLayer" parent="." unique_id=781901150]
 z_index = -10
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAgAAAABAAAAAAAAAAgAAAACAAAAAAAAAAgAAAADAAAAAAAAAAgAAAAEAAAAAAAAAAgAAAAFAAAAAAAAAAgAAAAGAAAAAAAAAAgAAAAHAAAAAAAAAAgAAAAIAAAAAAAAAAgAAAAJAAAAAAAAAAgAAAAKAAAAAAAAAAgAAAALAAAAAAAAAAgAAAAAAAEAAAAAAAgAAAABAAEAAAAAAAgAAAACAAEAAAAAAAgAAAADAAEAAAAAAAgAAAAEAAEAAAAAAAgAAAAFAAEAAAAAAAgAAAAGAAEAAAAAAAgAAAAHAAEAAAAAAAgAAAAIAAEAAAAAAAgAAAAJAAEAAAAAAAgAAAAKAAEAAAAAAAgAAAALAAEAAAAAAAgAAAAAAAIAAAAAAAgAAAABAAIAAAAAAAgAAAACAAIAAAAAAAgAAAADAAIAAAAAAAgAAAAEAAIAAAAAAAgAAAAFAAIAAAAAAAgAAAAGAAIAAAAAAAgAAAAHAAIAAAAAAAgAAAAIAAIAAAAAAAgAAAAJAAIAAAAAAAgAAAAKAAIAAAAAAAgAAAALAAIAAAAAAAgAAAAAAAMAAAAAAAgAAAABAAMAAAAAAAgAAAACAAMAAAAAAAgAAAADAAMAAAAAAAgAAAAEAAMAAAAAAAgAAAAFAAMAAAAAAAgAAAAGAAMAAAAAAAgAAAAHAAMAAAAAAAgAAAAIAAMAAAAAAAgAAAAJAAMAAAAAAAgAAAAKAAMAAAAAAAgAAAALAAMAAAAAAAgAAAAAAAQAAAAAAAgAAAABAAQAAAAAAAgAAAACAAQAAAAAAAgAAAADAAQAAAAAAAgAAAAEAAQAAAAAAAgAAAAFAAQAAAAAAAgAAAAGAAQAAAAAAAgAAAAHAAQAAAAAAAgAAAAIAAQAAAAAAAgAAAAJAAQAAAAAAAgAAAAKAAQAAAAAAAgAAAALAAQAAAAAAAgAAAAAAAUAAAAAAAgAAAABAAUAAAAAAAgAAAACAAUAAAAAAAgAAAADAAUAAAAAAAgAAAAEAAUAAAAAAAgAAAAFAAUAAAAAAAgAAAAGAAUAAAAAAAgAAAAHAAUAAAAAAAgAAAAIAAUAAAAAAAgAAAAJAAUAAAAAAAgAAAAKAAUAAAAAAAgAAAALAAUAAAAAAAgAAAAAAAYAAAAAAAgAAAABAAYAAAAAAAgAAAACAAYAAAAAAAgAAAADAAYAAAAAAAgAAAAEAAYAAAAAAAgAAAAFAAYAAAAAAAgAAAAGAAYAAAAAAAgAAAAHAAYAAAAAAAgAAAAIAAYAAAAAAAgAAAAJAAYAAAAAAAgAAAAKAAYAAAAAAAgAAAALAAYAAAAAAAgAAAAAAAcAAAAAAAgAAAABAAcAAAAAAAgAAAACAAcAAAAAAAgAAAADAAcAAAAAAAgAAAAEAAcAAAAAAAgAAAAFAAcAAAAAAAgAAAAGAAcAAAAAAAgAAAAHAAcAAAAAAAgAAAAIAAcAAAAAAAgAAAAJAAcAAAAAAAgAAAAKAAcAAAAAAAgAAAALAAcAAAAAAAgAAAAAAAgAAAAAAAgAAAABAAgAAAAAAAgAAAACAAgAAAAAAAgAAAADAAgAAAAAAAgAAAAEAAgAAAAAAAgAAAAFAAgAAAAAAAgAAAAGAAgAAAAAAAgAAAAHAAgAAAAAAAgAAAAIAAgAAAAAAAgAAAAJAAgAAAAAAAgAAAAKAAgAAAAAAAgAAAALAAgAAAAAAAgAAAAAAAkAAAAAAAgAAAABAAkAAAAAAAgAAAACAAkAAAAAAAgAAAADAAkAAAAAAAgAAAAEAAkAAAAAAAgAAAAFAAkAAAAAAAgAAAAGAAkAAAAAAAgAAAAHAAkAAAAAAAgAAAAIAAkAAAAAAAgAAAAJAAkAAAAAAAgAAAAKAAkAAAAAAAgAAAALAAkAAAAAAAgAAAA=")
-tile_set = ExtResource("2_2egjg")
+tile_set = ExtResource("2_b8jtj")
 
-[node name="Bounds" type="StaticBody2D" parent="." unique_id=220040083]
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=14923517]
 collision_mask = 0
 
-[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=838658651]
-shape = SubResource("WorldBoundaryShape2D_oullb")
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1888404476]
+shape = SubResource("WorldBoundaryShape2D_kaq1c")
 
-[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=587510214]
-shape = SubResource("WorldBoundaryShape2D_f7j7c")
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=486284384]
+shape = SubResource("WorldBoundaryShape2D_wtyb5")
 
-[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1863278729]
-shape = SubResource("WorldBoundaryShape2D_tyiq5")
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1726251093]
+shape = SubResource("WorldBoundaryShape2D_riait")
 
-[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=1721350604]
-shape = SubResource("WorldBoundaryShape2D_5cid3")
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=165763097]
+shape = SubResource("WorldBoundaryShape2D_4nenw")
 
-[node name="World" type="Node2D" parent="." unique_id=828979525]
+[node name="World" type="Node2D" parent="." unique_id=367264209]
 y_sort_enabled = true
 
-[node name="Buildings" type="TileMapLayer" parent="World" unique_id=73807478]
+[node name="Buildings" type="TileMapLayer" parent="World" unique_id=292850172]
 self_modulate = Color(1, 1, 1, 0)
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAAAAMAAAAAAAYAAAALAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAALAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAALAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAALAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAALAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAALAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAABAAkAAAAAAAYAAAACAAkAAAAAAAYAAAADAAkAAAAAAAYAAAAEAAkAAAAAAAYAAAAHAAkAAAAAAAYAAAAIAAkAAAAAAAYAAAAJAAkAAAAAAAYAAAAKAAkAAAAAAAYAAAALAAkAAAAAAAYAAAA=")
-tile_set = ExtResource("2_2egjg")
+tile_set = ExtResource("2_b8jtj")
 
-[node name="ExitDoor" type="Area2D" parent="World" unique_id=2114440374]
+[node name="ExitDoor" type="Area2D" parent="World" unique_id=1891403348]
 position = Vector2(192, 314)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("3_52si5")
+script = ExtResource("3_dxjcu")
 target_level = "res://src/levels/whitestone/14th_ave_west.tscn"
 target_spawn = &"barber_front"
 
-[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=1665645119]
-shape = SubResource("RectangleShape2D_q0ahh")
+[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=1110974283]
+shape = SubResource("RectangleShape2D_hf1r7")
 
-[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=1070609772]
+[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=696948888]
 position = Vector2(192, 288)
-script = ExtResource("4_1wmok")
+script = ExtResource("4_tghsb")
 id = &"entrance"
 facing = Vector2(0, -1)
 
-[node name="Player" parent="World" unique_id=213721071 instance=ExtResource("5_dtnh7")]
+[node name="Player" parent="World" unique_id=2112417225 instance=ExtResource("5_41516")]
 unique_name_in_owner = true
 position = Vector2(192, 288)
 
-[node name="Alex" parent="World" unique_id=456585939 node_paths=PackedStringArray("leader") instance=ExtResource("6_svd4n")]
+[node name="Alex" parent="World" unique_id=660472865 node_paths=PackedStringArray("leader") instance=ExtResource("6_oullb")]
 position = Vector2(192, 248)
 leader = NodePath("../Player")
 
-[node name="Chair1" parent="World" unique_id=810054837 instance=ExtResource("7_kv21v")]
+[node name="Chair1" parent="World" unique_id=1998277194 instance=ExtResource("7_f7j7c")]
 visible = false
 position = Vector2(96, 160)
 size = Vector2(28, 28)
@@ -107,7 +107,7 @@ footprint_height = 20.0
 color = Color(0.55, 0.2, 0.2, 1)
 style = &"barber_chair"
 
-[node name="Chair2" parent="World" unique_id=1271450448 instance=ExtResource("7_kv21v")]
+[node name="Chair2" parent="World" unique_id=794774338 instance=ExtResource("7_f7j7c")]
 visible = false
 position = Vector2(192, 160)
 size = Vector2(28, 28)
@@ -115,7 +115,7 @@ footprint_height = 20.0
 color = Color(0.55, 0.2, 0.2, 1)
 style = &"barber_chair"
 
-[node name="Chair3" parent="World" unique_id=1039741036 instance=ExtResource("7_kv21v")]
+[node name="Chair3" parent="World" unique_id=671502256 instance=ExtResource("7_f7j7c")]
 visible = false
 position = Vector2(288, 160)
 size = Vector2(28, 28)
@@ -123,7 +123,7 @@ footprint_height = 20.0
 color = Color(0.55, 0.2, 0.2, 1)
 style = &"barber_chair"
 
-[node name="Mirror" parent="World" unique_id=1301707950 instance=ExtResource("7_kv21v")]
+[node name="Mirror" parent="World" unique_id=1134268637 instance=ExtResource("7_f7j7c")]
 visible = false
 position = Vector2(192, 104)
 size = Vector2(288, 8)
@@ -131,13 +131,13 @@ footprint_height = 8.0
 color = Color(0.8, 0.9, 0.95, 1)
 style = &"mirror"
 
-[node name="Barber" parent="World" unique_id=1530524611 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_4p4dk")]
+[node name="Barber" parent="World" unique_id=1937480327 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_tyiq5")]
 position = Vector2(128, 168)
 dialogue_path = "res://data/dialogue/whitestone_barber.txt"
 dialogue_box = NodePath("../../DialogueBox")
-frames = ExtResource("9_933b4")
+frames = ExtResource("9_5cid3")
 
-[node name="DebugName" type="Label" parent="World/Barber" unique_id=358641186 groups=["debug_only"]]
+[node name="DebugName" type="Label" parent="World/Barber" unique_id=527815955 groups=["debug_only"]]
 z_index = 50
 offset_left = -60.0
 offset_top = -64.0
@@ -149,41 +149,41 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER barber"
 horizontal_alignment = 1
 
-[node name="QuestMarker" type="Node2D" parent="World/Barber" unique_id=1346361746]
-script = ExtResource("9_5ktt6")
+[node name="QuestMarker" type="Node2D" parent="World/Barber" unique_id=590651527]
+script = ExtResource("10_q0ahh")
 quest_id = &"barbers_story"
 stages = Array[int]([0, 1, 2])
 
-[node name="MirrorArt" parent="World" unique_id=355886999 instance=ExtResource("11_6d53c")]
+[node name="MirrorArt" parent="World" unique_id=728401716 instance=ExtResource("11_g0aik")]
 position = Vector2(192, 104)
-texture = ExtResource("12_15f98")
+texture = ExtResource("12_3ward")
 base = Vector2i(144, 83)
 
-[node name="Chair1Art" parent="World" unique_id=1686054065 instance=ExtResource("11_6d53c")]
+[node name="Chair1Art" parent="World" unique_id=797248777 instance=ExtResource("11_g0aik")]
 position = Vector2(96, 160)
-texture = ExtResource("13_d8de2")
+texture = ExtResource("13_e6pro")
 base = Vector2i(21, 51)
 
-[node name="Chair2Art" parent="World" unique_id=1747816536 instance=ExtResource("11_6d53c")]
+[node name="Chair2Art" parent="World" unique_id=232859824 instance=ExtResource("11_g0aik")]
 position = Vector2(192, 160)
-texture = ExtResource("14_1e27d")
+texture = ExtResource("14_fp0yp")
 base = Vector2i(21, 51)
 
-[node name="Chair3Art" parent="World" unique_id=61634561 instance=ExtResource("11_6d53c")]
+[node name="Chair3Art" parent="World" unique_id=215761150 instance=ExtResource("11_g0aik")]
 position = Vector2(288, 160)
-texture = ExtResource("15_3b272")
+texture = ExtResource("15_5tr60")
 base = Vector2i(21, 51)
 
-[node name="Shell" type="Node2D" parent="." unique_id=1404435683]
+[node name="Shell" type="Node2D" parent="." unique_id=1109639443]
 visible = false
 z_index = -9
-script = ExtResource("11_a68ee")
+script = ExtResource("16_5cu6v")
 size = Vector2(384, 320)
 door_left = 160.0
 floor_color = Color(0.82, 0.8, 0.76, 1)
 wall_color = Color(0.45, 0.55, 0.66, 1)
 
-[node name="GameCamera" parent="." unique_id=669434520 node_paths=PackedStringArray("target") instance=ExtResource("10_x3uil")]
+[node name="GameCamera" parent="." unique_id=90208213 node_paths=PackedStringArray("target") instance=ExtResource("17_i8y4h")]
 unique_name_in_owner = true
 limit_left = 0
 limit_top = 0
@@ -191,35 +191,35 @@ limit_right = 384
 limit_bottom = 320
 target = NodePath("../World/Player")
 
-[node name="DebugOverlay" parent="." unique_id=884289630 node_paths=PackedStringArray("player") instance=ExtResource("11_b8jtj")]
+[node name="DebugOverlay" parent="." unique_id=1959337947 node_paths=PackedStringArray("player") instance=ExtResource("18_lf8g4")]
 player = NodePath("../World/Player")
 
-[node name="DialogueBox" parent="." unique_id=1733608344 node_paths=PackedStringArray("player") instance=ExtResource("12_dxjcu")]
+[node name="DialogueBox" parent="." unique_id=1339844237 node_paths=PackedStringArray("player") instance=ExtResource("19_q0hf6")]
 unique_name_in_owner = true
 player = NodePath("../World/Player")
 
-[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=1960554598 node_paths=PackedStringArray("player")]
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=1823485219 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 layer = 60
 visible = false
-script = ExtResource("13_tghsb")
+script = ExtResource("20_b103x")
 player = NodePath("../World/Player")
 
-[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1138695010 node_paths=PackedStringArray("player")]
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=2038052893 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 process_mode = 3
 layer = 60
 visible = false
-script = ExtResource("14_41516")
+script = ExtResource("21_0akw1")
 player = NodePath("../World/Player")
 
-[node name="RoomArt" type="Sprite2D" parent="." unique_id=656766758]
+[node name="RoomArt" type="Sprite2D" parent="." unique_id=1237835643]
 z_index = -9
-texture = ExtResource("22_b1332")
+texture = ExtResource("22_rmnjl")
 centered = false
 
-[node name="Surround" type="Sprite2D" parent="." unique_id=1791456440]
+[node name="Surround" type="Sprite2D" parent="." unique_id=1812971229]
 z_index = -10
 position = Vector2(-128, -32)
-texture = ExtResource("23_99843")
+texture = ExtResource("23_ek26v")
 centered = false
