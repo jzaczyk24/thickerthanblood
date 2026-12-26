@@ -8,20 +8,23 @@ _Last updated: 2026-12-26._
 
 ## Active work
 
-[Whitestone 06 art and sound](pt06/README.md) is staged on `art/whitestone-06`. James reviews the scale pair and opening music. Claude owns live placement, Juniper corner geometry and cue integration.
+Playtest 06 (James's brief of 2026-12-26) is on `claude/project-thread-ufvb46`, in review:
+people-size rooms ([standard](production/scale.md)), opening and Pinche Gato repairs, enemy art,
+Juniper and Corpodega fronts, small street loops, kitchen and win cues, and a roaming-group
+prototype behind the F2 menu (off by default). Art and sound source: [pt06](pt06/README.md).
 
-[Apartment and shop art](ART_REQUEST_ROOMS.md#art-handoff-for-claude) is ready on `art/morales-rooms`, stacked on #73. Claude owns placement and in-game checks.
-
-Operation Silent Night (2026-12-25) is on branch `claude/project-thread-8dwkj1`, waiting on
-James: data-driven travel, side-story pieces, save protection, developer tools, combat lab.
-Report, open questions and playtest route: `docs/SPRINT_SILENT_NIGHT.md`. It includes the
-friends-and-family candidate (PR 72), also unmerged.
+Main has the friends-and-family candidate (#72), Operation Silent Night (#73,
+`docs/SPRINT_SILENT_NIGHT.md`), the apartment and shop art (#74) and the Playtest 06 art (#75).
 
 Main already has the Queens neighborhoods (#66), Sergio's diagonal walk (#67), ATB combat (#50),
 Playtest 05 systems (#68), Whitestone to 12th Avenue (#70) and the production toolchain
 (entry point `docs/production/README.md`, run `tools/ttb.sh check` before committing).
 
 ## Waiting on James
+
+- Playtest 06: kitchen music take A or B, which way Corpodega faces, whether the roaming groups go
+  further, and the lines under "New from Playtest 06" in `docs/WRITING_BACKLOG.md`. Missing art:
+  Juniper's interior, counter man and open-door states; the clothing shop ledge (30 px).
 
 - Playtest candidate: stand-in lines and names (`docs/WRITING_BACKLOG.md`), visual issues
   (`docs/ART_REQUEST.md`), a physical controller and a launch of the signed build on a Mac.

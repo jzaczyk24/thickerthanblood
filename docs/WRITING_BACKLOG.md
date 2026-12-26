@@ -3,13 +3,23 @@
 Lines and names that shipped as plain stand-ins in the friends-and-family playtest build.
 None of them shows a developer tag, and none is meant to be canon. James writes the real ones.
 
+## New from Playtest 06
+
+- `prologue_1_garage.txt`, `mom_again`: Mom when Sergio talks to her again after the shoes. She says "..." now.
+- `bodega_counter.txt`, `tuna_waived`: the clerk when Sergio can't cover the dollar for the tuna and he lets it go. "..." now.
+- `whitestone_juniper_counter.txt`: Juniper Valley's counter man, greeting and goodbye. "..." now.
+- Juniper's own menu and prices, including the Heart Attack Hero (no price or effect yet). It sells the western deli's stock.
+- `prologue_hints.txt`, five new hints: `wire`, `turn_up`, `sit`, `top_drawer`, `pack`.
+- Lettering, prices and notices on the new storefronts and shop walls, where the art leaves them blank.
+- The 2002 news: film of the whole sequence at normal speed for your review, no wording changed.
+
 ## Highest priority: heard on the main path
 
 - Jimmy's Pizza counter (`data/dialogue/pizzeria_counter.txt`): greeting, menu and goodbye.
 - The first street fight's enemy is named "Street Guy" (`data/enemies/placeholder_enemy.tres`).
 - The driveway tough guy's announced punch is named "Big Swing" (`data/abilities/street/big_swing.tres`).
   The battle says "Tough Guy B winds up: Big Swing at Sergio."
-- Bodega and clothing counters (`bodega_counter.txt`, `clothing_shop_counter.txt`). The bodega also has no fictional name yet.
+- Bodega and clothing counters (`bodega_counter.txt`, `clothing_shop_counter.txt`).
 - Ettore upstairs during packing: "Take your time." (`prologue_6_the_ride.txt`).
 
 ## Stand-in dialogue, by file
@@ -240,7 +250,7 @@ GUY: I'm still looking at my map.
 
 ## Names waiting on you
 
-- Shops still carry generic names: Bodega, Clothing & Gear, Salumeria, Electronics Shop, Jewelry Store, Pawnshop, Sneaker Store, Sporting Goods, Darius's Storefront.
+- Shops still carry generic names: Clothing & Gear, Salumeria, Electronics Shop, Jewelry Store, Pawnshop, Sneaker Store, Sporting Goods, Darius's Storefront.
 - Side story titles: "The barber's story", "Sergio's personal story", "Tina's personal story".
 - Enemy and move names: Street Guy, Cheap Shot, Haymaker Swing.
 - Meals, favors, lessons and side stories in the relationship menu are labelled by who they involve ("Sergio & Alex").

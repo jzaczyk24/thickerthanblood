@@ -47,6 +47,7 @@ record; supersede it with a new one and update its status line.
 | [0042](0042-data-driven-travel-and-conditions.md) | Travel destinations and access conditions are data | Accepted |
 | [0043](0043-substory-framework.md) | The reusable side-story pieces | Accepted |
 | [0044](0044-save-protection.md) | An existing save is never silently discarded | Accepted |
+| [0045](0045-street-loops-second-pass.md) | Street people move on between passes, off screen | Accepted |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.

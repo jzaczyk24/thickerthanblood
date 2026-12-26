@@ -36,6 +36,12 @@ func game_state() -> Node:
 	return tree.root.get_node(^"GameState")
 
 
+## The clock the waits below give up by. A film renders slower than real
+## time, so it counts game time instead (tests/smoke/review_film_driver.gd).
+func now_ms() -> int:
+	return Time.get_ticks_msec()
+
+
 func frames(count: int) -> void:
 	for i: int in count:
 		await tree.physics_frame
@@ -49,8 +55,8 @@ func press(action: StringName) -> void:
 
 
 func arrive(path: String, max_seconds: float = 30.0) -> bool:
-	var start: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	var start: int = now_ms()
+	while now_ms() - start < max_seconds * 1000.0:
 		var scene: Level = level()
 		if scene != null and scene.scene_file_path == path and scene.is_node_ready() and scene.player.controls_enabled:
 			await frames(4)
@@ -107,9 +113,9 @@ func enter(door: Door) -> void:
 
 ## Answers whatever is said until the player can move again.
 func settle(max_seconds: float = 20.0) -> void:
-	var start: int = Time.get_ticks_msec()
+	var start: int = now_ms()
 	var calm: int = 0
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	while now_ms() - start < max_seconds * 1000.0:
 		var scene: Level = level()
 		if scene != null and scene.dialogue_box != null and scene.dialogue_box.is_open():
 			await talk()
@@ -298,10 +304,10 @@ func _until_combat() -> CombatScene:
 ## Plays the fight through the menus: eat the slice once when the acting
 ## member is under half health, otherwise Attack the first target.
 func _fight(combat: CombatScene) -> void:
-	var start: int = Time.get_ticks_msec()
+	var start: int = now_ms()
 	var ate: bool = false
 	var commands: int = 0
-	while is_instance_valid(combat) and combat.is_inside_tree() and Time.get_ticks_msec() - start < 180000:
+	while is_instance_valid(combat) and combat.is_inside_tree() and now_ms() - start < 180000:
 		if combat.mode == CombatScene.Mode.ENDED:
 			notes.append("fight over: %s after %d turns, %d commands" % [Battle.Outcome.keys()[combat.battle.outcome],
 					combat.battle.turn_count, commands])

@@ -95,6 +95,12 @@ func player() -> Player:
 	return level().player
 
 
+## The clock the waits below give up by. A film renders slower than real
+## time, so it counts game time instead (tests/smoke/review_film_driver.gd).
+func now_ms() -> int:
+	return Time.get_ticks_msec()
+
+
 func frames(count: int) -> void:
 	for i: int in count:
 		await tree.physics_frame
@@ -102,8 +108,8 @@ func frames(count: int) -> void:
 
 ## Waits until [param path] is the current scene and the player can move.
 func arrive(path: String, max_seconds: float = 30.0) -> bool:
-	var start: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	var start: int = now_ms()
+	while now_ms() - start < max_seconds * 1000.0:
 		var scene: Node = tree.current_scene
 		if scene != null and scene.scene_file_path == path and scene.is_node_ready() and (scene as Level).player.controls_enabled:
 			await frames(2)
@@ -115,8 +121,8 @@ func arrive(path: String, max_seconds: float = 30.0) -> bool:
 
 ## Waits until [param path] is the current scene, ready.
 func reach(path: String, max_seconds: float = 40.0) -> bool:
-	var start: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	var start: int = now_ms()
+	while now_ms() - start < max_seconds * 1000.0:
 		var scene: Node = tree.current_scene
 		if scene != null and scene.scene_file_path == path and scene.is_node_ready():
 			await frames(2)
@@ -128,8 +134,8 @@ func reach(path: String, max_seconds: float = 40.0) -> bool:
 
 ## Waits until the player can move again (a staged moment finished).
 func until_free(max_seconds: float = 30.0) -> bool:
-	var start: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	var start: int = now_ms()
+	while now_ms() - start < max_seconds * 1000.0:
 		if level() != null and player().controls_enabled and not level().dialogue_box.is_open():
 			await frames(2)
 			if player().controls_enabled and not level().dialogue_box.is_open():
@@ -141,8 +147,8 @@ func until_free(max_seconds: float = 30.0) -> bool:
 
 ## Waits until the dialogue box opens.
 func until_talking(max_seconds: float = 30.0) -> bool:
-	var start: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	var start: int = now_ms()
+	while now_ms() - start < max_seconds * 1000.0:
 		if level() != null and level().dialogue_box.is_open():
 			return true
 		await tree.physics_frame
@@ -152,9 +158,9 @@ func until_talking(max_seconds: float = 30.0) -> bool:
 
 ## Answers whatever is said until the player can move again.
 func settle(max_seconds: float = 30.0) -> bool:
-	var start: int = Time.get_ticks_msec()
+	var start: int = now_ms()
 	var calm: int = 0
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	while now_ms() - start < max_seconds * 1000.0:
 		var scene: PrologueScene = level()
 		if scene != null and scene.is_node_ready() and scene.dialogue_box.is_open():
 			await talk()
@@ -342,8 +348,8 @@ func lesson() -> void:
 
 
 func _until(done: Callable, max_seconds: float) -> bool:
-	var start: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	var start: int = now_ms()
+	while now_ms() - start < max_seconds * 1000.0:
 		if done.call():
 			return true
 		await tree.physics_frame
@@ -563,8 +569,8 @@ func morning(options: Dictionary) -> void:
 		fail("couldn't put the phone back")
 	await settle()
 	# Ettore comes down. Approach him.
-	var start: int = Time.get_ticks_msec()
-	while not level().get("_ettore_waiting") and Time.get_ticks_msec() - start < 20000:
+	var start: int = now_ms()
+	while not level().get("_ettore_waiting") and now_ms() - start < 20000:
 		await tree.physics_frame
 	await place(Vector2(352, 250))
 	if await until_talking():
@@ -661,8 +667,8 @@ func twelve_years_later(options: Dictionary) -> void:
 		await use_prop(node("Towel"), Vector2.DOWN)
 	else:
 		await use_prop(node("FollowAlex"), Vector2.LEFT)
-	var start: int = Time.get_ticks_msec()
-	while not flag(&"pro_complete") and Time.get_ticks_msec() - start < 40000:
+	var start: int = now_ms()
+	while not flag(&"pro_complete") and now_ms() - start < 40000:
 		if level().dialogue_box.is_open():
 			await talk()
 		await tree.physics_frame

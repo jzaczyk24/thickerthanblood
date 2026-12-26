@@ -52,6 +52,25 @@ fight. The game is paused while it is open.
 | Neighborhood picker | Title screen, map button (**M**, or controller **Y**) |
 | Other shortcuts | Title screen "DEV:" rows (2002 street, 2002 kitchen, His Father's Hands) |
 
+## Timed street route
+
+Walks a loop of Whitestone and back with simulated keyboard input, roaming groups on, and writes
+what it met. The policy says how the player treats a group: go straight, avoid it, or walk into it.
+
+```sh
+godot --headless --path . --fixed-fps 60 -s res://tests/smoke/street_route.gd -- <report.json> [straight|avoid|seek] [seed] [out|short]
+```
+
+Playtest 06, one route each, about seven minutes of walking. Fights were settled as wins, not played:
+
+| Policy | Opportunities | Contacts | Avoided | XP |
+|---|---|---|---|---|
+| avoid | 1 | 0 | 1 | 0 |
+| straight | 1 | 0 | 1 | 0 |
+| seek | 1 | 1 | 0 | 40 |
+
+`tests/smoke/review_film.gd` films the review scenes with `--write-movie` (see its header).
+
 ## For developers
 
 `src/debug/dev_menu.gd` (the menu), `dev_tools.gd` (the actions) and
