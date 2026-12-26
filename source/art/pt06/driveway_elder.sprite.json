@@ -1,0 +1,34 @@
+{
+  "source": "driveway_elder.aseprite",
+  "export": "pt06/driveway_elder",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 5,
+  "required_tags": {
+    "idle_e": 1,
+    "walk_e": 4,
+    "idle_se": 1,
+    "walk_se": 4,
+    "idle_s": 1,
+    "walk_s": 4,
+    "idle_sw": 1,
+    "walk_sw": 4,
+    "idle_w": 1,
+    "walk_w": 4,
+    "idle_nw": 1,
+    "walk_nw": 4,
+    "idle_n": 1,
+    "walk_n": 4,
+    "idle_ne": 1,
+    "walk_ne": 4,
+    "pose_laugh": 1
+  },
+  "grounded": true
+}

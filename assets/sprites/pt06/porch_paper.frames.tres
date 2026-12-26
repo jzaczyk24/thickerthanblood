@@ -1,0 +1,70 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pt06/porch_paper.png" id="1_4rsen"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxrhs"]
+atlas = ExtResource("1_4rsen")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxc6h"]
+atlas = ExtResource("1_4rsen")
+region = Rect2(96, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmqhm"]
+atlas = ExtResource("1_4rsen")
+region = Rect2(0, 128, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7amf"]
+atlas = ExtResource("1_4rsen")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs3r2"]
+atlas = ExtResource("1_4rsen")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jf5xb"]
+atlas = ExtResource("1_4rsen")
+region = Rect2(0, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hnkw"]
+atlas = ExtResource("1_4rsen")
+region = Rect2(48, 64, 48, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxrhs")
+}],
+"loop": 1,
+"name": &"idle_w",
+"speed": 1.3888888888888888
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxc6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmqhm")
+}],
+"loop": 0,
+"name": &"pose_listen",
+"speed": 1.5873015873015872
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7amf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fs3r2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jf5xb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hnkw")
+}],
+"loop": 0,
+"name": &"pose_reply",
+"speed": 1.9607843137254901
+}]

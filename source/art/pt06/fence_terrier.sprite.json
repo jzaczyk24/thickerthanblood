@@ -1,0 +1,22 @@
+{
+  "source": "fence_terrier.aseprite",
+  "export": "pt06/fence_terrier",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 3,
+  "required_tags": {
+    "idle_e": 1,
+    "idle_w": 1,
+    "walk_e": 2,
+    "walk_w": 2,
+    "pose_sniff": 3
+  },
+  "grounded": true
+}

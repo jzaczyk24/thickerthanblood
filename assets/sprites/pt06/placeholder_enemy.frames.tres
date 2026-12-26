@@ -1,0 +1,121 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pt06/placeholder_enemy.png" id="1_o5qld"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpxxa"]
+atlas = ExtResource("1_o5qld")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wulca"]
+atlas = ExtResource("1_o5qld")
+region = Rect2(192, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6o3fa"]
+atlas = ExtResource("1_o5qld")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_631nm"]
+atlas = ExtResource("1_o5qld")
+region = Rect2(0, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnl46"]
+atlas = ExtResource("1_o5qld")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pha6j"]
+atlas = ExtResource("1_o5qld")
+region = Rect2(48, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5vtv"]
+atlas = ExtResource("1_o5qld")
+region = Rect2(192, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejlgt"]
+atlas = ExtResource("1_o5qld")
+region = Rect2(144, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb661"]
+atlas = ExtResource("1_o5qld")
+region = Rect2(96, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vbj8"]
+atlas = ExtResource("1_o5qld")
+region = Rect2(96, 0, 48, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpxxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wulca")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 10.526315789473685
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6o3fa")
+}],
+"loop": 1,
+"name": &"combat_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_631nm")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 8.333333333333334
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mnl46")
+}],
+"loop": 1,
+"name": &"idle_e",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pha6j")
+}],
+"loop": 1,
+"name": &"ko",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n5vtv")
+}],
+"loop": 1,
+"name": &"pose_defeat",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejlgt")
+}],
+"loop": 1,
+"name": &"pose_hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mb661")
+}],
+"loop": 1,
+"name": &"pose_strike",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vbj8")
+}],
+"loop": 1,
+"name": &"pose_windup",
+"speed": 5.0
+}]

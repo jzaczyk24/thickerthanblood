@@ -1,0 +1,2837 @@
+{
+	"alex": {
+		"idle_e_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_e_0"
+		],
+		"idle_n_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_n_0"
+		],
+		"idle_ne_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_ne_0"
+		],
+		"idle_nw_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_nw_0"
+		],
+		"idle_s_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_s_0"
+		],
+		"idle_se_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_se_0"
+		],
+		"idle_sw_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_sw_0"
+		],
+		"idle_w_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_w_0"
+		],
+		"walk_e_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_e_1"
+		],
+		"walk_e_1": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_e_2"
+		],
+		"walk_e_2": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_e_3"
+		],
+		"walk_e_3": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_e_4"
+		],
+		"walk_n_0": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_iaydf"
+		],
+		"walk_n_1": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_qnn7t"
+		],
+		"walk_n_2": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_ll6p8"
+		],
+		"walk_n_3": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_3y6lt"
+		],
+		"walk_ne_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_ne_1"
+		],
+		"walk_ne_1": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_ne_2"
+		],
+		"walk_ne_2": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_ne_3"
+		],
+		"walk_ne_3": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_ne_4"
+		],
+		"walk_nw_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_nw_1"
+		],
+		"walk_nw_1": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_nw_2"
+		],
+		"walk_nw_2": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_nw_3"
+		],
+		"walk_nw_3": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_nw_4"
+		],
+		"walk_s_0": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_t2j52"
+		],
+		"walk_s_1": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_g3c50"
+		],
+		"walk_s_2": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_smbpk"
+		],
+		"walk_s_3": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_j70wj"
+		],
+		"walk_se_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_se_1"
+		],
+		"walk_se_1": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_se_2"
+		],
+		"walk_se_2": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_se_3"
+		],
+		"walk_se_3": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_se_4"
+		],
+		"walk_sw_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_sw_1"
+		],
+		"walk_sw_1": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_sw_2"
+		],
+		"walk_sw_2": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_sw_3"
+		],
+		"walk_sw_3": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_sw_4"
+		],
+		"walk_w_0": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_w_1"
+		],
+		"walk_w_1": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_w_2"
+		],
+		"walk_w_2": [
+			63,
+			79,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_w_3"
+		],
+		"walk_w_3": [
+			64,
+			80,
+			"res://assets/characters/alex/alex_frames.tres::AtlasTexture_w_4"
+		]
+	},
+	"alex_1990": {
+		"idle_e_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_a13vk"
+		],
+		"idle_n_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_k2mut"
+		],
+		"idle_ne_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_gccd6"
+		],
+		"idle_nw_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_jhglx"
+		],
+		"idle_s_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_e7bu3"
+		],
+		"idle_se_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_ndluc"
+		],
+		"idle_sw_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_rn3xc"
+		],
+		"idle_w_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_6mmma"
+		],
+		"pose_carry_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_okinx"
+		],
+		"pose_cradle_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_vvxte"
+		],
+		"pose_hold_wire_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_atxri"
+		],
+		"pose_push_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_jamq3"
+		],
+		"pose_push_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_epxnc"
+		],
+		"pose_reach_back_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_6r3qb"
+		],
+		"pose_reach_high_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_mnapl"
+		],
+		"pose_seated_0": [
+			50,
+			63,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_th0f0"
+		],
+		"pose_sit_0": [
+			54,
+			68,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_wg2b8"
+		],
+		"walk_e_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_ssdtx"
+		],
+		"walk_e_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_y08kx"
+		],
+		"walk_e_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_xxa7r"
+		],
+		"walk_e_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_m242n"
+		],
+		"walk_n_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_w2am7"
+		],
+		"walk_n_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_r0elj"
+		],
+		"walk_n_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_qroro"
+		],
+		"walk_n_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_kciel"
+		],
+		"walk_ne_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_hebh3"
+		],
+		"walk_ne_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_nbvv1"
+		],
+		"walk_ne_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_2yr8a"
+		],
+		"walk_ne_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_mim4l"
+		],
+		"walk_nw_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_5lys3"
+		],
+		"walk_nw_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_tu3m5"
+		],
+		"walk_nw_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_n2nkj"
+		],
+		"walk_nw_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_rfang"
+		],
+		"walk_s_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_a8sos"
+		],
+		"walk_s_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_crt3i"
+		],
+		"walk_s_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_5qv7a"
+		],
+		"walk_s_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_wqvq5"
+		],
+		"walk_se_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_dgnvg"
+		],
+		"walk_se_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_k2ooc"
+		],
+		"walk_se_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_t4fft"
+		],
+		"walk_se_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_pbs4y"
+		],
+		"walk_sw_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_s3h3y"
+		],
+		"walk_sw_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_f087q"
+		],
+		"walk_sw_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_axmc5"
+		],
+		"walk_sw_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_a1ihe"
+		],
+		"walk_w_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_e72my"
+		],
+		"walk_w_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_6b163"
+		],
+		"walk_w_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_063f8"
+		],
+		"walk_w_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/alex_1990_frames.tres::AtlasTexture_6b6f1"
+		]
+	},
+	"baker": {
+		"idle_e_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_l74f0"
+		],
+		"idle_n_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_xuems"
+		],
+		"idle_ne_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_h6py8"
+		],
+		"idle_nw_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_5id0s"
+		],
+		"idle_s_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_ibsu2"
+		],
+		"idle_se_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_aj43i"
+		],
+		"idle_sw_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_mh470"
+		],
+		"idle_w_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_q3ct2"
+		],
+		"pose_carry_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_cijnw"
+		],
+		"pose_cradle_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_he4n6"
+		],
+		"pose_hold_wire_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_invh2"
+		],
+		"pose_push_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_3pdkm"
+		],
+		"pose_push_1": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_ua4mi"
+		],
+		"pose_reach_back_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_8xfcy"
+		],
+		"pose_reach_high_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_yxucu"
+		],
+		"pose_seated_0": [
+			49,
+			61,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_fi0f0"
+		],
+		"walk_e_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_jxlri"
+		],
+		"walk_e_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_6304b"
+		],
+		"walk_e_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_jjtw0"
+		],
+		"walk_e_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_ews0y"
+		],
+		"walk_n_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_f26gq"
+		],
+		"walk_n_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_lji7v"
+		],
+		"walk_n_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_nl6ok"
+		],
+		"walk_n_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_y3d4s"
+		],
+		"walk_ne_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_5w5rh"
+		],
+		"walk_ne_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_31ukb"
+		],
+		"walk_ne_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_lfjfl"
+		],
+		"walk_ne_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_xyhmx"
+		],
+		"walk_nw_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_hl5fy"
+		],
+		"walk_nw_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_jswg3"
+		],
+		"walk_nw_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_k546c"
+		],
+		"walk_nw_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_lobga"
+		],
+		"walk_s_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_otieh"
+		],
+		"walk_s_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_n2bp7"
+		],
+		"walk_s_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_gvokk"
+		],
+		"walk_s_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_e3eum"
+		],
+		"walk_se_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_3jdv4"
+		],
+		"walk_se_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_lwopi"
+		],
+		"walk_se_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_xda8e"
+		],
+		"walk_se_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_57xfj"
+		],
+		"walk_sw_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_0uar3"
+		],
+		"walk_sw_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_xjmxs"
+		],
+		"walk_sw_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_nwf3t"
+		],
+		"walk_sw_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_xjoh2"
+		],
+		"walk_w_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_nphcs"
+		],
+		"walk_w_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_aq6hn"
+		],
+		"walk_w_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_5xvey"
+		],
+		"walk_w_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/baker_frames.tres::AtlasTexture_5rum0"
+		]
+	},
+	"bodega_clerk": {
+		"idle_s_0": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/bodega_clerk_frames.tres::a1"
+		]
+	},
+	"dad": {
+		"idle_e_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_yu054"
+		],
+		"idle_n_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_52sl7"
+		],
+		"idle_ne_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_20yhf"
+		],
+		"idle_nw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_f1kqh"
+		],
+		"idle_s_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_re6rk"
+		],
+		"idle_se_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_0qk6m"
+		],
+		"idle_sw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_51oaf"
+		],
+		"idle_w_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_jtyhp"
+		],
+		"pose_carry_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_eolgn"
+		],
+		"pose_cradle_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_lfbh7"
+		],
+		"pose_hold_wire_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_mjx76"
+		],
+		"pose_push_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_4nr3p"
+		],
+		"pose_push_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_xkalk"
+		],
+		"pose_reach_back_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_gxob1"
+		],
+		"pose_reach_high_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_qxxkv"
+		],
+		"pose_seated_0": [
+			51,
+			64,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_xmkcc"
+		],
+		"walk_e_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_11ppr"
+		],
+		"walk_e_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_p67xi"
+		],
+		"walk_e_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_b4crw"
+		],
+		"walk_e_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_ujin7"
+		],
+		"walk_n_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_7w4k2"
+		],
+		"walk_n_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_cy3vs"
+		],
+		"walk_n_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_k2sty"
+		],
+		"walk_n_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_r1s7j"
+		],
+		"walk_ne_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_l1t25"
+		],
+		"walk_ne_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_128jf"
+		],
+		"walk_ne_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_6whgp"
+		],
+		"walk_ne_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_egtur"
+		],
+		"walk_nw_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_757ym"
+		],
+		"walk_nw_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_p73ib"
+		],
+		"walk_nw_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_nfdye"
+		],
+		"walk_nw_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_c45em"
+		],
+		"walk_s_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_sybx3"
+		],
+		"walk_s_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_h4l7a"
+		],
+		"walk_s_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_ine1x"
+		],
+		"walk_s_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_gwu8n"
+		],
+		"walk_se_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_lbna4"
+		],
+		"walk_se_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_5mw3t"
+		],
+		"walk_se_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_c713w"
+		],
+		"walk_se_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_ovfyx"
+		],
+		"walk_sw_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_0dww0"
+		],
+		"walk_sw_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_vxl18"
+		],
+		"walk_sw_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_o5hqf"
+		],
+		"walk_sw_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_mfyrm"
+		],
+		"walk_w_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_afwly"
+		],
+		"walk_w_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_l7p8h"
+		],
+		"walk_w_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_xglqs"
+		],
+		"walk_w_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/dad_frames.tres::AtlasTexture_xiqmv"
+		]
+	},
+	"driveway_old_man": {
+		"idle_e_0": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a1"
+		],
+		"idle_n_0": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a31"
+		],
+		"idle_ne_0": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a36"
+		],
+		"idle_nw_0": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a26"
+		],
+		"idle_s_0": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a11"
+		],
+		"idle_se_0": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a6"
+		],
+		"idle_sw_0": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a16"
+		],
+		"idle_w_0": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a21"
+		],
+		"pose_laugh_0": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a41"
+		],
+		"walk_e_0": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a2"
+		],
+		"walk_e_1": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a3"
+		],
+		"walk_e_2": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a4"
+		],
+		"walk_e_3": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a5"
+		],
+		"walk_n_0": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a32"
+		],
+		"walk_n_1": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a33"
+		],
+		"walk_n_2": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a34"
+		],
+		"walk_n_3": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a35"
+		],
+		"walk_ne_0": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a37"
+		],
+		"walk_ne_1": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a38"
+		],
+		"walk_ne_2": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a39"
+		],
+		"walk_ne_3": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a40"
+		],
+		"walk_nw_0": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a27"
+		],
+		"walk_nw_1": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a28"
+		],
+		"walk_nw_2": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a29"
+		],
+		"walk_nw_3": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a30"
+		],
+		"walk_s_0": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a12"
+		],
+		"walk_s_1": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a13"
+		],
+		"walk_s_2": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a14"
+		],
+		"walk_s_3": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a15"
+		],
+		"walk_se_0": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a7"
+		],
+		"walk_se_1": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a8"
+		],
+		"walk_se_2": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a9"
+		],
+		"walk_se_3": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a10"
+		],
+		"walk_sw_0": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a17"
+		],
+		"walk_sw_1": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a18"
+		],
+		"walk_sw_2": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a19"
+		],
+		"walk_sw_3": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a20"
+		],
+		"walk_w_0": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a22"
+		],
+		"walk_w_1": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a23"
+		],
+		"walk_w_2": [
+			60,
+			75,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a24"
+		],
+		"walk_w_3": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/driveway_old_man_frames.tres::a25"
+		]
+	},
+	"ettore_1990": {
+		"idle_e_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_vdbog"
+		],
+		"idle_n_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_y4hn7"
+		],
+		"idle_ne_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_oi6as"
+		],
+		"idle_nw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_tcob3"
+		],
+		"idle_s_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_vhxl5"
+		],
+		"idle_se_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_r3jn4"
+		],
+		"idle_sw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_ysifr"
+		],
+		"idle_w_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_kp0ak"
+		],
+		"pose_carry_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_4nlg8"
+		],
+		"pose_cradle_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_do80g"
+		],
+		"pose_hold_wire_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_56df7"
+		],
+		"pose_push_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_wb0hi"
+		],
+		"pose_push_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_lfo42"
+		],
+		"pose_reach_back_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_oxcb8"
+		],
+		"pose_reach_high_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_w7yca"
+		],
+		"pose_seated_0": [
+			52,
+			65,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_gkewp"
+		],
+		"pose_sit_0": [
+			55,
+			69,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_1xk8w"
+		],
+		"walk_e_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_jyg5k"
+		],
+		"walk_e_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_ydl76"
+		],
+		"walk_e_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_mrclb"
+		],
+		"walk_e_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_5y4vu"
+		],
+		"walk_n_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_4csoc"
+		],
+		"walk_n_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_m54bk"
+		],
+		"walk_n_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_x410s"
+		],
+		"walk_n_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_e23mr"
+		],
+		"walk_ne_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_stosn"
+		],
+		"walk_ne_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_u60of"
+		],
+		"walk_ne_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_ufncb"
+		],
+		"walk_ne_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_oay4y"
+		],
+		"walk_nw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_ll4fq"
+		],
+		"walk_nw_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_r7po1"
+		],
+		"walk_nw_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_cehyi"
+		],
+		"walk_nw_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_btdbo"
+		],
+		"walk_s_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_japvh"
+		],
+		"walk_s_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_28nj2"
+		],
+		"walk_s_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_5kv46"
+		],
+		"walk_s_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_rmjwp"
+		],
+		"walk_se_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_hvxoj"
+		],
+		"walk_se_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_p8xnj"
+		],
+		"walk_se_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_rhwqn"
+		],
+		"walk_se_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_gjmwj"
+		],
+		"walk_sw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_0djev"
+		],
+		"walk_sw_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_m7wu1"
+		],
+		"walk_sw_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_i5mpe"
+		],
+		"walk_sw_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_72pcl"
+		],
+		"walk_w_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_d4gpj"
+		],
+		"walk_w_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_f3ec9"
+		],
+		"walk_w_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_c3944"
+		],
+		"walk_w_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_1990_frames.tres::AtlasTexture_6a30a"
+		]
+	},
+	"ettore_2002": {
+		"idle_e_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_26xga"
+		],
+		"idle_n_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_vuxjc"
+		],
+		"idle_ne_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_hio8l"
+		],
+		"idle_nw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_umelh"
+		],
+		"idle_s_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_dvueb"
+		],
+		"idle_se_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_uwkkf"
+		],
+		"idle_sw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_ynphi"
+		],
+		"idle_w_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_5p38w"
+		],
+		"pose_carry_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_271rx"
+		],
+		"pose_cradle_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_qeb8o"
+		],
+		"pose_hold_wire_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_nc25f"
+		],
+		"pose_push_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_u5yf2"
+		],
+		"pose_push_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_xxjdh"
+		],
+		"pose_reach_back_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_krjfp"
+		],
+		"pose_reach_high_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_85xvm"
+		],
+		"pose_seated_0": [
+			52,
+			65,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_qp1sj"
+		],
+		"walk_e_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_g6dox"
+		],
+		"walk_e_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_e3sc4"
+		],
+		"walk_e_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_u1lvq"
+		],
+		"walk_e_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_krh35"
+		],
+		"walk_n_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_l7xfh"
+		],
+		"walk_n_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_axudl"
+		],
+		"walk_n_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_nelo6"
+		],
+		"walk_n_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_x0fag"
+		],
+		"walk_ne_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_wy10j"
+		],
+		"walk_ne_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_gjau7"
+		],
+		"walk_ne_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_lj7td"
+		],
+		"walk_ne_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_kbqge"
+		],
+		"walk_nw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_m662x"
+		],
+		"walk_nw_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_w20ds"
+		],
+		"walk_nw_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_5dv3t"
+		],
+		"walk_nw_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_6ah6x"
+		],
+		"walk_s_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_86klg"
+		],
+		"walk_s_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_osfyu"
+		],
+		"walk_s_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_q3v74"
+		],
+		"walk_s_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_4mcna"
+		],
+		"walk_se_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_m8wmy"
+		],
+		"walk_se_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_fbpkq"
+		],
+		"walk_se_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_31ahq"
+		],
+		"walk_se_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_p7q8m"
+		],
+		"walk_sw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_vtf5i"
+		],
+		"walk_sw_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_k0vqp"
+		],
+		"walk_sw_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_btxi3"
+		],
+		"walk_sw_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_chpss"
+		],
+		"walk_w_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_ewwc6"
+		],
+		"walk_w_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_pgois"
+		],
+		"walk_w_2": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_dvp75"
+		],
+		"walk_w_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/ettore_2002_frames.tres::AtlasTexture_svhea"
+		]
+	},
+	"lou": {
+		"idle_e_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_vylj8"
+		],
+		"idle_n_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_osy8p"
+		],
+		"idle_ne_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_flxkd"
+		],
+		"idle_nw_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_phfvi"
+		],
+		"idle_s_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_2c77v"
+		],
+		"idle_se_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_h57gi"
+		],
+		"idle_sw_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_sjouc"
+		],
+		"idle_w_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_a1bp8"
+		],
+		"pose_carry_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_6gmqm"
+		],
+		"pose_cradle_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_2udi7"
+		],
+		"pose_hold_wire_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_ltide"
+		],
+		"pose_push_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_7n5mq"
+		],
+		"pose_push_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_scrsb"
+		],
+		"pose_reach_back_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_i3fla"
+		],
+		"pose_reach_high_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_fiiyg"
+		],
+		"pose_seated_0": [
+			50,
+			63,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_466hl"
+		],
+		"walk_e_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_d8sdo"
+		],
+		"walk_e_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_k1b81"
+		],
+		"walk_e_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_2ra05"
+		],
+		"walk_e_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_5a6ae"
+		],
+		"walk_n_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_f0vuc"
+		],
+		"walk_n_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_qtmk0"
+		],
+		"walk_n_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_luqb1"
+		],
+		"walk_n_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_30hhl"
+		],
+		"walk_ne_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_3w5pi"
+		],
+		"walk_ne_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_skswj"
+		],
+		"walk_ne_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_5tqb2"
+		],
+		"walk_ne_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_d2al0"
+		],
+		"walk_nw_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_3xroj"
+		],
+		"walk_nw_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_t5ok0"
+		],
+		"walk_nw_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_ullrf"
+		],
+		"walk_nw_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_6b17n"
+		],
+		"walk_s_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_sp3g4"
+		],
+		"walk_s_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_heqy6"
+		],
+		"walk_s_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_5p1ry"
+		],
+		"walk_s_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_1lvsp"
+		],
+		"walk_se_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_t15ep"
+		],
+		"walk_se_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_ns0ko"
+		],
+		"walk_se_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_7unuo"
+		],
+		"walk_se_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_yqfx1"
+		],
+		"walk_sw_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_7kt6e"
+		],
+		"walk_sw_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_rdpxa"
+		],
+		"walk_sw_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_t6c61"
+		],
+		"walk_sw_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_y6nqa"
+		],
+		"walk_w_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_g3ros"
+		],
+		"walk_w_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_eio3b"
+		],
+		"walk_w_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_np6wq"
+		],
+		"walk_w_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/lou_frames.tres::AtlasTexture_awy77"
+		]
+	},
+	"mom": {
+		"idle_e_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_k2o4v"
+		],
+		"idle_n_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_2nyy0"
+		],
+		"idle_ne_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_qwt6i"
+		],
+		"idle_nw_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_6u8h6"
+		],
+		"idle_s_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_7ov0f"
+		],
+		"idle_se_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_ainyh"
+		],
+		"idle_sw_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_xot7i"
+		],
+		"idle_w_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_7ayog"
+		],
+		"pose_carry_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_ahkxl"
+		],
+		"pose_cradle_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_mxqd6"
+		],
+		"pose_hold_wire_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_a8fm4"
+		],
+		"pose_push_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_3wlcq"
+		],
+		"pose_push_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_f30kb"
+		],
+		"pose_reach_back_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_xyjel"
+		],
+		"pose_reach_high_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_o7wlq"
+		],
+		"pose_seated_0": [
+			50,
+			63,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_bfkt1"
+		],
+		"walk_e_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_46c7m"
+		],
+		"walk_e_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_snnw0"
+		],
+		"walk_e_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_40dso"
+		],
+		"walk_e_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_ekrr7"
+		],
+		"walk_n_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_0qfop"
+		],
+		"walk_n_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_7ltxn"
+		],
+		"walk_n_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_wepq2"
+		],
+		"walk_n_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_6wpyn"
+		],
+		"walk_ne_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_0j55a"
+		],
+		"walk_ne_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_cnio8"
+		],
+		"walk_ne_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_ieecf"
+		],
+		"walk_ne_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_yhj01"
+		],
+		"walk_nw_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_imd2x"
+		],
+		"walk_nw_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_s14wc"
+		],
+		"walk_nw_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_6iwcn"
+		],
+		"walk_nw_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_jikl1"
+		],
+		"walk_s_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_y06kx"
+		],
+		"walk_s_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_bdlkf"
+		],
+		"walk_s_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_nsiwi"
+		],
+		"walk_s_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_onlkw"
+		],
+		"walk_se_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_mge3w"
+		],
+		"walk_se_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_0idv0"
+		],
+		"walk_se_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_4sbfs"
+		],
+		"walk_se_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_6ctvn"
+		],
+		"walk_sw_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_y2kwx"
+		],
+		"walk_sw_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_q2qj3"
+		],
+		"walk_sw_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_c0s2r"
+		],
+		"walk_sw_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_lg7xt"
+		],
+		"walk_w_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_0fy8r"
+		],
+		"walk_w_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_3ge8p"
+		],
+		"walk_w_2": [
+			61,
+			77,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_m8pc0"
+		],
+		"walk_w_3": [
+			62,
+			78,
+			"res://assets/characters/prologue/mom_frames.tres::AtlasTexture_fu0io"
+		]
+	},
+	"mrs_russo": {
+		"idle_s_0": [
+			57,
+			71,
+			"res://assets/characters/townsfolk/mrs_russo_frames.tres::a1"
+		],
+		"idle_se_0": [
+			57,
+			71,
+			"res://assets/characters/townsfolk/mrs_russo_frames.tres::a2"
+		],
+		"idle_sw_0": [
+			57,
+			71,
+			"res://assets/characters/townsfolk/mrs_russo_frames.tres::a3"
+		]
+	},
+	"pizza_counter_guy": {
+		"idle_s_0": [
+			61,
+			76,
+			"res://assets/characters/townsfolk/pizza_counter_guy_frames.tres::a1"
+		]
+	},
+	"seller": {
+		"idle_e_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_kstfk"
+		],
+		"idle_n_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_ck0j0"
+		],
+		"idle_ne_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_dfj60"
+		],
+		"idle_nw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_ymmvf"
+		],
+		"idle_s_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_nkuc5"
+		],
+		"idle_se_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_eokk0"
+		],
+		"idle_sw_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_v02du"
+		],
+		"idle_w_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_7a5wc"
+		],
+		"pose_carry_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_nif0v"
+		],
+		"pose_cradle_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_rft3u"
+		],
+		"pose_hold_wire_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_8ic5m"
+		],
+		"pose_push_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_sgwai"
+		],
+		"pose_push_1": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_2jg81"
+		],
+		"pose_reach_back_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_uoa7r"
+		],
+		"pose_reach_high_0": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_u52t5"
+		],
+		"pose_seated_0": [
+			51,
+			64,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_r613j"
+		],
+		"walk_e_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_7tmmt"
+		],
+		"walk_e_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_b5i5q"
+		],
+		"walk_e_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_wedht"
+		],
+		"walk_e_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_i5184"
+		],
+		"walk_n_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_wnr4x"
+		],
+		"walk_n_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_hvl2v"
+		],
+		"walk_n_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_e40ia"
+		],
+		"walk_n_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_76lgq"
+		],
+		"walk_ne_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_v8hw5"
+		],
+		"walk_ne_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_pliuk"
+		],
+		"walk_ne_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_43e0f"
+		],
+		"walk_ne_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_oivnc"
+		],
+		"walk_nw_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_r24oq"
+		],
+		"walk_nw_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_nqt7y"
+		],
+		"walk_nw_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_gl6fp"
+		],
+		"walk_nw_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_5c4xv"
+		],
+		"walk_s_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_jlpyy"
+		],
+		"walk_s_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_qwsiy"
+		],
+		"walk_s_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_bmvt0"
+		],
+		"walk_s_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_vasdj"
+		],
+		"walk_se_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_ailyq"
+		],
+		"walk_se_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_f6j3n"
+		],
+		"walk_se_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_5gjs8"
+		],
+		"walk_se_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_d5vdq"
+		],
+		"walk_sw_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_j2044"
+		],
+		"walk_sw_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_deaw5"
+		],
+		"walk_sw_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_wd8g3"
+		],
+		"walk_sw_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_8i8pf"
+		],
+		"walk_w_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_572dm"
+		],
+		"walk_w_1": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_fx11p"
+		],
+		"walk_w_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_788m0"
+		],
+		"walk_w_3": [
+			63,
+			79,
+			"res://assets/characters/prologue/seller_frames.tres::AtlasTexture_ji1nf"
+		]
+	},
+	"sergio": {
+		"idle_e_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_e_0"
+		],
+		"idle_n_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_n_0"
+		],
+		"idle_ne_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_ne_0"
+		],
+		"idle_nw_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_nw_0"
+		],
+		"idle_s_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_s_0"
+		],
+		"idle_se_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_se_0"
+		],
+		"idle_sw_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_sw_0"
+		],
+		"idle_w_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_w_0"
+		],
+		"walk_e_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_e_1"
+		],
+		"walk_e_1": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_e_2"
+		],
+		"walk_e_2": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_e_3"
+		],
+		"walk_e_3": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_e_4"
+		],
+		"walk_n_0": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_aqkxf"
+		],
+		"walk_n_1": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_2esmt"
+		],
+		"walk_n_2": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_v8ns6"
+		],
+		"walk_n_3": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_e23g3"
+		],
+		"walk_ne_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_ne_1"
+		],
+		"walk_ne_1": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_ne_2"
+		],
+		"walk_ne_2": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_ne_3"
+		],
+		"walk_ne_3": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_ne_4"
+		],
+		"walk_nw_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_nw_1"
+		],
+		"walk_nw_1": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_nw_2"
+		],
+		"walk_nw_2": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_nw_3"
+		],
+		"walk_nw_3": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_nw_4"
+		],
+		"walk_s_0": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_tby7w"
+		],
+		"walk_s_1": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_bpdcp"
+		],
+		"walk_s_2": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_jqa6t"
+		],
+		"walk_s_3": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_mec2v"
+		],
+		"walk_se_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_se_1"
+		],
+		"walk_se_1": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_se_2"
+		],
+		"walk_se_2": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_se_3"
+		],
+		"walk_se_3": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_se_4"
+		],
+		"walk_sw_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_sw_1"
+		],
+		"walk_sw_1": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_sw_2"
+		],
+		"walk_sw_2": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_sw_3"
+		],
+		"walk_sw_3": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_sw_4"
+		],
+		"walk_w_0": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_w_1"
+		],
+		"walk_w_1": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_w_2"
+		],
+		"walk_w_2": [
+			63,
+			79,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_w_3"
+		],
+		"walk_w_3": [
+			64,
+			80,
+			"res://assets/characters/sergio/sergio_frames.tres::AtlasTexture_w_4"
+		]
+	},
+	"sergio_1990": {
+		"idle_e_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_wqa66"
+		],
+		"idle_n_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_s3n1u"
+		],
+		"idle_ne_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_62eay"
+		],
+		"idle_nw_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_6e6jd"
+		],
+		"idle_s_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_e76s6"
+		],
+		"idle_se_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_22tho"
+		],
+		"idle_sw_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_dl1gs"
+		],
+		"idle_w_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_rotjy"
+		],
+		"pose_carry_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_u8edp"
+		],
+		"pose_cradle_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_u0n7e"
+		],
+		"pose_hold_wire_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_pjdrq"
+		],
+		"pose_push_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_uypu6"
+		],
+		"pose_push_1": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_tphnm"
+		],
+		"pose_reach_back_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_wfr13"
+		],
+		"pose_reach_high_0": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_ukrvg"
+		],
+		"pose_seated_0": [
+			49,
+			61,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_ynw0p"
+		],
+		"pose_sit_0": [
+			53,
+			67,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_b6imw"
+		],
+		"walk_e_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_6om8p"
+		],
+		"walk_e_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_gafaa"
+		],
+		"walk_e_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_21m31"
+		],
+		"walk_e_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_csj1e"
+		],
+		"walk_n_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_m7pow"
+		],
+		"walk_n_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_5dkv0"
+		],
+		"walk_n_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_kow0i"
+		],
+		"walk_n_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_m204s"
+		],
+		"walk_ne_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_fnfps"
+		],
+		"walk_ne_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_t2ajc"
+		],
+		"walk_ne_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_bahpo"
+		],
+		"walk_ne_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_p867e"
+		],
+		"walk_nw_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_ooe3x"
+		],
+		"walk_nw_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_tuolb"
+		],
+		"walk_nw_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_5l8wi"
+		],
+		"walk_nw_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_466jo"
+		],
+		"walk_s_0": [
+			62,
+			78,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_v76cb"
+		],
+		"walk_s_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_ry6g6"
+		],
+		"walk_s_2": [
+			62,
+			78,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_dk2ni"
+		],
+		"walk_s_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_peg1m"
+		],
+		"walk_se_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_qxdw0"
+		],
+		"walk_se_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_ujmg4"
+		],
+		"walk_se_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_8gofy"
+		],
+		"walk_se_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_0cmk6"
+		],
+		"walk_sw_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_ycne8"
+		],
+		"walk_sw_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_oojki"
+		],
+		"walk_sw_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_hf14y"
+		],
+		"walk_sw_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_wodf7"
+		],
+		"walk_w_0": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_dk7m1"
+		],
+		"walk_w_1": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_a8b65"
+		],
+		"walk_w_2": [
+			60,
+			75,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_c49bb"
+		],
+		"walk_w_3": [
+			61,
+			77,
+			"res://assets/characters/prologue/sergio_1990_frames.tres::AtlasTexture_27e4e"
+		]
+	}
+}

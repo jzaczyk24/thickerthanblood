@@ -1,0 +1,20 @@
+{
+  "source": "porch_coat.aseprite",
+  "export": "pt06/porch_coat",
+  "kind": "action",
+  "cell": [
+    48,
+    64
+  ],
+  "anchor": [
+    24,
+    64
+  ],
+  "columns": 3,
+  "required_tags": {
+    "idle_e": 1,
+    "pose_talk": 5,
+    "pose_listen": 3
+  },
+  "grounded": true
+}

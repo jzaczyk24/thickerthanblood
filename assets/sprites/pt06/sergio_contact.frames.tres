@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pt06/sergio_contact.png" id="1_ku1gm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyq4a"]
+atlas = ExtResource("1_ku1gm")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfyh3"]
+atlas = ExtResource("1_ku1gm")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsybk"]
+atlas = ExtResource("1_ku1gm")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ydta"]
+atlas = ExtResource("1_ku1gm")
+region = Rect2(144, 0, 48, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xyq4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfyh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hsybk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ydta")
+}],
+"loop": 0,
+"name": &"pose_receive",
+"speed": 4.878048780487805
+}]
