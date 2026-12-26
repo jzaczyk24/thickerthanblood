@@ -1,0 +1,16 @@
+# The counter at Juniper Valley Deli and Grill, 150th Street and 12th Road.
+# WRITING SLOT (James): the counter man's greeting, first visit and goodbye.
+# PLACEHOLDER pauses until they are written.
+
+== start
+COUNTER: ...
+* Buy something. -> buy
+* Never mind. -> goodbye
+
+== buy
+~ do open_shop
+-> END
+
+== goodbye
+COUNTER: ...
+-> END

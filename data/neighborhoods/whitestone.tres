@@ -397,8 +397,9 @@ places = Array[Dictionary]([{
 "interior": "res://src/levels/bodega/bodega.tscn",
 "kind": "shop",
 "map": "150th",
-"name": "Bodega",
-"requires": ""
+"name": "Corpodega",
+"requires": "",
+"sign": Vector2i(14, 69)
 }, {
 "cell": Vector2i(26, 16),
 "id": "clothing",
@@ -454,6 +455,14 @@ places = Array[Dictionary]([{
 "kind": "landmark",
 "map": "14th_east",
 "name": "Auto repair",
+"requires": ""
+}, {
+"cell": Vector2i(38, 4),
+"id": "juniper",
+"interior": "res://src/levels/whitestone/juniper_valley.tscn",
+"kind": "shop",
+"map": "150th",
+"name": "Juniper Valley Deli",
 "requires": ""
 }])
 stories = Array[Dictionary]([{

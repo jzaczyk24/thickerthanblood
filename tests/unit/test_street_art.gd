@@ -25,10 +25,13 @@ func test_every_placeholder_tile_is_covered_and_still_solid() -> void:
 	for cell: Vector2i in ground.get_used_cells():
 		assert_true(paving.get_cell_source_id(cell) != -1, "%s paved" % cell)
 	var structures: TileMapLayer = art.get_node("Structures")
+	# Juniper Valley's painted front stands over its corner's cells.
+	var juniper: StreetProp = level.get_node("World/JuniperFront")
+	var front := Rect2(juniper.position - Vector2(juniper.base), juniper.texture.get_size())
 	for cell: Vector2i in buildings.get_used_cells():
 		assert_true(buildings.is_covered(cell), "%s placeholder hidden" % cell)
 		assert_true(buildings.get_cell_tile_data(cell).get_collision_polygons_count(0) > 0, "%s still solid" % cell)
-		if not FREDDYS_CELLS.has_point(cell):
+		if not FREDDYS_CELLS.has_point(cell) and not front.has_point(buildings.map_to_local(cell)):
 			assert_true(structures.get_cell_source_id(cell) != -1, "%s has building art" % cell)
 
 

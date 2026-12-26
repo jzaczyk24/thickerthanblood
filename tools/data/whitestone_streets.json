@@ -41,14 +41,15 @@
  ],
  "places": [
   {"id": "freddys", "name": "Jimmy's Pizza", "kind": "shop", "map": "150th", "cell": [26, 55], "interior": "res://src/levels/pizzeria/pizzeria.tscn"},
-  {"id": "bodega", "name": "Bodega", "kind": "shop", "map": "150th", "cell": [12, 80], "interior": "res://src/levels/bodega/bodega.tscn"},
+  {"id": "bodega", "name": "Corpodega", "kind": "shop", "map": "150th", "cell": [12, 80], "sign": [14, 69], "interior": "res://src/levels/bodega/bodega.tscn"},
   {"id": "clothing", "name": "Clothing & gear", "kind": "shop", "map": "150th", "cell": [26, 16], "interior": "res://src/levels/clothing_shop/clothing_shop.tscn"},
   {"id": "deli", "name": "Deli", "kind": "shop", "map": "14th_west", "cell": [37, 8], "interior": "res://src/levels/whitestone/deli.tscn"},
   {"id": "barber", "name": "Barber", "kind": "shop", "map": "14th_west", "cell": [47, 8], "interior": "res://src/levels/whitestone/barber_shop.tscn"},
   {"id": "electronics", "name": "Electronics", "kind": "shop", "map": "14th_west", "cell": [56, 8], "interior": "res://src/levels/whitestone/electronics_shop.tscn"},
   {"id": "morales_apartment", "name": "Morales apartment", "kind": "landmark", "map": "14th_east", "cell": [15, 8], "interior": "res://src/levels/whitestone/morales_apartment.tscn"},
   {"id": "bakery", "name": "Bakery", "kind": "landmark", "map": "14th_east", "cell": [29, 8]},
-  {"id": "auto_repair", "name": "Auto repair", "kind": "landmark", "map": "14th_east", "cell": [77, 8]}
+  {"id": "auto_repair", "name": "Auto repair", "kind": "landmark", "map": "14th_east", "cell": [77, 8]},
+  {"id": "juniper", "name": "Juniper Valley Deli", "kind": "shop", "map": "150th", "cell": [38, 4], "interior": "res://src/levels/whitestone/juniper_valley.tscn"}
  ],
  "stories": [
   {"quest": "substory_01_pinche_gato", "stages": {

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_360q6"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_mti4c"]
+[ext_resource type="Resource" path="res://data/items/blue_paper_coffee.tres" id="3_ifukc"]
+[ext_resource type="Resource" path="res://data/items/sandwich.tres" id="4_qxr2j"]
+[ext_resource type="Resource" path="res://data/items/spark_cola.tres" id="5_ku3wd"]
+[ext_resource type="Resource" path="res://data/items/diet_spark.tres" id="6_msbve"]
+[ext_resource type="Resource" path="res://data/items/chillsteep_lemon.tres" id="7_si3to"]
+
+[resource]
+script = ExtResource("1_360q6")
+id = &"juniper_valley"
+display_name = "Juniper Valley Deli and Grill"
+stock = Array[ExtResource("2_mti4c")]([ExtResource("3_ifukc"), ExtResource("4_qxr2j"), ExtResource("5_ku3wd"), ExtResource("6_msbve"), ExtResource("7_si3to")])
+price_overrides = Dictionary[StringName, int]({})
+buys = Array[StringName]([])
+wholesale_network = false
+requires_flag = &""
+template = &""

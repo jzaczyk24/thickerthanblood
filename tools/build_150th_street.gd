@@ -66,6 +66,20 @@ const STREET_ART: String = "res://src/levels/whitestone_150th_st/street_art.tscn
 ## Whitestone beyond the street (tools/build_whitestone.gd): the Q14 stop and
 ## the seams where its streets carry on into the next maps. Run that builder first.
 const WHITESTONE_LIFE: String = "res://src/levels/whitestone/150th_street_life.tscn"
+## Juniper Valley Deli and Grill (James, playtest 06): the northeast corner of
+## 150th Street and 12th Road, 12-23 150th Street in OSM (way 284640293). Its
+## painted front is as wide as that building and the gap beside it, and 160 px
+## tall, a row more than the map has above the wall, so the shop comes one
+## tile forward over the sidewalk and leaves the kerb row to walk.
+const JUNIPER_LEVEL: String = "res://src/levels/whitestone/juniper_valley.tscn"
+const JUNIPER_CELLS := Rect2i(37, 0, 13, 5)
+const JUNIPER_DOOR := Rect2(26, 56, 60, 104)
+const PT06_STREET: String = "res://assets/environment/pt06/street/"
+const PROP_SCENE: String = "res://src/world/props/street_prop.tscn"
+const RETAIL_WALL := Vector2i(1, 1)
+## Corpodega's canopy, as wide as the building, and its sign by 14th Avenue.
+const CORPODEGA_ROOF := Rect2(224, 2560, 352, 38)
+const LOT_SIGN := Vector2(468, 2300)
 const BUS_STOP_SCRIPT: String = "res://src/world/props/bus_stop.gd"
 const COVERED_LAYER_SCRIPT: String = "res://src/world/covered_tile_layer.gd"
 
@@ -144,6 +158,8 @@ func _initialize() -> void:
 	_add_bus_stops(root, world)
 	_add_pizzeria_door(root, world, solids)
 	_add_bodega_door(root, world)
+	_add_corpodega_front(root, world)
+	_add_juniper(root, world, solids)
 	_add_east_door(root, world, CLOTHING_SHOP_DOOR_CELL, "ClothingShopDoor", CLOTHING_SHOP_LEVEL, &"clothing_shop_front")
 
 	# The neighborhood's named arrival point (ADR 0031), where the car from
@@ -217,6 +233,51 @@ func _add_bodega_door(root: Node, world: Node) -> void:
 	Parts.add_door(root, world, "BodegaDoor", trigger, BODEGA_LEVEL, &"entrance")
 	# Feet circle bottom (origin + 2) stays clear of the trigger's top edge.
 	Parts.add_spawn(root, world, &"bodega_front", Vector2(cell.x * TILE + TILE / 2.0, wall_top - 20.0), Vector2.UP)
+
+
+## The store's back is what the camera sees, so its name goes where people
+## coming can read it: the canopy along the roof over the door, and a sign on
+## posts at the front of the lot.
+func _add_corpodega_front(root: Node, world: Node) -> void:
+	var canopy := AtlasTexture.new()
+	canopy.atlas = load(PT06_STREET + "corpodega_canopy.png")
+	canopy.region = Rect2((canopy.atlas.get_width() - CORPODEGA_ROOF.size.x) / 2.0, 13.0, CORPODEGA_ROOF.size.x, CORPODEGA_ROOF.size.y)
+	_add_street_prop(root, world, "CorpodegaCanopy", canopy, CORPODEGA_ROOF.position + Vector2(0, 2), Vector2i(0, 2))
+	var sign := Node2D.new()
+	sign.set_script(load("res://src/world/props/lot_sign.gd"))
+	sign.name = "CorpodegaLotSign"
+	sign.position = LOT_SIGN
+	var board: Texture2D = load(PT06_STREET + "corpodega_sign.png")
+	sign.set(&"texture", board)
+	_own(root, world, sign)
+	for side: int in [-1, 1]:
+		var x: float = LOT_SIGN.x + side * (board.get_width() / 2.0 - 16.0)
+		Parts.add_feet(root, world, "CorpodegaPost" + ("West" if side < 0 else "East"), Rect2(x - 5.0, LOT_SIGN.y - 8.0, 10.0, 8.0))
+
+
+## The corner deli: its painted front, the walk-in trigger under it and the spawn for coming back out.
+func _add_juniper(root: Node, world: Node, solids: TileMapLayer) -> void:
+	for y: int in range(JUNIPER_CELLS.position.y, JUNIPER_CELLS.end.y):
+		for x: int in range(JUNIPER_CELLS.position.x, JUNIPER_CELLS.end.x):
+			if solids.get_cell_source_id(Vector2i(x, y)) < 0:
+				solids.set_cell(Vector2i(x, y), SOURCE, RETAIL_WALL)
+	var corner := Vector2(JUNIPER_CELLS.position.x, JUNIPER_CELLS.end.y) * TILE
+	# Always its closed door: the ajar and open pictures show the window
+	# through the opening.
+	_add_street_prop(root, world, "JuniperFront", load(PT06_STREET + "juniper_front.png"), corner, Vector2i(0, corner.y))
+	var door_x: float = corner.x + JUNIPER_DOOR.get_center().x
+	Parts.add_door(root, world, "JuniperDoor", Rect2(door_x - 20.0, corner.y, 40.0, 4.0), JUNIPER_LEVEL, &"entrance")
+	Parts.add_spawn(root, world, &"juniper_front", Vector2(door_x, corner.y + 28.0), Vector2.DOWN)
+
+
+func _add_street_prop(root: Node, world: Node, prop_name: String, texture: Texture2D, at: Vector2, base: Vector2i) -> Node2D:
+	var prop: Node2D = (load(PROP_SCENE) as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	prop.name = prop_name
+	prop.position = at
+	prop.set(&"texture", texture)
+	prop.set(&"base", base)
+	_own(root, world, prop)
+	return prop
 
 
 ## Cells of the building with OSM id [param osm_id], from its bounds.

@@ -39,11 +39,11 @@ const FREDDYS_CORNER_AREA := Rect2i(19, 43, 11, 18)
 ## with the door and a mat outside it: name, first wall cell, length in
 ## tiles, outward side.
 ## - The bodega (the 7-Eleven's spot) opens north onto its parking lot, door
-##   at cell (12, 80).
+##   at cell (12, 80): just the mat here, its own canopy and lot sign come from
+##   tools/build_150th_street.gd.
 ## - The clothing and gear shop (the Jumbo 99 Cent spot) opens east onto
 ##   150th Street, door at cell (26, 16).
 const SIDE_AWNINGS: Array[Array] = [
-	["BodegaAwning", Vector2i(9, 80), 6, Vector2i.UP],
 	["ClothingShopAwning", Vector2i(26, 15), 4, Vector2i.RIGHT],
 ]
 const DOOR_MATS: Array[Vector2i] = [Vector2i(12, 79), Vector2i(27, 16)]

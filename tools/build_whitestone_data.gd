@@ -58,6 +58,12 @@ func _initialize() -> void:
 		stock.append(load(ITEMS + id_ + ".tres") as ItemData)
 	deli.stock = stock
 	_save(deli, SHOPS + "whitestone_deli.tres")
+	# Juniper Valley Deli and Grill (James, playtest 06): the approved deli
+	# stock until its own menu is priced (docs/DINING_DESIGN.md, TBD).
+	var juniper: ShopData = deli.duplicate()
+	juniper.id = &"juniper_valley"
+	juniper.display_name = "Juniper Valley Deli and Grill"
+	_save(juniper, SHOPS + "juniper_valley.tres")
 
 	var sunday_best: ItemData = load(SUNDAY_BEST)
 	_event(&"side_whitestone_communion_money", "Side story: The Communion Money", [])

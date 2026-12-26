@@ -828,6 +828,426 @@
 				}
 			],
 			"uses": []
+		},
+		"bodega": {
+			"scene": "res://src/levels/bodega/bodega.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						256,
+						349
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "counter",
+					"at": [
+						112,
+						243
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "aisle",
+					"at": [
+						336,
+						240
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						256,
+						330
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "register",
+					"kind": "service",
+					"x": 144,
+					"floor": 212,
+					"edge": 167,
+					"beside": 190,
+					"before": 30
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						112,
+						243
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		},
+		"deli": {
+			"scene": "res://src/levels/whitestone/deli.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						224,
+						285
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "counter",
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						224,
+						270
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "register",
+					"kind": "service",
+					"x": 160,
+					"floor": 180,
+					"edge": 135,
+					"beside": 206,
+					"before": 30
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		},
+		"juniper_valley": {
+			"scene": "res://src/levels/whitestone/juniper_valley.tscn",
+			"spawn": "entrance",
+			"art": "deli",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						224,
+						285
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "counter",
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						224,
+						270
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "register",
+					"kind": "service",
+					"x": 160,
+					"floor": 180,
+					"edge": 135,
+					"beside": 206,
+					"before": 30
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		},
+		"barber_shop": {
+			"scene": "res://src/levels/whitestone/barber_shop.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						192,
+						285
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "chair",
+					"at": [
+						142,
+						223
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						192,
+						270
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "barber seat",
+					"kind": "seat",
+					"x": 192,
+					"floor": 160,
+					"edge": 139,
+					"beside": 238,
+					"before": 21
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						128,
+						200
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		},
+		"electronics_shop": {
+			"scene": "res://src/levels/whitestone/electronics_shop.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						192,
+						285
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "counter",
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						192,
+						270
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "register",
+					"kind": "service",
+					"x": 160,
+					"floor": 180,
+					"edge": 135,
+					"beside": 206,
+					"before": 30
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		},
+		"apartment": {
+			"scene": "res://src/levels/whitestone/morales_apartment.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						256,
+						352
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "sink",
+					"at": [
+						266,
+						145
+					],
+					"face": [
+						1,
+						0
+					]
+				},
+				{
+					"name": "table",
+					"at": [
+						352,
+						250
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						256,
+						340
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "sink",
+					"kind": "counter",
+					"x": 423,
+					"floor": 120,
+					"edge": 80,
+					"beside": 469,
+					"before": 40
+				},
+				{
+					"id": "table",
+					"kind": "tabletop",
+					"x": 352,
+					"floor": 224,
+					"edge": 190,
+					"before": 34
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						64,
+						152
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Check"
+				},
+				{
+					"at": [
+						144,
+						130
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Check"
+				}
+			]
 		}
 	}
 }

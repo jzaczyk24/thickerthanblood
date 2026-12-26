@@ -37,6 +37,9 @@ func _initialize() -> void:
 	for entry: Dictionary in data["places"]:
 		hood.places.append({"id": entry["id"], "name": entry["name"], "kind": entry["kind"], "map": entry["map"],
 			"cell": _cell(entry["cell"]), "interior": entry.get("interior", ""), "requires": entry.get("requires", "")})
+		# A sign that stands away from the door finds the place too.
+		if entry.has("sign"):
+			hood.places[-1]["sign"] = _cell(entry["sign"])
 	for entry: Dictionary in data["stories"]:
 		var stages: Dictionary = {}
 		for stage: String in entry["stages"]:

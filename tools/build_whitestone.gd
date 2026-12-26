@@ -26,6 +26,9 @@ const DELI: String = DIR + "deli.tscn"
 const BARBER: String = DIR + "barber_shop.tscn"
 const ELECTRONICS: String = DIR + "electronics_shop.tscn"
 const APARTMENT: String = DIR + "morales_apartment.tscn"
+const JUNIPER: String = DIR + "juniper_valley.tscn"
+const STREET_150TH: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
+const LOOP_SCRIPT: String = "res://src/world/neighborhood/street_loop.gd"
 const LIFE: String = DIR + "150th_street_life.tscn"
 const TWELFTH: String = DIR + "12th_ave_west.tscn"
 const TWELFTH_DATA: String = "res://tools/data/12th_ave_west_blockout.json"
@@ -62,6 +65,7 @@ const D: String = "res://data/dialogue/"
 ## Floor style (InteriorShell.Floor), floor and wall colour of each room.
 const ROOM_LOOKS: Dictionary = {
 	"WhitestoneDeli": [2, Color(0.74, 0.72, 0.66), Color(0.5, 0.64, 0.56)],
+	"WhitestoneJuniperValley": [2, Color(0.74, 0.72, 0.66), Color(0.42, 0.55, 0.44)],
 	"WhitestoneBarber": [0, Color(0.82, 0.8, 0.76), Color(0.45, 0.55, 0.66)],
 	"WhitestoneElectronics": [2, Color(0.56, 0.56, 0.6), Color(0.62, 0.6, 0.52)],
 	"MoralesApartment2002": [1, Color(0.6, 0.44, 0.3), Color(0.78, 0.7, 0.56)],
@@ -80,7 +84,7 @@ const ACTORS: Dictionary = {
 	"ToughGuy2": [PT06 + "driveway_2.frames.tres", 2],
 	"OldMan": [PT06 + "driveway_elder.frames.tres", 5], "Counter": ["deli_counter_guy", 2], "Barber": ["barber", 2],
 	"Clerk": ["electronics_clerk", 2], "PizzaMan": ["slice_man", 4],
-	"Q14Woman": ["q14_woman", 2], "Q14WomanInCar": ["q14_woman", 2],
+	"Q14Woman": [PT06 + "q14_regular.frames.tres", 6], "Q14WomanInCar": [PT06 + "q14_regular.frames.tres", 4],
 }
 ## The playtest 06 cast (docs/pt06/README.md).
 const PT06: String = "res://assets/sprites/pt06/"
@@ -121,6 +125,7 @@ func _initialize() -> void:
 	_west()
 	_east()
 	_deli()
+	_juniper()
 	_barber()
 	_electronics()
 	_apartment()
@@ -407,11 +412,12 @@ func _twelfth_road() -> void:
 	_street_prop("Mailbox1", "props/mailbox.png", Vector2(60 * TILE, 10 * TILE + 26), Vector2i(16, 46), 8.0)
 	_street_prop("Mums1", "props/mums.png", Vector2(62 * TILE, 9 * TILE + 24), Vector2i(14, 28), 0.0)
 	_street_prop("Flag1", "props/flag.png", Vector2(66 * TILE + 8, 9 * TILE + 6), Vector2i(4, 52), 0.0)
+	_loops("12th_ave_west")
 	_save(TWELFTH)
 
 
 ## A street that joins the main maps, all from its blockout: ground,
-## houses, seams and the odd parked car. Nobody on it yet.
+## houses, seams, the odd parked car and whoever is out ([method _loops]).
 func _connector(root_name: String, map_id: String, start: Vector2) -> void:
 	var entry: Dictionary = _hood.maps[map_id]
 	var blockout: String = entry["blockout"]
@@ -434,6 +440,7 @@ func _connector(root_name: String, map_id: String, start: Vector2) -> void:
 			_street_prop("Mums1", "props/mums.png", Vector2(cell * TILE) + Vector2(16, 24), Vector2i(14, 28), 0.0)
 		elif spot == "flag":
 			_street_prop("Flag1", "props/flag.png", Vector2(cell * TILE) + Vector2(8, 6), Vector2i(4, 52), 0.0)
+	_loops(map_id)
 	_save(entry["scene"] as String)
 
 
@@ -457,15 +464,33 @@ func _parked_north_south(car_name: String, at: Vector2, side: float) -> void:
 func _deli() -> void:
 	var size := Vector2i(14, 10)
 	_room("WhitestoneDeli", size, WEST, &"deli_front")
+	_deli_room()
+	var counter: Node2D = _npc("Counter", Vector2(4 * TILE, 6 * TILE - Parts.COUNTER_APRON - Parts.CLERK_BEHIND), D + "whitestone_deli_counter.txt", 0, "PLACEHOLDER counter guy", 32.0)
+	counter.set(&"shop", load("res://data/shops/whitestone_deli.tres"))
+	counter.set(&"shop_menu", _shop_menu)
+	_save(DELI)
+
+
+## A deli's counter, case and coffee urn, painted.
+func _deli_room() -> void:
 	_block("CounterTop", Vector2(4 * TILE, 6 * TILE - Parts.COUNTER_APRON), Vector2(6 * TILE, 40), 24.0, WOOD, &"counter")
 	Parts.add_counter_apron(_root, _world, Vector2(4 * TILE, 6 * TILE - Parts.COUNTER_APRON), 6 * TILE)
 	_block("DeliCase", Vector2(10.5 * TILE, 3 * TILE + 24), Vector2(5 * TILE, 24), 24.0, Color(0.75, 0.85, 0.9), &"deli_case")
 	_prop("CoffeeUrn", Rect2(Vector2(1.5 * TILE, 5 * TILE - 30), Vector2(20, 30)), STEEL, "coffee urn", true).set(&"style", &"urn")
-	var counter: Node2D = _npc("Counter", Vector2(4 * TILE, 6 * TILE - Parts.COUNTER_APRON - Parts.CLERK_BEHIND), D + "whitestone_deli_counter.txt", 0, "PLACEHOLDER counter guy", 32.0)
-	counter.set(&"shop", load("res://data/shops/whitestone_deli.tres"))
+	Parts.add_scaled_shop(_root, _world, "deli", {"prop_0": "CounterTop", "prop_1": "DeliCase", "prop_2": "CoffeeUrn"})
+
+
+## Juniper Valley Deli and Grill (James, playtest 06), on the northeast corner
+## of 150th Street and 12th Road. The western deli's painted room and counter
+## man stand in until it has its own.
+func _juniper() -> void:
+	var size := Vector2i(14, 10)
+	_room("WhitestoneJuniperValley", size, STREET_150TH, &"juniper_front")
+	_deli_room()
+	var counter: Node2D = _npc("Counter", Vector2(4 * TILE, 6 * TILE - Parts.COUNTER_APRON - Parts.CLERK_BEHIND), D + "whitestone_juniper_counter.txt", 0, "PLACEHOLDER Juniper Valley counter guy", 32.0)
+	counter.set(&"shop", load("res://data/shops/juniper_valley.tres"))
 	counter.set(&"shop_menu", _shop_menu)
-	Parts.add_room_art(_root, _world, "deli", ["CounterTop", "DeliCase", "CoffeeUrn"])
-	_save(DELI)
+	_save(JUNIPER)
 
 
 func _barber() -> void:
@@ -478,7 +503,7 @@ func _barber() -> void:
 	_block("Mirror", Vector2(6 * TILE, 3 * TILE + 8), Vector2(9 * TILE, 8), 8.0, Color(0.8, 0.9, 0.95), &"mirror")
 	var barber: Node2D = _npc("Barber", Vector2(4 * TILE, 5 * TILE + 8), D + "whitestone_barber.txt", 0, "PLACEHOLDER barber")
 	_marker(barber, &"barbers_story", [0, 1, 2])
-	Parts.add_room_art(_root, _world, "barber_shop", ["Mirror", "Chair1", "Chair2", "Chair3"])
+	Parts.add_scaled_shop(_root, _world, "barber_shop", {"prop_0": "Mirror", "prop_1": "Chair1", "prop_2": "Chair2", "prop_3": "Chair3"})
 	_save(BARBER)
 
 
@@ -492,7 +517,7 @@ func _electronics() -> void:
 	clerk.set(&"shop", load("res://data/shops/templates/electronics.tres"))
 	clerk.set(&"shop_menu", _shop_menu)
 	_marker(clerk, &"communion_money", [2])
-	Parts.add_room_art(_root, _world, "electronics_shop", ["CounterTop", "Shelves"])
+	Parts.add_scaled_shop(_root, _world, "electronics_shop", {"prop_0": "CounterTop", "prop_1": "Shelves"})
 	_save(ELECTRONICS)
 
 
@@ -522,31 +547,24 @@ func _apartment() -> void:
 	var story: Node2D = _npc("PersonalStory", Vector2(3 * TILE, 8 * TILE), D + "whitestone_sergio_story.txt", 0,
 			"PLACEHOLDER Sergio's personal story")
 	_marker(story, &"sergio_personal_story", [0])
-	_paint_apartment(Vector2(size * TILE))
+	_paint_apartment()
 	_save(APARTMENT)
 
 
-## The painted apartment (docs/ART_REQUEST_ROOMS.md): floor and walls, the
-## surround, and each prop by the bottom centre of its canvas. Collision,
-## triggers and interaction areas stay as built.
-func _paint_apartment(size: Vector2) -> void:
-	var folder: String = "res://assets/environment/whitestone/interiors/apartment/"
-	var back := Sprite2D.new()
-	back.name = "RoomArt"
-	back.texture = load(folder + "back.png")
-	back.centered = false
-	back.z_index = -9
-	Parts.own(_root, _root, back)
-	(_root.get_node(^"Shell") as CanvasItem).visible = false
-	Parts.add_room_surround(_root, "apartment", size)
-	for block: Array in [["KitchenCounter", "prop_counter", Vector2(384, 120)],
-			["KitchenTable", "prop_table", Vector2(352, 224)], ["HallWall", "prop_partition", Vector2(208, 224)]]:
-		Parts.add_painted_block(_root, _world, block[0], load(folder + "%s.png" % block[1]), block[2])
-	for entry: Array in [["TV", "prop_tv"], ["HallCloset", "prop_closet"], ["Crucifix", "prop_crucifix"]]:
-		var prop: StoryProp = _world.get_node(NodePath(String(entry[0]))) as StoryProp
-		var art: Texture2D = load(folder + "%s.png" % entry[1])
+## The painted apartment at people size (docs/pt06, docs/production/scale.md):
+## floor and walls, the surround, and each prop on its base in rooms.json.
+## The blocks take the painted footprints; the things you check stay where
+## the story put them.
+func _paint_apartment() -> void:
+	var blocks: Dictionary[String, String] = {"counter": "KitchenCounter", "partition": "HallWall", "table": "KitchenTable"}
+	var props: Dictionary[String, String] = {"tv": "TV", "closet": "HallCloset", "crucifix": "Crucifix"}
+	Parts.add_scaled_shop(_root, _world, "apartment", blocks, props.keys())
+	for id: String in props:
+		var piece: Dictionary = Parts.scaled_piece("apartment", id)
+		var prop: StoryProp = _world.get_node(NodePath(props[id])) as StoryProp
+		var art: Texture2D = load(Parts.SCALED_ART % ["apartment", id])
 		prop.art = art
-		prop.art_rect = Rect2(Vector2(-art.get_width() / 2.0, -art.get_height()), art.get_size())
+		prop.art_rect = Rect2(Vector2(piece["base"][0] - piece["pivot"][0], piece["base"][1] - piece["pivot"][1]) - prop.position, art.get_size())
 
 
 # ---- 150th Street --------------------------------------------------------------------
@@ -585,15 +603,134 @@ func _life_150th() -> void:
 	stop.y_sort_enabled = true
 	Parts.own(_root, _root, stop)
 	_world = stop
-	var woman: Node2D = _npc("Q14Woman", Vector2(870, 2548), D + "whitestone_q14_woman.txt", 0, "PLACEHOLDER older woman")
+	# On the sidewalk by the pole, looking up 150th Street for the bus.
+	var woman: Node2D = _npc("Q14Woman", Vector2(886, 2546), D + "whitestone_q14_woman.txt", 0, "PLACEHOLDER older woman")
 	_gate(woman, &"", &"amb_q14_lift_ready", false)
-	# Pulled up alongside him, on 150th Street at the kerb.
-	var car: Node2D = _car("Q14WomansCar", Vector2(990, 2700), false, "")
+	# Pulled up at the kerb just past the stop; she leans over to ask.
+	_parked_north_south("Q14WomansCar", Vector2(936, 2760), -1.0)
+	var car: Node2D = _world.get_node(^"Q14WomansCar")
 	_gate(car, &"amb_q14_lift_ready", &"")
-	var driver: Node2D = _npc("Q14WomanInCar", Vector2(870, 2690), D + "whitestone_q14_woman.txt", 2, "PLACEHOLDER older woman (in her car)")
+	var driver: Node2D = _npc("Q14WomanInCar", Vector2(904, 2690), D + "whitestone_q14_woman.txt", 2, "PLACEHOLDER older woman (in her car)")
 	driver.set(&"dialogue_section", &"lift")
 	_gate(driver, &"amb_q14_lift_ready", &"")
+	_world = _root
+	_loops("150th")
 	_save(LIFE)
+
+
+# ---- street loops (playtest 06) ----------------------------------------------------------
+
+## Small things going on along the quieter blocks: who, where they are on this
+## map and what they do there, by stage (StreetLoop). One person's spots share
+## an id, each busy in its own stage, so nobody is on two streets at once.
+func _loops(map_id: String) -> void:
+	var bagging: Array = [
+		{"cels": ["pose_sweeper:0", "pose_sweeper:1"], "seconds": 6.0, "fps": 2.0, "sound": &"leaves"},
+		{"cels": ["pose_sweeper:1"], "seconds": 2.0},
+		{"cels": ["pose_sweeper:2"], "seconds": 7.0},
+	]
+	var shifting: Array = [
+		{"cels": ["pose_exit:0"], "seconds": 10.0, "sound": &"vehicle"},
+		{"cels": ["idle_e:0"], "seconds": 1.2},
+		{"cels": ["pose_exit:0"], "seconds": 4.0, "west": true},
+	]
+	var chasing: Array = [
+		{"cels": ["pose_exit:0"], "seconds": 2.4},
+		{"cels": ["pose_ball_kid:0"], "seconds": 1.4, "to": Vector2(120, 0)},
+		{"cels": ["idle_e:0"], "seconds": 1.0},
+		{"cels": ["pose_exit:0"], "seconds": 1.8, "west": true},
+		{"cels": ["pose_ball_kid:0"], "seconds": 1.4, "to": Vector2.ZERO, "west": true},
+	]
+	var sniffing: Array = [
+		{"cels": ["walk_e:0", "walk_e:1"], "seconds": 2.4, "to": Vector2(110, 0), "fps": 8.0},
+		{"cels": ["pose_sniff:0", "pose_sniff:1", "pose_sniff:2"], "seconds": 3.2},
+		{"cels": ["idle_e:0"], "seconds": 1.8},
+		{"cels": ["walk_w:0", "walk_w:1"], "seconds": 2.4, "to": Vector2.ZERO, "fps": 8.0},
+		{"cels": ["idle_w:0"], "seconds": 2.6},
+	]
+	var bags: Array = [
+		{"cels": ["pose_neighbor:0"], "seconds": 4.0},
+		{"cels": ["idle_e:0"], "seconds": 1.6},
+	]
+	var lunch: Array = [{"cels": ["pose_exit:0"], "seconds": 5.0}, {"cels": ["pose_exit:0"], "seconds": 3.0, "west": true}]
+	match map_id:
+		"150th":
+			_loop("JuniperDelivery", &"delivery", "delivery", Vector2(1470, 184), [[
+				{"cels": ["idle_e:0"], "seconds": 3.0, "west": true},
+				{"cels": ["pose_delivery:0", "pose_delivery:1"], "seconds": 3.6, "to": Vector2(-230, 0), "west": true, "fps": 5.0},
+				{"cels": ["idle_e:0"], "seconds": 0.6, "to": Vector2(-230, -14), "west": true, "sound": &"shop_bell"},
+				{"cels": ["idle_e:0"], "seconds": 7.0, "hidden": true},
+				{"cels": ["pose_exit:0"], "seconds": 0.5, "to": Vector2(-230, 0), "sound": &"shop_bell"},
+				{"cels": ["pose_exit:0"], "seconds": 3.6, "to": Vector2.ZERO},
+			], [
+				{"cels": ["idle_e:0"], "seconds": 5.0, "to": Vector2(-20, 0)},
+				{"cels": ["idle_e:0"], "seconds": 3.0, "to": Vector2(-20, 0), "west": true},
+			]])
+			_car("DeliveryCar", Vector2(1560, 286), false, "", false)
+			_loop("JuniperLunch", &"groceries", "neighbor", Vector2(1360, 180), [[], lunch, []], true)
+			_loop("Q14Rider", &"groceries", "neighbor", Vector2(886, 2608), [[], [], lunch], true)
+			_loop("Q14Kid", &"ball_kid", "ball_kid", Vector2(886, 2606), [shifting, [], [], []], true)
+		"12th_west":
+			_loop("Sweeper", &"sweeper", "sweeper", Vector2(1424, 316), [bagging, [], []], true)
+			_loop_prop("BaggedLeaves", &"sweeper", "leaves", Vector2(1476, 318), Vector2i(28, 54), [1, 2])
+		"12th_ave_west":
+			_loop("Sweeper", &"sweeper", "sweeper", Vector2(1232, 316), [[], bagging, []], true)
+			_loop_prop("BaggedLeaves", &"sweeper", "leaves", Vector2(1284, 318), Vector2i(28, 54), [2])
+		"clintonville_north":
+			_loop("Sweeper", &"sweeper", "sweeper", Vector2(944, 372), [[], [], bagging], true)
+			_loop_prop("BaggedLeaves", &"sweeper", "leaves", Vector2(1000, 374), Vector2i(28, 54), [0])
+		"12th_east":
+			Parts.add_feet(_root, _world, "OpenTrunkFeet", Rect2(1156, 286, 104, 28))
+			_street_prop("OpenTrunk", PT06_STREET + "trunk.png", Vector2(1208, 314), Vector2i(55, 90), 0.0)
+			_loop("Groceries", &"groceries", "neighbor", Vector2(1288, 316), [bags, [], []], true)
+		"12th_ave_east":
+			_loop("PorchCoat", &"porch", "porch_coat", Vector2(1430, 312), [[
+				{"cels": ["pose_talk:0", "pose_talk:1", "pose_talk:2", "pose_talk:3", "pose_talk:4"], "seconds": 5.0, "fps": 2.2},
+				{"cels": ["pose_listen:0", "pose_listen:1", "pose_listen:2"], "seconds": 5.0, "fps": 1.6},
+			], [
+				{"cels": ["idle_e:0"], "seconds": 4.0, "to": Vector2(150, 0)},
+				{"cels": ["pose_listen:0", "pose_listen:1"], "seconds": 4.0, "to": Vector2(150, 0), "fps": 1.0},
+			]], true)
+			_loop("PorchPaper", &"porch", "porch_paper", Vector2(1512, 314), [[
+				{"cels": ["pose_listen:0", "pose_listen:1"], "seconds": 5.0, "fps": 1.6},
+				{"cels": ["pose_reply:0", "pose_reply:1", "pose_reply:2", "pose_reply:3"], "seconds": 5.0, "fps": 2.0},
+			], []], true)
+		"149th":
+			_street_prop("YardGate", PT06_STREET + "gate.png", Vector2(1010, 372), Vector2i(40, 80), 0.0)
+			_loop("FenceDog", &"fence_dog", "fence_terrier", Vector2(848, 380), [sniffing, [], []])
+		"149th_north":
+			_street_prop("YardGate", PT06_STREET + "gate.png", Vector2(1030, 404), Vector2i(40, 80), 0.0)
+			_loop("FenceDog", &"fence_dog", "fence_terrier", Vector2(866, 412), [[], sniffing, []])
+		"14th_road":
+			_street_prop("YardGate", PT06_STREET + "gate.png", Vector2(2430, 1694), Vector2i(40, 80), 0.0)
+			_loop("FenceDog", &"fence_dog", "fence_terrier", Vector2(2266, 1702), [[], [], sniffing])
+			_loop("BallKid", &"ball_kid", "ball_kid", Vector2(1660, 1698), [[], chasing, [], []])
+		"clintonville":
+			_loop("BallKid", &"ball_kid", "ball_kid", Vector2(860, 372), [[], [], chasing, []])
+		"150th_north":
+			_loop("BallKid", &"ball_kid", "ball_kid", Vector2(1290, 960), [[], [], [], chasing])
+
+
+func _loop(loop_name: String, id: StringName, actor: String, at: Vector2, stages: Array, solid: bool = false) -> void:
+	var loop := Node2D.new()
+	loop.set_script(load(LOOP_SCRIPT))
+	loop.name = loop_name
+	loop.position = at
+	loop.set(&"id", id)
+	loop.set(&"frames", load(PT06 + actor + ".frames.tres"))
+	var typed: Array[Array] = []
+	typed.assign(stages)
+	loop.set(&"stages", typed)
+	loop.set(&"solid", solid)
+	Parts.own(_root, _world, loop)
+
+
+## Something a loop leaves behind, out in [param stages] only.
+func _loop_prop(prop_name: String, id: StringName, art: String, at: Vector2, base: Vector2i, stages: Array) -> void:
+	_street_prop(prop_name, PT06_STREET + art + ".png", at, base, 0.0)
+	var prop: Node = _world.get_node(NodePath(prop_name))
+	prop.set_meta(&"loop_id", id)
+	prop.set_meta(&"loop_stages", stages)
 
 
 # ---- pieces --------------------------------------------------------------------------
