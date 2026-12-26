@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pt06/mom_contact.png" id="1_v5wd3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3ole"]
+atlas = ExtResource("1_v5wd3")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lrwps"]
+atlas = ExtResource("1_v5wd3")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocdvw"]
+atlas = ExtResource("1_v5wd3")
+region = Rect2(96, 0, 48, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3ole")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lrwps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ocdvw")
+}],
+"loop": 0,
+"name": &"pose_dishes",
+"speed": 4.878048780487805
+}]
