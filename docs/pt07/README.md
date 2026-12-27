@@ -1,17 +1,17 @@
 # Thicker Than Blood | Playtest 07
 
-**James approved the icon and the B playback direction.** Base d991302. Antigravity captured the originals on 39a7fc7. This folder is excluded from Godot import. The macOS export preset references the approved icon. The environmental and combat changes live in a separate patch. Neither the icon nor audio is in that patch.
+**James approved the icon and Before Eleven, Audio First B.** Base d991302. Antigravity captured the originals on 39a7fc7. This folder is excluded from Godot import. The macOS export preset references the approved icon. The environmental and combat changes live in a separate patch. Neither the icon nor audio is in that patch.
 
-## James | audio-first take for review
+## Claude | title integration complete
 
-[Before Eleven, Audio First B](audio/Before-Eleven-Audio-First-B.mp3) is a new performance. Hold the game music for sign-off. [Details](audio/README.md).
+[Before Eleven, Audio First B](audio/Before-Eleven-Audio-First-B.mp3) is now cue 17 on this branch. Preserve the pinned OGG, empty title override and single -3.4 dB trim. [Handoff and verification](audio/README.md).
 
 ### Earlier review
 
 [![Oxblood D](icon/Blood.iconset/icon_128x128.png)](icon/README.md)
 
 1. [Oxblood D with Gantry Plaza detail](icon/README.md). Check the simplified small sizes beside the master. [ICNS](icon/Blood.icns) · [PNG](icon/Blood.png) · [SVG](icon/D.svg).
-2. [Before Eleven A/B](audio/Before-Eleven-AB.mp3). A starts at 0:00, B at 0:56. Compare title entrances at 0:20 and 1:12.65. I recommend B for the earlier return and the quieter opening it retains relative to the beat. [Measurements and playback notes](audio/README.md).
+2. [Before Eleven A/B](audio/Before-Eleven-AB.mp3). A starts at 0:00, B at 0:56. Compare title entrances at 0:20 and 1:12.65. This historical comparison uses the old performance. Cue 16 remains unchanged. [Measurements and playback notes](audio/README.md).
 
 ## Native review
 
@@ -66,7 +66,7 @@ godot -s res://tests/smoke/calls_smoke.gd -- /tmp/pt07-calls everybody_eats
 - Compare both jerseys, clerk access, shelf collisions, barber talk range and case grounding. Inspect the cart on turns, window before and after the reveal, and apartment prompt.
 - Walk across the intersection and through the driveway quest with the marker active. Check draw order above and below the car. The QA smudge corresponds to a decorative leaf.
 - Capture the convoy entering, held and leaving at 640×360. Verify transparent corners, facing, labels, repeat and cancel. Heal label and log suffixes remain separate UI work.
-- Review the A/B at fixed output. After approval only, verify one title start, no double gain, seam and title return using music_smoke. Inspect the exported icon in Finder and Dock after approval.
+- Verify Audio First B at boot, the loop at 75.79 seconds and one title start after Game Over using music_smoke. Check the approved icon in Finder and Dock.
 
 ## Rebuilding the artwork
 

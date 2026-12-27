@@ -60,10 +60,13 @@ func _playing_render() -> String:
 
 func test_title_plays_james_mix_unless_another_render_is_set() -> void:
 	var cue: MusicCue = MusicManager.manifest.get_cue(&"before_eleven")
-	assert_true(MusicManager.config.title_render.is_empty(), "no stand-in over the studio mix")
+	assert_true(MusicManager.config.title_render.is_empty(), "use Audio First B from the manifest")
+	assert_almost_eq(MusicManager.config.title_volume_db, -3.4, 0.001, "approved title trim")
 	assert_eq(MusicManager.get_render_path(cue), cue.path)
 	var master: AudioStreamOggVorbis = load(cue.path) as AudioStreamOggVorbis
-	assert_almost_eq(master.get_length(), 3637895.0 / 48000.0, 0.01, "the 24-bar bounce")
+	assert_almost_eq(master.get_length(), 3637895.0 / 48000.0, 0.01, "the 24-bar recording")
+	assert_true(master.loop, "title loops")
+	assert_almost_eq(master.loop_offset, 0.0, 0.001, "loop from sample zero")
 	MusicManager.play_title()
 	assert_eq(MusicManager.get_current_key(), &"before_eleven")
 	assert_eq(_playing_render(), cue.path)

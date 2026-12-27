@@ -242,7 +242,7 @@
     "frames": 3637895,
     "rate": 48000,
     "ogg": "OGG/17-Before-Eleven.ogg",
-    "midi": "MIDI/17-Before-Eleven.mid",
+    "archived_midi": "MIDI/17-Before-Eleven.mid",
     "beats_per_bar": 4,
     "album_seconds": 0.0
   }
