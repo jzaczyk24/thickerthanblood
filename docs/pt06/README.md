@@ -53,24 +53,26 @@ In `tools/build_prologue.gd`, give the selected rooms a native path through `_ba
 
 ## 04 | Sound
 
-Choose [A](listen/kitchen_A.mp4) or [B](listen/kitchen_B.mp4) over the same shot. A leaves the pulse for Alex’s entrance. B adds a quiet household rhythm. [Normal](listen/normal.mp3), [immediate](listen/immediate.mp3), [long hold](listen/hold.mp3), [escape](listen/escape.mp3) and [street](listen/avenue.mp3) are offline mixes. [Phone and tapes](listen/phone.mp3) is a Godot Master capture with the actual V3 manager, room bus effects and prologue SFX. The [event log](listen/phone.json) includes measured channel RMS. Both tapes start right-only and recover stereo. The short house returns are diagnostic checks outside story order.
+**Claude handoff · 26 December 2026**
+James approved [Opening A, Warm Keys](listen/150th-Warm-Keys.mp3) and [the entire victory and Results mix](listen/On-Sight-Victory.mp3). This supersedes the audio choices in #75. In #76 keep the existing morning, victory and bed defaults. Remove the pending A/B question from project state when updating the integration branch. ID 19 is the unused legacy prototype retained for compatibility. Do not select it for the opening. The alternate Logic take remains local.
 
-| Proposed key | BPM | 48 kHz frames | Integrated LUFS | Playback |
+[Kitchen preview](listen/kitchen_A.mp4) · [Normal](listen/normal.mp3), [immediate](listen/immediate.mp3), [long hold](listen/hold.mp3), [escape](listen/escape.mp3) and [street](listen/avenue.mp3) are offline mixes. [Phone and tapes](listen/phone.mp3) is a Godot Master capture with the actual V3 manager, room bus effects and prologue SFX. The [event log](listen/phone.json) includes measured channel RMS. Both tapes start right-only and recover stereo. The short house returns are diagnostic checks outside story order.
+
+| Approved key | BPM | 48 kHz frames | Integrated LUFS | Playback |
 |---|---:|---:|---:|---|
-| kitchen_keys | 90 | 1,024,000 | −22.01 | Loop from 0 |
-| kitchen_pulse | 90 | 1,024,000 | −24.01 | Loop from 0 |
-| ordinary_win | 96 | 480,000 | −16.86 | Once |
-| results_bed | 96 | 960,000 | −23.04 | Loop from 0 |
+| kitchen_keys | 90 | 1,024,000 | −21.96 | Loop from 0 |
+| ordinary_win | 96 | 480,000 | −16.65 | Once |
+| results_bed | 96 | 960,000 | −22.76 | Loop from 0 |
 
-The candidate [manifest](../../assets/music/pt06/cues.json) holds provisional IDs 18–21. Leave V3 intact until adoption. Use unity trim initially. On Sight measured −16.74 LUFS, 150th Street −16.78 and Under My Roof −16.19. [Levels](listen/levels.json) includes the seam differences and four effects. [Music capture](listen/bus.json) records actual encoded playback through Music at a 44.1 kHz device mix rate. Seconds are elapsed test time. Counts include mixer block padding. The bed ran for over three cycles. Audition the intro boundary on the target device.
+The [manifest](../../assets/music/pt06/cues.json) retains IDs 18–21. V3 originals remain intact. Use unity trim initially. On Sight measured −16.74 LUFS, 150th Street −16.78 and Under My Roof −16.19. [Levels](listen/levels.json) includes the seam differences and four effects. [Music capture](listen/bus.json) records actual encoded playback through Music at a 44.1 kHz device mix rate. Seconds are elapsed test time. Counts include mixer block padding. The bed ran for over three cycles. Audition the intro boundary on the target device.
 
-1. Start the chosen domestic loop at first control. Crossfade to full 150th Street over 0.4 s at Alex. Keep it through errands and fade into the drive.
+1. Start `kitchen_keys` at first control. Crossfade to full 150th Street over 0.4 s at Alex. Keep it through errands and fade into the drive.
 2. Bring Under My Roof in over 0.4 s on arrival. Try −4 dB beneath the phone and keys. Fade out over 0.5 s before the stereo. Preserve both tape choices, 1.2 s volume rise, restoration of the left channel, 0.9 s fade and click. Leave the pause, news and packing quiet.
 3. Return the house cue with the bag. Cut at the keys, restart in 2002, carry through Good Plates and the drive, then crossfade to Whitestone. Reserve the death take.
-4. For an ordinary win preserve the existing return cue once. Play the opening immediately and schedule the bed at sample 480,000 only if Results remains open. Confirm cancels the pending bed and returns via the existing restore path immediately. The mock uses 20 ms in and 120 ms out. Bypass on escape, Gantry and story overrides. Agree scheduling with Claude before wiring it.
+4. For an ordinary win preserve the existing return cue once. Play the opening immediately and schedule the bed at sample 480,000 only if Results remains open. Confirm cancels the pending bed and returns via the existing restore path immediately. The mock uses 20 ms in and 120 ms out. Bypass on escape, Gantry and story overrides. Check the actual transition with the approved exports.
 5. Route the one-shot effects separately from Music. The street preview spaces them by 14–17 seconds. Defer near a quest meow, phone or click. Verify New Game, Continue, quick replay, controller dismissal and stereo balance with headphones.
 
-Editable MIDI, lossless stems, 24-bit WAVs and the render script are under `source/music/pt06`. Game OGGs live under `assets/music/pt06`. The optional offline script uses NumPy, SciPy, mido, SoundFile and pyloudnorm. Set PT06_PREVIEW to choose a scratch WAV folder. No new runtime dependencies.
+The approved sources in `source/music/pt06` are 24-bit stereo WAVs and aligned lossless FLAC stems. The stems sum exactly to each master at unity. The opening uses the first 1,024,000 frames of the clean Logic bounce. The victory starts at 48 seconds and splits at 58 seconds with no overlap or gain change. Export OGG Vorbis at quality 8 and 48 kHz. The original MIDI mockups are superseded. The legacy render script now writes outside the checkout.
 
 ## Review commands
 

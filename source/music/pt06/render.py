@@ -1,4 +1,4 @@
-"""PT06 review score. Run from repo root. Requires numpy scipy mido soundfile pyloudnorm."""
+"""Legacy PT06 prototype only. Never overwrite approved Logic mixes. Run from repo root. Requires numpy scipy mido soundfile pyloudnorm."""
 from pathlib import Path
 import json
 import os
@@ -9,10 +9,12 @@ from scipy.signal import butter, sosfilt
 import mido
 import pyloudnorm as loud
 S=48000
-src=Path(__file__).parent
-game=Path('assets/music/pt06')
-proof=Path('docs/pt06/listen')
-V3=game.parent/'v3'
+src=Path(tempfile.mkdtemp(prefix='pt06-prototype-'))
+game=src/'game'
+proof=src/'listen'
+proof.mkdir()
+V3=Path('assets/music/v3')
+print('Legacy prototype output', src)
 meter=loud.Meter(S)
 rng=np.random.default_rng(24031985)
 manifest=[]

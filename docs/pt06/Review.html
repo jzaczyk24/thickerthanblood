@@ -25,10 +25,10 @@
 <article><h2>Two against two</h2><div class="grid"><div><div class="frame battle"><img src="battle_base.png" alt="Combat at native scale with both Tough Guys, Sergio and Alex"><div id="names"></div></div><div class="line" id="suffix"></div></div>
 <div><h3>Label clearance</h3><p>Godot measured the labels and HP bars in the real combat scene. The shaded rectangles show their text bounds on a neutral ground. Browser lettering is approximate.</p><p>The HP bars clear the five tested poses. Toggle the status text to see where it reaches the next fighter. Keep the existing cues and hit timing.</p><a href="battle.json">View measurements</a></div></div></article>
 </section>
-<section id="audio" hidden><h2>The first morning</h2><p>Same six seconds of kitchen blocking, two takes at 90 BPM. Choose A or B during playback to hear the other arrangement at the same point.</p>
-<div class="grid"><div><video class="wide" id="kitchen" controls playsinline loop preload="none" poster="morales_house/contact.png" src="listen/kitchen_A.mp4"></video><div class="line"><button data-mix="A" aria-pressed="true">A · Warm keys</button><button data-mix="B" aria-pressed="false">B · Household pulse</button></div></div>
-<div><h3>Full opening loops</h3><div id="takes"></div><h3>Malba and the two tapes</h3><p>Listen for the ring, the missing left channel, the repair and the click. Each tape ends with a short stereo check using Under My Roof.</p><audio controls preload="none" src="listen/phone.mp3"></audio><a href="listen/phone.json">Mixer event log</a></div></div>
-<article><h2>On Sight into Results</h2><p>Four bars at 96 BPM, then an eight-bar reading loop. These edits compare possible transitions. The game still uses its original cue routing.</p><div class="half" id="mixes"></div></article>
+<section id="audio" hidden><h2>The first morning</h2><p>James approved take A for the Morales kitchen. The full street drums arrive with Alex.</p>
+<div class="grid"><div><video class="wide" id="kitchen" controls playsinline loop preload="none" poster="morales_house/contact.png" src="listen/kitchen_A.mp4"></video></div>
+<div><h3>Approved Logic mixes</h3><div id="takes"></div><h3>Malba and the two tapes</h3><p>Listen for the ring, the missing left channel, the repair and the click. Each tape ends with a short stereo check using Under My Roof.</p><audio controls preload="none" src="listen/phone.mp3"></audio><a href="listen/phone.json">Mixer event log</a></div></div>
+<article><h2>On Sight into Results</h2><p>Four bars at 96 BPM, then an eight-bar reading loop. These edits compare possible transitions. PR #76 handles playback and immediate dismissal.</p><div class="half" id="mixes"></div></article>
 <article><h2>Street ambience</h2><p>Brake hiss, passing vehicle, leaves and shop bell at 2, 16, 31 and 48 seconds.</p><audio controls preload="none" src="listen/avenue.mp3"></audio>
 <a href="listen/levels.json">Loudness and loop seams</a> &nbsp; <a href="listen/bus.json">Music bus capture</a></article></section>
 <footer><p>Godot 4.8 · 710a0df · Staged review at 640 × 360. Live scenes, controller navigation and listening approval remain open.</p><a href="README.md">Integration notes</a> &nbsp; <a href="rooms.json">Placement data</a> &nbsp; <a href="actors.json">Actor measurements</a></footer>
@@ -65,9 +65,9 @@ function labels(idx){$('#names').innerHTML=battle.map(b=>{let [s,l,r]=b.extents.
 $('#suffix').innerHTML=['Names','Windup','Open','Combined'].map((x,i)=>'<button data-suffix="'+i+'">'+x+'</button>').join('')
 all('[data-suffix]').forEach((x,i)=>x.onclick=()=>labels(i))
 const audio=(name,path)=>'<div><h3>'+name+'</h3><audio controls preload="none" src="'+path+'"></audio></div>'
-$('#takes').innerHTML=audio('A · Keys','../../source/music/pt06/kitchen_keys.wav')+audio('B · Pulse','../../source/music/pt06/kitchen_pulse.wav')
+$('#takes').innerHTML=audio('Opening A · Warm Keys','listen/150th-Warm-Keys.mp3')+audio('Victory and Results · 30 seconds','listen/On-Sight-Victory.mp3')
 $('#mixes').innerHTML=['normal','immediate','hold','escape'].map((x,i)=>audio(['Read and close','Immediate confirm','Three full loops','Escape'][i],'listen/'+x+'.mp3')).join('')
-all('[data-mix]').forEach(x=>x.onclick=()=>{let v=$('#kitchen'),t=v.currentTime,resume=!v.paused;v.onloadedmetadata=()=>{v.currentTime=t;if(resume)v.play().catch(()=>{})};v.src='listen/kitchen_'+x.dataset.mix+'.mp4';v.load();all('[data-mix]').forEach(b=>b.setAttribute('aria-pressed',x===b))})
+
 tab('rooms');labels(0);render()
 </script>
 </html>
