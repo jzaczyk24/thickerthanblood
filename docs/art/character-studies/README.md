@@ -2,6 +2,30 @@
 
 These paintings explore the cast outside the playable scenes. The [story bible](../../STORY_BIBLE.md) governs canon. Treat locations, props and branding as visual exploration. For example, omit the elevated train outside the Malba kitchen in production.
 
+## Cover and loading screens
+
+Let the cast show off. Alex can lower his shades like he owns the waterfront and still be the guy who sits on the floor beside his father’s empty chair. Play both moments straight. Darius can sell you a CD player while he’s on another call. He’d be offended if you thought that was difficult.
+
+### Thicker Than Blood · Queens, 2002
+
+![Thicker Than Blood · Queens, 2002](queens-cover.png)
+
+### Sergio · Whitestone
+
+![Sergio · Whitestone](sergio-loading.png)
+
+### Alex · Long Island City
+
+![Alex · Long Island City](alex-loading.png)
+
+### Tina · Astoria
+
+![Tina · Astoria](tina-loading.png)
+
+### Darius · Jamaica
+
+![Darius · Jamaica](darius-loading.png)
+
 ## Off the clock · Possible lives
 
 Read each sheet across. The upper pair shows everyday pleasures. The lower pair imagines a life each might have chosen. Giulia’s grocery and Viktor’s retirement in Sanya are possibilities. None of these panels establishes an ending.
