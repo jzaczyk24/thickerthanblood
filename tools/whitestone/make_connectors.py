@@ -62,6 +62,12 @@ def twelfth_east():
     b.spot("mailbox", 45, base.NORTH_WALK)
     b.spot("mums", 24, base.NORTH_FRONT + 1)
     b.spot("flag", 51, base.NORTH_FRONT + 1)
+    # The driveway of the car with the open trunk, between two houses.
+    for y in range(3, base.NORTH_FRONT + 2):
+        for x in range(36, 38):
+            b.set(x, y, "c")
+    for x in range(35, 39):
+        b.set(x, base.NORTH_FRONT + 1, "c")
     return b
 
 

@@ -161,7 +161,7 @@ func test_the_chapter_card_plays_exactly_once() -> void:
 		assert_eq(cards.size(), 1, "%s: one card after Continue" % exit)
 		assert_eq(completed.size(), 2, "%s: completed once, then restored" % exit)
 		# The way out still works.
-		await walk.call(&"place", Vector2(118, 264), Vector2.UP)
+		await walk.call(&"place", Walkthrough.MALBA_BACK_DOOR, Vector2.UP)
 		assert_true(await walk.call(&"reach", GameState.FIRST_LEVEL), "%s: out the back door" % exit)
 		tree.node_added.disconnect(count)
 		GameState.flag_changed.disconnect(record)
@@ -229,8 +229,8 @@ func test_no_placeholder_rectangles_in_the_prologue() -> void:
 ## James, playtest 02: the baker walked through the counter. Watch both of them,
 ## feet on every tick, for the whole silent pickup and his walk back.
 func test_nobody_walks_through_the_bakery_counter() -> void:
-	# The display case's front, as drawn (feet behind it are above y 146).
-	var counter := Rect2(314, 146, 326, 108)
+	# The display case as it stands (feet behind it are above y 214).
+	var counter := Rect2(314, 214, 326, 46)
 	_go(P.BAKERY, &"pickup", &"entry")
 	var level: PrologueScene = await _await_scene(P.BAKERY)
 	var through := PackedStringArray()
@@ -257,7 +257,7 @@ func test_the_back_door_drives_to_whitestone() -> void:
 	_go(P.MALBA_HOUSE, &"2002", &"back_step")
 	var walk: RefCounted = Walkthrough.new(tree)
 	await walk.call(&"arrive", P.MALBA_HOUSE)
-	await walk.call(&"place", Vector2(118, 264), Vector2.UP)
+	await walk.call(&"place", Walkthrough.MALBA_BACK_DOOR, Vector2.UP)
 	assert_true(await walk.call(&"reach", TravelHome.SCENE), "the drive")
 	var seen: Array[StringName] = []
 	while tree.current_scene == null or tree.current_scene.scene_file_path != GameState.FIRST_LEVEL:
@@ -404,18 +404,22 @@ func test_point_blank_route_dad_goalpost_lou() -> void:
 	# Board, hand truck, garage, Mom's hint; no lesson yet (the walkthrough's
 	# garage steps, minus its walk out the door).
 	assert_true(await walk.call(&"arrive", P.MORALES_HOUSE), "the kitchen")
-	await walk.call(&"place", Vector2(270, 276))
+	await walk.call(&"place", Walkthrough.GARAGE_YARD)
 	await walk.call(&"settle")
 	await walk.call(&"use_prop", walk.call(&"node", "Board"), Vector2.DOWN)
 	await walk.call(&"settle")
 	assert_true(GameState.is_flag_set(&"pro_hand_truck_asked"), "asked about the hand truck")
-	await walk.call(&"place", Vector2(90, 256), Vector2.UP)
+	await walk.call(&"place", Walkthrough.GARAGE_DOOR, Vector2.UP)
 	assert_true(GameState.is_flag_set(&"pro_garage_checked"), "garage checked")
-	await walk.call(&"place", Vector2(200, 300))
+	await walk.call(&"place", Walkthrough.GARAGE_MOM)
 	await walk.call(&"settle")
 	assert_true(GameState.is_flag_set(&"pro_mom_hint"), "Mom's hint")
 	var lvl: PrologueScene = walk.call(&"level")
 	var dad: Npc = walk.call(&"node", "Dad")
+	# He walks round to the board's other end after the garage.
+	assert_true(await _until_true(func() -> bool:
+			return dad.global_position.is_equal_approx(lvl.get_script().get_script_constant_map()["RIGHT_END"]), 20.0),
+			"Dad is measuring")
 	await walk.call(&"walk_into", dad.global_position + Vector2(0, -8), Vector2(20, 20), Vector2.UP)
 	assert_true(await _until_true(func() -> bool: return lvl.get(&"drill") != null, 20.0),
 			"Dad walks to the stove and the palms come up")
@@ -436,7 +440,7 @@ func test_point_blank_route_dad_goalpost_lou() -> void:
 	await walk.call(&"until_free")
 	assert_true(GameState.is_flag_set(&"pro_lesson_done"), "the second sequence lands")
 	await walk.call(&"settle")
-	await walk.call(&"place", Vector2(300, 352), Vector2.DOWN)
+	await walk.call(&"place", Walkthrough.GARAGE_MAT, Vector2.DOWN)
 	# The street: "CAR!", the west post at point-blank, GAME ON!, the net back.
 	assert_true(await walk.call(&"reach", P.STREET), "out the door onto the street")
 	await walk.call(&"settle")
@@ -575,7 +579,7 @@ func test_the_cart_goes_behind_the_counter_and_comes_back_without_a_word() -> vo
 	var lines: String = "\n".join(await _hear(walk))
 	assert_true(lines.contains("Before eleven") and lines.contains("six hundred loaves"), lines)
 	assert_true(not lines.contains("leave this behind"), "the old request is gone")
-	assert_true(level.cart.global_position.x > 312.0 and level.cart.global_position.y < 160.0, "behind the counter")
+	assert_true(level.cart.global_position.x > 312.0 and level.cart.global_position.y < 220.0, "behind the counter")
 	assert_true(not spot.interactable.enabled, "nothing more to set down")
 	await walk.call(&"press", &"interact")
 	await physics_frames(5)
@@ -586,7 +590,7 @@ func test_the_cart_goes_behind_the_counter_and_comes_back_without_a_word() -> vo
 	_go(P.BAKERY, &"street", &"entry")
 	level = await _await_scene(P.BAKERY)
 	await physics_frames(5)
-	assert_true(level.cart.visible and level.cart.global_position.y < 160.0 and not level.cart.grabbable)
+	assert_true(level.cart.visible and level.cart.global_position.y < 220.0 and not level.cart.grabbable)
 	# Next morning: no line, no dialogue box, and the cart goes to the trunk.
 	tree.current_scene.free()
 	tree.current_scene = null
@@ -684,23 +688,27 @@ func test_no_art_backed_prop_shows_its_placeholder_after_a_resize() -> void:
 
 
 ## Playtest 03: Sergio seemed to stand on the kitchen table. Furniture he can
-## get behind is redrawn in front of him, and its feet are solid.
+## get behind is drawn in the y-sort, standing on its base, and its feet are
+## solid.
 func test_painted_furniture_covers_whoever_is_behind_it_and_blocks_its_feet() -> void:
-	for entry: Array in [[P.MALBA_HOUSE, "ForeTable", "kitchens"], [P.MALBA_HOUSE, "ForeNearChair", "kitchens"],
-			[P.MORALES_HOUSE, "ForeChair", "kitchens"], [P.BAKERY, "ForeCase", "whitestone"], [FathersHandsMemory.SCENE, "ForeChair", "kitchens"]]:
+	for entry: Array in [[P.MALBA_HOUSE, ["BreakfastTable"]], [P.BAKERY, ["DisplayCase"]],
+			[P.MORALES_HOUSE, ["Table", "TableChairLeft", "TableChairRight", "Chair1", "Chair2"]],
+			[FathersHandsMemory.SCENE, ["Table", "TableChairLeft", "TableChairRight"]]]:
 		var room: Node = (load(entry[0]) as PackedScene).instantiate()
-		var piece: Polygon2D = room.get_node_or_null(NodePath("World/" + str(entry[1]))) as Polygon2D
-		assert_true(piece != null and (room.get_node(^"World") as Node2D).y_sort_enabled, "%s in the y-sort" % [entry])
-		if piece != null:
-			assert_true(piece.texture.resource_path.ends_with("%s.png" % entry[2]), "cut from the backdrop, no copy")
+		assert_true((room.get_node(^"World") as Node2D).y_sort_enabled)
+		for piece: String in entry[1]:
+			var prop: StoryProp = room.get_node_or_null(NodePath("World/" + piece)) as StoryProp
+			assert_true(prop != null and prop.art != null and prop.solid and prop.art_rect.end.y == 0.0, "%s stands on its base" % piece)
 		room.free()
-	for entry: Array in [[P.MALBA_HOUSE, [Vector2(60, 310), Vector2(110, 290)]], [P.ALEX_ROOM, [Vector2(100, 222), Vector2(440, 220)]],
-			[P.SERGIO_ROOM, [Vector2(345, 275)]], [P.BAKERY, [Vector2(400, 258)]]]:
+	for entry: Array in [[P.MALBA_HOUSE, [Vector2(60, 340), Vector2(320, 165)]], [P.ALEX_ROOM, [Vector2(42, 212), Vector2(440, 200), Vector2(560, 280)]],
+			[P.SERGIO_ROOM, [Vector2(345, 208), Vector2(560, 280)]], [P.BAKERY, [Vector2(400, 258)]]]:
 		var room: Node2D = (load(entry[0]) as PackedScene).instantiate()
 		for point: Vector2 in entry[1]:
 			var blocked: bool = false
-			for node: Node in room.find_children("Solid*", "StaticBody2D", true, false):
+			for node: Node in room.find_children("*", "PlaceholderBlock", true, false):
 				var block: PlaceholderBlock = node as PlaceholderBlock
+				if block is StoryProp and not (block as StoryProp).solid:
+					continue
 				blocked = blocked or Rect2(block.position - Vector2(block.size.x / 2.0, block.size.y), block.size).has_point(point)
 			assert_true(blocked, "%s solid at %s" % [(entry[0] as String).get_file(), point])
 		room.free()

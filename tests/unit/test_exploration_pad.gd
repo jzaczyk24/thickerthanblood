@@ -301,7 +301,7 @@ func test_pinche_gato_with_a_gamepad_from_the_porch_to_home() -> void:
 	assert_eq(_stage(), 6)
 	await _talk_to(level, "pinche_gato_russo.txt")
 	assert_true(Quests.is_done(QUEST), "Pippo is home")
-	assert_eq(GameState.money, money, "no cash reward")
+	assert_eq(GameState.money, money - 100, "a dollar for the tuna, no cash reward")
 	# Leaving, coming back and talking again changes nothing.
 	level = await _go(STREET)
 	level = await _go(ROAD)

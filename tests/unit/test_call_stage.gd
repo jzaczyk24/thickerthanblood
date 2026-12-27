@@ -477,6 +477,9 @@ func test_a_call_that_ends_the_fight_pays_and_reports_once() -> void:
 		scratch.add_child(combat)
 		combat.finished.disconnect(combat._leave)
 		combat.set_physics_process(false)
+		# The crew can miss like anyone else (about 1 time in 240 here), and this
+		# test needs them to land: fixed rolls.
+		combat.battle._rng.seed = 1
 		for foe: Combatant in combat.battle.enemies:
 			foe.state.health = 1
 		var alex: Combatant = combat.battle.party[1]

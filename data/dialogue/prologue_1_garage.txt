@@ -34,3 +34,8 @@ Mom (laugh): Sunday morning. We’ll go again.
 Dad (neutral): Monday after school, you and me. We’re putting up those shelves.
 Sergio (smirk): Am I getting paid?
 Dad (tease): Absolutely. You’ll have a shelf.
+
+# WRITING SLOT for James: talking to Mom again once the shoes exchange is over.
+# PLACEHOLDER: she says nothing until he writes it.
+== mom_again
+Mom (neutral): ...

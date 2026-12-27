@@ -66,3 +66,20 @@ The hand truck stays at the bakery first.
 # Wording approved by James (playtest 04).
 == tapes
 Pick a tape from the milk crate.
+
+# PLACEHOLDER wording (playtest 06): said only when someone stops in one of the
+# two bedrooms.
+== wire
+Check the wire behind the left speaker, or talk to Alex.
+
+== turn_up
+Turn up the stereo.
+
+== sit
+Sit on the bed beside Alex.
+
+== top_drawer
+Put the bag away in the top drawer.
+
+== pack
+Pack a bag from the closet, and socks from the drawer.

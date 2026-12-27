@@ -56,6 +56,18 @@ func _ready() -> void:
 	visible = false
 
 
+## Puts the box along the top of the screen instead of the bottom, for a
+## scene played low in the room that it would otherwise cover.
+func set_at_top(value: bool) -> void:
+	var panel: Control = $Panel
+	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE if value else Control.PRESET_BOTTOM_WIDE)
+	panel.offset_left = 16.0
+	panel.offset_right = -16.0
+	panel.offset_top = 12.0 if value else -112.0
+	panel.offset_bottom = 112.0 if value else -12.0
+	panel.grow_vertical = Control.GROW_DIRECTION_END if value else Control.GROW_DIRECTION_BEGIN
+
+
 func is_open() -> bool:
 	return _runner != null and _runner.is_running()
 

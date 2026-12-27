@@ -4,7 +4,9 @@ Open [Review.html](Review.html) from the checkout in a browser. The page works o
 
 ![Previous and proposed stages for the Morales kitchen and Jimmy's](Comparison.png)
 
-**Review build** · Godot 4.8 stable, main at 710a0df. These are staged alternatives. The active game still uses its approved originals. The room images are Godot Image composites of real animation cells and proposed layers. The previous views reconstruct the prior art with comparison casts. Neither column is a capture of a live story scene. The clips interpolate waypoints at 15 fps. The first two include new contact actions. Others demonstrate approach, pause and exit. The separate walk stage tests collision with the game's player scene.
+[Corpodega](bodega/after.png) and [Juniper Valley](juniper_valley/after.png) are wired into the Playtest 06 branch for review. See the [shop handoff](../ART_REQUEST_ROOMS.md#shop-handoff-for-claude). Their stills use layered composites and their clips use the Godot review rig.
+
+**Original review build** · Godot 4.8 stable, main at 710a0df. These are staged alternatives. The active game still uses its approved originals. The room images are Godot Image composites of real animation cells and proposed layers. The previous views reconstruct the prior art with comparison casts. Neither column is a capture of a live story scene. The clips interpolate waypoints at 15 fps. The first two include new contact actions. Others demonstrate approach, pause and exit. The separate walk stage tests collision with the game's player scene.
 
 ## 01 | Scale and placement
 
@@ -20,7 +22,7 @@ All lengths are room-local pixels from top left, positive y down. Keep the 640 �
 | Jimmy’s two tops | 48 wide | 76 wide | 68–84 | PASS |
 | Clothing control ledge | 30 | 30 | 43–51 | REWORK |
 
-[rooms.json](rooms.json) carries all 30 individual measurement records, previous values where available, references, cast positions, actor routes, interaction targets and proposed solids. 29 fit the numerical bands. A PASS covers only the specified edge. All 13 story room approvals remain BLOCKED pending integrated review. The approved clothing shop stays intact for comparison. Display extents for mirrors and racks are observations with no assigned target band.
+[rooms.json](rooms.json) carries all 31 individual measurement records, previous values where available, references, cast positions, actor routes, interaction targets and proposed solids. 30 fit the numerical bands. A PASS covers only the specified edge. Review the 14 rooms in play before signoff. The approved clothing shop stays intact for comparison. Display extents for mirrors and racks are observations with no assigned target band.
 
 For each room use `assets/environment/pt06/<id>/back.png` and the corresponding object PNGs. Aseprite sources live under `source/art/pt06/rooms`. Draw at `base - pivot` with sort key `sort_y`. Rectangles are x, y, width, height. Empty footprints are decorative. Include `solids` and the existing architectural walls. Hidden state layers only appear at their scripted beat. The extra contact rectangles are independent of door or talk triggers. Use the object list as a replacement layout for the candidate room, avoiding a second copy of the old collision. Keep save identifiers.
 
@@ -37,19 +39,20 @@ In `tools/build_prologue.gd`, give the selected rooms a native path through `_ba
 | Alex | Use the drawer and window masks. Hide laundry during the news. Seat x518, 557 and 596 at y295–296. Verify the sit transition and knees. |
 | Sergio | The desk tape and closet bag detach independently. Keep the car visible. Confirm the reach, drawer and bag sequence against dialogue. |
 | Bakery and landing | The case and cart or fridge reference are separate. Replace the reference with the moving prop. Check the loaded turn, stair mask and return trip. |
-| Corpodega | Keep the existing service trigger and shelf bases. Add coffee, breakfast and trays. Tuna stays at the clerk. |
+| Corpodega | Keep the existing service trigger and shelf bases. Coffee, breakfast and trays are separate layers. Tuna stays at the clerk. |
+| Juniper Valley | Check the register, grill and cold case with both party members present. |
 | Other shops | Leave clothing unchanged. Check the barber seat and mirrors. Use the nearest_feet approach in the deli and electronics shop. Check followers and back-to-front occlusion. |
 | Apartment | Preserve the partition, closet, TV and crucifix. Prove visibility and clearance during entry, interaction and return. |
 
 ## 03 | Street and cast
 
-[Street coordinates](street.json) distinguish map pixels from facade-local coordinates. [Corpodega](corpodega.png) uses a separate canopy. The return spawn is north of the trigger, inside the proposed footprint. Use a cutaway or surveyed facing before adopting. The sign and threshold patches are replacements for the same regions. [Juniper Valley](juniper.png) has side, front, sign, closed, ajar and open states. Its final position and interior need Claude's northeast corner extents, occlusion mask, shell and door. Keep the western deli. The lettering and prices are drafts.
+[Street coordinates](street.json) distinguish map pixels from facade-local coordinates. [Corpodega](corpodega.png) is exterior concept art. Its entrance faces north. [Juniper Valley](juniper.png) has separate facade and door layers. The lettering and prices are drafts.
 
 * Driveway routes were tested against the west avenue map with the player footprint. Turn both runners at y608. Earlier turns hit the houses. Place the elder at (1700,902), behind the car and beside the gate. His separate approach ends at (1818,810). Confirm the animated walk, cue, gate and visibility on reload with the quest active.
 * Use the independent delivery, neighbor, sweeper and ball kid actions with the door, leaves, trunk and ball. Use the [eight-second porch study](porch.mp4) for the paired gestures and dog stop. Keep the three actors independent. The static terrier prop is an alternate. Final civilian timing and outdoor trigger checks remain open.
 * [Cast](cast.png) and [grayscale](q14_value.png) show the first pass. Keep the Seller binding for young Darius. His actions are for the stoop, with limited directional poses. Keep the prior walking fallback for any missing direction. Remove the exterior clock in the builder. Q14 has watch and drive poses. Test the existing old man's cane and walk in scene.
 * For the three enemies, use the matching `assets/sprites/pt06/*.frames.tres`, portrait and height 64. Use `idle_e`, `pose_windup`, `pose_strike`, `pose_hit` and `pose_defeat` at the existing timing. The two-enemy [layout](battle_base.png) uses real combat nodes with local resource copies. HP bars clear the five tested frames. [Label extents](battle.json) show a risk at y162. Tough Guy A's name ends at x198, inside his x191–229 silhouette bounds. Adding OPEN takes its left edge to x113, across B. Check actual text pixels and telegraphs before adoption. No combat UI or timing changes here.
-* The 19 action and battle sheets use 48 × 64 cells with (24,64) foot pivots. Source specs, tag order and per-frame milliseconds are in the sprite specs and export JSON. Editable Aseprite cels were serialized and read back independently. Godot generated the resources and validated all 21 specs including two existing sheets. The desktop Aseprite export round trip is still pending.
+* The 20 action and battle sheets use 48 × 64 cells with (24,64) foot pivots. Source specs, tag order and per-frame milliseconds are in the sprite specs and export JSON. Editable Aseprite cels were serialized and read back independently. Godot generated the resources and validated all 22 specs including two existing sheets. The desktop Aseprite export round trip is still pending.
 
 ## 04 | Sound
 

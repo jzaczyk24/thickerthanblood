@@ -1,6 +1,6 @@
 class_name EncounterTrigger
 extends Area2D
-## A visible placeholder enemy on the map: walk into it to start its
+## A visible enemy on the map: walk into it to start its
 ## [EncounterData] fight. Hidden until the encounter's required story flag is
 ## set, and gone for good once it's won. After a win the player comes back
 ## to where they stood.
@@ -13,9 +13,16 @@ signal triggered(encounter: EncounterData)
 const PLAYER_LAYER_BIT: int = 1 << 1
 const FRAMES: SpriteFrames = preload("res://assets/placeholder/characters/player_frames.tres")
 const SPRITE_SCRIPT: GDScript = preload("res://src/actors/directional_sprite.gd")
-const TINT := Color(1, 0.55, 0.55)
+## A temporary slate silhouette for an enemy with no art yet.
+const TINT := Color(0.35, 0.4, 0.5)
+
+## Closer than this he squares up; he watches whoever is in sight.
+const SQUARE_UP: float = 90.0
+const WATCH: float = 320.0
 
 @export var encounter: EncounterData
+## How they stand on the street. Empty: the first enemy's battle frames.
+@export var field_frames: SpriteFrames
 
 var _started: bool = false
 var _sprite: AnimatedSprite2D
@@ -30,15 +37,36 @@ func _init() -> void:
 func _ready() -> void:
 	_sprite = AnimatedSprite2D.new()
 	_sprite.name = "Sprite"
-	_sprite.sprite_frames = FRAMES
+	var foe: CharacterData = encounter.enemies[0] if encounter != null and not encounter.enemies.is_empty() else null
+	var art: SpriteFrames = field_frames
+	if art == null and foe != null:
+		art = foe.battle_frames
+	_sprite.sprite_frames = art if art != null else FRAMES
 	_sprite.set_script(SPRITE_SCRIPT)
-	_sprite.offset = Vector2(0, -24)
-	_sprite.modulate = TINT
+	var height: int = 48
+	if art != null:
+		height = art.get_frame_texture(art.get_animation_names()[0], 0).get_height()
+	_sprite.offset = Vector2(0, -height / 2.0)
+	_sprite.modulate = Color.WHITE if art != null else TINT
 	add_child(_sprite)
 	_sprite.call(&"show_state", Direction8.SOUTH, false)
 	body_entered.connect(_on_body_entered)
 	GameState.flag_changed.connect(func(_flag: StringName, _value: Variant) -> void: _refresh())
 	_refresh()
+
+
+func _physics_process(_delta: float) -> void:
+	if not visible or _started:
+		return
+	var level: Level = get_tree().current_scene as Level
+	if level == null or level.player == null:
+		return
+	var toward: Vector2 = level.player.global_position - global_position
+	if toward.length() > WATCH:
+		return
+	_sprite.call(&"show_state", Direction8.EAST if toward.x >= 0.0 else Direction8.WEST, false)
+	if toward.length() > SQUARE_UP or not _sprite.call(&"set_pose", &"guard", toward.x < 0.0):
+		_sprite.call(&"clear_pose")
 
 
 ## True while it's on the map and can be walked into.

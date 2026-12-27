@@ -40,6 +40,25 @@ The neighborhood map opens with M or the pad's Y button on every street and in e
 closes with the same button, Escape or B. West of 150th Street and south of 14th Ave no map is built;
 the map screen shows the parkway and its surroundings faintly there (whitestone_map_southwest.md).
 
+### Shops with their own fronts
+
+- **Juniper Valley Deli and Grill**, 12th Rd at 150th St: painted front, door on 12th Rd. Inside
+  it borrows the western deli's room and counter man until it has its own.
+- **Corpodega** keeps its door on the lot side (north). James's canopy is over that door, and a
+  sign on posts faces 150th St. Seeing the sign marks the shop on the neighborhood map. Numbers on
+  the map are fixed per place, so a number is missing from the list until that shop is found.
+
+### Small street loops
+
+`StreetLoop` (`src/world/neighborhood/street_loop.gd`) gives a person a few stages that move on
+between visits: a delivery at Juniper, groceries, a kid with a ball, someone sweeping, neighbors
+on a porch, a dog at a fence, an open trunk. Rules:
+
+- A stage changes only while the person is off screen, and only counts a pass when they were there.
+- A fight or Continue shows the same stage. The stage is saved in `amb_loop_<id>`.
+- Two spots with the same id are one person, never seen in both places.
+- Loops are ambience: no marker, log entry or reward.
+
 ### How it's built
 
 ```

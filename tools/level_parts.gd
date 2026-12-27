@@ -151,12 +151,14 @@ static func add_lamp_sign(root: Node, lamp: Node2D, hood: Neighborhood, at: Vect
 
 
 ## A walk-in EncounterTrigger at [param at] with a [param size] touch area.
-static func add_encounter(root: Node, parent: Node, trigger_name: String, at: Vector2, encounter_path: String, size: Vector2 = Vector2(28, 28)) -> Area2D:
+static func add_encounter(root: Node, parent: Node, trigger_name: String, at: Vector2, encounter_path: String, size: Vector2 = Vector2(28, 28), field_frames: String = "") -> Area2D:
 	var trigger := Area2D.new()
 	trigger.set_script(load(ENCOUNTER_SCRIPT))
 	trigger.name = trigger_name
 	trigger.position = at
 	trigger.set(&"encounter", load(encounter_path))
+	if not field_frames.is_empty():
+		trigger.set(&"field_frames", load(field_frames))
 	own(root, parent, trigger)
 	var shape := CollisionShape2D.new()
 	shape.name = "Shape"
@@ -283,6 +285,90 @@ static func add_room_art(root: Node, world: Node, room: String, blocks: PackedSt
 		prop.set(&"texture", load(folder + "%s.png" % props[i]["id"]))
 		prop.set(&"base", Vector2i(props[i]["pivot"][0], props[i]["pivot"][1]))
 		own(root, world, prop)
+
+
+## The Playtest 06 rooms (docs/pt06): furniture at people size (ADR 0028,
+## docs/production/scale.md), each painted piece with its base, footprint and
+## sort line in rooms.json.
+const SCALED_ART: String = "res://assets/environment/pt06/%s/%s.png"
+const SCALED_ROOMS: String = "res://docs/pt06/rooms.json"
+
+
+static func scaled_room(room: String) -> Dictionary:
+	return (JSON.parse_string(FileAccess.get_file_as_string(SCALED_ROOMS)) as Dictionary)[room]
+
+
+## One painted piece of [param room], by its id in rooms.json.
+static func scaled_piece(room: String, id: String) -> Dictionary:
+	for piece: Dictionary in scaled_room(room)["objects"]:
+		if piece["id"] == id:
+			return piece
+	assert(false, "%s has no %s" % [room, id])
+	return {}
+
+
+## The room's painting, pixel for pixel.
+static func add_scaled_back(root: Node, parent: Node, room: String, back_name: String) -> Sprite2D:
+	var back := Sprite2D.new()
+	back.name = back_name
+	back.texture = load(SCALED_ART % [room, "back"])
+	back.centered = false
+	own(root, parent, back)
+	return back
+
+
+## A people-size shop over a placeholder interior, like [method add_room_art].
+## [param blocks] names the block each piece replaces: the block is hidden and
+## takes the piece's footprint, so the two can't drift apart. A piece with no
+## block gets a footprint of its own ("<Piece>Feet").
+static func add_scaled_shop(root: Node, world: Node, room: String, blocks: Dictionary[String, String], skip: Array[String] = []) -> void:
+	var back: Sprite2D = add_scaled_back(root, root, room, "RoomArt")
+	back.z_index = -9
+	(root.get_node(^"Shell") as CanvasItem).visible = false
+	add_room_surround(root, "deli" if room == "juniper_valley" else room, back.texture.get_size())
+	for piece: Dictionary in scaled_room(room)["objects"]:
+		var id: String = piece["id"]
+		if skip.has(id):
+			continue
+		var piece_name: String = blocks.get(id, id.to_pascal_case())
+		var feet: Array = piece["footprint"]
+		if blocks.has(id):
+			var block: PlaceholderBlock = world.get_node(NodePath(piece_name))
+			block.visible = false
+			block.position = Vector2(feet[0] + feet[2] / 2.0, feet[1] + feet[3])
+			block.size = Vector2(feet[2], maxf(block.size.y, feet[3]))
+			block.footprint_height = feet[3]
+		elif not feet.is_empty():
+			add_feet(root, world, piece_name + "Feet", Rect2(feet[0], feet[1], feet[2], feet[3]))
+		add_scaled_piece(root, world, room, piece, piece_name + "Art")
+
+
+## The piece's picture, sorted at its sort line.
+static func add_scaled_piece(root: Node, world: Node, room: String, piece: Dictionary, prop_name: String) -> Node2D:
+	var prop: Node2D = (load("res://src/world/props/street_prop.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	prop.name = prop_name
+	prop.position = Vector2(piece["base"][0], piece["sort_y"])
+	prop.set(&"texture", load(SCALED_ART % [room, piece["id"]]))
+	prop.set(&"base", Vector2i(int(piece["pivot"][0]), int(piece["pivot"][1] + piece["sort_y"] - piece["base"][1])))
+	prop.visible = piece["visible"]
+	own(root, world, prop)
+	return prop
+
+
+## An invisible solid footprint.
+static func add_feet(root: Node, parent: Node, feet_name: String, rect: Rect2) -> StaticBody2D:
+	var body := StaticBody2D.new()
+	body.name = feet_name
+	body.position = rect.get_center()
+	body.collision_mask = 0
+	own(root, parent, body)
+	var shape := CollisionShape2D.new()
+	shape.name = "Shape"
+	var box := RectangleShape2D.new()
+	box.size = rect.size
+	shape.shape = box
+	own(root, body, shape)
+	return body
 
 
 const SURROUND_SIZE := Vector2(640, 384)

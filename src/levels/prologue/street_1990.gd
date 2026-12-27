@@ -57,7 +57,6 @@ const SET_DOWN_RANGE: float = 64.0
 @onready var _ettore: Npc = %Ettore
 @onready var _baker: Npc = %Baker
 @onready var _stereo: StoryProp = %Stereo
-@onready var _clock: StoryProp = %Clock
 @onready var _seller_spot: StoryProp = %SellerSpot
 @onready var _car: StoryProp = %Car
 @onready var _trunk: StoryProp = %Trunk
@@ -121,8 +120,6 @@ func _begin() -> void:
 	_stereo.set_present(not GameState.is_flag_set(&"pro_stereo_loaded"))
 	_stereo.set_interactive(GameState.is_flag_set(&"pro_fridge_done"))
 	_cart_in_window.set_present(get_cart_place() == "bakery")
-	# The 3:58 clock belongs to the seller's beat.
-	_clock.set_present(GameState.is_flag_set(&"pro_fridge_done"))
 	_baker.set_present(false)
 	_place_cart()
 	if GameState.is_flag_set(&"pro_fridge_done"):
@@ -143,7 +140,10 @@ func _begin() -> void:
 	_car_door.used.connect(func(_by: Node2D) -> void: _get_in_car())
 	if not GameState.is_flag_set(&"pro_alex_met"):
 		await _meet_alex()
-	elif get_cart_place() == "lou_stoop" and not GameState.is_flag_set(&"pro_back_down"):
+		return
+	# The errand's music carries on (and comes back on Continue).
+	MusicManager.play(STREET_CUE, STREET_CUE_FADE)
+	if get_cart_place() == "lou_stoop" and not GameState.is_flag_set(&"pro_back_down"):
 		await _back_down()
 	else:
 		await fade_in(0.5)
@@ -224,7 +224,7 @@ func _meet_alex() -> void:
 	await wait(0.4)
 	await _walk_alex_to(player.global_position + Vector2(28, 6))
 	alex.face(Vector2.LEFT)
-	MusicManager.play(&"150th_street", 2.0)
+	MusicManager.play(STREET_CUE, STREET_CUE_FADE)
 	GameState.set_flag(&"pro_alex_met")
 	await say(&"start")
 	release_alex()
@@ -819,7 +819,6 @@ func _bakery_stop() -> void:
 		prop.set_present(false)
 	_puck.visible = false
 	_stereo.set_present(false)
-	_clock.set_present(false)
 	_seller_spot.set_present(false)
 	cart.visible = false
 	cart.grabbable = false

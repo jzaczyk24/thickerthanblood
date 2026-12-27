@@ -6,6 +6,7 @@ extends ListMenu
 
 const Tools: GDScript = preload("res://src/debug/dev_tools.gd")
 const CollisionView: GDScript = preload("res://src/debug/dev_collision_view.gd")
+const Roaming: GDScript = preload("res://src/debug/roaming_prototype.gd")
 const KEY: Key = KEY_F2
 ## Seconds both sticks must stay clicked.
 const CHORD_HOLD: float = 0.6
@@ -208,6 +209,11 @@ func _build_rows(page: StringName, argument: Variant) -> Array[Dictionary]:
 				rows.append(_link(TITLES[name], name))
 			rows.append(_row("Show collision: %s" % ("on" if show_collision else "off"),
 					{"pick": toggle_collision}))
+			var roaming: Node = get_tree().root.get_node_or_null(Roaming.NODE_NAME)
+			rows.append(_row("Roaming groups (prototype): %s" % ("on" if roaming != null else "off"),
+					{"pick": toggle_roaming}))
+			if roaming != null:
+				rows.append(_row("Roaming: next timed route (now %d)" % roaming.route, {"pick": roaming.start_route}))
 			rows.append(_link(TITLES[&"save"], &"save"))
 		&"teleport":
 			for place: Dictionary in Tools.destinations():
@@ -279,6 +285,17 @@ func _build_rows(page: StringName, argument: Variant) -> Array[Dictionary]:
 			rows.append(_row("Cancel", {"pick": _back}))
 			rows.append(_row("Save now", {"pick": _save}))
 	return rows
+
+
+## The roaming groups prototype: off until picked here; its node outlives
+## level changes and combat.
+func toggle_roaming() -> void:
+	var existing: Node = get_tree().root.get_node_or_null(Roaming.NODE_NAME)
+	if existing != null:
+		existing.despawn()
+		existing.free()
+	else:
+		get_tree().root.add_child(Roaming.new())
 
 
 ## Turns the collision drawing on or off.

@@ -9,6 +9,9 @@ extends RefCounted
 ## ([code]8[/code]) or its exact title.
 
 const DEFAULT_PATH: String = "res://assets/music/v3/cues.json"
+## Playtest 06 cues waiting for James's choice (docs/pt06/README.md), kept out
+## of the V3 list until he adopts them. Same format, their own numbers.
+const AUDITION_PATH: String = "res://assets/music/pt06/cues.json"
 const REQUIRED: PackedStringArray = ["id", "title", "bpm", "bars", "loop", "frames", "rate", "ogg"]
 
 var source_path: String = ""
@@ -28,6 +31,14 @@ static func load_from(path: String = DEFAULT_PATH) -> MusicManifest:
 		return manifest
 	manifest.parse(FileAccess.get_file_as_string(path), path.get_base_dir())
 	return manifest
+
+
+## Adds the cues listed at [param path] to these.
+func include(path: String) -> void:
+	if not FileAccess.file_exists(path):
+		_errors.append("%s: file not found" % path)
+		return
+	parse(FileAccess.get_file_as_string(path), path.get_base_dir())
 
 
 ## Parses manifest JSON text. Paths are resolved against [param base_dir].

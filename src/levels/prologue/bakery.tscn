@@ -1,11 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/levels/prologue/bakery.gd" id="1_2my8b"]
-[ext_resource type="Texture2D" path="res://assets/environment/prologue/whitestone.png" id="2_85hhi"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/bakery/back.png" id="2_98976"]
 [ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_ccma7"]
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="4_g6dp7"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="5_11u5n"]
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="6_e3dfi"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/bakery/case.png" id="7_89db3"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="7_xarw6"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/baker_frames.tres" id="8_00g0f"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/ettore_1990_frames.tres" id="9_qxite"]
@@ -15,10 +16,6 @@
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="13_gny7t"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="14_bwmvh"]
 [ext_resource type="Script" path="res://src/world/story_zone.gd" id="15_4f4x5"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bxdtk"]
-atlas = ExtResource("2_85hhi")
-region = Rect2(0, 0, 1182, 665)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_iirhh"]
 normal = Vector2(0, 1)
@@ -50,9 +47,7 @@ mouse_filter = 2
 color = Color(0.08, 0.08, 0.09, 1)
 
 [node name="Backdrop" type="Sprite2D" parent="Ground" unique_id=724973435]
-texture_filter = 2
-scale = Vector2(0.54145515, 0.5413534)
-texture = SubResource("AtlasTexture_bxdtk")
+texture = ExtResource("2_98976")
 centered = false
 
 [node name="Bounds" type="StaticBody2D" parent="." unique_id=318471676]
@@ -87,21 +82,28 @@ size = Vector2(640, 184)
 color = Color(0, 0, 0, 0)
 
 [node name="Solid3" parent="World" unique_id=167801104 instance=ExtResource("5_11u5n")]
-position = Vector2(31, 310)
-size = Vector2(62, 160)
+position = Vector2(28.5, 297)
+size = Vector2(57, 147)
 color = Color(0, 0, 0, 0)
 
-[node name="Solid4" parent="World" unique_id=208108039 instance=ExtResource("5_11u5n")]
+[node name="DisplayCase" parent="World" unique_id=714506602 instance=ExtResource("5_11u5n")]
+unique_name_in_owner = true
 position = Vector2(476, 262)
-size = Vector2(328, 142)
+script = ExtResource("6_e3dfi")
+label_text = ""
+solid = true
+interactive = false
+reach = Vector2(40, 40)
+art = ExtResource("7_89db3")
+art_rect = Rect2(-164, -100, 328, 100)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(328, 34)
 color = Color(0, 0, 0, 0)
 
-[node name="ForeCase" type="Polygon2D" parent="World" unique_id=623632945]
-texture_filter = 2
-position = Vector2(0, 200)
-texture = ExtResource("2_85hhi")
-polygon = PackedVector2Array(316, -56, 322, -69, 333, -76, 350, -81, 362, -74, 376, -62, 536, -61, 539, -65, 539, -81, 574, -81, 574, -65, 576, -61, 587, -61, 584, -84, 590, -99, 624, -99, 633, -82, 625, -61, 640, -61, 640, 0, 316, 0)
-uv = PackedVector2Array(583.6125, 266, 594.6937, 241.98611, 615.00934, 229.05556, 646.40625, 219.81944, 668.5687, 232.75, 694.425, 254.91667, 989.925, 256.7639, 995.4656, 249.375, 995.4656, 219.81944, 1060.1062, 219.81944, 1060.1062, 249.375, 1063.7999, 256.7639, 1084.1156, 256.7639, 1078.575, 214.27777, 1089.6563, 186.56944, 1152.45, 186.56944, 1169.0719, 217.97221, 1154.2969, 256.7639, 1182, 256.7639, 1182, 369.44443, 583.6125, 369.44443)
+[node name="Solid5" parent="World" unique_id=1602184116 instance=ExtResource("5_11u5n")]
+position = Vector2(318, 262)
+size = Vector2(12, 78)
+color = Color(0, 0, 0, 0)
 
 [node name="CounterSpot" parent="World" unique_id=659951483 instance=ExtResource("5_11u5n")]
 unique_name_in_owner = true
@@ -119,19 +121,19 @@ color = Color(0, 0, 0, 0)
 
 [node name="Baker" parent="World" unique_id=1905148181 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("7_xarw6")]
 unique_name_in_owner = true
-position = Vector2(492, 145)
+position = Vector2(479, 208)
 dialogue_box = NodePath("../../DialogueBox")
 frames = ExtResource("8_00g0f")
 
 [node name="Ettore" parent="World" unique_id=2044729450 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("7_xarw6")]
 unique_name_in_owner = true
-position = Vector2(166, 196)
+position = Vector2(166, 210)
 dialogue_box = NodePath("../../DialogueBox")
 frames = ExtResource("9_qxite")
 
 [node name="HandTruck" type="Node2D" parent="World" unique_id=1076898062]
 unique_name_in_owner = true
-position = Vector2(245, 202)
+position = Vector2(245, 210)
 script = ExtResource("10_lbwbv")
 
 [node name="Spawn_entry" type="Marker2D" parent="World" unique_id=1408126912]

@@ -35,6 +35,7 @@ const CONVERSATIONS: Dictionary[String, Dictionary] = {
 	"whitestone_communion_kid": {"kid": "communion_kid"},
 	"whitestone_communion_mother": {"mother": "communion_mother"},
 	"whitestone_deli_counter": {"counter": "deli_counter_guy"},
+	"whitestone_juniper_counter": {"counter": "deli_counter_guy"},
 	"whitestone_electronics_clerk": {"counter": "electronics_clerk"},
 	"whitestone_mechanic": {"mechanic": "mechanic"},
 	"whitestone_neighbor": {"neighbor": "porch_neighbor"},

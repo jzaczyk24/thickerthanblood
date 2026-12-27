@@ -8,8 +8,8 @@ CLERK: What's up.
 -> menu
 
 # Substory #01: Pinche Gato, Scene 5 (James's script, verbatim). Only while
-# Sergio is hunting for a way to bribe Pippo; the Can of Tuna is free and is
-# handed over once (the event gives it once however often this is reached).
+# Sergio is hunting for a way to bribe Pippo. The event sells the Can of Tuna
+# once ($1.00, waived if he can't cover all of it) and moves the story on.
 == pinche_gato_tuna
 Sergio: Hey, man.
 Clerk: Yeah, you need help finding anything?
@@ -18,8 +18,13 @@ Clerk: Nah, not like actual cat food. But we got canned tuna.
 Sergio: Good enough, my guy.
 ~ do give_can_of_tuna
 KEY ITEM RECEIVED: Can of Tuna
-The clerk gives Sergio the tuna free of charge on this occasion.
-~ set quest_substory_01_pinche_gato = 5
+[if pg_tuna_waived] -> tuna_waived
+-> END
+
+# WRITING SLOT (James): the clerk waives the whole charge because Sergio can't
+# cover the dollar. PLACEHOLDER pause until the line is written.
+== tuna_waived
+Clerk: ...
 -> END
 
 == menu

@@ -38,8 +38,11 @@ func _initialize() -> void:
 			var bg: Image = picture(target + "prior_base.png" if prior else dir + "back.png").duplicate()
 			var draws: Array = []
 			var cam: Vector2i = Vector2i((bg.get_width()-640)/2,mini(0,(bg.get_height()-360)/2))
-			if prior and id in ["pizzeria","bodega"]:
-				draws.append([148 if id == "pizzeria" else 212,picture("res://assets/environment/whitestone/interiors/"+id+"/foreground.png"),0,0])
+			# Preserve the shop comparisons with the previous cast and counter overlap.
+			if id in ["bodega", "juniper_valley"] and i < 0:
+				continue
+			if prior and id == "pizzeria":
+				draws.append([148,picture("res://assets/environment/whitestone/interiors/"+id+"/foreground.png"),0,0])
 			if not prior:
 				for obj: Dictionary in room.objects:
 					if not obj.visible and not (use and obj.id in ["drawer_open","top_drawer","drawer"]):

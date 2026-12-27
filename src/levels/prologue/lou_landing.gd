@@ -19,6 +19,7 @@ func _begin() -> void:
 	if cart != null and cart.is_pushed():
 		hold_alex()
 		_alex_carrying = true
+	MusicManager.play(STREET_CUE, STREET_CUE_FADE)
 	_landing_zone.entered.connect(func(_p: Player) -> void: _hold_it())
 	_top_zone.entered.connect(func(_p: Player) -> void: _upstairs())
 	await fade_in(0.5)

@@ -217,7 +217,8 @@ self-contained scene that can be tested on its own.
   the script, read from `prologue_7_twelve_years.txt` and shown as a centred title card over black; then the kitchen fades back in and the back door opens onto 2002.
 - **Sound effects** (horn, click, bump, dial tone, keys, rattle, zip, ring)
   are synthesized placeholders (`src/audio/placeholder_sfx.gd`).
-- **Music**: 150th Street on meeting Alex, fades when getting in the car;
+- **Music**: `kitchen_keys` in the Morales kitchen on the first morning;
+  150th Street on meeting Alex and through the errands, fades when getting in the car;
   the two tapes play Cash Only and Sutphin; Under My Roof at the dresser in
   the return home, cut at the keys, and again under the 2002 kitchen, carrying into
   the drive until Whitestone's cue crossfades in. Cue keys are in `prologue_scene.gd` and the directors.

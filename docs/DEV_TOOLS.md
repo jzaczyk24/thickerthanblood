@@ -36,6 +36,7 @@ fight. The game is paused while it is open.
 | Inventory | Bag (left removes one, right adds one), Add item, Add equipment. |
 | Encounter test | Starts any fight in `data/encounters`, dev ones included, from where you stand. Winning counts as a real win (XP, rewards, won flag); losing goes to the game over screen (friendly bouts excepted). |
 | Show collision | Draws solid tiles and bodies in red, trigger areas in blue. Stays on between maps until turned off. |
+| Roaming groups (prototype) | Off by default. Visible, avoidable groups on Whitestone streets, one per 4 to 6 minutes of active walking. "Next timed route" starts a new route. Opportunities, contacts, avoided groups and XP go to `user://roaming_prototype_log.csv`. Not approved for shipping. |
 | Save file | What is in the save file (version, location, party, flag count), and Save now, which asks before overwriting. |
 
 ## Other development keys and screens
@@ -50,6 +51,25 @@ fight. The game is paused while it is open.
 | Gantry Plaza lab (phase and presets) | Title screen, "DEV: GANTRY PLAZA" |
 | Neighborhood picker | Title screen, map button (**M**, or controller **Y**) |
 | Other shortcuts | Title screen "DEV:" rows (2002 street, 2002 kitchen, His Father's Hands) |
+
+## Timed street route
+
+Walks a loop of Whitestone and back with simulated keyboard input, roaming groups on, and writes
+what it met. The policy says how the player treats a group: go straight, avoid it, or walk into it.
+
+```sh
+godot --headless --path . --fixed-fps 60 -s res://tests/smoke/street_route.gd -- <report.json> [straight|avoid|seek] [seed] [out|short]
+```
+
+Playtest 06, one route each, about seven minutes of walking. Fights were settled as wins, not played:
+
+| Policy | Opportunities | Contacts | Avoided | XP |
+|---|---|---|---|---|
+| avoid | 1 | 0 | 1 | 0 |
+| straight | 1 | 0 | 1 | 0 |
+| seek | 1 | 1 | 0 | 40 |
+
+`tests/smoke/review_film.gd` films the review scenes with `--write-movie` (see its header).
 
 ## For developers
 

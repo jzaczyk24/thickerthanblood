@@ -668,6 +668,18 @@ func _settle_fight(outcome: Battle.Outcome) -> void:
 	results_screen.show_results(results, battle.victory_notes, Challenges.pending)
 
 
+## The ordinary win cue over the battle music, as Results opens. The final
+## battle keeps its own cadence or silence. The field music saved when the
+## fight began is untouched, so leaving restores it exactly, and nothing waits
+## on the cue. A cue that isn't in the soundtrack is skipped.
+func _play_victory_cue() -> void:
+	var key: StringName = MusicManager.config.victory_cue
+	if keep_music_on_victory or not _restore_music or MusicManager.manifest.get_cue(key) == null:
+		return
+	MusicManager.play_then(key, MusicManager.config.victory_bed_cue, MusicManager.config.victory_cue_fade,
+			MusicManager.config.victory_cue_volume_db)
+
+
 func _leave(outcome: Battle.Outcome) -> void:
 	GameState.party.locked = false
 	var won: bool = outcome == Battle.Outcome.VICTORY
@@ -1537,7 +1549,10 @@ func _rest(who: Combatant) -> void:
 	var sprite: Node2D = _sprites.get(who)
 	if sprite == null:
 		return
-	if who.is_out() and sprite.call(&"set_pose", &"down"):
+	if who.is_out() and (sprite.call(&"set_pose", &"down") or sprite.call(&"set_pose", &"defeat")):
+		return
+	# Drawn back for the blow everyone can see coming.
+	if not who.is_party() and battle.is_charging(who) and sprite.call(&"set_pose", &"windup"):
 		return
 	if who.state.health * 4 < who.state.get_max_health() and sprite.call(&"set_pose", &"winded"):
 		return
@@ -1787,6 +1802,8 @@ func _on_ended(outcome: Battle.Outcome) -> void:
 			_show_message("Defeated...")
 	if _from_map:
 		_settle_fight(outcome)
+		if outcome == Battle.Outcome.VICTORY and results_screen != null:
+			_play_victory_cue()
 	mode = Mode.ENDED
 	_guard.arm(&"interact")
 
@@ -1864,12 +1881,15 @@ func _refresh() -> void:
 					+ ("  OPEN" if enemy.exposed and not enemy.is_out() else "")
 			label.add_theme_color_override(&"font_color",
 					WINDUP_COLOR if battle.is_charging(enemy) and not enemy.is_out() else ENEMY_COLOR)
+			if label.has_meta(&"below"):
+				_place_name_below(label)
 			# Beside the sprite, not across it: a long name grows leftwards.
-			if battle.enemies.size() > 1:
+			elif battle.enemies.size() > 1:
 				var column: float = label.get_meta(&"column")
 				var width: float = label.get_combined_minimum_size().x
 				label.position.x = minf(column - 58.0, column - 12.0 - width)
-		_sprites[enemy].modulate.a = 0.35 if enemy.is_out() else 1.0
+		var shown_down: bool = _show_enemy_state(enemy)
+		_sprites[enemy].modulate.a = 0.35 if enemy.is_out() and not shown_down else 1.0
 	if _escalation_label != null and battle.firearms != null:
 		var line: String = battle.firearms.describe()
 		var names := PackedStringArray()
@@ -1882,6 +1902,34 @@ func _refresh() -> void:
 		_escalation_label.add_theme_color_override(&"font_color", [Color(0.7, 0.75, 0.8), Color(1, 0.8, 0.3),
 				Color(1, 0.35, 0.3)][battle.firearms.state])
 	_refresh_mind()
+
+
+## An enemy with drawn poses goes down where they stood, and draws back while
+## a big one is on its way. Returns whether they are shown down.
+func _show_enemy_state(enemy: Combatant) -> bool:
+	var sprite: Node2D = _sprites[enemy]
+	var pose: StringName = sprite.call(&"get_pose")
+	var winding_up: bool = battle.is_charging(enemy) and not enemy.is_out()
+	if (pose == &"" and (enemy.is_out() or winding_up)) or (pose == &"windup" and not winding_up):
+		_rest(enemy)
+		pose = sprite.call(&"get_pose")
+	# The last blow shows first, then they drop.
+	return pose in [&"defeat", &"down"] or (pose == &"hit" and _has_defeat(enemy))
+
+
+func _has_defeat(enemy: Combatant) -> bool:
+	var frames: SpriteFrames = enemy.state.data.battle_frames
+	return frames != null and (frames.has_animation(&"pose_defeat") or frames.has_animation(&"pose_down"))
+
+
+## Two drawn enemies side by side: names under their feet, growing away from
+## each other, so neither a name nor its marks cross a body.
+func _place_name_below(label: Label) -> void:
+	var column: float = label.get_meta(&"column")
+	if label.get_meta(&"below") == 0:
+		label.position.x = column - 28.0
+	else:
+		label.position.x = column + 28.0 - label.get_combined_minimum_size().x
 
 
 ## Redraws the strip: party portraits, enemy initials, the one acting now
@@ -2054,6 +2102,11 @@ func _build() -> void:
 		bar.position = at + Vector2(-58, -20) if count > 1 else at + Vector2(-20, 20)
 		add_child(bar)
 		_enemy_bars[enemy] = bar
+		if count == 2 and enemy.state.data.battle_frames != null:
+			name_label.set_meta(&"below", i)
+			name_label.position.y = at.y + 1.0
+			_place_name_below(name_label)
+			bar.position = at + Vector2(-15, 15)
 	for member: Combatant in battle.party:
 		var tint: Color = Color.WHITE if member.state.data.battle_frames != null else Color(0.7, 0.9, 1)
 		_sprites[member] = _sprite(PARTY_SPOTS[member.slot], Direction8.WEST, tint,

@@ -113,7 +113,7 @@ func _initialize() -> void:
 	counter_guy.set(&"shop", load(SHOP))
 	counter_guy.set(&"shop_menu", shop_menu)
 
-	Parts.add_room_art(root, world, "pizzeria", ["Counter", "Table1", "Table2"])
+	Parts.add_scaled_shop(root, world, "pizzeria", {"counter": "Counter", "table_1": "Table1", "table_2": "Table2"})
 
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)

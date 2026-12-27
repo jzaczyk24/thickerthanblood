@@ -19,6 +19,16 @@ extends RefCounted
 
 const P := preload("res://src/levels/prologue/prologue_scene.gd")
 
+## Where to stand in the Morales kitchen: by Dad and the board, at the garage
+## door, on the way back past Mom, and on the mat.
+const GARAGE_YARD: Vector2 = Vector2(272, 236)
+const GARAGE_DOOR: Vector2 = Vector2(90, 186)
+const GARAGE_MOM: Vector2 = Vector2(200, 240)
+const GARAGE_MAT: Vector2 = Vector2(320, 352)
+## In Malba: the foot of the stairs and of the garden door.
+const MALBA_STAIRS: Vector2 = Vector2(606, 196)
+const MALBA_BACK_DOOR: Vector2 = Vector2(78, 196)
+
 var tree: SceneTree
 ## Called with a beat name at moments worth a screenshot.
 var on_beat: Callable = func(_name: String) -> void: pass
@@ -85,6 +95,14 @@ func player() -> Player:
 	return level().player
 
 
+## The clock the waits below give up by. A film renders slower than real
+## time, so it counts game time instead.
+func now_ms() -> int:
+	if OS.has_feature("movie"):
+		return Engine.get_physics_frames() * 1000 / Engine.physics_ticks_per_second
+	return Time.get_ticks_msec()
+
+
 func frames(count: int) -> void:
 	for i: int in count:
 		await tree.physics_frame
@@ -92,8 +110,8 @@ func frames(count: int) -> void:
 
 ## Waits until [param path] is the current scene and the player can move.
 func arrive(path: String, max_seconds: float = 30.0) -> bool:
-	var start: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	var start: int = now_ms()
+	while now_ms() - start < max_seconds * 1000.0:
 		var scene: Node = tree.current_scene
 		if scene != null and scene.scene_file_path == path and scene.is_node_ready() and (scene as Level).player.controls_enabled:
 			await frames(2)
@@ -105,8 +123,8 @@ func arrive(path: String, max_seconds: float = 30.0) -> bool:
 
 ## Waits until [param path] is the current scene, ready.
 func reach(path: String, max_seconds: float = 40.0) -> bool:
-	var start: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	var start: int = now_ms()
+	while now_ms() - start < max_seconds * 1000.0:
 		var scene: Node = tree.current_scene
 		if scene != null and scene.scene_file_path == path and scene.is_node_ready():
 			await frames(2)
@@ -118,8 +136,8 @@ func reach(path: String, max_seconds: float = 40.0) -> bool:
 
 ## Waits until the player can move again (a staged moment finished).
 func until_free(max_seconds: float = 30.0) -> bool:
-	var start: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	var start: int = now_ms()
+	while now_ms() - start < max_seconds * 1000.0:
 		if level() != null and player().controls_enabled and not level().dialogue_box.is_open():
 			await frames(2)
 			if player().controls_enabled and not level().dialogue_box.is_open():
@@ -131,8 +149,8 @@ func until_free(max_seconds: float = 30.0) -> bool:
 
 ## Waits until the dialogue box opens.
 func until_talking(max_seconds: float = 30.0) -> bool:
-	var start: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	var start: int = now_ms()
+	while now_ms() - start < max_seconds * 1000.0:
 		if level() != null and level().dialogue_box.is_open():
 			return true
 		await tree.physics_frame
@@ -142,9 +160,9 @@ func until_talking(max_seconds: float = 30.0) -> bool:
 
 ## Answers whatever is said until the player can move again.
 func settle(max_seconds: float = 30.0) -> bool:
-	var start: int = Time.get_ticks_msec()
+	var start: int = now_ms()
 	var calm: int = 0
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	while now_ms() - start < max_seconds * 1000.0:
 		var scene: PrologueScene = level()
 		if scene != null and scene.is_node_ready() and scene.dialogue_box.is_open():
 			await talk()
@@ -287,7 +305,7 @@ func garage(options: Dictionary) -> void:
 		if not flag(&"pro_shoes_seen"):
 			fail("didn't look at the shoes")
 	# Toward Dad and the board: "Get that end, would you?"
-	await place(Vector2(270, 276))
+	await place(GARAGE_YARD)
 	await settle()
 	await use_prop(node("Board"), Vector2.DOWN)
 	await settle()
@@ -299,15 +317,15 @@ func garage(options: Dictionary) -> void:
 		if options.get("dad_again", true):
 			await use_npc(node("Dad"), Vector2.LEFT)
 			await settle()
-	await place(Vector2(90, 256), Vector2.UP)
+	await place(GARAGE_DOOR, Vector2.UP)
 	if not flag(&"pro_garage_checked"):
 		fail("garage not checked")
-	await place(Vector2(200, 300))
+	await place(GARAGE_MOM)
 	await settle()
 	if not flag(&"pro_mom_hint"):
 		fail("Mom never said where the hand truck is")
 	on_beat.call("1_way_out")
-	await place(Vector2(300, 352), Vector2.DOWN)
+	await place(GARAGE_MAT, Vector2.DOWN)
 
 
 ## Dad's palms by the stove: left, left, right. The first right sails past;
@@ -332,8 +350,8 @@ func lesson() -> void:
 
 
 func _until(done: Callable, max_seconds: float) -> bool:
-	var start: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < max_seconds * 1000.0:
+	var start: int = now_ms()
+	while now_ms() - start < max_seconds * 1000.0:
 		if done.call():
 			return true
 		await tree.physics_frame
@@ -501,14 +519,14 @@ func kitchen_evening() -> void:
 	await settle()
 	if not flag(&"pro_called_home"):
 		fail("never called home")
-	await place(Vector2(610, 262), Vector2.RIGHT)
+	await place(MALBA_STAIRS, Vector2.RIGHT)
 
 
 func left_channel(options: Dictionary) -> void:
 	if not await arrive(P.ALEX_ROOM):
 		return
 	on_beat.call("5_alex_room")
-	await use_prop(node("Wire"), Vector2.RIGHT)
+	await use_prop(node("Wire"), Vector2.DOWN)
 	await settle()
 	if not flag(&"pro_wire_held"):
 		fail("Alex isn't holding the wire")
@@ -553,10 +571,10 @@ func morning(options: Dictionary) -> void:
 		fail("couldn't put the phone back")
 	await settle()
 	# Ettore comes down. Approach him.
-	var start: int = Time.get_ticks_msec()
-	while not level().get("_ettore_waiting") and Time.get_ticks_msec() - start < 20000:
+	var start: int = now_ms()
+	while not level().get("_ettore_waiting") and now_ms() - start < 20000:
 		await tree.physics_frame
-	await place(Vector2(352, 300))
+	await place(Vector2(352, 250))
 	if await until_talking():
 		await talk()
 	if await until_talking():
@@ -601,7 +619,7 @@ func bakery_stop() -> void:
 func drawer() -> void:
 	if not await arrive(P.MALBA_HOUSE, 60.0):
 		return
-	await place(Vector2(610, 262), Vector2.RIGHT)
+	await place(MALBA_STAIRS, Vector2.RIGHT)
 	# Alex says it as Sergio comes in, before he has control.
 	if not await reach(P.ALEX_ROOM):
 		return
@@ -630,7 +648,7 @@ func twelve_years_later(options: Dictionary) -> void:
 	await settle()
 	if not flag(&"pro_plates_asked"):
 		fail("Ettore never asked for the plates")
-	await place(Vector2(530, 275))
+	await place(Vector2(530, 196))
 	await settle()
 	if not flag(&"pro_mirror_passed"):
 		fail("didn't stop at the mirror")
@@ -646,13 +664,13 @@ func twelve_years_later(options: Dictionary) -> void:
 	await settle()
 	await use_prop(node("BySink"), Vector2.DOWN)
 	await frames(4)
+	await until_free()
 	if options.get("exit", "stay") == "stay":
 		await use_prop(node("Towel"), Vector2.DOWN)
 	else:
-		await place(Vector2(600, 300))
-		await place(Vector2(632, 300), Vector2.RIGHT)
-	var start: int = Time.get_ticks_msec()
-	while not flag(&"pro_complete") and Time.get_ticks_msec() - start < 40000:
+		await use_prop(node("FollowAlex"), Vector2.LEFT)
+	var start: int = now_ms()
+	while not flag(&"pro_complete") and now_ms() - start < 40000:
 		if level().dialogue_box.is_open():
 			await talk()
 		await tree.physics_frame
@@ -663,4 +681,4 @@ func twelve_years_later(options: Dictionary) -> void:
 	await settle()
 	if not options.get("leave", true):
 		return
-	await place(Vector2(118, 264), Vector2.UP)
+	await place(MALBA_BACK_DOOR, Vector2.UP)

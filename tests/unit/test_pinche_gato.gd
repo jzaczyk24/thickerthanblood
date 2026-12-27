@@ -325,18 +325,51 @@ func test_achievement_toast_shows_it() -> void:
 
 # ---- the Can of Tuna (key item) -----------------------------------------------------------
 
-func test_tuna_is_a_free_key_item_given_once() -> void:
+func test_tuna_price_and_balances() -> void:
+	# [money before, money left, waived]
+	for row: Array in [[0, 0, true], [99, 99, true], [100, 0, false], [101, 1, false]]:
+		GameState.reset()
+		_play_to(4)
+		GameState.money = row[0]
+		var lines: PackedStringArray = _talk("bodega_counter.txt")
+		assert_eq(GameState.money, row[1], "balance from %d" % row[0])
+		assert_eq(GameState.inventory.get_count(TUNA), 1, "one can at %d" % row[0])
+		assert_eq(_stage(), 5)
+		assert_eq(GameState.is_flag_set(WorldEvents.TUNA_WAIVED), row[2])
+		assert_eq(lines.has("Clerk: ..."), row[2], "writing slot only when waived")
+		assert_true(not lines.has("The clerk gives Sergio the tuna free of charge on this occasion."))
+	assert_eq(TUNA.price, 0, "still not sellable")
+
+
+func test_tuna_is_sold_once() -> void:
 	_play_to(4)
-	var money: int = GameState.money
+	GameState.money = 500
 	_talk("bodega_counter.txt")
-	assert_true(GameState.inventory.has(TUNA))
-	assert_eq(GameState.inventory.get_count(TUNA), 1)
-	assert_eq(GameState.money, money, "costs nothing")
-	assert_eq(TUNA.price, 0)
-	# The clerk's offer is gone and a second ask can't duplicate it.
-	GameState.set_flag(Quests.stage_flag(QUEST), 4)
+	assert_eq(GameState.money, 400)
+	_talk("bodega_counter.txt")
 	WorldEvents.handle(&"give_can_of_tuna")
-	assert_eq(GameState.inventory.get_count(TUNA), 1, "once only")
+	assert_eq([GameState.money, GameState.inventory.get_count(TUNA), _stage()], [400, 1, 5], "repeat talk")
+	GameState.set_location(GameState.FIRST_LEVEL, &"")
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(SaveGame.snapshot(GameState, Vector2.ZERO, Vector2.DOWN)))
+	GameState.reset()
+	assert_true(SaveGame.restore(GameState, saved))
+	_talk("bodega_counter.txt")
+	assert_eq([GameState.money, GameState.inventory.get_count(TUNA), _stage()], [400, 1, 5], "after reload")
+	_talk("pinche_gato_pippo.txt")
+	assert_eq(_stage(), 6)
+	assert_true(not GameState.inventory.has(TUNA), "consumed")
+	_talk("bodega_counter.txt")
+	assert_eq([GameState.money, GameState.inventory.get_count(TUNA)], [400, 0], "no second can")
+	_talk("pinche_gato_russo.txt")
+	assert_true(Quests.is_done(QUEST), "the meal")
+	assert_eq(GameState.money, 400, "no reward money")
+
+
+func test_tuna_event_only_at_stage_four() -> void:
+	_play_to(3)
+	GameState.money = 500
+	WorldEvents.handle(&"give_can_of_tuna")
+	assert_eq([GameState.money, GameState.inventory.get_count(TUNA), _stage()], [500, 0, 3])
 
 
 func test_key_item_rules() -> void:
@@ -378,7 +411,7 @@ func test_tuna_survives_save_and_load_at_stage_five() -> void:
 	assert_true(SaveGame.restore(GameState, SaveGame.read()))
 	assert_true(GameState.inventory.has(TUNA), "tuna restored")
 	assert_eq(_stage(), 5)
-	assert_true(GameState.is_looted(WorldEvents.TUNA_LOOT), "and still not given twice")
+	assert_true(GameState.is_looted(WorldEvents.TUNA_LOOT), "and still not sold twice")
 	WorldEvents.handle(&"give_can_of_tuna")
 	assert_eq(GameState.inventory.get_count(TUNA), 1)
 
@@ -594,6 +627,97 @@ func test_the_old_man_walks_over_when_he_speaks_up() -> void:
 		await tree.physics_frame
 	assert_vec_almost_eq(old_man.global_position, walk.to, 0.5)
 	assert_true(yard.distance_to(walk.to) > 16.0)
+
+
+## Playtest 06: he waits in a backyard with a way through the hedge to where
+## he walks, and stays wherever he is on return.
+func test_the_old_man_waits_in_the_back_yard() -> void:
+	var level: Level = await _go(ROAD, &"from_150th_north")
+	var old_man: Npc = level.find_child("OldMan", true, false) as Npc
+	var yard: Vector2 = old_man.global_position
+	var walk: WalkOnEvent = old_man.get_node(^"WalkOver")
+	var car: Node2D = level.find_child("DrivewayCar", true, false) as Node2D
+	var buildings: TileMapLayer = level.find_child("Buildings", true, false) as TileMapLayer
+	var hedge_row: int = 27
+	assert_true(yard.y > (hedge_row + 1) * 32.0, "behind the hedge: %s" % yard)
+	assert_true(yard.y > car.global_position.y + 90.0, "well back from the car")
+	assert_true(buildings.get_cell_source_id(Vector2i(52, hedge_row)) != -1, "hedge")
+	# The way he walks, checked with the player's footprint, is open.
+	assert_true(not walk.via.is_empty(), "round the car, not through it")
+	var from: Vector2 = yard
+	for corner: Vector2 in walk.via + PackedVector2Array([walk.to]):
+		var hit := KinematicCollision2D.new()
+		level.player.collision_mask &= ~4 # people, himself included
+		assert_true(not level.player.test_move(Transform2D(0.0, from), corner - from, hit), "clear from %s to %s: %s" % [from, corner, hit.get_collider()])
+		from = corner
+	assert_vec_almost_eq(old_man.global_position, yard, 0.5, "not before he is cued")
+
+
+## Plays the after-fight lines in the level's box, confirming through them.
+func _after_fight_in(level: Level) -> void:
+	for i: int in 600:
+		if not level.dialogue_box.is_open():
+			return
+		Input.action_press(&"interact")
+		await physics_frames(2)
+		Input.action_release(&"interact")
+		await physics_frames(2)
+
+
+func test_the_tough_guys_run_off_after_the_exchange() -> void:
+	_play_to(2)
+	_win_fight()
+	GameState.after_fight_dialogue = FIGHT.after_dialogue
+	Sfx.played.clear()
+	var level: Level = await _go(ROAD, &"from_150th_north")
+	var men: Array[Npc] = [level.find_child("ToughGuy1", true, false), level.find_child("ToughGuy2", true, false)]
+	var exits: Array[ToughGuyExit] = []
+	for man: Npc in men:
+		exits.append(man.get_node(^"Exit") as ToughGuyExit)
+		assert_true(man.visible, "there for the exchange")
+	for i: int in 60:
+		if level.dialogue_box.is_open():
+			break
+		await tree.physics_frame
+	assert_true(level.dialogue_box.is_open(), "the exchange plays")
+	await _after_fight_in(level)
+	assert_true(Sfx.played.has(&"meow"), "Pippo's meow")
+	assert_eq(_stage(), 3)
+	await physics_frames(10)
+	for i: int in men.size():
+		assert_true(men[i].visible and exits[i].running, "running, not vanished")
+		assert_eq(men[i].collision_layer, 0, "blocks nobody")
+		assert_true(not (men[i].get_node(^"%Interactable") as Interactable).enabled, "no talk")
+		var end: Vector2 = exits[i].route[exits[i].route.size() - 1]
+		assert_true(end.x > 96 * 32.0, "off the east edge: %s" % end)
+		assert_true(exits[i].route[0].y < men[i].global_position.y + 1.0, "out to the street first")
+	assert_true(level.player._locks.is_empty(), "the player is free")
+	for i: int in 900:
+		if not exits[0].running and not exits[1].running:
+			break
+		await tree.physics_frame
+	for man: Npc in men:
+		assert_true(not man.visible, "gone once out")
+	level.free()
+	tree.current_scene = null
+	level = await _go(ROAD, &"from_150th_north")
+	assert_true(not (level.find_child("ToughGuy1", true, false) as CanvasItem).visible, "gone for good")
+	assert_true(WorldEvents.requested_fight == null)
+
+
+## Won but the exchange never played: the level plays it, so stage 2 can't stick.
+func test_a_won_fight_without_its_exchange_recovers() -> void:
+	_play_to(2)
+	_win_fight()
+	GameState.after_fight_dialogue = ""
+	var level: Level = await _go(ROAD, &"from_150th_north")
+	for i: int in 60:
+		if level.dialogue_box.is_open():
+			break
+		await tree.physics_frame
+	assert_true(level.dialogue_box.is_open(), "the exchange plays")
+	await _after_fight_in(level)
+	assert_eq(_stage(), 3)
 
 
 func test_streets_connect_both_ways() -> void:

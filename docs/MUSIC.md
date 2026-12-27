@@ -43,6 +43,16 @@ plays Before Eleven at -3 dB, and New Game fades it out over 1.5 s as the 1990 p
 opens; to change it, set `title_cue` and `title_volume_db` there
 (add a new composition to the manifest first). No code changes.
 
+Short cues from Playtest 06. James approved take A for the kitchen and the win and results mix; the
+approved recordings are in PR 77 (`docs/pt06/README.md`):
+
+| Key | Where |
+|---|---|
+| `kitchen_keys` (take A, approved) | The Morales kitchen on the first morning |
+| `kitchen_pulse` (take B) | Unused prototype, kept so its number stays taken |
+| `ordinary_win` | Once, when an ordinary fight is won |
+| `results_bed` | Loops quietly under the results screen, after `ordinary_win` |
+
 ## The title's opening
 
 The title plays James's Logic studio mix of Before Eleven from the manifest (d5a866c).
@@ -82,6 +92,7 @@ MusicManager.push_override(&"under_my_roof")  # temporary music; saves what was 
 MusicManager.pop_override()                   # ... and brings it back from where it was
 MusicManager.play_one_shot(&"continue")       # once, then silence
 MusicManager.play_confirmation(&"continue")   # once; the next scene's music waits for it
+MusicManager.play_then(&"ordinary_win", &"results_bed")  # once, then loops the second
 MusicManager.pause() / MusicManager.resume()
 MusicManager.set_music_volume(0.8) / MusicManager.set_muted(true)   # saved to user://settings.cfg
 ```
@@ -108,6 +119,12 @@ the switch lands on a four-bar line in I and III (four bars of 3/4 in III) and a
 double time), as the score's notes ask. `Align.BAR`, `Align.BEAT` and `Align.NOW` are there
 for other uses. A later request replaces a queued one; asking for what's already playing
 cancels it.
+
+## Street sounds
+
+`StreetSound` (`src/world/neighborhood/street_sound.gd`) is a small positional sound a street
+person makes: a shop bell, leaves, a vehicle. They are quiet, tied to the visible action, and
+heard only near it. They don't touch the music.
 
 ## Auditioning (debug builds only)
 

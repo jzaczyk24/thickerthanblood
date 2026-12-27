@@ -18,7 +18,8 @@ func test_every_whitestone_townsperson_wears_a_drawn_figure() -> void:
 			var npc: Npc = node as Npc
 			if npc == null or npc.name in ["StickKid", "Goalie", "PersonalStory"]:
 				continue
-			assert_true(npc.frames != null and npc.frames.resource_path.begins_with("res://assets/characters/townsfolk/"),
+			var from: String = npc.frames.resource_path if npc.frames != null else ""
+			assert_true(from.begins_with("res://assets/characters/townsfolk/") or from.begins_with("res://assets/sprites/pt06/"),
 					"%s in %s" % [npc.name, path.get_file()])
 			drawn += 1
 		level.free()

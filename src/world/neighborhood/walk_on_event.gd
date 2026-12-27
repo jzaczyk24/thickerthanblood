@@ -6,6 +6,8 @@ extends Node
 
 @export var dialogue_box: DialogueBox
 @export var event: StringName
+## Corners on the way, in level coordinates, before [member to].
+@export var via: PackedVector2Array
 ## Where they stop, in level coordinates.
 @export var to: Vector2
 ## Which way they face once there, as a [Direction8] index.
@@ -39,5 +41,7 @@ func _on_event(event_name: StringName) -> void:
 	if npc == null:
 		return
 	GameState.set_flag(moved_flag())
+	for corner: Vector2 in via:
+		await npc.walk_to(corner)
 	await npc.walk_to(to)
 	npc.face(facing_after)

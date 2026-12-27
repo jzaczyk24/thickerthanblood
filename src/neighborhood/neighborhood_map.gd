@@ -230,16 +230,20 @@ func _process(delta: float) -> void:
 		_tag.position = Vector2(8.0, 8.0)
 
 
-## Marks the shops on screen as found.
+## Marks the shops on screen, or whose sign is, as found.
 func _notice_places() -> void:
 	if map_id == "" or not level.player.controls_enabled:
 		return
 	var at: Vector2 = player_spot()
 	for place: Dictionary in hood.places:
 		if place["map"] == map_id:
-			var gap: Vector2 = (hood.shared_cell(place) - at).abs()
-			if gap.x <= SEEN_TILES.x and gap.y <= SEEN_TILES.y:
+			if _in_sight(hood.shared_cell(place) - at) or (place.has("sign")
+					and _in_sight(hood.shared_cell({"map": map_id, "cell": place["sign"]}) - at)):
 				GameState.set_flag(found_flag(place["id"]))
+
+
+static func _in_sight(gap: Vector2) -> bool:
+	return absf(gap.x) <= SEEN_TILES.x and absf(gap.y) <= SEEN_TILES.y
 
 
 func _build_tag() -> void:

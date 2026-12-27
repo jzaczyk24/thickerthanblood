@@ -3153,5 +3153,225 @@
       "closet 86",
       "partition 201"
     ]
+  },
+  "juniper_valley": {
+    "canvas": [
+      448,
+      320
+    ],
+    "units": "room px",
+    "walk": [
+      [
+        224,
+        285
+      ],
+      [
+        224,
+        227
+      ],
+      [
+        128,
+        211
+      ],
+      [
+        128,
+        211
+      ],
+      [
+        224,
+        227
+      ],
+      [
+        224,
+        306
+      ]
+    ],
+    "objects": [
+      {
+        "id": "prop_0",
+        "base": [
+          128,
+          180
+        ],
+        "pivot": [
+          96,
+          99
+        ],
+        "size": [
+          192,
+          99
+        ],
+        "footprint": [
+          32,
+          156,
+          192,
+          24
+        ],
+        "hand": [
+          128,
+          135
+        ],
+        "sort_y": 180,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_1",
+        "base": [
+          336,
+          120
+        ],
+        "pivot": [
+          80,
+          62
+        ],
+        "size": [
+          160,
+          62
+        ],
+        "footprint": [
+          256,
+          96,
+          160,
+          24
+        ],
+        "hand": [],
+        "sort_y": 120,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "prop_2",
+        "base": [
+          58,
+          160
+        ],
+        "pivot": [
+          10,
+          30
+        ],
+        "size": [
+          20,
+          30
+        ],
+        "footprint": [
+          48,
+          130,
+          20,
+          30
+        ],
+        "hand": [],
+        "sort_y": 160,
+        "visible": true,
+        "occlusion": "y_sort"
+      },
+      {
+        "id": "grill",
+        "base": [
+          83,
+          96
+        ],
+        "pivot": [
+          48,
+          65
+        ],
+        "size": [
+          96,
+          65
+        ],
+        "footprint": [],
+        "hand": [],
+        "sort_y": 96,
+        "visible": true,
+        "occlusion": "overlay"
+      },
+      {
+        "id": "slicer",
+        "base": [
+          228,
+          96
+        ],
+        "pivot": [
+          39,
+          42
+        ],
+        "size": [
+          78,
+          42
+        ],
+        "footprint": [],
+        "hand": [],
+        "sort_y": 96,
+        "visible": true,
+        "occlusion": "overlay"
+      }
+    ],
+    "casts": [
+      [
+        "juniper_counter",
+        128,
+        154,
+        "idle_s",
+        154
+      ],
+      [
+        "sergio",
+        128,
+        211,
+        "idle_n",
+        211
+      ],
+      [
+        "alex",
+        183,
+        238,
+        "idle_nw",
+        238
+      ]
+    ],
+    "landmarks": [
+      {
+        "id": "register",
+        "type": "ledge",
+        "x": 160,
+        "floor": 180,
+        "edge": 135,
+        "px": 45,
+        "previous": 30,
+        "limits": [
+          43,
+          51
+        ],
+        "status": "PASS"
+      }
+    ],
+    "review": "BLOCKED: live scene, input and contact checks pending",
+    "targets": {
+      "service": [
+        128,
+        203
+      ],
+      "exit": [
+        224,
+        314
+      ],
+      "clerk": [
+        128,
+        154
+      ],
+      "nearest_feet": [
+        128,
+        211
+      ]
+    },
+    "solids": [
+      [
+        32,
+        180,
+        192,
+        12
+      ]
+    ],
+    "display_extents": []
   }
 }

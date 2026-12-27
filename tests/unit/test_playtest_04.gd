@@ -113,7 +113,8 @@ func test_the_three_of_them_sit_on_the_bed() -> void:
 	tree.physics_frame.disconnect(watch)
 	assert_eq(walk.get(&"failures"), PackedStringArray())
 	assert_true(seen.get("listening", 999.0) < 40.0, "the boys sit together: %s" % str(seen))
-	assert_true(seen.get("beside", 999.0) < 32.0, "Sergio ends up beside Ettore: %s" % str(seen))
+	# James's seats on the people-size bed are 39 px apart (docs/pt06/README.md).
+	assert_true(seen.get("beside", 999.0) < 40.0, "Sergio ends up beside Ettore: %s" % str(seen))
 
 
 func test_alex_says_top_ones_yours_as_sergio_comes_in_once() -> void:
@@ -144,9 +145,11 @@ func test_the_plates_sit_on_the_counter_and_the_request_is_not_repeated() -> voi
 	assert_true((level.get_node("%Cabinet") as StoryProp).is_interactive(), "the cupboard works after Continue")
 	var plates: StoryProp = level.get_node("%Plates")
 	var drawn := Rect2(plates.position + plates.art_rect.position, plates.art_rect.size)
-	# The painted worktop runs from y 150 to the cabinet fronts at y 165.
-	assert_true(drawn.end.y >= 150.0 and drawn.end.y <= 165.0, "on the worktop: %s" % drawn.end.y)
-	assert_true((level.get_node("%BySink") as StoryProp).position.y > 200.0, "set down from the floor")
+	# The painted worktop runs from y 124 to its front edge at y 137, and the
+	# floor starts at y 180 (Playtest 06, people-size kitchen).
+	assert_true(drawn.end.y >= 124.0 and drawn.end.y <= 137.0, "on the worktop: %s" % drawn.end.y)
+	var by_sink := level.get_node("%BySink") as StoryProp
+	assert_true(by_sink.position.y + by_sink.reach.y / 2.0 > 180.0, "set down from the floor")
 
 
 func test_the_mans_stage_directions_are_played_not_printed() -> void:

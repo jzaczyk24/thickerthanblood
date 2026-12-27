@@ -110,7 +110,9 @@ func test_movements_change_volkov_and_settle_sergio() -> void:
 
 func test_placeholder_enemies_keep_their_tint() -> void:
 	var combat: CombatScene = load("res://src/combat/combat_scene.tscn").instantiate()
-	combat.setup([load("res://data/enemies/placeholder_enemy.tres")] as Array[CharacterData], CharacterState.new(load("res://data/characters/player.tres")), Inventory.new())
+	var bare: CharacterData = (load("res://data/enemies/placeholder_enemy.tres") as CharacterData).duplicate() as CharacterData
+	bare.battle_frames = null
+	combat.setup([bare] as Array[CharacterData], CharacterState.new(load("res://data/characters/player.tres")), Inventory.new())
 	scratch.add_child(combat)
 	await tree.process_frame
 	var enemy: Combatant = combat.battle.enemies[0]

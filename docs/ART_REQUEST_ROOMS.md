@@ -55,6 +55,45 @@ shadow). Nothing bright or detailed enough to look walkable. No signs.
 The apartment covers 64, 0, 512, 384; `surround_apartment.png` if you want one for it too.
 Jimmy's Pizza fills the screen and needs none.
 
+## Corpodega and Juniper interiors (in review, 2026-12-26)
+
+Corpodega's door stays on the lot side, so its painted front can't be seen from the street.
+Its interior carries the look instead. The [Corpodega interior](pt06/bodega/after.png) uses the existing bodega scene.
+[Juniper Valley](pt06/juniper_valley/after.png) now has its own room and counter man.
+
+### Shop handoff for Claude
+
+Both rooms use the existing door, shop, trigger and collision positions. Keep the north-facing
+Corpodega front as concept art. The western deli and Juniper share only the room geometry,
+surround and coffee urn design. Regenerate Juniper with `tools/build_whitestone.gd`.
+Use [room coordinates](pt06/rooms.json) for pivots and sorting. Both ledges measure 45 px.
+
+| Room | Clerk feet | Near edge y | Customer feet | Check |
+|---|---|---|---|---|
+| [Corpodega](pt06/bodega/measured.png) | 112, 186 | 167 | 112, 243 | Walk around the shelf ends and check the tuna pickup. |
+| [Juniper](pt06/juniper_valley/measured.png) | 128, 154 | 135 | 128, 211 | Check Alex at the counter and return through the south exit. |
+
+The stills and walk clips are staged. Juniper uses `idle_s` in game. The [sandwich pose](pt06/juniper_valley/contact.png)
+shows how to draw his hands over the counter for an optional serving animation. Blink, serve
+and gesture frames are included. No new shop behavior or dialogue is required.
+
+| | Corpodega | Juniper Valley Deli and Grill |
+|---|---|---|
+| Room size now | 512 x 384 | 448 x 320 |
+| Exit | bottom centre | bottom centre |
+| Needs | counter, clerk's side, coolers, shelves | counter, clerk's side, whatever the deli should show, plus the counter man |
+
+Either room can change size or layout to suit the painting. What the game needs from the art:
+
+- Native pixels, no scaling. An adult stands 79 px tall ([scale standard](production/scale.md)).
+- Near edge of the service counter 43 to 51 px above the counter's own floor line.
+- Empty floor and walls as one picture (`back.png`), and each thing a person can stand behind or
+  in front of as its own transparent PNG.
+- Clear floor in front of the counter for two people, and a clear way to the exit.
+- Fictional brands only. Leave a sign, price or notice blank if its words aren't settled.
+
+Put them in `assets/environment/pt06/bodega/` and `assets/environment/pt06/juniper_valley/`.
+
 ## Where to put them
 
 `assets/environment/whitestone/interiors/apartment/` for A, and

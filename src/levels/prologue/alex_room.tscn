@@ -1,11 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/levels/prologue/alex_room.gd" id="1_9ccd9"]
-[ext_resource type="Texture2D" path="res://assets/environment/prologue/bedrooms.png" id="2_94ccc"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/alex_room/back.png" id="2_1d433"]
 [ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_d652d"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="4_db2e3"]
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="5_2d5c3"]
-[ext_resource type="Texture2D" path="res://assets/environment/prologue/derived/props/laundry.png" id="6_616cd"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/alex_room/window_dim.png" id="6_4e877"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/alex_room/tape.png" id="7_6392b"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/alex_room/laundry.png" id="8_fcd4d"]
+[ext_resource type="Texture2D" path="res://assets/environment/pt06/alex_room/top_drawer.png" id="9_65d81"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="7_1c9b1"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/alex_1990_frames.tres" id="8_eb067"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/prologue/ettore_1990_frames.tres" id="9_298a2"]
@@ -13,10 +16,6 @@
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="11_f3963"]
 [ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="12_f8119"]
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="13_c1306"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_56da8"]
-atlas = ExtResource("2_94ccc")
-region = Rect2(0, 0, 1182, 665)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_a25bd"]
 normal = Vector2(0, 1)
@@ -45,19 +44,8 @@ mouse_filter = 2
 color = Color(0.08, 0.08, 0.09, 1)
 
 [node name="Backdrop" type="Sprite2D" parent="Ground" unique_id=695653571]
-texture_filter = 2
-scale = Vector2(0.54145515, 0.5413534)
-texture = SubResource("AtlasTexture_56da8")
+texture = ExtResource("2_1d433")
 centered = false
-
-[node name="WindowDim" type="ColorRect" parent="Ground" unique_id=884530421]
-unique_name_in_owner = true
-offset_left = 256.0
-offset_top = 14.0
-offset_right = 352.0
-offset_bottom = 138.0
-mouse_filter = 2
-color = Color(0.02, 0.03, 0.12, 0)
 
 [node name="Bounds" type="StaticBody2D" parent="." unique_id=1361389415]
 collision_mask = 0
@@ -82,43 +70,76 @@ unique_name_in_owner = true
 position = Vector2(299, 311)
 
 [node name="Solid1" parent="World" unique_id=1376000433 instance=ExtResource("4_db2e3")]
-position = Vector2(320, 214)
-size = Vector2(640, 214)
+position = Vector2(320, 196)
+size = Vector2(640, 196)
 color = Color(0, 0, 0, 0)
 
 [node name="Solid2" parent="World" unique_id=1794440578 instance=ExtResource("4_db2e3")]
-position = Vector2(117, 232)
-size = Vector2(202, 18)
+position = Vector2(41.5, 218)
+size = Vector2(37, 22)
 color = Color(0, 0, 0, 0)
 
 [node name="Solid3" parent="World" unique_id=226589059 instance=ExtResource("4_db2e3")]
-position = Vector2(447, 228)
-size = Vector2(90, 14)
+position = Vector2(445, 203)
+size = Vector2(72, 7)
 color = Color(0, 0, 0, 0)
 
 [node name="Solid4" parent="World" unique_id=476450507 instance=ExtResource("4_db2e3")]
-position = Vector2(40, 262)
-size = Vector2(60, 50)
+position = Vector2(560, 296)
+size = Vector2(118, 106)
 color = Color(0, 0, 0, 0)
 
-[node name="Solid5" parent="World" unique_id=627631947 instance=ExtResource("4_db2e3")]
-position = Vector2(573, 306)
-size = Vector2(134, 198)
-color = Color(0, 0, 0, 0)
-
-[node name="Solid6" parent="World" unique_id=1030595012 instance=ExtResource("4_db2e3")]
-position = Vector2(606, 326)
-size = Vector2(68, 46)
-color = Color(0, 0, 0, 0)
-
-[node name="Wire" parent="World" unique_id=1717049666 instance=ExtResource("4_db2e3")]
+[node name="WindowDim" parent="World" unique_id=1832491965 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(50, 240)
+visible = false
+position = Vector2(295, 0)
+script = ExtResource("5_2d5c3")
+label_text = ""
+solid = false
+interactive = false
+reach = Vector2(40, 40)
+art = ExtResource("6_4e877")
+art_rect = Rect2(-46, 36, 92, 113)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(92, 12)
+color = Color(0, 0, 0, 0)
+
+[node name="Tapes" parent="World" unique_id=1500477763 instance=ExtResource("4_db2e3")]
+unique_name_in_owner = true
+position = Vector2(162, 201)
+script = ExtResource("5_2d5c3")
+label_text = ""
+solid = false
+interactive = false
+reach = Vector2(40, 40)
+art = ExtResource("7_6392b")
+art_rect = Rect2(-8, -16, 16, 10)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(16, 12)
+color = Color(0, 0, 0, 0)
+
+[node name="Crate" parent="World" unique_id=1732119291 instance=ExtResource("4_db2e3")]
+unique_name_in_owner = true
+position = Vector2(41, 204)
 script = ExtResource("5_2d5c3")
 label_text = ""
 solid = false
 interactive = true
-reach = Vector2(90, 60)
+reach = Vector2(40, 60)
+art = null
+art_rect = Rect2(0, 0, 0, 0)
+art_modulate = Color(1, 1, 1, 1)
+size = Vector2(2, 2)
+color = Color(0, 0, 0, 0)
+
+[node name="Wire" parent="World" unique_id=1717049666 instance=ExtResource("4_db2e3")]
+unique_name_in_owner = true
+position = Vector2(83, 180)
+script = ExtResource("5_2d5c3")
+label_text = ""
+solid = false
+interactive = true
+reach = Vector2(40, 70)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
@@ -127,26 +148,12 @@ color = Color(0, 0, 0, 0)
 
 [node name="Stereo" parent="World" unique_id=1324108696 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(130, 215)
+position = Vector2(127, 180)
 script = ExtResource("5_2d5c3")
 label_text = ""
 solid = false
 interactive = true
-reach = Vector2(70, 60)
-art = null
-art_rect = Rect2(0, 0, 0, 0)
-art_modulate = Color(1, 1, 1, 1)
-size = Vector2(2, 2)
-color = Color(0, 0, 0, 0)
-
-[node name="Crate" parent="World" unique_id=1732119291 instance=ExtResource("4_db2e3")]
-unique_name_in_owner = true
-position = Vector2(40, 236)
-script = ExtResource("5_2d5c3")
-label_text = ""
-solid = false
-interactive = true
-reach = Vector2(80, 80)
+reach = Vector2(44, 70)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
@@ -155,12 +162,12 @@ color = Color(0, 0, 0, 0)
 
 [node name="CassetteCase" parent="World" unique_id=2085534146 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(200, 215)
+position = Vector2(168, 180)
 script = ExtResource("5_2d5c3")
 label_text = ""
 solid = false
 interactive = true
-reach = Vector2(60, 60)
+reach = Vector2(34, 70)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
@@ -169,12 +176,12 @@ color = Color(0, 0, 0, 0)
 
 [node name="Dresser" parent="World" unique_id=1666068534 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(447, 215)
+position = Vector2(445, 180)
 script = ExtResource("5_2d5c3")
 label_text = ""
 solid = false
 interactive = true
-reach = Vector2(90, 60)
+reach = Vector2(70, 70)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
@@ -183,12 +190,12 @@ color = Color(0, 0, 0, 0)
 
 [node name="Bed" parent="World" unique_id=909924806 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(556, 304)
+position = Vector2(558, 290)
 script = ExtResource("5_2d5c3")
 label_text = ""
 solid = false
 interactive = true
-reach = Vector2(80, 40)
+reach = Vector2(110, 44)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
@@ -197,35 +204,36 @@ color = Color(0, 0, 0, 0)
 
 [node name="Laundry" parent="World" unique_id=2136127233 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(606, 238)
+position = Vector2(598, 270)
 script = ExtResource("5_2d5c3")
-label_text = "LAUNDRY"
+label_text = ""
 solid = false
 interactive = false
 reach = Vector2(40, 40)
-art = ExtResource("6_616cd")
-art_rect = Rect2(-12, -20, 24, 20)
+art = ExtResource("8_fcd4d")
+art_rect = Rect2(-18, -24, 36, 22)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(40, 14)
-color = Color(0.95, 0.95, 0.9, 1)
+size = Vector2(36, 12)
+color = Color(0, 0, 0, 0)
 
 [node name="TopDrawer" parent="World" unique_id=742406560 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(449, 148)
+visible = false
+position = Vector2(445, 160)
 script = ExtResource("5_2d5c3")
-label_text = "TOP DRAWER (EMPTY)"
+label_text = ""
 solid = false
 interactive = false
 reach = Vector2(40, 40)
-art = null
-art_rect = Rect2(0, 0, 0, 0)
+art = ExtResource("9_65d81")
+art_rect = Rect2(-26, -14, 52, 17)
 art_modulate = Color(1, 1, 1, 1)
-size = Vector2(58, 16)
+size = Vector2(52, 12)
 color = Color(0, 0, 0, 0)
 
 [node name="Alex" parent="World" unique_id=1580976254 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("7_1c9b1")]
 unique_name_in_owner = true
-position = Vector2(300, 262)
+position = Vector2(230, 246)
 dialogue_box = NodePath("../../DialogueBox")
 frames = ExtResource("8_eb067")
 

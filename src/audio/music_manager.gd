@@ -130,6 +130,9 @@ var _overrides: Array[Saved] = []
 var _positions: Dictionary[StringName, float] = {}
 var _pending: Request
 var _held: Request
+## What follows [member _opening] when it plays out ([method play_then]).
+var _opening: MusicCue
+var _following: MusicCue
 var _holding: bool = false
 var _paused: bool = false
 var _ready_done: bool = false
@@ -149,6 +152,8 @@ var _jump_at: float = 0.0
 func _init(manifest_path: String = MusicManifest.DEFAULT_PATH) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	manifest = MusicManifest.load_from(manifest_path)
+	if manifest_path == MusicManifest.DEFAULT_PATH:
+		manifest.include(MusicManifest.AUDITION_PATH)
 	for error: String in manifest.get_errors():
 		push_error("Music manifest: %s" % error)
 
@@ -294,6 +299,16 @@ func play(ref: Variant, fade: float = DEFAULT_FADE, volume_db: float = 0.0,
 	return true
 
 
+## Plays [param opening] once, at once, and [param bed] when it has played
+## out. Anything else that starts or stops the music first cancels the bed.
+func play_then(opening: Variant, bed: Variant, fade: float = DEFAULT_FADE, volume_db: float = 0.0) -> bool:
+	if not play(opening, fade, volume_db, 0.0, true):
+		return false
+	_opening = _current
+	_following = manifest.get_cue(bed)
+	return true
+
+
 ## Same as [method play]; reads better where a crossfade is the point.
 func crossfade(ref: Variant, seconds: float, volume_db: float = 0.0) -> bool:
 	return play(ref, seconds, volume_db)
@@ -305,6 +320,8 @@ func stop(fade: float = DEFAULT_FADE) -> void:
 	_cancel_pending()
 	_release_hold()
 	_held = null
+	_opening = null
+	_following = null
 	for channel: Channel in _channels:
 		if channel.is_busy():
 			_fade_out(channel, fade)
@@ -714,6 +731,8 @@ func _switch(cue: MusicCue, fade_in: float, volume_db: float, from_position: flo
 		fade_out: float = -1.0) -> void:
 	if fade_out < 0.0:
 		fade_out = fade_in
+	_opening = null
+	_following = null
 	var target: float = db_to_linear(volume_db)
 	var active: Channel = _channels[_active]
 	var other: Channel = _channels[1 - _active]
@@ -817,8 +836,12 @@ func _finish_once(channel: Channel) -> void:
 	if cue == null:
 		return
 	var was_current: bool = _current == cue and _channels[_active] == channel
+	var bed: MusicCue = _following if cue == _opening else null
 	_release(channel)
 	if not was_current or _pending != null:
+		return
+	if bed != null:
+		_switch(bed, config.bed_fade, _current_volume_db, 0.0)
 		return
 	var next: MusicCue = manifest.get_next_movement(cue)
 	if next != null:

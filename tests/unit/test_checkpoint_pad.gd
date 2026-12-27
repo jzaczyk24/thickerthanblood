@@ -118,7 +118,7 @@ func _talk_to(level: Level, who: Npc) -> void:
 		return
 	# Shop counters are walked to directly; the street wants the long way.
 	if who.shop == null:
-		await _route.go(who.global_position + Vector2(0, 40))
+		await _route.approach(who)
 	await _route._face_and_use(who.global_position + Vector2(0, -8), who)
 	assert_true(level.dialogue_box.is_open(), "%s answers" % who.name)
 

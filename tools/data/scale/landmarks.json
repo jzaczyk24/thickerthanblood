@@ -1,0 +1,1252 @@
+{
+	"about": "Playtest 06 shared scale standard: what each room's furniture should measure beside an adult, and where to measure it. Read by tests/smoke/scale_capture.gd (pictures and the measured table) and tests/unit/test_scale_standard.gd. Room pixels at 640 x 360. floor = the object's own floor contact, edge = its near working edge (never the back of a tabletop or the top of the PNG). Verdicts are worked out from the ranges; status is only for a landmark that can't be judged by them.",
+	"ruler": {
+		"frames": "res://assets/characters/sergio/sergio_frames.tres",
+		"height": 79
+	},
+	"standard": {
+		"door": {
+			"what": "Door opening, sill to inside lintel",
+			"range": [
+				92,
+				104
+			]
+		},
+		"counter": {
+			"what": "Kitchen counter or sink rim",
+			"range": [
+				39,
+				46
+			]
+		},
+		"service": {
+			"what": "Retail service ledge",
+			"range": [
+				43,
+				51
+			]
+		},
+		"tabletop": {
+			"what": "Desk or dining tabletop",
+			"range": [
+				32,
+				38
+			]
+		},
+		"seat": {
+			"what": "Chair seat or mattress edge",
+			"range": [
+				19,
+				25
+			]
+		},
+		"chair_back": {
+			"what": "Dining chair back",
+			"range": [
+				38,
+				47
+			]
+		},
+		"table_width": {
+			"what": "Two-person tabletop width",
+			"range": [
+				68,
+				84
+			]
+		}
+	},
+	"rooms": {
+		"morales_house": {
+			"scene": "res://src/levels/prologue/morales_house.tscn",
+			"spawn": "kitchen",
+			"stage": "garage",
+			"flags": [
+				"pro_dad_asked",
+				"pro_board_carried",
+				"pro_hand_truck_asked"
+			],
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						340,
+						302
+					],
+					"face": [
+						-1,
+						0
+					]
+				},
+				{
+					"name": "sink",
+					"at": [
+						338,
+						182
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "board",
+					"at": [
+						329,
+						320
+					],
+					"face": [
+						-1,
+						0
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						320,
+						330
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "garage",
+					"kind": "door",
+					"x": 60,
+					"floor": 174,
+					"edge": 76,
+					"before": 188
+				},
+				{
+					"id": "sink",
+					"kind": "counter",
+					"x": 370,
+					"floor": 174,
+					"edge": 131,
+					"before": 84
+				},
+				{
+					"id": "stove",
+					"kind": "counter",
+					"x": 481,
+					"floor": 174,
+					"edge": 131,
+					"before": 84
+				},
+				{
+					"id": "plank supports",
+					"kind": "seat",
+					"x": 157,
+					"floor": 316,
+					"edge": 293,
+					"before": 53
+				},
+				{
+					"id": "wood back",
+					"kind": "chair_back",
+					"x": 277,
+					"floor": 316,
+					"edge": 270
+				},
+				{
+					"id": "dining",
+					"kind": "tabletop",
+					"x": 571,
+					"floor": 289,
+					"edge": 254,
+					"before": 80
+				},
+				{
+					"id": "dining top",
+					"kind": "table_width",
+					"x": 548.0,
+					"edge": 254,
+					"width": 82
+				},
+				{
+					"id": "vinyl",
+					"kind": "seat",
+					"x": 605,
+					"floor": 287,
+					"edge": 265,
+					"before": 52
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						470,
+						316
+					],
+					"face": [
+						1,
+						0
+					],
+					"prompt": "Check"
+				}
+			]
+		},
+		"pizzeria": {
+			"scene": "res://src/levels/pizzeria/pizzeria.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						320,
+						352
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "counter",
+					"at": [
+						320,
+						179
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "table",
+					"at": [
+						212,
+						272
+					],
+					"face": [
+						-1,
+						0
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						320,
+						350
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "handoff",
+					"kind": "service",
+					"x": 395,
+					"floor": 148,
+					"edge": 102,
+					"before": 33
+				},
+				{
+					"id": "dining",
+					"kind": "tabletop",
+					"x": 526,
+					"floor": 272,
+					"edge": 237,
+					"before": 18
+				},
+				{
+					"id": "tabletop",
+					"kind": "table_width",
+					"x": 512.0,
+					"edge": 237,
+					"width": 76,
+					"before": 48
+				},
+				{
+					"id": "chair",
+					"kind": "seat",
+					"x": 573,
+					"floor": 278,
+					"edge": 256
+				},
+				{
+					"id": "vinyl back",
+					"kind": "chair_back",
+					"x": 573,
+					"floor": 278,
+					"edge": 233
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						320,
+						179
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		},
+		"malba_house": {
+			"scene": "res://src/levels/prologue/malba_house.tscn",
+			"spawn": "kitchen",
+			"stage": "evening",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						200,
+						300
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "sink",
+					"at": [
+						384,
+						192
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "phone",
+					"at": [
+						144,
+						192
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						600,
+						230
+					],
+					"face": [
+						0,
+						-1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "garden",
+					"kind": "door",
+					"x": 80,
+					"floor": 176,
+					"edge": 78,
+					"beside": 126,
+					"before": 181
+				},
+				{
+					"id": "sink",
+					"kind": "counter",
+					"x": 320,
+					"floor": 180,
+					"edge": 137,
+					"before": 76
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						144,
+						192
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Check"
+				}
+			]
+		},
+		"malba_house_2002": {
+			"scene": "res://src/levels/prologue/malba_house.tscn",
+			"spawn": "back_step",
+			"art": "malba_house",
+			"stage": "2002",
+			"flags": [
+				"pro_keys_hung",
+				"pro_plates_asked",
+				"pro_mirror_passed",
+				"pro_plates_held",
+				"pro_plates_down"
+			],
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						82,
+						206
+					],
+					"face": [
+						1,
+						0
+					]
+				},
+				{
+					"name": "cupboard",
+					"at": [
+						436,
+						192
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "mirror",
+					"at": [
+						522,
+						192
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "towel",
+					"at": [
+						278,
+						192
+					],
+					"face": [
+						0,
+						-1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "garden",
+					"kind": "door",
+					"x": 80,
+					"floor": 176,
+					"edge": 78,
+					"beside": 126,
+					"before": 181
+				},
+				{
+					"id": "sink",
+					"kind": "counter",
+					"x": 320,
+					"floor": 180,
+					"edge": 137,
+					"before": 76
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						278,
+						192
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Dry dishes"
+				},
+				{
+					"at": [
+						570,
+						254
+					],
+					"face": [
+						1,
+						0
+					],
+					"prompt": "Follow Alex"
+				}
+			]
+		},
+		"alex_room": {
+			"scene": "res://src/levels/prologue/alex_room.tscn",
+			"spawn": "door",
+			"stage": "evening",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						299,
+						311
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "wire",
+					"at": [
+						86,
+						216
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "crate",
+					"at": [
+						42,
+						238
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "bed",
+					"at": [
+						520,
+						320
+					],
+					"face": [
+						0,
+						-1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "mattress",
+					"kind": "seat",
+					"x": 554,
+					"floor": 296,
+					"edge": 274,
+					"beside": 600,
+					"before": 29
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						42,
+						238
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Pick tape"
+				},
+				{
+					"at": [
+						86,
+						216
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Check wire"
+				},
+				{
+					"at": [
+						128,
+						216
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Turn up"
+				},
+				{
+					"at": [
+						168,
+						216
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Look"
+				}
+			]
+		},
+		"sergio_room": {
+			"scene": "res://src/levels/prologue/sergio_room.tscn",
+			"spawn": "door",
+			"stage": "packing",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						395,
+						336
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "desk",
+					"at": [
+						388,
+						224
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "closet",
+					"at": [
+						80,
+						224
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "bed",
+					"at": [
+						480,
+						260
+					],
+					"face": [
+						1,
+						0
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "desktop",
+					"kind": "tabletop",
+					"x": 405,
+					"floor": 204,
+					"edge": 168,
+					"beside": 451,
+					"before": 85
+				},
+				{
+					"id": "seat",
+					"kind": "seat",
+					"x": 345,
+					"floor": 211,
+					"edge": 187,
+					"before": 50
+				},
+				{
+					"id": "backrest",
+					"kind": "chair_back",
+					"x": 346,
+					"floor": 211,
+					"edge": 166,
+					"before": 106
+				},
+				{
+					"id": "mattress",
+					"kind": "seat",
+					"x": 572,
+					"floor": 293,
+					"edge": 271,
+					"before": 28
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						388,
+						224
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Look"
+				},
+				{
+					"at": [
+						80,
+						224
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Get bag"
+				},
+				{
+					"at": [
+						201,
+						224
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Pack socks"
+				}
+			]
+		},
+		"bakery": {
+			"scene": "res://src/levels/prologue/bakery.tscn",
+			"spawn": "entry",
+			"stage": "street",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						166,
+						266
+					],
+					"face": [
+						0,
+						1
+					]
+				},
+				{
+					"name": "case",
+					"at": [
+						292,
+						272
+					],
+					"face": [
+						1,
+						0
+					]
+				},
+				{
+					"name": "front",
+					"at": [
+						420,
+						284
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						166,
+						240
+					],
+					"face": [
+						0,
+						-1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "street door",
+					"kind": "door",
+					"x": 162,
+					"floor": 184,
+					"edge": 87,
+					"beside": 208,
+					"before": 133
+				},
+				{
+					"id": "service",
+					"kind": "service",
+					"x": 400,
+					"floor": 262,
+					"edge": 216,
+					"before": 66
+				}
+			],
+			"uses": []
+		},
+		"lou_landing": {
+			"scene": "res://src/levels/prologue/lou_landing.tscn",
+			"spawn": "stairs",
+			"stage": "carry",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						450,
+						340
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "flat",
+					"at": [
+						314,
+						206
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						200,
+						240
+					],
+					"face": [
+						-1,
+						0
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "flat door",
+					"kind": "door",
+					"x": 314,
+					"floor": 184,
+					"edge": 86,
+					"beside": 360,
+					"before": 137
+				}
+			],
+			"uses": []
+		},
+		"bodega": {
+			"scene": "res://src/levels/bodega/bodega.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						256,
+						349
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "counter",
+					"at": [
+						112,
+						243
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "aisle",
+					"at": [
+						336,
+						240
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						256,
+						330
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "register",
+					"kind": "service",
+					"x": 144,
+					"floor": 212,
+					"edge": 167,
+					"beside": 190,
+					"before": 30
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						112,
+						243
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		},
+		"deli": {
+			"scene": "res://src/levels/whitestone/deli.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						224,
+						285
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "counter",
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						224,
+						270
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "register",
+					"kind": "service",
+					"x": 160,
+					"floor": 180,
+					"edge": 135,
+					"beside": 206,
+					"before": 30
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		},
+		"juniper_valley": {
+			"scene": "res://src/levels/whitestone/juniper_valley.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						224,
+						285
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "counter",
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						224,
+						270
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "register",
+					"kind": "service",
+					"x": 160,
+					"floor": 180,
+					"edge": 135,
+					"beside": 206,
+					"before": 30
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		},
+		"barber_shop": {
+			"scene": "res://src/levels/whitestone/barber_shop.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						192,
+						285
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "chair",
+					"at": [
+						142,
+						223
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						192,
+						270
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "barber seat",
+					"kind": "seat",
+					"x": 192,
+					"floor": 160,
+					"edge": 139,
+					"beside": 238,
+					"before": 21
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						128,
+						200
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		},
+		"electronics_shop": {
+			"scene": "res://src/levels/whitestone/electronics_shop.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						192,
+						285
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "counter",
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						192,
+						270
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "register",
+					"kind": "service",
+					"x": 160,
+					"floor": 180,
+					"edge": 135,
+					"beside": 206,
+					"before": 30
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						128,
+						211
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
+		},
+		"apartment": {
+			"scene": "res://src/levels/whitestone/morales_apartment.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						256,
+						352
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "sink",
+					"at": [
+						266,
+						145
+					],
+					"face": [
+						1,
+						0
+					]
+				},
+				{
+					"name": "table",
+					"at": [
+						352,
+						250
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						256,
+						340
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "sink",
+					"kind": "counter",
+					"x": 423,
+					"floor": 120,
+					"edge": 80,
+					"beside": 469,
+					"before": 40
+				},
+				{
+					"id": "table",
+					"kind": "tabletop",
+					"x": 352,
+					"floor": 224,
+					"edge": 190,
+					"before": 34
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						64,
+						152
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Check"
+				},
+				{
+					"at": [
+						144,
+						130
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Check"
+				}
+			]
+		}
+	}
+}
