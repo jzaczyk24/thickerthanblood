@@ -136,3 +136,30 @@ func test_the_marker_sits_on_the_real_corner() -> void:
 			assert_true(colour.a > 0.9 and colour.r > 0.8 and colour.g > 0.75, "%s at %s: no road under the marker (%s)" % [map_id, at, colour])
 			checked += 1
 	assert_true(checked >= 8, "corners checked: %d" % checked)
+
+
+## Every place found and every side story running at once (Playtest 08): the
+## legend has to end above its footer, not run through it and off the screen.
+func test_the_legend_fits_with_everything_found_and_every_story_running() -> void:
+	GameState.set_flag(NeighborhoodMap.OPENED_FLAG)
+	for place: Dictionary in hood.places:
+		GameState.set_flag(NeighborhoodMap.found_flag(place["id"]))
+	var level: Level = await _go(STREET)
+	var map: NeighborhoodMap = level.neighborhood_map
+	map.open()
+	var page: NeighborhoodMapPage = map.get_node(^"Page") as NeighborhoodMapPage
+	var limit: float = page.size.y - NeighborhoodMapPage.FOOTER
+	for stage: int in [1, 2]:
+		for story: Dictionary in hood.stories:
+			GameState.set_flag(StringName("quest_" + String(story["quest"])), stage)
+		var active: int = map.objectives().size()
+		assert_true(active >= 3, "the worst case needs several stories: %d" % active)
+		var layout: Dictionary = page.side_layout()
+		assert_true(layout["bottom"] as float <= limit, "stage %d reaches %s, footer at %s" % [stage, layout["bottom"], limit])
+		assert_true(layout["shown"] as int >= 1, "the first objective is always written out")
+	# One story alone keeps the roomy spacing and is written in full.
+	for story: Dictionary in hood.stories:
+		GameState.set_flag(StringName("quest_" + String(story["quest"])), 0)
+	GameState.set_flag(&"quest_substory_01_pinche_gato", 1)
+	var alone: Dictionary = page.side_layout()
+	assert_eq(alone["shown"] as int, map.objectives().size())
