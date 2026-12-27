@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff8e6"/><stop offset=".58" stop-color="#f8e5c4"/><stop offset="1" stop-color="#e4b78f"/></linearGradient>
+<linearGradient id="ink" x2="0.25" y2="1"><stop stop-color="#b22236"/><stop offset=".52" stop-color="#92152b"/><stop offset="1" stop-color="#610f24"/></linearGradient>
+<path id="face" d="M512 100C712 100 789 94 861 164S924 319 924 512 931 786 861 860 707 924 512 924 236 932 163 860 100 705 100 512 92 236 163 164 312 100 512 100Z"/>
+<path id="letter" fill-rule="evenodd" d="M222 235H486C688 235 806 331 806 505 806 679 686 789 494 789H222V774Q283 772 283 717V307Q283 252 222 250ZM413 268V706Q413 756 482 756C610 756 663 650 663 514 663 353 591 268 473 268Z"/>
+</defs>
+<use href="#face" y="12" fill="#6d4039"/>
+<use href="#face" fill="url(#paper)" stroke="#ffefd7" stroke-width="5"/>
+<use href="#letter" y="5" fill="#fff7e9"/>
+<use href="#letter" fill="url(#ink)"/>
+<g id="gantry" fill="#711328">
+<path d="M405 525L548 471V500L405 555ZM435 528H450V740H435ZM477 520H490V694H477Z"/>
+<path fill="none" stroke="#711328" stroke-width="8" d="M443 547L484 580 443 615 484 648 443 680M484 547L443 580 484 615 443 648 484 680M531 494V560"/>
+<path d="M520 554H542V574L532 584 520 574ZM395 683H584V696H395ZM437 705H552V714H437ZM489 723H563V729H489Z"/>
+</g>
+</svg>

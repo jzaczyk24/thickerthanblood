@@ -8,7 +8,9 @@ _Last updated: 2026-12-26._
 
 ## Active work
 
-None. Playtest 06 (James's brief of 2026-12-26) is merged: #76, with the approved kitchen and win
+[Playtest 07 creative review](pt07/README.md) is in [PR #81](https://github.com/jzaczyk24/thickerthanblood/pull/81). James approved the macOS icon and Before Eleven, Audio First B. The export preset and cue 17 are wired. [Claude’s title handoff](pt07/audio/README.md) covers gain, loop and the archived Logic take.
+
+Playtest 06 (James's brief of 2026-12-26) is merged: #76, with the approved kitchen and win
 music (#77) and the Corpodega and Juniper interiors (#78,
 [handoff](ART_REQUEST_ROOMS.md#shop-handoff-for-claude)). It covers people-size rooms
 ([standard](production/scale.md)), opening and Pinche Gato repairs, enemy art, street loops, and a

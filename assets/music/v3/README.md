@@ -1,7 +1,7 @@
 # Thicker Than Blood
 ## In-game score
 
-Six neighborhoods, regular battles, boss battles, the Gantry Plaza negotiation, and all three movements of the final battle use audio-first recordings. The matching Logic sessions and MIDI files are archived arrangements. Re-exporting them would replace the approved performances. Use the OGG files for playback and `cues.json` for current timing.
+Six neighborhoods, regular battles, boss battles, the Gantry Plaza negotiation, all three movements of the final battle and the title use audio-first recordings. The matching Logic sessions and MIDI files are archived arrangements. Re-exporting them would replace the approved performances. Use the OGG files for playback and `cues.json` for current timing.
 
 | Cue | Scene | Recording | BPM | Bars |
 |---|---|---|---:|---:|
@@ -17,8 +17,9 @@ Six neighborhoods, regular battles, boss battles, the Gantry Plaza negotiation, 
 | 11 | Final battle I | Just Business | 86 | 16 |
 | 12 | Final battle II | Collateral Damage | 172 | 32 |
 | 13 | Final battle III | His Father’s Son | 86 | 32 |
+| 17 | Title screen | Before Eleven (Audio First B) | 76 | 24 |
 
-The twelve recordings are level-matched to about -16.8 LUFS. Just Business plays once and leads directly into Collateral Damage at double tempo. His Father’s Son plays once in 3/4. The other ten recordings loop from sample zero. Eminent Domain V3 keeps the machinery for four bars before the orchestral entrance.
+The thirteen recordings are level-matched to about -16.8 LUFS. Just Business plays once and leads directly into Collateral Damage at double tempo. His Father’s Son plays once in 3/4. The other eleven recordings loop from sample zero. Eminent Domain V3 keeps the machinery for four bars before the orchestral entrance.
 
 ## Logic Pro sessions
 
@@ -72,9 +73,9 @@ Piano uses Alexander Holm's [Salamander Grand Piano](https://tonejs.github.io/au
 
 Additional instruments and drums use [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS) by S. Christian Collins, rendered via TinySoundFont. The author's [license](https://github.com/mrbumpy409/GeneralUser-GS/blob/main/documentation/LICENSE.txt) permits commercial music creation and describes incomplete provenance for some source samples. No raw bank is included. The main recording of 12 retains the original synthesized instruments.
 
-## Before Eleven studio mix
+## Before Eleven, Audio First B
 
-The game uses the 48 kHz Logic Pro bounce for cue 17. Unzip `Logic/Before-Eleven-Studio.logicx.zip` for the seven instrument tracks and mix settings. Bounce from bar 1 to the start of bar 25 with the audio tail off. The listening album and original break retain the earlier arrangement.
+Cue 17 uses the approved 48 kHz audio-first performance. Keep the original Logic session and MIDI as historical arrangements. The [previous game recording](../../../docs/pt07/audio/Before-Eleven-Logic-Archive.ogg) and the earlier listening album remain available.
 
 ## Flushing, Malba and battle studio mixes
 
