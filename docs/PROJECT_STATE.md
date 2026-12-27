@@ -4,13 +4,18 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-26._
+_Last updated: 2026-12-27._
 
 ## Active work
 
-[Playtest 07 creative review](pt07/README.md) is in [PR #81](https://github.com/jzaczyk24/thickerthanblood/pull/81). James approved the macOS icon and Before Eleven, Audio First B. The export preset and cue 17 are wired. [Claude’s title handoff](pt07/audio/README.md) covers gain, loop and the archived Logic take.
+Playtest 07 (James's brief of 2026-12-27, from Antigravity's Playtest 06 QA report) is on
+`claude/project-thread-qv7zbl`, awaiting James and an Antigravity re-check. Fixes to the navigation
+smoke route, HUD safe area, arrival framing, map markers, combat presentation, menus, the
+return-to-title gap and audio teardown, plus placement of ChatGPT's replacement art
+([pt07](pt07/README.md), merged in #81 with the approved icon and title music). No balance or
+narrative changes.
 
-Playtest 06 (James's brief of 2026-12-26) is merged: #76, with the approved kitchen and win
+Before that, Playtest 06 (James's brief of 2026-12-26) is merged: #76, with the approved kitchen and win
 music (#77) and the Corpodega and Juniper interiors (#78,
 [handoff](ART_REQUEST_ROOMS.md#shop-handoff-for-claude)). It covers people-size rooms
 ([standard](production/scale.md)), opening and Pinche Gato repairs, enemy art, street loops, and a
@@ -25,6 +30,9 @@ Playtest 05 systems (#68), Whitestone to 12th Avenue (#70) and the production to
 (entry point `docs/production/README.md`, run `tools/ttb.sh check` before committing).
 
 ## Waiting on James
+
+- Playtest 07: whether the first street fight should ever call for the slice, and who the
+  apartment's personal-story neighbor is (pt07 notes).
 
 - Playtest 06: whether the roaming groups go
   further, and the lines under "New from Playtest 06" in `docs/WRITING_BACKLOG.md`. Remaining art

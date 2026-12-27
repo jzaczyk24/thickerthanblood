@@ -397,7 +397,9 @@ func _twelfth_road() -> void:
 	pippo_marker.name = "QuestMarker"
 	pippo_marker.set(&"quest_id", PG_QUEST)
 	pippo_marker.set(&"stages", [3, 5] as Array[int])
-	pippo_marker.set(&"height", 20.0)
+	# Beside the cat and below the bumper, not on the car.
+	pippo_marker.set(&"height", 0.0)
+	pippo_marker.set(&"nudge", Vector2(-26, 8))
 	Parts.own(_root, pippo, pippo_marker)
 
 	# A meow as Sergio walks past, once, while he is on the pizza man's lead.
@@ -501,7 +503,7 @@ func _barber() -> void:
 	for i: int in 3:
 		_block("Chair%d" % (i + 1), Vector2((3 + i * 3) * TILE, 5 * TILE), Vector2(28, 28), 20.0, FABRIC, &"barber_chair")
 	_block("Mirror", Vector2(6 * TILE, 3 * TILE + 8), Vector2(9 * TILE, 8), 8.0, Color(0.8, 0.9, 0.95), &"mirror")
-	var barber: Node2D = _npc("Barber", Vector2(4 * TILE, 5 * TILE + 8), D + "whitestone_barber.txt", 0, "PLACEHOLDER barber")
+	var barber: Node2D = _npc("Barber", Vector2(4.5 * TILE, 5 * TILE + 8), D + "whitestone_barber.txt", 0, "PLACEHOLDER barber")
 	_marker(barber, &"barbers_story", [0, 1, 2])
 	Parts.add_scaled_shop(_root, _world, "barber_shop", {"prop_0": "Mirror", "prop_1": "Chair1", "prop_2": "Chair2", "prop_3": "Chair3"})
 	_save(BARBER)

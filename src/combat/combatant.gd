@@ -11,6 +11,8 @@ var state: CharacterState
 var side: Side
 ## Party slot or enemy index, for stable ordering and display.
 var slot: int = 0
+## "A", "B"... among enemies who share a name, "" otherwise. [Battle] sets it.
+var letter: String = ""
 ## This fight's copy of the character's kit (styles, Influence, Heat,
 ## Triage), or null. [Battle] creates it when the fight starts.
 var kit: CombatKit
@@ -106,8 +108,9 @@ func _init(character: CharacterState, on_side: int, index: int = 0) -> void:
 	slot = index
 
 
+## The name in logs, notes and menus: namesakes are told apart by letter.
 func get_display_name() -> String:
-	return state.data.display_name
+	return state.data.display_name if letter.is_empty() else "%s %s" % [state.data.display_name, letter]
 
 
 func is_party() -> bool:

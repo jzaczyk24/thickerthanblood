@@ -187,7 +187,7 @@ func _fight(xp: int, level_after: int) -> void:
 	await _tap(&"interact")
 	assert_true(screen.is_revealed())
 	var text: String = screen.get_text()
-	for wanted: String in ["+%d XP EACH" % xp, "Sergio", "Alex", "LV %d → %d" % [1, level_after]]:
+	for wanted: String in ["+%d XP EACH" % xp, "Sergio", "Alex", ResultsScreen.level_text(1, level_after)]:
 		assert_true(text.contains(wanted), "%s in:\n%s" % [wanted, text])
 	if tree.current_scene == combat:
 		await _tap(&"interact")

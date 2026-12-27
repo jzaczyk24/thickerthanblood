@@ -48,6 +48,9 @@ const DEFAULT_FADE: float = -1.0
 const RESUME: float = -1.0
 ## Boundaries closer than this count as "now".
 const BOUNDARY_EPSILON: float = 0.02
+## Real seconds [method quit_game] gives the audio thread to drop a stopped
+## playback before the engine tears down.
+const QUIT_SETTLE: float = 0.2
 
 
 ## One of the two players and what it's doing.
@@ -543,6 +546,15 @@ func play_confirmation(ref: Variant) -> bool:
 	return play_one_shot(ref, config.confirmation_fade, true)
 
 
+## Quits without leaving a playback alive on the audio thread. Quitting while
+## a cue plays leaks the stream and its playback (the engine releases them
+## only on a later mix), so stop first and give it that mix.
+func quit_game() -> void:
+	stop(0.0)
+	await get_tree().create_timer(QUIT_SETTLE, true, false, true).timeout
+	get_tree().quit()
+
+
 # ---- settings ----------------------------------------------------------------
 
 func set_music_volume(linear: float) -> void:
@@ -605,6 +617,7 @@ func advance(delta: float) -> void:
 			_finish_one_shot(channel)
 		elif not channel.cue.loop and channel.elapsed >= channel.cue.get_length():
 			_finish_once(channel)
+	_hand_over_after_confirmation()
 	_advance_sections()
 	if _pending != null:
 		_pending.remaining -= delta
@@ -818,6 +831,25 @@ func _finish_one_shot(channel: Channel) -> void:
 	_held = null
 	if held != null and _current == null:
 		_switch(held.cue, held.fade, held.volume_db, held.from_position)
+
+
+## Return to Title ends on seconds of near silence. Whatever the title has
+## asked for comes in at [member MusicConfig.return_to_title_handover] rather
+## than at the end of the file, so there is no gap. The master is untouched.
+func _hand_over_after_confirmation() -> void:
+	var channel: Channel = _current_channel()
+	if _held == null or channel == null or not channel.one_shot \
+			or channel.cue.key != config.return_to_title_cue \
+			or channel.elapsed < config.return_to_title_handover:
+		return
+	var cue: MusicCue = channel.cue
+	var held: Request = _held
+	_release_hold()
+	_held = null
+	# No longer a one-shot: it has been heard, and must not finish twice.
+	channel.one_shot = false
+	one_shot_finished.emit(cue.key)
+	_switch(held.cue, held.fade, held.volume_db, held.from_position)
 
 
 func _on_player_finished(channel: Channel) -> void:

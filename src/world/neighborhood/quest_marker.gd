@@ -10,6 +10,8 @@ extends Node2D
 ## Also shown only while this flag is set (a lead someone gave you).
 @export var requires_flag: StringName = &""
 @export var height: float = 64.0
+## Extra shift for a spot where straight overhead would land on something.
+@export var nudge: Vector2 = Vector2.ZERO
 
 var _label: Label
 
@@ -23,7 +25,7 @@ func _ready() -> void:
 	_label.add_theme_constant_override(&"outline_size", 4)
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.size = Vector2(16, 20)
-	_label.position = Vector2(-8, -height * MapScale.CHARACTER - 20)
+	_label.position = Vector2(-8, -height * MapScale.CHARACTER - 20) + nudge
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_label)
 	z_index = 40

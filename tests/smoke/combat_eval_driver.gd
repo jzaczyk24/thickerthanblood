@@ -41,8 +41,15 @@ func _run(gantry_seeds: int) -> void:
 func _street() -> void:
 	var encounter: EncounterData = load(STREET_ENCOUNTER)
 	var slice: ItemData = load(SLICE)
-	_say("\n== First street fight (pizzeria_street: Sergio alone vs %s), %d seeds per policy" % [
+	_say("\n== First street fight (pizzeria_street vs %s), %d seeds per policy" % [
 			", ".join(encounter.enemies.map(func(d: CharacterData) -> String: return d.display_name)), STREET_SEEDS])
+	# As played (with the encounter's allies) and, for comparison, Sergio alone.
+	for with_allies: bool in [true, false]:
+		_street_party(encounter, slice, with_allies)
+
+
+func _street_party(encounter: EncounterData, slice: ItemData, with_allies: bool) -> void:
+	_say("  -- %s" % ("as played, with " + ", ".join(encounter.allies) if with_allies else "Sergio alone"))
 	for policy: String in ["attack only", "attack, eat the slice under 50% HP"]:
 		var wins: int = 0
 		var turns: Array[int] = []
@@ -60,7 +67,10 @@ func _street() -> void:
 			for data: CharacterData in encounter.enemies:
 				states.append(CharacterState.new(data))
 			var player: CharacterState = gs.get(&"player")
-			var fight := Battle.new(player, states, bag, rng, [] as Array[CharacterState])
+			var allies: Array[CharacterState] = []
+			if with_allies:
+				allies.assign(gs.call(&"get_encounter_allies", encounter))
+			var fight := Battle.new(player, states, bag, rng, allies)
 			fight.can_escape = false
 			fight.action_resolved.connect(func(a: BattleAction) -> void:
 				if a.actor != null and not a.actor.is_party():
@@ -71,7 +81,7 @@ func _street() -> void:
 			while not fight.is_over() and fight.turn_count < 500:
 				if fight.is_player_turn():
 					var me: Combatant = fight.get_current_actor()
-					if policy.contains("slice") and not used_slice and me.state.health * 2 < me.state.get_max_health() and bag.get_count(slice) > 0:
+					if policy.contains("slice") and not used_slice and me.state == player and me.state.health * 2 < me.state.get_max_health() and bag.get_count(slice) > 0:
 						fight.use_item(slice, me)
 						used_slice = true
 						ate += 1

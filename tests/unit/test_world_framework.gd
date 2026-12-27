@@ -58,7 +58,7 @@ func test_the_arrival_point_is_named_and_is_where_a_new_street_visit_starts() ->
 	assert_eq(arrival.get("map"), "150th")
 	var level: Level = await _go(STREET, StringName(String(arrival["spawn"])))
 	# The corner of 150th Street and 12th Road (James, 2026-12-23).
-	assert_vec_almost_eq(level.player.global_position, Vector2(880, 432), 1.0)
+	assert_vec_almost_eq(level.player.global_position, Vector2(880, 464), 1.0)
 
 
 func test_walking_in_a_neighborhood_discovers_it() -> void:

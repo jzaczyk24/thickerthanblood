@@ -94,7 +94,8 @@ func _phonebook() -> void:
 	combat.call(&"choose", 4)
 	await _frames(20)
 	await _shot("09_phonebook")
-	for i: int in 3:
+	# Past the four visible rows, so the list has actually scrolled.
+	for i: int in 4:
 		await _press(&"move_down")
 	await _shot("10_phonebook_scrolled")
 

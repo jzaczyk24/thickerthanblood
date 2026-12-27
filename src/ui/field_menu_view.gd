@@ -32,9 +32,10 @@ const CURSOR_TIP := Vector2(25, 3)
 const LOW_PERCENT: int = 25
 
 ## EquipmentData.Slot order, two columns.
-const GRID_ORIGIN := Vector2(40, 118)
-const GRID_STEP := Vector2(220, 33)
-const GRID_WIDTH: float = 206.0
+## Far enough in that the pointing hand beside a left-column value clears the frame.
+const GRID_ORIGIN := Vector2(46, 118)
+const GRID_STEP := Vector2(214, 33)
+const GRID_WIDTH: float = 202.0
 
 var menu: ItemMenu
 

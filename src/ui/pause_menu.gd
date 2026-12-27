@@ -84,7 +84,7 @@ func _on_pick(index: int) -> void:
 	elif _leaving == Leaving.TITLE:
 		to_title()
 	else:
-		get_tree().quit()
+		MusicManager.quit_game()
 
 
 func _confirm(leaving: Leaving) -> void:

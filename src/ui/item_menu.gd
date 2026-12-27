@@ -447,11 +447,15 @@ static func _slot_line(m: CharacterState, at: EquipmentData.Slot) -> String:
 	return line
 
 
-static func _stats_text(m: CharacterState) -> String:
+## [param with_vitals] off for screens whose header already shows name, HP and SP.
+static func _stats_text(m: CharacterState, with_vitals: bool = true) -> String:
 	var stats: StatBlock = m.get_stats()
-	return "%s  HP %d/%d   SP %d/%d\nSTR %d  VIT %d  SPD %d  TEC %d  LCK %d" % [m.data.display_name,
-			m.health, m.get_max_health(), m.stamina, m.get_max_stamina(),
+	var line: String = "STR %d  VIT %d  SPD %d  TEC %d  LCK %d" % [
 			stats.attack, stats.defense, stats.speed, stats.technique, stats.luck]
+	if not with_vitals:
+		return line
+	return "%s  HP %d/%d   SP %d/%d\n%s" % [m.data.display_name,
+			m.health, m.get_max_health(), m.stamina, m.get_max_stamina(), line]
 
 
 ## SLOT mode: what could go in [member slot] for the member.
@@ -736,7 +740,7 @@ func _update_footer() -> void:
 		return
 	var row: Variant = _rows[index]
 	var m: CharacterState = get_member()
-	var text: String = _stats_text(m)
+	var text: String = _stats_text(m, mode != Mode.EQUIP)
 	match mode:
 		Mode.ITEMS:
 			if row is EquipmentData:

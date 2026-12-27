@@ -83,7 +83,7 @@ func test_it_shows_both_brothers_and_what_was_really_paid() -> void:
 	var screen: ResultsScreen = combat.results_screen
 	assert_true(screen != null and screen.is_revealed(), "up, and complete with no delay")
 	var text: String = screen.get_text()
-	for wanted: String in ["VICTORY    +40 XP EACH", "Sergio", "Alex", "LV 1 → 1", "$5.00", "Spark Cola ×1",
+	for wanted: String in ["VICTORY    +40 XP EACH", "Sergio", "Alex", "LV 1", "$5.00", "Spark Cola ×1",
 			"Before", "After"]:
 		assert_true(text.contains(wanted), "%s in:\n%s" % [wanted, text])
 	assert_true(not text.contains("LEVEL UP") and not text.contains("Unlocked\nNone"))
@@ -164,7 +164,8 @@ func test_a_rematch_shows_no_rewards() -> void:
 	var again: CombatScene = await _fight(STREET)
 	await _end(again)
 	var text: String = again.results_screen.get_text() if again.results_screen != null else ""
-	assert_true(text.contains("+0 XP EACH") and text.contains("None"), text)
+	assert_true(text.contains("+0 XP EACH") and text.contains("No cash or items"), text)
+	assert_true(not text.contains("→"), "no level arrow without a level: " + text)
 	assert_true(not text.contains("Spark Cola") and not text.contains("$5.00"), text)
 
 

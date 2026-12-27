@@ -186,7 +186,7 @@ func choose(index: int) -> void:
 			GameState.reset()
 			get_tree().change_scene_to_file.call_deferred(GameState.NEW_GAME_LEVEL)
 		&"quit":
-			get_tree().quit()
+			MusicManager.quit_game()
 		&"dev_street":
 			GameState.reset()
 			get_tree().change_scene_to_file.call_deferred(GameState.FIRST_LEVEL)

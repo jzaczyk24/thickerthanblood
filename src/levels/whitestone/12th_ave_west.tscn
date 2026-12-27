@@ -311,7 +311,8 @@ hide_if = &"pg_rescued"
 script = ExtResource("11_mgoyx")
 quest_id = &"substory_01_pinche_gato"
 stages = Array[int]([3, 5])
-height = 20.0
+height = 0.0
+nudge = Vector2(-26, 8)
 
 [node name="MeowZone" type="Area2D" parent="World" unique_id=425464613]
 position = Vector2(1712, 672)

@@ -372,6 +372,17 @@ func test_confirmation_cue_holds_the_next_scene_music() -> void:
 	assert_eq(music.get_held_cue(), null)
 
 
+func test_return_to_title_hands_over_before_its_silent_tail() -> void:
+	music.play_confirmation(music.config.return_to_title_cue)
+	music.play_title()
+	music.advance(music.config.return_to_title_handover - 0.1)
+	assert_eq(music.get_current_key(), music.config.return_to_title_cue, "still sounding")
+	music.advance(0.2)
+	assert_eq(music.get_current_key(), music.config.title_cue, "title comes in, no gap")
+	music.advance(music.manifest.get_cue(music.config.return_to_title_cue).get_length())
+	assert_eq(_finished, [music.config.return_to_title_cue] as Array[StringName], "finished once")
+
+
 func test_continue_cue_is_supported() -> void:
 	assert_true(music.play_confirmation(music.config.continue_cue))
 	music.advance(music.get_current_cue().get_length() + 0.05)

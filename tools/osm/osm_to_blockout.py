@@ -153,9 +153,19 @@ def main(src, dst):
         pts = way_pts(w)
         (x0, y0), (x1, y1) = pts[0], pts[-1]
         bars = "v" if abs(x1 - x0) > abs(y1 - y0) else "z"   # bars run along the traffic
-        for (x, y) in cells_near_line(pts, CROSSING_WIDTH / M_PER_TILE / 2):
-            if ground[y][x] == ASPHALT:
-                crossings.append((x, y, bars))
+        cells = [(x, y) for (x, y) in cells_near_line(pts, CROSSING_WIDTH / M_PER_TILE / 2)
+                 if ground[y][x] == ASPHALT]
+        if bars == "v" and cells:
+            # On the rotated grid a crossing can staircase over two rows that
+            # mostly overlap, and read as two half-shifted crosswalks: keep
+            # the fuller row. Slanted crossings (little overlap) stay.
+            rows = sorted({y for (_, y) in cells})
+            if len(rows) == 2:
+                top, low = ({x for (x, y) in cells if y == row} for row in rows)
+                if top != low and len(top & low) >= 4:
+                    full = rows[1] if len(low) >= len(top) else rows[0]
+                    cells = [(x, y) for (x, y) in cells if y == full]
+        crossings.extend((x, y, bars) for (x, y) in cells)
     # 5. Centre lines on the two-way grid streets.
     for (x, y), name in road_of.items():
         if ground[y][x] != ASPHALT:

@@ -21,6 +21,9 @@ extends Resource
 @export var game_over_cue: StringName = &"shouldve_been_home_by_now"
 @export var continue_cue: StringName = &"continue"
 @export var return_to_title_cue: StringName = &"return_to_title"
+## Seconds into Return to Title at which waiting music takes over. The cue is
+## 8 s long and below -50 dB from 4.3 s.
+@export var return_to_title_handover: float = 4.3
 ## An ordinary win, while Results is open: a short opening phrase, once, into
 ## a quiet loop. See docs/pt06/README.md. A cue the soundtrack
 ## doesn't have is skipped and the battle music simply carries on.

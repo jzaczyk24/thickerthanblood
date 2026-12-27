@@ -187,6 +187,13 @@ func tag_text() -> String:
 	return _tag_label.text if _tag.visible else ""
 
 
+## A pausing screen (the party menu) does not cover the whole bottom edge, so
+## the tag steps out of its way; [method _process] brings it back.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED and _tag != null:
+		_tag.visible = false
+
+
 func _physics_process(_delta: float) -> void:
 	if _closing:
 		if CLOSERS.any(func(action: StringName) -> bool: return Input.is_action_pressed(action)) \
@@ -227,7 +234,7 @@ func _process(delta: float) -> void:
 	if _tag.visible:
 		_tag_label.text = "     ".join(parts)
 		_tag.reset_size()
-		_tag.position = Vector2(8.0, 8.0)
+		_tag.position = HudSafeArea.bottom_left(_tag)
 
 
 ## Marks the shops on screen, or whose sign is, as found.

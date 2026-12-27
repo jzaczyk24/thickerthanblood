@@ -170,6 +170,10 @@ func _init(player_state: CharacterState, enemy_states: Array[CharacterState],
 		party.append(Combatant.new(ally_state, Combatant.Side.PLAYER, party.size()))
 	for enemy_state: CharacterState in enemy_states:
 		enemies.append(Combatant.new(enemy_state, Combatant.Side.ENEMY, enemies.size()))
+	for enemy: Combatant in enemies:
+		if enemies.any(func(other: Combatant) -> bool:
+				return other != enemy and other.state.data.display_name == enemy.state.data.display_name):
+			enemy.letter = char(65 + enemy.slot)
 	timeline = TurnTimeline.new(func(actor: Object) -> float:
 		return (actor as Combatant).get_atb_rate())
 	inventory = items
