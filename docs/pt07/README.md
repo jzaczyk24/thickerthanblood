@@ -1,8 +1,12 @@
 # Thicker Than Blood | Playtest 07
 
-**Creative review only.** Base d991302. Antigravity captured the originals on 39a7fc7. This folder is excluded from Godot import. The proposed game changes live in a separate patch. Neither the icon nor audio is in that patch.
+**James approved the icon and the B playback direction.** Base d991302. Antigravity captured the originals on 39a7fc7. This folder is excluded from Godot import. The macOS export preset references the approved icon. The environmental and combat changes live in a separate patch. Neither the icon nor audio is in that patch.
 
-## James | two decisions
+## James | audio-first take for review
+
+[Before Eleven, Audio First B](audio/Before-Eleven-Audio-First-B.mp3) is a new performance. Hold the game music for sign-off. [Details](audio/README.md).
+
+### Earlier review
 
 [![Oxblood D](icon/Blood.iconset/icon_128x128.png)](icon/README.md)
 
@@ -47,7 +51,7 @@ All positions are world pixels with feet at the base and Y sorting in World unle
 
 ## Antigravity | independent verification requested
 
-Please use a clean disposable worktree of the review branch. Apply the trial locally with the commands below. No icon export, music replacement or merge. Return a commit, renderer, test count and matched native captures to the PR. Record any regressions separately.
+Please use a clean disposable worktree of the review branch. Apply the trial locally with the commands below. Verify the approved icon in Finder and Dock. No music replacement or merge. Return a commit, renderer, test count and matched native captures to the PR. Record any regressions separately.
 
 ```sh
 bash docs/pt07/try.sh

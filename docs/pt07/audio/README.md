@@ -1,4 +1,14 @@
-# Before Eleven | title playback review
+# Before Eleven | Audio First B
+
+[Full take at B playback level](Before-Eleven-Audio-First-B.mp3) · [Game-level OGG candidate](Before-Eleven-Audio-First-B.ogg)
+
+James selected B and requested an audio-first production. This new Sound performance follows the V3 motif, 76 BPM and 24-bar form. It is a new interpretation, with a closer piano, a bowed answer, and swung drums entering at 25.26 seconds. The drums clear at 69.47 seconds. Audition before replacing any file.
+
+The game candidate decodes to 3,637,895 stereo frames at 48 kHz. Integrated level measures -16.7 LUFS with -3.0 dBTP. For this file use about -3.4 dB title trim, never the old +4 dB proposal. The MP3 already includes trim and measures -20.2 LUFS with -6.4 dBTP. LRA is 3.6 LU. Original take SHA-256 is aaf8ec1d4985b622fe70a2de093b41292f69788d3d812589a620177b3a8a5d23. Run master_b.py with the private source WAV and an output directory using NumPy, SciPy, SoundFile and pyloudnorm. Keep the original Logic performance archived. The separate Return to Title proposal is unchanged.
+
+## Earlier gain comparison for the existing Logic performance only
+
+
 
 [Listen to A and B](Before-Eleven-AB.mp3) at a fixed volume, with player normalization off. Both halves open with six seconds each of **150th Street** and **On Sight**, then play the return cue and 36 seconds of the title. The game transition is simulated with a linear 1.5 s title fade. The comparison uses the approved V3 files. Nothing here selects a different performance.
 
