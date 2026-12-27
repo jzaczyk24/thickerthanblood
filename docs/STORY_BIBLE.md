@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.15 · James Zaczyk**
+**Story bible · Draft 0.16 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -277,20 +277,40 @@ At Gantry he can carry his mother’s rosary, wear Ettore’s watch and fight wi
 
 ### Viktor Andreyevich Volkov · Виктор Андреевич Волков
 
-**Principal antagonist.** The Brighton Beach organization is the Russian mob presence the brothers keep running into throughout the game. In 1990 Viktor is the man the crew hires to solve a problem. In 2002 he remains its specialist fixer, not its boss or underboss. His employer sends him when a problem absolutely must be resolved with extreme prejudice. His authority derives from professional competence rather than leadership of the organization. At thirty-two he did for them what Sergio now does for the DiStefanos; the parallel remains in 2002. The boss and underboss are distinct characters. Viktor's personal ambitions and reasons for remaining a specialist are not yet established.
+**Principal antagonist.** The Brighton Beach organization is the Russian mob presence the brothers keep running into throughout the game. In 1990 Viktor is the man the crew hires to solve a problem. In 2002 he remains its specialist fixer, not its boss or underboss. His employer sends him when a problem absolutely must be resolved with extreme prejudice. His authority derives from professional competence rather than leadership of the organization. At thirty-two he did for them what Sergio now does for the DiStefanos; the parallel remains in 2002. The boss and underboss are distinct characters. The organization's name and leadership identities remain open.
 
 #### How he got here
 
 | Year | Viktor’s life |
 | --- | --- |
-| 1958 | Born in Leningrad. His father served. His grandfather fought in the Great Patriotic War. He grows up wanting to wear the uniform. |
+| 1958 | Born in Leningrad, the only child of a Soviet Army colonel. His grandfather fought in the Great Patriotic War. Military service is an expectation, never a question. |
 | 1975–79 | Military academy. Commissioned as a lieutenant, assigned to GRU Spetsnaz. |
 | Late 1979–84 | Multiple tours in Afghanistan. Men he knows die taking ground that somebody in an office needs to see change color on a map. |
-| 1984–87 | The KGB recruits him after Afghanistan. He studies English and trains for foreign service. He thinks getting closer to the people making decisions might give him a say. Getting to know them finishes off his faith in the system. |
+| 1984–87 | The KGB recruits him after Afghanistan. He studies English and trains for foreign service. His faith in the system has already been destroyed by Afghanistan; his professional identity remains intact. |
 | 1987–89 | Posted to New York under diplomatic cover at the Soviet mission to the UN. He makes contacts in Brighton Beach in 1988. By 1989 he’s quietly taking paid work for himself while he’s still on Moscow’s payroll. |
 | 1990 | At thirty-two, he personally carries out the restaurant hit. The next morning he goes to work at the mission. |
 | 1991–2001 | By the time the Soviet Union dissolves, he’s already chosen his employer. He builds influence through freight, shipping, construction and commercial property. |
-| 2002 | Forty-four. He brings the organization into Queens with a play for the Long Island City waterfront. |
+| 2002 | Forty-four. He acts on the organization's behalf in its play for the Long Island City waterfront. |
+
+#### Character foundation · Established canon (entries 039–045)
+
+**039 · The colonel's son.** Viktor's father was strict and largely absent. His mother enjoyed the status and privileges of her husband's position but was otherwise a negligible emotional presence. Viktor does not dwell on his childhood. Afghanistan, not childhood, is the foundational event of his adult life.
+
+**040 · Afghanistan.** The war cost him his faith in humanity, the Soviet system and, by extension, his father. It cost him his desire for emotional connection. He learned that life was not only fragile but cheap. His professional identity survived intact; his choice of employer became flexible.
+
+**041 · Professional code, not moral code.** Viktor has no moral code. He saw people die because they maintained red lines their adversaries did not. He avoids unnecessary deaths because they create complications, not because he considers them morally wrong. His reliability, discipline and professional standards are genuine, but are not evidence of ethical restraint. Unlike Ettore, he has no inherent moral prohibition against harming civilians.
+
+**042 · The specialist.** Viktor is the organization's fixer, not its boss or underboss. His employer entrusts him with problems that absolutely must be resolved with extreme prejudice. The organizational parallel is Sergio, not Ettore. The waterfront is an assignment rather than a personal empire.
+
+**043 · The rewards of competence.** The organization provides money, women and luxury. Viktor lives comfortably and pleasurably but remains emotionally detached. Never married, no children. He values the finer things primarily as rewards earned through his work, skills and expertise. He wears his battered Vostok daily because it has survived nearly as much as he has.
+
+**044 · Retirement, circumstances permitting.** If he survives long enough to retire, he wants to disappear to a tropical island, live quietly and consult if he needs supplemental income. **Optional background pitch, not canon:** informal feelers from the PRC about consulting, potentially including a villa in Sanya. No geopolitical subplot is required.
+
+**045 · The return of Afghanistan.** Sergio's deeply personal determination reminds Viktor of the Mujahideen he encountered in Afghanistan, without equating their motives. He recognizes an adversary willing to go further than a conventional soldier or gangster and unwilling to concede defeat when expected. For the first time since Afghanistan, Viktor faces a threat to his own life that breaks through his professional detachment. Memories of friends and comrades he lost resurface, particularly when Sergio and Tina use “I got you.” These memories were always present; he had become adept at suppressing them. His composure deteriorates as Sergio becomes calmer. This is not redemption or a sudden acquisition of a moral code.
+
+**Narrative and combat direction.** The final encounter should reward understanding the existing battle system, particularly party protection and mutual support. Viktor's deterioration and resurfacing memories are established story beats. **Proposed implementation, not locked:** every player sees the essential psychological arc; effective use of established party mechanics can reveal additional memory fragments. Avoid requiring a new boss-exclusive mechanic or an exposition-heavy flashback. Just Business presents the professional, Collateral Damage the survivor, and His Father's Son the man whose detachment is failing. Exact triggers, presentation and balance remain to be designed and playtested. An optional gesture of checking his Vostok for reassurance remains a scene pitch.
+
+**Foundation complete.** Remaining plot questions include the organization's name, leadership, commercial objectives and the circumstances of Ettore's death.
 
 #### The professional
 
