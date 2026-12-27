@@ -1621,6 +1621,11 @@ func _present(action: BattleAction) -> void:
 		tween.tween_callback(func() -> void: _drain.visible = false)
 
 
+## A cut-in banner is across the middle of the screen.
+func is_banner_up() -> bool:
+	return _cut_in.visible
+
+
 func _show_cut_in(line: Dictionary) -> void:
 	var portrait: Texture2D = line["portrait"]
 	var speaker: String = line["speaker"]

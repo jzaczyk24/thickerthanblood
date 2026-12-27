@@ -1011,3 +1011,29 @@ func test_a_long_action_log_stays_above_the_boss_overlay() -> void:
 		assert_true(bottom <= BossHud.TOP, "%d characters end at %s" % [text.length(), bottom])
 	finale.combat._show_message("Sergio guards.")
 	assert_eq(message.get_theme_font_size(&"font_size"), 10, "short lines keep the usual size")
+
+
+## The break's banners sit over the portraits: Alex has to still be there when
+## they clear (PT08 closeout).
+func test_the_cut_to_alex_waits_for_the_banners() -> void:
+	var finale: GantryFinale = load("res://src/levels/gantry/gantry_finale.tscn").instantiate()
+	finale.preset = GantrySetup.load_preset(&"phase_ii")
+	finale.skip_dialogue = true
+	finale.turn_delay = 0.0
+	scratch.add_child(finale)
+	for n: int in 120:
+		if finale.combat != null and finale.combat.boss_hud != null:
+			break
+		await tree.process_frame
+	var hud: BossHud = finale.combat.boss_hud
+	hud.drive_music = false
+	var sergio: Texture2D = hud.get_portraits()[0]
+	finale.combat._show_cut_in({"portrait": null, "speaker": "", "text": "banner"})
+	hud._on_phase_changed(2)
+	var alex: Texture2D = hud.get_portraits()[0]
+	assert_true(alex != sergio, "cut to Alex")
+	hud._process(BossHud.ALEX_CUT * 3.0)
+	assert_eq(hud.get_portraits()[0], alex, "still Alex behind the banner")
+	finale.combat._hide_cut_in()
+	hud._process(BossHud.ALEX_CUT + 0.1)
+	assert_true(hud.get_portraits()[0] != alex, "then back to Sergio")

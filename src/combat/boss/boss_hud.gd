@@ -257,7 +257,9 @@ func _process(delta: float) -> void:
 		_staging_left -= delta
 		if _staging_left <= 0.0:
 			_staging.text = ""
-	if _alex_left > 0.0:
+	# The break's banners cover the portraits, so the cut to Alex only counts
+	# down once they are gone; otherwise it is over before it can be seen.
+	if _alex_left > 0.0 and not combat.is_banner_up():
 		_alex_left -= delta
 		if _alex_left <= 0.0:
 			_on_beat_changed(kit.beat)
