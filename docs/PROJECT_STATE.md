@@ -8,13 +8,12 @@ _Last updated: 2026-12-26._
 
 ## Active work
 
-[Corpodega and Juniper interiors](ART_REQUEST_ROOMS.md#shop-handoff-for-claude) are in review on
-`art/pt06-shop-interiors` over #76. Juniper now has its own counter man. Check both shops in play.
-
-Playtest 06 (James's brief of 2026-12-26) is on `claude/project-thread-ufvb46`, in review:
-people-size rooms ([standard](production/scale.md)), opening and Pinche Gato repairs, enemy art,
-Juniper and Corpodega fronts, small street loops, kitchen and win cues, and a roaming-group
-prototype behind the F2 menu (off by default). Art and sound source: [pt06](pt06/README.md).
+None. Playtest 06 (James's brief of 2026-12-26) is merged: #76, with the approved kitchen and win
+music (#77) and the Corpodega and Juniper interiors (#78,
+[handoff](ART_REQUEST_ROOMS.md#shop-handoff-for-claude)). It covers people-size rooms
+([standard](production/scale.md)), opening and Pinche Gato repairs, enemy art, street loops, and a
+roaming-group prototype behind the F2 menu (off by default). Art and sound source:
+[pt06](pt06/README.md). The last signed Mac build (b0953234) predates #77 and #78.
 
 Main has the friends-and-family candidate (#72), Operation Silent Night (#73,
 `docs/SPRINT_SILENT_NIGHT.md`), the apartment and shop art (#74) and the Playtest 06 art (#75).
