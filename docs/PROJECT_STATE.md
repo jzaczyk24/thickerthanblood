@@ -8,6 +8,9 @@ _Last updated: 2026-12-27._
 
 ## Active work
 
+[Whitestone scale review](pt08/README.md) is staged for James above #82. Full Court Press is the selected shop name. Room projection and clerk staging await review. No runtime changes.
+
+
 Playtest 07 (James's brief of 2026-12-27, from Antigravity's Playtest 06 QA report) is on
 `claude/project-thread-qv7zbl`, awaiting James and an Antigravity re-check. Fixes to the navigation
 smoke route, HUD safe area, arrival framing, map markers, combat presentation, menus, the
