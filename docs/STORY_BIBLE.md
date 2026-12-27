@@ -512,7 +512,7 @@ The night before Gantry Plaza, the four of them know where Volkov will be tomorr
 
 **Tina · Astoria.** Her brother’s closing up at Jupiter. Help him wipe down the counter, count the register and put the chairs up. She could do this in her sleep back in high school. Back at her apartment, kick off her shoes and sink into the couch. Let her have the quiet.
 
-**Alex · Malba.** Make sure everyone’s affairs are in order. Call Giulia. Tell her he loves her. Walk into Ettore’s study and loosen his tie. Alex sits on the floor with his back against his father’s empty chair. No dialogue in the study. Just the solo piano version of *Ettore*.
+**Alex · Malba.** His whole night plays without music. Make sure everyone’s affairs are in order. Call Giulia. Tell her he loves her. Walk into Ettore’s study and loosen his tie. Alex sits on the floor with his back against his father’s empty chair. No dialogue in the study. Only the faint sounds of the house settling around him. No music.
 
 **Expectation subversion · Sergio and Tina.** Once the group splits up, Sergio and Tina do not meet again that night. No optional rendezvous, last-minute confession by phone or staged near miss. Let the player expect one of them to knock. Nobody does. Both have a life to go home to. Their romance stands, and breakfast in Astoria after Gantry remains an open pitch.
 
