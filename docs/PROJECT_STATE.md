@@ -10,7 +10,7 @@ _Last updated: 2026-12-27._
 
 James approved the [scale study](pt08/README.md) in #84. [Whitestone art and presentation](pt08/REVIEW.md) is staged on art/pt08-interiors for independent display review. Full Court Press is the selected shop name.
 Claude's integration pass ([report](pt08/INTEGRATION.md)) is on `claude/project-thread-clg6mr`,
-stacked on #85: one map legend fix, a Mac review build, then Antigravity's retest and James's
+stacked on #85: one map legend fix and a signed Mac review build; next are Antigravity's retest and James's
 decision.
 
 
