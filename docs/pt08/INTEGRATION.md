@@ -43,9 +43,10 @@ order and the rest are counted ("+2 more in Side stories"). Test in `test_map_co
   sampled frames.
 - "2 resources still in use" at menu-gallery exit also appears on #82 (3495639).
 
-## Art defects for ChatGPT
+## Art defects
 
-1. Jimmy's sign: the apostrophe nearly vanishes, so it reads "JIMMY S PIZZA". #82 shows it.
+1. Jimmy's sign: fixed (James asked). The apostrophe was a 2x4 px tick against the S; it is now
+   comma-shaped and centred. Recipe `docs/pt08/art/paint.cjs`; only those pixels of `pizzeria.png` changed.
 2. Sergio's room, right wall by the bed: a hard-edged lighter patch starting about x 612, y 128.
 
 ## Antigravity retest

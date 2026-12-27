@@ -90,7 +90,8 @@ async function paint(k){
  }
  if(k==='pizzeria'){
   plaque(278,12,'JIMMY S PIZZA',2)
-  box(271,18,2,4,'ffeabe')
+  // The apostrophe: centred in the gap so it can't read as part of the S.
+  box(264,17,4,6,'fff0cf');box(262,23,4,2,'fff0cf')
   box(367,6,137,73,'4a1c25');box(418,7,85,71,'dfb67a');box(419,8,83,69,'1d1729')
   label(460,19,'SLICE  1.50','ffeab7');label(460,38,'PIE   12.00','ffeab7');label(460,57,'SODA   1.00','ffeab7')
   await paste(sprites.arcade,555,12);await paste(sprites.cold,509,5)
