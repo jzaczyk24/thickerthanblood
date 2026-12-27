@@ -137,6 +137,20 @@ async function paint(k){
    if(y<191)a=465+(x-504)%37
    b.writeUInt32BE(source.readUInt32BE(pos(a,y)),pos(x,y))
   }
+  // The painting darkens towards the east corner. Carry each column's own
+  // tone, read from the clean wall above, down into the rebuilt wall.
+  const tone=(x,j)=>{
+   let t=0,n=0
+   for(let i=Math.max(0,x-4);i<=Math.min(W-1,x+4);i++)for(let y=64;y<96;y++,n++)t+=source[pos(i,y)+j]
+   return t/n
+  }
+  for(let x=504;x<W;x++){
+   const from=465+(x-504)%37
+   for(let j=0;j<3;j++){
+    const delta=Math.round(tone(x,j)-tone(from,j))
+    for(let y=128;y<188;y++){const p=pos(x,y)+j;b[p]=clamp(b[p]+delta)}
+   }
+  }
   cast(541,251,56,.48,17,1.8);cast(488,205,34,.44,14,1)
   await paste(sprites.night,488,155)
   // 39 by 75 inches. Fixed 52 by 50 footprint, 25 px mattress edge.
