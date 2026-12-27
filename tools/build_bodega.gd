@@ -81,7 +81,7 @@ func _initialize() -> void:
 	Parts.add_counter_apron(root, world, Vector2(3.5 * TILE, 7 * TILE - Parts.COUNTER_APRON), 5 * TILE)
 	_add_block(root, world, block_scene, "Cooler", Vector2(11 * TILE, BACK_WALL_ROWS * TILE + 24), Vector2(8 * TILE, 24), 24.0, COOLER_COLOR, &"cooler")
 	for i: int in 3:
-		_add_block(root, world, block_scene, "Shelf%d" % (i + 1), Vector2((9.5 + i * 2.0) * TILE, 8 * TILE), Vector2(24, 3 * TILE), 3 * TILE, SHELF_COLOR, &"shelf")
+		_add_block(root, world, block_scene, "Shelf%d" % (i + 1), Vector2((9.5 + i * 2.0) * TILE, 8 * TILE), Vector2(24, 24), 24.0, SHELF_COLOR, &"shelf")
 
 	# Exit: a strip at the bottom of the doorway; the arrival spawn sits above it.
 	var door_left: float = DOOR_COLUMNS[0] * TILE

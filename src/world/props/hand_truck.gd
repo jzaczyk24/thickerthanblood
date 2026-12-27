@@ -18,7 +18,7 @@ const PUSH_DISTANCE: float = 22.0 * MapScale.CHARACTER
 const PUSH_SPEED: float = 110.0
 ## James's Before Eleven turns: 48 x 80 cells, wheels at (24, 80). Columns
 ## east, south, west, north; rows empty, refrigerator, stereo.
-const TURNS: Texture2D = preload("res://assets/environment/prologue/before_eleven/props/cart_turns.png")
+const TURNS: Texture2D = preload("res://assets/pt07/cart.png")
 const CELL: Vector2 = Vector2(48, 80)
 enum View { EAST, SOUTH, WEST, NORTH }
 

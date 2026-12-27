@@ -13,10 +13,10 @@
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="10_rauea"]
 [ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="12_6d53c"]
 [ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/prop_0.png" id="13_0e9b2"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/prop_1.png" id="14_c3885"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/prop_2.png" id="15_10390"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/prop_3.png" id="16_12cb5"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/prop_4.png" id="17_9ad3e"]
+[ext_resource type="Texture2D" path="res://assets/pt07/cooler.png" id="14_c3885"]
+[ext_resource type="Texture2D" path="res://assets/pt07/chips.png" id="15_10390"]
+[ext_resource type="Texture2D" path="res://assets/pt07/chips.png" id="16_12cb5"]
+[ext_resource type="Texture2D" path="res://assets/pt07/chips.png" id="17_9ad3e"]
 [ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/coffee.png" id="18_d97fa"]
 [ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/breakfast.png" id="19_75d00"]
 [ext_resource type="Texture2D" path="res://assets/environment/pt06/bodega/trays.png" id="20_fb98f"]
@@ -111,25 +111,25 @@ style = &"cooler"
 
 [node name="Shelf1" parent="World" unique_id=106543893 instance=ExtResource("3_h5mkh")]
 visible = false
-position = Vector2(304, 256)
-size = Vector2(24, 96)
-footprint_height = 96.0
+position = Vector2(264, 222)
+size = Vector2(60, 24)
+footprint_height = 24.0
 color = Color(0.7, 0.66, 0.55, 1)
 style = &"shelf"
 
 [node name="Shelf2" parent="World" unique_id=1544081668 instance=ExtResource("3_h5mkh")]
 visible = false
-position = Vector2(368, 256)
-size = Vector2(24, 96)
-footprint_height = 96.0
+position = Vector2(352, 222)
+size = Vector2(60, 24)
+footprint_height = 24.0
 color = Color(0.7, 0.66, 0.55, 1)
 style = &"shelf"
 
 [node name="Shelf3" parent="World" unique_id=1808612236 instance=ExtResource("3_h5mkh")]
 visible = false
-position = Vector2(432, 256)
-size = Vector2(24, 96)
-footprint_height = 96.0
+position = Vector2(440, 222)
+size = Vector2(60, 24)
+footprint_height = 24.0
 color = Color(0.7, 0.66, 0.55, 1)
 style = &"shelf"
 
@@ -181,22 +181,22 @@ base = Vector2i(80, 99)
 [node name="CoolerArt" parent="World" unique_id=381385441 instance=ExtResource("12_6d53c")]
 position = Vector2(352, 120)
 texture = ExtResource("14_c3885")
-base = Vector2i(128, 88)
+base = Vector2i(128, 94)
 
 [node name="Shelf1Art" parent="World" unique_id=199738004 instance=ExtResource("12_6d53c")]
-position = Vector2(304, 256)
+position = Vector2(264, 222)
 texture = ExtResource("15_10390")
-base = Vector2i(12, 137)
+base = Vector2i(30, 52)
 
 [node name="Shelf2Art" parent="World" unique_id=1623192985 instance=ExtResource("12_6d53c")]
-position = Vector2(368, 256)
+position = Vector2(352, 222)
 texture = ExtResource("16_12cb5")
-base = Vector2i(12, 137)
+base = Vector2i(30, 52)
 
 [node name="Shelf3Art" parent="World" unique_id=75021541 instance=ExtResource("12_6d53c")]
-position = Vector2(432, 256)
+position = Vector2(440, 222)
 texture = ExtResource("17_9ad3e")
-base = Vector2i(12, 137)
+base = Vector2i(30, 52)
 
 [node name="CoffeeFeet" type="StaticBody2D" parent="World" unique_id=1064847503]
 position = Vector2(74, 92.5)

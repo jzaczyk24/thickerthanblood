@@ -84,17 +84,8 @@ Nothing was rescaled or repainted. In priority order for a first-time player:
 | Clothing racks carry an interlocked "NY" mark that reads as a real team logo | `clothing_shop.tscn` | A rack without the mark (fictional brands only) |
 | Deli, barber and electronics interiors are flat and sparse | `deli.tscn`, `barber_shop.tscn`, `electronics_shop.tscn` | Room art |
 
-# Art fixes from Playtest 07 (for ChatGPT)
+# Art fixes from Playtest 07
 
-From the independent QA pass. The code side of each is done or needs only a wiring change when
-the art lands. Validate new props against `docs/production/scale.md`.
-
-| Where | Problem | Needed |
-|---|---|---|
-| Clothing shop racks | One jersey carries a real New York team logo | A fictional mark or a plain jersey. Real brands are not allowed |
-| Corpodega cooler | Reads as standing high above the flat, top-down snack aisles | A cooler and aisles drawn at one viewing angle |
-| Deli display case | Floats: no base or contact shadow | Base or kick plate that meets the floor |
-| 12th Avenue driveway sedan | Top-down and turned 90 degrees from the 3/4 cars around it | A 3/4 sedan on the same footprint |
-| Barber shop mirrors | Reuses the standing cheval mirrors from the clothing shop | Wall mirrors for the barber stations |
-| Everybody Eats (battle) | The convoy trucks are flat dark rectangles | A truck, side view, about 140 x 70 px, transparent |
-| Lou's landing, Morales apartment 2002, Sergio's room | Placeholder boxes (fridge, hand truck, one NPC, one box) | Already listed in `ART_REQUEST_ROOMS.md` and above where they overlap |
+The replacement art in `docs/pt07` (jersey, cooler and aisles, deli case, sedan, barber stations,
+convoy trucks, cart) is placed. Still open: James to confirm who the apartment's personal-story
+neighbor is (pt07 suggests reusing neighbor A), so that interaction keeps its placeholder box.

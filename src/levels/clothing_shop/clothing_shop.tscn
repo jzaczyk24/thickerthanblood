@@ -11,9 +11,9 @@
 [ext_resource type="Resource" path="res://data/shops/clothing_shop.tres" id="9_5ipyd"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/clothing_clerk_frames.tres" id="10_6f69c"]
 [ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="11_6d53c"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/clothing_shop/prop_0.png" id="12_8edbf"]
+[ext_resource type="Texture2D" path="res://assets/pt07/counter.png" id="12_8edbf"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/clothing_shop/prop_1.png" id="13_20548"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/clothing_shop/prop_2.png" id="14_87ed9"]
+[ext_resource type="Texture2D" path="res://assets/pt07/queens.png" id="14_87ed9"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/clothing_shop/prop_3.png" id="15_e2c70"]
 [ext_resource type="Script" path="res://src/world/props/interior_shell.gd" id="11_a68ee"]
 [ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="10_qpuur"]
@@ -152,7 +152,7 @@ frames = ExtResource("10_6f69c")
 [node name="CounterArt" parent="World" unique_id=1929870340 instance=ExtResource("11_6d53c")]
 position = Vector2(112, 212)
 texture = ExtResource("12_8edbf")
-base = Vector2i(80, 84)
+base = Vector2i(80, 100)
 
 [node name="MirrorArt" parent="World" unique_id=1209544885 instance=ExtResource("11_6d53c")]
 position = Vector2(416, 120)

@@ -10,7 +10,7 @@
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="8_vrjb6"]
 [ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="9_gf7on"]
 [ext_resource type="Texture2D" path="res://assets/environment/pt06/deli/prop_0.png" id="10_djh74"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/deli/prop_1.png" id="11_a145t"]
+[ext_resource type="Texture2D" path="res://assets/pt07/case.png" id="11_a145t"]
 [ext_resource type="Texture2D" path="res://assets/environment/pt06/deli/prop_2.png" id="12_xkyjp"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="13_7npwg"]
 [ext_resource type="Resource" path="res://data/shops/whitestone_deli.tres" id="14_dhu16"]
@@ -118,7 +118,7 @@ shape = SubResource("RectangleShape2D_ww4wl")
 
 [node name="DeliCase" parent="World" unique_id=1506088005 instance=ExtResource("7_yyl1o")]
 visible = false
-position = Vector2(336, 120)
+position = Vector2(336, 166)
 size = Vector2(160, 24)
 footprint_height = 24.0
 color = Color(0.75, 0.85, 0.9, 1)
@@ -147,9 +147,9 @@ texture = ExtResource("10_djh74")
 base = Vector2i(96, 99)
 
 [node name="DeliCaseArt" parent="World" unique_id=1978217837 instance=ExtResource("9_gf7on")]
-position = Vector2(336, 120)
+position = Vector2(336, 166)
 texture = ExtResource("11_a145t")
-base = Vector2i(80, 62)
+base = Vector2i(80, 95)
 
 [node name="CoffeeUrnArt" parent="World" unique_id=420141474 instance=ExtResource("9_gf7on")]
 position = Vector2(58, 160)

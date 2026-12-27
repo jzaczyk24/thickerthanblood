@@ -357,7 +357,13 @@ func _twelfth_road() -> void:
 
 	# The driveway: the parked car, the two men, the old man, and Pippo under it.
 	var car_base: Vector2 = _cell_base(_spot(data, "driveway_car"))
-	_car("DrivewayCar", car_base, false, "parked car (stock rims)", false)
+	var driveway_car: Node2D = _car("DrivewayCar", car_base, false, "parked car (stock rims)", false)
+	# Playtest 07 (docs/pt07): a three-quarter sedan drawn at size, on the same footprint.
+	var driveway_art: Sprite2D = driveway_car.get_node(^"Art")
+	driveway_art.texture = load("res://assets/pt07/drive.png")
+	driveway_art.rotation = 0.0
+	driveway_art.scale = Vector2.ONE
+	driveway_art.position = Vector2(0, -45)
 	var men: Vector2 = car_base
 	var man1: Node2D = _npc("ToughGuy1", men + Vector2(-126, -26), D + "pinche_gato_driveway.txt", 6, "PLACEHOLDER tough guy (Man 1)")
 	var man2: Node2D = _npc("ToughGuy2", men + Vector2(126, -26), D + "pinche_gato_driveway.txt", 2, "PLACEHOLDER tough guy (Man 2)")
@@ -397,9 +403,8 @@ func _twelfth_road() -> void:
 	pippo_marker.name = "QuestMarker"
 	pippo_marker.set(&"quest_id", PG_QUEST)
 	pippo_marker.set(&"stages", [3, 5] as Array[int])
-	# Beside the cat and below the bumper, not on the car.
-	pippo_marker.set(&"height", 0.0)
-	pippo_marker.set(&"nudge", Vector2(-26, 8))
+	# Above the roof of the car.
+	pippo_marker.set(&"height", 84.0)
 	Parts.own(_root, pippo, pippo_marker)
 
 	# A meow as Sergio walks past, once, while he is on the pizza man's lead.
@@ -503,7 +508,7 @@ func _barber() -> void:
 	for i: int in 3:
 		_block("Chair%d" % (i + 1), Vector2((3 + i * 3) * TILE, 5 * TILE), Vector2(28, 28), 20.0, FABRIC, &"barber_chair")
 	_block("Mirror", Vector2(6 * TILE, 3 * TILE + 8), Vector2(9 * TILE, 8), 8.0, Color(0.8, 0.9, 0.95), &"mirror")
-	var barber: Node2D = _npc("Barber", Vector2(4.5 * TILE, 5 * TILE + 8), D + "whitestone_barber.txt", 0, "PLACEHOLDER barber")
+	var barber: Node2D = _npc("Barber", Vector2(4.5 * TILE, 5 * TILE + 20), D + "whitestone_barber.txt", 0, "PLACEHOLDER barber")
 	_marker(barber, &"barbers_story", [0, 1, 2])
 	Parts.add_scaled_shop(_root, _world, "barber_shop", {"prop_0": "Mirror", "prop_1": "Chair1", "prop_2": "Chair2", "prop_3": "Chair3"})
 	_save(BARBER)

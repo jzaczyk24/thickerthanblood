@@ -186,6 +186,11 @@ func _paint_ground(paving: TileMapLayer, marks: TileMapLayer) -> void:
 	for y: int in _size.y:
 		for x: int in _size.x:
 			var c: String = _code(x, y)
+			if _data_path == DATA:
+				if y == 11 and x >= 31 and x <= 34:
+					c = "a"
+				elif y == 12 and x >= 29 and x <= 35:
+					c = "v"
 			var cell := Vector2i(x, y)
 			var atlas: Vector2i
 			if c == "s":
@@ -197,6 +202,8 @@ func _paint_ground(paving: TileMapLayer, marks: TileMapLayer) -> void:
 			if c in "RLBTs":
 				atlas = _corner_or(atlas, x, y)
 			paving.set_cell(cell, SOURCE, atlas)
+			if _data_path.ends_with("12th_ave_west_blockout.json") and cell == Vector2i(43, 19):
+				continue
 			if cell in _door_mats:
 				marks.set_cell(cell, SOURCE, MAT)
 				continue

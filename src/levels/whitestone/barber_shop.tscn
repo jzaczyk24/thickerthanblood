@@ -11,7 +11,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/barber_frames.tres" id="9_5cid3"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="10_q0ahh"]
 [ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="11_g0aik"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/barber_shop/prop_0.png" id="12_3ward"]
+[ext_resource type="Texture2D" path="res://assets/pt07/stations.png" id="12_3ward"]
 [ext_resource type="Texture2D" path="res://assets/environment/pt06/barber_shop/prop_1.png" id="13_e6pro"]
 [ext_resource type="Texture2D" path="res://assets/environment/pt06/barber_shop/prop_2.png" id="14_fp0yp"]
 [ext_resource type="Texture2D" path="res://assets/environment/pt06/barber_shop/prop_3.png" id="15_5tr60"]
@@ -132,7 +132,7 @@ color = Color(0.8, 0.9, 0.95, 1)
 style = &"mirror"
 
 [node name="Barber" parent="World" unique_id=1937480327 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("8_tyiq5")]
-position = Vector2(144, 168)
+position = Vector2(144, 180)
 dialogue_path = "res://data/dialogue/whitestone_barber.txt"
 dialogue_box = NodePath("../../DialogueBox")
 frames = ExtResource("9_5cid3")

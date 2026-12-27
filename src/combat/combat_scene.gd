@@ -201,7 +201,7 @@ var _team: Array[Dictionary] = []
 var _pending_team: Dictionary = {}
 ## Relationship progress for this fight (story fights: the saved game's).
 var progression: Progression
-var _convoy: Array[ColorRect] = []
+var _convoy: Array[TextureRect] = []
 var _convoy_tween: Tween
 ## Plays Alex's calls over the field.
 var _stage: CallStage
@@ -2292,8 +2292,10 @@ func _build_effects() -> void:
 	_backdrop_label.z_index = 10
 	add_child(_backdrop_label)
 	for i: int in 2:
-		var truck := ColorRect.new()
-		truck.color = Color(0.08, 0.08, 0.1)
+		var truck := TextureRect.new()
+		truck.texture = preload("res://assets/pt07/convoy.png")
+		truck.flip_h = i == 1
+		truck.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		truck.size = Vector2(140, 70)
 		truck.position = Vector2(-140.0 if i == 0 else 640.0, 150)
 		add_child(truck)

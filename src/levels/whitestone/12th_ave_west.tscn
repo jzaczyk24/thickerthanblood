@@ -16,7 +16,7 @@
 [ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="14_x5mpr"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="15_5dxvj"]
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="16_7gqww"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="17_q7qh1"]
+[ext_resource type="Texture2D" path="res://assets/pt07/drive.png" id="17_q7qh1"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/pt06/driveway_1.frames.tres" id="18_3msgo"]
 [ext_resource type="Script" path="res://src/world/neighborhood/tough_guy_exit.gd" id="19_5x7ou"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/pt06/driveway_2.frames.tres" id="20_8sy2k"]
@@ -199,9 +199,7 @@ footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
 [node name="Art" type="Sprite2D" parent="World/DrivewayCar" unique_id=1494459620]
-position = Vector2(0, -48)
-rotation = -1.5707964
-scale = Vector2(1.6, 1.6)
+position = Vector2(0, -45)
 texture = ExtResource("17_q7qh1")
 
 [node name="ToughGuy1" parent="World" unique_id=1774338216 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("9_h4ye1")]
@@ -311,8 +309,7 @@ hide_if = &"pg_rescued"
 script = ExtResource("11_mgoyx")
 quest_id = &"substory_01_pinche_gato"
 stages = Array[int]([3, 5])
-height = 0.0
-nudge = Vector2(-26, 8)
+height = 84.0
 
 [node name="MeowZone" type="Area2D" parent="World" unique_id=425464613]
 position = Vector2(1712, 672)

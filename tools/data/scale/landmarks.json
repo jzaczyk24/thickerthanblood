@@ -1247,6 +1247,69 @@
 					"prompt": "Check"
 				}
 			]
+		},
+		"clothing_shop": {
+			"scene": "res://src/levels/clothing_shop/clothing_shop.tscn",
+			"spawn": "entrance",
+			"spots": [
+				{
+					"name": "entry",
+					"at": [
+						256,
+						349
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "counter",
+					"at": [
+						112,
+						243
+					],
+					"face": [
+						0,
+						-1
+					]
+				},
+				{
+					"name": "exit",
+					"at": [
+						256,
+						330
+					],
+					"face": [
+						0,
+						1
+					]
+				}
+			],
+			"landmarks": [
+				{
+					"id": "register",
+					"kind": "service",
+					"x": 144,
+					"floor": 212,
+					"edge": 166,
+					"beside": 190,
+					"before": 30
+				}
+			],
+			"uses": [
+				{
+					"at": [
+						112,
+						243
+					],
+					"face": [
+						0,
+						-1
+					],
+					"prompt": "Talk"
+				}
+			]
 		}
 	}
 }
