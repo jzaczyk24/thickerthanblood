@@ -17,6 +17,8 @@ signal stall_choice(choice: StringName)
 
 const PORTRAIT_SIZE := Vector2(56, 56)
 const BAR_SIZE := Vector2(86, 5)
+## Where the overlay begins; the action log above it has to end by here.
+const TOP: float = 85.0
 ## Width the announced move wraps at, short of Volkov's portrait (x 300).
 const INTENT_WIDTH: float = 280.0
 const ALERT := Color(1, 0.45, 0.35)
@@ -74,7 +76,7 @@ func setup(scene: CombatScene, boss: BossKit) -> void:
 func _build() -> void:
 	var x: float = 12.0
 	_plate = ColorRect.new()
-	_plate.position = Vector2(6, 85)
+	_plate.position = Vector2(6, TOP)
 	_plate.color = Color(0.045, 0.055, 0.15, 0.89)
 	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_plate)

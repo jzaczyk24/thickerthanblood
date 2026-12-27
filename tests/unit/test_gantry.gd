@@ -984,3 +984,30 @@ func test_lab_selects_phase_and_preset_reproducibly() -> void:
 	assert_eq(finale.combat.boss_hud.kit.phase, 2, "started in III")
 	finale.queue_free()
 	lab.queue_free()
+
+
+## The longest lines seen in simulated Gantry fights wrap to three rows, which
+## used to run into the movement title (PT08-QA-03).
+func test_a_long_action_log_stays_above_the_boss_overlay() -> void:
+	var finale: GantryFinale = load("res://src/levels/gantry/gantry_finale.tscn").instantiate()
+	finale.preset = GantrySetup.load_preset(&"phase_iii")
+	finale.skip_dialogue = true
+	finale.turn_delay = 0.0
+	scratch.add_child(finale)
+	for n: int in 120:
+		if finale.combat != null and finale.combat.boss_hud != null:
+			break
+		await tree.process_frame
+	finale.combat.boss_hud.drive_music = false
+	var message: Label = finale.combat._message
+	var longest: String = "Volkov uses Last Resort. Sergio takes 85 damage. Alex takes 47 damage (critical). Darius takes 50 damage (critical). Tina takes 73 damage. Tina holds on at 1 HP (Rosary). Darius is down. Heat 0. Volkov overcommits: he's open, and his next turn comes later. Tina was ready for it: her turn comes sooner. Emergency Response: Alex holds on at 1 HP."
+	var longer: String = "Bonus action. " + longest + " Sergio is down. Alex is down. Tina is down. Golden Hour 5/5."
+	for text: String in ["Sergio guards.", longest, longer]:
+		finale.combat._show_message(text)
+		await tree.process_frame
+		assert_eq(message.text, text, "nothing is cut")
+		assert_true(message.get_line_count() == message.get_visible_line_count(), "every row shows")
+		var bottom: float = message.position.y + message.size.y
+		assert_true(bottom <= BossHud.TOP, "%d characters end at %s" % [text.length(), bottom])
+	finale.combat._show_message("Sergio guards.")
+	assert_eq(message.get_theme_font_size(&"font_size"), 10, "short lines keep the usual size")
