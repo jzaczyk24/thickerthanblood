@@ -1,0 +1,61 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pt06/juniper_counter.png" id="1_kq1k2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6j33"]
+atlas = ExtResource("1_kq1k2")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4l6sr"]
+atlas = ExtResource("1_kq1k2")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wsty"]
+atlas = ExtResource("1_kq1k2")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nptyt"]
+atlas = ExtResource("1_kq1k2")
+region = Rect2(192, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iog5q"]
+atlas = ExtResource("1_kq1k2")
+region = Rect2(144, 0, 48, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6j33")
+}],
+"loop": 1,
+"name": &"idle_s",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4l6sr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2wsty")
+}],
+"loop": 0,
+"name": &"pose_blink",
+"speed": 8.333333333333334
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nptyt")
+}],
+"loop": 0,
+"name": &"pose_gesture",
+"speed": 2.857142857142857
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iog5q")
+}],
+"loop": 0,
+"name": &"pose_serve",
+"speed": 2.0833333333333335
+}]

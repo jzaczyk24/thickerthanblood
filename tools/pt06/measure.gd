@@ -5,11 +5,11 @@ func _initialize() -> void:
 	var dest: String = OS.get_cmdline_user_args()[0]
 	DirAccess.make_dir_recursive_absolute(dest)
 	var measurements: Dictionary = {}
-	for id: String in ["sergio","alex","sergio_1990","alex_1990","mom","dad","ettore_1990","ettore_2002","baker","pizza_counter_guy","mrs_russo","driveway_old_man","bodega_clerk","seller","lou"]:
+	for id: String in ["sergio","alex","sergio_1990","alex_1990","mom","dad","ettore_1990","ettore_2002","baker","pizza_counter_guy","mrs_russo","driveway_old_man","bodega_clerk","seller","lou","juniper_counter"]:
 		var dir: String = id if id in ["sergio","alex"] else "prologue"
 		if id in ["pizza_counter_guy","mrs_russo","driveway_old_man","bodega_clerk"]:
 			dir = "townsfolk"
-		var frames: SpriteFrames = load("res://assets/characters/%s/%s_frames.tres" % [dir,id])
+		var frames: SpriteFrames = load("res://assets/sprites/pt06/juniper_counter.frames.tres") if id == "juniper_counter" else load("res://assets/characters/%s/%s_frames.tres" % [dir,id])
 		var sprite := DirectionalSprite.new()
 		sprite.sprite_frames = frames
 		sprite.offset = Vector2(0, -32)

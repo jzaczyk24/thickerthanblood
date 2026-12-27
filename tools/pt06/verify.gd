@@ -17,7 +17,7 @@ func _initialize() -> void:
 	var in_range := 0
 	var sheets := 0
 	var cells := 0
-	check(rooms.size() == 13,"Room count")
+	check(rooms.size() == 14,"Room count")
 	for id: String in rooms:
 		var room: Dictionary = rooms[id]
 		var back: Texture2D = load(ROOMS+id+"/back.png")
@@ -47,6 +47,6 @@ func _initialize() -> void:
 				var cell := resource.get_frame_texture(anim,i).get_image()
 				check(cell.get_size() == Vector2i(48,64) and cell.get_used_rect().has_area(),"%s %s frame %d" % [file,anim,i])
 				cells += 1
-	check(sheets == 19,"Expected all 19 staged sheets")
+	check(sheets == 20,"Expected all 20 staged sheets")
 	print("%d rooms, %d props, %d/%d edges in range, %d sheets, %d cells, %d errors" % [rooms.size(),count,in_range,edges,sheets,cells,errors])
 	quit(1 if errors else 0)

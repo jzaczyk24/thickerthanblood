@@ -472,22 +472,22 @@ func _deli() -> void:
 
 
 ## A deli's counter, case and coffee urn, painted.
-func _deli_room() -> void:
+func _deli_room(room: String = "deli") -> void:
 	_block("CounterTop", Vector2(4 * TILE, 6 * TILE - Parts.COUNTER_APRON), Vector2(6 * TILE, 40), 24.0, WOOD, &"counter")
 	Parts.add_counter_apron(_root, _world, Vector2(4 * TILE, 6 * TILE - Parts.COUNTER_APRON), 6 * TILE)
 	_block("DeliCase", Vector2(10.5 * TILE, 3 * TILE + 24), Vector2(5 * TILE, 24), 24.0, Color(0.75, 0.85, 0.9), &"deli_case")
 	_prop("CoffeeUrn", Rect2(Vector2(1.5 * TILE, 5 * TILE - 30), Vector2(20, 30)), STEEL, "coffee urn", true).set(&"style", &"urn")
-	Parts.add_scaled_shop(_root, _world, "deli", {"prop_0": "CounterTop", "prop_1": "DeliCase", "prop_2": "CoffeeUrn"})
+	Parts.add_scaled_shop(_root, _world, room, {"prop_0": "CounterTop", "prop_1": "DeliCase", "prop_2": "CoffeeUrn"})
 
 
 ## Juniper Valley Deli and Grill (James, playtest 06), on the northeast corner
-## of 150th Street and 12th Road. The western deli's painted room and counter
-## man stand in until it has its own.
+## of 150th Street and 12th Road.
 func _juniper() -> void:
 	var size := Vector2i(14, 10)
 	_room("WhitestoneJuniperValley", size, STREET_150TH, &"juniper_front")
-	_deli_room()
-	var counter: Node2D = _npc("Counter", Vector2(4 * TILE, 6 * TILE - Parts.COUNTER_APRON - Parts.CLERK_BEHIND), D + "whitestone_juniper_counter.txt", 0, "PLACEHOLDER Juniper Valley counter guy", 32.0)
+	_deli_room("juniper_valley")
+	var counter: Node2D = _npc("Counter", Vector2(4 * TILE, 6 * TILE - Parts.COUNTER_APRON - Parts.CLERK_BEHIND), D + "whitestone_juniper_counter.txt", 0, "Juniper Valley counter man", 32.0)
+	counter.set(&"frames", load(PT06 + "juniper_counter.frames.tres"))
 	counter.set(&"shop", load("res://data/shops/juniper_valley.tres"))
 	counter.set(&"shop_menu", _shop_menu)
 	_save(JUNIPER)

@@ -969,7 +969,6 @@
 		"juniper_valley": {
 			"scene": "res://src/levels/whitestone/juniper_valley.tscn",
 			"spawn": "entrance",
-			"art": "deli",
 			"spots": [
 				{
 					"name": "entry",
