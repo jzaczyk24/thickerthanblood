@@ -4,9 +4,11 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-26._
+_Last updated: 2026-12-27._
 
 ## Active work
+
+[Character studies](art/character-studies/README.md) collects 15 reference sheets and paintings. The imagined futures remain exploratory.
 
 [Playtest 07 creative review](pt07/README.md) is in [PR #81](https://github.com/jzaczyk24/thickerthanblood/pull/81). James approved the macOS icon and Before Eleven, Audio First B. The export preset and cue 17 are wired. [Claude’s title handoff](pt07/audio/README.md) covers gain, loop and the archived Logic take.
 
