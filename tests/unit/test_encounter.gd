@@ -92,6 +92,9 @@ func test_win_round_trip_keeps_position_flags_and_items() -> void:
 	var combat: CombatScene = await _await_scene(GameState.COMBAT_SCENE) as CombatScene
 	assert_true(combat != null, "fight started")
 	combat.turn_delay = 0.0
+	# Sergio can miss (about 1 time in 125 here), and this test needs his punch
+	# to land: fixed rolls.
+	combat.battle._rng.seed = 1
 	combat.battle.enemies[0].state.take_damage(combat.battle.enemies[0].state.health - 1)
 	assert_true(await _poll(func() -> bool: combat.fast_forward(); return combat.mode == CombatScene.Mode.COMMAND), "player's turn")
 	var money: int = GameState.money
