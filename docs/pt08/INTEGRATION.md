@@ -6,7 +6,7 @@ next_owner: antigravity
 status: review
 spec_refs: [docs/handoffs/Whitestone-08-Claude.md, docs/pt08/REVIEW.md]
 branch: claude/project-thread-clg6mr
-commit: 868e88ea04145e790292565162480ca69b1304de
+commit: 1d7ed9dc8f13008638b3c23105702b14eb1918d1
 pr: "#86"
 updated_at: 2026-12-27
 ---
@@ -17,9 +17,9 @@ Forked from #85 at 73a5b35, which differs from 4d81826 only in the two handoff b
 
 ## Build
 
-- `~/Downloads/ThickerThanBlood-playtest-08-868e88e-signed.zip` on James's Mac (129,551,967 bytes).
-- SHA-256 `0a723d28999bbb971402231821662f91a9998f3efe1bb1bf72b02668145408f1`
-- Commit 868e88e. macOS 27.4 (26D5036g), Apple M4 Pro, Godot 4.8 stable. Universal, signed, notarized, stapled.
+- `~/Downloads/ThickerThanBlood-playtest-08-1d7ed9d-signed.zip` on James's Mac (129,551,914 bytes).
+- SHA-256 `333c59d15ba88a10ad42d13d34d71cf8784c0f6ddc2f36fd89b0fe7e8d4a282b`
+- Commit 1d7ed9d. macOS 27.4 (26D5036g), Apple M4 Pro, Godot 4.8 stable. Universal, signed, notarized, stapled.
 - Checked on a fresh unzip: Gatekeeper accepts it, it launches on the GL Compatibility renderer
   (OpenGL 4.1 Metal), runs, quits with status 0, no errors or warnings in its log.
 - **Not checked on the Mac:** title screen on screen, New Game, save and Continue, anything visual
@@ -51,7 +51,7 @@ order and the rest are counted ("+2 more in Side stories"). Test in `test_map_co
 
 ## Antigravity retest
 
-Use 868e88e or the build above (run C). Retest the map (08-08), then 08-09 on the Mac: title,
+Use 1d7ed9d or the build above (run C). Retest the map (08-08), then 08-09 on the Mac: title,
 New Game, save, Continue, controller, clean shutdown. 08-01 to 08-07 still need real-display and
 controller eyes.
 
