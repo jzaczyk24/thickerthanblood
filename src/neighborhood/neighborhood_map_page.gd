@@ -8,7 +8,7 @@ extends Control
 ## [member Neighborhood.context] shows what lies where no map is built.
 
 const GROUND_IMAGE: String = "res://data/neighborhoods/%s_map.png"
-const PAPER: Color = Color(0.09, 0.11, 0.32)
+const PAPER: Color = Color(0.05, 0.065, 0.16)
 const LAND: Color = Color(0.36, 0.45, 0.33)
 ## Blocks between the streets that nobody walks.
 const BLOCKS: Color = Color(0.27, 0.34, 0.3)
@@ -65,6 +65,12 @@ func to_page(tiles: Vector2) -> Vector2:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), PAPER)
+	draw_rect(Rect2(6, 5, 449, 21), Color("662332"))
+	draw_rect(Rect2(6, 26, 449, 1), TITLE)
+	draw_rect(Rect2(460, 5, 176, size.y - 10), Color("192151"))
+	draw_line(Vector2(460, 5), Vector2(460, size.y - 5), Color("7c87b2"))
+	draw_line(Vector2(466, 26), Vector2(630, 26), Color("7c87b2"))
+	draw_line(Vector2(466, size.y - 26), Vector2(630, size.y - 26), Color("7c87b2"))
 	_text(Vector2(12, 20), map.hood.display_name, 14, TITLE)
 	draw_rect(Rect2(to_page(map.hood.bounds().position), map.hood.bounds().size * _scale), BLOCKS)
 	_draw_context()
@@ -254,6 +260,7 @@ func _draw_side() -> void:
 	y = _row(y, "Crosswalk")
 	draw_line(Vector2(SIDE_X + 6, y - 8), Vector2(SIDE_X + 6, y + 1), ENDS, 3.0)
 	y = _row(y, "Street closed")
+	draw_line(Vector2(SIDE_X, y - 6), Vector2(630, y - 6), Color("6573a3"))
 	y += 4.0
 	var number: int = 0
 	for place: Dictionary in map.hood.places:

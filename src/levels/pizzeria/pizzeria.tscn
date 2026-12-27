@@ -27,7 +27,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="12_ruwow"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="13_8rym0"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="14_cw0nx"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/pizzeria/back.png" id="28_b3943"]
+[ext_resource type="Texture2D" path="res://assets/pt08/pizzeria.png" id="28_b3943"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nayow"]
 normal = Vector2(0, 1)

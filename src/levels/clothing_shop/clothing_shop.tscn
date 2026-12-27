@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="12_u2g0t"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="13_j3l2l"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="14_bvc1v"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/clothing_shop/back.png" id="22_01f0c"]
+[ext_resource type="Texture2D" path="res://assets/pt08/clothing_shop.png" id="22_01f0c"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_clothing_shop.png" id="23_6ef4f"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8ngim"]
@@ -141,12 +141,12 @@ position = Vector2(256, 312)
 leader = NodePath("../Player")
 
 [node name="Clerk" parent="World" unique_id=883466416 node_paths=PackedStringArray("dialogue_box", "shop_menu") instance=ExtResource("8_b413b")]
-position = Vector2(112, 186)
+position = Vector2(112, 177)
 dialogue_path = "res://data/dialogue/clothing_shop_counter.txt"
 dialogue_box = NodePath("../../DialogueBox")
 shop = ExtResource("9_5ipyd")
 shop_menu = NodePath("../../ShopMenu")
-talk_reach = 32.0
+talk_reach = 41.0
 frames = ExtResource("10_6f69c")
 
 [node name="CounterArt" parent="World" unique_id=1929870340 instance=ExtResource("11_6d53c")]

@@ -701,7 +701,7 @@ func test_painted_furniture_covers_whoever_is_behind_it_and_blocks_its_feet() ->
 			assert_true(prop != null and prop.art != null and prop.solid and prop.art_rect.end.y == 0.0, "%s stands on its base" % piece)
 		room.free()
 	for entry: Array in [[P.MALBA_HOUSE, [Vector2(60, 340), Vector2(320, 165)]], [P.ALEX_ROOM, [Vector2(42, 212), Vector2(440, 200), Vector2(560, 280)]],
-			[P.SERGIO_ROOM, [Vector2(345, 208), Vector2(560, 280)]], [P.BAKERY, [Vector2(400, 258)]]]:
+			[P.SERGIO_ROOM, [Vector2(345, 208), Vector2(540, 205), Vector2(560, 240), Vector2(592, 250)]], [P.BAKERY, [Vector2(400, 258)]]]:
 		var room: Node2D = (load(entry[0]) as PackedScene).instantiate()
 		for point: Vector2 in entry[1]:
 			var blocked: bool = false

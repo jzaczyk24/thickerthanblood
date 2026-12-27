@@ -8,7 +8,7 @@ _Last updated: 2026-12-27._
 
 ## Active work
 
-[Whitestone scale review](pt08/README.md) is staged for James above #82. Full Court Press is the selected shop name. Room projection and clerk staging await review. No runtime changes.
+James approved the [scale study](pt08/README.md) in #84. [Whitestone art and presentation](pt08/REVIEW.md) is staged on art/pt08-interiors for independent display review. Full Court Press is the selected shop name.
 
 
 Playtest 07 (James's brief of 2026-12-27, from Antigravity's Playtest 06 QA report) is on

@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="19_tj7kf"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="20_vv5tf"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="21_vrqmo"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/deli/back.png" id="22_usjsl"]
+[ext_resource type="Texture2D" path="res://assets/pt08/deli.png" id="22_usjsl"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_deli.png" id="23_yv651"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tdtpo"]

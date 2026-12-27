@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/levels/prologue/sergio_room.gd" id="1_kyk6r"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/sergio_room/back.png" id="2_d8d7d"]
+[ext_resource type="Texture2D" path="res://assets/pt08/sergio_room.png" id="2_d8d7d"]
 [ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_kkwhs"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="4_n5j6x"]
 [ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="5_x1pq3"]
@@ -84,8 +84,8 @@ size = Vector2(43, 8)
 color = Color(0, 0, 0, 0)
 
 [node name="Solid3" parent="World" unique_id=1686291685 instance=ExtResource("4_n5j6x")]
-position = Vector2(566, 293)
-size = Vector2(114, 92)
+position = Vector2(566, 251)
+size = Vector2(56, 50)
 color = Color(0, 0, 0, 0)
 
 [node name="Closet" parent="World" unique_id=726143076 instance=ExtResource("4_n5j6x")]

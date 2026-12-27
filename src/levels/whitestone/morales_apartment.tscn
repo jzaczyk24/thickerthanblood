@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" path="res://assets/environment/pt06/apartment/crucifix.png" id="17_ph2xi"]
 [ext_resource type="Script" path="res://src/world/story_zone.gd" id="18_m4pud"]
 [ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="19_i0ywb"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/neighbor_a_frames.tres" id="32_nbr08"]
 [ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="20_flg8m"]
 [ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="21_qtsyo"]
 [ext_resource type="Texture2D" path="res://assets/environment/pt06/apartment/counter.png" id="22_no3l7"]
@@ -30,7 +31,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="28_qstu3"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="29_2uj6m"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="30_d6c8u"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/apartment/back.png" id="31_aqmlk"]
+[ext_resource type="Texture2D" path="res://assets/pt08/apartment.png" id="31_aqmlk"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_apartment.png" id="32_a6oxg"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vbi84"]
@@ -195,6 +196,7 @@ position = Vector2(96, 256)
 dialogue_path = "res://data/dialogue/whitestone_sergio_story.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("32_nbr08")
 
 [node name="DebugName" type="Label" parent="World/PersonalStory" unique_id=221425097 groups=["debug_only"]]
 z_index = 50

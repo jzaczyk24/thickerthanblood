@@ -1,6 +1,6 @@
 # Whitestone | Scale review
 
-James selected **Full Court Press** and endorsed the cast heights. Review the room projection before painting. These are 640 × 360 diagrams using the current south-facing field art, with nearest-neighbor resizing of the visible sprite for comparison only. No runtime edits or production resizes. Run `node docs/pt08/scale.cjs` from the repository root with Node 24 and sharp 0.35.6 available externally.
+James selected **Full Court Press** and endorsed the cast heights. James approved this calibration. See the [production review](REVIEW.md). These are 640 × 360 diagrams using the current south-facing field art, with nearest-neighbor resizing of the visible sprite for comparison only. No runtime edits or production resizes. Run `node docs/pt08/scale.cjs` from the repository root with Node 24 and sharp 0.35.6 available externally.
 
 ![Height lineup](lineup.png)
 

@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="18_h0f5q"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="19_hi0k4"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="20_f26hj"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/electronics_shop/back.png" id="21_43nq0"]
+[ext_resource type="Texture2D" path="res://assets/pt08/electronics_shop.png" id="21_43nq0"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_electronics_shop.png" id="22_1nceo"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_soeop"]

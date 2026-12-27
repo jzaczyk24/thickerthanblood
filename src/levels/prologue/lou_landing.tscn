@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/levels/prologue/lou_landing.gd" id="1_jmwgu"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/lou_landing/back.png" id="2_89ba0"]
+[ext_resource type="Texture2D" path="res://assets/pt08/lou_landing.png" id="2_89ba0"]
 [ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_u7b3o"]
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="4_gctdr"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="5_8p6k3"]

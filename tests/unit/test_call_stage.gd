@@ -381,6 +381,10 @@ func test_everybody_eats_brings_all_six_and_lands_once() -> void:
 		(_alex(combat).kit as AlexKit).kit().max_equipped = 6
 		var events: Array[StringName] = _events(combat)
 		var captions: Array[String] = []
+		var results: Array[String] = []
+		combat.battle.action_resolved.connect(func(action: BattleAction) -> void:
+			if &"convoy" in action.effects:
+				results.append(CombatScene.convoy_summary(action)))
 		combat._stage.step_shown.connect(func(step: Dictionary) -> void:
 				if step["caption"] != "" and not captions.has(step["caption"] as String):
 					captions.append(step["caption"] as String))
@@ -397,6 +401,9 @@ func test_everybody_eats_brings_all_six_and_lands_once() -> void:
 				await _step(combat)
 			assert_eq(combat._sprites[combat.battle.enemies[0]].position, home, "the tow in the chain takes nobody")
 		assert_eq(events.count(&"impact"), 1, "one combined result")
+		assert_eq(results.size(), 1)
+		assert_true(results[0].contains("total damage") and results[0].contains("party HP"))
+		assert_true(combat._message.get_theme_font(&"font").get_string_size(results[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x <= 615.0, "convoy fits one row")
 		assert_true(_bar(combat, 0) < 5000.0 and _bar(combat, 1) < 5000.0)
 		assert_eq((_alex(combat).kit as AlexKit).influence, 0)
 		assert_eq(captions.size(), 0 if skip == 2 else 6, "each contact named")
