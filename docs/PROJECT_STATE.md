@@ -13,7 +13,7 @@ music (#77) and the Corpodega and Juniper interiors (#78,
 [handoff](ART_REQUEST_ROOMS.md#shop-handoff-for-claude)). It covers people-size rooms
 ([standard](production/scale.md)), opening and Pinche Gato repairs, enemy art, street loops, and a
 roaming-group prototype behind the F2 menu (off by default). Art and sound source:
-[pt06](pt06/README.md). The last signed Mac build (b0953234) predates #77 and #78.
+[pt06](pt06/README.md). The current signed Mac build is main at 39a7fc7, with all three.
 
 Main has the friends-and-family candidate (#72), Operation Silent Night (#73,
 `docs/SPRINT_SILENT_NIGHT.md`), the apartment and shop art (#74) and the Playtest 06 art (#75).
