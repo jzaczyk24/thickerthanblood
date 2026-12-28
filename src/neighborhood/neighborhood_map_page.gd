@@ -31,6 +31,16 @@ const ENDS: Color = Color(0.85, 0.25, 0.15)
 
 const AREA: Rect2 = Rect2(10, 30, 444, 300)
 const SIDE_X: float = 466.0
+const SIDE_WIDTH: float = 164.0
+## Legend rows, and the closer spacing used when everything found and every
+## active objective would not fit above the footer at the usual one.
+const ROW: float = 15.0
+const TIGHT_ROW: float = 13.0
+## The marks above the places: you, story, objective, bus, crosswalk, closed.
+const KEY_ROWS: int = 6
+## The footer rule, this far above the bottom edge; nothing is drawn past it.
+const FOOTER: float = 26.0
+const MORE: String = "+%d more in Side stories"
 ## Centre-to-centre room two marks need, and a mark needs beside the arrow.
 const MARK_GAP: float = 13.0
 const ARROW_GAP: float = 16.0
@@ -242,6 +252,8 @@ static func spread(arrow: Vector2, wanted: Array[Vector2]) -> Array[Vector2]:
 
 
 func _draw_side() -> void:
+	var layout: Dictionary = side_layout()
+	var pitch: float = layout["row"]
 	var y: float = 20.0
 	var street: String = map.current_street()
 	if not map.inside.is_empty():
@@ -249,17 +261,17 @@ func _draw_side() -> void:
 	_text(Vector2(SIDE_X, y), street, NORMAL, TITLE)
 	y += 18.0
 	_player(Vector2(SIDE_X + 6, y - 3), Vector2.UP)
-	y = _row(y, "You")
+	y = _row(y, "You", pitch)
 	_new_story(Vector2(SIDE_X + 6, y - 3))
-	y = _row(y, "Side story")
+	y = _row(y, "Side story", pitch)
 	_objective(Vector2(SIDE_X + 6, y - 3))
-	y = _row(y, "Objective")
+	y = _row(y, "Objective", pitch)
 	_bus(Vector2(SIDE_X + 6, y - 3))
-	y = _row(y, "Bus stop")
+	y = _row(y, "Bus stop", pitch)
 	_crossing_key(Vector2(SIDE_X + 1, y - 6))
-	y = _row(y, "Crosswalk")
+	y = _row(y, "Crosswalk", pitch)
 	draw_line(Vector2(SIDE_X + 6, y - 8), Vector2(SIDE_X + 6, y + 1), ENDS, 3.0)
-	y = _row(y, "Street closed")
+	y = _row(y, "Street closed", pitch)
 	draw_line(Vector2(SIDE_X, y - 6), Vector2(630, y - 6), Color("6573a3"))
 	y += 4.0
 	var number: int = 0
@@ -267,22 +279,61 @@ func _draw_side() -> void:
 		number += 1
 		if map.is_found(place):
 			_place(Vector2(SIDE_X + 6, y - 3), number, _kind(place))
-			y = _row(y, place["name"] + (" (closed)" if _kind(place) == "closed" else ""))
+			y = _row(y, place["name"] + (" (closed)" if _kind(place) == "closed" else ""), pitch)
 	var lines: PackedStringArray = map.objectives()
 	if not lines.is_empty():
 		y += 6.0
-		for line: String in lines:
-			var tall: float = _font.get_multiline_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, 164.0, NORMAL).y
-			draw_multiline_string(_font, Vector2(SIDE_X, y), line, HORIZONTAL_ALIGNMENT_LEFT, 164.0, NORMAL, -1, NEW_STORY)
-			y += tall + 2.0
+		for i: int in layout["shown"] as int:
+			draw_multiline_string(_font, Vector2(SIDE_X, y), lines[i], HORIZONTAL_ALIGNMENT_LEFT, SIDE_WIDTH, NORMAL, -1, NEW_STORY)
+			y += _tall(lines[i]) + 2.0
+		if (layout["shown"] as int) < lines.size():
+			_text(Vector2(SIDE_X, y), MORE % (lines.size() - (layout["shown"] as int)), NORMAL, NEW_STORY)
 	_text(Vector2(SIDE_X, size.y - 12.0), "%s / %s  Close" % [map.button_name(), map.close_button_name()], NORMAL, TEXT)
 	_text(Vector2(AREA.end.x - 18.0, 20), "N", NORMAL, TEXT)
 	draw_colored_polygon(PackedVector2Array([Vector2(AREA.end.x - 5, 10), Vector2(AREA.end.x - 1, 20), Vector2(AREA.end.x - 9, 20)]), TEXT)
 
 
-func _row(y: float, text: String) -> float:
+## How the legend fits this page: the row spacing, how many objectives are
+## written out (whole ones, in story order) and the lowest pixel they reach.
+func side_layout() -> Dictionary:
+	var places: int = 0
+	for place: Dictionary in map.hood.places:
+		if map.is_found(place):
+			places += 1
+	var heights: Array[float] = []
+	for line: String in map.objectives():
+		heights.append(_tall(line) + 2.0)
+	var total: float = 0.0
+	for height: float in heights:
+		total += height
+	var limit: float = size.y - FOOTER
+	var rows: int = KEY_ROWS + places
+	var ascent: float = _font.get_ascent(NORMAL)
+	var row: float = ROW
+	# Baseline of the first objective: title, rows, the rule and the gap.
+	var top: float = 38.0 + rows * row + 10.0
+	if not heights.is_empty() and top - ascent + total > limit:
+		row = TIGHT_ROW
+		top = 38.0 + rows * row + 10.0
+	var shown: int = heights.size()
+	var bottom: float = top - ascent + total
+	if not heights.is_empty() and bottom > limit:
+		var more: float = _font.get_height(NORMAL)
+		shown = 0
+		bottom = top - ascent + more
+		while shown < heights.size() - 1 and bottom + heights[shown] <= limit:
+			bottom += heights[shown]
+			shown += 1
+	return {"row": row, "shown": shown, "bottom": bottom}
+
+
+func _tall(line: String) -> float:
+	return _font.get_multiline_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, SIDE_WIDTH, NORMAL).y
+
+
+func _row(y: float, text: String, pitch: float) -> float:
 	_text(Vector2(SIDE_X + 18, y), text, NORMAL, TEXT)
-	return y + 15.0
+	return y + pitch
 
 
 func _crossing_key(at: Vector2) -> void:

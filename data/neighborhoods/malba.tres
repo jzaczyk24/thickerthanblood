@@ -28,4 +28,4 @@ arrivals = Array[Dictionary]([{
 "name": "Front gate",
 "spawn": "car"
 }])
-music_cue = &"under_my_roof"
+music_cue = &"malba_sunday"

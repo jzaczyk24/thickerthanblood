@@ -417,6 +417,62 @@ func test_everybody_eats_brings_all_six_and_lands_once() -> void:
 
 # ---- trouble -------------------------------------------------------------------
 
+## The one line's totals are what the move did to HP, however it is watched
+## (PT08-QA-04): one hit per foe and per standing ally, nothing counted twice.
+func test_everybody_eats_totals_match_the_hp_that_moved() -> void:
+	# [how Sergio starts, how it is watched]
+	for case: Array in [["hurt", 0], ["full", 1], ["down", 2]]:
+		var tough: CharacterData = _foe(5000)
+		tough.base_stats = StatBlock.make(5000, 100, 1, 30, 1, 40, 0)
+		var combat: CombatScene = _scene([_foe(5000), tough])
+		assert_true(await _alex_turn(combat))
+		(_alex(combat).kit as AlexKit).kit().max_equipped = 10
+		var sergio: Combatant = combat.battle.party[0]
+		if case[0] == "full":
+			sergio.state.heal(9999)
+		elif case[0] == "down":
+			sergio.state.take_damage(9999)
+		var fighters: Array[Combatant] = combat.battle.party + combat.battle.enemies
+		var before: Array[int] = []
+		for who: Combatant in fighters:
+			before.append(who.state.health)
+		var seen: Array[BattleAction] = []
+		combat.battle.action_resolved.connect(func(action: BattleAction) -> void:
+			if &"convoy" in action.effects:
+				seen.append(action))
+		combat.battle.use_ultimate()
+		while _staging(combat):
+			if case[1] > 0:
+				combat._stage.skip(case[1] == 2, 0.0)
+				await tree.process_frame
+			else:
+				await _step(combat)
+		assert_eq(seen.size(), 1, "%s: resolved once" % case[0])
+		var healed: int = 0
+		var damage: int = 0
+		var boosted: int = 0
+		var targets: Array[Combatant] = []
+		for hit: BattleAction.Hit in seen[0].hits:
+			assert_true(not targets.has(hit.target), "%s: one hit each" % case[0])
+			targets.append(hit.target)
+			assert_true(hit.stamina == 0 and not hit.revived, "the move grants no SP or revival")
+			if hit.target.is_party() and not hit.statuses_added.is_empty():
+				boosted += 1
+		for i: int in fighters.size():
+			if fighters[i].is_party():
+				healed += fighters[i].state.health - before[i]
+			else:
+				damage += before[i] - fighters[i].state.health
+		var line: String = CombatScene.convoy_summary(seen[0])
+		assert_true(damage > 0 and line.contains("%d total damage" % damage), "%s: %s for %d" % [case[0], line, damage])
+		assert_true(line.contains("+%d party HP" % healed), "%s: %s for %d" % [case[0], line, healed])
+		assert_true(boosted == 0 or line.contains("%d boosted" % boosted), line)
+		assert_eq(targets.has(sergio), case[0] != "down", "%s: the downed are left out" % case[0])
+		assert_true(before[2] - combat.battle.enemies[0].state.health > before[3] - combat.battle.enemies[1].state.health,
+				"%s: the tougher one takes less" % case[0])
+		combat.free()
+
+
 func test_missing_art_leaves_layers_out_and_still_lands() -> void:
 	var combat: CombatScene = _scene([_foe(900)])
 	assert_true(await _alex_turn(combat))

@@ -1621,6 +1621,11 @@ func _present(action: BattleAction) -> void:
 		tween.tween_callback(func() -> void: _drain.visible = false)
 
 
+## A cut-in banner is across the middle of the screen.
+func is_banner_up() -> bool:
+	return _cut_in.visible
+
+
 func _show_cut_in(line: Dictionary) -> void:
 	var portrait: Texture2D = line["portrait"]
 	var speaker: String = line["speaker"]
@@ -1856,6 +1861,22 @@ func _show_message(text: String) -> void:
 	_message.text = text
 	_message.visible = not text.is_empty()
 	_message.size.y = 0.0
+	if boss_hud != null:
+		_fit_message_above_boss()
+
+
+## Under a boss overlay the log only has the strip down to [constant
+## BossHud.TOP]. A long one closes up its lines, then drops a size; nothing
+## is cut.
+func _fit_message_above_boss() -> void:
+	# [top, font size, line spacing], roomiest first.
+	for style: Array in [[51.0, 10, 3], [49.0, 10, -3], [49.0, 8, -2]]:
+		_message.position.y = style[0]
+		_message.add_theme_font_size_override(&"font_size", style[1] as int)
+		_message.add_theme_constant_override(&"line_spacing", style[2] as int)
+		_message.size.y = 0.0
+		if _message.position.y + _message.get_minimum_size().y <= BossHud.TOP:
+			break
 
 
 func _refresh() -> void:

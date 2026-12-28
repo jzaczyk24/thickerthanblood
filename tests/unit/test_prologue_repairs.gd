@@ -244,6 +244,7 @@ func _open(path: String, flags: Array[StringName], stage: String = "", spawn: St
 func test_the_first_morning_has_its_own_light_cue() -> void:
 	await _open(P.MORALES_HOUSE, [])
 	assert_eq(MusicManager.get_current_key(), MusicManager.config.morning_cue)
+	assert_eq(MusicManager.get_current_key(), &"kitchen_table")
 	for key: StringName in [&"kitchen_keys", &"kitchen_pulse"]:
 		assert_true(MusicManager.manifest.has_cue(key), "both takes are there to choose from")
 
@@ -257,9 +258,9 @@ func test_the_errand_plays_150th_street_after_continue_and_indoors() -> void:
 		tree.current_scene = null
 
 
-func test_under_my_roof_comes_in_on_arrival_and_is_gone_before_the_stereo() -> void:
+func test_groceries_comes_in_on_arrival_and_is_gone_before_the_stereo() -> void:
 	var level: PrologueScene = await _open(P.MALBA_HOUSE, [], "evening", &"kitchen")
-	assert_eq(MusicManager.get_current_key(), &"under_my_roof")
+	assert_eq(MusicManager.get_current_key(), &"groceries")
 	level.call(&"_go_upstairs")
 	assert_eq(MusicManager.get_current_key(), &"", "faded before Alex's room")
 	assert_true(await Walkthrough.new(tree).arrive(P.ALEX_ROOM))
@@ -271,6 +272,26 @@ func test_under_my_roof_comes_in_on_arrival_and_is_gone_before_the_stereo() -> v
 	for i: int in AudioServer.get_bus_effect_count(bus):
 		var effect: AudioEffect = AudioServer.get_bus_effect(bus, i)
 		assert_true(not (effect is AudioEffectPanner or effect is AudioEffectAmplify), "bus left clean")
+
+
+func test_return_with_the_bag_keeps_under_my_roof() -> void:
+	await _open(P.MALBA_HOUSE, [], "bag", &"kitchen")
+	assert_eq(MusicManager.get_current_key(), &"under_my_roof")
+
+
+func test_approved_music_imports_match_the_scene_cues() -> void:
+	for key: StringName in [&"kitchen_table", &"groceries", &"malba_sunday", &"paid", &"count_up"]:
+		var cue: MusicCue = MusicManager.manifest.get_cue(key)
+		assert_true(cue != null, str(key))
+		if cue == null:
+			continue
+		var audio := load(cue.path) as AudioStreamOggVorbis
+		assert_eq(cue.loop, key != &"paid", str(key))
+		assert_eq(audio.loop, cue.loop, str(key))
+		assert_eq(audio.loop_offset, 0.0, str(key))
+		assert_eq(audio.bpm, cue.bpm, str(key))
+		assert_eq(audio.beat_count, cue.bars * 4, str(key))
+		assert_true(absf(audio.get_length() - cue.get_length()) < 0.001, str(key))
 
 
 func test_the_morning_after_is_quiet() -> void:

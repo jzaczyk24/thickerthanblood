@@ -90,7 +90,8 @@ async function paint(k){
  }
  if(k==='pizzeria'){
   plaque(278,12,'JIMMY S PIZZA',2)
-  box(271,18,2,4,'ffeabe')
+  // The apostrophe: centred in the gap so it can't read as part of the S.
+  box(264,17,4,6,'fff0cf');box(262,23,4,2,'fff0cf')
   box(367,6,137,73,'4a1c25');box(418,7,85,71,'dfb67a');box(419,8,83,69,'1d1729')
   label(460,19,'SLICE  1.50','ffeab7');label(460,38,'PIE   12.00','ffeab7');label(460,57,'SODA   1.00','ffeab7')
   await paste(sprites.arcade,555,12);await paste(sprites.cold,509,5)
@@ -135,6 +136,20 @@ async function paint(k){
    let a=450+(x-504)%51
    if(y<191)a=465+(x-504)%37
    b.writeUInt32BE(source.readUInt32BE(pos(a,y)),pos(x,y))
+  }
+  // The painting darkens towards the east corner. Carry each column's own
+  // tone, read from the clean wall above, down into the rebuilt wall.
+  const tone=(x,j)=>{
+   let t=0,n=0
+   for(let i=Math.max(0,x-4);i<=Math.min(W-1,x+4);i++)for(let y=64;y<96;y++,n++)t+=source[pos(i,y)+j]
+   return t/n
+  }
+  for(let x=504;x<W;x++){
+   const from=465+(x-504)%37
+   for(let j=0;j<3;j++){
+    const delta=Math.round(tone(x,j)-tone(from,j))
+    for(let y=128;y<188;y++){const p=pos(x,y)+j;b[p]=clamp(b[p]+delta)}
+   }
   }
   cast(541,251,56,.48,17,1.8);cast(488,205,34,.44,14,1)
   await paste(sprites.night,488,155)

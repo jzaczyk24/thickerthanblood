@@ -9,9 +9,9 @@ extends RefCounted
 ## ([code]8[/code]) or its exact title.
 
 const DEFAULT_PATH: String = "res://assets/music/v3/cues.json"
-## Playtest 06 cues waiting for James's choice (docs/pt06/README.md), kept out
-## of the V3 list until he adopts them. Same format, their own numbers.
+## Supplementary manifests keep cue IDs stable across music revisions.
 const AUDITION_PATH: String = "res://assets/music/pt06/cues.json"
+const PT09_PATH: String = "res://assets/music/pt09/cues.json"
 const REQUIRED: PackedStringArray = ["id", "title", "bpm", "bars", "loop", "frames", "rate", "ogg"]
 
 var source_path: String = ""

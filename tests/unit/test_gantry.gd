@@ -984,3 +984,56 @@ func test_lab_selects_phase_and_preset_reproducibly() -> void:
 	assert_eq(finale.combat.boss_hud.kit.phase, 2, "started in III")
 	finale.queue_free()
 	lab.queue_free()
+
+
+## The longest lines seen in simulated Gantry fights wrap to three rows, which
+## used to run into the movement title (PT08-QA-03).
+func test_a_long_action_log_stays_above_the_boss_overlay() -> void:
+	var finale: GantryFinale = load("res://src/levels/gantry/gantry_finale.tscn").instantiate()
+	finale.preset = GantrySetup.load_preset(&"phase_iii")
+	finale.skip_dialogue = true
+	finale.turn_delay = 0.0
+	scratch.add_child(finale)
+	for n: int in 120:
+		if finale.combat != null and finale.combat.boss_hud != null:
+			break
+		await tree.process_frame
+	finale.combat.boss_hud.drive_music = false
+	var message: Label = finale.combat._message
+	var longest: String = "Volkov uses Last Resort. Sergio takes 85 damage. Alex takes 47 damage (critical). Darius takes 50 damage (critical). Tina takes 73 damage. Tina holds on at 1 HP (Rosary). Darius is down. Heat 0. Volkov overcommits: he's open, and his next turn comes later. Tina was ready for it: her turn comes sooner. Emergency Response: Alex holds on at 1 HP."
+	var longer: String = "Bonus action. " + longest + " Sergio is down. Alex is down. Tina is down. Golden Hour 5/5."
+	for text: String in ["Sergio guards.", longest, longer]:
+		finale.combat._show_message(text)
+		await tree.process_frame
+		assert_eq(message.text, text, "nothing is cut")
+		assert_true(message.get_line_count() == message.get_visible_line_count(), "every row shows")
+		var bottom: float = message.position.y + message.size.y
+		assert_true(bottom <= BossHud.TOP, "%d characters end at %s" % [text.length(), bottom])
+	finale.combat._show_message("Sergio guards.")
+	assert_eq(message.get_theme_font_size(&"font_size"), 10, "short lines keep the usual size")
+
+
+## The break's banners sit over the portraits: Alex has to still be there when
+## they clear (PT08 closeout).
+func test_the_cut_to_alex_waits_for_the_banners() -> void:
+	var finale: GantryFinale = load("res://src/levels/gantry/gantry_finale.tscn").instantiate()
+	finale.preset = GantrySetup.load_preset(&"phase_ii")
+	finale.skip_dialogue = true
+	finale.turn_delay = 0.0
+	scratch.add_child(finale)
+	for n: int in 120:
+		if finale.combat != null and finale.combat.boss_hud != null:
+			break
+		await tree.process_frame
+	var hud: BossHud = finale.combat.boss_hud
+	hud.drive_music = false
+	var sergio: Texture2D = hud.get_portraits()[0]
+	finale.combat._show_cut_in({"portrait": null, "speaker": "", "text": "banner"})
+	hud._on_phase_changed(2)
+	var alex: Texture2D = hud.get_portraits()[0]
+	assert_true(alex != sergio, "cut to Alex")
+	hud._process(BossHud.ALEX_CUT * 3.0)
+	assert_eq(hud.get_portraits()[0], alex, "still Alex behind the banner")
+	finale.combat._hide_cut_in()
+	hud._process(BossHud.ALEX_CUT + 0.1)
+	assert_true(hud.get_portraits()[0] != alex, "then back to Sergio")
