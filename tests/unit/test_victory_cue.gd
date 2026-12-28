@@ -3,8 +3,8 @@ extends TestCase
 ## open, then a quiet loop, and leaving brings the field music back where it was.
 
 const STREET: EncounterData = preload("res://data/encounters/pizzeria_street.tres")
-const WIN: StringName = &"ordinary_win"
-const BED: StringName = &"results_bed"
+const WIN: StringName = &"paid"
+const BED: StringName = &"count_up"
 const FIELD: StringName = &"150th_street"
 
 var _old_config: MusicConfig
@@ -109,7 +109,8 @@ func test_a_win_plays_it_once_then_the_bed_and_confirm_restores_the_field_positi
 	await _finish(combat, true)
 	assert_eq([MusicManager.get_current_key(), _wins()], [WIN, 1])
 	assert_eq(MusicManager.get_override_depth(), 1, "the field stays saved")
-	MusicManager.advance(9.9)
+	assert_eq(MusicManager.get_current_cue().get_length(), 5.0)
+	MusicManager.advance(4.9)
 	assert_eq(MusicManager.get_current_key(), WIN, "the phrase plays out")
 	MusicManager.advance(0.2)
 	assert_eq([MusicManager.get_current_key(), _wins(), _started.count(BED)], [BED, 1, 1])

@@ -3,7 +3,7 @@ extends TestCase
 ## the 2002 kitchen, and the map's music coming back after both fights.
 
 const Walkthrough := preload("res://tests/support/prologue_walkthrough.gd")
-const HOUSE: StringName = &"under_my_roof"
+const HOUSE: StringName = &"malba_sunday"
 const STREET: String = GameStateNode.FIRST_LEVEL
 const ROAD: String = "res://src/levels/whitestone/12th_ave_west.tscn"
 const FIGHTS: Array[Array] = [
@@ -92,7 +92,7 @@ func test_house_cue_under_both_kitchen_endings_the_card_and_the_drive() -> void:
 		tree.node_added.connect(note)
 		await _go(PrologueScene.MALBA_HOUSE, &"2002", &"back_step")
 		assert_eq(MusicManager.get_current_key(), HOUSE, "%s: under the kitchen" % choice)
-		assert_eq(MusicManager.manifest.get_cue(HOUSE).id, 6)
+		assert_eq(MusicManager.manifest.get_cue(HOUSE).id, 24)
 		var walk: RefCounted = Walkthrough.new(tree)
 		await walk.call(&"twelve_years_later", {"exit": choice, "leave": false})
 		tree.node_added.disconnect(note)

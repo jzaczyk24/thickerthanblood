@@ -157,6 +157,7 @@ func _init(manifest_path: String = MusicManifest.DEFAULT_PATH) -> void:
 	manifest = MusicManifest.load_from(manifest_path)
 	if manifest_path == MusicManifest.DEFAULT_PATH:
 		manifest.include(MusicManifest.AUDITION_PATH)
+		manifest.include(MusicManifest.PT09_PATH)
 	for error: String in manifest.get_errors():
 		push_error("Music manifest: %s" % error)
 

@@ -17,6 +17,10 @@ extends PrologueScene
 
 const RIDE: String = "res://data/dialogue/prologue_6_the_ride.txt"
 const LATER: String = "res://data/dialogue/prologue_7_twelve_years.txt"
+## Only the return with the bag shares the bedroom cue.
+const EVENING_CUE: StringName = &"groceries"
+const REPRISE_CUE: StringName = &"malba_sunday"
+const BAG_CUE: StringName = &"under_my_roof"
 const HOUSE_CUE_FADE: float = 2.5
 ## On the first evening it is there as he walks in, held under the keys, the
 ## groceries and the phone, and gone before the stereo.
@@ -115,7 +119,7 @@ func _evening() -> void:
 	_keys.set_present(false)
 	_phone.set_interactive(true)
 	_phone.used.connect(func(_by: Node2D) -> void: _call_home())
-	MusicManager.play(malba_cue(MALBA_EARLY), EVENING_FADE, EVENING_DB)
+	MusicManager.play(EVENING_CUE, EVENING_FADE, EVENING_DB)
 	await fade_in(1.0)
 	# Ettore comes in with a bag of groceries and hooks his keys by the door.
 	_carry_groceries(true)
@@ -269,7 +273,7 @@ func _bag() -> void:
 	carry("BAG")
 	_stairs_zone.enabled = true
 	# The house comes back up with him; it runs on upstairs, unbroken.
-	MusicManager.play(malba_cue(MALBA_RETURN), HOUSE_CUE_FADE)
+	MusicManager.play(BAG_CUE, HOUSE_CUE_FADE)
 	await fade_in(1.0)
 	unlock()
 
@@ -279,7 +283,7 @@ func _bag() -> void:
 func _twelve_years_later() -> void:
 	# The keys were the cut; the house cue comes in under them.
 	MusicManager.stop(0.0)
-	MusicManager.play(malba_cue(MALBA_2002), HOUSE_CUE_FADE)
+	MusicManager.play(REPRISE_CUE, HOUSE_CUE_FADE)
 	# Ettore has his own 2002 art.
 	var ettore_2002: SpriteFrames = load(CAST_DIR + "ettore_2002_frames.tres")
 	_ettore.frames = ettore_2002

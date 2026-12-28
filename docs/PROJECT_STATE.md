@@ -9,8 +9,12 @@ _Last updated: 2026-12-28._
 ## Active work
 
 Whitestone 09 ([report](pt09/WHITESTONE_09.md)) is stacked on #86: run, curb stops for Alex's car
-(ADR 0046), family staging, house cue names and the Pippo objective. The corner half of Jimmy's
+(ADR 0046), family staging, the approved music cues and the Pippo objective. The corner half of Jimmy's
 building is now a carpet store (placeholder front). Awaiting a physical Steam Controller check.
+
+PR 86 includes the [Whitestone 09 music selections](MUSIC.md) approved by James.
+Cue 06 stays with the 1990 bag return. Cue 24 starts in 2002. The earlier signed
+candidate predates this music pass.
 
 James approved the [scale study](pt08/README.md) in #84. [Whitestone art and presentation](pt08/REVIEW.md) is staged on art/pt08-interiors for independent display review. Full Court Press is the selected shop name.
 Claude's closeout ([report](pt08/INTEGRATION.md), #86) has a signed Mac candidate from 8da1fa7.

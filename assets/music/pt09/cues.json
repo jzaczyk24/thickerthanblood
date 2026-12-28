@@ -1,0 +1,62 @@
+[
+  {
+    "id": 22,
+    "title": "Kitchen Table",
+    "scene": "Morales kitchen, 1990",
+    "bpm": 90,
+    "bars": 8,
+    "loop": true,
+    "frames": 1024000,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "kitchen_table.ogg"
+  },
+  {
+    "id": 23,
+    "title": "Groceries",
+    "scene": "Malba evening, 1990",
+    "bpm": 84,
+    "bars": 8,
+    "loop": true,
+    "frames": 1097143,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "groceries.ogg"
+  },
+  {
+    "id": 24,
+    "title": "Malba Sunday",
+    "scene": "Malba, 2002",
+    "bpm": 90,
+    "bars": 8,
+    "loop": true,
+    "frames": 1024000,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "malba_sunday.ogg"
+  },
+  {
+    "id": 25,
+    "title": "Paid",
+    "scene": "Ordinary victory",
+    "bpm": 96,
+    "bars": 2,
+    "loop": false,
+    "frames": 240000,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "paid.ogg"
+  },
+  {
+    "id": 26,
+    "title": "Count Up",
+    "scene": "Results after Paid",
+    "bpm": 96,
+    "bars": 8,
+    "loop": true,
+    "frames": 960000,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "count_up.ogg"
+  }
+]

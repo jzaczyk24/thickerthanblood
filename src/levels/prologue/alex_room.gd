@@ -14,6 +14,8 @@ const TAPES: Dictionary[StringName, StringName] = {&"tape_side_a": &"cash_only",
 const RIDE: String = "res://data/dialogue/prologue_6_the_ride.txt"
 ## How quiet the tape plays before the volume goes up.
 const LOW_DB: float = -14.0
+## The established Malba cue (cue 06), as downstairs.
+const HOUSE_CUE: StringName = &"under_my_roof"
 ## Where each of them sits, along the foot of the bed: hips on the blanket,
 ## feet on the carpet. Ettore takes the end; Sergio moves up beside him.
 const ETTORE_SEAT: Vector2 = Vector2(518, 300)
@@ -301,7 +303,7 @@ func _bag() -> void:
 	_case.set_interactive(false)
 	_bed.set_interactive(false)
 	# Already up from the kitchen door; asked for again in case of Continue.
-	MusicManager.play(malba_cue(MALBA_RETURN), 2.5)
+	MusicManager.play(HOUSE_CUE, 2.5)
 	carry("BAG")
 	_alex.global_position = Vector2(392, 236)
 	_alex.reset_physics_interpolation()
@@ -339,7 +341,7 @@ func _put_bag_down() -> void:
 	lock()
 	carry("")
 	_top_drawer.set_label("TOP DRAWER (THE BAG)")
-	MusicManager.play(malba_cue(MALBA_RETURN), 2.5)
+	MusicManager.play(HOUSE_CUE, 2.5)
 	await wait(5.0)
 	PlaceholderSfx.play(get_tree().root, &"keys", -6.0)
 	MusicManager.stop(0.0)

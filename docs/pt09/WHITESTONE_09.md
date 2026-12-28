@@ -42,10 +42,10 @@ Full suite: 1243 passed, 0 failed. Two older tests logged script errors while pa
 car is no longer in the scene files; both now build it first and were re-run clean, along with
 the street and art tests after the Jimmy's split. `tools/ttb.sh validate` passes.
 
-## Audio cue names (placeholders until the audio brief)
+## Audio
 
-`malba_1990`, `malba_return`, `malba_2002`. Each falls back to `under_my_roof` until the
-manifest has it.
+The approved music from #86 is merged in: `groceries` for the first Malba evening,
+`under_my_roof` for the return with the bag, and `malba_sunday` for 2002, including resume.
 
 ## Not tested
 

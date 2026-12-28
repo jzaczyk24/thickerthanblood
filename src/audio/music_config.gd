@@ -25,14 +25,13 @@ extends Resource
 ## 8 s long and below -50 dB from 4.3 s.
 @export var return_to_title_handover: float = 4.3
 ## An ordinary win, while Results is open: a short opening phrase, once, into
-## a quiet loop. See docs/pt06/README.md. A cue the soundtrack
+## a quiet loop. See docs/MUSIC.md. A cue the soundtrack
 ## doesn't have is skipped and the battle music simply carries on.
-@export var victory_cue: StringName = &"ordinary_win"
-@export var victory_bed_cue: StringName = &"results_bed"
+@export var victory_cue: StringName = &"paid"
+@export var victory_bed_cue: StringName = &"count_up"
 @export var victory_cue_volume_db: float = 0.0
-## The Morales kitchen on the first morning. James approved take A,
-## which leaves the pulse for Alex.
-@export var morning_cue: StringName = &"kitchen_keys"
+## The Morales kitchen on the first morning.
+@export var morning_cue: StringName = &"kitchen_table"
 
 @export_group("Fades (seconds)")
 ## Ordinary music changes, such as walking into a place with other music.
