@@ -507,9 +507,36 @@ This gives the player a concrete job early on. Find out what it would take to mo
 | II · The offer | Visit the tenants, chase down relocation promises and bring the family a deal that might work. | The Don backs the adviser over his son. The son has a good reason to be pissed. |
 | III · Halfway | Lose the Don just as an agreement looks possible. Take the first call meant for him. | Both boys reach for the phone. Only one gets to answer as the boss. |
 | IV · The chair | Learn that Volkov himself pulled the trigger. Negotiate a truce for your brother while deciding what to tell him about the past. | The adviser starts withholding information. His brother recognizes it because they used to do it to their father together. |
+| Interlude · The Last Free Night in Queens | Play all four separately before Gantry. | Each decides how to spend what could be their last evening home. |
 | V · Gantry Plaza | Return to the waterfront for the final confrontation. | Decide whether the brothers can still ask something of each other without making it an order. |
 
 **Timing to protect.** The Don’s death and the discovery of the old connection can land separately. Give the player time to grieve him before the first loss comes roaring back.
+
+### The Last Free Night in Queens
+
+The night before Gantry Plaza, the four of them know where Volkov will be tomorrow. Alex has one last thing to say before they split up.
+
+> **Alex**  We might not come back. Go take care of anything that needs taking care of.
+>
+> **Darius**  What time tomorrow?
+>
+> **Alex**  Eight.
+>
+> **Darius**  Aight.
+
+**All four are playable.** For the first time, the player gets to walk Queens as each member of the party on their own. Give each of them a place to go and something ordinary to do there. Let the player linger, revisit familiar places, talk to people they’ve helped and finish outstanding substories where they fit. No countdown. The player chooses when to end each person’s night. All four get a turn before tomorrow comes.
+
+**Sergio · Whitestone.** Go home to his parents’ apartment. Sit at the kitchen table with his mother’s rosary. Let him put on a tape from the shoebox Darius threw in with the stereo. Twelve years ago Alex got first pick. Tonight Sergio has the whole box to himself.
+
+**Darius · Hollis.** Stop by his parents’ place. His mother insists he eat something. His father’s got a few things to say about the Mets. Give the player a chance to get up from the table, then give them a reason to sit back down. Darius stays longer than he meant to. He never tells them why he came.
+
+**Tina · Astoria.** Her brother’s closing up at Jupiter. Help him wipe down the counter, count the register and put the chairs up. She could do this in her sleep back in high school. Back at her apartment, kick off her shoes and sink into the couch. Let her have the quiet.
+
+**Alex · Malba.** His whole night plays without music. Make sure everyone’s affairs are in order. Giulia still lives there. Give the two of them a scene together. Tell her he loves her. Walk into Ettore’s study and loosen his tie. Alex sits on the floor with his back against his father’s empty chair. No dialogue in the study. Only the faint sounds of the house settling around him. No music.
+
+**Expectation subversion · Sergio and Tina.** Once the group splits up, Sergio and Tina do not meet again that night. No optional rendezvous, last-minute confession by phone or staged near miss. Let the player expect one of them to knock. Nobody does. Both have a life to go home to. Their romance stands, and breakfast in Astoria after Gantry remains an open pitch.
+
+**After the fourth goodnight.** Fade to black. The following evening, **Long Island City, 8:00 PM**. Bring in *Across the River* as the four come back together for the negotiation.
 
 ## Queens on foot
 

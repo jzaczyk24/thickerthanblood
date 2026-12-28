@@ -12,6 +12,8 @@ Whitestone 09 ([report](pt09/WHITESTONE_09.md)) is stacked on #86: run, curb sto
 (ADR 0046), family staging, the approved music cues and the Pippo objective. The corner half of Jimmy's
 building is now a carpet store (placeholder front). Awaiting a physical Steam Controller check.
 
+[The Last Free Night in Queens](STORY_BIBLE.md#the-last-free-night-in-queens) is approved story direction between IV and V. All four are individually playable. Sergio and Tina spend the night apart. Implementation remains future work.
+
 PR 86 includes the [Whitestone 09 music selections](MUSIC.md) approved by James.
 Cue 06 stays with the 1990 bag return. Cue 24 starts in 2002. The earlier signed
 candidate predates this music pass.
