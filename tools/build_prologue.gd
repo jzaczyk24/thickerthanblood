@@ -287,7 +287,7 @@ func _sergio_room() -> bool:
 	# shelf, which is where he says it is.
 	_dark_patch("ShelfPatch", Rect2(71, 94, 43, 13), Color8(28, 17, 24), Color8(33, 20, 26))
 	_art(_prop("Bag", Rect2(440, 282, 36, 18), Color(0.3, 0.36, 0.25), "BAG", false, true, Vector2(56, 56)), DERIVED + "props/bag.png")
-	_prop("EttoreInCar", Rect2(348, 124, 12, 8), Color(0.26, 0.27, 0.3), "ETTORE (BEHIND THE WHEEL)", false)
+	_prop("EttoreInCar", Rect2(348, 124, 12, 8), Color(0.26, 0.27, 0.3, 0.0), "ETTORE (BEHIND THE WHEEL)", false)
 	_npc("Ettore", Vector2(395, 372), "ettore_1990", Direction8.NORTH)
 	_spawn(&"door", Vector2(395, 336), Vector2.UP)
 	return _save("sergio_room")

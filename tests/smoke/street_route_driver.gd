@@ -8,10 +8,11 @@ const CLOSE: float = 10.0
 const STUCK_SECONDS: float = 4.0
 const MOST_STUCK: int = 12
 const KEYS: Array[StringName] = [&"move_left", &"move_right", &"move_up", &"move_down"]
-## In shared tiles, along the house side of each street, off the parked cars.
+## In shared tiles, along the house side of each street, off the parked cars. Clintonville
+## runs at x 151.5: the parked car fills the west lane up to the centre line (150.5).
 const ROUTE: Array[Vector2] = [
-	Vector2(31.5, 10), Vector2(31.5, -49), Vector2(-77.5, -49), Vector2(150.5, -49),
-	Vector2(150.5, 6), Vector2(70, 6), Vector2(62, 10), Vector2(10, 10), Vector2(2, 10), Vector2(-6, 6), Vector2(-78.5, 6), Vector2(-78.5, 65),
+	Vector2(31.5, 10), Vector2(31.5, -49), Vector2(-77.5, -49), Vector2(151.5, -49),
+	Vector2(151.5, 6), Vector2(70, 6), Vector2(62, 10), Vector2(10, 10), Vector2(2, 10), Vector2(-6, 6), Vector2(-78.5, 6), Vector2(-78.5, 65),
 	Vector2(104.5, 65), Vector2(104.5, 137.5), Vector2(54, 137.5), Vector2(43, 141.5), Vector2(33, 142),
 ]
 const SHORT: Array[Vector2] = [Vector2(31.5, 7), Vector2(-60, 5.5), Vector2(40, 7), Vector2(108, 5.5), Vector2(60, 7)]

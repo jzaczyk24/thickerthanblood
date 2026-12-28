@@ -270,7 +270,7 @@ unique_name_in_owner = true
 limit_left = 0
 limit_top = 0
 limit_right = 640
-limit_bottom = 384
+limit_bottom = 364
 target = NodePath("../World/Player")
 
 [node name="DebugOverlay" parent="." unique_id=1732892253 node_paths=PackedStringArray("player") instance=ExtResource("11_j6de6")]

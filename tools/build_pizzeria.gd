@@ -22,6 +22,8 @@ const FLOOR: Vector2i = Vector2i(0, 8)
 const WALL_TOP: Vector2i = Vector2i(0, 6)
 const WALL: Vector2i = Vector2i(1, 6)
 const WALL_WINDOW: Vector2i = Vector2i(2, 6)
+## Lowest pixel the camera shows: the sign (from y 7) is whole on arrival.
+const CAMERA_BOTTOM: int = 364
 ## Rows of back wall at the top.
 const BACK_WALL_ROWS: int = 3
 
@@ -100,7 +102,9 @@ func _initialize() -> void:
 	camera.limit_left = 0
 	camera.limit_top = 0
 	camera.limit_right = SIZE.x * TILE
-	camera.limit_bottom = SIZE.y * TILE
+	# The room is 24 px taller than the screen, and the arrival at the door used
+	# to cut the shop's sign off the top. Stop just short of the bottom wall.
+	camera.limit_bottom = CAMERA_BOTTOM
 
 	var overlay: CanvasLayer = (load("res://src/debug/debug_overlay.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	Parts.own(root, root, overlay)

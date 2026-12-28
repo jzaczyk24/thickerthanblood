@@ -43,11 +43,8 @@ func test_every_prop_stands_on_a_solid_footprint_and_nothing_is_drawn_twice() ->
 				func(n: Node) -> bool: return n is PlaceholderBlock)
 		for block: PlaceholderBlock in blocks:
 			assert_true(not block.visible, "%s/%s drawn twice" % [room, block.name])
-		# The clothing shop is the control and keeps the art 05 painting; the
-		# others are at people size, drawn from their sort line.
-		var size_table: Array = manifest["rooms"][room]["props"]
-		if room != "clothing_shop":
-			size_table = scaled[room]["objects"]
+		# All shops now use measured bases, including clothing.
+		var size_table: Array = scaled[room]["objects"]
 		for prop: Dictionary in size_table:
 			var at: Vector2 = _vec(prop["base"])
 			var pivot: Vector2 = _vec(prop["pivot"])

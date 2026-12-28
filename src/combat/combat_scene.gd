@@ -53,6 +53,8 @@ const HEALTH_COLOR := Color(0.35, 0.85, 0.4)
 const STAMINA_COLOR := Color(0.35, 0.65, 1)
 const PARTY_COLOR := Color(1, 0.88, 0.45)
 const ENEMY_COLOR := Color(1, 0.65, 0.65)
+## Keeps enemy names legible over a bright street or a lit floor.
+const NAME_OUTLINE := Color(0.04, 0.03, 0.08)
 const DIM := Color(0.55, 0.55, 0.62)
 const PREVIEW_BORDER := Color(1, 0.8, 0.2)
 ## Shared commands (docs/COMBAT_DESIGN.md, "Turn order"), in menu order.
@@ -70,6 +72,8 @@ const PORTRAIT_SIZE := Vector2(32, 32)
 ## Status names under each party row.
 const STATUS_COLOR := Color(0.78, 0.84, 1.0)
 const STATUS_WIDTH: float = 236.0
+## How far a damage, healing or note popup floats up.
+const POPUP_RISE: float = 16.0
 ## Words that show a counter worked (Open, Off balance, Ready).
 const FIELD_NOTE_COLOR := Color(1.0, 0.85, 0.35)
 ## ATB gauge colours: filling, full and waiting for a command, charging an
@@ -197,7 +201,7 @@ var _team: Array[Dictionary] = []
 var _pending_team: Dictionary = {}
 ## Relationship progress for this fight (story fights: the saved game's).
 var progression: Progression
-var _convoy: Array[ColorRect] = []
+var _convoy: Array[TextureRect] = []
 var _convoy_tween: Tween
 ## Plays Alex's calls over the field.
 var _stage: CallStage
@@ -2007,12 +2011,10 @@ func _update_clock_label() -> void:
 
 
 func _initials(who: Combatant) -> String:
-	var short: String = who.get_display_name().trim_prefix("PLACEHOLDER ").strip_edges()
-	var text: String = short.left(3).capitalize()
-	var same: int = battle.enemies.filter(func(e: Combatant) -> bool: return e.get_display_name() == who.get_display_name()).size()
-	if not who.is_party() and same > 1:
-		text = short.left(2).capitalize() + char(65 + who.slot)
-	return text
+	var short: String = who.state.data.display_name.trim_prefix("PLACEHOLDER ").strip_edges()
+	if not who.letter.is_empty():
+		return short.left(2).capitalize() + who.letter
+	return short.left(3).capitalize()
 
 
 ## The name over an enemy: in full (lettered among namesakes) while it fits
@@ -2021,8 +2023,6 @@ func _enemy_label(enemy: Combatant) -> String:
 	if battle.enemies.size() == 1:
 		return enemy.get_display_name()
 	var full: String = enemy.get_display_name().trim_prefix("PLACEHOLDER ").strip_edges()
-	if battle.enemies.filter(func(e: Combatant) -> bool: return e.get_display_name() == enemy.get_display_name()).size() > 1:
-		full += " " + char(65 + enemy.slot)
 	var width: float = ThemeDB.fallback_font.get_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL_FONT).x
 	return full if width <= ENEMY_NAME_WIDTH else _initials(enemy)
 
@@ -2044,15 +2044,32 @@ func _flash(target: Combatant, hurt: bool) -> void:
 	tween.tween_property(sprite, ^"modulate", base, 0.2)
 
 
+## The lowest screen row the text above the battlefield reaches at
+## [param x]: the log, and on the left the boss overlay.
+func popup_ceiling(x: float) -> float:
+	var ceiling: float = 0.0
+	if not _message.text.is_empty():
+		ceiling = _message.position.y + _message.get_line_count() * _message.get_line_height()
+	if boss_hud != null and x < boss_hud.right_edge():
+		ceiling = maxf(ceiling, boss_hud.bottom_edge())
+	return ceiling
+
+
 func _popup(target: Combatant, text: String, color: Color, raise: float = 0.0) -> void:
 	if not is_inside_tree() or not _sprites.has(target):
 		return
 	var label := _label(color)
 	label.text = text
-	label.position = _sprites[target].position + Vector2(-8, -_sprite_height(target) - 16 - raise)
+	var at: Vector2 = _sprites[target].position + Vector2(-8, -_sprite_height(target) - 16 - raise)
+	# Popups rise 16 px: start low enough that they never end up on the log
+	# or the boss overlay. A second note then stacks downward instead.
+	var ceiling: float = popup_ceiling(at.x)
+	if at.y - POPUP_RISE < ceiling:
+		at.y = ceiling + POPUP_RISE + raise
+	label.position = at
 	add_child(label)
 	var tween: Tween = create_tween()
-	tween.tween_property(label, ^"position:y", label.position.y - 16, 0.6)
+	tween.tween_property(label, ^"position:y", label.position.y - POPUP_RISE, 0.6)
 	tween.parallel().tween_property(label, ^"modulate:a", 0.0, 0.6).set_delay(0.3)
 	tween.tween_callback(label.queue_free)
 
@@ -2092,6 +2109,8 @@ func _build() -> void:
 		_sprites[enemy] = _sprite(at, Direction8.EAST, enemy_tint, enemy.state.data.battle_frames, enemy.state.data.battle_sprite_height)
 		var name_label := _label(ENEMY_COLOR)
 		name_label.add_theme_font_size_override(&"font_size", SMALL_FONT)
+		name_label.add_theme_color_override(&"font_outline_color", NAME_OUTLINE)
+		name_label.add_theme_constant_override(&"outline_size", 4)
 		name_label.text = _enemy_label(enemy)
 		name_label.position = at + Vector2(-58 if count > 1 else -40, -34 if count > 1 else 4)
 		add_child(name_label)
@@ -2273,8 +2292,10 @@ func _build_effects() -> void:
 	_backdrop_label.z_index = 10
 	add_child(_backdrop_label)
 	for i: int in 2:
-		var truck := ColorRect.new()
-		truck.color = Color(0.08, 0.08, 0.1)
+		var truck := TextureRect.new()
+		truck.texture = preload("res://assets/pt07/convoy.png")
+		truck.flip_h = i == 1
+		truck.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		truck.size = Vector2(140, 70)
 		truck.position = Vector2(-140.0 if i == 0 else 640.0, 150)
 		add_child(truck)

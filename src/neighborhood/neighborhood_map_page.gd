@@ -31,6 +31,9 @@ const ENDS: Color = Color(0.85, 0.25, 0.15)
 
 const AREA: Rect2 = Rect2(10, 30, 444, 300)
 const SIDE_X: float = 466.0
+## Centre-to-centre room two marks need, and a mark needs beside the arrow.
+const MARK_GAP: float = 13.0
+const ARROW_GAP: float = 16.0
 const SMALL: int = 8
 const NORMAL: int = 10
 
@@ -181,21 +184,55 @@ func _street_name(street: Dictionary) -> void:
 func _draw_marks() -> void:
 	for stop: Dictionary in map.hood.bus_stops:
 		_bus(to_page(map.hood.shared_cell(stop)))
+	var player_at: Vector2 = to_page(map.player_spot())
 	var number: int = 0
+	var places: Array[Array] = []
+	var stories: Array[Dictionary] = []
+	var wanted: Array[Vector2] = []
 	for place: Dictionary in map.hood.places:
 		number += 1
 		if map.is_found(place):
-			_place(to_page(map.hood.shared_cell(place)), number, _kind(place))
+			places.append([number, _kind(place)])
+			wanted.append(to_page(map.hood.shared_cell(place)))
 	for mark: Dictionary in map.story_marks():
 		var at: Vector2 = to_page(mark["at"])
 		if float(mark["area"]) > 0.0:
 			draw_circle(at, float(mark["area"]) * _scale, Color(ACTIVE, 0.3))
 			draw_arc(at, float(mark["area"]) * _scale, 0.0, TAU, 32, ACTIVE, 1.0)
-		elif mark["kind"] == "active":
-			_objective(at + Vector2(0, -9))
 		else:
-			_new_story(at + Vector2(0, -9))
-	_player(to_page(map.player_spot()), map.level.player.facing)
+			stories.append(mark)
+			wanted.append(at + Vector2(0, -9))
+	var spots: Array[Vector2] = spread(player_at, wanted)
+	for i: int in places.size():
+		_place(spots[i], places[i][0] as int, places[i][1] as String)
+	for i: int in stories.size():
+		var at: Vector2 = spots[places.size() + i]
+		if stories[i]["kind"] == "active":
+			_objective(at)
+		else:
+			_new_story(at)
+	_player(player_at, map.level.player.facing)
+
+
+## [param wanted] mark positions, moved just enough that no mark covers
+## another or the arrow at [param arrow]. The arrow never moves.
+static func spread(arrow: Vector2, wanted: Array[Vector2]) -> Array[Vector2]:
+	var placed: Array[Vector2] = []
+	for spot: Vector2 in wanted:
+		var at: Vector2 = spot
+		for attempt: int in 8:
+			var moved: bool = false
+			for i: int in placed.size() + 1:
+				var other: Vector2 = arrow if i == placed.size() else placed[i]
+				var gap: float = ARROW_GAP if i == placed.size() else MARK_GAP
+				if at.distance_to(other) < gap - 0.01:
+					var away: Vector2 = Vector2.RIGHT if at.is_equal_approx(other) else other.direction_to(at)
+					at = other + away * gap
+					moved = true
+			if not moved:
+				break
+		placed.append(at)
+	return placed
 
 
 func _draw_side() -> void:

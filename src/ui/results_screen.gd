@@ -145,7 +145,7 @@ func _result_row(m: BattleResults.Member, left: float, center: float, face: floa
 	var level: int = m.curve.get_level(shown)
 	var up: bool = level > m.level_before
 	_text(m.display_name, Vector2(x, center - 31), 15, IVORY, RIGHT_X - x - 8)
-	_text("LV %d → %d" % [m.level_before, level], Vector2(x, center - 10), 14, CYAN, 150)
+	_text(level_text(m.level_before, level), Vector2(x, center - 10), 14, CYAN, 150)
 	var gains: String = _gains(m) if is_revealed() else ""
 	if gains.is_empty():
 		_text("XP +%d" % (shown - m.xp_before), Vector2(x, center + 12), 12, IVORY, GAINS_WIDTH)
@@ -183,6 +183,11 @@ static func _gains(m: BattleResults.Member) -> String:
 	return "  ".join(parts)
 
 
+## "LV 1", or "LV 1 → 2" when the fight raised it.
+static func level_text(before: int, after: int) -> String:
+	return "LV %d" % before if after == before else "LV %d → %d" % [before, after]
+
+
 ## Every stat before and after, and the unlocks the column had no room for.
 func _details() -> void:
 	for i: int in StatBlock.LABELS.size():
@@ -190,7 +195,7 @@ func _details() -> void:
 	var y: float = 56
 	for m: BattleResults.Member in results.members:
 		_text(m.display_name, Vector2(22, y), 13, IVORY, 84)
-		_text("LV %d → %d" % [m.level_before, m.level_after], Vector2(22, y + 16), 11, CYAN, 84)
+		_text(level_text(m.level_before, m.level_after), Vector2(22, y + 16), 11, CYAN, 84)
 		for i: int in StatBlock.LABELS.size():
 			var key: StringName = StatBlock.LABELS[i][1]
 			var gain: int = m.stat_gains.get(key)
@@ -211,7 +216,8 @@ func _rewards() -> void:
 	_text("Rewards", Vector2(REWARD_X, y), 14, CYAN, REWARD_WIDTH)
 	y += 27
 	var nothing: bool = results.money == 0 and results.items.is_empty()
-	_text("None" if nothing else money_text(results.money), Vector2(REWARD_X, y), 14, IVORY, REWARD_WIDTH)
+	_text("No cash or items" if nothing else money_text(results.money), Vector2(REWARD_X, y),
+			13 if nothing else 14, DIM if nothing else IVORY, REWARD_WIDTH)
 	y += 48
 	if not results.items.is_empty():
 		_text("Items", Vector2(REWARD_X, y), 14, CYAN, REWARD_WIDTH)

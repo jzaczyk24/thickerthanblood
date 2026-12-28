@@ -17,6 +17,8 @@ signal stall_choice(choice: StringName)
 
 const PORTRAIT_SIZE := Vector2(56, 56)
 const BAR_SIZE := Vector2(86, 5)
+## Width the announced move wraps at, short of Sergio's portrait (x 300).
+const INTENT_WIDTH: float = 280.0
 const ALERT := Color(1, 0.45, 0.35)
 const TITLE := Color(1, 0.88, 0.45)
 const STALL_OPTIONS: PackedStringArray = ["Keep fighting", "Retry from the pre-fight save", "Return to Queens"]
@@ -96,6 +98,8 @@ func _build() -> void:
 		_bar_labels.append(roman)
 	_intent = _label(ALERT, 9)
 	_intent.position = Vector2(x, 122)
+	_intent.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_intent.size.x = INTENT_WIDTH
 	add_child(_intent)
 	_state = _label(Color(0.85, 0.88, 1.0), 8)
 	_state.position = Vector2(x, 134)
@@ -158,6 +162,15 @@ func _portrait(at: Vector2) -> TextureRect:
 	return face
 
 
+## The overlay's left column, for keeping popups off it.
+func right_edge() -> float:
+	return _intent.position.x + INTENT_WIDTH
+
+
+func bottom_edge() -> float:
+	return _state.position.y + (_state.get_line_height() if not _state.text.is_empty() else 0)
+
+
 # ---- state ------------------------------------------------------------------
 
 ## Redraws the bars, title, intent and target marks.
@@ -186,6 +199,10 @@ func refresh() -> void:
 		intent += " " + timing_text()
 	_intent.text = ("! " + intent) if intent != "" else ""
 	_state.text = state_text()
+	# Under the announced move, however many lines it took.
+	var lines: int = 1 if _intent.text.is_empty() else _intent.get_line_count()
+	_intent.size = Vector2(INTENT_WIDTH, lines * _intent.get_line_height())
+	_state.position.y = _intent.position.y + maxf(12.0, lines * _intent.get_line_height())
 	var marked: Array[Combatant] = kit.marked()
 	var area: bool = not kit.owner.commitment.is_empty() and marked.is_empty() \
 			and (kit.owner.commitment["ability"] as AbilityData).target == AbilityData.Target.ALL_ENEMIES

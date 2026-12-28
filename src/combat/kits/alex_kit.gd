@@ -113,9 +113,9 @@ func get_signature() -> Array[KitOption]:
 			label += " (was %d)" % contact.influence_cost
 		if cooling > 0:
 			label += "  (%d)" % cooling
-		var info: String = "%s (%s): %s Cost %d Influence, cooldown %d Alex turns." % [
-				call.display_name, contact.contact_name, call.description, cost,
-				contact.cooldown]
+		# The cost is on the row itself, and in the shortfall when there is one.
+		var info: String = "%s (%s): %s Cooldown %d Alex turns." % [
+				call.display_name, contact.contact_name, call.description, contact.cooldown]
 		var option := KitOption.make(label, info)
 		option.target = call.target
 		option.ability = call

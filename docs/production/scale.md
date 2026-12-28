@@ -37,7 +37,6 @@ xvfb-run -a godot --path . --rendering-driver opengl3 -s res://tests/smoke/scale
 3. Stand an adult at each spot in the pictures. The numbers can pass while a hand still misses
    the counter.
 
-## Known exception
+## Clothing shop
 
-The clothing shop's ledge measures 30 px and is marked REWORK. James kept that shop unchanged as
-the comparison for this pass.
+Playtest 07 raises the near edge from 30 to 46 px at the original floor line (212). The shop now participates in the same checks as the other rooms.

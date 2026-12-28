@@ -35,8 +35,9 @@ const PIZZERIA_OSM_ID: int = 284640453
 const PIZZERIA_DOOR_CELL: Vector2i = Vector2i(26, 55)
 const FOOD_PALETTE_ROW: int = 6
 ## The arrival point: the corner of 150th Street and 12th Road, on the
-## sidewalk (James, 2026-12-23).
-const NEW_GAME_SPAWN: Vector2 = Vector2(27 * 32 + 16, 13 * 32 + 16)
+## sidewalk (James, 2026-12-23). Far enough down the block that neither
+## brother stands across the corner lamp and its street blades.
+const NEW_GAME_SPAWN: Vector2 = Vector2(27 * 32 + 16, 14 * 32 + 16)
 const PIZZERIA_LEVEL: String = "res://src/levels/pizzeria/pizzeria.tscn"
 const FOOD_DOOR_ATLAS: Vector2i = Vector2i(3, 6)
 const PIZZERIA_ENCOUNTER: String = "res://data/encounters/pizzeria_street.tres"

@@ -1949,11 +1949,11 @@
         ],
         "pivot": [
           128,
-          88
+          94
         ],
         "size": [
           256,
-          88
+          94
         ],
         "footprint": [
           224,
@@ -1969,75 +1969,75 @@
       {
         "id": "prop_2",
         "base": [
-          304,
-          256
+          264,
+          222
         ],
         "pivot": [
-          12,
-          137
+          30,
+          52
         ],
         "size": [
-          24,
-          137
+          60,
+          52
         ],
         "footprint": [
-          292,
-          160,
-          24,
-          96
+          234,
+          198,
+          60,
+          24
         ],
         "hand": [],
-        "sort_y": 256,
+        "sort_y": 222,
         "visible": true,
         "occlusion": "y_sort"
       },
       {
         "id": "prop_3",
         "base": [
-          368,
-          256
+          352,
+          222
         ],
         "pivot": [
-          12,
-          137
+          30,
+          52
         ],
         "size": [
-          24,
-          137
+          60,
+          52
         ],
         "footprint": [
-          356,
-          160,
-          24,
-          96
+          322,
+          198,
+          60,
+          24
         ],
         "hand": [],
-        "sort_y": 256,
+        "sort_y": 222,
         "visible": true,
         "occlusion": "y_sort"
       },
       {
         "id": "prop_4",
         "base": [
-          432,
-          256
+          440,
+          222
         ],
         "pivot": [
-          12,
-          137
+          30,
+          52
         ],
         "size": [
-          24,
-          137
+          60,
+          52
         ],
         "footprint": [
-          420,
-          160,
-          24,
-          96
+          410,
+          198,
+          60,
+          24
         ],
         "hand": [],
-        "sort_y": 256,
+        "sort_y": 222,
         "visible": true,
         "occlusion": "y_sort"
       },
@@ -2185,8 +2185,8 @@
       ]
     ],
     "display_extents": [
-      "cooler 88",
-      "shelves 136"
+      "cooler 94",
+      "shelves 52"
     ]
   },
   "clothing_shop": {
@@ -2230,11 +2230,11 @@
         ],
         "pivot": [
           80,
-          84
+          100
         ],
         "size": [
           160,
-          84
+          100
         ],
         "footprint": [
           32,
@@ -2244,7 +2244,7 @@
         ],
         "hand": [
           112,
-          182
+          166
         ],
         "sort_y": 212,
         "visible": true,
@@ -2344,18 +2344,18 @@
     ],
     "landmarks": [
       {
-        "id": "approved control",
+        "id": "register",
         "type": "ledge",
         "x": 144,
         "floor": 212,
-        "edge": 182,
-        "px": 30,
+        "edge": 166,
+        "px": 46,
         "previous": 30,
         "limits": [
           43,
           51
         ],
-        "status": "REWORK"
+        "status": "PASS"
       }
     ],
     "review": "BLOCKED: live scene, input and contact checks pending",
@@ -2789,24 +2789,24 @@
         "id": "prop_1",
         "base": [
           336,
-          120
+          166
         ],
         "pivot": [
           80,
-          62
+          95
         ],
         "size": [
           160,
-          62
+          95
         ],
         "footprint": [
           256,
-          96,
+          142,
           160,
           24
         ],
         "hand": [],
-        "sort_y": 120,
+        "sort_y": 166,
         "visible": true,
         "occlusion": "y_sort"
       },

@@ -284,6 +284,12 @@ static func add_room_art(root: Node, world: Node, room: String, blocks: PackedSt
 		prop.position = Vector2(props[i]["base"][0], props[i]["base"][1])
 		prop.set(&"texture", load(folder + "%s.png" % props[i]["id"]))
 		prop.set(&"base", Vector2i(props[i]["pivot"][0], props[i]["pivot"][1]))
+		# Playtest 07 (docs/pt07): the taller counter and the fictional jersey.
+		if room == "clothing_shop" and i == 0:
+			prop.set(&"texture", load("res://assets/pt07/counter.png"))
+			prop.set(&"base", Vector2i(80, 100))
+		elif room == "clothing_shop" and blocks[i] == "Rack1":
+			prop.set(&"texture", load("res://assets/pt07/queens.png"))
 		own(root, world, prop)
 
 
@@ -292,6 +298,16 @@ static func add_room_art(root: Node, world: Node, room: String, blocks: PackedSt
 ## sort line in rooms.json.
 const SCALED_ART: String = "res://assets/environment/pt06/%s/%s.png"
 const SCALED_ROOMS: String = "res://docs/pt06/rooms.json"
+## Pieces redrawn after Playtest 07 (docs/pt07), in place of the pictures
+## above. Their bases and feet are in rooms.json like any other.
+const REPLACED_ART: Dictionary[String, String] = {
+	"bodega/prop_1": "res://assets/pt07/cooler.png",
+	"bodega/prop_2": "res://assets/pt07/chips.png",
+	"bodega/prop_3": "res://assets/pt07/chips.png",
+	"bodega/prop_4": "res://assets/pt07/chips.png",
+	"deli/prop_1": "res://assets/pt07/case.png",
+	"barber_shop/prop_0": "res://assets/pt07/stations.png",
+}
 
 
 static func scaled_room(room: String) -> Dictionary:
@@ -348,7 +364,7 @@ static func add_scaled_piece(root: Node, world: Node, room: String, piece: Dicti
 	var prop: Node2D = (load("res://src/world/props/street_prop.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	prop.name = prop_name
 	prop.position = Vector2(piece["base"][0], piece["sort_y"])
-	prop.set(&"texture", load(SCALED_ART % [room, piece["id"]]))
+	prop.set(&"texture", load(REPLACED_ART.get("%s/%s" % [room, piece["id"]], SCALED_ART % [room, piece["id"]])))
 	prop.set(&"base", Vector2i(int(piece["pivot"][0]), int(piece["pivot"][1] + piece["sort_y"] - piece["base"][1])))
 	prop.visible = piece["visible"]
 	own(root, world, prop)

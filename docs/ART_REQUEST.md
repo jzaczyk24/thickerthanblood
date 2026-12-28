@@ -83,3 +83,9 @@ Nothing was rescaled or repainted. In priority order for a first-time player:
 | Jimmy's Pizza tables read tiny and the counter low beside 48 x 64 characters | `pizzeria.tscn` | Table, chair and counter art at character scale |
 | Clothing racks carry an interlocked "NY" mark that reads as a real team logo | `clothing_shop.tscn` | A rack without the mark (fictional brands only) |
 | Deli, barber and electronics interiors are flat and sparse | `deli.tscn`, `barber_shop.tscn`, `electronics_shop.tscn` | Room art |
+
+# Art fixes from Playtest 07
+
+The replacement art in `docs/pt07` (jersey, cooler and aisles, deli case, sedan, barber stations,
+convoy trucks, cart) is placed. Still open: James to confirm who the apartment's personal-story
+neighbor is (pt07 suggests reusing neighbor A), so that interaction keeps its placeholder box.
