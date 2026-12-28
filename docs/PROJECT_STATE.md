@@ -8,9 +8,14 @@ _Last updated: 2026-12-28._
 
 ## Active work
 
-Whitestone 09 ([report](pt09/WHITESTONE_09.md)) is stacked on #86: run, curb stops for Alex's car
+James said to merge everything on 2026-12-27: #82 to #88 are in main. The on-screen Mac checks,
+the controller check and Antigravity's passes named below were still open at merge.
+
+Whitestone 09 ([report](pt09/WHITESTONE_09.md)) is merged (#88): run, curb stops for Alex's car
 (ADR 0046), family staging, the approved music cues and the Pippo objective. The corner half of Jimmy's
 building is now a carpet store (placeholder front). Awaiting a physical Steam Controller check.
+
+[Character studies](art/character-studies/README.md) collects 20 images, including the cover and four solo loading screens. The imagined futures remain exploratory.
 
 [The Last Free Night in Queens](STORY_BIBLE.md#the-last-free-night-in-queens) is approved story direction between IV and V. All four are individually playable. Sergio and Tina spend the night apart. Implementation remains future work.
 
@@ -18,13 +23,13 @@ PR 86 includes the [Whitestone 09 music selections](MUSIC.md) approved by James.
 Cue 06 stays with the 1990 bag return. Cue 24 starts in 2002. The earlier signed
 candidate predates this music pass.
 
-James approved the [scale study](pt08/README.md) in #84. [Whitestone art and presentation](pt08/REVIEW.md) is staged on art/pt08-interiors for independent display review. Full Court Press is the selected shop name.
+James approved the [scale study](pt08/README.md) in #84. [Whitestone art and presentation](pt08/REVIEW.md) is merged (#85). Full Court Press is the selected shop name.
 Claude's closeout ([report](pt08/INTEGRATION.md), #86) has a signed Mac candidate from 8da1fa7.
-Recommendation: hold for on-screen Mac and controller checks and Antigravity's pass.
+It recommended holding for on-screen Mac and controller checks and Antigravity's pass.
 
 
-Playtest 07 (James's brief of 2026-12-27, from Antigravity's Playtest 06 QA report) is on
-`claude/project-thread-qv7zbl`, awaiting James and an Antigravity re-check. Fixes to the navigation
+Playtest 07 (James's brief of 2026-12-27, from Antigravity's Playtest 06 QA report) is merged (#82),
+awaiting an Antigravity re-check. Fixes to the navigation
 smoke route, HUD safe area, arrival framing, map markers, combat presentation, menus, the
 return-to-title gap and audio teardown, plus placement of ChatGPT's replacement art
 ([pt07](pt07/README.md), merged in #81 with the approved icon and title music). No balance or
