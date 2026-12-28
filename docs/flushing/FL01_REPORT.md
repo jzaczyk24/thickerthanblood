@@ -46,9 +46,14 @@ Roosevelt. These are not Mac figures.
 | Normal | 16 | 12.1 ms | 14.5 ms | 20.2 ms |
 | High | 28 | 13.2 ms | 17.4 ms | 29.9 ms |
 
-Headless (game logic, frame-capped) showed no difference between densities. **Not yet
-measured:** frame times on the Mac, and nothing has been tried on a physical controller.
-To measure on the Mac: `godot --path . --disable-vsync -s res://tools/perf_flushing.gd`.
+Headless (game logic, frame-capped) showed no difference between densities.
+
+On James's Mac (M4 Pro, rendered, default window, two runs of the signed build's source at
+dd80edf): averages 1.8 to 7.1 ms and 95th percentiles 3.6 to 12.2 ms at every density, well
+inside 16.7 ms. Each run had one worst frame over it (23.2 and 28.7 ms). Run-to-run swing was
+larger than the difference between densities, so the crowd's own cost isn't isolated.
+
+**Not yet checked:** a physical controller. To measure again: `godot --path . --disable-vsync -s res://tools/perf_flushing.gd`.
 
 ## Tests
 
