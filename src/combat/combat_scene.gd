@@ -1293,7 +1293,7 @@ func _on_action(action: BattleAction) -> void:
 
 ## The message, bars, numbers and poses of [param action], all at once.
 func _show_result(action: BattleAction) -> void:
-	_show_message(describe(action))
+	_show_message(convoy_summary(action) if &"convoy" in action.effects else describe(action))
 	_refresh()
 	for hit: BattleAction.Hit in action.hits:
 		var healing: bool = hit.healed > 0 or hit.stamina > 0 or hit.revived
@@ -1668,6 +1668,28 @@ func _roll_convoy(hold: float) -> void:
 	tween.parallel().tween_property(_convoy[1], ^"position:x", 640.0, 0.4)
 
 
+## The reel has already named the contacts. Individual numbers float on their
+## targets. Keep the detailed account available through describe().
+static func convoy_summary(action: BattleAction) -> String:
+	var damage: int = 0
+	var healed: int = 0
+	var boosted: int = 0
+	for hit: BattleAction.Hit in action.hits:
+		if hit.target.is_party():
+			healed += hit.healed
+			if not hit.statuses_added.is_empty():
+				boosted += 1
+		else:
+			damage += hit.damage
+	var result := PackedStringArray(["%s  /  %s" % [action.actor.get_display_name(), action.title],
+			"%d total damage" % damage, "+%d party HP" % healed])
+	if boosted > 0:
+		result.append("%d boosted" % boosted)
+	if not action.knocked_out.is_empty():
+		result.append("%d down" % action.knocked_out.size())
+	return "    |    ".join(result)
+
+
 ## One line for the message box.
 static func describe(action: BattleAction) -> String:
 	var who: String = action.actor.get_display_name()
@@ -1727,6 +1749,7 @@ static func _describe_hits(action: BattleAction) -> String:
 	var parts := PackedStringArray()
 	# Status name -> who got it, so a party-wide buff reads as one line.
 	var given: Dictionary[String, PackedStringArray] = {}
+	var restores: Dictionary[String, PackedStringArray] = {}
 	for hit: BattleAction.Hit in action.hits:
 		var who_name: String = hit.target.get_display_name()
 		var bits := PackedStringArray()
@@ -1755,9 +1778,9 @@ static func _describe_hits(action: BattleAction) -> String:
 		if hit.revived:
 			bits.append("%s is back up." % who_name)
 		elif hit.healed > 0:
-			bits.append("%s recovers %d HP." % [who_name, hit.healed])
+			restores.get_or_add("%d HP" % hit.healed, PackedStringArray()).append(who_name)
 		if hit.stamina > 0:
-			bits.append("%s recovers %d SP." % [who_name, hit.stamina])
+			restores.get_or_add("%d SP" % hit.stamina, PackedStringArray()).append(who_name)
 		if hit.interrupted:
 			bits.append("%s is interrupted." % who_name)
 		if hit.guard_broken:
@@ -1778,6 +1801,12 @@ static func _describe_hits(action: BattleAction) -> String:
 			bits.append("%s is covering %s." % [action.actor.get_display_name(), who_name])
 		if not bits.is_empty():
 			parts.append(" ".join(bits))
+	for amount: String in restores:
+		var names: PackedStringArray = restores[amount]
+		if names.size() == 1:
+			parts.append("%s recovers %s." % [names[0], amount])
+		else:
+			parts.append("Each recovers %s (%s)." % [amount, ", ".join(names)])
 	for status: String in given:
 		parts.append("%s: %s." % [", ".join(given[status]), status])
 	return " ".join(parts)
@@ -1825,6 +1854,8 @@ func _pause() -> void:
 
 func _show_message(text: String) -> void:
 	_message.text = text
+	_message.visible = not text.is_empty()
+	_message.size.y = 0.0
 
 
 func _refresh() -> void:
@@ -2159,10 +2190,23 @@ func _build() -> void:
 		panel.add_child(initial)
 		_queue_panels.append(panel)
 
-	_message = _label(Color(0.75, 0.9, 1))
+	var order_label := _label(Color(1, 0.87, 0.52))
+	order_label.position = Vector2(12, 16)
+	order_label.text = "TURN ORDER"
+	order_label.add_theme_font_size_override(&"font_size", 10)
+	add_child(order_label)
+	_message = _label(Color(0.94, 0.96, 1))
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = Color(0.045, 0.055, 0.15, 0.91)
+	paper.border_width_left = 3
+	paper.border_color = Color(1.0, 0.79, 0.42)
+	paper.content_margin_left = 7
+	paper.content_margin_right = 6
+	_message.add_theme_stylebox_override(&"normal", paper)
+	_message.visible = false
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_message.position = Vector2(12, 54)
-	_message.size = Vector2(616, 30)
+	_message.position = Vector2(6, 51)
+	_message.size = Vector2(628, 0)
 	_message.add_theme_font_size_override(&"font_size", 10)
 	add_child(_message)
 
@@ -2293,7 +2337,7 @@ func _build_effects() -> void:
 	add_child(_backdrop_label)
 	for i: int in 2:
 		var truck := TextureRect.new()
-		truck.texture = preload("res://assets/pt07/convoy.png")
+		truck.texture = preload("res://assets/pt08/convoy.png")
 		truck.flip_h = i == 1
 		truck.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		truck.size = Vector2(140, 70)

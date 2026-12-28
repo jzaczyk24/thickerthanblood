@@ -839,6 +839,7 @@ func test_hud_shows_bars_portraits_and_targets_in_words() -> void:
 	hud.drive_music = false
 	var portraits: Array[Texture2D] = hud.get_portraits()
 	assert_true(portraits[1] != null and portraits[1].resource_path.ends_with("volkov_battle_05_snarl.png"), "III opens on the snarl")
+	assert_true(hud._viktor_face.position.x < hud._sergio_face.position.x, "Viktor left, Sergio right")
 	assert_eq(hud._bars.size(), 3, "three health bars")
 	assert_eq(hud._bars[0].value, 0.0, "broken bars empty")
 	for n: int in 200:

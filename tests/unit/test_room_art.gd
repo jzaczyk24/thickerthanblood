@@ -108,3 +108,16 @@ func test_everyone_behind_the_art_can_still_be_talked_to() -> void:
 
 func _vec(pair: Array) -> Vector2:
 	return Vector2(pair[0], pair[1])
+
+
+func test_full_court_press_counter_and_sightline() -> void:
+	var room: Node = (load(ROOMS["clothing_shop"]) as PackedScene).instantiate()
+	scratch.add_child(room)
+	var clerk: Npc = room.get_node(^"World/Clerk")
+	var counter: StreetProp = room.get_node(^"World/CounterArt")
+	assert_eq(clerk.shop.display_name, "Full Court Press")
+	var frame: Texture2D = clerk.frames.get_frame_texture(&"idle_s", 0)
+	var height: float = frame.get_image().get_used_rect().size.y * MapScale.CHARACTER
+	var back_edge: float = counter.position.y - counter.base.y + 37
+	assert_true(back_edge - (clerk.position.y - height) >= 48, "face and shoulders above worktop")
+	room.free()

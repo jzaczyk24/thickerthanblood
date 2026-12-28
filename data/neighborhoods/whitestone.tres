@@ -406,7 +406,7 @@ places = Array[Dictionary]([{
 "interior": "res://src/levels/clothing_shop/clothing_shop.tscn",
 "kind": "shop",
 "map": "150th",
-"name": "Clothing & gear",
+"name": "Full Court Press",
 "requires": ""
 }, {
 "cell": Vector2i(37, 8),

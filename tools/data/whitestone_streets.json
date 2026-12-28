@@ -42,7 +42,7 @@
  "places": [
   {"id": "freddys", "name": "Jimmy's Pizza", "kind": "shop", "map": "150th", "cell": [26, 55], "interior": "res://src/levels/pizzeria/pizzeria.tscn"},
   {"id": "bodega", "name": "Corpodega", "kind": "shop", "map": "150th", "cell": [12, 80], "sign": [14, 69], "interior": "res://src/levels/bodega/bodega.tscn"},
-  {"id": "clothing", "name": "Clothing & gear", "kind": "shop", "map": "150th", "cell": [26, 16], "interior": "res://src/levels/clothing_shop/clothing_shop.tscn"},
+  {"id": "clothing", "name": "Full Court Press", "kind": "shop", "map": "150th", "cell": [26, 16], "interior": "res://src/levels/clothing_shop/clothing_shop.tscn"},
   {"id": "deli", "name": "Deli", "kind": "shop", "map": "14th_west", "cell": [37, 8], "interior": "res://src/levels/whitestone/deli.tscn"},
   {"id": "barber", "name": "Barber", "kind": "shop", "map": "14th_west", "cell": [47, 8], "interior": "res://src/levels/whitestone/barber_shop.tscn"},
   {"id": "electronics", "name": "Electronics", "kind": "shop", "map": "14th_west", "cell": [56, 8], "interior": "res://src/levels/whitestone/electronics_shop.tscn"},

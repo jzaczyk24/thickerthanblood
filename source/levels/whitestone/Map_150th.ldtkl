@@ -200,7 +200,7 @@
 					"height": 32,
 					"defUid": 25,
 					"px": [832, 512],
-					"fieldInstances": [{"__identifier": "info", "__type": "String", "__value": "shop: Clothing & gear", "__tile": null, "defUid": 200, "realEditorValues": [{"id": "V_String", "params": ["shop: Clothing & gear"]}]}],
+					"fieldInstances": [{"__identifier": "info", "__type": "String", "__value": "shop: Full Court Press", "__tile": null, "defUid": 200, "realEditorValues": [{"id": "V_String", "params": ["shop: Full Court Press"]}]}],
 					"__worldX": 832,
 					"__worldY": 512
 				},

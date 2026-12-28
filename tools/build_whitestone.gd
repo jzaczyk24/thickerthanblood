@@ -82,7 +82,8 @@ const ACTORS: Dictionary = {
 	"SanitationCrew": ["sanitation_crew", 6], "NeighborA": ["neighbor_a", 0], "NeighborB": ["neighbor_b", 4],
 	"MrsRusso": ["mrs_russo", 2], "ToughGuy1": [PT06 + "driveway_1.frames.tres", 2],
 	"ToughGuy2": [PT06 + "driveway_2.frames.tres", 2],
-	"OldMan": [PT06 + "driveway_elder.frames.tres", 5], "Counter": ["deli_counter_guy", 2], "Barber": ["barber", 2],
+	"OldMan": [PT06 + "driveway_elder.frames.tres", 5], "Counter": ["deli_counter_guy", 2], "Barber": ["res://assets/characters/townsfolk/whitestone_barber_frames.tres", 2],
+	"PersonalStory": ["neighbor_a", 0],
 	"Clerk": ["electronics_clerk", 2], "PizzaMan": ["slice_man", 4],
 	"Q14Woman": [PT06 + "q14_regular.frames.tres", 6], "Q14WomanInCar": [PT06 + "q14_regular.frames.tres", 4],
 }
@@ -358,12 +359,14 @@ func _twelfth_road() -> void:
 	# The driveway: the parked car, the two men, the old man, and Pippo under it.
 	var car_base: Vector2 = _cell_base(_spot(data, "driveway_car"))
 	var driveway_car: Node2D = _car("DrivewayCar", car_base, false, "parked car (stock rims)", false)
-	# Playtest 07 (docs/pt07): a three-quarter sedan drawn at size, on the same footprint.
+	# Nose toward the yard. Keep the front bumper beside Pippo.
 	var driveway_art: Sprite2D = driveway_car.get_node(^"Art")
-	driveway_art.texture = load("res://assets/pt07/drive.png")
+	driveway_art.texture = load("res://assets/pt08/drive.png")
 	driveway_art.rotation = 0.0
 	driveway_art.scale = Vector2.ONE
-	driveway_art.position = Vector2(0, -45)
+	driveway_art.position = Vector2(0, -67)
+	driveway_car.set(&"size", Vector2(92, 113))
+	driveway_car.set(&"footprint_height", 113.0)
 	var men: Vector2 = car_base
 	var man1: Node2D = _npc("ToughGuy1", men + Vector2(-126, -26), D + "pinche_gato_driveway.txt", 6, "PLACEHOLDER tough guy (Man 1)")
 	var man2: Node2D = _npc("ToughGuy2", men + Vector2(126, -26), D + "pinche_gato_driveway.txt", 2, "PLACEHOLDER tough guy (Man 2)")
@@ -404,7 +407,7 @@ func _twelfth_road() -> void:
 	pippo_marker.set(&"quest_id", PG_QUEST)
 	pippo_marker.set(&"stages", [3, 5] as Array[int])
 	# Above the roof of the car.
-	pippo_marker.set(&"height", 84.0)
+	pippo_marker.set(&"height", 146.0)
 	Parts.own(_root, pippo, pippo_marker)
 
 	# A meow as Sergio walks past, once, while he is on the pizza man's lead.

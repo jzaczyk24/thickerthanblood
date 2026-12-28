@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/levels/prologue/bakery.gd" id="1_2my8b"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/bakery/back.png" id="2_98976"]
+[ext_resource type="Texture2D" path="res://assets/pt08/bakery.png" id="2_98976"]
 [ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_ccma7"]
 [ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="4_g6dp7"]
 [ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="5_11u5n"]

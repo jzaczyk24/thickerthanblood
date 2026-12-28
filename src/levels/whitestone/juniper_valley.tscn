@@ -23,7 +23,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="21_6lt7c"]
 [ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="22_rr8g4"]
 [ext_resource type="Script" path="res://src/ui/item_menu.gd" id="23_xrbi0"]
-[ext_resource type="Texture2D" path="res://assets/environment/pt06/juniper_valley/back.png" id="24_keex2"]
+[ext_resource type="Texture2D" path="res://assets/pt08/juniper_valley.png" id="24_keex2"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/interiors/surrounds/surround_deli.png" id="25_kddku"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_i70in"]

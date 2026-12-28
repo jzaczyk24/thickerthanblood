@@ -270,7 +270,7 @@ static func add_room_art(root: Node, world: Node, room: String, blocks: PackedSt
 	assert(props.size() == blocks.size(), "%s: one block for each prop" % room)
 	var back := Sprite2D.new()
 	back.name = "RoomArt"
-	back.texture = load(folder + "back.png")
+	back.texture = load("res://assets/pt08/clothing_shop.png" if room == "clothing_shop" else folder + "back.png")
 	back.centered = false
 	back.z_index = -9
 	own(root, root, back)
@@ -306,7 +306,7 @@ const REPLACED_ART: Dictionary[String, String] = {
 	"bodega/prop_3": "res://assets/pt07/chips.png",
 	"bodega/prop_4": "res://assets/pt07/chips.png",
 	"deli/prop_1": "res://assets/pt07/case.png",
-	"barber_shop/prop_0": "res://assets/pt07/stations.png",
+	"barber_shop/prop_0": "res://assets/pt08/stations.png",
 }
 
 
@@ -327,7 +327,7 @@ static func scaled_piece(room: String, id: String) -> Dictionary:
 static func add_scaled_back(root: Node, parent: Node, room: String, back_name: String) -> Sprite2D:
 	var back := Sprite2D.new()
 	back.name = back_name
-	back.texture = load(SCALED_ART % [room, "back"])
+	back.texture = load("res://assets/pt08/%s.png" % room)
 	back.centered = false
 	own(root, parent, back)
 	return back

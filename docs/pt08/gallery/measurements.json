@@ -1,0 +1,1154 @@
+{
+  "rooms": {
+    "morales_house": {
+      "scene": "res://src/levels/prologue/morales_house.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_w",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 302
+        },
+        {
+          "spot": "sink",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 182
+        },
+        {
+          "spot": "board",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_w",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 320
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_s",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 330
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "garage",
+          "what": "Door opening, sill to inside lintel",
+          "expected": [
+            92,
+            104
+          ],
+          "observed": 98,
+          "before": 188,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "sink",
+          "what": "Kitchen counter or sink rim",
+          "expected": [
+            39,
+            46
+          ],
+          "observed": 43,
+          "before": 84,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "stove",
+          "what": "Kitchen counter or sink rim",
+          "expected": [
+            39,
+            46
+          ],
+          "observed": 43,
+          "before": 84,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "plank supports",
+          "what": "Chair seat or mattress edge",
+          "expected": [
+            19,
+            25
+          ],
+          "observed": 23,
+          "before": 53,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "wood back",
+          "what": "Dining chair back",
+          "expected": [
+            38,
+            47
+          ],
+          "observed": 46,
+          "before": null,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "dining",
+          "what": "Desk or dining tabletop",
+          "expected": [
+            32,
+            38
+          ],
+          "observed": 35,
+          "before": 80,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "dining top",
+          "what": "Two-person tabletop width",
+          "expected": [
+            68,
+            84
+          ],
+          "observed": 82,
+          "before": null,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "vinyl",
+          "what": "Chair seat or mattress edge",
+          "expected": [
+            19,
+            25
+          ],
+          "observed": 22,
+          "before": 52,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "pizzeria": {
+      "scene": "res://src/levels/pizzeria/pizzeria.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 352
+        },
+        {
+          "spot": "counter",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 179
+        },
+        {
+          "spot": "table",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_w",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 272
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_s",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 350
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "handoff",
+          "what": "Retail service ledge",
+          "expected": [
+            43,
+            51
+          ],
+          "observed": 46,
+          "before": 33,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "dining",
+          "what": "Desk or dining tabletop",
+          "expected": [
+            32,
+            38
+          ],
+          "observed": 35,
+          "before": 18,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "tabletop",
+          "what": "Two-person tabletop width",
+          "expected": [
+            68,
+            84
+          ],
+          "observed": 76,
+          "before": 48,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "chair",
+          "what": "Chair seat or mattress edge",
+          "expected": [
+            19,
+            25
+          ],
+          "observed": 22,
+          "before": null,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "vinyl back",
+          "what": "Dining chair back",
+          "expected": [
+            38,
+            47
+          ],
+          "observed": 45,
+          "before": null,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "malba_house": {
+      "scene": "res://src/levels/prologue/malba_house.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 300
+        },
+        {
+          "spot": "sink",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 192
+        },
+        {
+          "spot": "phone",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 192
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 230
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "garden",
+          "what": "Door opening, sill to inside lintel",
+          "expected": [
+            92,
+            104
+          ],
+          "observed": 98,
+          "before": 181,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "sink",
+          "what": "Kitchen counter or sink rim",
+          "expected": [
+            39,
+            46
+          ],
+          "observed": 43,
+          "before": 76,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "malba_house_2002": {
+      "scene": "res://src/levels/prologue/malba_house.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_e",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 206
+        },
+        {
+          "spot": "cupboard",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 192
+        },
+        {
+          "spot": "mirror",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 192
+        },
+        {
+          "spot": "towel",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 192
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "garden",
+          "what": "Door opening, sill to inside lintel",
+          "expected": [
+            92,
+            104
+          ],
+          "observed": 98,
+          "before": 181,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "sink",
+          "what": "Kitchen counter or sink rim",
+          "expected": [
+            39,
+            46
+          ],
+          "observed": 43,
+          "before": 76,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "alex_room": {
+      "scene": "res://src/levels/prologue/alex_room.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 311
+        },
+        {
+          "spot": "wire",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 216
+        },
+        {
+          "spot": "crate",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 238
+        },
+        {
+          "spot": "bed",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 320
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mattress",
+          "what": "Chair seat or mattress edge",
+          "expected": [
+            19,
+            25
+          ],
+          "observed": 22,
+          "before": 29,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "sergio_room": {
+      "scene": "res://src/levels/prologue/sergio_room.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 336
+        },
+        {
+          "spot": "desk",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 224
+        },
+        {
+          "spot": "closet",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 224
+        },
+        {
+          "spot": "bed",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 280
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "desktop",
+          "what": "Desk or dining tabletop",
+          "expected": [
+            32,
+            38
+          ],
+          "observed": 36,
+          "before": 85,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "seat",
+          "what": "Chair seat or mattress edge",
+          "expected": [
+            19,
+            25
+          ],
+          "observed": 24,
+          "before": 50,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "backrest",
+          "what": "Dining chair back",
+          "expected": [
+            38,
+            47
+          ],
+          "observed": 45,
+          "before": 106,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "mattress",
+          "what": "Chair seat or mattress edge",
+          "expected": [
+            19,
+            25
+          ],
+          "observed": 25,
+          "before": 28,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "bakery": {
+      "scene": "res://src/levels/prologue/bakery.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_s",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 266
+        },
+        {
+          "spot": "case",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_e",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 272
+        },
+        {
+          "spot": "front",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 284
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 240
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "street door",
+          "what": "Door opening, sill to inside lintel",
+          "expected": [
+            92,
+            104
+          ],
+          "observed": 97,
+          "before": 133,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "service",
+          "what": "Retail service ledge",
+          "expected": [
+            43,
+            51
+          ],
+          "observed": 46,
+          "before": 66,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "lou_landing": {
+      "scene": "res://src/levels/prologue/lou_landing.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 340
+        },
+        {
+          "spot": "flat",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 206
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/prologue/sergio_1990_frames.tres",
+          "animation": "idle_w",
+          "frame": 0,
+          "opaque_rows": 61,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 76.25,
+          "floor_y": 240
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "flat door",
+          "what": "Door opening, sill to inside lintel",
+          "expected": [
+            92,
+            104
+          ],
+          "observed": 98,
+          "before": 137,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "bodega": {
+      "scene": "res://src/levels/bodega/bodega.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 349
+        },
+        {
+          "spot": "counter",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 243
+        },
+        {
+          "spot": "aisle",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 240.1
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_s",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 330
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "register",
+          "what": "Retail service ledge",
+          "expected": [
+            43,
+            51
+          ],
+          "observed": 45,
+          "before": 30,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "deli": {
+      "scene": "res://src/levels/whitestone/deli.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 285
+        },
+        {
+          "spot": "counter",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 211
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_s",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 270
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "register",
+          "what": "Retail service ledge",
+          "expected": [
+            43,
+            51
+          ],
+          "observed": 45,
+          "before": 30,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "juniper_valley": {
+      "scene": "res://src/levels/whitestone/juniper_valley.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 285
+        },
+        {
+          "spot": "counter",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 211
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_s",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 270
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "register",
+          "what": "Retail service ledge",
+          "expected": [
+            43,
+            51
+          ],
+          "observed": 45,
+          "before": 30,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "barber_shop": {
+      "scene": "res://src/levels/whitestone/barber_shop.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 285
+        },
+        {
+          "spot": "chair",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 223
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_s",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 270
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "barber seat",
+          "what": "Chair seat or mattress edge",
+          "expected": [
+            19,
+            25
+          ],
+          "observed": 21,
+          "before": 21,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "electronics_shop": {
+      "scene": "res://src/levels/whitestone/electronics_shop.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 285
+        },
+        {
+          "spot": "counter",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 211
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_s",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 270
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "register",
+          "what": "Retail service ledge",
+          "expected": [
+            43,
+            51
+          ],
+          "observed": 45,
+          "before": 30,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "apartment": {
+      "scene": "res://src/levels/whitestone/morales_apartment.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 352
+        },
+        {
+          "spot": "sink",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_e",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 145
+        },
+        {
+          "spot": "table",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 250
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_s",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 340
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sink",
+          "what": "Kitchen counter or sink rim",
+          "expected": [
+            39,
+            46
+          ],
+          "observed": 40,
+          "before": 40,
+          "verdict": "PASS",
+          "note": ""
+        },
+        {
+          "id": "table",
+          "what": "Desk or dining tabletop",
+          "expected": [
+            32,
+            38
+          ],
+          "observed": 34,
+          "before": 34,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    },
+    "clothing_shop": {
+      "scene": "res://src/levels/clothing_shop/clothing_shop.tscn",
+      "actor": [
+        {
+          "spot": "entry",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 349
+        },
+        {
+          "spot": "counter",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_n",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 243
+        },
+        {
+          "spot": "exit",
+          "frames": "res://assets/characters/sergio/sergio_frames.tres",
+          "animation": "idle_s",
+          "frame": 0,
+          "opaque_rows": 63,
+          "local_scale": 1.25,
+          "inherited_scale": 1,
+          "camera_zoom": 1,
+          "height_px": 78.75,
+          "floor_y": 330
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "register",
+          "what": "Retail service ledge",
+          "expected": [
+            43,
+            51
+          ],
+          "observed": 46,
+          "before": 30,
+          "verdict": "PASS",
+          "note": ""
+        }
+      ]
+    }
+  },
+  "actor_drift": []
+}
