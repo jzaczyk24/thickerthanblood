@@ -14,6 +14,7 @@ extends RefCounted
 const STEP: float = 8.0
 ## A map of more tiles than this is walked on a grid twice as coarse.
 const BIG_MAP_TILES: int = 8000
+const HUGE_MAP_TILES: int = 200000
 ## The player's feet circle (player.tscn), a touch small because
 ## move_and_slide lets it brush what it slides along.
 const FEET_RADIUS: float = 9.5
@@ -44,6 +45,10 @@ func validate(hood: Neighborhood) -> PackedStringArray:
 	var coarse: bool = hood.maps.values().any(func(map: Dictionary) -> bool:
 		return (map["size"] as Vector2i).x * (map["size"] as Vector2i).y > BIG_MAP_TILES)
 	step = STEP * 2.0 if coarse else STEP
+	# Flushing is several hundred tiles each way: walk it a tile at a time.
+	if hood.maps.values().any(func(map: Dictionary) -> bool:
+			return (map["size"] as Vector2i).x * (map["size"] as Vector2i).y > HUGE_MAP_TILES):
+		step = 32.0
 	_check_table(hood)
 	var scenes := PackedStringArray()
 	for map_id: String in hood.maps:
@@ -51,6 +56,8 @@ func validate(hood: Neighborhood) -> PackedStringArray:
 	for place: Dictionary in hood.places:
 		if place["interior"] != "":
 			scenes.append(place["interior"])
+	for path: String in hood.interiors:
+		scenes.append(path)
 	_collect_seams(scenes)
 	for path: String in scenes:
 		await check_scene(path, hood)
@@ -202,7 +209,7 @@ func check_scene(path: String, hood: Neighborhood = null) -> void:
 				_report(path, "exit %s can't be walked to" % door.name)
 		for talker: Interactable in talkers:
 			if not _near(reached, talker, REACH):
-				_report(path, "%s can't be walked up to" % talker.get_parent().name)
+				_report(path, "%s/%s at %s can't be walked up to" % [talker.get_parent().name, talker.name, talker.global_position])
 		if hood != null:
 			_check_stories(path, hood, level, reached)
 	level.free()

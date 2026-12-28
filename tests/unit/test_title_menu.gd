@@ -1,7 +1,7 @@
 extends TestCase
 ## The title menu (QA handoff P2, 2026-12-20): one row layout for drawing,
-## the cursor, hover and clicks; all seven debug rows inside 640 x 360; the
-## release layout unchanged.
+## the cursor, hover and clicks; every row inside 640 x 360; the release
+## layout unchanged.
 
 const SCENE: String = "res://src/ui/title_screen.tscn"
 
@@ -57,12 +57,9 @@ func _click(title: TitleScreen, at: Vector2) -> void:
 	title._gui_input(press)
 
 
-func test_all_seven_debug_rows_fit_inside_the_screen() -> void:
-	var title: TitleScreen = await _title()
-	var rows: int = TitleScreen.OPTIONS.size() + TitleScreen.DEV_OPTIONS.size()
-	assert_eq(rows, 7)
+func _fits(title: TitleScreen) -> void:
 	var font: Font = title.get_theme_default_font()
-	for i: int in rows:
+	for i: int in title._options.size():
 		var row: Dictionary = title.row_layout(i)
 		var rect: Rect2 = row["rect"]
 		var descent: float = font.get_descent(row["size"])
@@ -78,9 +75,24 @@ func test_all_seven_debug_rows_fit_inside_the_screen() -> void:
 			assert_true(is_equal_approx(above.end.y, rect.position.y), "rows %d and %d touch, never overlap" % [i - 1, i])
 
 
+func test_the_development_menu_fits_inside_the_screen() -> void:
+	_write_save()
+	var title: TitleScreen = await _title()
+	assert_eq(title._options, PackedStringArray(["CONTINUE", "NEW GAME", "DEVELOPMENT SLICES", "QUIT"]))
+	_fits(title)
+
+
+func test_a_production_build_has_no_development_row() -> void:
+	var before: Callable = DevBuild.available
+	DevBuild.available = func() -> bool: return false
+	var title: TitleScreen = await _title()
+	assert_eq(title._options, PackedStringArray(["NEW GAME", "QUIT"]))
+	DevBuild.available = before
+
+
 func test_release_layout_is_unchanged() -> void:
 	var title: TitleScreen = await _title()
-	title._options = TitleScreen.OPTIONS
+	title._build_rows(false, false)
 	assert_eq(title.row_layout(0)["baseline"], 256)
 	assert_eq(title.row_layout(1)["baseline"], 282)
 	assert_eq(title.row_layout(0)["size"], 14)
@@ -100,13 +112,13 @@ func test_hover_selects_every_row() -> void:
 	assert_eq(title.get_selected(), title._options.size() - 1, "off the menu changes nothing")
 
 
-func test_keyboard_wraps_around_all_seven() -> void:
+func test_keyboard_wraps_around_the_menu() -> void:
 	var title: TitleScreen = await _title()
 	Input.action_press(&"move_up")
 	await physics_frames(2)
 	Input.action_release(&"move_up")
 	await physics_frames(2)
-	assert_eq(title.get_selected(), 6, "up from New Game wraps to the last row")
+	assert_eq(title.get_selected(), 2, "up from New Game wraps to the last row")
 	Input.action_press(&"move_down")
 	await physics_frames(2)
 	Input.action_release(&"move_down")
@@ -114,47 +126,26 @@ func test_keyboard_wraps_around_all_seven() -> void:
 	assert_eq(title.get_selected(), 0, "and back down")
 
 
-func test_clicking_gantry_plaza_opens_the_lab() -> void:
+func test_clicking_development_slices_opens_the_selector() -> void:
 	tree.change_scene_to_file(SCENE)
 	var title: TitleScreen = await _await_scene(SCENE) as TitleScreen
-	var row: Dictionary = title.row_layout(6)
+	var row: Dictionary = title.row_layout(1)
 	_click(title, Vector2(80, int(row["baseline"]) - 3))
-	assert_eq(title.get_selected(), 6)
-	assert_true(await _await_scene(TitleScreen.GANTRY_LAB) != null, "Gantry Plaza by mouse")
+	assert_eq(title.get_selected(), 1)
+	assert_true(await _await_scene(TitleScreen.SLICES_SCENE) != null, "the selector by mouse")
 
 
-func test_clicking_his_fathers_hands_opens_the_memory() -> void:
+func test_keyboard_reaches_development_slices() -> void:
 	tree.change_scene_to_file(SCENE)
-	var title: TitleScreen = await _await_scene(SCENE) as TitleScreen
-	var row: Dictionary = title.row_layout(5)
-	_click(title, Vector2(80, int(row["baseline"]) - 3))
-	assert_eq(title.get_selected(), 5)
-	assert_true(await _await_scene(FathersHandsMemory.SCENE) != null, "His Father's Hands by mouse")
-
-
-func test_keyboard_reaches_gantry_plaza() -> void:
-	tree.change_scene_to_file(SCENE)
-	var title: TitleScreen = await _await_scene(SCENE) as TitleScreen
-	for i: int in 6:
-		Input.action_press(&"move_down")
-		await physics_frames(2)
-		Input.action_release(&"move_down")
-		await physics_frames(2)
-	assert_eq(title.get_selected(), 6)
+	await _await_scene(SCENE)
+	Input.action_press(&"move_down")
+	await physics_frames(2)
+	Input.action_release(&"move_down")
 	await physics_frames(20)
 	Input.action_press(&"interact")
 	await physics_frames(2)
 	Input.action_release(&"interact")
-	assert_true(await _await_scene(TitleScreen.GANTRY_LAB) != null, "Gantry Plaza by keyboard")
-
-
-func test_each_dev_row_opens_its_scene() -> void:
-	var expected: Dictionary = {2: GameState.FIRST_LEVEL, 3: PrologueScene.MALBA_HOUSE, 4: TitleScreen.COMBAT_LAB}
-	for index: int in expected:
-		tree.change_scene_to_file(SCENE)
-		var title: TitleScreen = await _await_scene(SCENE) as TitleScreen
-		title.choose(index)
-		assert_true(await _await_scene(expected[index]) != null, "row %d opens %s" % [index, expected[index]])
+	assert_true(await _await_scene(TitleScreen.SLICES_SCENE) != null, "the selector by keyboard")
 
 
 # ---- Continue (task 21) --------------------------------------------------------
@@ -171,7 +162,7 @@ func _write_save(money: int = 4321) -> void:
 
 func test_no_save_means_no_continue_row() -> void:
 	var title: TitleScreen = await _title()
-	assert_eq(title._main_count, 2)
+	assert_eq(title._options.size(), 3)
 	assert_true(not "CONTINUE" in title._options)
 	assert_eq(title.get_selected(), 0)
 
@@ -236,5 +227,5 @@ func test_continue_with_a_save_that_went_bad_falls_back_to_the_plain_menu() -> v
 	file.close()
 	title.choose(0)
 	assert_eq(title._options[0], "NEW GAME", "Continue is gone")
-	assert_eq(title._main_count, 2)
+	assert_eq(title._options.size(), 3)
 	assert_eq(title.get_selected(), 0)

@@ -8,6 +8,11 @@ _Last updated: 2026-12-28._
 
 ## Active work
 
+FL01 (James's brief of 2026-12-28): Whitestone is feature-frozen and Flushing is the next
+slice. The development build, Flushing blockout, arcade, crowd and Q14 are on
+`claude/project-thread-2w2agu` ([report](flushing/FL01_REPORT.md)), awaiting James's playtest
+of the signed DEV build. Do not merge before James has played it.
+
 James said to merge everything on 2026-12-27: #82 to #88 are in main. The on-screen Mac checks,
 the controller check and Antigravity's passes named below were still open at merge.
 

@@ -8,6 +8,9 @@ extends ListMenu
 enum Leaving { NONE, TITLE, QUIT }
 
 const ROWS: Array[String] = ["Resume", "Return to title", "Quit game", "Controls"]
+## Shown in a development slice only; its page is loaded by path.
+const DEV_ROW: String = "Development"
+const DEV_PAGE: String = "res://src/dev/dev_pause.gd"
 const UNSAVED: String = "Anything not saved will be lost."
 
 ## Asked before menu_open pauses; unset means always.
@@ -16,6 +19,8 @@ var allowed: Callable
 var _leaving: Leaving = Leaving.NONE
 ## The Controls page (running: hold or toggle, and its button).
 var _controls: bool = false
+## The development page while it is showing, else null.
+var _dev: RefCounted
 ## Waiting for the button or key to run with.
 var _listening: bool = false
 
@@ -87,6 +92,10 @@ func _physics_process(delta: float) -> void:
 		_show_main()
 		_select(ROWS.find("Controls"))
 		return
+	if _dev != null and _guard.take(&"cancel"):
+		_guard.take(&"menu_open")
+		_show_main()
+		return
 	if is_confirming() and _guard.take(&"cancel"):
 		_guard.take(&"menu_open")
 		_show_main()
@@ -101,8 +110,22 @@ func _show_main() -> void:
 	_leaving = Leaving.NONE
 	_controls = false
 	_listening = false
-	show_list("Paused", PackedStringArray(ROWS))
+	_dev = null
+	show_list("Paused", PackedStringArray(rows()))
 	_select(0)
+
+
+## The first page's rows.
+func rows() -> Array[String]:
+	var out: Array[String] = ROWS.duplicate()
+	if DevBuild.enabled() and DevBuild.in_session():
+		out.append(DEV_ROW)
+	return out
+
+
+func _show_dev(row: int) -> void:
+	show_list("Development", _dev.call(&"rows", get_tree()) as PackedStringArray)
+	_select(row)
 
 
 func _show_controls(row: int) -> void:
@@ -117,6 +140,16 @@ func _show_controls(row: int) -> void:
 
 
 func _on_pick(index: int) -> void:
+	if _dev != null:
+		var after: String = _dev.call(&"pick", index, get_tree())
+		if after == "close":
+			close()
+		elif after == "back":
+			_show_main()
+			_select(ROWS.size())
+		else:
+			_show_dev(index)
+		return
 	if _controls:
 		match index:
 			0:
@@ -139,6 +172,9 @@ func _on_pick(index: int) -> void:
 				_confirm(Leaving.QUIT)
 			3:
 				_show_controls(0)
+			4:
+				_dev = (load(DEV_PAGE) as GDScript).new() as RefCounted
+				_show_dev(0)
 		return
 	if index == 0:
 		_show_main()

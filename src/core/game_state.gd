@@ -312,7 +312,9 @@ func get_encounter_allies(fight: EncounterData) -> Array[CharacterState]:
 	var allies: Array[CharacterState] = []
 	if fight == null or fight.solo:
 		return allies
-	for id: StringName in fight.allies:
+	# A development session may choose who fights ([DevBuild]).
+	var ids: Array[StringName] = fight.allies if DevBuild.party_override.is_empty() else DevBuild.party_override
+	for id: StringName in ids:
 		var member: CharacterState = join_party(id)
 		if member != null and member != player and not allies.has(member):
 			allies.append(member)

@@ -1,485 +1,3429 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/levels/queens/queens_street.gd" id="1_213t7"]
-[ext_resource type="Script" path="res://src/world/neighborhood/queens_ground.gd" id="2_524yv"]
-[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_msn2c"]
-[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="4_051fe"]
-[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="5_vlehg"]
-[ext_resource type="Script" path="res://src/world/neighborhood/queens_front.gd" id="6_ao3c1"]
-[ext_resource type="PackedScene" path="res://src/world/queens/flushing_dumplings.tscn" id="7_3lghy"]
-[ext_resource type="PackedScene" path="res://src/world/queens/flushing_electronics.tscn" id="8_vmgd4"]
-[ext_resource type="Script" path="res://src/world/door.gd" id="9_lelnt"]
-[ext_resource type="Script" path="res://src/world/neighborhood/queens_sign.gd" id="10_2vkhf"]
-[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="11_ygfjv"]
-[ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="12_jwgyd"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="13_xts5x"]
-[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="14_dk4on"]
-[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="15_2fbds"]
-[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="16_v5y6q"]
-[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="17_g2ldj"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6y7m8"]
-size = Vector2(24608, 192)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvjl6"]
-size = Vector2(192, 20064)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lhjff"]
-size = Vector2(192, 20064)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3w1pj"]
-size = Vector2(6880, 6752)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ndiw"]
-size = Vector2(5056, 6752)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r2ltt"]
-size = Vector2(11392, 6752)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sjf5c"]
-size = Vector2(6880, 2496)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_21pk2"]
-size = Vector2(5056, 2496)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rlgb"]
-size = Vector2(11392, 2496)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xx8ej"]
-size = Vector2(6880, 2592)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ew7sy"]
-size = Vector2(5056, 2592)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nm7b0"]
-size = Vector2(11392, 2592)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0t2oh"]
-size = Vector2(6880, 2496)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dk1yd"]
-size = Vector2(2464, 960)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hchac"]
-size = Vector2(2464, 864)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjsv2"]
-size = Vector2(11392, 2496)
+[ext_resource type="Script" path="res://src/levels/queens/flushing_street.gd" id="1_lelnt"]
+[ext_resource type="Script" path="res://src/world/neighborhood/queens_ground.gd" id="2_2vkhf"]
+[ext_resource type="Script" path="res://src/world/neighborhood/flushing_frontage.gd" id="3_ygfjv"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="4_jwgyd"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="5_xts5x"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="6_dk4on"]
+[ext_resource type="Script" path="res://src/world/neighborhood/queens_front.gd" id="7_2fbds"]
+[ext_resource type="Script" path="res://src/world/neighborhood/storefront_anchor.gd" id="8_v5y6q"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="9_g2ldj"]
+[ext_resource type="PackedScene" path="res://src/world/queens/flushing_electronics.tscn" id="10_6y7m8"]
+[ext_resource type="PackedScene" path="res://src/world/queens/flushing_dumplings.tscn" id="11_xvjl6"]
+[ext_resource type="Script" path="res://src/world/neighborhood/queens_sign.gd" id="12_lhjff"]
+[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="13_3w1pj"]
+[ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="14_6ndiw"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="15_r2ltt"]
+[ext_resource type="Script" path="res://src/world/neighborhood/subway_stair.gd" id="16_sjf5c"]
+[ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="17_21pk2"]
+[ext_resource type="Script" path="res://src/world/props/bus_stop.gd" id="18_3rlgb"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/props/bus_stop.png" id="19_xx8ej"]
+[ext_resource type="Script" path="res://src/world/pedestrians/pedestrian_director.gd" id="20_ew7sy"]
+[ext_resource type="Script" path="res://src/world/audio_zone.gd" id="21_nm7b0"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="22_0t2oh"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="23_dk1yd"]
+[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="24_hchac"]
+[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="25_xjsv2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y0btj"]
-size = Vector2(2176, 96)
+size = Vector2(20096, 512)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5h3f1"]
-size = Vector2(2272, 96)
+size = Vector2(224, 22528)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o07h3"]
-size = Vector2(1984, 32)
+size = Vector2(256, 22528)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hkg1d"]
-size = Vector2(2272, 256)
+size = Vector2(4256, 6880)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ys0js"]
-size = Vector2(2272, 96)
+size = Vector2(6496, 6880)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pmq66"]
-size = Vector2(5056, 1248)
+size = Vector2(7680, 6880)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ak4jn"]
-size = Vector2(6880, 4384)
+size = Vector2(4256, 6304)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tlmnv"]
-size = Vector2(5056, 4384)
+size = Vector2(6496, 3392)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tvng8"]
-size = Vector2(11392, 4384)
+size = Vector2(7680, 1568)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bwqe3"]
-size = Vector2(24608, 192)
+size = Vector2(7392, 128)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2saoy"]
-normal = Vector2(0, 1)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2saoy"]
+size = Vector2(7680, 1696)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4kwsd"]
-distance = -20448.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kwsd"]
+size = Vector2(6496, 1472)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dh5r8"]
-normal = Vector2(1, 0)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dh5r8"]
+size = Vector2(7680, 2688)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ke42l"]
-normal = Vector2(-1, 0)
-distance = -24608.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ke42l"]
+size = Vector2(6176, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gnigu"]
+size = Vector2(6496, 1088)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3w8vj"]
+size = Vector2(4256, 3040)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_30c3w"]
+size = Vector2(2912, 928)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7qtbm"]
+size = Vector2(3424, 544)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m3lgb"]
+size = Vector2(7680, 1696)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k3ewd"]
+size = Vector2(3136, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qo4uw"]
+size = Vector2(3424, 256)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mybas"]
+size = Vector2(2528, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35l6y"]
+size = Vector2(3008, 576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4pm06"]
+size = Vector2(2528, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkijd"]
+size = Vector2(6496, 1536)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l8o35"]
+size = Vector2(7392, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bj6gp"]
+size = Vector2(7680, 1216)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rhsf"]
+size = Vector2(4256, 2656)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43rcm"]
+size = Vector2(6496, 2656)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5uifn"]
+size = Vector2(7680, 4832)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xl7cq"]
+size = Vector2(11008, 1984)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ulatf"]
+size = Vector2(11520, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tycg7"]
+size = Vector2(8000, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md0yd"]
+size = Vector2(7904, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1sft"]
+size = Vector2(64, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ugfch"]
+size = Vector2(7808, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6c0lh"]
+size = Vector2(160, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hilsw"]
+size = Vector2(7712, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3b2w4"]
+size = Vector2(256, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d5i7r"]
+size = Vector2(7616, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jwn8x"]
+size = Vector2(352, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7wlb4"]
+size = Vector2(7520, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jq0s2"]
+size = Vector2(448, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqeyx"]
+size = Vector2(7424, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_co8tt"]
+size = Vector2(12320, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rk5tq"]
+size = Vector2(12416, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0p4h0"]
+size = Vector2(7328, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_brjsd"]
+size = Vector2(12512, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64p3o"]
+size = Vector2(7232, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w4f6k"]
+size = Vector2(12608, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p8kxc"]
+size = Vector2(7136, 96)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_v5l03"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_x4fyv"]
+distance = -23872.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_cuyyw"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2h8c3"]
+normal = Vector2(-1, 0)
+distance = -20096.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rcai"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qe8kj"]
 size = Vector2(48, 12)
 
-[node name="Flushing" type="Node2D" unique_id=1805554492]
-script = ExtResource("1_213t7")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xp6uk"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glqde"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr8pb"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3eorw"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qh0gy"]
+size = Vector2(48, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vvj86"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kcya"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4ma7"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trhrn"]
+size = Vector2(48, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12yj3"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ijggi"]
+size = Vector2(48, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gk6xb"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_53nva"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edkje"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x6coh"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_io7l5"]
+size = Vector2(256, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oel4v"]
+size = Vector2(256, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_txd1v"]
+size = Vector2(256, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3dif2"]
+size = Vector2(256, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1j0qv"]
+size = Vector2(288, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eb6fy"]
+size = Vector2(288, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kbi8l"]
+size = Vector2(288, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pi58b"]
+size = Vector2(288, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcpjc"]
+size = Vector2(352, 864)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gk4ic"]
+size = Vector2(320, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wji3x"]
+size = Vector2(320, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g7rvv"]
+size = Vector2(320, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yb4nq"]
+size = Vector2(960, 576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n8uh8"]
+size = Vector2(864, 512)
+
+[node name="Flushing" type="Node2D" unique_id=983565399]
+script = ExtResource("1_lelnt")
 door_prompts = {
-"Door_flushing_club": "Club"
+"Door_arcade": "Shopping arcade",
+"Door_arcade_main": "Arcade (Main St door)",
+"Door_flushing_club": "Nightclub"
 }
 
-[node name="Streets" type="Node2D" parent="." unique_id=1922688503]
+[node name="Streets" type="Node2D" parent="." unique_id=377467930]
 z_index = -10
-script = ExtResource("2_524yv")
+script = ExtResource("2_2vkhf")
 style = "flushing"
-size = Vector2(24608, 20448)
-blocks = Array[Rect2]([Rect2(0, 0, 24608, 192), Rect2(0, 192, 192, 20064), Rect2(24416, 192, 192, 20064), Rect2(416, 416, 6880, 6752), Rect2(7520, 416, 5056, 6752), Rect2(12800, 416, 11392, 6752), Rect2(416, 7392, 6880, 2496), Rect2(7520, 7392, 5056, 2496), Rect2(12800, 7392, 11392, 2496), Rect2(416, 10112, 6880, 2592), Rect2(7520, 10112, 5056, 2592), Rect2(12800, 10112, 11392, 2592), Rect2(416, 12928, 6880, 2496), Rect2(7520, 12928, 2464, 960), Rect2(10112, 12928, 2464, 864), Rect2(12800, 12928, 11392, 2496), Rect2(10112, 13792, 2176, 96), Rect2(7520, 13888, 2272, 96), Rect2(10304, 13888, 1984, 32), Rect2(10304, 13920, 2272, 256), Rect2(7520, 14080, 2272, 96), Rect2(7520, 14176, 5056, 1248), Rect2(416, 15648, 6880, 4384), Rect2(7520, 15648, 5056, 4384), Rect2(12800, 15648, 11392, 4384), Rect2(0, 20256, 24608, 192)])
-streets = Array[Rect2]([Rect2(192, 192, 224, 20064), Rect2(7296, 192, 224, 20064), Rect2(12576, 192, 224, 20064), Rect2(24192, 192, 224, 20064), Rect2(192, 192, 24224, 224), Rect2(192, 7168, 24224, 224), Rect2(192, 9888, 24224, 224), Rect2(192, 12704, 24224, 224), Rect2(192, 15424, 24224, 224), Rect2(192, 20032, 24224, 224)])
-paved = Array[Rect2]([Rect2(9792, 13888, 512, 288), Rect2(9984, 12928, 128, 960), Rect2(7520, 13984, 2272, 96), Rect2(12288, 13792, 288, 128)])
-rails = Array[Rect2]([Rect2(12576, 17760, 224, 128)])
+size = Vector2(20096, 23872)
+blocks = Array[Rect2]([Rect2(0, 0, 20096, 512), Rect2(0, 512, 224, 22528), Rect2(19840, 512, 256, 22528), Rect2(512, 928, 4256, 6880), Rect2(5024, 928, 6496, 6880), Rect2(11872, 928, 7680, 6880), Rect2(512, 8032, 4256, 6304), Rect2(5024, 8032, 6496, 3392), Rect2(11872, 8032, 7680, 1568), Rect2(12160, 9600, 7392, 128), Rect2(11872, 9728, 7680, 1696), Rect2(5024, 11648, 6496, 1472), Rect2(11872, 11648, 7680, 2688), Rect2(5344, 13120, 6176, 128), Rect2(5024, 13248, 6496, 1088), Rect2(512, 14560, 4256, 3040), Rect2(5024, 14560, 2912, 928), Rect2(8096, 14560, 3424, 544), Rect2(11872, 14560, 7680, 1696), Rect2(8096, 15104, 3136, 128), Rect2(8096, 15232, 3424, 256), Rect2(5024, 15488, 2528, 224), Rect2(8512, 15488, 3008, 576), Rect2(5024, 15872, 2528, 192), Rect2(5024, 16064, 6496, 1536), Rect2(12160, 16256, 7392, 128), Rect2(11872, 16384, 7680, 1216), Rect2(512, 17952, 4256, 2656), Rect2(5024, 17952, 6496, 2656), Rect2(11872, 17952, 7680, 4832), Rect2(512, 20800, 11008, 1984), Rect2(0, 23040, 11520, 640), Rect2(12096, 23040, 8000, 96), Rect2(12192, 23136, 7904, 96), Rect2(11872, 23232, 64, 96), Rect2(12288, 23232, 7808, 96), Rect2(11872, 23328, 160, 96), Rect2(12384, 23328, 7712, 96), Rect2(11872, 23424, 256, 96), Rect2(12480, 23424, 7616, 96), Rect2(11872, 23520, 352, 96), Rect2(12576, 23520, 7520, 96), Rect2(11872, 23616, 448, 64), Rect2(12672, 23616, 7424, 96), Rect2(0, 23680, 12320, 32), Rect2(0, 23712, 12416, 96), Rect2(12768, 23712, 7328, 96), Rect2(0, 23808, 12512, 96), Rect2(12864, 23808, 7232, 96), Rect2(0, 23904, 12608, 96), Rect2(12960, 23904, 7136, 96)])
+streets = Array[Rect2]([Rect2(224, 512, 288, 22528), Rect2(4768, 512, 256, 20288), Rect2(11520, 512, 352, 23168), Rect2(19552, 512, 288, 22528), Rect2(224, 512, 19616, 416), Rect2(224, 7808, 19616, 224), Rect2(4768, 11424, 15072, 224), Rect2(224, 14336, 19616, 224), Rect2(224, 17600, 19616, 352), Rect2(224, 20608, 11648, 192), Rect2(224, 22784, 19616, 256)])
+paved = Array[Rect2]([Rect2(11744, 23040, 352, 96), Rect2(11840, 23136, 352, 96), Rect2(11936, 23232, 352, 96), Rect2(12032, 23328, 352, 96), Rect2(12128, 23424, 352, 96), Rect2(12224, 23520, 352, 96), Rect2(12320, 23616, 352, 96), Rect2(12416, 23712, 352, 96), Rect2(12512, 23808, 352, 96), Rect2(12608, 23904, 352, 96), Rect2(7552, 15488, 960, 576), Rect2(7936, 14560, 160, 928), Rect2(5024, 15712, 2528, 160), Rect2(11872, 9600, 288, 128), Rect2(11872, 16256, 288, 128), Rect2(11232, 15104, 288, 128), Rect2(5024, 13120, 320, 128)])
+rails = Array[Rect2]([Rect2(0, 21568, 20096, 288)])
 drive = PackedVector2Array()
 notes = Array[Dictionary]([{
-"at": Vector2(12304, 20352),
-"text": "MAIN ST & KISSENA BLVD junction"
-}, {
-"at": Vector2(10048, 14016),
+"at": Vector2(8032, 15776),
 "text": "LOADING COURT"
+}, {
+"at": Vector2(11328, 21696),
+"text": "LIRR"
+}, {
+"at": Vector2(11696, 23488),
+"text": "MAIN ST & KISSENA BLVD"
 }])
 
-[node name="Blocks" type="StaticBody2D" parent="." unique_id=535763752]
+[node name="Blocks" type="StaticBody2D" parent="." unique_id=1920300880]
 collision_mask = 0
 
-[node name="Block0" type="CollisionShape2D" parent="Blocks" unique_id=2002107999]
-position = Vector2(12304, 96)
-shape = SubResource("RectangleShape2D_6y7m8")
-
-[node name="Block1" type="CollisionShape2D" parent="Blocks" unique_id=200231895]
-position = Vector2(96, 10224)
-shape = SubResource("RectangleShape2D_xvjl6")
-
-[node name="Block2" type="CollisionShape2D" parent="Blocks" unique_id=1441760789]
-position = Vector2(24512, 10224)
-shape = SubResource("RectangleShape2D_lhjff")
-
-[node name="Block3" type="CollisionShape2D" parent="Blocks" unique_id=1347639692]
-position = Vector2(3856, 3792)
-shape = SubResource("RectangleShape2D_3w1pj")
-
-[node name="Block4" type="CollisionShape2D" parent="Blocks" unique_id=1064625294]
-position = Vector2(10048, 3792)
-shape = SubResource("RectangleShape2D_6ndiw")
-
-[node name="Block5" type="CollisionShape2D" parent="Blocks" unique_id=2005234060]
-position = Vector2(18496, 3792)
-shape = SubResource("RectangleShape2D_r2ltt")
-
-[node name="Block6" type="CollisionShape2D" parent="Blocks" unique_id=1138609126]
-position = Vector2(3856, 8640)
-shape = SubResource("RectangleShape2D_sjf5c")
-
-[node name="Block7" type="CollisionShape2D" parent="Blocks" unique_id=98320764]
-position = Vector2(10048, 8640)
-shape = SubResource("RectangleShape2D_21pk2")
-
-[node name="Block8" type="CollisionShape2D" parent="Blocks" unique_id=326798058]
-position = Vector2(18496, 8640)
-shape = SubResource("RectangleShape2D_3rlgb")
-
-[node name="Block9" type="CollisionShape2D" parent="Blocks" unique_id=1433645072]
-position = Vector2(3856, 11408)
-shape = SubResource("RectangleShape2D_xx8ej")
-
-[node name="Block10" type="CollisionShape2D" parent="Blocks" unique_id=305521451]
-position = Vector2(10048, 11408)
-shape = SubResource("RectangleShape2D_ew7sy")
-
-[node name="Block11" type="CollisionShape2D" parent="Blocks" unique_id=1659916435]
-position = Vector2(18496, 11408)
-shape = SubResource("RectangleShape2D_nm7b0")
-
-[node name="Block12" type="CollisionShape2D" parent="Blocks" unique_id=1704177909]
-position = Vector2(3856, 14176)
-shape = SubResource("RectangleShape2D_0t2oh")
-
-[node name="Block13" type="CollisionShape2D" parent="Blocks" unique_id=1915381942]
-position = Vector2(8752, 13408)
-shape = SubResource("RectangleShape2D_dk1yd")
-
-[node name="Block14" type="CollisionShape2D" parent="Blocks" unique_id=2029489402]
-position = Vector2(11344, 13360)
-shape = SubResource("RectangleShape2D_hchac")
-
-[node name="Block15" type="CollisionShape2D" parent="Blocks" unique_id=638927511]
-position = Vector2(18496, 14176)
-shape = SubResource("RectangleShape2D_xjsv2")
-
-[node name="Block16" type="CollisionShape2D" parent="Blocks" unique_id=1520063769]
-position = Vector2(11200, 13840)
+[node name="Block0" type="CollisionShape2D" parent="Blocks" unique_id=371863557]
+position = Vector2(10048, 256)
 shape = SubResource("RectangleShape2D_y0btj")
 
-[node name="Block17" type="CollisionShape2D" parent="Blocks" unique_id=1757020202]
-position = Vector2(8656, 13936)
+[node name="Block1" type="CollisionShape2D" parent="Blocks" unique_id=1441383057]
+position = Vector2(112, 11776)
 shape = SubResource("RectangleShape2D_5h3f1")
 
-[node name="Block18" type="CollisionShape2D" parent="Blocks" unique_id=258944024]
-position = Vector2(11296, 13904)
+[node name="Block2" type="CollisionShape2D" parent="Blocks" unique_id=297892226]
+position = Vector2(19968, 11776)
 shape = SubResource("RectangleShape2D_o07h3")
 
-[node name="Block19" type="CollisionShape2D" parent="Blocks" unique_id=1203341573]
-position = Vector2(11440, 14048)
+[node name="Block3" type="CollisionShape2D" parent="Blocks" unique_id=1586047160]
+position = Vector2(2640, 4368)
 shape = SubResource("RectangleShape2D_hkg1d")
 
-[node name="Block20" type="CollisionShape2D" parent="Blocks" unique_id=1122002843]
-position = Vector2(8656, 14128)
+[node name="Block4" type="CollisionShape2D" parent="Blocks" unique_id=1982650459]
+position = Vector2(8272, 4368)
 shape = SubResource("RectangleShape2D_ys0js")
 
-[node name="Block21" type="CollisionShape2D" parent="Blocks" unique_id=1399047751]
-position = Vector2(10048, 14800)
+[node name="Block5" type="CollisionShape2D" parent="Blocks" unique_id=1646914561]
+position = Vector2(15712, 4368)
 shape = SubResource("RectangleShape2D_pmq66")
 
-[node name="Block22" type="CollisionShape2D" parent="Blocks" unique_id=1717525241]
-position = Vector2(3856, 17840)
+[node name="Block6" type="CollisionShape2D" parent="Blocks" unique_id=1114229156]
+position = Vector2(2640, 11184)
 shape = SubResource("RectangleShape2D_ak4jn")
 
-[node name="Block23" type="CollisionShape2D" parent="Blocks" unique_id=1897025857]
-position = Vector2(10048, 17840)
+[node name="Block7" type="CollisionShape2D" parent="Blocks" unique_id=83675001]
+position = Vector2(8272, 9728)
 shape = SubResource("RectangleShape2D_tlmnv")
 
-[node name="Block24" type="CollisionShape2D" parent="Blocks" unique_id=692413641]
-position = Vector2(18496, 17840)
+[node name="Block8" type="CollisionShape2D" parent="Blocks" unique_id=1531282302]
+position = Vector2(15712, 8816)
 shape = SubResource("RectangleShape2D_tvng8")
 
-[node name="Block25" type="CollisionShape2D" parent="Blocks" unique_id=1437547134]
-position = Vector2(12304, 20352)
+[node name="Block9" type="CollisionShape2D" parent="Blocks" unique_id=279644679]
+position = Vector2(15856, 9664)
 shape = SubResource("RectangleShape2D_bwqe3")
 
-[node name="Bounds" type="StaticBody2D" parent="." unique_id=1344271149]
+[node name="Block10" type="CollisionShape2D" parent="Blocks" unique_id=435515920]
+position = Vector2(15712, 10576)
+shape = SubResource("RectangleShape2D_2saoy")
+
+[node name="Block11" type="CollisionShape2D" parent="Blocks" unique_id=1810919829]
+position = Vector2(8272, 12384)
+shape = SubResource("RectangleShape2D_4kwsd")
+
+[node name="Block12" type="CollisionShape2D" parent="Blocks" unique_id=1433982085]
+position = Vector2(15712, 12992)
+shape = SubResource("RectangleShape2D_dh5r8")
+
+[node name="Block13" type="CollisionShape2D" parent="Blocks" unique_id=1749583299]
+position = Vector2(8432, 13184)
+shape = SubResource("RectangleShape2D_ke42l")
+
+[node name="Block14" type="CollisionShape2D" parent="Blocks" unique_id=1868655008]
+position = Vector2(8272, 13792)
+shape = SubResource("RectangleShape2D_gnigu")
+
+[node name="Block15" type="CollisionShape2D" parent="Blocks" unique_id=1768702848]
+position = Vector2(2640, 16080)
+shape = SubResource("RectangleShape2D_3w8vj")
+
+[node name="Block16" type="CollisionShape2D" parent="Blocks" unique_id=166228992]
+position = Vector2(6480, 15024)
+shape = SubResource("RectangleShape2D_30c3w")
+
+[node name="Block17" type="CollisionShape2D" parent="Blocks" unique_id=1020986694]
+position = Vector2(9808, 14832)
+shape = SubResource("RectangleShape2D_7qtbm")
+
+[node name="Block18" type="CollisionShape2D" parent="Blocks" unique_id=323081872]
+position = Vector2(15712, 15408)
+shape = SubResource("RectangleShape2D_m3lgb")
+
+[node name="Block19" type="CollisionShape2D" parent="Blocks" unique_id=1786581191]
+position = Vector2(9664, 15168)
+shape = SubResource("RectangleShape2D_k3ewd")
+
+[node name="Block20" type="CollisionShape2D" parent="Blocks" unique_id=704916371]
+position = Vector2(9808, 15360)
+shape = SubResource("RectangleShape2D_qo4uw")
+
+[node name="Block21" type="CollisionShape2D" parent="Blocks" unique_id=1156874185]
+position = Vector2(6288, 15600)
+shape = SubResource("RectangleShape2D_mybas")
+
+[node name="Block22" type="CollisionShape2D" parent="Blocks" unique_id=1116719954]
+position = Vector2(10016, 15776)
+shape = SubResource("RectangleShape2D_35l6y")
+
+[node name="Block23" type="CollisionShape2D" parent="Blocks" unique_id=258249896]
+position = Vector2(6288, 15968)
+shape = SubResource("RectangleShape2D_4pm06")
+
+[node name="Block24" type="CollisionShape2D" parent="Blocks" unique_id=1485114525]
+position = Vector2(8272, 16832)
+shape = SubResource("RectangleShape2D_jkijd")
+
+[node name="Block25" type="CollisionShape2D" parent="Blocks" unique_id=429209337]
+position = Vector2(15856, 16320)
+shape = SubResource("RectangleShape2D_l8o35")
+
+[node name="Block26" type="CollisionShape2D" parent="Blocks" unique_id=1395623658]
+position = Vector2(15712, 16992)
+shape = SubResource("RectangleShape2D_bj6gp")
+
+[node name="Block27" type="CollisionShape2D" parent="Blocks" unique_id=1644231446]
+position = Vector2(2640, 19280)
+shape = SubResource("RectangleShape2D_3rhsf")
+
+[node name="Block28" type="CollisionShape2D" parent="Blocks" unique_id=2020228085]
+position = Vector2(8272, 19280)
+shape = SubResource("RectangleShape2D_43rcm")
+
+[node name="Block29" type="CollisionShape2D" parent="Blocks" unique_id=693862412]
+position = Vector2(15712, 20368)
+shape = SubResource("RectangleShape2D_5uifn")
+
+[node name="Block30" type="CollisionShape2D" parent="Blocks" unique_id=2043048685]
+position = Vector2(6016, 21792)
+shape = SubResource("RectangleShape2D_xl7cq")
+
+[node name="Block31" type="CollisionShape2D" parent="Blocks" unique_id=1727089361]
+position = Vector2(5760, 23360)
+shape = SubResource("RectangleShape2D_ulatf")
+
+[node name="Block32" type="CollisionShape2D" parent="Blocks" unique_id=824161781]
+position = Vector2(16096, 23088)
+shape = SubResource("RectangleShape2D_tycg7")
+
+[node name="Block33" type="CollisionShape2D" parent="Blocks" unique_id=653216432]
+position = Vector2(16144, 23184)
+shape = SubResource("RectangleShape2D_md0yd")
+
+[node name="Block34" type="CollisionShape2D" parent="Blocks" unique_id=1755163055]
+position = Vector2(11904, 23280)
+shape = SubResource("RectangleShape2D_r1sft")
+
+[node name="Block35" type="CollisionShape2D" parent="Blocks" unique_id=1216157470]
+position = Vector2(16192, 23280)
+shape = SubResource("RectangleShape2D_ugfch")
+
+[node name="Block36" type="CollisionShape2D" parent="Blocks" unique_id=47372630]
+position = Vector2(11952, 23376)
+shape = SubResource("RectangleShape2D_6c0lh")
+
+[node name="Block37" type="CollisionShape2D" parent="Blocks" unique_id=1905251743]
+position = Vector2(16240, 23376)
+shape = SubResource("RectangleShape2D_hilsw")
+
+[node name="Block38" type="CollisionShape2D" parent="Blocks" unique_id=325694457]
+position = Vector2(12000, 23472)
+shape = SubResource("RectangleShape2D_3b2w4")
+
+[node name="Block39" type="CollisionShape2D" parent="Blocks" unique_id=448870966]
+position = Vector2(16288, 23472)
+shape = SubResource("RectangleShape2D_d5i7r")
+
+[node name="Block40" type="CollisionShape2D" parent="Blocks" unique_id=1251209915]
+position = Vector2(12048, 23568)
+shape = SubResource("RectangleShape2D_jwn8x")
+
+[node name="Block41" type="CollisionShape2D" parent="Blocks" unique_id=2007997438]
+position = Vector2(16336, 23568)
+shape = SubResource("RectangleShape2D_7wlb4")
+
+[node name="Block42" type="CollisionShape2D" parent="Blocks" unique_id=322020308]
+position = Vector2(12096, 23648)
+shape = SubResource("RectangleShape2D_jq0s2")
+
+[node name="Block43" type="CollisionShape2D" parent="Blocks" unique_id=1626841151]
+position = Vector2(16384, 23664)
+shape = SubResource("RectangleShape2D_yqeyx")
+
+[node name="Block44" type="CollisionShape2D" parent="Blocks" unique_id=79635122]
+position = Vector2(6160, 23696)
+shape = SubResource("RectangleShape2D_co8tt")
+
+[node name="Block45" type="CollisionShape2D" parent="Blocks" unique_id=1718475215]
+position = Vector2(6208, 23760)
+shape = SubResource("RectangleShape2D_rk5tq")
+
+[node name="Block46" type="CollisionShape2D" parent="Blocks" unique_id=2087116243]
+position = Vector2(16432, 23760)
+shape = SubResource("RectangleShape2D_0p4h0")
+
+[node name="Block47" type="CollisionShape2D" parent="Blocks" unique_id=1012641927]
+position = Vector2(6256, 23856)
+shape = SubResource("RectangleShape2D_brjsd")
+
+[node name="Block48" type="CollisionShape2D" parent="Blocks" unique_id=650860400]
+position = Vector2(16480, 23856)
+shape = SubResource("RectangleShape2D_64p3o")
+
+[node name="Block49" type="CollisionShape2D" parent="Blocks" unique_id=1270456590]
+position = Vector2(6304, 23952)
+shape = SubResource("RectangleShape2D_w4f6k")
+
+[node name="Block50" type="CollisionShape2D" parent="Blocks" unique_id=548246368]
+position = Vector2(16528, 23952)
+shape = SubResource("RectangleShape2D_p8kxc")
+
+[node name="Frontage" type="Node2D" parent="." unique_id=235973592]
+z_index = -9
+script = ExtResource("3_ygfjv")
+fronts = Array[Rect2]([Rect2(224, 352, 224, 160), Rect2(448, 352, 224, 160), Rect2(672, 352, 224, 160), Rect2(896, 352, 224, 160), Rect2(1120, 352, 224, 160), Rect2(1344, 352, 224, 160), Rect2(1568, 352, 224, 160), Rect2(1792, 352, 224, 160), Rect2(2016, 352, 224, 160), Rect2(2240, 352, 224, 160), Rect2(2464, 352, 224, 160), Rect2(2688, 352, 224, 160), Rect2(2912, 352, 224, 160), Rect2(3136, 352, 224, 160), Rect2(3360, 352, 224, 160), Rect2(3584, 352, 224, 160), Rect2(3808, 352, 224, 160), Rect2(4032, 352, 224, 160), Rect2(4256, 352, 224, 160), Rect2(4480, 352, 224, 160), Rect2(4704, 352, 224, 160), Rect2(4928, 352, 224, 160), Rect2(5152, 352, 224, 160), Rect2(5376, 352, 224, 160), Rect2(5600, 352, 224, 160), Rect2(5824, 352, 224, 160), Rect2(6048, 352, 224, 160), Rect2(6272, 352, 224, 160), Rect2(6496, 352, 224, 160), Rect2(6720, 352, 224, 160), Rect2(6944, 352, 224, 160), Rect2(7168, 352, 224, 160), Rect2(7392, 352, 224, 160), Rect2(7616, 352, 224, 160), Rect2(7840, 352, 224, 160), Rect2(8064, 352, 224, 160), Rect2(8288, 352, 224, 160), Rect2(8512, 352, 224, 160), Rect2(8736, 352, 224, 160), Rect2(8960, 352, 224, 160), Rect2(9184, 352, 224, 160), Rect2(9408, 352, 224, 160), Rect2(9632, 352, 224, 160), Rect2(9856, 352, 224, 160), Rect2(10080, 352, 224, 160), Rect2(10304, 352, 224, 160), Rect2(10528, 352, 224, 160), Rect2(10752, 352, 224, 160), Rect2(10976, 352, 224, 160), Rect2(11200, 352, 224, 160), Rect2(11424, 352, 224, 160), Rect2(11648, 352, 224, 160), Rect2(12544, 352, 224, 160), Rect2(12768, 352, 224, 160), Rect2(12992, 352, 224, 160), Rect2(13216, 352, 224, 160), Rect2(13440, 352, 224, 160), Rect2(13664, 352, 224, 160), Rect2(13888, 352, 224, 160), Rect2(14112, 352, 224, 160), Rect2(14336, 352, 224, 160), Rect2(14560, 352, 224, 160), Rect2(14784, 352, 224, 160), Rect2(15008, 352, 224, 160), Rect2(15232, 352, 224, 160), Rect2(15456, 352, 224, 160), Rect2(15680, 352, 224, 160), Rect2(15904, 352, 224, 160), Rect2(16128, 352, 224, 160), Rect2(16352, 352, 224, 160), Rect2(16576, 352, 224, 160), Rect2(16800, 352, 224, 160), Rect2(17024, 352, 224, 160), Rect2(17248, 352, 224, 160), Rect2(17472, 352, 224, 160), Rect2(17696, 352, 224, 160), Rect2(17920, 352, 224, 160), Rect2(18144, 352, 224, 160), Rect2(18368, 352, 224, 160), Rect2(18592, 352, 224, 160), Rect2(18816, 352, 224, 160), Rect2(19040, 352, 224, 160), Rect2(19264, 352, 224, 160), Rect2(19488, 352, 224, 160), Rect2(672, 7648, 224, 160), Rect2(896, 7648, 224, 160), Rect2(1120, 7648, 224, 160), Rect2(1344, 7648, 224, 160), Rect2(1568, 7648, 224, 160), Rect2(1792, 7648, 224, 160), Rect2(2016, 7648, 224, 160), Rect2(2240, 7648, 224, 160), Rect2(2464, 7648, 224, 160), Rect2(2688, 7648, 224, 160), Rect2(2912, 7648, 224, 160), Rect2(3136, 7648, 224, 160), Rect2(3360, 7648, 224, 160), Rect2(3584, 7648, 224, 160), Rect2(3808, 7648, 224, 160), Rect2(4032, 7648, 224, 160), Rect2(4256, 7648, 224, 160), Rect2(4480, 7648, 224, 160), Rect2(5152, 7648, 224, 160), Rect2(5376, 7648, 224, 160), Rect2(5600, 7648, 224, 160), Rect2(5824, 7648, 224, 160), Rect2(6048, 7648, 224, 160), Rect2(6272, 7648, 224, 160), Rect2(6496, 7648, 224, 160), Rect2(6720, 7648, 224, 160), Rect2(6944, 7648, 224, 160), Rect2(7168, 7648, 224, 160), Rect2(7392, 7648, 224, 160), Rect2(7616, 7648, 224, 160), Rect2(7840, 7648, 224, 160), Rect2(8064, 7648, 224, 160), Rect2(8288, 7648, 224, 160), Rect2(8512, 7648, 224, 160), Rect2(8736, 7648, 224, 160), Rect2(8960, 7648, 224, 160), Rect2(9184, 7648, 224, 160), Rect2(9408, 7648, 224, 160), Rect2(9632, 7648, 224, 160), Rect2(9856, 7648, 224, 160), Rect2(10080, 7648, 224, 160), Rect2(10304, 7648, 224, 160), Rect2(10528, 7648, 224, 160), Rect2(10752, 7648, 224, 160), Rect2(10976, 7648, 224, 160), Rect2(11200, 7648, 224, 160), Rect2(11872, 7648, 224, 160), Rect2(12096, 7648, 224, 160), Rect2(12320, 7648, 224, 160), Rect2(12544, 7648, 224, 160), Rect2(12768, 7648, 224, 160), Rect2(12992, 7648, 224, 160), Rect2(13216, 7648, 224, 160), Rect2(13440, 7648, 224, 160), Rect2(13664, 7648, 224, 160), Rect2(13888, 7648, 224, 160), Rect2(14112, 7648, 224, 160), Rect2(14336, 7648, 224, 160), Rect2(14560, 7648, 224, 160), Rect2(14784, 7648, 224, 160), Rect2(15008, 7648, 224, 160), Rect2(15232, 7648, 224, 160), Rect2(15456, 7648, 224, 160), Rect2(15680, 7648, 224, 160), Rect2(15904, 7648, 224, 160), Rect2(16128, 7648, 224, 160), Rect2(16352, 7648, 224, 160), Rect2(16576, 7648, 224, 160), Rect2(16800, 7648, 224, 160), Rect2(17024, 7648, 224, 160), Rect2(17248, 7648, 224, 160), Rect2(17472, 7648, 224, 160), Rect2(17696, 7648, 224, 160), Rect2(17920, 7648, 224, 160), Rect2(18144, 7648, 224, 160), Rect2(18368, 7648, 224, 160), Rect2(18592, 7648, 224, 160), Rect2(18816, 7648, 224, 160), Rect2(19040, 7648, 224, 160), Rect2(19264, 7648, 224, 160), Rect2(5216, 11264, 224, 160), Rect2(5440, 11264, 224, 160), Rect2(5664, 11264, 224, 160), Rect2(5888, 11264, 224, 160), Rect2(6112, 11264, 224, 160), Rect2(6336, 11264, 224, 160), Rect2(6560, 11264, 224, 160), Rect2(6784, 11264, 224, 160), Rect2(7008, 11264, 224, 160), Rect2(7232, 11264, 224, 160), Rect2(7456, 11264, 224, 160), Rect2(7680, 11264, 224, 160), Rect2(7904, 11264, 224, 160), Rect2(8128, 11264, 224, 160), Rect2(8352, 11264, 224, 160), Rect2(8576, 11264, 224, 160), Rect2(8800, 11264, 224, 160), Rect2(9024, 11264, 224, 160), Rect2(9248, 11264, 224, 160), Rect2(9472, 11264, 224, 160), Rect2(9696, 11264, 224, 160), Rect2(9920, 11264, 224, 160), Rect2(10144, 11264, 224, 160), Rect2(10368, 11264, 224, 160), Rect2(10592, 11264, 224, 160), Rect2(10816, 11264, 224, 160), Rect2(11040, 11264, 224, 160), Rect2(11264, 11264, 224, 160), Rect2(11936, 11264, 224, 160), Rect2(12160, 11264, 224, 160), Rect2(12384, 11264, 224, 160), Rect2(12608, 11264, 224, 160), Rect2(12832, 11264, 224, 160), Rect2(13056, 11264, 224, 160), Rect2(13280, 11264, 224, 160), Rect2(13504, 11264, 224, 160), Rect2(13728, 11264, 224, 160), Rect2(13952, 11264, 224, 160), Rect2(14176, 11264, 224, 160), Rect2(14400, 11264, 224, 160), Rect2(14624, 11264, 224, 160), Rect2(14848, 11264, 224, 160), Rect2(15072, 11264, 224, 160), Rect2(15296, 11264, 224, 160), Rect2(15520, 11264, 224, 160), Rect2(15744, 11264, 224, 160), Rect2(15968, 11264, 224, 160), Rect2(16192, 11264, 224, 160), Rect2(16416, 11264, 224, 160), Rect2(16640, 11264, 224, 160), Rect2(16864, 11264, 224, 160), Rect2(17088, 11264, 224, 160), Rect2(17312, 11264, 224, 160), Rect2(17536, 11264, 224, 160), Rect2(17760, 11264, 224, 160), Rect2(17984, 11264, 224, 160), Rect2(18208, 11264, 224, 160), Rect2(18432, 11264, 224, 160), Rect2(18656, 11264, 224, 160), Rect2(18880, 11264, 224, 160), Rect2(19104, 11264, 224, 160), Rect2(19328, 11264, 224, 160), Rect2(672, 14176, 224, 160), Rect2(896, 14176, 224, 160), Rect2(1120, 14176, 224, 160), Rect2(1344, 14176, 224, 160), Rect2(1568, 14176, 224, 160), Rect2(1792, 14176, 224, 160), Rect2(2016, 14176, 224, 160), Rect2(2240, 14176, 224, 160), Rect2(2464, 14176, 224, 160), Rect2(2688, 14176, 224, 160), Rect2(2912, 14176, 224, 160), Rect2(3136, 14176, 224, 160), Rect2(3360, 14176, 224, 160), Rect2(3584, 14176, 224, 160), Rect2(3808, 14176, 224, 160), Rect2(4032, 14176, 224, 160), Rect2(4256, 14176, 224, 160), Rect2(4480, 14176, 224, 160), Rect2(5152, 14176, 224, 160), Rect2(5376, 14176, 224, 160), Rect2(5600, 14176, 224, 160), Rect2(5824, 14176, 224, 160), Rect2(6048, 14176, 224, 160), Rect2(6272, 14176, 224, 160), Rect2(6496, 14176, 224, 160), Rect2(6720, 14176, 224, 160), Rect2(6944, 14176, 224, 160), Rect2(7168, 14176, 224, 160), Rect2(7392, 14176, 224, 160), Rect2(7616, 14176, 224, 160), Rect2(7840, 14176, 224, 160), Rect2(8064, 14176, 224, 160), Rect2(8288, 14176, 224, 160), Rect2(8512, 14176, 224, 160), Rect2(8736, 14176, 224, 160), Rect2(8960, 14176, 224, 160), Rect2(9184, 14176, 224, 160), Rect2(9408, 14176, 224, 160), Rect2(9632, 14176, 224, 160), Rect2(9856, 14176, 224, 160), Rect2(10080, 14176, 224, 160), Rect2(10304, 14176, 224, 160), Rect2(10528, 14176, 224, 160), Rect2(10752, 14176, 224, 160), Rect2(10976, 14176, 224, 160), Rect2(11200, 14176, 224, 160), Rect2(11872, 14176, 224, 160), Rect2(12544, 14176, 224, 160), Rect2(12768, 14176, 224, 160), Rect2(12992, 14176, 224, 160), Rect2(13216, 14176, 224, 160), Rect2(13440, 14176, 224, 160), Rect2(13664, 14176, 224, 160), Rect2(13888, 14176, 224, 160), Rect2(14112, 14176, 224, 160), Rect2(14336, 14176, 224, 160), Rect2(14560, 14176, 224, 160), Rect2(14784, 14176, 224, 160), Rect2(15008, 14176, 224, 160), Rect2(15232, 14176, 224, 160), Rect2(15456, 14176, 224, 160), Rect2(15680, 14176, 224, 160), Rect2(15904, 14176, 224, 160), Rect2(16128, 14176, 224, 160), Rect2(16352, 14176, 224, 160), Rect2(16576, 14176, 224, 160), Rect2(16800, 14176, 224, 160), Rect2(17024, 14176, 224, 160), Rect2(17248, 14176, 224, 160), Rect2(17472, 14176, 224, 160), Rect2(17696, 14176, 224, 160), Rect2(17920, 14176, 224, 160), Rect2(18144, 14176, 224, 160), Rect2(18368, 14176, 224, 160), Rect2(18592, 14176, 224, 160), Rect2(18816, 14176, 224, 160), Rect2(19040, 14176, 224, 160), Rect2(19264, 14176, 224, 160), Rect2(672, 17440, 224, 160), Rect2(896, 17440, 224, 160), Rect2(1120, 17440, 224, 160), Rect2(1344, 17440, 224, 160), Rect2(1568, 17440, 224, 160), Rect2(1792, 17440, 224, 160), Rect2(2016, 17440, 224, 160), Rect2(2240, 17440, 224, 160), Rect2(2464, 17440, 224, 160), Rect2(2688, 17440, 224, 160), Rect2(2912, 17440, 224, 160), Rect2(3136, 17440, 224, 160), Rect2(3360, 17440, 224, 160), Rect2(3584, 17440, 224, 160), Rect2(3808, 17440, 224, 160), Rect2(4032, 17440, 224, 160), Rect2(4256, 17440, 224, 160), Rect2(4480, 17440, 224, 160), Rect2(5152, 17440, 224, 160), Rect2(5376, 17440, 224, 160), Rect2(5600, 17440, 224, 160), Rect2(5824, 17440, 224, 160), Rect2(6048, 17440, 224, 160), Rect2(6272, 17440, 224, 160), Rect2(6496, 17440, 224, 160), Rect2(6720, 17440, 224, 160), Rect2(6944, 17440, 224, 160), Rect2(7168, 17440, 224, 160), Rect2(7392, 17440, 224, 160), Rect2(7616, 17440, 224, 160), Rect2(7840, 17440, 224, 160), Rect2(8064, 17440, 224, 160), Rect2(8288, 17440, 224, 160), Rect2(8512, 17440, 224, 160), Rect2(8736, 17440, 224, 160), Rect2(9408, 17440, 224, 160), Rect2(9632, 17440, 224, 160), Rect2(9856, 17440, 224, 160), Rect2(10080, 17440, 224, 160), Rect2(10304, 17440, 224, 160), Rect2(10528, 17440, 224, 160), Rect2(11200, 17440, 224, 160), Rect2(12768, 17440, 224, 160), Rect2(12992, 17440, 224, 160), Rect2(13216, 17440, 224, 160), Rect2(13440, 17440, 224, 160), Rect2(13664, 17440, 224, 160), Rect2(13888, 17440, 224, 160), Rect2(14112, 17440, 224, 160), Rect2(14336, 17440, 224, 160), Rect2(14560, 17440, 224, 160), Rect2(14784, 17440, 224, 160), Rect2(15008, 17440, 224, 160), Rect2(15232, 17440, 224, 160), Rect2(15456, 17440, 224, 160), Rect2(15680, 17440, 224, 160), Rect2(15904, 17440, 224, 160), Rect2(16128, 17440, 224, 160), Rect2(16352, 17440, 224, 160), Rect2(16576, 17440, 224, 160), Rect2(16800, 17440, 224, 160), Rect2(17024, 17440, 224, 160), Rect2(17248, 17440, 224, 160), Rect2(17472, 17440, 224, 160), Rect2(17696, 17440, 224, 160), Rect2(17920, 17440, 224, 160), Rect2(18144, 17440, 224, 160), Rect2(18368, 17440, 224, 160), Rect2(18592, 17440, 224, 160), Rect2(18816, 17440, 224, 160), Rect2(672, 20448, 224, 160), Rect2(896, 20448, 224, 160), Rect2(1120, 20448, 224, 160), Rect2(1344, 20448, 224, 160), Rect2(1568, 20448, 224, 160), Rect2(1792, 20448, 224, 160), Rect2(2016, 20448, 224, 160), Rect2(2240, 20448, 224, 160), Rect2(2464, 20448, 224, 160), Rect2(2688, 20448, 224, 160), Rect2(2912, 20448, 224, 160), Rect2(3136, 20448, 224, 160), Rect2(3360, 20448, 224, 160), Rect2(3584, 20448, 224, 160), Rect2(3808, 20448, 224, 160), Rect2(4032, 20448, 224, 160), Rect2(4256, 20448, 224, 160), Rect2(4480, 20448, 224, 160), Rect2(5152, 20448, 224, 160), Rect2(5376, 20448, 224, 160), Rect2(5600, 20448, 224, 160), Rect2(5824, 20448, 224, 160), Rect2(6048, 20448, 224, 160), Rect2(6272, 20448, 224, 160), Rect2(6496, 20448, 224, 160), Rect2(6720, 20448, 224, 160), Rect2(6944, 20448, 224, 160), Rect2(7168, 20448, 224, 160), Rect2(7392, 20448, 224, 160), Rect2(7616, 20448, 224, 160), Rect2(7840, 20448, 224, 160), Rect2(8064, 20448, 224, 160), Rect2(8288, 20448, 224, 160), Rect2(8512, 20448, 224, 160), Rect2(8736, 20448, 224, 160), Rect2(8960, 20448, 224, 160), Rect2(9184, 20448, 224, 160), Rect2(9408, 20448, 224, 160), Rect2(9632, 20448, 224, 160), Rect2(9856, 20448, 224, 160), Rect2(10080, 20448, 224, 160), Rect2(10304, 20448, 224, 160), Rect2(10528, 20448, 224, 160), Rect2(10752, 20448, 224, 160), Rect2(10976, 20448, 224, 160), Rect2(11200, 20448, 224, 160), Rect2(672, 22624, 224, 160), Rect2(896, 22624, 224, 160), Rect2(1120, 22624, 224, 160), Rect2(1344, 22624, 224, 160), Rect2(1568, 22624, 224, 160), Rect2(1792, 22624, 224, 160), Rect2(2016, 22624, 224, 160), Rect2(2240, 22624, 224, 160), Rect2(2464, 22624, 224, 160), Rect2(2688, 22624, 224, 160), Rect2(2912, 22624, 224, 160), Rect2(3136, 22624, 224, 160), Rect2(3360, 22624, 224, 160), Rect2(3584, 22624, 224, 160), Rect2(3808, 22624, 224, 160), Rect2(4032, 22624, 224, 160), Rect2(4256, 22624, 224, 160), Rect2(4480, 22624, 224, 160), Rect2(4704, 22624, 224, 160), Rect2(4928, 22624, 224, 160), Rect2(5152, 22624, 224, 160), Rect2(5376, 22624, 224, 160), Rect2(5600, 22624, 224, 160), Rect2(5824, 22624, 224, 160), Rect2(6048, 22624, 224, 160), Rect2(6272, 22624, 224, 160), Rect2(6496, 22624, 224, 160), Rect2(6720, 22624, 224, 160), Rect2(6944, 22624, 224, 160), Rect2(7168, 22624, 224, 160), Rect2(7392, 22624, 224, 160), Rect2(7616, 22624, 224, 160), Rect2(7840, 22624, 224, 160), Rect2(8064, 22624, 224, 160), Rect2(8288, 22624, 224, 160), Rect2(8512, 22624, 224, 160), Rect2(8736, 22624, 224, 160), Rect2(8960, 22624, 224, 160), Rect2(9184, 22624, 224, 160), Rect2(9408, 22624, 224, 160), Rect2(9632, 22624, 224, 160), Rect2(9856, 22624, 224, 160), Rect2(10080, 22624, 224, 160), Rect2(10304, 22624, 224, 160), Rect2(10528, 22624, 224, 160), Rect2(10752, 22624, 224, 160), Rect2(11872, 22624, 224, 160), Rect2(12096, 22624, 224, 160), Rect2(12320, 22624, 224, 160), Rect2(12544, 22624, 224, 160), Rect2(12768, 22624, 224, 160), Rect2(12992, 22624, 224, 160), Rect2(13216, 22624, 224, 160), Rect2(13440, 22624, 224, 160), Rect2(13664, 22624, 224, 160), Rect2(13888, 22624, 224, 160), Rect2(14112, 22624, 224, 160), Rect2(14336, 22624, 224, 160), Rect2(14560, 22624, 224, 160), Rect2(14784, 22624, 224, 160), Rect2(15008, 22624, 224, 160), Rect2(15232, 22624, 224, 160), Rect2(15456, 22624, 224, 160), Rect2(15680, 22624, 224, 160), Rect2(15904, 22624, 224, 160), Rect2(16128, 22624, 224, 160), Rect2(16352, 22624, 224, 160), Rect2(16576, 22624, 224, 160), Rect2(16800, 22624, 224, 160), Rect2(17024, 22624, 224, 160), Rect2(17248, 22624, 224, 160), Rect2(17472, 22624, 224, 160), Rect2(17696, 22624, 224, 160), Rect2(17920, 22624, 224, 160), Rect2(18144, 22624, 224, 160), Rect2(18368, 22624, 224, 160), Rect2(18592, 22624, 224, 160), Rect2(18816, 22624, 224, 160), Rect2(19040, 22624, 224, 160), Rect2(19264, 22624, 224, 160)])
+sides = Array[Dictionary]([{
+"rect": Rect2(128, 512, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 704, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 896, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 1088, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 1280, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 1472, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 1664, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 1856, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 2048, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 2240, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 2432, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 2624, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 2816, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 3008, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 3200, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 3392, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 3584, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 3776, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 3968, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 4160, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 4352, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 4544, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 4736, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 4928, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 5120, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 5312, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 5504, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 5696, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 5888, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 6080, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 6272, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 6464, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 6656, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 6848, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 7040, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 7232, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 7424, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 7616, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 7808, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 8000, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 8192, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 8384, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 8576, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 8768, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 8960, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 9152, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 9344, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 9536, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 9728, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 9920, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 10112, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 10304, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 10496, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 10688, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 10880, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 11072, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 11264, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 11456, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 11648, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 11840, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 12032, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 12224, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 12416, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 12608, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 12800, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 12992, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 13184, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 13376, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 13568, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 13760, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 13952, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 14144, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 14336, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 14528, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 14720, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 14912, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 15104, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 15296, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 15488, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 15680, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 15872, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 16064, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 16256, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 16448, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 16640, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 16832, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 17024, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 17216, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 17408, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 17600, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 17792, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 17984, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 18176, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 18368, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 18560, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 18752, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 18944, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 19136, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 19328, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 19520, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 19712, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 19904, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 20096, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 20288, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 20480, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 20672, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 20864, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 21056, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 21248, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 21440, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 21632, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 21824, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 22016, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 22208, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 22400, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 22592, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(128, 22784, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(512, 1088, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 1280, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 1472, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 1664, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 1856, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 2048, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 2240, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 2432, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 2624, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 2816, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 3008, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 3200, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 3392, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 3584, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 3776, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 3968, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 4160, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 4352, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 4544, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 4736, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 4928, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 5120, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 5312, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 5504, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 5696, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 5888, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 6080, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 6272, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 6464, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 6656, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 6848, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 7040, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 7232, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 7424, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 7616, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 8192, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 8384, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 8576, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 8768, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 8960, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 9152, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 9344, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 9536, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 9728, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 9920, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 10112, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 10304, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 10496, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 10688, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 10880, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 11072, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 11264, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 11456, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 11648, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 11840, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 12032, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 12224, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 12416, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 12608, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 12800, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 12992, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 13184, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 13376, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 13568, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 13760, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 13952, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 14144, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 14720, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 14912, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 15104, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 15296, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 15488, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 15680, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 15872, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 16064, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 16256, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 16448, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 16640, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 16832, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 17024, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 17216, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 17408, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 17984, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 18176, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 18368, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 18560, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 18752, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 18944, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 19136, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 19328, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 19520, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 19712, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 19904, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 20096, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 20288, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 20864, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 21056, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 21248, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 21440, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 21632, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 21824, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 22016, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 22208, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 22400, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(512, 22592, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(4672, 1088, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 1280, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 1472, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 1664, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 1856, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 2048, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 2240, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 2432, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 2624, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 2816, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 3008, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 3200, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 3392, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 3584, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 3776, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 3968, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 4160, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 4352, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 4544, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 4736, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 4928, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 5120, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 5312, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 5504, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 5696, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 5888, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 6080, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 6272, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 6464, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 6656, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 6848, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 7040, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 7232, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 7424, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 8192, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 8384, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 8576, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 8768, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 8960, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 9152, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 9344, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 9536, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 9728, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 9920, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 10112, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 10304, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 10496, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 10688, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 10880, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 11072, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 11264, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 11456, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 11648, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 11840, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 12032, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 12224, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 12416, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 12608, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 12800, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 12992, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 13184, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 13376, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 13568, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 13760, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 13952, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 14720, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 14912, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 15104, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 15296, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 15488, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 15680, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 15872, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 16064, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 16256, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 16448, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 16640, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 16832, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 17024, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 17216, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 17984, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 18176, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 18368, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 18560, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 18752, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 18944, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 19136, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 19328, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 19520, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 19712, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 19904, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(4672, 20096, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(5024, 1088, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 1280, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 1472, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 1664, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 1856, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 2048, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 2240, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 2432, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 2624, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 2816, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 3008, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 3200, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 3392, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 3584, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 3776, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 3968, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 4160, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 4352, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 4544, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 4736, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 4928, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 5120, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 5312, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 5504, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 5696, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 5888, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 6080, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 6272, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 6464, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 6656, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 6848, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 7040, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 7232, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 7424, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 7616, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 8192, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 8384, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 8576, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 8768, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 8960, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 9152, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 9344, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 9536, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 9728, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 9920, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 10112, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 10304, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 10496, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 10688, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 10880, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 11072, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 11648, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 11840, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 12032, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 12224, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 12416, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 12608, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 13376, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 13568, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 13760, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 13952, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 14144, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 14720, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 14912, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 15104, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 15296, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 15488, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 15872, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 16064, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 16256, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 16448, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 16640, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 16832, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 17024, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 17216, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 17408, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 17984, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 18176, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 18368, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 18560, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 18752, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 18944, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 19136, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 19328, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 19520, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 19712, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 19904, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 20096, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(5024, 20288, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11424, 1088, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 1280, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 1472, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 1664, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 1856, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 2048, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 2240, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 2432, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 2624, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 2816, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 3008, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 3200, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 3392, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 3584, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 3776, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 3968, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 4160, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 4352, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 4544, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 4736, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 4928, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 5120, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 5312, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 5504, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 5696, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 5888, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 6080, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 6272, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 6464, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 6656, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 6848, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 7040, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 7232, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 7424, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 7616, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 8192, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 8384, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 8576, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 8768, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 8960, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 9152, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 9344, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 9536, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 9728, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 9920, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 10112, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 10304, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 10496, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 10688, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 10880, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 11072, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 11648, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 11840, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 12032, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 12224, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 12416, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 12608, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 12800, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 12992, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 13184, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 13376, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 13568, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 13760, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 13952, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 14144, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 15296, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 15488, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 15680, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 15872, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 16064, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 16256, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 16448, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 16640, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 16832, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 17024, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 17216, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 17408, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 17984, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 18176, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 18368, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 18560, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 18752, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 18944, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 19136, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 19328, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 19520, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 19712, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 19904, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 20096, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 20288, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 20864, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 21056, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 21248, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 21440, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 21632, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 21824, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 22016, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 22208, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 22400, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 22592, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 23168, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11424, 23360, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(11872, 1088, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 1280, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 1472, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 1664, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 1856, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 2048, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 2240, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 2432, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 2624, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 2816, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 3008, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 3200, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 3392, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 3584, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 3776, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 3968, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 4160, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 4352, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 4544, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 4736, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 4928, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 5120, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 5312, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 5504, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 5696, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 5888, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 6080, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 6272, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 6464, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 6656, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 6848, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 7040, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 7232, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 7424, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 8192, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 8384, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 8576, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 8768, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 8960, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 9152, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 9728, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 9920, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 10112, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 10304, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 10496, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 10688, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 10880, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 11072, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 11648, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 11840, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 12032, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 12224, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 12416, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 12608, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 12800, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 12992, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 13184, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 13376, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 13568, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 13760, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 13952, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 14720, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 14912, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 15104, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 15296, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 15488, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 15680, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 16448, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 16640, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 16832, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 17024, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 17984, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 18176, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 18368, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 18560, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 18752, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 18944, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 19136, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 19328, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 19520, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 19712, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 19904, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 20096, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 20288, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 20480, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 20672, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 20864, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 21056, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 21248, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 21440, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 21632, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 21824, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 22016, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 22208, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 22400, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(11872, 23360, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19456, 1088, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 1280, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 1472, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 1664, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 1856, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 2048, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 2240, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 2432, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 2624, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 2816, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 3008, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 3200, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 3392, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 3584, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 3776, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 3968, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 4160, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 4352, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 4544, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 4736, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 4928, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 5120, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 5312, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 5504, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 5696, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 5888, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 6080, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 6272, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 6464, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 6656, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 6848, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 7040, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 7232, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 7424, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 8192, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 8384, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 8576, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 8768, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 8960, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 9152, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 9344, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 9536, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 9728, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 9920, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 10112, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 10304, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 10496, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 10688, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 10880, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 11072, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 11648, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 11840, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 12032, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 12224, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 12416, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 12608, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 12800, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 12992, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 13184, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 13376, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 13568, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 13760, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 13952, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 14720, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 14912, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 15104, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 15296, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 15488, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 15680, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 15872, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 16064, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 16256, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 16448, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 16640, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 16832, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 17024, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 17216, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 17408, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 17984, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 18176, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 18368, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 18560, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 18752, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 18944, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 19136, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 19328, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 19520, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 19712, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 19904, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 20096, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 20288, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 20480, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 20672, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 20864, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 21056, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 21248, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 21440, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 21632, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 21824, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 22016, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 22208, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19456, 22400, 96, 192),
+"street_side": 1
+}, {
+"rect": Rect2(19840, 512, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 704, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 896, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 1088, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 1280, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 1472, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 1664, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 1856, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 2048, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 2240, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 2432, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 2624, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 2816, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 3008, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 3200, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 3392, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 3584, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 3776, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 3968, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 4160, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 4352, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 4544, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 4736, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 4928, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 5120, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 5312, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 5504, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 5696, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 5888, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 6080, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 6272, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 6464, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 6656, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 6848, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 7040, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 7232, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 7424, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 7616, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 7808, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 8000, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 8192, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 8384, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 8576, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 8768, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 8960, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 9152, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 9344, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 9536, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 9728, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 9920, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 10112, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 10304, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 10496, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 10688, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 10880, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 11072, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 11264, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 11456, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 11648, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 11840, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 12032, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 12224, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 12416, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 12608, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 12800, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 12992, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 13184, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 13376, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 13568, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 13760, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 13952, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 14144, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 14336, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 14528, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 14720, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 14912, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 15104, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 15296, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 15488, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 15680, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 15872, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 16064, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 16256, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 16448, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 16640, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 16832, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 17024, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 17216, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 17408, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 17600, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 17792, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 17984, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 18176, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 18368, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 18560, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 18752, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 18944, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 19136, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 19328, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 19520, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 19712, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 19904, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 20096, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 20288, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 20480, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 20672, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 20864, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 21056, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 21248, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 21440, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 21632, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 21824, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 22016, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 22208, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 22400, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 22592, 96, 192),
+"street_side": -1
+}, {
+"rect": Rect2(19840, 22784, 96, 192),
+"street_side": -1
+}])
+bridges = Array[Rect2]([Rect2(224, 21568, 288, 288), Rect2(11520, 21568, 352, 288), Rect2(19552, 21568, 288, 288)])
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1879076667]
 collision_mask = 0
 
-[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1067834089]
-shape = SubResource("WorldBoundaryShape2D_2saoy")
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=2011806745]
+shape = SubResource("WorldBoundaryShape2D_v5l03")
 
-[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=2146345250]
-shape = SubResource("WorldBoundaryShape2D_4kwsd")
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=13478186]
+shape = SubResource("WorldBoundaryShape2D_x4fyv")
 
-[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=327249268]
-shape = SubResource("WorldBoundaryShape2D_dh5r8")
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1214735157]
+shape = SubResource("WorldBoundaryShape2D_cuyyw")
 
-[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=879989255]
-shape = SubResource("WorldBoundaryShape2D_ke42l")
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=1684261258]
+shape = SubResource("WorldBoundaryShape2D_2h8c3")
 
-[node name="World" type="Node2D" parent="." unique_id=2056354719]
+[node name="World" type="Node2D" parent="." unique_id=1686900789]
 y_sort_enabled = true
 
-[node name="Player" parent="World" unique_id=1591487716 instance=ExtResource("3_msn2c")]
+[node name="Player" parent="World" unique_id=1722324432 instance=ExtResource("4_jwgyd")]
 unique_name_in_owner = true
-position = Vector2(12288, 240)
+position = Vector2(19104, 17904)
 
-[node name="Alex" parent="World" unique_id=1877735762 node_paths=PackedStringArray("leader") instance=ExtResource("4_051fe")]
-position = Vector2(12288, 200)
+[node name="Alex" parent="World" unique_id=599415013 node_paths=PackedStringArray("leader") instance=ExtResource("5_xts5x")]
+position = Vector2(19104, 17864)
 leader = NodePath("../Player")
 
-[node name="Spawn_car" type="Marker2D" parent="World" unique_id=196118908]
-position = Vector2(12288, 240)
-script = ExtResource("5_vlehg")
+[node name="Spawn_q14" type="Marker2D" parent="World" unique_id=1952480142]
+position = Vector2(19104, 17904)
+script = ExtResource("6_dk4on")
+id = &"q14"
+
+[node name="Spawn_car" type="Marker2D" parent="World" unique_id=1520679996]
+position = Vector2(11072, 560)
+script = ExtResource("6_dk4on")
 id = &"car"
 
-[node name="ClosedPalace" type="Node2D" parent="World" unique_id=320017466]
-position = Vector2(13152, 192)
-script = ExtResource("6_ao3c1")
-sign_text = "CLOSED"
-width = 312.0
-wall = Color(0.36078432, 0.2901961, 0.41960785, 1)
+[node name="ClosedPalace" type="Node2D" parent="World" unique_id=148596620]
+position = Vector2(12160, 512)
+script = ExtResource("7_2fbds")
+sign_text = "RKO KEITH'S  ·  CLOSED"
+width = 504.0
+wall = Color(0.28627452, 0.41960785, 0.29803923, 1)
 
-[node name="FlushingDumplings" parent="World" unique_id=594868749 instance=ExtResource("7_3lghy")]
-position = Vector2(12416, 13792)
+[node name="ClosedPalaceDoor" type="Area2D" parent="World" unique_id=1124862173]
+position = Vector2(12160, 512)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Enter Shuttered RKO Keith's"
 
-[node name="FlushingElectronics" parent="World" unique_id=1542034486 instance=ExtResource("8_vmgd4")]
-position = Vector2(12160, 15424)
+[node name="Shape" type="CollisionShape2D" parent="World/ClosedPalaceDoor" unique_id=169204863]
+shape = SubResource("RectangleShape2D_3rcai")
 
-[node name="FlushingClub" type="Node2D" parent="World" unique_id=1769731542]
-position = Vector2(13152, 12704)
-script = ExtResource("6_ao3c1")
-sign_text = "CLUB · UPSTAIRS"
-width = 216.0
-wall = Color(0.36078432, 0.2901961, 0.41960785, 1)
+[node name="Arcade" type="Node2D" parent="World" unique_id=389516590]
+position = Vector2(10976, 17600)
+script = ExtResource("7_2fbds")
+sign_text = "ARCADE  ·  SHOPS"
+width = 440.0
+wall = Color(0.47843137, 0.41568628, 0.27058825, 1)
 
-[node name="Door_flushing_club" type="Area2D" parent="World" unique_id=737807450]
-position = Vector2(13152, 12710)
+[node name="Door_arcade" type="Area2D" parent="World" unique_id=1038794083]
+position = Vector2(10976, 17606)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("9_lelnt")
-target_level = "res://src/levels/queens/flushing_club.tscn"
-target_spawn = &"entrance"
+script = ExtResource("9_g2ldj")
+target_level = "res://src/levels/queens/arcade/arcade_ground.tscn"
+target_spawn = &"front"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_flushing_club" unique_id=1010491745]
-shape = SubResource("RectangleShape2D_gnigu")
+[node name="Shape" type="CollisionShape2D" parent="World/Door_arcade" unique_id=240435735]
+shape = SubResource("RectangleShape2D_qe8kj")
 
-[node name="Spawn_flushing_club" type="Marker2D" parent="World" unique_id=107887366]
-position = Vector2(13152, 12744)
-script = ExtResource("5_vlehg")
-id = &"flushing_club"
+[node name="Spawn_arcade_front" type="Marker2D" parent="World" unique_id=329233767]
+position = Vector2(10976, 17640)
+script = ExtResource("6_dk4on")
+id = &"arcade_front"
 
-[node name="ShanghaiJohnnys" type="Node2D" parent="World" unique_id=1096372835]
-position = Vector2(13120, 15424)
-script = ExtResource("6_ao3c1")
+[node name="Modells" type="Node2D" parent="World" unique_id=1009590179]
+position = Vector2(12096, 17600)
+script = ExtResource("7_2fbds")
+sign_text = "MODELL'S"
+width = 376.0
+wall = Color(0.47843137, 0.41568628, 0.27058825, 1)
+
+[node name="ModellsDoor" type="Area2D" parent="World" unique_id=1715714225]
+position = Vector2(12096, 17600)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Enter Modell's"
+
+[node name="Shape" type="CollisionShape2D" parent="World/ModellsDoor" unique_id=2031383990]
+shape = SubResource("RectangleShape2D_xp6uk")
+
+[node name="ShanghaiJohnnys" type="Node2D" parent="World" unique_id=1242746021]
+position = Vector2(12608, 17600)
+script = ExtResource("7_2fbds")
 sign_text = "SHANGHAI JOHNNY'S"
-width = 216.0
+width = 312.0
 wall = Color(0.36078432, 0.2901961, 0.41960785, 1)
 
-[node name="KowloonBakery" type="Node2D" parent="World" unique_id=1525595248]
-position = Vector2(12256, 20032)
-script = ExtResource("6_ao3c1")
-sign_text = "KOWLOON BAKERY"
-width = 216.0
-wall = Color(0.36078432, 0.2901961, 0.41960785, 1)
+[node name="ShanghaiJohnnysDoor" type="Area2D" parent="World" unique_id=162403722]
+position = Vector2(12608, 17600)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Enter Shanghai Johnny's"
 
-[node name="WushuTea" type="Node2D" parent="World" unique_id=1418253996]
-position = Vector2(23872, 15424)
-script = ExtResource("6_ao3c1")
+[node name="Shape" type="CollisionShape2D" parent="World/ShanghaiJohnnysDoor" unique_id=876208884]
+shape = SubResource("RectangleShape2D_glqde")
+
+[node name="FlushingElectronics" parent="World" unique_id=393074890 instance=ExtResource("10_6y7m8")]
+position = Vector2(9120, 17600)
+
+[node name="FlushingElectronicsDoor" type="Area2D" parent="World" unique_id=1167343347]
+position = Vector2(9116, 17600)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Enter Electronics dealer"
+
+[node name="Shape" type="CollisionShape2D" parent="World/FlushingElectronicsDoor" unique_id=1332520749]
+shape = SubResource("RectangleShape2D_lr8pb")
+
+[node name="WushuTea" type="Node2D" parent="World" unique_id=978825158]
+position = Vector2(19264, 17600)
+script = ExtResource("7_2fbds")
 sign_text = "WUSHU TEA"
 width = 216.0
 wall = Color(0.47843137, 0.41568628, 0.27058825, 1)
 
-[node name="Corner0" type="Node2D" parent="World" unique_id=825005408]
-position = Vector2(404, 220)
-script = ExtResource("10_2vkhf")
+[node name="WushuTeaDoor" type="Area2D" parent="World" unique_id=1964884418]
+position = Vector2(19264, 17600)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Enter Wushu Tea"
+
+[node name="Shape" type="CollisionShape2D" parent="World/WushuTeaDoor" unique_id=2106118085]
+shape = SubResource("RectangleShape2D_3eorw")
+
+[node name="FlushingClub" type="Node2D" parent="World" unique_id=132824454]
+position = Vector2(12256, 14336)
+script = ExtResource("7_2fbds")
+sign_text = "CLUB  ·  UPSTAIRS"
+width = 280.0
+wall = Color(0.5529412, 0.29411766, 0.24313726, 1)
+
+[node name="Door_flushing_club" type="Area2D" parent="World" unique_id=1636135664]
+position = Vector2(12256, 14342)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_g2ldj")
+target_level = "res://src/levels/queens/flushing_club.tscn"
+target_spawn = &"entrance"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Door_flushing_club" unique_id=2117065739]
+shape = SubResource("RectangleShape2D_qh0gy")
+
+[node name="Spawn_flushing_club" type="Marker2D" parent="World" unique_id=1082645859]
+position = Vector2(12256, 14376)
+script = ExtResource("6_dk4on")
+id = &"flushing_club"
+
+[node name="KowloonBakery" type="Node2D" parent="World" unique_id=1563448372]
+position = Vector2(11136, 22784)
+script = ExtResource("7_2fbds")
+sign_text = "KOWLOON BAKERY"
+width = 280.0
+wall = Color(0.36078432, 0.2901961, 0.41960785, 1)
+
+[node name="KowloonBakeryDoor" type="Area2D" parent="World" unique_id=947274332]
+position = Vector2(11136, 22784)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Enter Kowloon Bakery"
+
+[node name="Shape" type="CollisionShape2D" parent="World/KowloonBakeryDoor" unique_id=999988901]
+shape = SubResource("RectangleShape2D_vvj86")
+
+[node name="MainStreetDeli" type="Node2D" parent="World" unique_id=915895970]
+position = Vector2(12000, 9600)
+script = ExtResource("7_2fbds")
+sign_text = "MAIN ST DELI"
+width = 248.0
+wall = Color(0.28627452, 0.41960785, 0.29803923, 1)
+
+[node name="MainStreetDeliDoor" type="Area2D" parent="World" unique_id=1090038371]
+position = Vector2(12000, 9600)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Enter Main Street Deli"
+
+[node name="Shape" type="CollisionShape2D" parent="World/MainStreetDeliDoor" unique_id=77544805]
+shape = SubResource("RectangleShape2D_4kcya")
+
+[node name="FlushingDumplings" parent="World" unique_id=1171130796 instance=ExtResource("11_xvjl6")]
+position = Vector2(12000, 16256)
+
+[node name="FlushingDumplingsDoor" type="Area2D" parent="World" unique_id=1260581718]
+position = Vector2(12011, 16256)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Enter Dumpling house"
+
+[node name="Shape" type="CollisionShape2D" parent="World/FlushingDumplingsDoor" unique_id=1486843299]
+shape = SubResource("RectangleShape2D_t4ma7")
+
+[node name="ArcadeMain" type="Node2D" parent="World" unique_id=1792060443]
+position = Vector2(11360, 15104)
+script = ExtResource("7_2fbds")
+sign_text = "ARCADE"
+width = 248.0
+wall = Color(0.5529412, 0.29411766, 0.24313726, 1)
+
+[node name="Door_arcade_main" type="Area2D" parent="World" unique_id=789293784]
+position = Vector2(11360, 15110)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_g2ldj")
+target_level = "res://src/levels/queens/arcade/arcade_ground.tscn"
+target_spawn = &"main"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Door_arcade_main" unique_id=262874927]
+shape = SubResource("RectangleShape2D_trhrn")
+
+[node name="Spawn_arcade_main" type="Marker2D" parent="World" unique_id=1565359377]
+position = Vector2(11360, 15144)
+script = ExtResource("6_dk4on")
+id = &"arcade_main"
+
+[node name="GoldenDragonBbq" type="Node2D" parent="World" unique_id=24907871]
+position = Vector2(5184, 13120)
+script = ExtResource("7_2fbds")
+sign_text = "GOLDEN DRAGON BBQ"
+width = 280.0
+wall = Color(0.30980393, 0.41960785, 0.44705883, 1)
+
+[node name="GoldenDragonBbqDoor" type="Area2D" parent="World" unique_id=743836870]
+position = Vector2(5184, 13120)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Enter Golden Dragon BBQ"
+
+[node name="Shape" type="CollisionShape2D" parent="World/GoldenDragonBbqDoor" unique_id=917339452]
+shape = SubResource("RectangleShape2D_12yj3")
+
+[node name="ServiceDoor" type="Node2D" parent="World" unique_id=1166256986]
+position = Vector2(8320, 15488)
+script = ExtResource("7_2fbds")
+sign_text = "DELIVERIES"
+wall = Color(0.36862746, 0.3529412, 0.36862746, 1)
+
+[node name="Door_arcade_service" type="Area2D" parent="World" unique_id=810619553]
+position = Vector2(8320, 15494)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_g2ldj")
+target_level = "res://src/levels/queens/arcade/arcade_service.tscn"
+target_spawn = &"north"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Door_arcade_service" unique_id=1064201153]
+shape = SubResource("RectangleShape2D_ijggi")
+
+[node name="Spawn_arcade_court" type="Marker2D" parent="World" unique_id=633209409]
+position = Vector2(8320, 15528)
+script = ExtResource("6_dk4on")
+id = &"arcade_court"
+
+[node name="Corner0" type="Node2D" parent="World" unique_id=1794528030]
+position = Vector2(500, 540)
+script = ExtResource("12_lhjff")
 across = "NORTHERN BLVD"
 down = "COLLEGE PT BLVD"
 
-[node name="Corner1" type="Node2D" parent="World" unique_id=950211599]
-position = Vector2(404, 7196)
-script = ExtResource("10_2vkhf")
+[node name="Corner1" type="Node2D" parent="World" unique_id=1796604849]
+position = Vector2(500, 7836)
+script = ExtResource("12_lhjff")
 across = "37 AVE"
 down = "COLLEGE PT BLVD"
 
-[node name="Corner2" type="Node2D" parent="World" unique_id=816812984]
-position = Vector2(404, 9916)
-script = ExtResource("10_2vkhf")
-across = "38 AVE"
-down = "COLLEGE PT BLVD"
-
-[node name="Corner3" type="Node2D" parent="World" unique_id=464226013]
-position = Vector2(404, 12732)
-script = ExtResource("10_2vkhf")
+[node name="Corner2" type="Node2D" parent="World" unique_id=306654721]
+position = Vector2(500, 14364)
+script = ExtResource("12_lhjff")
 across = "39 AVE"
 down = "COLLEGE PT BLVD"
 
-[node name="Corner4" type="Node2D" parent="World" unique_id=1956471032]
-position = Vector2(404, 15452)
-script = ExtResource("10_2vkhf")
+[node name="Corner3" type="Node2D" parent="World" unique_id=122555552]
+position = Vector2(500, 17628)
+script = ExtResource("12_lhjff")
 across = "ROOSEVELT AVE"
 down = "COLLEGE PT BLVD"
 
-[node name="Corner5" type="Node2D" parent="World" unique_id=744928108]
-position = Vector2(404, 20060)
-script = ExtResource("10_2vkhf")
+[node name="Corner4" type="Node2D" parent="World" unique_id=746119727]
+position = Vector2(500, 20636)
+script = ExtResource("12_lhjff")
+across = "40 ROAD"
+down = "COLLEGE PT BLVD"
+
+[node name="Corner5" type="Node2D" parent="World" unique_id=1703048621]
+position = Vector2(500, 22812)
+script = ExtResource("12_lhjff")
 across = "41 AVE"
 down = "COLLEGE PT BLVD"
 
-[node name="Corner6" type="Node2D" parent="World" unique_id=29483519]
-position = Vector2(7508, 220)
-script = ExtResource("10_2vkhf")
+[node name="Corner6" type="Node2D" parent="World" unique_id=1315537217]
+position = Vector2(5012, 540)
+script = ExtResource("12_lhjff")
 across = "NORTHERN BLVD"
 down = "PRINCE ST"
 
-[node name="Corner7" type="Node2D" parent="World" unique_id=2135688762]
-position = Vector2(7508, 7196)
-script = ExtResource("10_2vkhf")
+[node name="Corner7" type="Node2D" parent="World" unique_id=1060443785]
+position = Vector2(5012, 7836)
+script = ExtResource("12_lhjff")
 across = "37 AVE"
 down = "PRINCE ST"
 
-[node name="Corner8" type="Node2D" parent="World" unique_id=1919831467]
-position = Vector2(7508, 9916)
-script = ExtResource("10_2vkhf")
+[node name="Corner8" type="Node2D" parent="World" unique_id=2106913269]
+position = Vector2(5012, 11452)
+script = ExtResource("12_lhjff")
 across = "38 AVE"
 down = "PRINCE ST"
 
-[node name="Corner9" type="Node2D" parent="World" unique_id=2145735254]
-position = Vector2(7508, 12732)
-script = ExtResource("10_2vkhf")
+[node name="Corner9" type="Node2D" parent="World" unique_id=615925964]
+position = Vector2(5012, 14364)
+script = ExtResource("12_lhjff")
 across = "39 AVE"
 down = "PRINCE ST"
 
-[node name="Corner10" type="Node2D" parent="World" unique_id=882116077]
-position = Vector2(7508, 15452)
-script = ExtResource("10_2vkhf")
+[node name="Corner10" type="Node2D" parent="World" unique_id=228711770]
+position = Vector2(5012, 17628)
+script = ExtResource("12_lhjff")
 across = "ROOSEVELT AVE"
 down = "PRINCE ST"
 
-[node name="Corner11" type="Node2D" parent="World" unique_id=2073277714]
-position = Vector2(7508, 20060)
-script = ExtResource("10_2vkhf")
-across = "41 AVE"
+[node name="Corner11" type="Node2D" parent="World" unique_id=1572880971]
+position = Vector2(5012, 20636)
+script = ExtResource("12_lhjff")
+across = "40 ROAD"
 down = "PRINCE ST"
 
-[node name="Corner12" type="Node2D" parent="World" unique_id=2024157479]
-position = Vector2(12788, 220)
-script = ExtResource("10_2vkhf")
+[node name="Corner12" type="Node2D" parent="World" unique_id=2010209529]
+position = Vector2(11860, 540)
+script = ExtResource("12_lhjff")
 across = "NORTHERN BLVD"
 down = "MAIN ST"
 
-[node name="Corner13" type="Node2D" parent="World" unique_id=1494739305]
-position = Vector2(12788, 7196)
-script = ExtResource("10_2vkhf")
+[node name="Corner13" type="Node2D" parent="World" unique_id=2034735203]
+position = Vector2(11860, 7836)
+script = ExtResource("12_lhjff")
 across = "37 AVE"
 down = "MAIN ST"
 
-[node name="Corner14" type="Node2D" parent="World" unique_id=1827966965]
-position = Vector2(12788, 9916)
-script = ExtResource("10_2vkhf")
+[node name="Corner14" type="Node2D" parent="World" unique_id=1927385056]
+position = Vector2(11860, 11452)
+script = ExtResource("12_lhjff")
 across = "38 AVE"
 down = "MAIN ST"
 
-[node name="Corner15" type="Node2D" parent="World" unique_id=2019387766]
-position = Vector2(12788, 12732)
-script = ExtResource("10_2vkhf")
+[node name="Corner15" type="Node2D" parent="World" unique_id=890014102]
+position = Vector2(11860, 14364)
+script = ExtResource("12_lhjff")
 across = "39 AVE"
 down = "MAIN ST"
 
-[node name="Corner16" type="Node2D" parent="World" unique_id=1757898815]
-position = Vector2(12788, 15452)
-script = ExtResource("10_2vkhf")
+[node name="Corner16" type="Node2D" parent="World" unique_id=1404322751]
+position = Vector2(11860, 17628)
+script = ExtResource("12_lhjff")
 across = "ROOSEVELT AVE"
 down = "MAIN ST"
 
-[node name="Corner17" type="Node2D" parent="World" unique_id=676154285]
-position = Vector2(12788, 20060)
-script = ExtResource("10_2vkhf")
+[node name="Corner17" type="Node2D" parent="World" unique_id=759296763]
+position = Vector2(11860, 20636)
+script = ExtResource("12_lhjff")
+across = "40 ROAD"
+down = "MAIN ST"
+
+[node name="Corner18" type="Node2D" parent="World" unique_id=224748254]
+position = Vector2(11860, 22812)
+script = ExtResource("12_lhjff")
 across = "41 AVE"
 down = "MAIN ST"
 
-[node name="Corner18" type="Node2D" parent="World" unique_id=649905026]
-position = Vector2(24404, 220)
-script = ExtResource("10_2vkhf")
+[node name="Corner19" type="Node2D" parent="World" unique_id=1257121896]
+position = Vector2(19828, 540)
+script = ExtResource("12_lhjff")
 across = "NORTHERN BLVD"
 down = "UNION ST"
 
-[node name="Corner19" type="Node2D" parent="World" unique_id=409939821]
-position = Vector2(24404, 7196)
-script = ExtResource("10_2vkhf")
+[node name="Corner20" type="Node2D" parent="World" unique_id=2010475873]
+position = Vector2(19828, 7836)
+script = ExtResource("12_lhjff")
 across = "37 AVE"
 down = "UNION ST"
 
-[node name="Corner20" type="Node2D" parent="World" unique_id=18789556]
-position = Vector2(24404, 9916)
-script = ExtResource("10_2vkhf")
+[node name="Corner21" type="Node2D" parent="World" unique_id=1030560558]
+position = Vector2(19828, 11452)
+script = ExtResource("12_lhjff")
 across = "38 AVE"
 down = "UNION ST"
 
-[node name="Corner21" type="Node2D" parent="World" unique_id=1713206069]
-position = Vector2(24404, 12732)
-script = ExtResource("10_2vkhf")
+[node name="Corner22" type="Node2D" parent="World" unique_id=1407115563]
+position = Vector2(19828, 14364)
+script = ExtResource("12_lhjff")
 across = "39 AVE"
 down = "UNION ST"
 
-[node name="Corner22" type="Node2D" parent="World" unique_id=719986496]
-position = Vector2(24404, 15452)
-script = ExtResource("10_2vkhf")
+[node name="Corner23" type="Node2D" parent="World" unique_id=1311603008]
+position = Vector2(19828, 17628)
+script = ExtResource("12_lhjff")
 across = "ROOSEVELT AVE"
 down = "UNION ST"
 
-[node name="Corner23" type="Node2D" parent="World" unique_id=1707596713]
-position = Vector2(24404, 20060)
-script = ExtResource("10_2vkhf")
+[node name="Corner24" type="Node2D" parent="World" unique_id=1727744486]
+position = Vector2(19828, 22812)
+script = ExtResource("12_lhjff")
 across = "41 AVE"
 down = "UNION ST"
 
-[node name="DiStefanoCar" parent="World" unique_id=1905666334 instance=ExtResource("11_ygfjv")]
+[node name="DiStefanoCar" parent="World" unique_id=1229285607 instance=ExtResource("13_3w1pj")]
 unique_name_in_owner = true
-position = Vector2(12288, 352)
-script = ExtResource("12_jwgyd")
+position = Vector2(11072, 800)
+script = ExtResource("14_6ndiw")
 label_text = ""
 solid = true
 interactive = true
@@ -491,34 +3435,290 @@ size = Vector2(192, 89.6)
 footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
-[node name="Art" type="Sprite2D" parent="World/DiStefanoCar" unique_id=1531460126]
+[node name="Art" type="Sprite2D" parent="World/DiStefanoCar" unique_id=924526225]
 position = Vector2(0, -48)
 rotation = -1.5707964
 scale = Vector2(1.6, 1.6)
-texture = ExtResource("13_xts5x")
+texture = ExtResource("15_r2ltt")
 
-[node name="GameCamera" parent="." unique_id=1111136274 node_paths=PackedStringArray("target") instance=ExtResource("14_dk4on")]
+[node name="Subway1" type="Node2D" parent="World" unique_id=212497962]
+position = Vector2(11408, 17616)
+script = ExtResource("16_sjf5c")
+
+[node name="SubwayDoor1" type="Area2D" parent="World" unique_id=1744307998]
+position = Vector2(11408, 17616)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Take the 7"
+
+[node name="Shape" type="CollisionShape2D" parent="World/SubwayDoor1" unique_id=1785295210]
+shape = SubResource("RectangleShape2D_gk6xb")
+
+[node name="Subway2" type="Node2D" parent="World" unique_id=178273320]
+position = Vector2(11984, 17616)
+script = ExtResource("16_sjf5c")
+
+[node name="SubwayDoor2" type="Area2D" parent="World" unique_id=390786025]
+position = Vector2(11984, 17616)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Take the 7"
+
+[node name="Shape" type="CollisionShape2D" parent="World/SubwayDoor2" unique_id=1336134521]
+shape = SubResource("RectangleShape2D_53nva")
+
+[node name="Subway3" type="Node2D" parent="World" unique_id=474679071]
+position = Vector2(11408, 17936)
+script = ExtResource("16_sjf5c")
+
+[node name="SubwayDoor3" type="Area2D" parent="World" unique_id=1552167105]
+position = Vector2(11408, 17936)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Take the 7"
+
+[node name="Shape" type="CollisionShape2D" parent="World/SubwayDoor3" unique_id=1720952883]
+shape = SubResource("RectangleShape2D_edkje")
+
+[node name="Subway4" type="Node2D" parent="World" unique_id=983976669]
+position = Vector2(14288, 17936)
+script = ExtResource("16_sjf5c")
+
+[node name="SubwayDoor4" type="Area2D" parent="World" unique_id=131745228]
+position = Vector2(14288, 17936)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_v5y6q")
+prompt_verb = "Take the 7"
+
+[node name="Shape" type="CollisionShape2D" parent="World/SubwayDoor4" unique_id=1445596997]
+shape = SubResource("RectangleShape2D_x6coh")
+
+[node name="BusStop1" parent="World" unique_id=1351282133 instance=ExtResource("17_21pk2")]
+position = Vector2(19152, 17944)
+script = ExtResource("18_3rlgb")
+routes = PackedStringArray("Q14")
+texture = ExtResource("19_xx8ej")
+base = Vector2i(12, 84)
+footprint_radius = 3.0
+
+[node name="BusStop2" parent="World" unique_id=684648183 instance=ExtResource("17_21pk2")]
+position = Vector2(11888, 1304)
+script = ExtResource("18_3rlgb")
+routes = PackedStringArray("Q44")
+texture = ExtResource("19_xx8ej")
+base = Vector2i(12, 84)
+footprint_radius = 3.0
+
+[node name="BusStop3" parent="World" unique_id=18097387 instance=ExtResource("17_21pk2")]
+position = Vector2(11504, 12120)
+script = ExtResource("18_3rlgb")
+routes = PackedStringArray("Q20", "Q44")
+texture = ExtResource("19_xx8ej")
+base = Vector2i(12, 84)
+footprint_radius = 3.0
+
+[node name="BusStop4" parent="World" unique_id=449873683 instance=ExtResource("17_21pk2")]
+position = Vector2(11888, 19096)
+script = ExtResource("18_3rlgb")
+routes = PackedStringArray("Q20", "Q44")
+texture = ExtResource("19_xx8ej")
+base = Vector2i(12, 84)
+footprint_radius = 3.0
+
+[node name="Pedestrians" type="Node2D" parent="World" unique_id=2021534689]
+script = ExtResource("20_ew7sy")
+routes = Array[PackedVector2Array]([PackedVector2Array(256, 544, 256, 23008), PackedVector2Array(480, 544, 480, 23008), PackedVector2Array(4800, 544, 4800, 20768), PackedVector2Array(4992, 544, 4992, 20768), PackedVector2Array(11552, 544, 11552, 23648), PackedVector2Array(11840, 544, 11840, 23648), PackedVector2Array(19584, 544, 19584, 23008), PackedVector2Array(19808, 544, 19808, 23008), PackedVector2Array(256, 544, 19808, 544), PackedVector2Array(256, 896, 19808, 896), PackedVector2Array(256, 7840, 19808, 7840), PackedVector2Array(256, 8000, 19808, 8000), PackedVector2Array(4800, 11456, 19808, 11456), PackedVector2Array(4800, 11616, 19808, 11616), PackedVector2Array(256, 14368, 19808, 14368), PackedVector2Array(256, 14528, 19808, 14528), PackedVector2Array(256, 17632, 19808, 17632), PackedVector2Array(256, 17920, 19808, 17920), PackedVector2Array(256, 20640, 11840, 20640), PackedVector2Array(256, 20768, 11840, 20768), PackedVector2Array(256, 22816, 19808, 22816), PackedVector2Array(256, 23008, 19808, 23008)])
+doors = Array[PackedVector2Array]([PackedVector2Array(12160, 520, 12160, 544), PackedVector2Array(10976, 17608, 10976, 17632), PackedVector2Array(12096, 17608, 12096, 17632), PackedVector2Array(12608, 17608, 12608, 17632), PackedVector2Array(9116, 17608, 9116, 17632), PackedVector2Array(19264, 17608, 19264, 17632), PackedVector2Array(12256, 14344, 12256, 14368), PackedVector2Array(11136, 22792, 11136, 22816), PackedVector2Array(12000, 9608, 12000, 9640, 11552, 9640), PackedVector2Array(12011, 16264, 12011, 16296, 11552, 16296), PackedVector2Array(11360, 15112, 11360, 15144, 11840, 15144), PackedVector2Array(5184, 13128, 5184, 13160, 4800, 13160), PackedVector2Array(784, 520, 784, 544), PackedVector2Array(1456, 520, 1456, 544), PackedVector2Array(2128, 520, 2128, 544), PackedVector2Array(2800, 520, 2800, 544), PackedVector2Array(3472, 520, 3472, 544), PackedVector2Array(4144, 520, 4144, 544), PackedVector2Array(4816, 520, 4816, 544), PackedVector2Array(5488, 520, 5488, 544), PackedVector2Array(6160, 520, 6160, 544), PackedVector2Array(6832, 520, 6832, 544), PackedVector2Array(7504, 520, 7504, 544), PackedVector2Array(8176, 520, 8176, 544), PackedVector2Array(8848, 520, 8848, 544), PackedVector2Array(9520, 520, 9520, 544), PackedVector2Array(10192, 520, 10192, 544), PackedVector2Array(10864, 520, 10864, 544), PackedVector2Array(11536, 520, 11536, 544), PackedVector2Array(12880, 520, 12880, 544), PackedVector2Array(13552, 520, 13552, 544), PackedVector2Array(14224, 520, 14224, 544), PackedVector2Array(14896, 520, 14896, 544), PackedVector2Array(15568, 520, 15568, 544), PackedVector2Array(16240, 520, 16240, 544), PackedVector2Array(16912, 520, 16912, 544), PackedVector2Array(17584, 520, 17584, 544), PackedVector2Array(18256, 520, 18256, 544), PackedVector2Array(18928, 520, 18928, 544), PackedVector2Array(19600, 520, 19600, 544), PackedVector2Array(1232, 7816, 1232, 7840), PackedVector2Array(1904, 7816, 1904, 7840), PackedVector2Array(2576, 7816, 2576, 7840), PackedVector2Array(3248, 7816, 3248, 7840), PackedVector2Array(3920, 7816, 3920, 7840), PackedVector2Array(4592, 7816, 4592, 7840), PackedVector2Array(5712, 7816, 5712, 7840), PackedVector2Array(6384, 7816, 6384, 7840), PackedVector2Array(7056, 7816, 7056, 7840), PackedVector2Array(7728, 7816, 7728, 7840), PackedVector2Array(8400, 7816, 8400, 7840), PackedVector2Array(9072, 7816, 9072, 7840), PackedVector2Array(9744, 7816, 9744, 7840), PackedVector2Array(10416, 7816, 10416, 7840), PackedVector2Array(11088, 7816, 11088, 7840), PackedVector2Array(12208, 7816, 12208, 7840), PackedVector2Array(12880, 7816, 12880, 7840), PackedVector2Array(13552, 7816, 13552, 7840), PackedVector2Array(14224, 7816, 14224, 7840), PackedVector2Array(14896, 7816, 14896, 7840), PackedVector2Array(15568, 7816, 15568, 7840), PackedVector2Array(16240, 7816, 16240, 7840), PackedVector2Array(16912, 7816, 16912, 7840), PackedVector2Array(17584, 7816, 17584, 7840), PackedVector2Array(18256, 7816, 18256, 7840), PackedVector2Array(18928, 7816, 18928, 7840), PackedVector2Array(5328, 11432, 5328, 11456), PackedVector2Array(6000, 11432, 6000, 11456), PackedVector2Array(6672, 11432, 6672, 11456), PackedVector2Array(7344, 11432, 7344, 11456), PackedVector2Array(8016, 11432, 8016, 11456), PackedVector2Array(8688, 11432, 8688, 11456), PackedVector2Array(9360, 11432, 9360, 11456), PackedVector2Array(10032, 11432, 10032, 11456), PackedVector2Array(10704, 11432, 10704, 11456), PackedVector2Array(11376, 11432, 11376, 11456), PackedVector2Array(12496, 11432, 12496, 11456), PackedVector2Array(13168, 11432, 13168, 11456), PackedVector2Array(13840, 11432, 13840, 11456), PackedVector2Array(14512, 11432, 14512, 11456), PackedVector2Array(15184, 11432, 15184, 11456), PackedVector2Array(15856, 11432, 15856, 11456), PackedVector2Array(16528, 11432, 16528, 11456), PackedVector2Array(17200, 11432, 17200, 11456), PackedVector2Array(17872, 11432, 17872, 11456), PackedVector2Array(18544, 11432, 18544, 11456), PackedVector2Array(19216, 11432, 19216, 11456), PackedVector2Array(1008, 14344, 1008, 14368), PackedVector2Array(1680, 14344, 1680, 14368), PackedVector2Array(2352, 14344, 2352, 14368), PackedVector2Array(3024, 14344, 3024, 14368), PackedVector2Array(3696, 14344, 3696, 14368), PackedVector2Array(4368, 14344, 4368, 14368), PackedVector2Array(5488, 14344, 5488, 14368), PackedVector2Array(6160, 14344, 6160, 14368), PackedVector2Array(6832, 14344, 6832, 14368), PackedVector2Array(7504, 14344, 7504, 14368), PackedVector2Array(8176, 14344, 8176, 14368), PackedVector2Array(8848, 14344, 8848, 14368), PackedVector2Array(9520, 14344, 9520, 14368), PackedVector2Array(10192, 14344, 10192, 14368), PackedVector2Array(10864, 14344, 10864, 14368), PackedVector2Array(11984, 14344, 11984, 14368), PackedVector2Array(13104, 14344, 13104, 14368), PackedVector2Array(13776, 14344, 13776, 14368), PackedVector2Array(14448, 14344, 14448, 14368), PackedVector2Array(15120, 14344, 15120, 14368), PackedVector2Array(15792, 14344, 15792, 14368), PackedVector2Array(16464, 14344, 16464, 14368), PackedVector2Array(17136, 14344, 17136, 14368), PackedVector2Array(17808, 14344, 17808, 14368), PackedVector2Array(18480, 14344, 18480, 14368), PackedVector2Array(19152, 14344, 19152, 14368), PackedVector2Array(1008, 17608, 1008, 17632), PackedVector2Array(1680, 17608, 1680, 17632), PackedVector2Array(2352, 17608, 2352, 17632), PackedVector2Array(3024, 17608, 3024, 17632), PackedVector2Array(3696, 17608, 3696, 17632), PackedVector2Array(4368, 17608, 4368, 17632), PackedVector2Array(5488, 17608, 5488, 17632), PackedVector2Array(6160, 17608, 6160, 17632), PackedVector2Array(6832, 17608, 6832, 17632), PackedVector2Array(7504, 17608, 7504, 17632), PackedVector2Array(8176, 17608, 8176, 17632), PackedVector2Array(8848, 17608, 8848, 17632), PackedVector2Array(9968, 17608, 9968, 17632), PackedVector2Array(10640, 17608, 10640, 17632), PackedVector2Array(13104, 17608, 13104, 17632), PackedVector2Array(13776, 17608, 13776, 17632), PackedVector2Array(14448, 17608, 14448, 17632), PackedVector2Array(15120, 17608, 15120, 17632), PackedVector2Array(15792, 17608, 15792, 17632), PackedVector2Array(16464, 17608, 16464, 17632), PackedVector2Array(17136, 17608, 17136, 17632), PackedVector2Array(17808, 17608, 17808, 17632), PackedVector2Array(18480, 17608, 18480, 17632), PackedVector2Array(784, 20616, 784, 20640), PackedVector2Array(1456, 20616, 1456, 20640), PackedVector2Array(2128, 20616, 2128, 20640), PackedVector2Array(2800, 20616, 2800, 20640), PackedVector2Array(3472, 20616, 3472, 20640), PackedVector2Array(4144, 20616, 4144, 20640), PackedVector2Array(5264, 20616, 5264, 20640), PackedVector2Array(5936, 20616, 5936, 20640), PackedVector2Array(6608, 20616, 6608, 20640), PackedVector2Array(7280, 20616, 7280, 20640), PackedVector2Array(7952, 20616, 7952, 20640), PackedVector2Array(8624, 20616, 8624, 20640), PackedVector2Array(9296, 20616, 9296, 20640), PackedVector2Array(9968, 20616, 9968, 20640), PackedVector2Array(10640, 20616, 10640, 20640), PackedVector2Array(11312, 20616, 11312, 20640), PackedVector2Array(1232, 22792, 1232, 22816), PackedVector2Array(1904, 22792, 1904, 22816), PackedVector2Array(2576, 22792, 2576, 22816), PackedVector2Array(3248, 22792, 3248, 22816), PackedVector2Array(3920, 22792, 3920, 22816), PackedVector2Array(4592, 22792, 4592, 22816), PackedVector2Array(5264, 22792, 5264, 22816), PackedVector2Array(5936, 22792, 5936, 22816), PackedVector2Array(6608, 22792, 6608, 22816), PackedVector2Array(7280, 22792, 7280, 22816), PackedVector2Array(7952, 22792, 7952, 22816), PackedVector2Array(8624, 22792, 8624, 22816), PackedVector2Array(9296, 22792, 9296, 22816), PackedVector2Array(9968, 22792, 9968, 22816), PackedVector2Array(10640, 22792, 10640, 22816), PackedVector2Array(12208, 22792, 12208, 22816), PackedVector2Array(12880, 22792, 12880, 22816), PackedVector2Array(13552, 22792, 13552, 22816), PackedVector2Array(14224, 22792, 14224, 22816), PackedVector2Array(14896, 22792, 14896, 22816), PackedVector2Array(15568, 22792, 15568, 22816), PackedVector2Array(16240, 22792, 16240, 22816), PackedVector2Array(16912, 22792, 16912, 22816), PackedVector2Array(17584, 22792, 17584, 22816), PackedVector2Array(18256, 22792, 18256, 22816), PackedVector2Array(18928, 22792, 18928, 22816)])
+subway = PackedVector2Array(11408, 17624, 11984, 17624, 11408, 17944, 14288, 17944)
+waits = PackedVector2Array(19108, 17948, 19130, 17948, 19174, 17948, 19196, 17948, 11844, 1308, 11866, 1308, 11910, 1308, 11932, 1308, 11460, 12124, 11482, 12124, 11526, 12124, 11548, 12124, 11844, 19100, 11866, 19100, 11910, 19100, 11932, 19100)
+groups = PackedVector2Array(11840, 17152, 11552, 15200, 9824, 17632, 11552, 12032, 11840, 9312, 7680, 15968, 4992, 12800, 14304, 17920)
+deliveries = Array[PackedVector2Array]([PackedVector2Array(12192, 17640, 12000, 17640), PackedVector2Array(12704, 17640, 12512, 17640), PackedVector2Array(11232, 22824, 11040, 22824), PackedVector2Array(12096, 9640, 11904, 9640), PackedVector2Array(5280, 13160, 5088, 13160), PackedVector2Array(7648, 15680, 8416, 15808)])
+
+[node name="Zone0_subway_entrance" type="Area2D" parent="World" unique_id=684678841]
+position = Vector2(11408, 17624)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"subway_entrance"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone0_subway_entrance" unique_id=1167642553]
+shape = SubResource("RectangleShape2D_io7l5")
+
+[node name="Zone1_subway_entrance" type="Area2D" parent="World" unique_id=360645336]
+position = Vector2(11984, 17624)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"subway_entrance"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone1_subway_entrance" unique_id=677625492]
+shape = SubResource("RectangleShape2D_oel4v")
+
+[node name="Zone2_subway_entrance" type="Area2D" parent="World" unique_id=2062058971]
+position = Vector2(11408, 17944)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"subway_entrance"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone2_subway_entrance" unique_id=1373846851]
+shape = SubResource("RectangleShape2D_txd1v")
+
+[node name="Zone3_subway_entrance" type="Area2D" parent="World" unique_id=1935216507]
+position = Vector2(14288, 17944)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"subway_entrance"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone3_subway_entrance" unique_id=935831527]
+shape = SubResource("RectangleShape2D_3dif2")
+
+[node name="Zone4_bus_stop" type="Area2D" parent="World" unique_id=822316213]
+position = Vector2(19156, 17948)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"bus_stop"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone4_bus_stop" unique_id=188780352]
+shape = SubResource("RectangleShape2D_1j0qv")
+
+[node name="Zone5_bus_stop" type="Area2D" parent="World" unique_id=1922722258]
+position = Vector2(11892, 1308)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"bus_stop"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone5_bus_stop" unique_id=103829107]
+shape = SubResource("RectangleShape2D_eb6fy")
+
+[node name="Zone6_bus_stop" type="Area2D" parent="World" unique_id=231689756]
+position = Vector2(11508, 12124)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"bus_stop"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone6_bus_stop" unique_id=1827652537]
+shape = SubResource("RectangleShape2D_kbi8l")
+
+[node name="Zone7_bus_stop" type="Area2D" parent="World" unique_id=171116872]
+position = Vector2(11892, 19100)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"bus_stop"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone7_bus_stop" unique_id=1924288151]
+shape = SubResource("RectangleShape2D_pi58b")
+
+[node name="Zone8_main_and_roosevelt" type="Area2D" parent="World" unique_id=1764854469]
+position = Vector2(11696, 17776)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"main_and_roosevelt"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone8_main_and_roosevelt" unique_id=2001859147]
+shape = SubResource("RectangleShape2D_xcpjc")
+
+[node name="Zone9_restaurant_exhaust" type="Area2D" parent="World" unique_id=1959820819]
+position = Vector2(12608, 17632)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"restaurant_exhaust"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone9_restaurant_exhaust" unique_id=1002288650]
+shape = SubResource("RectangleShape2D_gk4ic")
+
+[node name="Zone10_restaurant_exhaust" type="Area2D" parent="World" unique_id=981161138]
+position = Vector2(12000, 16288)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"restaurant_exhaust"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone10_restaurant_exhaust" unique_id=1428525145]
+shape = SubResource("RectangleShape2D_wji3x")
+
+[node name="Zone11_restaurant_exhaust" type="Area2D" parent="World" unique_id=1356436402]
+position = Vector2(5152, 13152)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"restaurant_exhaust"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone11_restaurant_exhaust" unique_id=434295978]
+shape = SubResource("RectangleShape2D_g7rvv")
+
+[node name="Zone12_loading_court" type="Area2D" parent="World" unique_id=233553336]
+position = Vector2(8032, 15776)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"loading_court"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone12_loading_court" unique_id=81246598]
+shape = SubResource("RectangleShape2D_yb4nq")
+
+[node name="Zone13_lirr_crossing" type="Area2D" parent="World" unique_id=576596966]
+position = Vector2(11696, 21696)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("21_nm7b0")
+zone_id = &"lirr_crossing"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone13_lirr_crossing" unique_id=390591779]
+shape = SubResource("RectangleShape2D_n8uh8")
+
+[node name="GameCamera" parent="." unique_id=2134960306 node_paths=PackedStringArray("target") instance=ExtResource("22_0t2oh")]
 unique_name_in_owner = true
 limit_left = 0
 limit_top = 0
-limit_right = 24608
-limit_bottom = 20448
+limit_right = 20096
+limit_bottom = 23872
 target = NodePath("../World/Player")
 
-[node name="DialogueBox" parent="." unique_id=543243033 node_paths=PackedStringArray("player") instance=ExtResource("15_2fbds")]
+[node name="DialogueBox" parent="." unique_id=36010281 node_paths=PackedStringArray("player") instance=ExtResource("23_dk1yd")]
 unique_name_in_owner = true
 player = NodePath("../World/Player")
 
-[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=501587655 node_paths=PackedStringArray("player")]
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=857857989 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 layer = 60
 visible = false
-script = ExtResource("16_v5y6q")
+script = ExtResource("24_hchac")
 player = NodePath("../World/Player")
 
-[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1644633451 node_paths=PackedStringArray("player")]
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=2098134625 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
+process_mode = 3
 layer = 60
 visible = false
-script = ExtResource("17_g2ldj")
+script = ExtResource("25_xjsv2")
 player = NodePath("../World/Player")

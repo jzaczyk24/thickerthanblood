@@ -25,6 +25,11 @@ const CORNER_REACH: float = 4.0
 @export var bus_stops: Array[Dictionary] = []
 ## Each {id, name, kind, map, cell: Vector2i, interior}
 @export var places: Array[Dictionary] = []
+## Rooms that belong to a place beyond its "interior" (a building of several
+## floors): scene path -> place id.
+@export var interiors: Dictionary = {}
+## Map marks that aren't places: each {kind: "subway", map, cell: Vector2i}.
+@export var marks: Array[Dictionary] = []
 ## Each {quest, stages: {int: {map, cell, area, node}}}
 @export var stories: Array[Dictionary] = []
 ## Where one arrives in the neighborhood from outside it (ADR 0031): each
@@ -56,7 +61,8 @@ static func for_level(scene_path: String) -> Neighborhood:
 	if scene_path.is_empty():
 		return null
 	for hood: Neighborhood in get_all():
-		if hood.map_id_of(scene_path) != "" or not hood.place_inside(scene_path).is_empty():
+		if hood.map_id_of(scene_path) != "" or not hood.place_inside(scene_path).is_empty() \
+				or not hood.place_of_room(scene_path).is_empty():
 			return hood
 	return null
 
@@ -80,6 +86,16 @@ func map_id_of_blockout(blockout: String) -> String:
 func place_inside(scene_path: String) -> Dictionary:
 	for place: Dictionary in places:
 		if place["interior"] == scene_path:
+			return place
+	return {}
+
+
+## The place a further room belongs to ([member interiors]), or {}.
+func place_of_room(scene_path: String) -> Dictionary:
+	if not interiors.has(scene_path):
+		return {}
+	for place: Dictionary in places:
+		if place["id"] == interiors[scene_path]:
 			return place
 	return {}
 

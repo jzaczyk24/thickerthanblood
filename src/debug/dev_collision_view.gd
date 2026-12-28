@@ -7,6 +7,9 @@ const BODY_COLOR := Color(1.0, 0.2, 0.2, 0.45)
 const AREA_COLOR := Color(0.2, 0.7, 1.0, 0.35)
 
 var root: Node
+## Solid shapes and tiles; interaction and trigger areas.
+var bodies: bool = true
+var areas: bool = true
 
 
 func _init() -> void:
@@ -29,14 +32,14 @@ func _draw() -> void:
 func _draw_node(node: Node, screen: Rect2) -> void:
 	var shape := node as CollisionShape2D
 	var polygon := node as CollisionPolygon2D
-	if shape != null and shape.shape != null and not shape.disabled:
+	if shape != null and shape.shape != null and not shape.disabled and _wanted(shape):
 		draw_set_transform_matrix(global_transform.affine_inverse() * shape.global_transform)
 		shape.shape.draw(get_canvas_item(), _color(shape))
-	elif polygon != null and polygon.polygon.size() > 2 and not polygon.disabled:
+	elif polygon != null and polygon.polygon.size() > 2 and not polygon.disabled and _wanted(polygon):
 		draw_set_transform_matrix(global_transform.affine_inverse() * polygon.global_transform)
 		draw_colored_polygon(polygon.polygon, _color(polygon))
 	var layer := node as TileMapLayer
-	if layer != null and layer.collision_enabled and layer.tile_set != null:
+	if bodies and layer != null and layer.collision_enabled and layer.tile_set != null:
 		_draw_tiles(layer, screen)
 	for child: Node in node.get_children():
 		_draw_node(child, screen)
@@ -55,6 +58,10 @@ func _draw_tiles(layer: TileMapLayer, screen: Rect2) -> void:
 			for i: int in data.get_collision_polygons_count(physics):
 				draw_set_transform_matrix(to_local_space.translated_local(at))
 				draw_colored_polygon(data.get_collision_polygon_points(physics, i), BODY_COLOR)
+
+
+func _wanted(node: Node) -> bool:
+	return areas if node.get_parent() is Area2D else bodies
 
 
 static func _color(node: Node) -> Color:

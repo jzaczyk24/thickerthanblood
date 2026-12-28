@@ -178,3 +178,9 @@ gets `AreaMap`, a page with its name and no streets, from one line in
 `src/neighborhood/map_areas.gd`. A new neighborhood needs its own table and `.tres`
 (tools/build_neighborhood.gd currently reads and writes Whitestone's only). A test fails if a
 level scene has neither.
+
+## Development build, Flushing services (FL01)
+
+`src/core/dev_build.gd` gates everything in `src/dev/` (ADR 0047). `BusService`,
+`PedestrianDirector`, `AudioZone`, `StorefrontAnchor` and `ArcadeRoom` are described in
+ADR 0048; Flushing is built by `tools/build_flushing.gd`.

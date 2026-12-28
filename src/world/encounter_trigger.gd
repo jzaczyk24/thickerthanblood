@@ -78,7 +78,7 @@ func is_active() -> bool:
 
 ## Starts the fight with [param player], once.
 func start(player: Player) -> void:
-	if _started or not is_active():
+	if _started or not is_active() or DevBuild.encounters_off:
 		return
 	_started = true
 	player.lock_controls(&"encounter")
