@@ -24,7 +24,7 @@ case with underscores. The manager also accepts the cue number or the exact titl
 | 03 | `last_stop_on_the_n` | Astoria exploration |
 | 04 | `sutphin` | Jamaica exploration |
 | 05 | `eminent_domain` | Long Island City exploration |
-| 06 | `under_my_roof` | Malba, the DiStefano residence |
+| 06 | `under_my_roof` | Malba, the 1990 return with the bag and the drawer in Alex’s room |
 | 07 | `roosevelt_after_five` | Jackson Heights exploration |
 | 08 | `on_sight` | Regular combat (default battle cue) |
 | 09 | `you_got_a_problem` | Boss combat |
@@ -43,15 +43,20 @@ plays Before Eleven, Audio First B at -3.4 dB, and New Game fades it out over 1.
 opens; to change it, set `title_cue` and `title_volume_db` there
 (add a new composition to the manifest first). No code changes.
 
-Short cues from Playtest 06. James approved take A for the kitchen and the win and results mix; the
-approved recordings are in PR 77 (`docs/pt06/README.md`):
+The default music manager also loads the PT06 and PT09 manifests. Keep PT06 cues
+18–21 available for comparison. James approved these [PT09 recordings](../assets/music/pt09/cues.json)
+for Whitestone. [Editable arrangements and lossless mixes](../source/music/pt09/) live outside the game export.
 
-| Key | Where |
-|---|---|
-| `kitchen_keys` (take A, approved) | The Morales kitchen on the first morning |
-| `kitchen_pulse` (take B) | Unused prototype, kept so its number stays taken |
-| `ordinary_win` | Once, when an ordinary fight is won |
-| `results_bed` | Loops quietly under the results screen, after `ordinary_win` |
+| ID | Key | Placement |
+|---|---|---|
+| 22 | `kitchen_table` | Morales kitchen, 1990. The door still leads to `150th_street`. |
+| 23 | `groceries` | Ettore arrives in Malba. Fade before Alex’s stereo. |
+| 24 | `malba_sunday` | The keys cut to 2002. Continue through plates, reload and departure. |
+| 25 | `paid` | Ordinary victory, two bars at 96 BPM, once. |
+| 26 | `count_up` | Eight-bar results loop after `paid`. Early dismissal returns to the field. |
+
+The news and the following morning stay quiet. Cue 06 returns with the bag and
+continues upstairs until the keys. The death-scene solo stays reserved.
 
 ## The title's opening
 
@@ -92,7 +97,7 @@ MusicManager.push_override(&"under_my_roof")  # temporary music; saves what was 
 MusicManager.pop_override()                   # ... and brings it back from where it was
 MusicManager.play_one_shot(&"continue")       # once, then silence
 MusicManager.play_confirmation(&"continue")   # once; the next scene's music waits for it
-MusicManager.play_then(&"ordinary_win", &"results_bed")  # once, then loops the second
+MusicManager.play_then(&"paid", &"count_up")  # once, then loops the second
 MusicManager.pause() / MusicManager.resume()
 MusicManager.set_music_volume(0.8) / MusicManager.set_muted(true)   # saved to user://settings.cfg
 ```
@@ -129,7 +134,7 @@ heard only near it. They don't touch the music.
 ## Auditioning (debug builds only)
 
 Press **F4** in any level to open the soundtrack panel (F3's debug overlay hosts it).
-It lists all 17 cues, has play, pause, resume and stop, shows the current cue, position,
+It lists the loaded cues, has play, pause, resume and stop, shows the current cue, position,
 bar and beat, BPM and loop status, the saved volume and mute, and rehearses exploration to
 combat, victory, defeat, the Continue and Return to Title cues and the three final boss
 movements with phrase-aligned changes. Release exports never create it.
