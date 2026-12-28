@@ -53,7 +53,7 @@ dd80edf): averages 1.8 to 7.1 ms and 95th percentiles 3.6 to 12.2 ms at every de
 inside 16.7 ms. Each run had one worst frame over it (23.2 and 28.7 ms). Run-to-run swing was
 larger than the difference between densities, so the crowd's own cost isn't isolated.
 
-**Not yet checked:** a physical controller. To measure again: `godot --path . --disable-vsync -s res://tools/perf_flushing.gd`.
+**Controller:** James reported on 2026-12-28 that a Steam Pro controller worked well. To measure again: `godot --path . --disable-vsync -s res://tools/perf_flushing.gd`.
 
 ## Tests
 
