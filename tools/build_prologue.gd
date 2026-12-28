@@ -225,9 +225,11 @@ func _malba_house() -> bool:
 	_scaled("BreakfastTable", ID, "breakfast")
 	_overlay("WindowDim", Rect2(244, 54, 150, 62), Color(0.03, 0.04, 0.16, 0.7))
 	_worn_patch("WornPaint", Rect2(120, 82, 48, 52), Color(1, 0.97, 0.9, 0.22))
-	_scaled("Keys", ID, "keys")
-	_spot("KeyHook", Vector2(144, 143), Vector2(44, 80))
-	_spot("WallPhone", Vector2(144, 143), Vector2(44, 80))
+	# The hook is the left end of the painted rail, the phone under its right:
+	# two spots, so reaching for one never works the other.
+	_scaled("Keys", ID, "keys").position.x = 134.0
+	_spot("KeyHook", Vector2(130, 143), Vector2(28, 80))
+	_spot("WallPhone", Vector2(156, 143), Vector2(24, 80))
 	# Four things along one counter, each with its own stretch of floor: the
 	# towel left of Ettore, the stack right of him, then the glass cupboard.
 	_spot("BySink", Vector2(384, 151), Vector2(48, 64))

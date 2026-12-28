@@ -8,5 +8,5 @@ id = &"substory_01_pinche_gato"
 title = "Pinche Gato"
 neighborhood = "Whitestone"
 giver = "Mrs. Russo"
-objectives = Array[String](["Find Pippo.", "Find Pippo.", "Find Pippo.", "How do you bribe a cat...", "How do you bribe a cat...", "Get Pippo home."])
+objectives = Array[String](["Find Pippo.", "Look for Pippo on 12th Ave.", "Find Pippo.", "How do you bribe a cat...", "How do you bribe a cat...", "Get Pippo home."])
 achievement = &"jrpg_tings"

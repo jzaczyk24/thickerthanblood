@@ -7,13 +7,17 @@ extends ListMenu
 
 enum Leaving { NONE, TITLE, QUIT }
 
-const ROWS: Array[String] = ["Resume", "Return to title", "Quit game"]
+const ROWS: Array[String] = ["Resume", "Return to title", "Quit game", "Controls"]
 const UNSAVED: String = "Anything not saved will be lost."
 
 ## Asked before menu_open pauses; unset means always.
 var allowed: Callable
 
 var _leaving: Leaving = Leaving.NONE
+## The Controls page (running: hold or toggle, and its button).
+var _controls: bool = false
+## Waiting for the button or key to run with.
+var _listening: bool = false
 
 
 func _init() -> void:
@@ -42,6 +46,29 @@ func close() -> void:
 		get_tree().paused = false
 
 
+func is_on_controls() -> bool:
+	return _controls
+
+
+func is_listening() -> bool:
+	return _listening
+
+
+func _input(event: InputEvent) -> void:
+	if not _listening or not is_open() or not event.is_pressed() or event.is_echo() \
+			or not (event is InputEventKey or event is InputEventJoypadButton):
+		return
+	get_viewport().set_input_as_handled()
+	_listening = false
+	var bound: bool = not event.is_action(&"cancel") and RunSettings.rebind(event)
+	_show_controls(1)
+	if not bound and not event.is_action(&"cancel"):
+		set_message("That one is already in use.")
+	_guard.arm(&"interact")
+	_guard.arm(&"cancel")
+	_guard.arm(&"menu_open")
+
+
 func _exit_tree() -> void:
 	if is_open():
 		get_tree().paused = false
@@ -52,7 +79,14 @@ func _physics_process(delta: float) -> void:
 		if _guard.take(&"menu_open") and (not allowed.is_valid() or allowed.call()):
 			open()
 		return
+	if _listening:
+		return
 	# Back first: Esc is both cancel and menu_open.
+	if _controls and _guard.take(&"cancel"):
+		_guard.take(&"menu_open")
+		_show_main()
+		_select(ROWS.find("Controls"))
+		return
 	if is_confirming() and _guard.take(&"cancel"):
 		_guard.take(&"menu_open")
 		_show_main()
@@ -65,11 +99,36 @@ func _physics_process(delta: float) -> void:
 
 func _show_main() -> void:
 	_leaving = Leaving.NONE
+	_controls = false
+	_listening = false
 	show_list("Paused", PackedStringArray(ROWS))
 	_select(0)
 
 
+func _show_controls(row: int) -> void:
+	_controls = true
+	show_list("Controls", PackedStringArray([
+			"Run: %s" % ("Toggle" if RunSettings.toggle else "Hold"),
+			"Run button: %s / %s" % [RunSettings.button_name(), RunSettings.key_name()],
+			"Back",
+	]))
+	set_message("")
+	_select(row)
+
+
 func _on_pick(index: int) -> void:
+	if _controls:
+		match index:
+			0:
+				RunSettings.set_toggle(not RunSettings.toggle)
+				_show_controls(0)
+			1:
+				_listening = true
+				set_message("Press a button or key to run with. Cancel to keep it.")
+			2:
+				_show_main()
+				_select(ROWS.find("Controls"))
+		return
 	if not is_confirming():
 		match index:
 			0:
@@ -78,6 +137,8 @@ func _on_pick(index: int) -> void:
 				_confirm(Leaving.TITLE)
 			2:
 				_confirm(Leaving.QUIT)
+			3:
+				_show_controls(0)
 		return
 	if index == 0:
 		_show_main()

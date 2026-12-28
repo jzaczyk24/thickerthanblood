@@ -110,12 +110,10 @@ func test_an_exported_build_keeps_the_car_on_14th_avenue() -> void:
 		GameState.reset()
 		WhitestoneStreet.queens_open = open
 		var level: WhitestoneStreet = await _open("res://src/levels/whitestone/14th_ave_west.tscn") as WhitestoneStreet
-		level.ask_to_drive()
+		level.car_stops.ask_to_drive()
 		await physics_frames(5)
-		var runner: DialogueRunner = level.dialogue_box.get(&"_runner")
-		var said: String = str(runner.dialogue.sections) if runner != null else ""
-		assert_true(level.dialogue_box.is_open())
-		assert_eq(said.contains("somewhere else in Queens"), open, said)
+		assert_true(level.car_stops.menu.is_open())
+		assert_eq(level.car_stops.menu.get_options().has(CarMenu.QUEENS_ROW), open, str(level.car_stops.menu.get_options()))
 		tree.current_scene.free()
 		tree.current_scene = null
 		await physics_frames(2)

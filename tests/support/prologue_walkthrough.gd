@@ -449,6 +449,8 @@ func street(options: Dictionary) -> void:
 	await settle()
 	on_beat.call("3_seller_stoop")
 	await use_prop(node("Stereo"), Vector2.DOWN)
+	# Ettore drives up and gets out.
+	await settle()
 	await use_cart(cart)
 	if cart.cargo != HandTruck.Cargo.STEREO or not cart.is_pushed():
 		fail("the stereo isn't on the cart")

@@ -120,7 +120,7 @@ color = Color(0, 0, 0, 0)
 
 [node name="Keys" parent="World" unique_id=1795411109 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(143, 99)
+position = Vector2(134, 99)
 script = ExtResource("5_2d5c3")
 label_text = ""
 solid = false
@@ -134,12 +134,12 @@ color = Color(0, 0, 0, 0)
 
 [node name="KeyHook" parent="World" unique_id=447809684 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(144, 143)
+position = Vector2(130, 143)
 script = ExtResource("5_2d5c3")
 label_text = ""
 solid = false
 interactive = true
-reach = Vector2(44, 80)
+reach = Vector2(28, 80)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)
@@ -148,12 +148,12 @@ color = Color(0, 0, 0, 0)
 
 [node name="WallPhone" parent="World" unique_id=1125572242 instance=ExtResource("4_db2e3")]
 unique_name_in_owner = true
-position = Vector2(144, 143)
+position = Vector2(156, 143)
 script = ExtResource("5_2d5c3")
 label_text = ""
 solid = false
 interactive = true
-reach = Vector2(44, 80)
+reach = Vector2(24, 80)
 art = null
 art_rect = Rect2(0, 0, 0, 0)
 art_modulate = Color(1, 1, 1, 1)

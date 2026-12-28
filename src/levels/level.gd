@@ -31,6 +31,8 @@ var neighborhood_map: NeighborhoodMap
 ## The same button everywhere else that can be walked: a page naming the
 ## place ([MapAreas]). Null where there is a neighborhood map.
 var area_map: AreaMap
+## The brothers' car, on the Whitestone streets ([CarStops]); null elsewhere.
+var car_stops: CarStops
 
 
 func _ready() -> void:
@@ -71,6 +73,12 @@ func _ready() -> void:
 		var tools: CanvasLayer = (load("res://src/debug/dev_menu.gd") as GDScript).new() as CanvasLayer
 		tools.set(&"level", self)
 		add_child(tools)
+	# Before the player is placed: a drive arrives at the car's own spawn.
+	if CarStops.stops_in(scene_file_path):
+		car_stops = CarStops.new()
+		car_stops.name = "CarStops"
+		add_child(car_stops)
+		car_stops.setup(self)
 	if is_resuming():
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false
@@ -84,6 +92,8 @@ func _ready() -> void:
 		if spawn != null:
 			place_player(spawn)
 			_carry_on_across_seam(spawn)
+			if car_stops != null and spawn.id == CarStops.SPAWN:
+				car_stops.seat_companion()
 		else:
 			push_warning("%s has no spawn point %s" % [scene_file_path, GameState.spawn])
 	elif not scene_file_path.is_empty():
@@ -94,6 +104,7 @@ func _ready() -> void:
 		GameState.set_flag(place.found_flag())
 		_count_visit(place)
 		_apply_access(place)
+		player.can_run = place.map_id_of(scene_file_path) != ""
 		neighborhood_map = NeighborhoodMap.new()
 		neighborhood_map.name = "NeighborhoodMap"
 		neighborhood_map.setup(self, place)

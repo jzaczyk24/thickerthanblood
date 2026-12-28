@@ -157,8 +157,6 @@ func _west() -> void:
 	_player.position = Vector2(right - 56.0, 10 * TILE + 16.0)
 
 	var car_cell: Vector2i = _spot(data, "car")
-	var car: Node2D = _car("DiStefanoCar", Vector2(car_cell * TILE) + Vector2(0, 60), true, "the brothers' car", true, ALEX_CAR)
-	_gate(car, &"", &"whitestone_car_parked_east")
 	Parts.add_spawn(_root, _world, &"car_west", Vector2(car_cell.x * TILE, 10 * TILE + 16.0), Vector2.DOWN)
 
 	_street_prop("Payphone", "props/payphone.png", _cell_base(_spot(data, "payphone")) + Vector2(0, -2), Vector2i(20, 78), 6.0)
@@ -192,8 +190,6 @@ func _east() -> void:
 	_callback(Vector2(bakery.x * TILE + 28.0, (bakery.y + 1) * TILE) - (load(FRAMING) as StreetHockeyFraming).landmark_offset)
 
 	var car_cell: Vector2i = _spot(data, "car")
-	var car: Node2D = _car("DiStefanoCar", Vector2(car_cell * TILE) + Vector2(0, 60), true, "the brothers' car", true, ALEX_CAR)
-	_gate(car, &"whitestone_car_parked_east", &"")
 	Parts.add_spawn(_root, _world, &"car_east", Vector2(car_cell.x * TILE, 10 * TILE + 16.0), Vector2.DOWN)
 
 	# The lawn chair summit.

@@ -3,6 +3,7 @@
 [ext_resource type="TileSet" path="res://assets/environment/whitestone/street.tres" id="1_nmv38"]
 [ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="2_kvnvj"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/shops/freddys_east.png" id="3_cn2ud"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/props/carpet_front.png" id="7_carpet"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/lamp_150.png" id="4_v0dm3"]
 [ext_resource type="Script" path="res://src/world/props/lamp_sign.gd" id="5_fd7ab"]
 [ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/mums.png" id="6_d19be"]
@@ -24,6 +25,11 @@ tile_set = ExtResource("1_nmv38")
 [node name="Freddys" parent="." unique_id=532548466 instance=ExtResource("2_kvnvj")]
 position = Vector2(672, 1664)
 texture = ExtResource("3_cn2ud")
+base = Vector2i(0, 128)
+
+[node name="CarpetFront" parent="." instance=ExtResource("2_kvnvj")]
+position = Vector2(672, 1664)
+texture = ExtResource("7_carpet")
 base = Vector2i(0, 128)
 
 [node name="Lamp" parent="." unique_id=2095407117 instance=ExtResource("2_kvnvj")]

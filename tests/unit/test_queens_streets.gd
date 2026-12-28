@@ -111,7 +111,7 @@ func test_the_car_drives_to_each_venue_and_its_door_lets_out_there() -> void:
 		var street: String = _street(WhitestoneStreet.HOODS[venue])
 		tree.change_scene_to_file(WhitestoneStreet.WEST_LEVEL)
 		var home: WhitestoneStreet = await _wait_for(WhitestoneStreet.WEST_LEVEL) as WhitestoneStreet
-		home.drive_to(venue)
+		home.car_stops.drive_to_queens(venue)
 		var level: QueensStreet = await _wait_for(street) as QueensStreet
 		assert_true(level.find_spawn(&"car") != null and level.find_spawn(venue) != null, String(venue))
 		var door: Door = level.get_node("World/Door_" + String(venue))
@@ -126,7 +126,7 @@ func test_the_car_drives_to_each_venue_and_its_door_lets_out_there() -> void:
 func test_the_parked_car_drives_home_and_malbas_gate_opens() -> void:
 	tree.change_scene_to_file(WhitestoneStreet.WEST_LEVEL)
 	var home: WhitestoneStreet = await _wait_for(WhitestoneStreet.WEST_LEVEL) as WhitestoneStreet
-	home.drive_to(&"malba")
+	home.car_stops.drive_to_queens(&"malba")
 	var level: QueensStreet = await _wait_for(_street("malba")) as QueensStreet
 	var shut: CollisionShape2D = level.get_node("World/Gate/Body/Base1")
 	assert_true(not shut.disabled, "the gate starts closed")

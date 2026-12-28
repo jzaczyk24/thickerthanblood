@@ -50,6 +50,14 @@ const START: String = MORALES_HOUSE
 const STREET_CUE: StringName = &"150th_street"
 const STREET_CUE_FADE: float = 0.4
 
+## The Malba house's music by story state (Whitestone 09): the first evening,
+## the return for the clothes, and 2002. Each falls back to the established
+## house cue until the soundtrack has one by that name.
+const MALBA_EARLY: StringName = &"malba_1990"
+const MALBA_RETURN: StringName = &"malba_return"
+const MALBA_2002: StringName = &"malba_2002"
+const HOUSE_CUE: StringName = &"under_my_roof"
+
 ## The main dialogue file for this place.
 @export_file("*.txt") var dialogue_path: String = ""
 ## 1990: Sergio and Alex use their sixteen-year-old sheets.
@@ -135,6 +143,11 @@ func say(section: StringName, path: String = "") -> void:
 	dialogue_box.play(_scripts[file], section)
 	if dialogue_box.is_open():
 		await dialogue_box.closed
+
+
+## [param cue] if the soundtrack has it, else the house cue.
+func malba_cue(cue: StringName) -> StringName:
+	return cue if MusicManager.manifest.has_cue(cue) else HOUSE_CUE
 
 
 ## Stops the player for a staged moment.

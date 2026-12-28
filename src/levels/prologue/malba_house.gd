@@ -17,8 +17,6 @@ extends PrologueScene
 
 const RIDE: String = "res://data/dialogue/prologue_6_the_ride.txt"
 const LATER: String = "res://data/dialogue/prologue_7_twelve_years.txt"
-## The established Malba cue, cue 06 (not the Game Over piano).
-const HOUSE_CUE: StringName = &"under_my_roof"
 const HOUSE_CUE_FADE: float = 2.5
 ## On the first evening it is there as he walks in, held under the keys, the
 ## groceries and the phone, and gone before the stereo.
@@ -117,7 +115,7 @@ func _evening() -> void:
 	_keys.set_present(false)
 	_phone.set_interactive(true)
 	_phone.used.connect(func(_by: Node2D) -> void: _call_home())
-	MusicManager.play(HOUSE_CUE, EVENING_FADE, EVENING_DB)
+	MusicManager.play(malba_cue(MALBA_EARLY), EVENING_FADE, EVENING_DB)
 	await fade_in(1.0)
 	# Ettore comes in with a bag of groceries and hooks his keys by the door.
 	_carry_groceries(true)
@@ -271,7 +269,7 @@ func _bag() -> void:
 	carry("BAG")
 	_stairs_zone.enabled = true
 	# The house comes back up with him; it runs on upstairs, unbroken.
-	MusicManager.play(HOUSE_CUE, HOUSE_CUE_FADE)
+	MusicManager.play(malba_cue(MALBA_RETURN), HOUSE_CUE_FADE)
 	await fade_in(1.0)
 	unlock()
 
@@ -281,7 +279,7 @@ func _bag() -> void:
 func _twelve_years_later() -> void:
 	# The keys were the cut; the house cue comes in under them.
 	MusicManager.stop(0.0)
-	MusicManager.play(HOUSE_CUE, HOUSE_CUE_FADE)
+	MusicManager.play(malba_cue(MALBA_2002), HOUSE_CUE_FADE)
 	# Ettore has his own 2002 art.
 	var ettore_2002: SpriteFrames = load(CAST_DIR + "ettore_2002_frames.tres")
 	_ettore.frames = ettore_2002
@@ -300,6 +298,7 @@ func _twelve_years_later() -> void:
 	_wash()
 	_cabinet.interactable.prompt_verb = "Get plates"
 	_by_sink.interactable.prompt_verb = "Set down"
+	_hook.interactable.prompt_verb = "Hang keys"
 	_hook.used.connect(func(_by: Node2D) -> void: _hang_keys())
 	_mirror_zone.entered.connect(func(_p: Player) -> void: _pass_the_mirror())
 	_alex.talked.connect(_check_watch)
@@ -349,12 +348,26 @@ func _hang_keys() -> void:
 	if GameState.is_flag_set(&"pro_keys_hung"):
 		return
 	GameState.set_flag(&"pro_keys_hung")
+	lock()
 	_keys.set_present(true)
-	PlaceholderSfx.play(self, &"keys", -14.0)
+	PlaceholderSfx.play(self, &"keys", -6.0)
 	_hook.set_interactive(false)
 	_cabinet.set_interactive(true)
+	await _swing_the_keys()
 	await _ask_for_the_plates()
+	unlock()
 	_mirror_zone.enabled = true
+
+
+## The keys swing on the hook and settle, so they're seen and heard before
+## anyone speaks.
+func _swing_the_keys() -> void:
+	var art: Sprite2D = _keys.art_sprite
+	var home: Vector2 = art.position
+	var swing: Tween = create_tween()
+	for offset: float in [2.0, -2.0, 1.0, -1.0, 0.0]:
+		swing.tween_property(art, ^"position", home + Vector2(offset, 0.0), 0.15)
+	await swing.finished
 
 
 ## Ettore, still at the sink, with a look up at the cupboard. Said once.
