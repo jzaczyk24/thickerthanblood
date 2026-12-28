@@ -38,9 +38,8 @@ button presses were scripted.
 
 ## Tests
 
-Full suite: 1243 passed, 0 failed. Two older tests logged script errors while passing because the
-car is no longer in the scene files; both now build it first and were re-run clean, along with
-the street and art tests after the Jimmy's split. `tools/ttb.sh validate` passes.
+Full suite on d735733, after merging #86 at 1348cf8: 1245 passed, 0 failed, no script errors.
+`tools/ttb.sh validate` passes.
 
 ## Audio
 
