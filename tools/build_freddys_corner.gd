@@ -85,6 +85,15 @@ func _initialize() -> void:
 	freddys.set(&"texture", load(ART + "shops/freddys_east.png"))
 	freddys.set(&"base", Vector2i(0, FREDDYS_RISE))
 	_own(root, root, freddys)
+	# The building is split in two (James, 2026-12-28): the carpet store has
+	# the 14th Avenue corner, Jimmy's the half toward the middle of the block.
+	# A placeholder front over the corner half until there is painted art.
+	var carpet: Node2D = prop_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	carpet.name = "CarpetFront"
+	carpet.position = freddys.position
+	carpet.set(&"texture", load("res://assets/placeholder/props/carpet_front.png"))
+	carpet.set(&"base", Vector2i(0, FREDDYS_RISE))
+	_own(root, root, carpet)
 	for spec: Array in PROPS:
 		var prop: Node2D = prop_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 		prop.name = spec[0]

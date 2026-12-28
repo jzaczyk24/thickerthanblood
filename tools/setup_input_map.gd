@@ -35,6 +35,12 @@ func _initialize() -> void:
 	_set_action(&"menu_open", DEFAULT_DEADZONE, [
 		_key(KEY_TAB), _key(KEY_ESCAPE), _joy_button(JOY_BUTTON_START),
 	])
+	# Walking the neighborhood: run while held, or as a toggle (RunSettings).
+	# The right shoulder is free on foot; menus and combat use it for their own
+	# things and nothing confirms with it.
+	_set_action(&"run", DEFAULT_DEADZONE, [
+		_key(KEY_SHIFT), _joy_button(JOY_BUTTON_RIGHT_SHOULDER),
+	])
 	_set_action(&"map_open", DEFAULT_DEADZONE, [
 		_key(KEY_M), _joy_button(JOY_BUTTON_Y),
 	])

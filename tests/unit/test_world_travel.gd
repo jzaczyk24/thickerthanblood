@@ -65,16 +65,15 @@ func test_a_new_destination_file_is_offered_without_code() -> void:
 	GameState.set_flag(&"test_spot_known")
 	var open: Array[TravelDestination] = WorldTravel.open_destinations()
 	assert_eq(open.size(), 1)
-	var script := DialogueScript.parse("== start\n-> queens\n" + WorldTravel.menu_sections(open))
-	assert_eq(Array(script.errors), [])
+	assert_eq(CarMenu.queens_destinations(), open, "the car menu offers it")
 	DirAccess.remove_absolute(FIXTURE_DIR + "test_spot.tres")
 
 
-func test_the_menu_parses_and_pages_every_destination() -> void:
-	var script := DialogueScript.parse(WhitestoneStreet.drive_prompt())
-	assert_eq(Array(script.errors), [])
+func test_the_car_menu_offers_every_destination_whose_gate_is_met() -> void:
+	var listed: Array[TravelDestination] = CarMenu.queens_destinations()
+	assert_eq(listed, WorldTravel.open_destinations())
 	for entry: TravelDestination in WorldTravel.get_all():
-		assert_true(WhitestoneStreet.DRIVE_PROMPT.contains("~ do drive_to_%s\n" % entry.id), String(entry.id))
+		assert_eq(listed.has(entry), Requirements.met(entry.requires), String(entry.id))
 
 
 func test_conditions() -> void:

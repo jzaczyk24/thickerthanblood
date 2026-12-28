@@ -44,4 +44,4 @@ Ettore (sorrow): Yes.
 # Alex pulls the folded clothes onto his lap.
 == stay_up
 Alex (pleading): Pop, can you stay up here?
-Ettore (sorrow): Yeah. Move over.
+Ettore (sorrow): Of course, I’ll be right here.

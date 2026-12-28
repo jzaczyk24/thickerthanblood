@@ -32,6 +32,13 @@ const LOU_CART: Vector2 = Vector2(480, 268)
 const SELLER_CART: Vector2 = Vector2(1268, 268)
 ## How far the car moves to sit outside the Morales house.
 const CAR_AT_HOUSE: float = -600.0
+## Ettore's arrival: the Adler B32 drives in from the west, out of shot, brakes
+## to its place by the bakery and only then does he get out.
+const CAR_ARRIVES_FROM: float = -700.0
+const CAR_DRIVE_SECONDS: float = 2.4
+## Where he appears, by the driver's door, and where he ends up waiting.
+const ETTORE_GETS_OUT: Vector2 = Vector2(930, 372)
+const ETTORE_WAITS: Vector2 = Vector2(976, 344)
 ## Where the passing car waits, from the curb anchor: in frame, short of the net.
 const CAR_STOP_OFFSET_X: float = -200.0
 ## How far below the framing's lane the 1990 car drives, so that at
@@ -39,7 +46,8 @@ const CAR_STOP_OFFSET_X: float = -200.0
 const CAR_LANE_DROP: float = 20.0
 ## Where Sergio and Alex start their shift, from the curb anchor.
 const SHIFT_SPOT: Vector2 = Vector2(-70, 44)
-const ALEX_SHIFT_SPOT: Vector2 = Vector2(-110, 90)
+## Alex sits the shift out on the sidewalk, watching, clear of the puck.
+const ALEX_WATCH_SPOT: Vector2 = Vector2(-70, -30)
 ## Where they stand to see Lou once the game is over.
 const HANDOFF_SPOT: Vector2 = Vector2(-70, 18)
 ## How far inside the shot the player is kept while the game is on.
@@ -387,9 +395,9 @@ func _take_a_shift() -> void:
 	lock()
 	hold_alex()
 	await walk_player_to(FRAMING.curb_anchor + SHIFT_SPOT, 130.0, Vector2.DOWN)
-	await _walk_alex_to(FRAMING.curb_anchor + ALEX_SHIFT_SPOT, 130.0)
-	alex.face(Vector2.RIGHT)
-	release_alex()
+	# Held there until the net is back: he only steps in to carry it.
+	await _walk_alex_to(FRAMING.curb_anchor + ALEX_WATCH_SPOT, 130.0)
+	alex.face(Vector2.DOWN)
 	GameState.set_flag(&"pro_hockey_sticks")
 	hockey = Hockey.PLAYING
 	_shift_time = 0.0
@@ -419,6 +427,9 @@ func _in_limits(point: Vector2) -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
+	# The street is open to run on, except through the hockey shift and with
+	# the hand truck in hand.
+	player.can_run = (hockey == Hockey.OFF or hockey == Hockey.DONE) and not (cart != null and cart.is_pushed())
 	match hockey:
 		Hockey.PLAYING:
 			_play(delta)
@@ -477,8 +488,6 @@ func _play(delta: float) -> void:
 	_shift_time += delta
 	if _puck.touch(player.global_position, player.facing):
 		PlaceholderSfx.play(self, &"puck", -12.0)
-	if alex != null and _puck.touch(alex.global_position, _puck.global_position - alex.global_position):
-		PlaceholderSfx.play(self, &"puck", -14.0)
 	if _puck.is_in(_goal_mouth()):
 		goals += 1
 		PlaceholderSfx.play(self, &"click", -8.0)
@@ -583,7 +592,6 @@ func _goal_at_curb() -> void:
 	hockey = Hockey.PUT_BACK
 	_post_west.set_interactive(true)
 	_post_east.set_interactive(true)
-	release_alex()
 	show_hint(&"post_first", 0.0)
 	unlock()
 
@@ -593,7 +601,6 @@ func _goal_at_curb() -> void:
 func _goal_back() -> void:
 	_drag_toward = 0.0
 	lock()
-	release_alex()
 	_puck.drop(FRAMING.goal_play() + FRAMING.faceoff_offset)
 	_puck.visible = true
 	_complete_hockey()
@@ -699,7 +706,59 @@ func _load_stereo() -> void:
 	set_cart_place("seller", cart.cargo)
 	cart.grabbable = true
 	_refresh_cart_offer()
+	await _ettore_pulls_up()
+
+
+## Played once, when the stereo goes on the cart. A press skips to the end;
+## either way the car, Ettore and the flags finish the same.
+func _ettore_pulls_up() -> void:
+	lock()
+	var props: Array[StoryProp] = [_car, _trunk, _car_door]
+	var homes: Array[Vector2] = []
+	for prop: StoryProp in props:
+		homes.append(prop.global_position)
+	# A fixed shot of where he'll stop, so the car drives into it.
+	var shot := Node2D.new()
+	shot.name = "CarShot"
+	shot.position = homes[0]
+	add_child(shot)
+	await _glide_camera(shot)
+	# Only the car is seen on the way in; its collision waits until it stops.
+	_car.set_present(true)
+	(_car.get_node(^"Collision") as CollisionShape2D).set_deferred(&"disabled", true)
+	_car.global_position = homes[0] + Vector2(CAR_ARRIVES_FROM, 0.0)
+	_car.reset_physics_interpolation()
+	PlaceholderSfx.play(self, &"engine", -10.0)
+	var drive: Tween = create_tween()
+	drive.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	drive.tween_property(_car, ^"global_position", homes[0], CAR_DRIVE_SECONDS) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var guard := PressGuard.new()
+	guard.arm(&"interact")
+	guard.arm(&"cancel")
+	var skipped: bool = false
+	while drive.is_running() and not skipped:
+		await get_tree().physics_frame
+		skipped = guard.take(&"interact") or guard.take(&"cancel")
+	drive.kill()
+	for i: int in props.size():
+		props[i].global_position = homes[i]
+		props[i].reset_physics_interpolation()
+	if not skipped:
+		PlaceholderSfx.play(self, &"bump", -14.0)
+		await wait(0.4)
 	_show_car(true)
+	if not skipped:
+		PlaceholderSfx.play(self, &"click", -10.0)
+		_ettore.global_position = ETTORE_GETS_OUT
+		_ettore.reset_physics_interpolation()
+		await _ettore.walk_to(ETTORE_WAITS, 50.0)
+	_ettore.global_position = ETTORE_WAITS
+	_ettore.reset_physics_interpolation()
+	_ettore.face(Direction8.WEST)
+	await _glide_camera(player)
+	shot.queue_free()
+	unlock()
 
 
 ## The one test behind both the "Load stereo" prompt and the delivery: the

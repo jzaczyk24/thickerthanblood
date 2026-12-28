@@ -89,3 +89,11 @@ Nothing was rescaled or repainted. In priority order for a first-time player:
 The replacement art in `docs/pt07` (jersey, cooler and aisles, deli case, sedan, barber stations,
 convoy trucks, cart) is placed. Still open: James to confirm who the apartment's personal-story
 neighbor is (pt07 suggests reusing neighbor A), so that interaction keeps its placeholder box.
+
+## Jimmy's building split (Whitestone 09, 2026-12-28)
+
+The corner building on 150th St at 14th Ave is two shops under one red awning: a carpet store on
+the corner and Jimmy's on the half toward the middle of the block, next to the deli (James's
+street photo). `assets/placeholder/props/carpet_front.png` covers the 14th Ave face of
+`shops/freddys_east.png`, which is unchanged. Wanted: a painted version of that building with the
+carpet storefront, same 192 x 352 canvas and door position.

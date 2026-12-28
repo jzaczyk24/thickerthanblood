@@ -343,7 +343,7 @@ func test_overheard_talk_never_stops_the_player() -> void:
 func test_car_drives_east_and_game_on_comes_through_the_window() -> void:
 	var west: WhitestoneStreet = await _go(WEST) as WhitestoneStreet
 	assert_true((west.get_node(^"%DiStefanoCar") as CanvasItem).visible)
-	west.drive()
+	west.car_stops.drive_to_stop(CarStops.EAST_STOP)
 	var east: WhitestoneStreet = await _await_scene(EAST) as WhitestoneStreet
 	var callback: CarCallback = east.get_node(^"%CarCallback")
 	assert_true(callback.playing or callback.beats.has("done"))
@@ -358,7 +358,7 @@ func test_car_drives_east_and_game_on_comes_through_the_window() -> void:
 	assert_true((east.get_node(^"%DiStefanoCar") as CanvasItem).visible, "parked on the east end now")
 	for flag: StringName in GameState.get_flags():
 		assert_true(not String(flag).begins_with("achievement"), "no achievement")
-	east.drive()
+	east.car_stops.drive_to_stop(CarStops.WEST_STOP)
 	var west_again: Level = await _await_scene(WEST)
 	assert_true(west_again != null)
 	west_again.free()

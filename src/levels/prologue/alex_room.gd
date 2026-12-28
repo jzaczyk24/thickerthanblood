@@ -267,8 +267,9 @@ func _sit_down() -> void:
 	await wait(0.8)
 	await say(&"stay_up")
 	lock()
-	# "Move over": Alex shifts along to make the room, so Sergio stays put
-	# beside Ettore.
+	# A beat on Ettore's promise to stay, then Alex shifts along to make the
+	# room on his own, so Sergio stays put beside Ettore.
+	await wait(0.5)
 	var shift: Tween = create_tween().set_parallel()
 	shift.tween_property(_alex, ^"global_position:x", ALEX_SEAT.x + 6.0, 0.6)
 	shift.tween_property(_laundry, ^"global_position:x", ALEX_SEAT.x + 6.0, 0.6)

@@ -92,10 +92,8 @@ func test_every_challenge_is_offered_by_someone_you_can_reach() -> void:
 func test_car_reaches_every_venue_and_their_doors_come_back_by_the_car() -> void:
 	var west: String = _read(WEST)
 	assert_true(west.contains("car_west"))
-	var prompt := DialogueScript.parse(WhitestoneStreet.DRIVE_PROMPT)
-	assert_true(prompt.is_valid(), "\n".join(prompt.errors))
 	for venue: StringName in WhitestoneStreet.VENUES:
-		assert_true(WhitestoneStreet.DRIVE_PROMPT.contains("~ do drive_to_%s\n" % venue), "%s is a destination" % venue)
+		assert_true(WorldTravel.find(venue) != null, "%s is a destination" % venue)
 		var path: String = WhitestoneStreet.venue_path(venue)
 		assert_true(ResourceLoader.exists(path), path)
 		var level: Level = (load(path) as PackedScene).instantiate() as Level
@@ -106,14 +104,16 @@ func test_car_reaches_every_venue_and_their_doors_come_back_by_the_car() -> void
 		assert_eq(door.get(&"target_level"), out)
 		assert_eq(door.get(&"target_spawn"), &"car_west" if hood == "" else venue)
 		level.free()
-	var street := WhitestoneStreet.new()
-	GameState.set_flag(WhitestoneStreet.PARKED_EAST)
-	street.drive_to(&"ems_station")
+	var car := CarStops.new()
+	car.level = Level.new()
+	CarStops.park(CarStops.EAST_STOP)
+	car.drive_to_queens(&"ems_station")
 	assert_eq(GameState.level_path, WhitestoneStreet.venue_path(&"ems_station"))
-	street.drive_to(&"astoria_gym")
+	car.drive_to_queens(&"astoria_gym")
 	assert_eq(GameState.level_path, WhitestoneStreet.HOOD_DIR + "astoria.tscn")
-	assert_true(not GameState.is_flag_set(WhitestoneStreet.PARKED_EAST), "the car comes back to the west end")
-	street.free()
+	assert_eq(CarStops.current(), CarStops.WEST_STOP, "the car comes back to the west end")
+	car.level.free()
+	car.free()
 
 
 func test_every_reward_comes_from_a_challenge_or_a_story() -> void:

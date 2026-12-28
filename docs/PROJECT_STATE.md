@@ -4,9 +4,13 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-27._
+_Last updated: 2026-12-28._
 
 ## Active work
+
+Whitestone 09 ([report](pt09/WHITESTONE_09.md)) is stacked on #86: run, curb stops for Alex's car
+(ADR 0046), family staging, the approved music cues and the Pippo objective. The corner half of Jimmy's
+building is now a carpet store (placeholder front). Awaiting a physical Steam Controller check.
 
 PR 86 includes the [Whitestone 09 music selections](MUSIC.md) approved by James.
 Cue 06 stays with the 1990 bag return. Cue 24 starts in 2002. The earlier signed

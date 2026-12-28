@@ -57,7 +57,7 @@ func ask_to_drive() -> void:
 
 
 func drive_home() -> void:
-	GameState.set_flag(WhitestoneStreet.PARKED_EAST, false)
+	CarStops.park(CarStops.WEST_STOP)
 	GameState.set_location(WhitestoneStreet.WEST_LEVEL, &"car_west")
 	if is_inside_tree():
 		get_tree().change_scene_to_file.call_deferred(WhitestoneStreet.WEST_LEVEL)

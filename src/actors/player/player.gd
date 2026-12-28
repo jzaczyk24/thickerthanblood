@@ -43,6 +43,12 @@ var controls_enabled: bool:
 ## cycle plays during a staged move.
 var scripted_moving: bool = false
 
+## Whether this place is one to run in: the neighborhood streets. Set by the
+## level; rooms, menus and staged moments stay at walking pace.
+var can_run: bool = false
+## True on the ticks the player is running.
+var running: bool = false
+
 var _locks: Dictionary[StringName, bool] = {}
 ## The movement held when the player was put where they are, until let go.
 var _carried_input: Vector2 = Vector2.ZERO
@@ -54,12 +60,17 @@ var _carried_input: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	RunSettings.ensure_loaded()
 	_sprite.show_state(get_facing_index(), false)
 
 
 func _physics_process(_delta: float) -> void:
 	var direction: Vector2 = Direction8.snap(read_move_input()) if controls_enabled else Vector2.ZERO
-	velocity = direction * move_speed
+	if controls_enabled and can_run and RunSettings.toggle and Input.is_action_just_pressed(&"run"):
+		RunSettings.toggled_on = not RunSettings.toggled_on
+	running = direction != Vector2.ZERO and can_run and wants_to_run()
+	velocity = direction * move_speed * (RunSettings.MULTIPLIER if running else 1.0)
+	_sprite.speed_scale = RunSettings.MULTIPLIER if running else 1.0
 	if direction != Vector2.ZERO:
 		facing = direction
 	_release_carried_input()
@@ -71,6 +82,10 @@ func _physics_process(_delta: float) -> void:
 	_sprite.show_state(get_facing_index(), direction != Vector2.ZERO or scripted_moving)
 	if controls_enabled and Input.is_action_just_pressed(&"interact"):
 		try_interact()
+
+
+func wants_to_run() -> bool:
+	return RunSettings.toggled_on if RunSettings.toggle else Input.is_action_pressed(&"run")
 
 
 ## Stops movement and interaction until every holder has unlocked, so a

@@ -26,7 +26,7 @@ const Q14_VISITS_BEFORE_LIFT: int = 3
 const CODE_FLAGS: Array[StringName] = [
 	&"summit_has_coffee", &"has_missing_delivery", &"has_darius_stock",
 	&"amb_q14_line", &"amb_q14_visits", &"amb_q14_lift_ready", &"barber_heard_this_visit",
-	&"whitestone_car_parked_east", QuestEvents.OVERNIGHT, TUNA_WAIVED,
+	&"whitestone_car_parked_east", &"whitestone_car_stop", QuestEvents.OVERNIGHT, TUNA_WAIVED,
 ]
 const CODE_PREFIXES: Array[String] = ["quest_", "training_", "bond_rank_", "looted_", "acquired_",
 	"challenge_", "lesson_today_", "lessons_done_", "mastered_", "completed_", "completion_",

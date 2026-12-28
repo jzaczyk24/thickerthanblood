@@ -31,9 +31,14 @@ func test_prompt_sits_above_the_taller_head() -> void:
 
 
 func test_parked_cars_are_drawn_at_vehicle_scale() -> void:
+	# The brothers' car is built where it is parked, so park it on this block.
+	GameState.reset()
+	CarStops.park(CarStops.EAST_STOP)
 	var street: Node = (load(STREET) as PackedScene).instantiate()
+	scratch.add_child(street)
 	for car_name: String in ["DiStefanoCar", "AlarmCar"]:
 		var car: Node = street.find_child(car_name, true, false)
 		assert_eq((car.get_node(^"Art") as Sprite2D).scale, Vector2.ONE * MapScale.VEHICLE, car_name)
 		assert_almost_eq((car.get(&"size") as Vector2).x, 120.0 * MapScale.VEHICLE, 0.01, "footprint to match")
 	street.free()
+	GameState.reset()

@@ -302,6 +302,7 @@ func _twelve_years_later() -> void:
 	_wash()
 	_cabinet.interactable.prompt_verb = "Get plates"
 	_by_sink.interactable.prompt_verb = "Set down"
+	_hook.interactable.prompt_verb = "Hang keys"
 	_hook.used.connect(func(_by: Node2D) -> void: _hang_keys())
 	_mirror_zone.entered.connect(func(_p: Player) -> void: _pass_the_mirror())
 	_alex.talked.connect(_check_watch)
@@ -351,12 +352,26 @@ func _hang_keys() -> void:
 	if GameState.is_flag_set(&"pro_keys_hung"):
 		return
 	GameState.set_flag(&"pro_keys_hung")
+	lock()
 	_keys.set_present(true)
-	PlaceholderSfx.play(self, &"keys", -14.0)
+	PlaceholderSfx.play(self, &"keys", -6.0)
 	_hook.set_interactive(false)
 	_cabinet.set_interactive(true)
+	await _swing_the_keys()
 	await _ask_for_the_plates()
+	unlock()
 	_mirror_zone.enabled = true
+
+
+## The keys swing on the hook and settle, so they're seen and heard before
+## anyone speaks.
+func _swing_the_keys() -> void:
+	var art: Sprite2D = _keys.art_sprite
+	var home: Vector2 = art.position
+	var swing: Tween = create_tween()
+	for offset: float in [2.0, -2.0, 1.0, -1.0, 0.0]:
+		swing.tween_property(art, ^"position", home + Vector2(offset, 0.0), 0.15)
+	await swing.finished
 
 
 ## Ettore, still at the sink, with a look up at the cupboard. Said once.

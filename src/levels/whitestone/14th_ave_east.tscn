@@ -273,31 +273,6 @@ texture = ExtResource("19_irdea")
 
 [node name="CameraPoint" type="Marker2D" parent="World/CarCallback" unique_id=26995713]
 
-[node name="DiStefanoCar" parent="World" unique_id=631373829 instance=ExtResource("14_boesr")]
-unique_name_in_owner = true
-position = Vector2(1600, 477.6)
-script = ExtResource("15_txwtd")
-label_text = "the brothers' car"
-solid = true
-interactive = true
-reach = Vector2(220, 160)
-art = null
-art_rect = Rect2(0, 0, 0, 0)
-art_modulate = Color(1, 1, 1, 1)
-size = Vector2(192, 89.6)
-footprint_height = 89.6
-color = Color(0, 0, 0, 0)
-
-[node name="Art" type="Sprite2D" parent="World/DiStefanoCar" unique_id=32476268]
-position = Vector2(0, -48)
-rotation = -1.5707964
-scale = Vector2(1.6, 1.6)
-texture = ExtResource("19_irdea")
-
-[node name="FlagGate" type="Node" parent="World/DiStefanoCar" unique_id=951473482]
-script = ExtResource("20_vy1d0")
-show_if = &"whitestone_car_parked_east"
-
 [node name="Spawn_car_east" type="Marker2D" parent="World" unique_id=1511339409]
 position = Vector2(1600, 336)
 script = ExtResource("8_skpo8")

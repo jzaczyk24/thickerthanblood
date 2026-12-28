@@ -9,12 +9,17 @@ const EAST: String = "res://src/levels/whitestone/14th_ave_east.tscn"
 
 
 func test_the_brothers_parked_and_driving_car_is_the_adler() -> void:
+	# Parked, it is built on whichever block it was left ([CarStops]).
 	for path: String in [WEST, EAST]:
+		GameState.reset()
+		CarStops.park(CarStops.WEST_STOP if path == WEST else CarStops.EAST_STOP)
 		var street: Node = (load(path) as PackedScene).instantiate()
+		scratch.add_child(street)
 		var art: Sprite2D = street.get_node(^"World/DiStefanoCar/Art")
 		assert_eq(art.texture.resource_path, ADLER, path)
 		assert_eq(art.scale, Vector2.ONE * MapScale.VEHICLE)
 		street.free()
+	GameState.reset()
 	var east: Node = (load(EAST) as PackedScene).instantiate()
 	var driven: Sprite2D = east.get_node(^"World/CarCallback/Car")
 	assert_eq(driven.texture.resource_path, ADLER, "the hockey drive")
