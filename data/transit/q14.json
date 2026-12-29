@@ -3,6 +3,6 @@
  "note": "Whitestone: the 150th Street stop by 14th Avenue, where the Q14 woman waits. Flushing: the route's downtown terminus, Roosevelt Avenue and Union Street (the pre-2010 stop list; no dated 2002 map was found). 'pole' is the boarding point and 'arrive' where one steps off, both in map pixels.",
  "stops": [
   {"id": "whitestone", "to": "flushing", "line": "Take the Q14 to Flushing.", "scene": "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn", "pole": [912, 2528], "arrive": [912, 2480], "spawn": "q14"},
-  {"id": "flushing", "to": "whitestone", "line": "Take the Q14 to Whitestone.", "scene": "res://src/levels/queens/streets/flushing.tscn", "pole": [19152, 17936], "arrive": [19104, 17904], "spawn": "q14"}
+  {"id": "flushing", "to": "whitestone", "line": "Take the Q14 to Whitestone.", "scene": "res://src/levels/queens/streets/flushing.tscn", "pole": [19152, 17936], "arrive": [19056, 17904], "spawn": "q14"}
  ]
 }

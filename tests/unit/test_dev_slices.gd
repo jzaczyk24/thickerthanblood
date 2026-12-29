@@ -140,3 +140,10 @@ func test_dev_fights_load_and_name_enemies() -> void:
 		var fight: EncounterData = load("res://data/dev/flushing/%s.tres" % id) as EncounterData
 		assert_true(fight != null, id)
 		assert_eq(fight.enemies.size(), {"two": 2, "three": 3, "four": 4}[id], id)
+
+
+func test_flushing_repeats_with_the_same_seed_and_guides_stay_in_development() -> void:
+	Slices.start(&"flushing")
+	assert_eq(TrafficDirector.qa_seed, 2002)
+	DevBuild.leave()
+	assert_eq(TrafficDirector.qa_seed, 0)

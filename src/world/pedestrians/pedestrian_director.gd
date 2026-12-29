@@ -19,6 +19,15 @@ const SCREEN := Vector2(352, 216)
 const FORGET := Vector2(640, 420)
 const SPAWNS_PER_TICK: int = 2
 const DELIVERY_LOOK: String = "porter"
+## Opposite flows keep to their own side of a sidewalk.
+const BAND: float = 14.0
+## Feet closer than this, across and in depth, are one on top of the other:
+## about a shoulder's width.
+const SHOULDER := Vector2(28.0, 14.0)
+## How long someone is held up behind another before they just carry on.
+const PATIENCE: float = 1.2
+## Nobody wears what someone this close is wearing.
+const SAME_LOOK: float = 120.0
 
 ## Sidewalk centre lines, each two points.
 @export var routes: Array[PackedVector2Array] = []
@@ -31,6 +40,22 @@ const DELIVERY_LOOK: String = "porter"
 @export var groups: PackedVector2Array = PackedVector2Array()
 ## Delivery loops: two or more points each.
 @export var deliveries: Array[PackedVector2Array] = []
+
+## Ground nobody is placed on or stands on: the party's arrival, the path west.
+var reserved: Array[Rect2] = []
+## Stair mouths and the like: walkers step round the bottom of them.
+var keepouts: Array[Rect2] = []
+## Where a sidewalk line is shifted onto the painted crosswalk:
+## {axis: "x" or "y", line, from, to, at}.
+var crosswalks: Array[Dictionary] = []
+## Where the party's feet are; walkers pass to one side of them.
+var party: Callable = func() -> Array[Rect2]: return [] as Array[Rect2]
+## The street's traffic; walkers don't step off the kerb in front of it.
+var traffic: Node
+## Fill the whole neighborhood at once, on screen too, before the first look.
+var prewarm: bool = false
+## Passing pairs that stayed face on face for over half a second.
+var overlaps: int = 0
 
 ## Overridable so tests are repeatable.
 var rng := RandomNumberGenerator.new()
@@ -71,11 +96,124 @@ func near_count() -> int:
 
 func _physics_process(delta: float) -> void:
 	var centre: Vector2 = player_position()
-	for node: Node in get_children():
+	var crowd: Array[Node] = get_children()
+	for node: Node in crowd:
 		var person: Node2D = node
-		if not _within(person.position, centre, FORGET) or not person.call(&"step", delta):
+		var shift: Vector2 = person.get(&"shift")
+		if not _within(person.position, centre, FORGET):
 			_drop(person)
+			continue
+		person.position -= shift
+		var alive: bool = true
+		if _may_walk(person, delta):
+			alive = person.call(&"step", delta)
+		var wanted: Vector2 = _shift_for(person)
+		shift = shift.move_toward(wanted, 40.0 * delta)
+		person.position += shift
+		person.set(&"shift", shift)
+		if not alive:
+			_drop(person)
+	_count_overlaps(delta)
+	if prewarm:
+		prewarm = false
+		_warm(centre)
 	_fill(centre)
+
+
+## The next thing they would walk towards, or INF when standing.
+static func _heading(person: Node2D) -> Vector2:
+	var path: PackedVector2Array = person.get(&"path")
+	return Vector2.INF if path.is_empty() else path[0] - person.position
+
+
+## Held at the kerb for traffic, or behind someone going the same way.
+func _may_walk(person: Node2D, delta: float) -> bool:
+	var toward: Vector2 = _heading(person)
+	if toward == Vector2.INF:
+		return true
+	var step: Vector2 = toward.limit_length(float(person.get(&"speed")) * delta)
+	if traffic != null and not traffic.call(&"may_step", person.position, person.position + step + toward.limit_length(12.0)):
+		person.call(&"wait_here")
+		return false
+	var held: float = person.get(&"held")
+	var ahead: Vector2 = person.position + toward.limit_length(SHOULDER.x)
+	for node: Node in get_children():
+		var other: Node2D = node
+		if other == person or absf(other.position.y - ahead.y) >= SHOULDER.y or absf(other.position.x - ahead.x) >= SHOULDER.x * 0.75:
+			continue
+		var theirs: Vector2 = _heading(other)
+		# Only queue behind someone going our way; others are crossed.
+		if theirs != Vector2.INF and theirs.dot(toward) > 0.0 and (other.position - person.position).dot(toward) > 0.0 \
+				and held < PATIENCE:
+			person.set(&"held", held + delta)
+			person.call(&"wait_here")
+			return false
+	person.set(&"held", maxf(0.0, held - delta * 0.5))
+	return true
+
+
+## Off their line: onto the crosswalk, or round a stair mouth.
+func _shift_for(person: Node2D) -> Vector2:
+	var kind: int = person.get(&"kind")
+	if kind != Ped.Kind.WALKER:
+		return Vector2.ZERO
+	var at: Vector2 = person.position - (person.get(&"shift") as Vector2)
+	for walk: Dictionary in crosswalks:
+		var along: float = at.x if walk["axis"] == "x" else at.y
+		var across: float = at.y if walk["axis"] == "x" else at.x
+		if along < float(walk["from"]) or along > float(walk["to"]) or absf(across - float(walk["line"])) > 24.0:
+			continue
+		var move: float = float(walk["at"]) - float(walk["line"])
+		return Vector2(0.0, move) if walk["axis"] == "x" else Vector2(move, 0.0)
+	if not (person.get(&"path") as PackedVector2Array).is_empty():
+		for feet: Rect2 in party.call():
+			var gap: Vector2 = at - (feet.get_center() + Vector2(0, 8))
+			if absf(gap.x) < 48.0 and absf(gap.y) < 24.0:
+				return Vector2(0.0, (1.0 if gap.y >= 0.0 else -1.0) * (26.0 - absf(gap.y)))
+	for rect: Rect2 in keepouts:
+		if rect.grow_individual(32, 0, 32, 0).has_point(at):
+			return Vector2(0.0, rect.end.y - at.y + 2.0)
+	return Vector2.ZERO
+
+
+func _count_overlaps(delta: float) -> void:
+	var crowd: Array[Node] = get_children()
+	for i: int in crowd.size():
+		var person: Node2D = crowd[i]
+		var close: bool = false
+		for j: int in range(i + 1, crowd.size()):
+			var gap: Vector2 = ((crowd[j] as Node2D).position - person.position).abs()
+			if gap.x < 16.0 and gap.y < 10.0:
+				close = true
+				break
+		var since: float = person.get(&"touching")
+		if close and since <= 0.5 and since + delta > 0.5:
+			overlaps += 1
+		person.set(&"touching", since + delta if close else 0.0)
+
+
+func _taken(at: Vector2) -> bool:
+	return reserved.any(func(r: Rect2) -> bool: return r.has_point(at))
+
+
+func _crowded(at: Vector2, room: Vector2 = SHOULDER) -> bool:
+	for node: Node in get_children():
+		var gap: Vector2 = ((node as Node2D).position - at).abs()
+		if gap.x < room.x and gap.y < room.y:
+			return true
+	return false
+
+
+## Walkers placed anywhere nearby, so the street is busy before it is seen.
+func _warm(centre: Vector2) -> void:
+	var target: int = Density.call(&"target")
+	if target == 0:
+		return
+	_fill_standing(centre, target, true)
+	for i: int in target * 4:
+		if near_count() >= target:
+			return
+		_add_moving(centre, true)
 
 
 func _drop(person: Node2D) -> void:
@@ -105,22 +243,25 @@ func _fill(centre: Vector2) -> void:
 
 ## People with a fixed place: waiting at a stop, talking, delivering. Each
 ## group of spots has its own key range.
-func _fill_standing(centre: Vector2, target: int) -> void:
+func _fill_standing(centre: Vector2, target: int, anywhere: bool = false) -> void:
 	var limit: int = int(target * 0.45)
 	var standing: int = _held.size()
 	for i: int in waits.size():
 		if standing >= limit:
 			return
-		if _within(waits[i], centre, NEAR) and not _held.has(i) and not _within(waits[i], centre, SCREEN * 0.6):
+		if _within(waits[i], centre, NEAR) and not _held.has(i) and (anywhere or not _within(waits[i], centre, SCREEN * 0.6)):
 			# Leave room for shoulders and bags without moving the pole or its sound zone.
 			var shift := Vector2([-20, -4, 4, 20][i % 4], -6 if i % 2 else 0)
+			if _taken(waits[i] + shift) or _crowded(waits[i] + shift):
+				continue
 			_stand(i, waits[i] + shift, Vector2.DOWN, Ped.Kind.WAITING)
 			standing += 1
 	for i: int in groups.size():
 		var key: int = 1000 + i * 2
 		if standing + 2 > limit or _held.has(key) or _held.has(key + 1):
 			continue
-		if not _within(groups[i], centre, NEAR) or _within(groups[i], centre, SCREEN * 0.6):
+		if not _within(groups[i], centre, NEAR) or (not anywhere and _within(groups[i], centre, SCREEN * 0.6)) \
+				or _taken(groups[i]):
 			continue
 		for n: int in 2:
 			var offset := Vector2(24, 6 if i % 2 else -6) * (1 if n else -1)
@@ -149,21 +290,22 @@ func _stand(key: int, at: Vector2, facing: Vector2, kind: int) -> void:
 func _make(at: Vector2, look: String, facing: Vector2, fade_in: bool) -> Node2D:
 	var person: Node2D = Ped.new()
 	person.position = at
+	person.set_meta(&"look", look)
 	add_child(person)
 	person.call(&"setup", _frames[look], facing, fade_in)
 	return person
 
 
-func _add_moving(centre: Vector2) -> void:
+func _add_moving(centre: Vector2, anywhere: bool = false) -> void:
 	var roll: float = rng.randf()
 	# Draw without replacement so consecutive arrivals do not all wear the same coat.
 	if _remaining.is_empty():
 		_remaining.assign(LOOKS)
 	var look: String = _remaining.pop_at(rng.randi_range(0, _remaining.size() - 1))
 	# Out of the subway or a door in view, or in from just off screen.
-	if roll < 0.12 and _emerge(centre, _subway_ways(), look):
+	if not anywhere and roll < 0.12 and _emerge(centre, _subway_ways(), look):
 		return
-	if roll < 0.28 and _emerge(centre, doors, look):
+	if not anywhere and roll < 0.28 and _emerge(centre, doors, look):
 		return
 	var options: Array[PackedVector2Array] = []
 	for route: PackedVector2Array in routes:
@@ -175,10 +317,14 @@ func _add_moving(centre: Vector2) -> void:
 	var route: PackedVector2Array = options[rng.randi() % options.size()]
 	for attempt: int in 6:
 		var at: Vector2 = _point_near(route, centre)
-		if not _within(at, centre, SCREEN) and _within(at, centre, NEAR):
+		if (anywhere or not _within(at, centre, SCREEN)) and _within(at, centre, NEAR):
 			var forward: bool = rng.randf() < 0.5
-			var person: Node2D = _make(at + _lane(route), look, route[1] - route[0] if forward else route[0] - route[1], false)
-			var goal: Vector2 = (route[1] if forward else route[0]) + _lane(route)
+			var way_along: Vector2 = route[1] - route[0] if forward else route[0] - route[1]
+			var band: Vector2 = _lane(way_along)
+			if _taken(at + band) or _crowded(at + band):
+				continue
+			var person: Node2D = _make(at + band, _unlike_neighbours(look, at + band), way_along, false)
+			var goal: Vector2 = (route[1] if forward else route[0]) + band
 			var door: int = _door_toward(at, goal)
 			if door >= 0 and rng.randf() < 0.3:
 				# Along the sidewalk, then up the way in.
@@ -200,10 +346,22 @@ func _point_near(route: PackedVector2Array, centre: Vector2) -> Vector2:
 	return route[0] + along * clampf(t, 0.0, route[0].distance_to(route[1]))
 
 
-## A step to one side, so two walkers don't share one line.
-func _lane(route: PackedVector2Array) -> Vector2:
-	var across: Vector2 = (route[1] - route[0]).normalized().orthogonal()
-	return across * rng.randf_range(-20.0, 20.0)
+## A step to the walker's own side, so the two directions don't share a line.
+func _lane(way: Vector2) -> Vector2:
+	var across: Vector2 = way.normalized().orthogonal()
+	return -across * (BAND + rng.randf_range(-4.0, 4.0))
+
+
+## [param look], or another if someone close already wears it.
+func _unlike_neighbours(look: String, at: Vector2) -> String:
+	var worn: Array[String] = []
+	for node: Node in get_children():
+		if (node as Node2D).position.distance_to(at) < SAME_LOOK:
+			worn.append(String(node.get_meta(&"look", "")))
+	if not worn.has(look):
+		return look
+	var free: Array[String] = LOOKS.filter(func(l: String) -> bool: return not worn.has(l))
+	return look if free.is_empty() else free[rng.randi() % free.size()]
 
 
 ## A door ahead of someone on an avenue's sidewalk, or -1.
@@ -247,7 +405,10 @@ func _emerge(centre: Vector2, ways: Array[PackedVector2Array], look: String) -> 
 	if near.is_empty():
 		return false
 	var way: PackedVector2Array = near[rng.randi() % near.size()]
-	var person: Node2D = _make(way[0], look, Vector2.DOWN, true)
+	# The threshold is still occupied: someone else, next time.
+	if _taken(way[0]) or _crowded(way[0], SHOULDER * 1.5):
+		return false
+	var person: Node2D = _make(way[0], _unlike_neighbours(look, way[0]), Vector2.DOWN, true)
 	person.set(&"kind", Ped.Kind.EMERGING)
 	var path: PackedVector2Array = way.slice(1)
 	var route: PackedVector2Array = _route_at(way[way.size() - 1])

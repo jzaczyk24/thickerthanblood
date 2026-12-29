@@ -5,6 +5,7 @@ extends RefCounted
 const SAVE_DIR: String = "user://dev/"
 const FLAG: StringName = &"dev_slice"
 const START_MONEY: int = 25000
+const QA_SEED: int = 2002
 const BLOCKOUT: String = "Blockout"
 const IN_DEVELOPMENT: String = "In Development"
 const PLAYABLE: String = "Playable"
@@ -71,6 +72,8 @@ static func _clean() -> void:
 	WorldEvents.requested_fight = null
 	RunSettings.toggled_on = false
 	(load("res://src/world/pedestrians/pedestrian_density.gd") as GDScript).call(&"reset")
+	BusService.just_arrived = false
+	TrafficDirector.qa_seed = 0
 
 
 ## Starts [param id] from the beginning. Returns the scene to change to, "" if
@@ -88,6 +91,9 @@ static func start(id: StringName) -> String:
 	_clean()
 	var scene: String = _set_up(id)
 	GameState.set_flag(FLAG, String(id))
+	# The same crowd and traffic every run, for comparing captures.
+	if id == &"flushing":
+		TrafficDirector.qa_seed = QA_SEED
 	return scene
 
 

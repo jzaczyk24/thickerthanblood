@@ -8,6 +8,7 @@ const WALL := Color("3a3040")
 ## Each {kind, rect: Rect2, text?}
 @export var features: Array[Dictionary] = []
 
+var _browsers: Array[Node2D] = []
 
 
 func _ready() -> void:
@@ -17,14 +18,24 @@ func _ready() -> void:
 	art.z_index = -5
 	art.draw.connect(_draw_room.bind(art))
 	add_child(art)
+	var counters: Array[Rect2] = []
+	for feature: Dictionary in features:
+		if feature["kind"] == "stall":
+			counters.append(feature["rect"])
+	if not counters.is_empty():
+		var world: Node2D = $World
+		ArcadeStalls.add_counters(world, counters)
+		_browsers = ArcadeStalls.add_browsers(world)
 
 
-const STALLS: Array[Texture2D] = [
-	preload("res://assets/environment/flushing/jewelry.png"),
-	preload("res://assets/environment/flushing/music.png"),
-	preload("res://assets/environment/flushing/phones.png"),
-	preload("res://assets/environment/flushing/bags.png"),
-]
+func _physics_process(delta: float) -> void:
+	for person: Node2D in _browsers:
+		# Stopped at a counter, they look at it.
+		if (person.get(&"path") as PackedVector2Array).is_empty():
+			person.call(&"face", Vector2.UP, false)
+		person.call(&"step", delta)
+
+
 const FIXTURES := {
 	"desk": preload("res://assets/environment/flushing/desk.png"),
 	"pool": preload("res://assets/environment/flushing/pool.png"),
@@ -59,7 +70,6 @@ func _draw_room(art: Node2D) -> void:
 		art.draw_rect(Rect2(x+5, 4, 54, 4), Color("ffedbc"))
 	art.draw_rect(Rect2(0, 28, room_size.x, 5), WALL)
 	art.draw_rect(Rect2(0, 33, room_size.x, 8), Color("241b3438"))
-	var stall := 0
 	var table := 0
 	for feature: Dictionary in features:
 		var r: Rect2 = feature["rect"]
@@ -67,8 +77,8 @@ func _draw_room(art: Node2D) -> void:
 		var label: String = feature.get("text", "")
 		match kind:
 			"stall":
-				_place(art, r, STALLS[stall % STALLS.size()])
-				stall += 1
+				# The counter itself stands in the world; only its shadow is floor.
+				art.draw_rect(Rect2(r.position+Vector2(-3, 5), r.size), Color("1e132d59"))
 			"table":
 				_place(art, r, FIXTURES["tea" if table%2 else "dumplings"])
 				table += 1

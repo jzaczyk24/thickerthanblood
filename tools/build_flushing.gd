@@ -416,6 +416,7 @@ func _build_street(data: Dictionary) -> bool:
 	var err: Error = packed.pack(root)
 	if err == OK:
 		err = ResourceSaver.save(packed, STREET_SCENE)
+		_steady(STREET_SCENE)
 	root.free()
 
 	var hood := Neighborhood.new()
@@ -627,6 +628,33 @@ func _build_room(room: String) -> bool:
 	var err: Error = packed.pack(root)
 	if err == OK:
 		err = ResourceSaver.save(packed, ARCADE_DIR + room + ".tscn")
+		_steady(ARCADE_DIR + room + ".tscn")
 	root.free()
 	print("%s: %s" % [room, error_string(err)])
 	return err == OK
+
+
+## The engine hands out random ids on every save. Name them from what they are
+## instead, so building again changes nothing that didn't change.
+static func _steady(path: String) -> void:
+	var text: String = FileAccess.get_file_as_string(path)
+	var names := RegEx.create_from_string('\\[(ext_resource|sub_resource)[^\\]]* id="([^"]+)"')
+	var count: int = 0
+	var renames: Array[Array] = []
+	for found: RegExMatch in names.search_all(text):
+		count += 1
+		var kind: String = found.get_string(2).get_slice("_", 0)
+		renames.append([found.get_string(2), "%s_fl%04d" % [kind, count]])
+	for pair: Array in renames:
+		text = text.replace('"%s"' % pair[0], '"%s"' % pair[1])
+	var nodes := RegEx.create_from_string('\\[node name="([^"]+)"([^\\n]*?) unique_id=(\\d+)')
+	var parent := RegEx.create_from_string('parent="([^"]*)"')
+	var out: String = ""
+	var from: int = 0
+	for found: RegExMatch in nodes.search_all(text):
+		var under: RegExMatch = parent.search(found.get_string(2))
+		var key: String = (under.get_string(1) if under != null else "") + "/" + found.get_string(1)
+		out += text.substr(from, found.get_start(3) - from) + str(absi(("%s:%s" % [path, key]).hash()) % 2147483647)
+		from = found.get_end(3)
+	out += text.substr(from)
+	FileAccess.open(path, FileAccess.WRITE).store_string(out)
