@@ -8,6 +8,8 @@ _Last updated: 2026-12-29._
 
 ## Active work
 
+Party 01 field art on `art/party-01` adds Tina and Darius. All four field sets passed isolated Godot validation. [Integration notes](party01/README.md) and [motion proof](party01/motion.gif). Claude owns follower integration and in-game checks.
+
 FL02 on `claude/project-thread-6iiqjg` (PR 97): the systems preview merged (PR 96); ChatGPT's
 art and audio (PR 95) is wired in. A signed DEV build of `52257a4e` is made; James's play and
 listening pass is still to come. [Report](flushing/FL02_REPORT.md), [assets](flushing/FL02_ASSETS.md).
