@@ -4,9 +4,14 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-28._
+_Last updated: 2026-12-29._
 
 ## Active work
+
+FL02 systems preview on `claude/project-thread-6iiqjg` (James's brief of 2026-12-29):
+the Q14 arrival, traffic, crowd spacing, arcade staff and sound hooks, with stand-ins until
+art and audio arrive. [Report](flushing/FL02_REPORT.md), [placement list](flushing/FL02_PLACEMENT.md).
+James merges.
 
 Flushing pedestrians on `art/flushing-pedestrians`, stacked on #91. All 12 looks have native idle and walk sets. [Motion proofs and review route](flushing/PEDESTRIANS.md).
 

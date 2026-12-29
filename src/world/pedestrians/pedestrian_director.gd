@@ -136,10 +136,13 @@ func _may_walk(person: Node2D, delta: float) -> bool:
 		person.call(&"wait_here")
 		return false
 	var held: float = person.get(&"held")
-	var ahead: Vector2 = person.position + toward.limit_length(SHOULDER.x)
+	# Up and down an avenue, bodies hide one another from further apart.
+	var upright: bool = absf(toward.y) > absf(toward.x)
+	var room := Vector2(24.0, 36.0) if upright else Vector2(21.0, SHOULDER.y)
+	var ahead: Vector2 = person.position + toward.limit_length(room.y if upright else SHOULDER.x)
 	for node: Node in get_children():
 		var other: Node2D = node
-		if other == person or absf(other.position.y - ahead.y) >= SHOULDER.y or absf(other.position.x - ahead.x) >= SHOULDER.x * 0.75:
+		if other == person or absf(other.position.y - ahead.y) >= room.y or absf(other.position.x - ahead.x) >= room.x:
 			continue
 		var theirs: Vector2 = _heading(other)
 		# Only queue behind someone going our way; others are crossed.

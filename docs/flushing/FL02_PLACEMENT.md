@@ -48,7 +48,10 @@ the sprite. Sizes are the most the lanes and the screen take; smaller is fine.
 | delivery | e w n s | 240x144 | 108x240 | 224x80 |
 | q14 | e w | 340x160 | none | 320x84 |
 
-Return each file's opaque bounds and pivot in the art list; the game reads them.
+Return each file's opaque bounds and pivot in the art list. For the game to read
+a pivot, ship `fl02/traffic/traffic.json`: `{"sedan_e": {"pivot": [x, y]}}`, in
+pixels from the image's top left. Without it the pivot is the bottom centre,
+half the footprint's depth up.
 
 ## Q14 stop (proof A, F)
 
