@@ -50,6 +50,30 @@ func _travel(player: Player, actions: Array, ticks: int = 30, strength: float = 
 	return covered
 
 
+func _pad(button: JoyButton, pressed: bool) -> void:
+	var event := InputEventJoypadButton.new()
+	event.button_index = button
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+## James, 2026-12-29: hold B while walking to run, beside R1 and Shift.
+func test_holding_b_on_the_pad_runs_in_hold_and_toggle_modes_and_opens_nothing() -> void:
+	var player: Player = await _open(STREET)
+	var walk: float = await _travel(player, [&"move_right"], 10)
+	for toggle: bool in [false, true]:
+		RunSettings.set_toggle(toggle)
+		_pad(JOY_BUTTON_B, true)
+		assert_almost_eq(await _travel(player, [&"move_right"], 10) / walk, RunSettings.MULTIPLIER, 0.05,
+				"B held, toggle %s" % toggle)
+		assert_true(not RunSettings.toggled_on, "B never flips the toggle")
+		assert_true(player.controls_enabled and not tree.paused, "and opens nothing")
+		_pad(JOY_BUTTON_B, false)
+		await physics_frames(2)
+		assert_almost_eq(await _travel(player, [&"move_right"], 10) / walk, 1.0, 0.05, "released: walking")
+
+
 func test_holding_run_is_1_6_times_the_walk_straight_diagonal_and_analog() -> void:
 	var player: Player = await _open(STREET)
 	for case: Array in [[[&"move_right"], 1.0], [[&"move_right"], 0.6], [[&"move_right", &"move_down"], 1.0]]:

@@ -41,6 +41,11 @@ func _initialize() -> void:
 	_set_action(&"run", DEFAULT_DEADZONE, [
 		_key(KEY_SHIFT), _joy_button(JOY_BUTTON_RIGHT_SHOULDER),
 	])
+	# James, 2026-12-29: holding B while walking also runs. On foot B has no
+	# other job; menus read it as cancel while the player stands still.
+	_set_action(&"run_hold", DEFAULT_DEADZONE, [
+		_joy_button(JOY_BUTTON_B),
+	])
 	_set_action(&"map_open", DEFAULT_DEADZONE, [
 		_key(KEY_M), _joy_button(JOY_BUTTON_Y),
 	])

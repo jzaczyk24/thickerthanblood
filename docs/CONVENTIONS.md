@@ -86,6 +86,7 @@ re-run it rather than hand-editing the input map, so bindings stay reviewable.
 | `cancel` | Escape, Backspace | B (right face button) |
 | `menu_open` | Tab, Escape | Start |
 | `run` (on foot, remappable in Pause > Controls) | Shift | right shoulder |
+| `run_hold` (on foot, always hold, not remappable) | none | B, the right face button |
 | `map_open` | M | Y (top face button) |
 | `menu_prev` | Q, Page Up | left shoulder |
 | `menu_next` | R, Page Down | right shoulder |
