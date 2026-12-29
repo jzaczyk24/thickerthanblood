@@ -8,6 +8,8 @@ _Last updated: 2026-12-28._
 
 ## Active work
 
+Flushing pedestrians on `art/flushing-pedestrians`, stacked on #91. All 12 looks have native idle and walk sets. [Motion proofs and review route](flushing/PEDESTRIANS.md).
+
 Flushing art pass on `art/flushing-streets`, stacked on #90. James approved Overtime Sports.
 [Scale proofs and scope](flushing/FL01_ART.md). Live camera review pending.
 
