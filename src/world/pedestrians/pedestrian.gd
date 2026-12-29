@@ -3,7 +3,6 @@ extends Node2D
 ## they can never trap, block or be talked to. People you can talk to are
 ## [Npc]s; these are not, at the data level. Moved by the director.
 
-const SCALE: float = 1.5
 const FADE: float = 0.6
 
 enum Kind { WALKER, ENTERING, EMERGING, WAITING, CHATTING, WORKER }
@@ -27,8 +26,9 @@ func setup(frames: SpriteFrames, facing: Vector2, fade_in: bool) -> void:
 	_sprite.sprite_frames = frames
 	_sprite.set_script(preload("res://src/actors/directional_sprite.gd"))
 	_sprite.set(&"map_scaled", false)
-	_sprite.scale = Vector2.ONE * SCALE
-	_sprite.offset = Vector2(0, -24)
+	var height := frames.get_frame_texture(frames.get_animation_names()[0], 0).get_height()
+	_sprite.scale = Vector2.ONE * (MapScale.CHARACTER if height == 64 else 1.5)
+	_sprite.offset = Vector2(0, -height * 0.5)
 	add_child(_sprite)
 	face(facing, false)
 	if fade_in:

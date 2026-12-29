@@ -29,7 +29,7 @@
  "fronts": [
   {"id": "closed_palace", "name": "Shuttered RKO Keith's", "kind": "landmark", "sign": "RKO KEITH'S  ·  CLOSED", "on": "Northern Blvd", "x": 380, "wide": 16, "known": true, "style": "palace"},
   {"id": "arcade", "name": "Shopping arcade", "kind": "shop", "sign": "ARCADE  ·  SHOPS", "on": "Roosevelt Ave", "x": 343, "wide": 14, "door": "arcade_ground", "spawn": "arcade_front", "known": true},
-  {"id": "modells", "name": "Modell's", "kind": "shop", "sign": "MODELL'S", "on": "Roosevelt Ave", "x": 378, "wide": 12},
+  {"id": "modells", "name": "Overtime Sports", "kind": "shop", "sign": "OVERTIME SPORTS", "on": "Roosevelt Ave", "x": 378, "wide": 12},
   {"id": "shanghai_johnnys", "name": "Shanghai Johnny's", "kind": "food", "sign": "SHANGHAI JOHNNY'S", "on": "Roosevelt Ave", "x": 394, "wide": 10},
   {"id": "flushing_electronics", "name": "Electronics dealer", "kind": "shop", "art": "flushing_electronics", "on": "Roosevelt Ave", "x": 285},
   {"id": "wushu_tea", "name": "Wushu Tea", "kind": "food", "sign": "WUSHU TEA", "on": "Roosevelt Ave", "x": 602, "wide": 7},

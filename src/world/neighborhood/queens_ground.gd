@@ -88,6 +88,21 @@ func _draw_base(node: Node2D, _rect: Rect2) -> void:
 
 func _draw_sidewalk(node: Node2D, part: Rect2) -> void:
 	node.draw_rect(part, SIDEWALK)
+	if style != "flushing":
+		return
+	# Expansion joints and scattered chips. Only detail the two visible strips.
+	var vertical := part.size.y > part.size.x
+	for x: int in range(int(part.position.x), int(part.end.x), 32):
+		for y: int in range(int(part.position.y), int(part.end.y), 32):
+			if vertical and x >= part.position.x + 64 and x < part.end.x - 64:
+				continue
+			if not vertical and y >= part.position.y + 64 and y < part.end.y - 64:
+				continue
+			var key: int = hash(Vector2i(x,y))
+			node.draw_rect(Rect2(x,y,32,32), Color("807574"))
+			node.draw_rect(Rect2(x+1,y+1,31,31), Color("d2c2a8"))
+			node.draw_rect(Rect2(x+1,y+2,31,30), Color("b9aa99").darkened(posmod(key,5)*0.018))
+			node.draw_rect(Rect2(x+posmod(key,25),y+posmod(key,29),3,1), Color("877a70"))
 
 
 ## The middle three tiles of a seven-tile street, with a dashed centre line
@@ -101,6 +116,26 @@ func _draw_road(node: Node2D, part: Rect2, whole: Rect2) -> void:
 	node.draw_rect(mine, ASPHALT)
 	var from: float = mine.position.y if down else mine.position.x
 	var to: float = mine.end.y if down else mine.end.x
+	if style == "flushing":
+		for t: int in range(int(from), int(to), 32):
+			var point := Vector2(road.position.x,t) if down else Vector2(t,road.position.y)
+			var normal := Vector2.RIGHT if down else Vector2.DOWN
+			var length := Vector2.DOWN if down else Vector2.RIGHT
+			var span: float = road.size.x if down else road.size.y
+			var key: int = hash(point)
+			for n: int in 6:
+				var offset := normal * posmod(key + n*73, int(span)-5) + length * posmod(key*n,30)
+				node.draw_rect(Rect2(point+offset, Vector2(3,2)),Color("494753"))
+			if streets.any(func(o: Rect2) -> bool: return o != whole and o.has_point(point)):
+				continue
+			for edge: int in [0,1]:
+				var start := point + normal * edge * span
+				var inward := normal if edge == 0 else -normal
+				node.draw_rect(Rect2(start,length*32+inward*8).abs(),Color("292731"))
+				node.draw_rect(Rect2(start,length*31+inward*3).abs(),Color("e3d0ac"))
+				if posmod(key+edge,9) == 0:
+					for n: int in 7:
+						node.draw_rect(Rect2(start+length*(4+n*3)+inward*4,length*2+inward*10).abs(),Color("181824"))
 	var at: float = ceilf(from / (TILE * 2)) * TILE * 2
 	while at < to:
 		var dash: Rect2 = Rect2(road.get_center().x - 2, at, 4, TILE) if down else Rect2(at, road.get_center().y - 2, TILE, 4)

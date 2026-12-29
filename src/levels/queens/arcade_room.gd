@@ -1,8 +1,5 @@
 class_name ArcadeRoom
 extends NeighborhoodLevel
-## One floor of the Flushing arcade, drawn as flat placeholder shapes from the
-## builder's list. The floors, stairs and doors are real; the art is not
-## (docs/flushing/FL01_ART_REQUEST.md).
 
 const WALL := Color("3a3040")
 
@@ -11,11 +8,6 @@ const WALL := Color("3a3040")
 ## Each {kind, rect: Rect2, text?}
 @export var features: Array[Dictionary] = []
 
-const FILLS: Dictionary[String, Color] = {
-	"counter": Color("7a5236"), "stall": Color("5b6a78"), "table": Color("8c6b48"), "pool": Color("1f6b45"),
-	"desk": Color("6a4a3a"), "shutter": Color("85858c"), "stairs": Color("4a4650"), "window": Color("8fb8d8"),
-	"door": Color("2a1c14"), "poster": Color("c65a3a"), "partition": Color("3a3040"),
-}
 
 
 func _ready() -> void:
@@ -27,31 +19,111 @@ func _ready() -> void:
 	add_child(art)
 
 
+const STALLS: Array[Texture2D] = [
+	preload("res://assets/environment/flushing/jewelry.png"),
+	preload("res://assets/environment/flushing/music.png"),
+	preload("res://assets/environment/flushing/phones.png"),
+	preload("res://assets/environment/flushing/bags.png"),
+]
+const FIXTURES := {
+	"desk": preload("res://assets/environment/flushing/desk.png"),
+	"pool": preload("res://assets/environment/flushing/pool.png"),
+	"shutter": preload("res://assets/environment/flushing/shutter.png"),
+	"stock": preload("res://assets/environment/flushing/stock.png"),
+	"kitchen": preload("res://assets/environment/flushing/kitchen.png"),
+	"tea": preload("res://assets/environment/flushing/tea.png"),
+	"dumplings": preload("res://assets/environment/flushing/dumplings.png"),
+}
+
+
 func _draw_room(art: Node2D) -> void:
-	art.draw_rect(Rect2(Vector2.ZERO, room_size), floor_color)
-	var x: float = 0.0
-	while x < room_size.x:
-		art.draw_line(Vector2(x, 32), Vector2(x, room_size.y), Color(0, 0, 0, 0.08), 1.0)
-		x += 32
-	art.draw_rect(Rect2(0, 0, room_size.x, 32), WALL)
-	for side: Rect2 in [Rect2(0, 0, 16, room_size.y), Rect2(room_size.x - 16, 0, 16, room_size.y), Rect2(0, room_size.y - 16, room_size.x, 16)]:
-		art.draw_rect(side, WALL)
-	var font: Font = ThemeDB.fallback_font
+	var accent := Color("367370")
+	match name:
+		&"ArcadeBasement": accent = Color("712835")
+		&"ArcadeSecond": accent = Color("244448")
+		&"ArcadeService": accent = Color("49404a")
+	art.draw_rect(Rect2(Vector2.ZERO, room_size), floor_color.darkened(0.2))
+	for x: int in range(0, int(room_size.x), 32):
+		for y: int in range(32, int(room_size.y), 32):
+			var tile := Rect2(x, y, 32, 32)
+			var tone := floor_color.lightened(0.14 if (x+y)%64 else 0.08)
+			if x in [32, int(room_size.x)-64] or y in [32, int(room_size.y)-64]:
+				tone = accent
+			art.draw_rect(tile.grow(-0.5), tone)
+			art.draw_rect(Rect2(x+1, y+1, 30, 1), tone.lightened(0.15))
+			art.draw_rect(Rect2(x-2, y-2, 4, 4), accent.darkened(0.15))
+	art.draw_rect(Rect2(Vector2.ZERO, room_size).grow(-8), WALL, false, 16)
+	art.draw_rect(Rect2(0, 0, room_size.x, 32), accent)
+	for x: int in range(0, int(room_size.x), 64):
+		art.draw_rect(Rect2(x, 0, 63, 30), accent.lightened(0.12))
+		art.draw_rect(Rect2(x+5, 4, 54, 4), Color("ffedbc"))
+	art.draw_rect(Rect2(0, 28, room_size.x, 5), WALL)
+	art.draw_rect(Rect2(0, 33, room_size.x, 8), Color("241b3438"))
+	var stall := 0
+	var table := 0
 	for feature: Dictionary in features:
-		var rect: Rect2 = feature["rect"]
+		var r: Rect2 = feature["rect"]
 		var kind: String = feature["kind"]
-		var color: Color = FILLS.get(kind, Color.GRAY)
-		art.draw_rect(rect, color)
-		art.draw_rect(rect, color.darkened(0.5), false, 2.0)
-		if kind == "stairs":
-			# Treads, darker the further they go.
-			for i: int in int(rect.size.y / 8.0):
-				art.draw_rect(Rect2(rect.position.x + 3, rect.position.y + i * 8, rect.size.x - 6, 4), color.lightened(0.45 - i * 0.04))
-		elif kind == "pool":
-			art.draw_circle(rect.get_center(), 4.0, Color.WHITE)
-		elif kind == "window":
-			art.draw_line(Vector2(rect.get_center().x, rect.position.y), Vector2(rect.get_center().x, rect.end.y), Color.WHITE, 2.0)
-		var text: String = feature.get("text", "")
-		if text != "":
-			var at := Vector2(rect.get_center().x, rect.position.y - 4 if rect.position.y > 24 else rect.end.y + 12)
-			art.draw_string(font, at - Vector2(100, 0), text, HORIZONTAL_ALIGNMENT_CENTER, 200, 10, Color(1, 0.94, 0.75))
+		var label: String = feature.get("text", "")
+		match kind:
+			"stall":
+				_place(art, r, STALLS[stall % STALLS.size()])
+				stall += 1
+			"table":
+				_place(art, r, FIXTURES["tea" if table%2 else "dumplings"])
+				table += 1
+			"counter":
+				if label == "kitchen":
+					_place(art, Rect2(r.position, Vector2(160, 64)), FIXTURES["kitchen"])
+					_place(art, Rect2(r.position+Vector2(160, 0), Vector2(160, 64)), FIXTURES["kitchen"], true)
+				else:
+					_place(art, r, FIXTURES["stock"])
+			"shutter", "desk", "pool":
+				_place(art, r, FIXTURES[kind], kind=="pool" and r.position.y>300)
+			"stairs", "door":
+				_passage(art, r, label, kind=="stairs")
+			"poster":
+				var left := r.position.x < room_size.x*0.8
+				art.draw_texture_rect_region(preload("res://assets/environment/flushing/travel.png"), r,
+						Rect2(7 if left else 152, 111, 62, 46))
+				art.draw_rect(r, WALL, false, 3)
+			"window":
+				art.draw_texture_rect_region(preload("res://assets/environment/flushing/arcade.png"), r, Rect2(0, 5, 448, 68), Color("9ca6d7"))
+				for x: int in range(0, int(r.size.x), 40):
+					art.draw_rect(Rect2(r.position.x+x, r.position.y, 4, r.size.y), WALL)
+				art.draw_rect(r, WALL, false, 4)
+			"partition":
+				art.draw_rect(r, WALL)
+				art.draw_rect(r.grow(-4), accent.lightened(0.2))
+
+
+func _place(art: Node2D, r: Rect2, sprite: Texture2D, flip: bool = false) -> void:
+	var size := Vector2(r.size.x, sprite.get_height())
+	art.draw_rect(Rect2(r.position+Vector2(-3, 5), r.size), Color("1e132d59"))
+	art.draw_texture_rect(sprite, Rect2(Vector2(r.position.x, r.end.y-size.y),
+			Vector2(-size.x if flip else size.x, size.y)), false)
+
+
+func _passage(art: Node2D, r: Rect2, label: String, stairs: bool) -> void:
+	art.draw_rect(r, WALL)
+	var center := r.get_center()
+	if stairs:
+		var down := label == "BASEMENT" or name == &"ArcadeSecond"
+		for i: int in 12:
+			var tone := Color("d1b18c").darkened(0.065*(11-i if down else i))
+			art.draw_rect(Rect2(r.position+Vector2(7, i*8), Vector2(82, 6)), tone)
+		for x: int in [3, 91]:
+			art.draw_rect(Rect2(r.position+Vector2(x, 0), Vector2(3, 96)), Color("ffc976"))
+		label = ("▼ " if down else "▲ ") + ("GROUND" if label=="STAIRS" else label)
+		center.y = r.position.y+10
+	elif r.size.x < r.size.y:
+		art.draw_rect(r.grow(-4), Color("c6965b"))
+		center.x = r.end.x-39
+	else:
+		art.draw_rect(r.grow(-3), Color("966f48"))
+		art.draw_rect(r.grow(-5), Color("362632"))
+	var span := maxf(56, label.length()*7+12)
+	var plate := Rect2(center-Vector2(span/2, 9), Vector2(span, 18))
+	art.draw_rect(plate, Color("162537"))
+	art.draw_rect(plate, Color("deb77e"), false, 1)
+	art.draw_string(ThemeDB.fallback_font, plate.position+Vector2(0, 13), label, HORIZONTAL_ALIGNMENT_CENTER, span, 10, Color("fff2ce"))
