@@ -8,9 +8,10 @@ _Last updated: 2026-12-29._
 
 ## Active work
 
-FL02 on `claude/project-thread-6iiqjg`: the systems preview merged (PR 96); ChatGPT's
-art and audio (PR 95) is being wired in on top. Signed build and James's play pass still
-to come. [Report](flushing/FL02_REPORT.md), [assets](flushing/FL02_ASSETS.md). James merges.
+FL02 on `claude/project-thread-6iiqjg` (PR 97): the systems preview merged (PR 96); ChatGPT's
+art and audio (PR 95) is wired in. A signed DEV build of `52257a4e` is made; James's play and
+listening pass is still to come. [Report](flushing/FL02_REPORT.md), [assets](flushing/FL02_ASSETS.md).
+James merges.
 
 Flushing pedestrians on `art/flushing-pedestrians`, stacked on #91. All 12 looks have native idle and walk sets. [Motion proofs and review route](flushing/PEDESTRIANS.md).
 
