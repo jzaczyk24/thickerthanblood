@@ -85,6 +85,10 @@ func _physics_process(_delta: float) -> void:
 
 
 func wants_to_run() -> bool:
+	# Holding B (the pad's back button) always runs, whatever the run setting:
+	# on foot it has no other job, and in menus the player isn't moving.
+	if Input.is_action_pressed(&"run_hold"):
+		return true
 	return RunSettings.toggled_on if RunSettings.toggle else Input.is_action_pressed(&"run")
 
 
