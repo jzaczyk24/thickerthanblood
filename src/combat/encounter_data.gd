@@ -36,7 +36,7 @@ extends Resource
 
 ## A dialogue file played in the level the player returns to after the first
 ## win (the lines "following victory"), once. Empty for none.
-@export_file("*.txt") var after_dialogue: String = ""
+@export_file("*.txt", "*.dtl") var after_dialogue: String = ""
 
 @export_group("Music")
 ## What plays during the fight: a key from assets/music/v3/cues.json. Empty for

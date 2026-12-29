@@ -32,6 +32,8 @@ const SFX_EVENT: String = "sfx_"
 @export var portraits: Dictionary[String, String] = {}
 
 var _runner: DialogueRunner
+## True while Dialogic is playing a timeline for this box.
+var _timeline_running: bool = false
 ## The faces this one conversation brings ([DialoguePortraits]), over
 ## [member portraits].
 var _cast: Dictionary[String, String] = {}
@@ -69,15 +71,20 @@ func set_at_top(value: bool) -> void:
 
 
 func is_open() -> bool:
-	return _runner != null and _runner.is_running()
+	return _timeline_running or (_runner != null and _runner.is_running())
 
 
-## Opens the box and plays [param dialogue] from [param section].
+## Opens the box and plays [param dialogue] from [param section]. A Dialogic
+## timeline is shown by Dialogic's own layout instead, and [param section] is
+## the label to start at.
 func play(dialogue: DialogueScript, section: StringName = DialogueScript.START) -> void:
 	if is_open():
 		return
 	if not dialogue.is_valid():
 		push_error("\n".join(dialogue.errors))
+		return
+	if not dialogue.timeline_path.is_empty():
+		_play_timeline(dialogue.timeline_path, section)
 		return
 	_cast = DialoguePortraits.for_conversation(dialogue.source)
 	_runner = DialogueRunner.new(dialogue, GameState)
@@ -99,6 +106,37 @@ func play(dialogue: DialogueScript, section: StringName = DialogueScript.START) 
 	_runner.start(section)
 
 
+## Runs a .dtl file with the same contract as a script: controls locked until
+## [signal closed], and [code][signal arg="open_shop"][/code] raises
+## [signal event_raised] just as [code]~ do open_shop[/code] does.
+func _play_timeline(path: String, section: StringName) -> void:
+	_timeline_running = true
+	if is_instance_valid(player):
+		player.lock_controls(&"dialogue")
+	Dialogic.signal_event.connect(_on_timeline_signal)
+	Dialogic.timeline_ended.connect(_on_timeline_ended, CONNECT_ONE_SHOT)
+	Dialogic.start(path, "" if section == DialogueScript.START else String(section))
+
+
+func _on_timeline_signal(argument: Variant) -> void:
+	_on_runner_event(StringName(str(argument)))
+
+
+func _on_timeline_ended() -> void:
+	Dialogic.signal_event.disconnect(_on_timeline_signal)
+	_timeline_running = false
+	_on_finished()
+
+
+## A box freed mid-timeline (a level change) takes the timeline with it.
+func _exit_tree() -> void:
+	if _timeline_running:
+		Dialogic.signal_event.disconnect(_on_timeline_signal)
+		Dialogic.timeline_ended.disconnect(_on_timeline_ended)
+		_timeline_running = false
+		Dialogic.end_timeline(true)
+
+
 func is_revealing() -> bool:
 	return _text.visible_ratio < 1.0
 
@@ -112,7 +150,8 @@ func get_selected() -> int:
 
 
 func _physics_process(_delta: float) -> void:
-	if not is_open():
+	# Dialogic reads its own input.
+	if not is_open() or _timeline_running:
 		return
 	var confirm: bool = _guard.take(&"interact")
 	if is_choosing():
@@ -211,6 +250,9 @@ func _on_runner_event(event_name: StringName) -> void:
 
 ## Hides the box, shows the card, then carries on with the very next line.
 func _show_title_card(id: StringName) -> void:
+	if _timeline_running:
+		await _show_title_card_over_timeline(id)
+		return
 	var runner: DialogueRunner = _runner
 	runner.hold()
 	visible = false
@@ -220,6 +262,20 @@ func _show_title_card(id: StringName) -> void:
 	if is_instance_valid(self) and runner == _runner and runner.is_running():
 		visible = true
 		runner.release()
+
+
+func _show_title_card_over_timeline(id: StringName) -> void:
+	Dialogic.paused = true
+	# The base is a CanvasLayer, which DialogicLayoutBase does not say.
+	var layout: Node = Dialogic.Styles.get_layout_node()
+	if layout != null:
+		layout.set(&"visible", false)
+	var card := TitleCard.new()
+	get_tree().root.add_child(card)
+	await card.play(TitleCard.text_for(id))
+	if is_instance_valid(layout):
+		layout.set(&"visible", true)
+	Dialogic.paused = false
 
 
 func _on_line(speaker: String, text: String) -> void:

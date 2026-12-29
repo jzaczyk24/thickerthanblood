@@ -51,7 +51,7 @@ const STREET_CUE: StringName = &"150th_street"
 const STREET_CUE_FADE: float = 0.4
 
 ## The main dialogue file for this place.
-@export_file("*.txt") var dialogue_path: String = ""
+@export_file("*.txt", "*.dtl") var dialogue_path: String = ""
 ## 1990: Sergio and Alex use their sixteen-year-old sheets.
 @export var teen_cast: bool = true
 

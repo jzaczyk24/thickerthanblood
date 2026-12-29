@@ -1,0 +1,8 @@
+label start
+Sergio: PLACEHOLDER first line.
+do GameState.set_flag("test_dialogic_seen", true)
+if GameState.get_flag("test_dialogic_seen"):
+	- PLACEHOLDER yes
+		[signal arg="open_shop"]
+	- PLACEHOLDER no
+		Sergio: PLACEHOLDER not picked.

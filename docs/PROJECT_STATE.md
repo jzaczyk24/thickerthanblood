@@ -8,6 +8,10 @@ _Last updated: 2026-12-28._
 
 ## Active work
 
+Dialogic (James, 2026-12-28): Dialogic 2.0 Alpha 20 is added on `claude/project-thread-sweyr2`
+([ADR 0049](adr/0049-dialogic.md)). `.dtl` timelines play through the existing dialogue hooks;
+James's `.txt` scripts are unchanged. Open: whether to move those scripts into Dialogic.
+
 FL01 (James's brief of 2026-12-28): Whitestone is feature-frozen and Flushing is the next
 slice. The development build, Flushing blockout, arcade, crowd and Q14 are on
 `claude/project-thread-2w2agu` ([report](flushing/FL01_REPORT.md)), awaiting James's playtest

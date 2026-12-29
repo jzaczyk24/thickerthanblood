@@ -20,16 +20,31 @@ const START: StringName = &"start"
 var sections: Dictionary[StringName, Array] = {}
 var errors: PackedStringArray = []
 var source: String = ""
+## Set when [member source] is a Dialogic timeline (.dtl) instead of a script
+## in James's format: the [DialogueBox] hands it to Dialogic.
+var timeline_path: String = ""
 
 
 ## Reads and parses a script file. Check [member errors] afterwards.
 static func load_file(path: String) -> DialogueScript:
+	if path.get_extension() == "dtl":
+		return _load_timeline(path)
 	if not FileAccess.file_exists(path):
 		var missing := DialogueScript.new()
 		missing.source = path
 		missing.errors.append("%s: file not found" % path)
 		return missing
 	return parse(FileAccess.get_file_as_string(path), path)
+
+
+static func _load_timeline(path: String) -> DialogueScript:
+	var script := DialogueScript.new()
+	script.source = path
+	if ResourceLoader.exists(path):
+		script.timeline_path = path
+	else:
+		script.errors.append("%s: file not found" % path)
+	return script
 
 
 static func parse(text: String, source_name: String = "<text>") -> DialogueScript:

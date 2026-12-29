@@ -7,7 +7,7 @@ extends Node2D
 
 signal talked
 
-@export_file("*.txt") var dialogue_path: String = ""
+@export_file("*.txt", "*.dtl") var dialogue_path: String = ""
 @export var dialogue_box: DialogueBox
 @export var texture: Texture2D
 ## The verb on the contextual prompt.

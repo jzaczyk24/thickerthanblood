@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/dialogic/Modules/DefaultLayoutParts/Base_Default/default_layout_base.gd" id="1_base"]
+
+[node name="TtbLayoutBase" type="CanvasLayer"]
+layer = 50
+script = ExtResource("1_base")

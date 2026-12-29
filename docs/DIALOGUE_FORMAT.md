@@ -71,3 +71,21 @@ If something's wrong, the tests (and the game, when the conversation starts) rep
 the file, the line number and what's wrong, for example:
 
     pizzeria_counter.txt:14: jumps to section 'bye', which doesn't exist
+
+## Dialogic timelines
+
+New conversations can also be written in Dialogic's editor (the **Dialogic** tab at
+the top of Godot). Save the timeline as `.dtl` in `data/dialogue/` and pick it in an
+NPC's **Dialogue Path**, exactly like a `.txt` file. Existing scripts work as before.
+
+| Script (`.txt`) | Timeline (`.dtl`) |
+|---|---|
+| `Alex (smirk): Hold it.` | `Alex (smirk): Hold it.` |
+| `== name` / `-> name` | `label name` / `jump name` |
+| `* Choice -> section` | `- Choice`, with what follows indented under it |
+| `~ set flag` | `do GameState.set_flag("flag", true)` |
+| `[if flag]` | `if GameState.get_flag("flag"):` |
+| `~ do open_shop` | `[signal arg="open_shop"]` |
+
+Keep story state in `GameState` flags as above, not in Dialogic variables: only flags
+are saved with the game.

@@ -7,12 +7,12 @@ extends StaticBody2D
 signal talked
 
 ## A file in data/dialogue/, in James's plain-text format.
-@export_file("*.txt") var dialogue_path: String = ""
+@export_file("*.txt", "*.dtl") var dialogue_path: String = ""
 @export var dialogue_section: StringName = DialogueScript.START
 ## A conversation this character shares with others (the lawn chair summit):
 ## while [member group_quest] is active they lead into it instead of their own.
 @export var group_quest: StringName = &""
-@export_file("*.txt") var group_dialogue_path: String = ""
+@export_file("*.txt", "*.dtl") var group_dialogue_path: String = ""
 ## Wired by the level (call down): the box this NPC talks through.
 @export var dialogue_box: DialogueBox
 ## What this NPC sells, if anything. "~ do open_shop" in their dialogue
