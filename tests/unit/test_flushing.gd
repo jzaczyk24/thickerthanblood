@@ -209,3 +209,18 @@ func test_a_test_fight_comes_back_to_the_same_spot_and_the_music_returns() -> vo
 	level = await _wait_for(back)
 	assert_vec_almost_eq(level.player.global_position, at, 2.0)
 	assert_eq(MusicManager.get_current_key(), &"cash_only")
+
+
+func test_flushing_storefronts_have_art_and_overtime_keeps_its_map_key() -> void:
+	var level := await _open(STREET, &"q14")
+	var fronts: Dictionary = load("res://src/world/neighborhood/flushing_front.gd").FRONTS
+	for key: String in fronts:
+		var front := level.get_node("World/"+key) as QueensFront
+		assert_true(front != null and front.get_script() == load("res://src/world/neighborhood/flushing_front.gd"),key)
+		assert_true(absf(front.width - fronts[key].get_width()) <= 8.0,key)
+	assert_eq(level.get_node(^"World/ModellsDoor").get(&"prompt_verb"),"Enter Overtime Sports")
+	assert_eq(level.get_node(^"World/Modells").get(&"sign_text"),"OVERTIME SPORTS")
+	var hood: Neighborhood = load("res://data/neighborhoods/flushing.tres")
+	var sports := hood.places.filter(func(place: Dictionary) -> bool: return place["id"] == "modells")
+	assert_eq(sports.size(), 1)
+	assert_eq(sports[0]["name"], "Overtime Sports")

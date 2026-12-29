@@ -1,6 +1,6 @@
 # FL01 art request: Flushing
 
-Everything below is temporary geometry or placeholder art in the build. Sizes follow the
+See [the art pass](FL01_ART.md) for coverage and outstanding work. Sizes follow the
 current standard: 32 px tiles, 48x64 characters.
 
 ## Storefronts and buildings (south-facing, street level plus one or two floors)
@@ -10,7 +10,7 @@ current standard: 32 px tiles, 48x64 characters.
 | RKO Keith's, shuttered | 16 | Closed theater, 2002. Landmark at Northern and Main. |
 | Shopping arcade, Roosevelt entrance | 14 | Must read as walk-in from the street. |
 | Shopping arcade, Main St entrance | 8 | |
-| Modell's (equipment) | 12 | Real chain name, per the brief. Needs James's call on the signage. |
+| Overtime Sports (equipment) | 12 | Navy fascia, white lettering and red stripe. |
 | Shanghai Johnny's | 10 | |
 | Kowloon Bakery | 9 | |
 | Wushu Tea | 7 | |

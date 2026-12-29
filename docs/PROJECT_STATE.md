@@ -8,6 +8,9 @@ _Last updated: 2026-12-28._
 
 ## Active work
 
+Flushing art pass on `art/flushing-streets`, stacked on #90. James approved Overtime Sports.
+[Scale proofs and scope](flushing/FL01_ART.md). Live camera review pending.
+
 FL01 (James's brief of 2026-12-28): Whitestone is feature-frozen and Flushing is the next
 slice. The development build, Flushing blockout, arcade, crowd and Q14 are on
 `claude/project-thread-2w2agu` ([report](flushing/FL01_REPORT.md)), awaiting James's playtest

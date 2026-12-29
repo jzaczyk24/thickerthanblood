@@ -7,6 +7,8 @@ extends Node2D
 
 const Ped: GDScript = preload("res://src/world/pedestrians/pedestrian.gd")
 const Density: GDScript = preload("res://src/world/pedestrians/pedestrian_density.gd")
+## Fixed groups can use the four-way idle sets. Only the elder has a full walk cycle.
+const STANDING: Array[String] = ["driveway_1", "q14_regular", "driveway_2", "driveway_elder"]
 const LOOKS_DIR: String = "res://assets/placeholder/characters/npc/"
 const LOOKS: Array[String] = ["widow", "old_man", "old_woman", "woman", "child", "apron", "vest",
 		"coveralls", "leather", "tracksuit", "mustard", "gray"]
@@ -41,6 +43,9 @@ func _ready() -> void:
 	y_sort_enabled = true
 	for look: String in LOOKS:
 		_frames[look] = load(LOOKS_DIR + look + "_frames.tres")
+	for look: String in STANDING:
+		_frames[look] = load("res://assets/sprites/pt06/" + look + ".frames.tres")
+	_frames["old_man"] = _frames["driveway_elder"]
 
 
 func player_position() -> Vector2:
@@ -132,7 +137,7 @@ func _fill_standing(centre: Vector2, target: int) -> void:
 
 
 func _stand(key: int, at: Vector2, facing: Vector2, kind: int) -> void:
-	var person: Node2D = _make(at, LOOKS[posmod(key * 5 + 3, LOOKS.size())], facing, false)
+	var person: Node2D = _make(at, STANDING[posmod(key, STANDING.size())], facing, false)
 	person.set(&"kind", kind)
 	person.set(&"spot", key)
 	_held[key] = true

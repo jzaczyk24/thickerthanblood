@@ -135,7 +135,7 @@ places = Array[Dictionary]([{
 "kind": "shop",
 "known": false,
 "map": "flushing",
-"name": "Modell's"
+"name": "Overtime Sports"
 }, {
 "cell": Vector2i(394, 550),
 "id": "shanghai_johnnys",
