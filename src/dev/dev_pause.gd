@@ -3,6 +3,7 @@ extends RefCounted
 ## (brief FL01 section 2). Up, down and interact only, so a pad does it all.
 
 const Slices: GDScript = preload("res://src/dev/dev_slices.gd")
+const Overlay: GDScript = preload("res://src/dev/flushing_overlay.gd")
 const Hud: GDScript = preload("res://src/dev/dev_hud.gd")
 const Density: GDScript = preload("res://src/world/pedestrians/pedestrian_density.gd")
 const SELECT_SCENE: String = "res://src/dev/dev_select.tscn"
@@ -14,7 +15,7 @@ const ENCOUNTERS: Array[Array] = [
 	["Bout: Flushing mastery", "res://data/encounters/challenges/flushing_mastery.tres"],
 ]
 
-enum Row { BACK, SELECT, RESTART, RESTORE, MONEY, ENCOUNTERS, COLLISION, TRIGGERS, STATS, DENSITY, PARTY_ROW, FIGHT }
+enum Row { BACK, SELECT, RESTART, RESTORE, MONEY, ENCOUNTERS, COLLISION, TRIGGERS, STATS, DENSITY, PARTY_ROW, FIGHT, GUIDES }
 
 var _rows: Array[Array] = []
 
@@ -27,6 +28,7 @@ func rows(tree: SceneTree) -> PackedStringArray:
 	for i: int in PARTY.size():
 		_rows.append([Row.PARTY_ROW, i])
 	if DevBuild.slice == &"flushing":
+		_rows.append([Row.GUIDES, 0])
 		for i: int in ENCOUNTERS.size():
 			_rows.append([Row.FIGHT, i])
 	var out := PackedStringArray()
@@ -57,6 +59,8 @@ func _label(row: Array, hud: Node) -> String:
 			return "Performance and position: %s" % _on(hud.get(&"show_stats"))
 		Row.DENSITY:
 			return "Pedestrians: %s" % Density.call(&"label")
+		Row.GUIDES:
+			return "Flushing guides: %s" % _on(Overlay.shown)
 		Row.PARTY_ROW:
 			return "%s fights: %s" % [String(PARTY[row[1]]).capitalize(), _on(fighting().has(PARTY[row[1]]))]
 	return ENCOUNTERS[row[1]][0]
@@ -124,6 +128,8 @@ func pick(index: int, tree: SceneTree) -> String:
 			hud.set(&"show_stats", not hud.get(&"show_stats"))
 		Row.DENSITY:
 			Density.call(&"cycle")
+		Row.GUIDES:
+			Overlay.toggle()
 		Row.PARTY_ROW:
 			toggle_member(PARTY[row[1]])
 		Row.FIGHT:

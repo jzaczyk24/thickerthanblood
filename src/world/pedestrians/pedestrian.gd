@@ -17,6 +17,11 @@ var pause: float = 0.0
 var leaving: bool = false
 ## Which fixed spot they hold, for the people who stand (else -1).
 var spot: int = -1
+## Set aside from their own line by the director.
+var shift := Vector2.ZERO
+## Seconds spent held up, and face to face with someone.
+var held: float = 0.0
+var touching: float = 0.0
 
 var _sprite: AnimatedSprite2D
 
@@ -48,6 +53,12 @@ func face(direction: Vector2, moving: bool) -> void:
 		# A full walk loop covers about 32 map pixels at the reference speed.
 		_sprite.speed_scale = speed / 64.0 if moving else 1.0
 		_sprite.call(&"show_state", Direction8.to_index(direction), moving)
+
+
+## Standing a moment, mid-walk.
+func wait_here() -> void:
+	if _sprite.animation.begins_with("walk_"):
+		face(path[0] - position if not path.is_empty() else Vector2.DOWN, false)
 
 
 ## One physics tick. Returns false once they are done and can be removed.

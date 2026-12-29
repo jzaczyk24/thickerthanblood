@@ -1,0 +1,26 @@
+{
+ "note": "FL02 placement in Flushing's map pixels (docs/flushing/FL02_PLACEMENT.md). Pieces with no art are drawn from stand-ins. 'reserved' is ground nobody is put on; 'keepouts' are thresholds walkers step round.",
+ "pieces": [
+  {"id": "main_wall_north", "kind": "wall", "rect": [11232, 14560, 288, 544]},
+  {"id": "main_exit_apron", "kind": "apron", "rect": [11232, 15104, 288, 128]},
+  {"id": "main_wall_south", "kind": "wall", "rect": [11232, 15232, 288, 480]},
+  {"id": "roof_south", "kind": "edge", "rect": [11872, 17952, 6944, 160]},
+  {"id": "roof_south_west", "kind": "edge", "rect": [10240, 17952, 1280, 160]},
+  {"id": "stop_roof", "kind": "edge", "rect": [18816, 17952, 640, 160]}
+ ],
+ "reserved": [
+  [18816, 17870, 376, 84]
+ ],
+ "keepouts": [
+  [11360, 17568, 96, 76],
+  [11936, 17568, 96, 76],
+  [10928, 17600, 96, 20],
+  [11312, 15104, 96, 20]
+ ],
+ "crosswalks": [
+  {"axis": "x", "line": 17632, "from": 11552, "to": 11840, "at": 17584},
+  {"axis": "x", "line": 17920, "from": 11552, "to": 11840, "at": 17968},
+  {"axis": "y", "line": 11552, "from": 17664, "to": 17888, "at": 11504},
+  {"axis": "y", "line": 11840, "from": 17664, "to": 17888, "at": 11888}
+ ]
+}

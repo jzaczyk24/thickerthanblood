@@ -67,3 +67,31 @@ func test_delivery_loop_and_conversation_pair_use_their_own_art() -> void:
 		porter.step(1.0 / 60.0)
 	assert_eq(porter._sprite.animation, &"idle_e")
 	crowd.free()
+
+
+func test_walkers_keep_off_reserved_ground_and_opposite_ways_keep_apart() -> void:
+	var crowd := Director.new()
+	tree.root.add_child(crowd)
+	crowd.rng.seed = 2002
+	crowd.routes = [PackedVector2Array([Vector2(-900, 0), Vector2(900, 0)])]
+	crowd.reserved = [Rect2(-100, -40, 200, 80)]
+	crowd._warm(Vector2.ZERO)
+	assert_true(crowd.get_child_count() > 4)
+	for person: Node2D in crowd.get_children():
+		assert_true(not crowd.reserved[0].has_point(person.position))
+		var way: float = (person.path[0] - person.position).x
+		assert_true(signf(person.position.y) == signf(way), "each keeps to its own side")
+	crowd.free()
+
+
+func test_a_stair_mouth_and_a_crosswalk_move_walkers_over() -> void:
+	var crowd := Director.new()
+	tree.root.add_child(crowd)
+	crowd.keepouts = [Rect2(100, -40, 96, 60)]
+	crowd.crosswalks = [{"axis": "x", "line": 200.0, "from": 0.0, "to": 100.0, "at": 150.0}]
+	var person: Node2D = crowd._make(Vector2(140, 0), "student", Vector2.RIGHT, false)
+	person.path = PackedVector2Array([Vector2(600, 0)])
+	assert_eq(crowd._shift_for(person), Vector2(0, 22))
+	person.position = Vector2(50, 200)
+	assert_eq(crowd._shift_for(person), Vector2(0, -50))
+	crowd.free()

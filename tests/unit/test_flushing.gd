@@ -224,3 +224,109 @@ func test_flushing_storefronts_have_art_and_overtime_keeps_its_map_key() -> void
 	var sports := hood.places.filter(func(place: Dictionary) -> bool: return place["id"] == "modells")
 	assert_eq(sports.size(), 1)
 	assert_eq(sports[0]["name"], "Overtime Sports")
+
+
+func _feet_apart(level: Level) -> Vector2:
+	return (level.get_node(^"World/Alex") as Node2D).global_position - level.player.global_position
+
+
+func test_stepping_off_the_q14_shows_both_brothers_clear_of_the_pole() -> void:
+	var level: Level = await _open(STREET, &"q14")
+	await physics_frames(40)
+	assert_true(_feet_apart(level).x >= 48.0 and absf(_feet_apart(level).y) < 8.0, "side by side, Sergio west")
+	var alex: Vector2 = (level.get_node(^"World/Alex") as Node2D).global_position
+	var pole: Vector2 = (level.get_node(^"World/BusStop1") as Node2D).global_position
+	assert_true(alex.x + 30.0 <= pole.x - 12.0, "Alex clear of the pole")
+	var traffic: TrafficDirector = level.get_node(^"World/Traffic")
+	assert_true(traffic.vehicle_count() > 0, "the street is already busy")
+	assert_true(level.get_node(^"World/Pedestrians").call(&"near_count") > 4)
+
+
+func test_only_a_real_ride_stages_a_departing_bus_and_nothing_is_saved() -> void:
+	BusService.just_arrived = false
+	var level: Level = await _open(STREET, &"q14")
+	assert_true(not _has_bus(level), "a fresh arrival without a ride has none")
+	BusService.just_arrived = true
+	level = await _open(WHITESTONE, &"q14")
+	BusService.just_arrived = true
+	level = await _open(STREET, &"q14")
+	assert_true(_has_bus(level))
+	assert_true(not BusService.just_arrived, "spent")
+	var saved: String = JSON.stringify(SaveGame.snapshot(GameState, level.player.global_position, level.player.facing))
+	for word: String in ["traffic", "vehicle", "vendor", "browser"]:
+		assert_true(not saved.to_lower().contains(word), word)
+
+
+func _has_bus(level: Level) -> bool:
+	var traffic: TrafficDirector = level.get_node(^"World/Traffic")
+	for vehicle: Node2D in traffic.lanes["roosevelt_eb"]:
+		if vehicle.id == "q14":
+			return true
+	return false
+
+
+func test_a_saved_spot_by_the_stop_is_left_where_it_was() -> void:
+	GameState.join_party(&"alex")
+	GameState.set_location(STREET, &"q14")
+	GameState.has_return_point = true
+	GameState.return_position = Vector2(19000, 17920)
+	GameState.return_facing = Vector2.LEFT
+	tree.change_scene_to_file(STREET)
+	var level: Level = await _wait_for(STREET)
+	assert_eq(level.player.global_position, Vector2(19000, 17920))
+
+
+func test_the_arcade_counters_are_staffed_whatever_the_crowd() -> void:
+	for row: Array in [[&"off", 0], [&"low", 1], [&"normal", 2], [&"high", 3]]:
+		Density.call(&"set_id", row[0])
+		var level: Level = await _open(ARCADE + "arcade_ground.tscn", &"front")
+		var world: Node = level.get_node(^"World")
+		for id: String in ["watches", "music", "phones", "bags"]:
+			var staff: Node2D = world.get_node("Staff_" + id)
+			var counter: Node2D = world.get_node("Counter_" + id)
+			assert_true(staff.position.y < counter.position.y, "behind the counter")
+		var browsers: Array = world.get_children().filter(func(n: Node) -> bool: return n.name.begins_with("Browser"))
+		assert_eq(browsers.size(), row[1], String(row[0]))
+		for i: int in 600:
+			for person: Node2D in browsers:
+				assert_true(person.position.x <= 336.0 or person.position.x >= 528.0, "the aisle stays clear")
+			if i % 100 == 0:
+				await physics_frames(1)
+			level._physics_process(0.1)
+
+
+func test_overlapping_sound_beds_keep_one_lead_and_one_quiet() -> void:
+	var zones: Array[AudioZone] = []
+	for id: StringName in [&"main_and_roosevelt", &"subway_entrance", &"subway_entrance", &"bus_stop"]:
+		var zone := AudioZone.new()
+		zone.zone_id = id
+		tree.root.add_child(zone)
+		zone.enter()
+		zones.append(zone)
+	var levels: Dictionary = AudioZone.levels()
+	assert_eq(levels[zones[1]], 0.0)
+	assert_eq(levels[zones[2]], AudioZone.SILENT_DB, "never the same bed twice")
+	assert_eq(levels[zones[3]], AudioZone.SECOND_DB)
+	assert_eq(levels[zones[0]], AudioZone.SILENT_DB)
+	for zone: AudioZone in zones:
+		zone.free()
+	assert_true(AudioZone.levels().is_empty(), "leaving the scene lets go")
+
+
+func test_passers_by_do_not_stand_over_the_brothers_at_the_stop() -> void:
+	TrafficDirector.qa_seed = 2002
+	var level: Level = await _open(STREET, &"q14")
+	var party: Array[Node2D] = [level.player, level.get_node(^"World/Alex") as Node2D]
+	var crowd: Node = level.get_node(^"World/Pedestrians")
+	var run: Dictionary = {}
+	var longest: int = 0
+	for i: int in 600:
+		await tree.physics_frame
+		for person: Node2D in crowd.get_children():
+			var covering: bool = party.any(func(who: Node2D) -> bool:
+				var gap: Vector2 = person.global_position - who.global_position
+				return absf(gap.x) < 30.0 and gap.y > 0.0 and gap.y < 56.0)
+			run[person] = int(run.get(person, 0)) + 1 if covering else 0
+			longest = maxi(longest, run[person])
+	assert_true(longest <= 30, "nobody hides a brother for over half a second: %d ticks" % longest)
+	TrafficDirector.qa_seed = 0

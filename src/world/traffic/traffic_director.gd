@@ -1,0 +1,378 @@
+class_name TrafficDirector
+extends Node2D
+## Flushing's traffic (FL02): a few straight, two-way lanes round Roosevelt and
+## Main, only as far as the camera needs. Vehicles queue, take turns at the
+## crossing, and wait for the party and for anyone already in the road. Nothing
+## here is saved.
+
+const DATA: String = "res://data/flushing/traffic.json"
+const Vehicle: GDScript = preload("res://src/world/traffic/vehicle.gd")
+const Density: GDScript = preload("res://src/world/pedestrians/pedestrian_density.gd")
+
+## Half the screen, px.
+const VIEW := Vector2(320, 180)
+## Clear road kept behind a leader and short of a person.
+const GAP: float = 28.0
+const ACCEL: float = 90.0
+const BRAKE: float = 220.0
+const MAX_PER_LANE: int = 4
+const MAX_ACTIVE: int = 10
+const MIN_GREEN: float = 6.0
+## A car passing this near across the lane can be heard.
+const PASS_NEAR: float = 120.0
+
+## Set by a development slice so a run repeats; 0 is a fresh shuffle.
+static var qa_seed: int = 0
+
+var data: Dictionary = {}
+var rng := RandomNumberGenerator.new()
+## Lane id -> vehicles, leader first.
+var lanes: Dictionary[String, Array] = {}
+## Which axis may enter the crossing.
+var green: String = "x"
+var max_queue: int = 0
+## Ticks a person overlapped a standing vehicle: they walked into it.
+var clip_ticks: int = 0
+## Ticks a vehicle moved while overlapping a person. Should stay zero.
+var driven_into: int = 0
+## Overridable: the rectangles people stand on. Set by the level.
+var people: Callable = func() -> Array[Rect2]: return [] as Array[Rect2]
+## Overridable: the middle of the view.
+var view_center: Callable = func() -> Vector2: return Vector2.ZERO
+
+var _green_time: float = 0.0
+var _switching: bool = false
+var _next_gap: Dictionary[String, float] = {}
+var _active: Dictionary[String, bool] = {}
+var _pass_cooldown: float = 0.0
+
+
+func _init() -> void:
+	y_sort_enabled = true
+	data = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+	for lane: Dictionary in data["lanes"]:
+		lanes[String(lane["id"])] = []
+
+
+func _ready() -> void:
+	if qa_seed != 0:
+		rng.seed = qa_seed
+	else:
+		rng.randomize()
+
+
+func lane_data(lane_id: String) -> Dictionary:
+	for lane: Dictionary in data["lanes"]:
+		if lane["id"] == lane_id:
+			return lane
+	return {}
+
+
+func vehicle_count() -> int:
+	var count: int = 0
+	for lane_id: String in lanes:
+		count += lanes[lane_id].size()
+	return count
+
+
+## Progress along a lane: grows the way the traffic goes.
+static func progress(lane: Dictionary, at: Vector2) -> float:
+	return (at.x if lane["axis"] == "x" else at.y) * float(lane["dir"])
+
+
+static func point(lane: Dictionary, u: float) -> Vector2:
+	var along: float = u * float(lane["dir"])
+	return Vector2(along, float(lane["at"])) if lane["axis"] == "x" else Vector2(float(lane["at"]), along)
+
+
+func _view() -> Rect2:
+	var center: Vector2 = view_center.call()
+	return Rect2(center - VIEW, VIEW * 2.0)
+
+
+func visible_now(vehicle: Node2D) -> bool:
+	var box: Rect2 = vehicle.call(&"footprint")
+	# The art stands taller than its footprint.
+	box = box.grow_individual(8, float(vehicle.get(&"height")), 8, 8)
+	return box.intersects(_view())
+
+
+## [from, to] in progress of the stretch this lane keeps traffic on.
+func _window(lane: Dictionary) -> Vector2:
+	var center: float = progress(lane, view_center.call())
+	var half: float = (VIEW.x if lane["axis"] == "x" else VIEW.y) + 420.0
+	var ends := Vector2(float(lane["extent"][0]), float(lane["extent"][1])) * float(lane["dir"])
+	return Vector2(maxf(center - half, minf(ends.x, ends.y)), minf(center + half, maxf(ends.x, ends.y)))
+
+
+func _wanted(lane: Dictionary) -> bool:
+	if Density.call(&"target") == 0:
+		return false
+	var center: Vector2 = view_center.call()
+	var across: float = absf((center.y if lane["axis"] == "x" else center.x) - float(lane["at"]))
+	var reach: float = (VIEW.y if lane["axis"] == "x" else VIEW.x) + 260.0
+	var window: Vector2 = _window(lane)
+	return across < reach and window.y > window.x
+
+
+func _make(lane: Dictionary, kind: String, u: float) -> Node2D:
+	var spec: Dictionary = data["vehicles"][kind]
+	var vehicle: Node2D = Vehicle.new()
+	vehicle.set(&"id", kind)
+	vehicle.set(&"heading", lane["dirname"])
+	vehicle.set(&"length", float(spec["length"]))
+	vehicle.set(&"depth", float(spec["depth"]))
+	vehicle.set(&"height", float(spec["height"]))
+	vehicle.set(&"color", Color(String(spec["colors"][rng.randi() % spec["colors"].size()])))
+	vehicle.set(&"cruise", rng.randf_range(80.0, 125.0))
+	vehicle.set(&"speed", vehicle.get(&"cruise"))
+	vehicle.position = point(lane, u)
+	add_child(vehicle)
+	return vehicle
+
+
+func _pick() -> String:
+	var mix: Array = data["traffic"]
+	return mix[rng.randi() % mix.size()]
+
+
+## Fills a lane that has just come into play, so the street is already moving.
+func _seed(lane: Dictionary) -> void:
+	var window: Vector2 = _window(lane)
+	var u: float = window.y - rng.randf_range(80.0, 200.0)
+	var list: Array = lanes[lane["id"]]
+	while u > window.x and list.size() < MAX_PER_LANE - 1 and vehicle_count() < MAX_ACTIVE:
+		var kind: String = _pick()
+		var length: float = data["vehicles"][kind]["length"]
+		var at: float = u - length / 2.0
+		if _spot_clear(lane, at, length, float(data["vehicles"][kind]["depth"])):
+			list.append(_make(lane, kind, at))
+		u = at - length / 2.0 - rng.randf_range(140.0, 420.0)
+
+
+## No one in or just ahead of the spot, and it isn't on the crossing.
+func _spot_clear(lane: Dictionary, u: float, length: float, depth: float) -> bool:
+	var stop: float = float(lane["stop"]) * float(lane["dir"])
+	var clear: float = float(lane["clear"]) * float(lane["dir"])
+	if u + length / 2.0 > stop and u - length / 2.0 < clear:
+		return false
+	for rect: Rect2 in people.call():
+		var span: Dictionary = _span(lane, rect, depth)
+		if not span.is_empty() and float(span["far"]) > u - length / 2.0 and float(span["near"]) < u + length / 2.0 + 160.0:
+			return false
+	return true
+
+
+## Where [param rect] sits along the lane, {} if it isn't in it.
+static func _span(lane: Dictionary, rect: Rect2, depth: float) -> Dictionary:
+	var at: float = float(lane["at"])
+	var across_from: float = rect.position.y if lane["axis"] == "x" else rect.position.x
+	var across_to: float = rect.end.y if lane["axis"] == "x" else rect.end.x
+	if across_to < at - depth / 2.0 - 6.0 or across_from > at + depth / 2.0 + 6.0:
+		return {}
+	var a: float = progress(lane, rect.position)
+	var b: float = progress(lane, rect.end)
+	return {"near": minf(a, b), "far": maxf(a, b)}
+
+
+## The Q14 standing at its kerb bay, about to pull out. False if the lane
+## has something there already.
+func stage_bus(dwell: float = 2.5) -> bool:
+	var bay: Dictionary = data["kerb_bay"]
+	var lane: Dictionary = lane_data(bay["lane"])
+	var u: float = progress(lane, Vector2(float(bay["at"]), float(lane["at"])))
+	var spec: Dictionary = data["vehicles"]["q14"]
+	var list: Array = lanes[lane["id"]]
+	for vehicle: Node2D in list.duplicate():
+		if absf(progress(lane, vehicle.position) - u) < (float(vehicle.get(&"length")) + float(spec["length"])) / 2.0 + GAP * 2.0:
+			list.erase(vehicle)
+			vehicle.free()
+	if not _spot_clear(lane, u, float(spec["length"]), float(spec["depth"])):
+		return false
+	var bus: Node2D = _make(lane, "q14", u)
+	bus.set(&"speed", 0.0)
+	bus.set(&"cruise", 95.0)
+	bus.set(&"dwell", dwell)
+	var index: int = 0
+	while index < list.size() and progress(lane, (list[index] as Node2D).position) > u:
+		index += 1
+	list.insert(index, bus)
+	_active[lane["id"]] = true
+	return true
+
+
+func _physics_process(delta: float) -> void:
+	_pass_cooldown = maxf(0.0, _pass_cooldown - delta)
+	var rects: Array[Rect2] = people.call()
+	for lane: Dictionary in data["lanes"]:
+		var lane_id: String = lane["id"]
+		var wanted: bool = _wanted(lane)
+		if wanted and not _active.get(lane_id, false):
+			_seed(lane)
+		_active[lane_id] = wanted
+		_drive(lane, delta, rects)
+		_retire(lane, wanted)
+		if wanted:
+			_spawn(lane)
+	_signals(delta)
+
+
+func _drive(lane: Dictionary, delta: float, rects: Array[Rect2]) -> void:
+	var list: Array = lanes[lane["id"]]
+	var stop: float = float(lane["stop"]) * float(lane["dir"])
+	var clear: float = float(lane["clear"]) * float(lane["dir"])
+	var leader_rear: float = INF
+	var queued: int = 0
+	for vehicle: Node2D in list:
+		var length: float = vehicle.get(&"length")
+		var depth: float = vehicle.get(&"depth")
+		var u: float = progress(lane, vehicle.position)
+		var front: float = u + length / 2.0
+		var rear: float = u - length / 2.0
+		# Free road ahead of the bumper.
+		var room: float = leader_rear - front
+		var touched: bool = false
+		for rect: Rect2 in rects:
+			var span: Dictionary = _span(lane, rect, depth)
+			if span.is_empty() or float(span["far"]) <= rear:
+				continue
+			room = minf(room, float(span["near"]) - front)
+			if (vehicle.call(&"footprint") as Rect2).intersects(rect):
+				touched = true
+		if vehicle.get(&"reserved"):
+			if rear >= clear:
+				vehicle.set(&"reserved", false)
+		elif front <= stop + 1.0:
+			var speed_now: float = vehicle.get(&"speed")
+			var near: bool = stop - front <= speed_now * speed_now / (2.0 * BRAKE) + 60.0
+			# Never enter a crossing there is no room to leave.
+			var fits: bool = room >= clear - front + length + GAP
+			if near and fits and green == lane["axis"] and not _switching:
+				vehicle.set(&"reserved", true)
+			else:
+				room = minf(room, stop - front + GAP)
+		var dwell: float = vehicle.get(&"dwell")
+		if dwell > 0.0:
+			vehicle.set(&"dwell", dwell - delta)
+			if dwell - delta <= 0.0:
+				FlushingSound.play(vehicle, &"q14_depart")
+			room = 0.0
+		var limit: float = minf(float(vehicle.get(&"cruise")), sqrt(2.0 * BRAKE * maxf(0.0, room - GAP)))
+		var speed: float = vehicle.get(&"speed")
+		speed = minf(limit, speed + ACCEL * delta)
+		# Whatever steps out, the bumper never moves past the free road.
+		var advance: float = minf(speed * delta, maxf(0.0, room - GAP))
+		vehicle.set(&"speed", speed if advance > 0.0 else 0.0)
+		if touched:
+			if advance > 0.0:
+				driven_into += 1
+			else:
+				clip_ticks += 1
+		if advance > 0.0:
+			vehicle.position = point(lane, u + advance)
+		else:
+			queued += 1
+		_pass_by(lane, vehicle)
+		leader_rear = rear + advance
+	max_queue = maxi(max_queue, queued)
+
+
+func _pass_by(lane: Dictionary, vehicle: Node2D) -> void:
+	if vehicle.get(&"sounded") or float(vehicle.get(&"speed")) < 60.0:
+		return
+	var ear: Vector2 = view_center.call()
+	var offset: Vector2 = vehicle.position - ear
+	var along: float = offset.x if lane["axis"] == "x" else offset.y
+	var across: float = offset.y if lane["axis"] == "x" else offset.x
+	if absf(along) > 40.0 or absf(across) > PASS_NEAR:
+		return
+	vehicle.set(&"sounded", true)
+	if _pass_cooldown <= 0.0 and rng.randf() < 0.6:
+		_pass_cooldown = 3.0
+		FlushingSound.play(vehicle, &"car_pass_01" if rng.randf() < 0.5 else &"car_pass_02", -4.0)
+
+
+## Only what nobody can see goes.
+func _retire(lane: Dictionary, wanted: bool) -> void:
+	var list: Array = lanes[lane["id"]]
+	var window: Vector2 = _window(lane)
+	for vehicle: Node2D in list.duplicate():
+		var u: float = progress(lane, vehicle.position)
+		var half: float = float(vehicle.get(&"length")) / 2.0
+		var gone: bool = not wanted or u - half > window.y or u + half < window.x - 500.0
+		if gone and not visible_now(vehicle):
+			list.erase(vehicle)
+			remove_child(vehicle)
+			vehicle.queue_free()
+
+
+func _spawn(lane: Dictionary) -> void:
+	var list: Array = lanes[lane["id"]]
+	if list.size() >= MAX_PER_LANE or vehicle_count() >= MAX_ACTIVE:
+		return
+	var lane_id: String = lane["id"]
+	if not _next_gap.has(lane_id):
+		_next_gap[lane_id] = rng.randf_range(140.0, 460.0)
+	var window: Vector2 = _window(lane)
+	var kind: String = _pick()
+	var length: float = data["vehicles"][kind]["length"]
+	var u: float = window.x + length / 2.0
+	# An entry that falls on the crossing comes in from behind it instead.
+	var stop: float = float(lane["stop"]) * float(lane["dir"])
+	if u + length / 2.0 > stop and u - length / 2.0 < float(lane["clear"]) * float(lane["dir"]):
+		u = stop - length / 2.0 - 1.0
+	if not list.is_empty():
+		var last: Node2D = list.back()
+		if progress(lane, last.position) - float(last.get(&"length")) / 2.0 < u + length / 2.0 + _next_gap[lane_id]:
+			return
+	if not _spot_clear(lane, u, length, float(data["vehicles"][kind]["depth"])):
+		return
+	var vehicle: Node2D = _make(lane, kind, u)
+	if visible_now(vehicle):
+		remove_child(vehicle)
+		vehicle.free()
+		return
+	list.append(vehicle)
+	_next_gap.erase(lane_id)
+
+
+## The two flows take turns. The crossing empties before the other starts.
+func _signals(delta: float) -> void:
+	_green_time += delta
+	var holding: int = 0
+	var waiting: Dictionary[String, int] = {"x": 0, "y": 0}
+	for lane: Dictionary in data["lanes"]:
+		var stop: float = float(lane["stop"]) * float(lane["dir"])
+		for vehicle: Node2D in lanes[lane["id"]]:
+			var front: float = progress(lane, vehicle.position) + float(vehicle.get(&"length")) / 2.0
+			if vehicle.get(&"reserved"):
+				holding += 1
+			elif front <= stop + 1.0 and stop - front < 120.0:
+				waiting[lane["axis"]] += 1
+	var other: String = "y" if green == "x" else "x"
+	if not _switching and waiting[other] > 0 and (_green_time >= MIN_GREEN or waiting[green] + holding == 0):
+		_switching = true
+	if _switching and holding == 0:
+		green = other
+		_green_time = 0.0
+		_switching = false
+
+
+## Whether someone on foot at [param from] may step to [param to]: not off the
+## kerb in front of a vehicle that is nearly there.
+func may_step(from: Vector2, to: Vector2) -> bool:
+	for lane: Dictionary in data["lanes"]:
+		for vehicle: Node2D in lanes[lane["id"]]:
+			var depth: float = vehicle.get(&"depth")
+			var spot := Rect2(to - Vector2(10, 8), Vector2(20, 10))
+			var was := Rect2(from - Vector2(10, 8), Vector2(20, 10))
+			var span: Dictionary = _span(lane, spot, depth)
+			# Already in the road: keep going, the traffic waits.
+			if span.is_empty() or not _span(lane, was, depth).is_empty():
+				continue
+			var u: float = progress(lane, vehicle.position)
+			var half: float = float(vehicle.get(&"length")) / 2.0
+			var ahead: float = float(vehicle.get(&"speed")) * 2.0 + 48.0
+			if float(span["far"]) >= u - half and float(span["near"]) <= u + half + ahead:
+				return false
+	return true

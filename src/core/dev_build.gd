@@ -39,3 +39,4 @@ static func leave() -> void:
 	slice = &""
 	encounters_off = false
 	party_override = []
+	TrafficDirector.qa_seed = 0

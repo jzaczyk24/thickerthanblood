@@ -16,6 +16,9 @@ const PROMPT: String = """== start
 -> END
 """
 
+## Set by a real ride, for the level it arrives in to stage once. Not saved.
+static var just_arrived: bool = false
+
 var level: Level
 var stop: Dictionary = {}
 
@@ -97,4 +100,5 @@ func ride() -> void:
 	GameState.set_location(to["scene"], StringName(String(to["spawn"])))
 	GameState.has_return_point = false
 	if level.is_inside_tree():
+		just_arrived = true
 		level.get_tree().change_scene_to_file.call_deferred(to["scene"])
