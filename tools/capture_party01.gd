@@ -62,6 +62,19 @@ func _go() -> void:
 	for leg: Vector2 in [Vector2(880, 1900), Vector2(960, 1900), Vector2(960, 1960), Vector2(880, 1960)]:
 		await _walk_to(leg)
 	await _shot("06_tight_corner")
+	# Change leader twice without stopping.
+	_axis(JOY_AXIS_LEFT_Y, -1.0)
+	await _wait(20)
+	_axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)
+	await _wait(12)
+	_axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+	await _shot("06a_swap_mid_stride")
+	await _wait(12)
+	_axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
+	await _wait(12)
+	_axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
+	await _wait(10)
+	_axis(JOY_AXIS_LEFT_Y, 0.0)
 	await _wait(60)
 
 	# Formation menu.

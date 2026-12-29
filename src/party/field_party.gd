@@ -93,13 +93,4 @@ func _on_interacted(target: Interactable) -> void:
 
 
 func _dress(sprite: DirectionalSprite, id: StringName) -> void:
-	var look: SpriteFrames = FieldLooks.frames(id)
-	if sprite.sprite_frames == look:
-		return
-	var heading: StringName = sprite.animation
-	var walking: bool = String(heading).begins_with("walk_")
-	sprite.sprite_frames = look
-	if look.has_animation(heading):
-		sprite.play(heading)
-		if not walking:
-			sprite.frame = 0
+	sprite.set_look(FieldLooks.frames(id))

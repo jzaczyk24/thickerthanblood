@@ -376,3 +376,30 @@ func test_winning_or_getting_away_keeps_the_line() -> void:
 		assert_eq(GameState.travel.present(), line, "after won=%s" % won)
 		assert_eq(level.field_party.active().size(), 3)
 		assert_eq(GameState.get_encounter_fighters(fight), fighters, "no new fighters")
+
+
+## PR 98's sheets: all four have every heading, and a change of leader
+## mid-stride keeps the step and the heading.
+func test_every_traveler_walks_all_eight_ways_and_a_swap_keeps_the_step() -> void:
+	for id: StringName in FOUR:
+		var look: SpriteFrames = FieldLooks.frames(id)
+		for direction: int in 8:
+			for moving: bool in [false, true]:
+				assert_true(look.has_animation(DirectionalSprite.animation_name(direction, moving)),
+						"%s %s" % [id, DirectionalSprite.animation_name(direction, moving)])
+		assert_eq(Vector2i(look.get_frame_texture(&"walk_s", 0).get_size()), Vector2i(48, 64), String(id))
+	assert_true(FieldLooks.frames(&"tina") != FieldLooks.frames(&"darius"))
+	var sprite := DirectionalSprite.new()
+	sprite.sprite_frames = FieldLooks.frames(&"player")
+	sprite.offset = Vector2(0, -32)
+	scratch.add_child(sprite)
+	for id: StringName in [&"tina", &"darius", &"alex", &"player"]:
+		sprite.show_state(Direction8.SOUTH, true)
+		var count: int = sprite.sprite_frames.get_frame_count(&"walk_s")
+		sprite.set_frame_and_progress(count / 2, 0.0)
+		sprite.set_look(FieldLooks.frames(id))
+		assert_eq(sprite.sprite_frames, FieldLooks.frames(id))
+		assert_eq(sprite.animation, &"walk_s")
+		assert_eq(sprite.frame, sprite.sprite_frames.get_frame_count(&"walk_s") / 2, "same point of the step, %s" % id)
+		assert_true(sprite.is_playing())
+		assert_eq(sprite.offset, Vector2(0, -32), "feet stay")

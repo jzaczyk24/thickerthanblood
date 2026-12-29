@@ -72,7 +72,7 @@ func _show_custom(hood: StringName, at: int = 0) -> void:
 	rows = []
 	for id: StringName in TravelingParty.IDS:
 		rows.append({"label": "[%s] %s" % ["x" if _cast.has(id) else " ", person(id)],
-				"note": "DEV stand-in art" if FieldLooks.is_stand_in(id) else "", "pick": _toggle.bind(id)})
+				"note": "", "pick": _toggle.bind(id)})
 	rows.append({"label": "Leader: %s" % (person(_leader) if _cast.has(_leader) else "nobody"),
 			"note": "press to change", "pick": _next_leader})
 	for preset: Dictionary in Slices.PRESETS:

@@ -40,6 +40,28 @@ func show_state(direction: int, moving: bool) -> void:
 	_apply()
 
 
+## Swaps whose look this is (a change of leader) without restarting the step:
+## the same heading and motion, at the same point of the walk cycle, feet where
+## they were. [method show_state] alone would see nothing new and leave it.
+func set_look(look: SpriteFrames) -> void:
+	if look == sprite_frames:
+		return
+	var walking: bool = _pose.is_empty() and String(animation).begins_with("walk_")
+	var phase: float = 0.0
+	var playing: bool = is_playing()
+	if walking and sprite_frames != null:
+		phase = (frame + frame_progress) / maxf(1.0, sprite_frames.get_frame_count(animation))
+	sprite_frames = look
+	if not _pose.is_empty() and not look.has_animation(_pose):
+		_pose = &""
+	_apply()
+	if walking and String(animation).begins_with("walk_"):
+		var at: float = phase * look.get_frame_count(animation)
+		set_frame_and_progress(int(at) % look.get_frame_count(animation), at - floorf(at))
+	if not playing:
+		pause()
+
+
 ## Holds [param pose] (an animation named pose_<pose>) instead of idle and
 ## walk, mirrored when [param west]. [param playing] false holds its first
 ## frame. The next walk clears it unless [param kept_walking]. Returns false,
