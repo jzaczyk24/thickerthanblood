@@ -31,8 +31,10 @@ var lanes: Dictionary[String, Array] = {}
 ## Which axis may enter the crossing.
 var green: String = "x"
 var max_queue: int = 0
-## Ticks a person stood inside a vehicle's footprint (they walked into it).
+## Ticks a person overlapped a standing vehicle: they walked into it.
 var clip_ticks: int = 0
+## Ticks a vehicle moved while overlapping a person. Should stay zero.
+var driven_into: int = 0
 ## Overridable: the rectangles people stand on. Set by the level.
 var people: Callable = func() -> Array[Rect2]: return [] as Array[Rect2]
 ## Overridable: the middle of the view.
@@ -229,13 +231,14 @@ func _drive(lane: Dictionary, delta: float, rects: Array[Rect2]) -> void:
 		var rear: float = u - length / 2.0
 		# Free road ahead of the bumper.
 		var room: float = leader_rear - front
+		var touched: bool = false
 		for rect: Rect2 in rects:
 			var span: Dictionary = _span(lane, rect, depth)
 			if span.is_empty() or float(span["far"]) <= rear:
 				continue
 			room = minf(room, float(span["near"]) - front)
 			if (vehicle.call(&"footprint") as Rect2).intersects(rect):
-				clip_ticks += 1
+				touched = true
 		if vehicle.get(&"reserved"):
 			if rear >= clear:
 				vehicle.set(&"reserved", false)
@@ -260,6 +263,11 @@ func _drive(lane: Dictionary, delta: float, rects: Array[Rect2]) -> void:
 		# Whatever steps out, the bumper never moves past the free road.
 		var advance: float = minf(speed * delta, maxf(0.0, room - GAP))
 		vehicle.set(&"speed", speed if advance > 0.0 else 0.0)
+		if touched:
+			if advance > 0.0:
+				driven_into += 1
+			else:
+				clip_ticks += 1
 		if advance > 0.0:
 			vehicle.position = point(lane, u + advance)
 		else:

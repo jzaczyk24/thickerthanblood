@@ -35,6 +35,7 @@ func _draw() -> void:
 		draw_rect(Rect2(rect[0], rect[1], rect[2], rect[3]), Color(1.0, 0.8, 0.2, 0.8), false, 2.0)
 	var crowd: PedestrianDirector = street.get_node(^"World/Pedestrians")
 	var at: Vector2 = (street.get_node(^"World/Player") as Node2D).global_position + Vector2(-300, -140)
-	draw_string(font, at, "green %s  cars %d  longest queue %d  walked into %d  overlaps %d  seed %d"
-			% [traffic.green, traffic.vehicle_count(), traffic.max_queue, traffic.clip_ticks, crowd.overlaps,
+	draw_string(font, at, "green %s  cars %d  longest queue %d  driven/walked into %d/%d  overlaps %d  seed %d"
+			% [traffic.green, traffic.vehicle_count(), traffic.max_queue, traffic.driven_into,
+			traffic.clip_ticks, crowd.overlaps,
 			TrafficDirector.qa_seed], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)

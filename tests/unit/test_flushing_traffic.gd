@@ -50,7 +50,7 @@ func test_vehicles_wait_for_someone_in_the_road_then_recover() -> void:
 	var traffic: TrafficDirector = _traffic(Vector2(12200, 17776))
 	traffic.people = func() -> Array[Rect2]: return feet
 	_run(traffic, 60.0)
-	assert_eq(traffic.clip_ticks, 0, "nobody is driven into")
+	assert_eq(traffic.driven_into, 0, "nobody is driven into")
 	var eastbound: Array = traffic.lanes["roosevelt_eb"]
 	var stopped: int = 0
 	for vehicle: Node2D in eastbound:
@@ -74,7 +74,7 @@ func test_a_vehicle_stops_short_of_someone_who_steps_out() -> void:
 	var car: Node2D = traffic.lanes["roosevelt_eb"][0]
 	feet.append(Rect2((car.call(&"footprint") as Rect2).end.x + 6.0, 17824, 36, 16))
 	_run(traffic, 2.0)
-	assert_eq(traffic.clip_ticks, 0)
+	assert_eq(traffic.driven_into, 0)
 	assert_true((car.call(&"footprint") as Rect2).end.x <= feet[0].position.x)
 	assert_eq(car.speed, 0.0)
 	traffic.free()
