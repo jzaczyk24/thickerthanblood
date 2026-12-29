@@ -18,4 +18,4 @@ The storefronts below are arranged for scale comparison. The two rows of kiosks 
 
 Select Flushing. Walk west from the Q14 shelter past Wushu Tea, Shanghai Johnny’s and Overtime Sports. Cross Main and enter the arcade. Check both stair directions, the east exit and the back corridor. The basement and the shops have no new services.
 
-Check camera framing, pedestrian overlap, signs and stair readability on a live display. The waiting groups and one walking elder use existing character sheets. Other walkers and delivery workers still need bespoke eight-direction art. The upstairs window views, office doors, loading yard outside the service entrance and generic block roofs need more detail.
+Check camera framing, pedestrian overlap, signs and stair readability on a live display. The [pedestrian pass](PEDESTRIANS.md) replaces the temporary crowd sets. The upstairs window views, office doors, loading yard outside the service entrance and generic block roofs need more detail.

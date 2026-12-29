@@ -25,18 +25,28 @@ func setup(frames: SpriteFrames, facing: Vector2, fade_in: bool) -> void:
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = frames
 	_sprite.set_script(preload("res://src/actors/directional_sprite.gd"))
-	_sprite.set(&"map_scaled", false)
-	var height := frames.get_frame_texture(frames.get_animation_names()[0], 0).get_height()
-	_sprite.scale = Vector2.ONE * (MapScale.CHARACTER if height == 64 else 1.5)
-	_sprite.offset = Vector2(0, -height * 0.5)
+	_sprite.offset = Vector2(0, -32)
 	add_child(_sprite)
 	face(facing, false)
 	if fade_in:
 		modulate.a = 0.0
 
 
+## Fixed spots use dedicated gestures. Offset the cycles so a queue never
+## checks its watches in unison. No extra timers or per-tick pose work.
+func stand(role: Kind, facing: Vector2, key: int) -> void:
+	kind = role
+	var prefix := "wait_" if role == Kind.WAITING else "chat_"
+	var direction := Direction8.name_of(Direction8.to_index(facing)).to_lower()
+	_sprite.play(StringName(prefix + direction))
+	_sprite.set_frame_and_progress(key % 3, posmod(key * 37, 100) / 100.0)
+	_sprite.speed_scale = 0.88 + (key % 5) * 0.06
+
+
 func face(direction: Vector2, moving: bool) -> void:
 	if direction != Vector2.ZERO:
+		# A full walk loop covers about 32 map pixels at the reference speed.
+		_sprite.speed_scale = speed / 64.0 if moving else 1.0
 		_sprite.call(&"show_state", Direction8.to_index(direction), moving)
 
 

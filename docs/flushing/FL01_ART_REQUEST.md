@@ -33,7 +33,7 @@ kitchen; stair flights (up and down, readable at a glance); service corridor shu
 
 ## Pedestrians
 
-Today's crowd reuses 12 placeholder looks (32x48, drawn at 1.5x). Wanted at 48x64, 8
+[Implemented in the pedestrian pass](PEDESTRIANS.md). 48x64, 8
 directions, idle and walk: office worker, student, older shopper, shopper with bags,
 delivery worker with hand truck, restaurant worker on break, street vendor, commuter with
 backpack, parent with child, two-person conversation poses, bus-stop waiting poses.

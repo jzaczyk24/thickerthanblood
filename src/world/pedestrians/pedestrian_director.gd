@@ -7,18 +7,18 @@ extends Node2D
 
 const Ped: GDScript = preload("res://src/world/pedestrians/pedestrian.gd")
 const Density: GDScript = preload("res://src/world/pedestrians/pedestrian_density.gd")
-## Fixed groups can use the four-way idle sets. Only the elder has a full walk cycle.
-const STANDING: Array[String] = ["driveway_1", "q14_regular", "driveway_2", "driveway_elder"]
-const LOOKS_DIR: String = "res://assets/placeholder/characters/npc/"
-const LOOKS: Array[String] = ["widow", "old_man", "old_woman", "woman", "child", "apron", "vest",
-		"coveralls", "leather", "tracksuit", "mustard", "gray"]
+const LOOKS_DIR: String = "res://assets/sprites/flushing/"
+const LOOKS: Array[String] = ["accountant", "student", "grandmother", "shopper", "cook",
+		"vendor", "commuter", "family", "reader", "point_guard", "nurse"]
+const WAITING: Array[String] = ["commuter", "student", "reader", "nurse", "accountant", "grandmother"]
+const CHATTING: Array[String] = ["grandmother", "vendor", "cook", "reader", "point_guard", "nurse"]
 ## Half sizes, pixels: what counts as nearby, what the screen shows, and past
 ## what a walker is forgotten.
 const NEAR := Vector2(480, 320)
 const SCREEN := Vector2(352, 216)
 const FORGET := Vector2(640, 420)
 const SPAWNS_PER_TICK: int = 2
-const DELIVERY_LOOK: String = "coveralls"
+const DELIVERY_LOOK: String = "porter"
 
 ## Sidewalk centre lines, each two points.
 @export var routes: Array[PackedVector2Array] = []
@@ -36,16 +36,14 @@ const DELIVERY_LOOK: String = "coveralls"
 var rng := RandomNumberGenerator.new()
 
 var _frames: Dictionary[String, SpriteFrames] = {}
+var _remaining: Array[String] = []
 var _held: Dictionary[int, bool] = {}
 
 
 func _ready() -> void:
 	y_sort_enabled = true
-	for look: String in LOOKS:
-		_frames[look] = load(LOOKS_DIR + look + "_frames.tres")
-	for look: String in STANDING:
-		_frames[look] = load("res://assets/sprites/pt06/" + look + ".frames.tres")
-	_frames["old_man"] = _frames["driveway_elder"]
+	for look: String in LOOKS + [DELIVERY_LOOK]:
+		_frames[look] = load(LOOKS_DIR + look + ".frames.tres")
 
 
 func player_position() -> Vector2:
@@ -114,14 +112,18 @@ func _fill_standing(centre: Vector2, target: int) -> void:
 		if standing >= limit:
 			return
 		if _within(waits[i], centre, NEAR) and not _held.has(i) and not _within(waits[i], centre, SCREEN * 0.6):
-			_stand(i, waits[i], Vector2.DOWN, Ped.Kind.WAITING)
+			# Leave room for shoulders and bags without moving the pole or its sound zone.
+			var shift := Vector2([-20, -4, 4, 20][i % 4], -6 if i % 2 else 0)
+			_stand(i, waits[i] + shift, Vector2.DOWN, Ped.Kind.WAITING)
 			standing += 1
 	for i: int in groups.size():
-		var key: int = 1000 + i * 3
-		if standing + 3 > limit or not _within(groups[i], centre, NEAR) or _held.has(key) or _within(groups[i], centre, SCREEN * 0.6):
+		var key: int = 1000 + i * 2
+		if standing + 2 > limit or _held.has(key) or _held.has(key + 1):
 			continue
-		for n: int in 3:
-			var offset: Vector2 = Vector2.from_angle(TAU * n / 3.0 + 0.4) * 22.0
+		if not _within(groups[i], centre, NEAR) or _within(groups[i], centre, SCREEN * 0.6):
+			continue
+		for n: int in 2:
+			var offset := Vector2(24, 6 if i % 2 else -6) * (1 if n else -1)
 			_stand(key + n, groups[i] + offset, -offset, Ped.Kind.CHATTING)
 			standing += 1
 	for i: int in deliveries.size():
@@ -137,8 +139,9 @@ func _fill_standing(centre: Vector2, target: int) -> void:
 
 
 func _stand(key: int, at: Vector2, facing: Vector2, kind: int) -> void:
-	var person: Node2D = _make(at, STANDING[posmod(key, STANDING.size())], facing, false)
-	person.set(&"kind", kind)
+	var roster: Array[String] = WAITING if kind == Ped.Kind.WAITING else CHATTING
+	var person: Node2D = _make(at, roster[posmod(key, roster.size())], facing, false)
+	person.call(&"stand", kind, facing, key)
 	person.set(&"spot", key)
 	_held[key] = true
 
@@ -153,7 +156,10 @@ func _make(at: Vector2, look: String, facing: Vector2, fade_in: bool) -> Node2D:
 
 func _add_moving(centre: Vector2) -> void:
 	var roll: float = rng.randf()
-	var look: String = LOOKS[rng.randi() % LOOKS.size()]
+	# Draw without replacement so consecutive arrivals do not all wear the same coat.
+	if _remaining.is_empty():
+		_remaining.assign(LOOKS)
+	var look: String = _remaining.pop_at(rng.randi_range(0, _remaining.size() - 1))
 	# Out of the subway or a door in view, or in from just off screen.
 	if roll < 0.12 and _emerge(centre, _subway_ways(), look):
 		return

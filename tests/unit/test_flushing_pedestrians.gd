@@ -1,0 +1,69 @@
+extends TestCase
+
+const Director := preload("res://src/world/pedestrians/pedestrian_director.gd")
+const Person := preload("res://src/world/pedestrians/pedestrian.gd")
+
+
+func test_every_pedestrian_uses_native_idle_and_walk_in_all_eight_directions() -> void:
+	var crowd := Director.new()
+	tree.root.add_child(crowd)
+	assert_eq(crowd._frames.size(), 12)
+	for look: String in crowd._frames:
+		var frames: SpriteFrames = crowd._frames[look]
+		var person := Person.new()
+		crowd.add_child(person)
+		person.setup(frames, Vector2.DOWN, false)
+		assert_eq(person._sprite.offset, Vector2(0, -32))
+		assert_eq(person._sprite.scale, Vector2.ONE * MapScale.CHARACTER)
+		for index: int in Direction8.COUNT:
+			var suffix := Direction8.name_of(index).to_lower()
+			for moving: bool in [false, true]:
+				var tag := StringName(("walk_" if moving else "idle_") + suffix)
+				person.face(Direction8.VECTORS[index], moving)
+				assert_eq(person._sprite.animation, tag, look)
+				assert_eq(frames.get_frame_count(tag), 8 if moving else 4, look)
+				assert_true(frames.get_animation_loop(tag))
+				for frame: int in frames.get_frame_count(tag):
+					assert_eq(frames.get_frame_texture(tag, frame).get_size(), Vector2(48, 64))
+		person.free()
+	crowd.free()
+
+
+func test_waiting_and_conversation_have_dedicated_cycles() -> void:
+	var crowd := Director.new()
+	tree.root.add_child(crowd)
+	for role: int in [Person.Kind.WAITING, Person.Kind.CHATTING]:
+		var waiting := role == Person.Kind.WAITING
+		var roster: Array[String] = Director.WAITING if waiting else Director.CHATTING
+		for key: int in roster.size():
+			for index: int in Direction8.COUNT:
+				crowd._stand(key, Vector2.ZERO, Direction8.VECTORS[index], role)
+				var person := crowd.get_child(0) as Person
+				var tag := StringName(("wait_" if waiting else "chat_") + Direction8.name_of(index).to_lower())
+				assert_eq(person._sprite.animation, tag, roster[key])
+				assert_eq(person._sprite.sprite_frames.get_frame_count(tag), 4)
+				person.free()
+	crowd.free()
+
+
+func test_delivery_loop_and_conversation_pair_use_their_own_art() -> void:
+	var crowd := Director.new()
+	tree.root.add_child(crowd)
+	crowd.groups = PackedVector2Array([Vector2(300, 0)])
+	crowd.deliveries = [PackedVector2Array([Vector2(20, 0), Vector2(120, 0)])]
+	crowd._fill_standing(Vector2.ZERO, 16)
+	assert_eq(crowd.get_child_count(), 3)
+	var left := crowd.get_child(0) as Person
+	var right := crowd.get_child(1) as Person
+	var porter := crowd.get_child(2) as Person
+	assert_eq(left._sprite.animation, &"chat_e")
+	assert_eq(right._sprite.animation, &"chat_w")
+	assert_true(left._sprite.sprite_frames != right._sprite.sprite_frames)
+	assert_eq(porter._sprite.sprite_frames, crowd._frames["porter"])
+	for i: int in 10:
+		porter.step(1.0 / 60.0)
+	assert_eq(porter._sprite.animation, &"walk_e")
+	for i: int in 140:
+		porter.step(1.0 / 60.0)
+	assert_eq(porter._sprite.animation, &"idle_e")
+	crowd.free()
