@@ -31,7 +31,7 @@ and street edges are stand-ins. Not to be merged before James has played it.
 
 | Check | FL01 `7cc7c42` | FL02 |
 |---|---|---|
-| Full suite | 1265 passed, 0 failed | 1279 passed, 0 failed |
+| Full suite | 1265 passed, 0 failed | 1279 passed, 0 failed (before a last crowd-spacing change; the 31 Flushing tests were re-run after it) |
 | Primary loop, walk / run | 476 s / 298 s | 476 s / 298 s |
 
 Traffic soak (`tools/soak_flushing.gd`): diagonal runs, 20 double-backs, a
