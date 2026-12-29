@@ -57,7 +57,24 @@ overlapped other work and is left out. These are not Mac figures.
 | Normal | 20.7 / 23.9 / 30.7 | 21.3 / 24.9 / 29.0 |
 | High | 21.3 / 24.8 / 31.7 | 23.9 / 28.5 / 36.2 |
 
-The M4 Pro target (95th under 16.7 ms at Normal) is not yet measured.
+On James's Mac (M4 Pro, Mac16,8), rendered, vsync off, at `3f0c8f03`, same
+layout, median of three runs. The Mac was not fully quiet (load about 2 to 4).
+
+| Density | FL01 | FL02 |
+|---|---|---|
+| Off | 2.71 / 5.70 / 6.49 | 2.55 / 5.45 / 5.98 |
+| Low | 2.54 / 5.33 / 6.24 | 2.71 / 5.50 / 6.33 |
+| Normal | 2.60 / 5.52 / 6.56 | 2.86 / 5.73 / 6.91 |
+| High | 2.71 / 5.55 / 8.51 | 2.99 / 5.70 / 6.83 |
+
+All are well inside the 16.7 ms target.
+
+## Signed build
+
+At `3f0c8f03`: codesign, stapler and Gatekeeper (notarized Developer ID)
+passed; the production export has nothing from `src/dev` or `data/dev`. That
+build showed passers-by covering Alex at the stop. `0ad2818a` makes them pass
+behind (a test holds it); its rebuild is separate.
 
 ## Evidence
 
@@ -69,8 +86,9 @@ covered by the Q14 round-trip tests and frames.
 ## Not done or not tested
 
 - Art and audio from ChatGPT: all stand-ins.
-- Signed build, packaged launch, signature check, production export check, Mac
-  frame times, keyboard and Steam controller by hand.
+- Keyboard and Steam controller by hand, sound by ear, OGG looping.
+- The packaged app's window was not seen; the title, slice and pause page were
+  checked by running its pack with the Godot binary and simulated keys.
 - Vehicles go straight only. Traffic is only on this stretch of Roosevelt and Main.
 - Walkers still overlap at times where they cross, mostly on Main's narrow
   sidewalks.
