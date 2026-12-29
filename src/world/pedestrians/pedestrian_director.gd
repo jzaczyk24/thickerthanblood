@@ -164,7 +164,8 @@ func _shift_for(person: Node2D) -> Vector2:
 	var kind: int = person.get(&"kind")
 	if kind != Ped.Kind.WALKER:
 		return Vector2.ZERO
-	var at: Vector2 = person.position - (person.get(&"shift") as Vector2)
+	# Asked with the last shift already taken off.
+	var at: Vector2 = person.position
 	for walk: Dictionary in crosswalks:
 		var along: float = at.x if walk["axis"] == "x" else at.y
 		var across: float = at.y if walk["axis"] == "x" else at.x
