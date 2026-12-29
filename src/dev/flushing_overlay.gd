@@ -5,6 +5,10 @@ extends Node2D
 
 static var shown: bool = false
 
+
+static func toggle() -> void:
+	shown = not shown
+
 var street: Node
 
 

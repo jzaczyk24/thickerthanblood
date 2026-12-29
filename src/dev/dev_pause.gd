@@ -129,7 +129,7 @@ func pick(index: int, tree: SceneTree) -> String:
 		Row.DENSITY:
 			Density.call(&"cycle")
 		Row.GUIDES:
-			Overlay.shown = not Overlay.shown
+			Overlay.toggle()
 		Row.PARTY_ROW:
 			toggle_member(PARTY[row[1]])
 		Row.FIGHT:
