@@ -311,3 +311,22 @@ func test_overlapping_sound_beds_keep_one_lead_and_one_quiet() -> void:
 	for zone: AudioZone in zones:
 		zone.free()
 	assert_true(AudioZone.levels().is_empty(), "leaving the scene lets go")
+
+
+func test_passers_by_do_not_stand_over_the_brothers_at_the_stop() -> void:
+	TrafficDirector.qa_seed = 2002
+	var level: Level = await _open(STREET, &"q14")
+	var party: Array[Node2D] = [level.player, level.get_node(^"World/Alex") as Node2D]
+	var crowd: Node = level.get_node(^"World/Pedestrians")
+	var run: Dictionary = {}
+	var longest: int = 0
+	for i: int in 600:
+		await tree.physics_frame
+		for person: Node2D in crowd.get_children():
+			var covering: bool = party.any(func(who: Node2D) -> bool:
+				var gap: Vector2 = person.global_position - who.global_position
+				return absf(gap.x) < 30.0 and gap.y > 0.0 and gap.y < 56.0)
+			run[person] = int(run.get(person, 0)) + 1 if covering else 0
+			longest = maxi(longest, run[person])
+	assert_true(longest <= 30, "nobody hides a brother for over half a second: %d ticks" % longest)
+	TrafficDirector.qa_seed = 0

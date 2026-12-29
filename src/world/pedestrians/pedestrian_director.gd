@@ -26,6 +26,10 @@ const BAND: float = 14.0
 const SHOULDER := Vector2(28.0, 14.0)
 ## How long someone is held up behind another before they just carry on.
 const PATIENCE: float = 1.2
+## A walker this close across, and this far in front, would hide one of the
+## party; they pass this far behind instead.
+const COVER := Vector2(110.0, 60.0)
+const BEHIND: float = 14.0
 ## Nobody wears what someone this close is wearing.
 const SAME_LOOK: float = 120.0
 
@@ -108,7 +112,7 @@ func _physics_process(delta: float) -> void:
 		if _may_walk(person, delta):
 			alive = person.call(&"step", delta)
 		var wanted: Vector2 = _shift_for(person)
-		shift = shift.move_toward(wanted, 40.0 * delta)
+		shift = shift.move_toward(wanted, 80.0 * delta)
 		person.position += shift
 		person.set(&"shift", shift)
 		if not alive:
@@ -168,11 +172,12 @@ func _shift_for(person: Node2D) -> Vector2:
 			continue
 		var move: float = float(walk["at"]) - float(walk["line"])
 		return Vector2(0.0, move) if walk["axis"] == "x" else Vector2(move, 0.0)
+	# Past the party, walkers go behind: drawn under them, never over a face.
 	if not (person.get(&"path") as PackedVector2Array).is_empty():
 		for feet: Rect2 in party.call():
-			var gap: Vector2 = at - (feet.get_center() + Vector2(0, 8))
-			if absf(gap.x) < 48.0 and absf(gap.y) < 24.0:
-				return Vector2(0.0, (1.0 if gap.y >= 0.0 else -1.0) * (26.0 - absf(gap.y)))
+			var stand: float = feet.get_center().y + 8.0
+			if absf(at.x - feet.get_center().x) < COVER.x and at.y > stand - BEHIND and at.y < stand + COVER.y:
+				return Vector2(0.0, stand - BEHIND - at.y)
 	for rect: Rect2 in keepouts:
 		if rect.grow_individual(32, 0, 32, 0).has_point(at):
 			return Vector2(0.0, rect.end.y - at.y + 2.0)
