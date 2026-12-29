@@ -107,6 +107,31 @@ func test_the_bus_stands_then_pulls_out_once() -> void:
 	traffic.free()
 
 
+## Cars are solid (James, 2026-12-29): he stops at the side of one, it waits
+## while he is against it, and he is never inside it.
+func test_a_car_cannot_be_walked_through() -> void:
+	var traffic: TrafficDirector = _traffic(Vector2(14000, 17776))
+	var player: Player = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate() as Player
+	tree.root.add_child(player)
+	player.global_position = Vector2(14000, 17920)
+	traffic.people = func() -> Array[Rect2]:
+		return [Rect2(player.global_position + Vector2(-18, -16), Vector2(36, 16))] as Array[Rect2]
+	var car: Node2D = traffic._make(traffic.lane_data("roosevelt_eb"), "taxi", 14000.0)
+	car.set(&"speed", 0.0)
+	car.set(&"dwell", 60.0)
+	traffic.lanes["roosevelt_eb"].append(car)
+	var side: float = (car.call(&"footprint") as Rect2).end.y
+	await physics_frames(3)
+	Input.action_press(&"move_up")
+	await physics_frames(90)
+	Input.action_release(&"move_up")
+	assert_true(player.global_position.y - 18.0 >= side - 1.0,
+			"stopped at the car's side: %.1f, side %.1f" % [player.global_position.y, side])
+	assert_true(player.global_position.y < 17920.0 - 20.0, "he did walk up to it")
+	player.free()
+	traffic.free()
+
+
 func test_traffic_off_means_none() -> void:
 	var density: GDScript = load("res://src/world/pedestrians/pedestrian_density.gd")
 	density.call(&"set_id", &"off")

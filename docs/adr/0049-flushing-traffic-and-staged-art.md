@@ -12,7 +12,7 @@ systems.
 
 - `TrafficDirector` runs four straight lanes on Roosevelt and Main, authored in
   `data/flushing/traffic.json`, only near the camera. The two axes take turns at
-  one crossing. Vehicles have no collision; they stop for the party and for
+  one crossing. Vehicles are solid (James, 2026-12-29); they stop for the party and for
   walkers in the road, and walkers wait at the kerb for an approaching vehicle.
   Nothing about traffic is saved.
 - Art is looked up by ID under `assets/environment/flushing/fl02/`. A missing
@@ -24,5 +24,5 @@ systems.
 
 ## Consequences
 
-Turning, more crossings and traffic elsewhere need new lane rules. A person can
-walk through a standing vehicle, since no vehicle has a body.
+Turning, more crossings and traffic elsewhere need new lane rules. A standing
+queue blocks the way across its lane until it moves.

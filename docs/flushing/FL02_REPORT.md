@@ -47,20 +47,27 @@ leading at 0 dB, a second at -12 dB, the departure at 0 dB, passes at -4 dB.
 one scripted run and F, Normal density, with game audio, 1280x720 (2x). Run from
 the pack, not the packaged program; scripted input.
 
+**Solid cars** (James, 2026-12-29, after the build above). A vehicle's footprint
+is now on the world layer: the brothers stop at it, and it waits while he is
+against it. Soak: neither brother inside a vehicle (0 of 9230 ticks), nobody
+driven into; where a standing car held him he could still walk away. Full suite
+1284 passed, 0 failed. A standing queue now blocks the way until it moves. The
+footage above was recorded before this change. James reports the controller is
+good, so that check is closed.
+
 ### Open
 
 - The signed app's window has not been seen: no DEV label, slice menu or Flushing
   entry was confirmed on the packaged program itself.
 - The build shows no DEV word or commit on screen. The title has Development
   Slices; the commit is in the file name and `build_info.json`.
-- Nothing was listened to. Physical Steam Controller and keyboard by hand untested.
+- Nothing was listened to. Keyboard by hand untested.
 - Whitestone stop: walking right up to the pole can select the 2002 route sign
   instead of "Wait for the Q14". From where you step off, it works.
 - Development build: the Flushing guides overlay shows for one faint frame on
   entering the street, although switched off.
 - East roof run: the same air conditioning unit repeats, as the art notes flag.
-- Vehicles have no body, so the brothers can walk through a standing one.
-  Walkers still overlap each other, and the brothers, at times.
+- Walkers still overlap each other, and the brothers, at times.
 
 ## What changed
 
