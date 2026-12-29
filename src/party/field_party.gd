@@ -15,6 +15,8 @@ var level: Level
 ## In line order. The first is the level's own "World/Alex" node.
 var followers: Array[Follower] = []
 var _hidden: bool = false
+## Who is walking as of the last [method refresh]: traffic asks every frame.
+var _active: Array[Follower] = []
 var _spacing: float = 0.0
 
 
@@ -42,6 +44,7 @@ func setup(for_level: Level, first: Follower) -> void:
 ## Dresses everyone from the current order.
 func refresh() -> void:
 	var here: Array[StringName] = GameState.travel.present()
+	_active = followers.slice(0, here.size() - 1)
 	_dress(level.player.get_node(^"%Sprite") as DirectionalSprite, here[0])
 	for i: int in followers.size():
 		var follower: Follower = followers[i]
@@ -56,9 +59,9 @@ func refresh() -> void:
 				follower.snap_behind_leader()
 
 
-## Companions who are walking here now.
+## Companions who are walking here now. Not to be changed by the caller.
 func active() -> Array[Follower]:
-	return followers.slice(0, GameState.travel.present().size() - 1)
+	return _active
 
 
 ## Takes the companions off screen for a staged moment, and back.
