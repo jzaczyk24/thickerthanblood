@@ -8,12 +8,13 @@ _Last updated: 2026-12-29._
 
 ## Active work
 
-Party 01 field art on `art/party-01` adds Tina and Darius. All four field sets passed isolated Godot validation. [Integration notes](party01/README.md) and [motion proof](party01/motion.gif). Claude owns follower integration and in-game checks.
+Party 01 (James, 2026-12-29) on `claude/project-thread-6wmgvz`: a four-person traveling party,
+Formation menu, DEV custom lineups and a blockout Overtime Sports interior, with PR 98's Tina and
+Darius field art included. [Report](party/PARTY01_REPORT.md), ADR 0050. Waits on James's playtest
+and merge. No Astoria work until then.
 
-FL02 on `claude/project-thread-6iiqjg` (PR 97): the systems preview merged (PR 96); ChatGPT's
-art and audio (PR 95) is wired in. A signed DEV build of `52257a4e` is made; James's play and
-listening pass is still to come. [Report](flushing/FL02_REPORT.md), [assets](flushing/FL02_ASSETS.md).
-James merges.
+FL02 is merged (PRs 95 to 97, 2026-12-29): the systems preview (PR 96) and ChatGPT's
+art and audio (PR 95), wired in. [Report](flushing/FL02_REPORT.md), [assets](flushing/FL02_ASSETS.md).
 
 Flushing pedestrians on `art/flushing-pedestrians`, stacked on #91. All 12 looks have native idle and walk sets. [Motion proofs and review route](flushing/PEDESTRIANS.md).
 
