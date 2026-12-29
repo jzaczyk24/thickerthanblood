@@ -65,9 +65,7 @@ tests (old "DEV:" rows are gone), the Flushing place list and the walkable scene
 
 ## For James to decide or check
 
-1. **Real names.** Decided by James on 2026-12-28: keep Modell's and RKO Keith's, since
-   neither business still operates. The Modell's brand itself was bought in 2020 and is used
-   for online sales, so it is worth another look before a public release.
+1. **Names.** James approved Overtime Sports for the equipment store. RKO Keith’s remains shuttered.
 2. **Q14.** The stop list found is the pre-2010 route (terminus Roosevelt Av and Union St).
    No dated 2002 map was found. There is no fare.
 3. **Whitestone pole.** The Q14 boarding point by the waiting woman is a prompt with no

@@ -39,7 +39,10 @@ layout/style_directory={
 }
 text/input_action=&"interact"
 directories/dch_directory={}
-directories/dtl_directory={}
+directories/dtl_directory={
+"dialogic_sample": "res://tests/fixtures/dialogic_sample.dtl",
+"zz_tmp": "res://data/dialogue/zz_tmp.dtl"
+}
 
 [display]
 

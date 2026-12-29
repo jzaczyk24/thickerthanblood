@@ -263,7 +263,7 @@ func _build_street(data: Dictionary) -> bool:
 				door_x = entrance.position.x
 		else:
 			node = Node2D.new()
-			node.set_script(load("res://src/world/neighborhood/queens_front.gd"))
+			node.set_script(load("res://src/world/neighborhood/flushing_front.gd"))
 			node.set(&"sign_text", piece["sign"])
 			node.set(&"width", float(int(piece["wide"]) * TILE - 8))
 			node.set(&"wall", WALLS[absi(String(piece["sign"]).hash()) % WALLS.size()])
@@ -304,7 +304,7 @@ func _build_street(data: Dictionary) -> bool:
 
 	# The service door into the arcade's back corridor.
 	var back := Node2D.new()
-	back.set_script(load("res://src/world/neighborhood/queens_front.gd"))
+	back.set_script(load("res://src/world/neighborhood/flushing_front.gd"))
 	back.name = "ServiceDoor"
 	back.position = Vector2(service_x, yard.position.y) * TILE
 	back.set(&"sign_text", "DELIVERIES")
