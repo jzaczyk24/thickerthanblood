@@ -2,6 +2,7 @@ extends RefCounted
 ## The "Development" page of the pause menu, shown in a development slice
 ## (brief FL01 section 2). Up, down and interact only, so a pad does it all.
 
+const Transit: GDScript = preload("res://src/dev/transit.gd")
 const Slices: GDScript = preload("res://src/dev/dev_slices.gd")
 const Overlay: GDScript = preload("res://src/dev/flushing_overlay.gd")
 const Hud: GDScript = preload("res://src/dev/dev_hud.gd")
@@ -15,7 +16,7 @@ const ENCOUNTERS: Array[Array] = [
 	["Bout: Flushing mastery", "res://data/encounters/challenges/flushing_mastery.tres"],
 ]
 
-enum Row { BACK, SELECT, RESTART, RESTORE, MONEY, ENCOUNTERS, COLLISION, TRIGGERS, STATS, DENSITY, PARTY_ROW, FIGHT, GUIDES }
+enum Row { BACK, SELECT, RESTART, RESTORE, MONEY, ENCOUNTERS, COLLISION, TRIGGERS, STATS, DENSITY, PARTY_ROW, FIGHT, GUIDES, TRAVEL }
 
 var _rows: Array[Array] = []
 
@@ -31,6 +32,9 @@ func rows(tree: SceneTree) -> PackedStringArray:
 		_rows.append([Row.GUIDES, 0])
 		for i: int in ENCOUNTERS.size():
 			_rows.append([Row.FIGHT, i])
+	if Transit.active() and tree.current_scene is Level and (tree.current_scene is QueensStreet or CarStops.stops_in(tree.current_scene.scene_file_path)):
+		for id: String in Transit.STOPS:
+			_rows.append([Row.TRAVEL, id])
 	var out := PackedStringArray()
 	for row: Array in _rows:
 		out.append(_label(row, hud))
@@ -39,6 +43,8 @@ func rows(tree: SceneTree) -> PackedStringArray:
 
 func _label(row: Array, hud: Node) -> String:
 	match row[0]:
+		Row.TRAVEL:
+			return "Travel: " + String(Transit.STOPS[row[1]][0])
 		Row.BACK:
 			return "Back"
 		Row.SELECT:
@@ -104,6 +110,9 @@ func pick(index: int, tree: SceneTree) -> String:
 	match row[0]:
 		Row.BACK:
 			return "back"
+		Row.TRAVEL:
+			if Transit.travel(tree, row[1]):
+				return "close"
 		Row.SELECT:
 			_leave_for(tree, SELECT_SCENE)
 			return "close"

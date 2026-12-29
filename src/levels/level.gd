@@ -84,6 +84,8 @@ func _ready() -> void:
 		bus.name = "BusService"
 		add_child(bus)
 		bus.setup(self)
+	if DevBuild.enabled() and DevBuild.in_session():
+		(load("res://src/dev/transit.gd") as GDScript).call(&"setup", self)
 	if is_resuming():
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false
