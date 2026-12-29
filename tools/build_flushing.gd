@@ -14,13 +14,17 @@ const FILL := Vector2i(7, 5)
 const SIDE_DEPTH: int = 3
 const SIDE_LENGTH: int = 6
 const ROOMS: Array[String] = ["arcade_ground", "arcade_second", "arcade_basement", "arcade_service"]
+## Party 01: a blockout floor for Overtime Sports, open in development
+## sessions only (FlushingStreet puts the door on the storefront).
+const OVERTIME: String = "overtime_sports"
+const OVERTIME_DIALOGUE: String = "res://data/dev/party/overtime_clerk.txt"
 
 
 func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ARCADE_DIR)
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 	var ok: bool = _build_street(data)
-	for room: String in ROOMS:
+	for room: String in ROOMS + [OVERTIME] as Array[String]:
 		ok = _build_room(room) and ok
 	quit(0 if ok else 1)
 
@@ -283,6 +287,8 @@ func _build_street(data: Dictionary) -> bool:
 			prompts[door_name] = piece["name"]
 		else:
 			_anchor(Parts, root, world, node_name + "Door", at + Vector2(door_x, 0), "Enter %s" % piece["name"])
+			if piece["id"] == "modells":
+				Parts.add_spawn(root, world, &"overtime", at + Vector2(door_x, 40.0), Vector2.DOWN)
 		var place: Dictionary = {"id": piece["id"], "name": piece["name"], "kind": piece["kind"], "map": "flushing",
 				"cell": foot, "interior": "", "known": piece.get("known", false)}
 		places.append(place)
@@ -430,6 +436,7 @@ func _build_street(data: Dictionary) -> bool:
 	hood.bus_stops.assign(bus_stops)
 	for room: String in ROOMS:
 		hood.interiors[ARCADE_DIR + room + ".tscn"] = "arcade"
+	hood.interiors[ARCADE_DIR + OVERTIME + ".tscn"] = "modells"
 	for point: Dictionary in data["arrivals"]:
 		hood.arrivals.append({"id": point["id"], "name": point["name"], "map": "flushing", "spawn": point["id"]})
 	if err == OK:
@@ -515,6 +522,14 @@ static func add_zone(Parts: GDScript, root: Node, parent: Node, zone_name: Strin
 static func _room_plan(room: String) -> Dictionary:
 	var here: String = ARCADE_DIR
 	match room:
+		OVERTIME:
+			return {"size": Vector2i(22, 14), "floor": Color("8c8f99"), "zone": "",
+				"doors": [["DoorSouth", Rect2(9, 13, 3, 1), STREET_SCENE, "overtime", "Roosevelt Ave"]],
+				"spawns": [["front", Vector2(10.5, 11.2), Vector2.UP]],
+				"solid": [["shelf", Rect2(3, 3, 2, 6), "SHOES"], ["shelf", Rect2(8, 3, 2, 6), "JERSEYS"],
+						["shelf", Rect2(13, 3, 2, 6), "BALLS"], ["counter", Rect2(17, 9, 4, 1.5), ""]],
+				"draw": [["door", Rect2(9, 13, 3, 1), "ROOSEVELT AVE"]],
+				"npc": [Vector2(19, 7.9), OVERTIME_DIALOGUE]}
 		"arcade_ground":
 			return {"size": Vector2i(28, 18), "floor": Color("9a8f7c"), "zone": "shopping_arcade",
 				"doors": [["DoorFront", Rect2(12, 17, 3, 1), STREET_SCENE, "arcade_front", "Roosevelt Ave"],
@@ -606,6 +621,14 @@ func _build_room(room: String) -> bool:
 	Parts.add_follower(root, world, player)
 	for entry: Array in plan["spawns"]:
 		Parts.add_spawn(root, world, StringName(String(entry[0])), (entry[1] as Vector2) * TILE, entry[2])
+	if plan.has("npc"):
+		var clerk: Node2D = (load("res://src/actors/npc/npc.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+		clerk.name = "Clerk"
+		clerk.position = (plan["npc"][0] as Vector2) * TILE
+		clerk.set(&"dialogue_path", plan["npc"][1])
+		clerk.set(&"frames", load("res://assets/characters/townsfolk/clothing_clerk_frames.tres"))
+		clerk.set(&"talk_reach", 112.0)
+		Parts.own(root, world, clerk)
 	for entry: Array in plan["doors"]:
 		var rect: Rect2 = entry[1]
 		Parts.add_door(root, world, entry[0], Rect2(rect.position * TILE, rect.size * TILE), entry[2], StringName(String(entry[3])))
@@ -622,7 +645,9 @@ func _build_room(room: String) -> bool:
 	camera.limit_top = 0
 	camera.limit_right = maxi(int(size.x), 640)
 	camera.limit_bottom = maxi(int(size.y), 360)
-	Parts.add_dialogue_box(root, player)
+	var box_layer: CanvasLayer = Parts.add_dialogue_box(root, player)
+	if plan.has("npc"):
+		root.get_node(^"World/Clerk").set(&"dialogue_box", box_layer)
 	Parts.add_menus(root, player)
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)

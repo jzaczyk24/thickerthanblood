@@ -134,8 +134,12 @@ func _finish() -> void:
 func _passes(condition: Dictionary) -> bool:
 	if condition.is_empty():
 		return true
-	var value: Variant = state.get_flag(condition["flag"])
 	var result: bool
+	if condition.has("party"):
+		result = state.travel.is_leader(condition["who"]) if condition["party"] == "leading" \
+				else state.travel.is_present(condition["who"])
+		return not result if condition["negate"] else result
+	var value: Variant = state.get_flag(condition["flag"])
 	if condition.has("equals"):
 		var expected: Variant = condition["equals"]
 		# An unset flag (false) never equals a number or text, and comparing

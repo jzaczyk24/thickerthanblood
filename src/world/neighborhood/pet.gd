@@ -67,6 +67,10 @@ func talk() -> void:
 	if not dialogue.is_valid():
 		push_error("\n".join(dialogue.errors))
 		return
+	var needed: Array[StringName] = PartyGate.missing_for_script(dialogue)
+	if not needed.is_empty():
+		PartyGate.explain(get_tree(), needed)
+		return
 	_notes = PackedStringArray()
 	dialogue_box.event_raised.connect(_on_dialogue_event)
 	dialogue_box.closed.connect(_on_dialogue_closed, CONNECT_ONE_SHOT)

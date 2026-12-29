@@ -34,6 +34,68 @@ const LABS: Dictionary[StringName, String] = {
 }
 
 
+## Where a custom party can start (Party 01).
+const CUSTOM_HOODS: Array[StringName] = [&"whitestone", &"flushing"]
+## {label, ids}
+const PRESETS: Array[Dictionary] = [
+	{"label": "Sergio only", "ids": [&"player"]},
+	{"label": "The brothers", "ids": [&"player", &"alex"]},
+	{"label": "All four", "ids": [&"player", &"alex", &"tina", &"darius"]},
+]
+
+
+static func custom_slot(hood: StringName) -> StringName:
+	return StringName("custom_%s" % hood)
+
+
+## [param cast] with [param leader] in front, keeping the others' order. Empty
+## when the cast is empty, holds a stranger, or lacks the leader.
+static func lineup(cast: Array, leader: StringName) -> Array[StringName]:
+	var out: Array[StringName] = []
+	for value: Variant in cast:
+		var id := StringName(value)
+		if not TravelingParty.IDS.has(id):
+			return []
+		if not out.has(id):
+			out.append(id)
+	if not out.has(leader):
+		return []
+	out.erase(leader)
+	out.push_front(leader)
+	return out
+
+
+## Starts [param hood] with exactly [param cast], [param leader] in front, in a
+## save slot of its own. "" if the choice isn't valid.
+static func start_custom(hood: StringName, cast: Array, leader: StringName) -> String:
+	var order: Array[StringName] = lineup(cast, leader)
+	if order.is_empty() or not CUSTOM_HOODS.has(hood):
+		return ""
+	_enter(custom_slot(hood))
+	DevBuild.slice = hood
+	SaveGame.delete()
+	_clean()
+	for id: StringName in order:
+		GameState.join_party(id)
+	GameState.travel.custom = true
+	GameState.travel.set_order(order)
+	var scene: String = _supply(hood)
+	GameState.set_flag(FLAG, String(custom_slot(hood)))
+	if hood == &"flushing":
+		TrafficDirector.qa_seed = QA_SEED
+	return scene
+
+
+## Continues the custom start's own save. "" if there is none.
+static func resume_custom(hood: StringName) -> String:
+	var scene: String = resume(custom_slot(hood))
+	if scene != "":
+		DevBuild.slice = hood
+		if hood == &"flushing":
+			TrafficDirector.qa_seed = QA_SEED
+	return scene
+
+
 static func find(id: StringName) -> Dictionary:
 	for entry: Dictionary in SLICES:
 		if entry["id"] == id:
@@ -127,11 +189,17 @@ static func _set_up(id: StringName) -> String:
 ## Sergio and Alex, rested, with a little money and food, arriving where the
 ## neighborhood's first arrival point is.
 static func _set_up_neighborhood(id: StringName) -> String:
+	GameState.join_party(&"alex")
+	GameState.travel.join(&"alex")
+	return _supply(id)
+
+
+## Outfits, rest, money and food, and the neighborhood's first arrival.
+static func _supply(id: StringName) -> String:
 	var hood: Neighborhood = null
 	for each: Neighborhood in Neighborhood.get_all():
 		if each.id == id:
 			hood = each
-	GameState.join_party(&"alex")
 	GameState.ensure_starting_outfits()
 	for member: CharacterState in GameState.party.members:
 		member.heal(member.get_max_health())

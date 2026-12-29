@@ -33,6 +33,9 @@ var neighborhood_map: NeighborhoodMap
 var area_map: AreaMap
 ## The brothers' car, on the Whitestone streets ([CarStops]); null elsewhere.
 var car_stops: CarStops
+## The party walking together here; null where a story scene stages people or
+## the place has no room for company.
+var field_party: FieldParty
 
 
 func _ready() -> void:
@@ -73,6 +76,9 @@ func _ready() -> void:
 		var tools: CanvasLayer = (load("res://src/debug/dev_menu.gd") as GDScript).new() as CanvasLayer
 		tools.set(&"level", self)
 		add_child(tools)
+	_set_up_field_party()
+	if DevBuild.enabled() and DevBuild.in_session():
+		(load("res://src/dev/dev_party_talk.gd") as GDScript).call(&"apply", self)
 	# Before the player is placed: a drive arrives at the car's own spawn.
 	if CarStops.stops_in(scene_file_path):
 		car_stops = CarStops.new()
@@ -127,8 +133,6 @@ func _ready() -> void:
 		arrival.name = "CarArrival"
 		get_node(^"World").add_child(arrival)
 		arrival.play(self)
-	if get_node_or_null(^"World/Alex") is Follower and companion_id() != &"":
-		GameState.join_party(companion_id())
 	if wears_2002_clothes():
 		GameState.ensure_starting_outfits()
 	var cue: StringName = music_cue
@@ -144,6 +148,24 @@ func _ready() -> void:
 				MusicManager.stop(MusicManager.config.crossfade)
 	MusicManager.play_area(cue)
 	_play_after_fight.call_deferred()
+
+
+## Story attendance (whoever follows here has joined and travels), then the
+## actors for it. A development custom cast is left as it was chosen.
+func _set_up_field_party() -> void:
+	var first: Follower = get_node_or_null(^"World/Alex") as Follower
+	var companion: StringName = companion_id()
+	if first == null or companion == &"":
+		return
+	if not GameState.travel.custom:
+		GameState.join_party(companion)
+		GameState.travel.join(companion)
+	var place: Neighborhood = Neighborhood.for_level(scene_file_path)
+	player.can_run = place != null and place.map_id_of(scene_file_path) != ""
+	field_party = FieldParty.new()
+	field_party.name = "FieldParty"
+	add_child(field_party)
+	field_party.setup(self, first)
 
 
 ## Counts each time the party comes into a neighborhood from another one, in
@@ -239,9 +261,12 @@ func _carry_on_across_seam(spawn: SpawnPoint) -> void:
 	player.global_position = at
 	player.facing = GameState.seam_crossing[&"facing"]
 	player.reset_physics_interpolation()
-	var companion: Follower = get_node_or_null(^"World/Alex") as Follower
-	if companion != null and companion.leader == player:
-		companion.place_at(at + GameState.seam_crossing[&"companion"])
+	if field_party != null:
+		var offsets: Array[Vector2] = []
+		for key: StringName in [&"companion", &"companion1", &"companion2"]:
+			if GameState.seam_crossing.has(key):
+				offsets.append(GameState.seam_crossing[key])
+		field_party.place(at, offsets)
 	camera.snap_to_target()
 
 

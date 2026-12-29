@@ -229,7 +229,8 @@ interiors = {
 "res://src/levels/queens/arcade/arcade_basement.tscn": "arcade",
 "res://src/levels/queens/arcade/arcade_ground.tscn": "arcade",
 "res://src/levels/queens/arcade/arcade_second.tscn": "arcade",
-"res://src/levels/queens/arcade/arcade_service.tscn": "arcade"
+"res://src/levels/queens/arcade/arcade_service.tscn": "arcade",
+"res://src/levels/queens/arcade/overtime_sports.tscn": "modells"
 }
 marks = Array[Dictionary]([{
 "cell": Vector2i(356, 550),

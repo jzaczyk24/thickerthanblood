@@ -8,9 +8,11 @@ const PLACEMENT: String = "res://data/flushing/street.json"
 const ART: String = "res://assets/environment/flushing/fl02/street/"
 const SHELTER: Texture2D = preload("res://assets/environment/flushing/shelter.png")
 const AWNINGS: Texture2D = preload("res://assets/environment/flushing/awnings.png")
+const OVERTIME: String = "res://src/levels/queens/arcade/overtime_sports.tscn"
 const OVERLAY: String = "res://src/dev/flushing_overlay.gd"
-## Where Alex stands beside Sergio on stepping off the bus: east, clear of him.
-const BESIDE := Vector2(52, 0)
+## Where the others stand beside the leader on stepping off the bus: east,
+## west and further east, clear of one another and the pole.
+const BESIDE: Array[Vector2] = [Vector2(52, 0), Vector2(-48, 4), Vector2(104, 0)]
 
 var traffic: TrafficDirector
 var layout: Dictionary = {}
@@ -21,15 +23,18 @@ func _ready() -> void:
 	var stepped_off: bool = not resuming and GameState.spawn == &"q14" and GameState.level_path == scene_file_path
 	var by_ride: bool = BusService.just_arrived
 	BusService.just_arrived = false
+	# Party 01: Overtime Sports opens on a blockout floor, in development
+	# sessions only. Everywhere else the storefront stays closed.
+	if DevBuild.enabled() and DevBuild.in_session():
+		_open_overtime()
 	super()
 	var car: StoryProp = get_node_or_null(^"%DiStefanoCar") as StoryProp
 	if car != null and GameState.is_flag_set(BusService.BY_BUS_FLAG):
 		car.set_present(false)
-	var alex: Follower = get_node_or_null(^"World/Alex") as Follower
-	# Side by side with both of them showing. A saved spot is left alone.
-	if stepped_off and alex != null:
+	# Side by side with all of them showing. A saved spot is left alone.
+	if stepped_off and field_party != null:
 		player.facing = Vector2.DOWN
-		alex.place_at(player.global_position + BESIDE)
+		field_party.place(player.global_position, BESIDE)
 	layout = JSON.parse_string(FileAccess.get_file_as_string(PLACEMENT))
 	_add_street_art()
 	_add_shelter()
@@ -42,12 +47,29 @@ func _ready() -> void:
 		add_child(overlay)
 
 
-## The floor the brothers take up, for traffic and anything else to keep off.
+func _open_overtime() -> void:
+	var anchor: Node2D = get_node(^"World/ModellsDoor") as Node2D
+	var door := Door.new()
+	door.name = "Door_modells"
+	door.position = anchor.position
+	door.target_level = OVERTIME
+	door.target_spawn = &"front"
+	var shape := CollisionShape2D.new()
+	var box := RectangleShape2D.new()
+	box.size = Vector2(48, 12)
+	shape.shape = box
+	shape.position = Vector2(0, 6)
+	door.add_child(shape)
+	$World.add_child(door)
+	anchor.free()
+
+
+## The floor the party takes up, for traffic and anything else to keep off.
 func party_feet() -> Array[Rect2]:
 	var out: Array[Rect2] = [Rect2(player.global_position + Vector2(-18, -16), Vector2(36, 16))]
-	var alex: Node2D = get_node_or_null(^"World/Alex") as Node2D
-	if alex != null:
-		out.append(Rect2(alex.global_position + Vector2(-18, -16), Vector2(36, 16)))
+	if field_party != null:
+		for follower: Follower in field_party.active():
+			out.append(Rect2(follower.global_position + Vector2(-18, -16), Vector2(36, 16)))
 	return out
 
 

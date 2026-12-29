@@ -104,6 +104,14 @@ func talk_to(target: Node2D) -> void:
 		push_error("\n".join(dialogue.errors))
 		return
 	face(Direction8.to_index(target.global_position - global_position))
+	var needed: Array[StringName] = PartyGate.missing_for_script(dialogue)
+	if not needed.is_empty():
+		# The shop stays open for business; the story waits for its people.
+		if shop != null and shop_menu != null:
+			shop_menu.open(shop)
+		else:
+			PartyGate.explain(get_tree(), needed)
+		return
 	_shop_requested = false
 	dialogue_box.event_raised.connect(_on_dialogue_event)
 	dialogue_box.closed.connect(_on_dialogue_closed, CONNECT_ONE_SHOT)

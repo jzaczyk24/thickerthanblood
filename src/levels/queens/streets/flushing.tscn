@@ -3081,6 +3081,11 @@ prompt_verb = "Enter Overtime Sports"
 [node name="Shape" type="CollisionShape2D" parent="World/ModellsDoor" unique_id=707780044]
 shape = SubResource("RectangleShape2D_fl0083")
 
+[node name="Spawn_overtime" type="Marker2D" parent="World" unique_id=630268220]
+position = Vector2(12096, 17640)
+script = ExtResource("6_fl0006")
+id = &"overtime"
+
 [node name="ShanghaiJohnnys" type="Node2D" parent="World" unique_id=1067128821]
 position = Vector2(12608, 17600)
 script = ExtResource("7_fl0007")
