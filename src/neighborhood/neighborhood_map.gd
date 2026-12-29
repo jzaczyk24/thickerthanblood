@@ -49,6 +49,8 @@ func setup(for_level: Level, neighborhood: Neighborhood) -> void:
 	hood = neighborhood
 	map_id = hood.map_id_of(level.scene_file_path)
 	inside = hood.place_inside(level.scene_file_path) if map_id == "" else {}
+	if map_id == "" and inside.is_empty():
+		inside = hood.place_of_room(level.scene_file_path)
 
 
 func _ready() -> void:
@@ -117,7 +119,7 @@ func player_spot() -> Vector2:
 
 
 func is_found(place: Dictionary) -> bool:
-	return GameState.is_flag_set(found_flag(place["id"]))
+	return bool(place.get("known", false)) or GameState.is_flag_set(found_flag(place["id"]))
 
 
 static func found_flag(place_id: String) -> StringName:
@@ -204,6 +206,10 @@ func _physics_process(_delta: float) -> void:
 		level.player.unlock_controls(LOCK)
 		return
 	if _open:
+		if Input.is_action_just_pressed(&"move_left"):
+			_page.legend_page -= 1
+		elif Input.is_action_just_pressed(&"move_right"):
+			_page.legend_page += 1
 		for action: StringName in CLOSERS:
 			if _guard.take(action):
 				close()

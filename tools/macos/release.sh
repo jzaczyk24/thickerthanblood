@@ -2,6 +2,9 @@
 # Export the macOS build, sign it with Developer ID, notarize and staple it.
 #
 #   tools/macos/release.sh                 full release
+#   tools/macos/release.sh --dev LABEL     the same for the development build (slice selector
+#                                          and dev tools, ADR 0047), written to
+#                                          build/macos/ThickerThanBlood-DEV-LABEL-<commit>-signed.zip
 #   tools/macos/release.sh --export-only   ad-hoc signed export, no Apple account needed
 #   tools/macos/release.sh --sign FILE     sign and notarize a build made elsewhere (a .zip
 #                                          or .app, e.g. from a cloud session); writes
@@ -22,8 +25,11 @@ step() { printf '\n==> %s\n' "$*"; }
 
 EXPORT_ONLY=0
 INPUT=""
+PRESET="macOS"
+DEV_LABEL=""
 case "${1:-}" in
   "") [ $# -eq 0 ] || die "unknown argument: $1" ;;
+  --dev) [ $# -eq 2 ] || die "usage: release.sh --dev LABEL"; PRESET="macOS Dev"; DEV_LABEL="$2" ;;
   --export-only) [ $# -eq 1 ] || die "--export-only takes no arguments"; EXPORT_ONLY=1 ;;
   --sign) [ $# -eq 2 ] || die "usage: release.sh --sign FILE.zip|FILE.app"; INPUT="${2%/}" ;;
   *) die "unknown argument: $1" ;;
@@ -90,7 +96,7 @@ if [ -z "$INPUT" ]; then
 
   step "Exporting"
   "$GODOT" --headless --path "$SRC" --import
-  "$GODOT" --headless --path "$SRC" --export-release macOS "$APP"
+  "$GODOT" --headless --path "$SRC" --export-release "$PRESET" "$APP"
   [ -d "$APP" ] || die "Godot did not produce the app; see the messages above"
 else
   step "Unpacking $INPUT"
@@ -145,7 +151,11 @@ if [ -n "$INPUT" ]; then
   exit 0
 fi
 
-rm -rf "$OUT/$NAME.app" "$OUT/ThickerThanBlood-macos.zip"
+ZIP="$OUT/ThickerThanBlood-macos.zip"
+if [ -n "$DEV_LABEL" ]; then
+  ZIP="$OUT/ThickerThanBlood-DEV-$DEV_LABEL-$(git -C "$REPO" rev-parse --short HEAD)-signed.zip"
+fi
+rm -rf "$OUT/$NAME.app" "$ZIP"
 ditto "$APP" "$OUT/$NAME.app"
-ditto -c -k --keepParent "$APP" "$OUT/ThickerThanBlood-macos.zip"
-step "Done: $OUT/ThickerThanBlood-macos.zip"
+ditto -c -k --keepParent "$APP" "$ZIP"
+step "Done: $ZIP"

@@ -49,6 +49,8 @@ record; supersede it with a new one and update its status line.
 | [0044](0044-save-protection.md) | An existing save is never silently discarded | Accepted |
 | [0045](0045-street-loops-second-pass.md) | Street people move on between passes, off screen | Accepted |
 | [0046](0046-car-stops-and-run.md) | Curb stops for Alex's car, and an overworld run | Proposed |
+| [0047](0047-development-build-and-slices.md) | A development build with isolated slices | Proposed |
+| [0048](0048-flushing-builder-crowd-and-bus.md) | Flushing's own builder, ambient pedestrians and the Q14 | Proposed |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.

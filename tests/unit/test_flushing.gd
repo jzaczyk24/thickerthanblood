@@ -1,0 +1,211 @@
+extends TestCase
+## Downtown Flushing (brief FL01): the arcade's ways in and out, the Q14 both
+## ways, the crowd, the map and the walk.
+
+const Density: GDScript = preload("res://src/world/pedestrians/pedestrian_density.gd")
+const STREET: String = "res://src/levels/queens/streets/flushing.tscn"
+const ARCADE: String = "res://src/levels/queens/arcade/"
+const WHITESTONE: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
+
+
+func before_each() -> void:
+	GameState.reset()
+	Density.call(&"reset")
+
+
+func after_each() -> void:
+	for action: StringName in InputMap.get_actions():
+		Input.action_release(action)
+	tree.paused = false
+	if tree.current_scene != null:
+		tree.current_scene.free()
+		tree.current_scene = null
+	MusicManager.stop(0.0)
+	Density.call(&"reset")
+	GameState.reset()
+
+
+func _wait_for(path: String) -> Level:
+	for i: int in 300:
+		if tree.current_scene != null and tree.current_scene.scene_file_path == path and tree.current_scene.is_node_ready():
+			await physics_frames(3)
+			return tree.current_scene as Level
+		await tree.process_frame
+	fail("never reached %s" % path)
+	return null
+
+
+func _open(path: String, spawn: StringName) -> Level:
+	GameState.join_party(&"alex")
+	GameState.set_location(path, spawn)
+	tree.change_scene_to_file(path)
+	return await _wait_for(path)
+
+
+## Stands the player in [param door] and waits for where it leads.
+func _through(level: Level, door_name: String) -> Level:
+	var door: Door = level.get_node("World/" + door_name)
+	var shape: CollisionShape2D = door.get_child(0)
+	var target: String = door.target_level
+	var spawn: StringName = door.target_spawn
+	level.player.global_position = shape.global_position + Vector2(0, 8)
+	var next: Level = await _wait_for(target)
+	if next != null:
+		assert_true(next.player.global_position.distance_to(next.find_spawn(spawn).global_position) < 2.0,
+				"%s lands on %s" % [door_name, spawn])
+		await physics_frames(20)
+		assert_eq(tree.current_scene, next, "%s doesn't bounce back" % door_name)
+		var alex: Node2D = next.get_node_or_null(^"World/Alex") as Node2D
+		assert_true(alex != null and alex.global_position.distance_to(next.player.global_position) < 80.0,
+				"%s keeps Alex along" % door_name)
+	return next
+
+
+func test_the_arcade_is_a_way_from_one_street_to_another_and_every_floor() -> void:
+	var level: Level = await _open(STREET, &"arcade_front")
+	level = await _through(level, "Door_arcade")
+	for door: String in ["StairsUp"]:
+		level = await _through(level, door)
+	level = await _through(level, "StairsDown")
+	level = await _through(level, "StairsDown")
+	level = await _through(level, "StairsUp")
+	level = await _through(level, "DoorMain")
+	assert_eq(level.scene_file_path, STREET)
+	level = await _through(level, "Door_arcade_main")
+	level = await _through(level, "DoorRear")
+	level = await _through(level, "DoorNorth")
+	level = await _through(level, "Door_arcade_service")
+	level = await _through(level, "DoorSouth")
+	level = await _through(level, "DoorFront")
+
+
+## On foot, not teleported: every way in and out can be walked into.
+func test_every_arcade_door_can_be_walked_into() -> void:
+	var ways: Array[Array] = [
+		[ARCADE + "arcade_ground.tscn", "DoorFront", Vector2.DOWN], [ARCADE + "arcade_ground.tscn", "DoorMain", Vector2.RIGHT],
+		[ARCADE + "arcade_ground.tscn", "StairsUp", Vector2.UP], [ARCADE + "arcade_ground.tscn", "StairsDown", Vector2.UP],
+		[ARCADE + "arcade_ground.tscn", "DoorRear", Vector2.UP], [ARCADE + "arcade_second.tscn", "StairsDown", Vector2.UP],
+		[ARCADE + "arcade_basement.tscn", "StairsUp", Vector2.UP], [ARCADE + "arcade_service.tscn", "DoorSouth", Vector2.DOWN],
+		[ARCADE + "arcade_service.tscn", "DoorNorth", Vector2.UP], [STREET, "Door_arcade", Vector2.UP],
+		[STREET, "Door_arcade_main", Vector2.UP], [STREET, "Door_arcade_service", Vector2.UP],
+		[STREET, "Door_flushing_club", Vector2.UP]]
+	for way: Array in ways:
+		var level: Level = await _open(way[0], &"")
+		var door: Door = level.get_node("World/" + String(way[1]))
+		var toward: Vector2 = way[2]
+		level.player.global_position = (door.get_child(0) as CollisionShape2D).global_position - toward * 52.0 + Vector2(0, 8)
+		var action: StringName = {Vector2.UP: &"move_up", Vector2.DOWN: &"move_down", Vector2.RIGHT: &"move_right"}[toward]
+		var target: String = door.target_level
+		var went: bool = false
+		Input.action_press(action)
+		for i: int in 90:
+			await tree.physics_frame
+			if tree.current_scene != null and tree.current_scene.scene_file_path == target:
+				went = true
+				break
+		Input.action_release(action)
+		assert_true(went, "%s %s can't be walked into" % [String(way[0]).get_file(), way[1]])
+		await physics_frames(30)
+
+
+func test_the_nightclub_still_opens_and_lets_out_outside() -> void:
+	var level: Level = await _open(STREET, &"flushing_club")
+	level = await _through(level, "Door_flushing_club")
+	level = await _through(level, "ExitDoor")
+
+
+func test_the_q14_goes_to_flushing_and_back_with_everything_kept() -> void:
+	var level: Level = await _open(WHITESTONE, &"q14")
+	GameState.money = 1234
+	GameState.set_flag(&"something_done")
+	var bus: BusService = level.get_node(^"BusService")
+	bus.ride()
+	level = await _wait_for(STREET)
+	assert_eq(GameState.money, 1234)
+	assert_true(GameState.is_flag_set(&"something_done") and GameState.is_flag_set(BusService.BY_BUS_FLAG))
+	assert_true(GameState.party.get_member(&"alex") != null)
+	assert_eq(MusicManager.get_current_key(), &"cash_only")
+	var car: StoryProp = level.get_node(^"%DiStefanoCar") as StoryProp
+	assert_true(not car.visible, "they came by bus")
+	await physics_frames(20)
+	assert_eq(tree.current_scene, level, "stepping off doesn't ride back")
+	assert_true(not level.dialogue_box.is_open())
+	(level.get_node(^"BusService") as BusService).ride()
+	level = await _wait_for(WHITESTONE)
+	assert_eq(GameState.money, 1234)
+	assert_true(not GameState.is_flag_set(BusService.BY_BUS_FLAG))
+
+
+func test_a_saved_game_resumes_where_it_was_in_flushing() -> void:
+	var real: String = SaveGame.path
+	SaveGame.path = "user://test_flushing_save.json"
+	var at := Vector2(11500, 17850)
+	GameState.join_party(&"alex")
+	GameState.set_location(STREET, &"q14")
+	assert_true(SaveGame.write(SaveGame.snapshot(GameState, at, Vector2.LEFT)))
+	GameState.reset()
+	assert_true(SaveGame.restore(GameState, SaveGame.read()))
+	assert_eq(GameState.level_path, STREET)
+	SaveGame.delete()
+	SaveGame.path = real
+
+
+func test_the_crowd_keeps_its_density_and_never_blocks() -> void:
+	var level: Level = await _open(STREET, &"arcade_front")
+	var crowd: PedestrianDirector = level.get_node(^"World/Pedestrians")
+	var limits: Dictionary = {&"low": [6, 10], &"normal": [12, 20], &"high": [20, 35]}
+	for id: StringName in limits:
+		Density.call(&"set_id", id)
+		await physics_frames(90)
+		var near: int = crowd.near_count()
+		assert_true(near >= limits[id][0] and near <= limits[id][1], "%s: %d nearby" % [id, near])
+	for person: Node in crowd.people():
+		assert_true(person.find_children("*", "CollisionObject2D", true, false).is_empty())
+		assert_true(not person is Interactable, "ambient people aren't interactive")
+	Density.call(&"set_id", &"off")
+	await physics_frames(10)
+
+
+func test_the_street_has_its_zones_marks_and_map() -> void:
+	var level: Level = await _open(STREET, &"q14")
+	var zones: Array[String] = []
+	for zone: Node in tree.get_nodes_in_group(&"audio_zones"):
+		zones.append(String(zone.get(&"zone_id")))
+	for id: String in ["subway_entrance", "bus_stop", "main_and_roosevelt", "restaurant_exhaust",
+			"loading_court", "lirr_crossing"]:
+		assert_true(zones.has(id), id)
+	var hood: Neighborhood = Neighborhood.for_level(ARCADE + "arcade_second.tscn")
+	assert_true(hood != null and hood.id == &"flushing")
+	assert_eq(hood.place_of_room(ARCADE + "arcade_second.tscn")["id"], "arcade")
+	assert_eq(hood.marks.size(), 4)
+	var map: NeighborhoodMap = null
+	for child: Node in level.get_children():
+		if child is NeighborhoodMap:
+			map = child
+	assert_true(map != null)
+	map.open()
+	await physics_frames(3)
+	assert_true(map.is_open())
+	map.close()
+
+
+func test_the_walk_from_northern_to_kissena_takes_two_to_three_minutes() -> void:
+	var hood: Neighborhood = Neighborhood.for_level(STREET)
+	var north: float = hood.find_street("Northern Blvd".to_snake_case())["points"][0].y
+	var south: float = hood.find_street("41st Ave".to_snake_case())["points"][0].y
+	var player: Player = (load("res://src/actors/player/player.tscn") as PackedScene).instantiate()
+	var seconds: float = (south - north) * Neighborhood.TILE / player.move_speed
+	player.free()
+	assert_true(seconds > 120.0 and seconds < 180.0, "%.0f s" % seconds)
+
+
+func test_a_test_fight_comes_back_to_the_same_spot_and_the_music_returns() -> void:
+	var level: Level = await _open(STREET, &"q14")
+	var at: Vector2 = level.player.global_position
+	GameState.start_encounter(load("res://data/dev/flushing/two.tres") as EncounterData, at, Vector2.LEFT)
+	var back: String = GameState.finish_encounter(true)
+	assert_eq(back, STREET)
+	tree.change_scene_to_file(back)
+	level = await _wait_for(back)
+	assert_vec_almost_eq(level.player.global_position, at, 2.0)
+	assert_eq(MusicManager.get_current_key(), &"cash_only")

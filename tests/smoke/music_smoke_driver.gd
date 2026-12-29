@@ -40,7 +40,8 @@ func _run() -> void:
 	await _shot("1_title")
 
 	_note("== dev: 2002 street")
-	(get_tree().current_scene as TitleScreen).choose(2)  # DEV: 2002 STREET (New Game opens the 1990 prologue now)
+	_game_state.reset()
+	get_tree().change_scene_to_file(STREET)  # New Game opens the 1990 prologue
 	await _wait_scene(STREET)
 	await _sample(4.0)
 	await _shot("2_street")

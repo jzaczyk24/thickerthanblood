@@ -38,6 +38,7 @@ const ROW: float = 15.0
 const TIGHT_ROW: float = 13.0
 ## The marks above the places: you, story, objective, bus, crosswalk, closed.
 const KEY_ROWS: int = 6
+const SUBWAY: Color = Color(0.17, 0.55, 0.31)
 ## The footer rule, this far above the bottom edge; nothing is drawn past it.
 const FOOTER: float = 26.0
 const MORE: String = "+%d more in Side stories"
@@ -50,6 +51,9 @@ const NORMAL: int = 10
 var map: NeighborhoodMap
 ## The LDtk ground picture, null for a neighborhood without one.
 var ground: Texture2D
+
+## Which screenful of places the legend shows.
+var legend_page: int = 0
 
 var _font: Font
 var _scale: float = 1.0
@@ -218,7 +222,13 @@ func _draw_marks() -> void:
 		else:
 			stories.append(mark)
 			wanted.append(at + Vector2(0, -9))
-	var spots: Array[Vector2] = spread(player_at, wanted)
+	var subways: Array[Vector2] = entrances()
+	var all: Array[Vector2] = subways.duplicate()
+	all.append_array(wanted)
+	var spots: Array[Vector2] = spread(player_at, all)
+	for i: int in subways.size():
+		_subway(spots[i])
+	spots = spots.slice(subways.size())
 	for i: int in places.size():
 		_place(spots[i], places[i][0] as int, places[i][1] as String)
 	for i: int in stories.size():
@@ -228,6 +238,18 @@ func _draw_marks() -> void:
 		else:
 			_new_story(at)
 	_player(player_at, map.level.player.facing)
+
+
+## Subway entrances on the page, one mark for those that would pile up.
+func entrances() -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	for mark: Dictionary in map.hood.marks:
+		if mark["kind"] != "subway":
+			continue
+		var at: Vector2 = to_page(map.hood.shared_cell(mark))
+		if not out.any(func(other: Vector2) -> bool: return other.distance_to(at) < MARK_GAP):
+			out.append(at)
+	return out
 
 
 ## [param wanted] mark positions, moved just enough that no mark covers
@@ -268,6 +290,9 @@ func _draw_side() -> void:
 	y = _row(y, "Objective", pitch)
 	_bus(Vector2(SIDE_X + 6, y - 3))
 	y = _row(y, "Bus stop", pitch)
+	if not map.hood.marks.is_empty():
+		_subway(Vector2(SIDE_X + 6, y - 3))
+		y = _row(y, "Subway (7)", pitch)
 	_crossing_key(Vector2(SIDE_X + 1, y - 6))
 	y = _row(y, "Crosswalk", pitch)
 	draw_line(Vector2(SIDE_X + 6, y - 8), Vector2(SIDE_X + 6, y + 1), ENDS, 3.0)
@@ -275,11 +300,20 @@ func _draw_side() -> void:
 	draw_line(Vector2(SIDE_X, y - 6), Vector2(630, y - 6), Color("6573a3"))
 	y += 4.0
 	var number: int = 0
+	var listed: Array[Array] = []
 	for place: Dictionary in map.hood.places:
 		number += 1
 		if map.is_found(place):
-			_place(Vector2(SIDE_X + 6, y - 3), number, _kind(place))
-			y = _row(y, place["name"] + (" (closed)" if _kind(place) == "closed" else ""), pitch)
+			listed.append([number, place])
+	var per_page: int = layout["per_page"]
+	var pages: int = page_count(listed.size(), per_page)
+	legend_page = posmod(legend_page, pages)
+	for entry: Array in listed.slice(legend_page * per_page, (legend_page + 1) * per_page):
+		var place: Dictionary = entry[1]
+		_place(Vector2(SIDE_X + 6, y - 3), entry[0] as int, _kind(place))
+		y = _row(y, place["name"] + (" (closed)" if _kind(place) == "closed" else ""), pitch)
+	if pages > 1:
+		_text(Vector2(SIDE_X, y), "< Left / Right >   %d of %d" % [legend_page + 1, pages], NORMAL, NEW_STORY)
 	var lines: PackedStringArray = map.objectives()
 	if not lines.is_empty():
 		y += 6.0
@@ -307,7 +341,12 @@ func side_layout() -> Dictionary:
 	for height: float in heights:
 		total += height
 	var limit: float = size.y - FOOTER
-	var rows: int = KEY_ROWS + places
+	var key_rows: int = KEY_ROWS + (0 if map.hood.marks.is_empty() else 1)
+	# A long list is read a screenful at a time, leaving a row for the turner
+	# and room for an objective or two.
+	var most: int = maxi(int((limit - 38.0 - 14.0 - key_rows * TIGHT_ROW) / TIGHT_ROW) - (2 if heights.is_empty() else 5), 1)
+	var per_page: int = places if places <= most else most
+	var rows: int = key_rows + per_page + (1 if places > per_page else 0)
 	var ascent: float = _font.get_ascent(NORMAL)
 	var row: float = ROW
 	# Baseline of the first objective: title, rows, the rule and the gap.
@@ -324,7 +363,11 @@ func side_layout() -> Dictionary:
 		while shown < heights.size() - 1 and bottom + heights[shown] <= limit:
 			bottom += heights[shown]
 			shown += 1
-	return {"row": row, "shown": shown, "bottom": bottom}
+	return {"row": row, "shown": shown, "bottom": bottom, "per_page": maxi(per_page, 1)}
+
+
+static func page_count(places: int, per_page: int) -> int:
+	return maxi(ceili(places / float(maxi(per_page, 1))), 1)
 
 
 func _tall(line: String) -> float:
@@ -365,6 +408,12 @@ func _objective(at: Vector2) -> void:
 	for ring: Array in [[7.0, INK], [5.5, ACTIVE]]:
 		var r: float = ring[0]
 		draw_colored_polygon(PackedVector2Array([at + Vector2(0, -r), at + Vector2(r, 0), at + Vector2(0, r), at + Vector2(-r, 0)]), ring[1] as Color)
+
+
+func _subway(at: Vector2) -> void:
+	draw_rect(Rect2(at - Vector2(5, 5), Vector2(10, 10)), TEXT)
+	draw_rect(Rect2(at - Vector2(4, 4), Vector2(8, 8)), SUBWAY)
+	_centred(at, "7", TEXT)
 
 
 ## An arrowhead pointing the way Sergio faces.

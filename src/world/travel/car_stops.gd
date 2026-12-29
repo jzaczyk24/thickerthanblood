@@ -185,6 +185,7 @@ func drive_to_queens(destination: StringName) -> void:
 	if target.is_empty():
 		return
 	park(WEST_STOP)
+	GameState.clear_flag(BusService.BY_BUS_FLAG)
 	_go(String(target["scene"]), target["spawn"])
 
 

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="1_encounter"]
+[ext_resource type="Texture2D" path="res://assets/combat/backgrounds/flushing_roosevelt.png" id="2_back"]
+[ext_resource type="Resource" path="res://data/enemies/dev/armed_punk.tres" id="e0"]
+[ext_resource type="Resource" path="res://data/enemies/dev/armed_thug.tres" id="e1"]
+[ext_resource type="Resource" path="res://data/enemies/tough_guy_a.tres" id="e2"]
+
+[resource]
+script = ExtResource("1_encounter")
+id = &"dev_flushing_three"
+enemies = Array[Resource]([ExtResource("e0"), ExtResource("e1"), ExtResource("e2")])
+allies = Array[StringName]([&"alex"])
+backdrop = ExtResource("2_back")

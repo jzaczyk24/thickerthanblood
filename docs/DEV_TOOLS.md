@@ -47,10 +47,22 @@ fight. The game is paused while it is open.
 | Soundtrack audition panel | **F4** |
 | World inspector (place, stories, flags; read only) | **F7** |
 | Enemy-mind inspector (in a fight) | **F6** |
-| Combat lab | Title screen, "DEV: COMBAT LAB" |
-| Gantry Plaza lab (phase and presets) | Title screen, "DEV: GANTRY PLAZA" |
-| Neighborhood picker | Title screen, map button (**M**, or controller **Y**) |
-| Other shortcuts | Title screen "DEV:" rows (2002 street, 2002 kitchen, His Father's Hands) |
+| Combat lab, Gantry lab, other shortcuts | Title screen, "Development Slices" (development builds) |
+| Neighborhood picker | Title screen, map button (**M**, or controller **Y**), development builds only |
+
+## Development build: slices and the Development page
+
+A development build is the "macOS Dev" export preset (feature `ttb_dev`), or running from the
+editor (ADR 0047). `tools/macos/release.sh --dev FL01` builds, signs and notarizes one.
+
+- Title screen, **Development Slices**: each entry is labeled Playable, In Development or
+  Blockout and starts from a clean state. A slice with a save offers Continue or Restart.
+  Slice saves live in `user://dev/` and never touch your own save.
+- Pause menu, **Development** (inside a slice): selector, restart, restore HP/SP, +$500,
+  encounters on/off, collision and trigger shapes, performance and position readout,
+  pedestrian density, who fights beside Sergio, and in Flushing the optional test fights.
+
+Production exports leave out `src/dev/` and `data/dev/`.
 
 ## Timed street route
 

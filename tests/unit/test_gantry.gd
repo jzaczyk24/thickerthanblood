@@ -961,8 +961,8 @@ func test_hud_music_follows_the_phases_and_defeat_cancels() -> void:
 # ---- development tools ------------------------------------------------------------------
 
 func test_title_has_the_gantry_lab_in_debug_builds() -> void:
-	var title: Script = load("res://src/ui/title_screen.gd")
-	assert_true((title.get_script_constant_map()["DEV_OPTIONS"] as PackedStringArray).has("DEV: GANTRY PLAZA"))
+	var slices: Script = load("res://src/dev/dev_slices.gd")
+	assert_eq((slices.get_script_constant_map()["LABS"] as Dictionary)[&"gantry"], "res://src/debug/gantry_lab.tscn")
 	assert_true(ResourceLoader.exists("res://src/debug/gantry_lab.tscn"))
 
 

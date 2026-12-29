@@ -8,7 +8,8 @@ const AREAS: Array[String] = ["astoria", "flushing", "jackson_heights", "jamaica
 const PLACES: Dictionary = {
 	"astoria": ["astoria_cafe", "astoria_stoops", "astoria_gym", "taverna_athena", "jupiter_diner", "prague_hall"],
 	"flushing": ["closed_palace", "flushing_dumplings", "flushing_electronics", "flushing_club",
-			"shanghai_johnnys", "kowloon_bakery", "wushu_tea"],
+			"shanghai_johnnys", "kowloon_bakery", "wushu_tea", "arcade", "arcade_main", "modells",
+			"main_street_deli", "golden_dragon_bbq", "loading_court", "lirr_crossing"],
 	"jackson_heights": ["jackson_saris", "jackson_bakery", "jackson_heights_restaurant", "spice_lotus", "abuelas"],
 	"jamaica": ["jamaica_sneakers", "jamaica_records", "indoor_mall", "jamaica_storefront", "kingston_flame"],
 	"long_island_city": ["gantry_plaza", "lic_warehouse", "lic_works", "vernon_jackson_diner", "tio_pepes", "distefano_office"],

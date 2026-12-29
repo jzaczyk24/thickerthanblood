@@ -46,6 +46,9 @@ func _run() -> void:
 		if not file.ends_with(".json"):
 			continue
 		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SOURCE_DIR + file))
+		# Built by its own script (Flushing, ADR 0048).
+		if data.has("custom"):
+			continue
 		var plan: Dictionary = _plots(data) if data.has("grounds") else _streets(data)
 		if not _save(data, plan):
 			failed += 1

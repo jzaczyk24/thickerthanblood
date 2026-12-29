@@ -79,6 +79,11 @@ func _ready() -> void:
 		car_stops.name = "CarStops"
 		add_child(car_stops)
 		car_stops.setup(self)
+	if not BusService.stop_in(scene_file_path).is_empty():
+		var bus := BusService.new()
+		bus.name = "BusService"
+		add_child(bus)
+		bus.setup(self)
 	if is_resuming():
 		# Back from a fight: stand where it started.
 		GameState.has_return_point = false
