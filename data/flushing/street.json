@@ -6,7 +6,9 @@
   {"id": "main_wall_south", "kind": "wall", "rect": [11232, 15232, 288, 480]},
   {"id": "roof_south", "kind": "edge", "rect": [11872, 17952, 6944, 160]},
   {"id": "roof_south_west", "kind": "edge", "rect": [10240, 17952, 1280, 160]},
-  {"id": "stop_roof", "kind": "edge", "rect": [18816, 17952, 640, 160]}
+  {"id": "stop_roof", "kind": "edge", "rect": [18816, 17952, 640, 160]},
+  {"id": "q14_curb", "kind": "accent", "at": [18798, 17898]},
+  {"id": "delivery_stack", "kind": "accent", "at": [18451, 17883]}
  ],
  "reserved": [
   [18816, 17870, 376, 84]

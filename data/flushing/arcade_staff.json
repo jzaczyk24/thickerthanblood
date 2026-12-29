@@ -1,0 +1,43 @@
+{
+ "note": "Vendor frame times in ms, from source/art/flushing/fl02/assets.json (which the game doesn't ship).",
+ "watches": [
+  680,
+  500,
+  120,
+  1630,
+  470,
+  1120,
+  380,
+  560
+ ],
+ "music": [
+  980,
+  340,
+  150,
+  1210,
+  220,
+  740,
+  370,
+  410
+ ],
+ "phones": [
+  1280,
+  300,
+  150,
+  960,
+  260,
+  540,
+  600,
+  280
+ ],
+ "bags": [
+  1340,
+  390,
+  190,
+  820,
+  340,
+  830,
+  440,
+  330
+ ]
+}

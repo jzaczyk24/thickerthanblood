@@ -9,10 +9,17 @@ const WALL := Color("3a3040")
 @export var features: Array[Dictionary] = []
 
 var _browsers: Array[Node2D] = []
+## Held here: a texture loaded inside a draw call is freed before it shows,
+## and paints the room white.
+var _floor_wear: Texture2D
+## Vendor sprite -> seconds until it next reaches for something.
+var _vendors: Dictionary[AnimatedSprite2D, float] = {}
 
 
 func _ready() -> void:
 	super()
+	if name == &"ArcadeGround" and ResourceLoader.exists(ArcadeStalls.FLOOR_WEAR):
+		_floor_wear = load(ArcadeStalls.FLOOR_WEAR)
 	var art := Node2D.new()
 	art.name = "RoomArt"
 	art.z_index = -5
@@ -26,9 +33,21 @@ func _ready() -> void:
 		var world: Node2D = $World
 		ArcadeStalls.add_counters(world, counters)
 		_browsers = ArcadeStalls.add_browsers(world)
+		for node: Node in world.get_children():
+			if node.name.begins_with("Staff_"):
+				var sprite := node.get_child(0) as AnimatedSprite2D
+				if sprite.sprite_frames.has_animation(&"reach_s"):
+					# Each on their own clock.
+					_vendors[sprite] = 2.0 + _vendors.size() * 2.3
+					sprite.animation_finished.connect(sprite.play.bind(&"idle_s"))
 
 
 func _physics_process(delta: float) -> void:
+	for sprite: AnimatedSprite2D in _vendors:
+		_vendors[sprite] -= delta
+		if _vendors[sprite] <= 0.0:
+			_vendors[sprite] = 7.0 + sprite.get_parent().get_index() % 4 * 1.3
+			sprite.play(&"reach_s")
 	for person: Node2D in _browsers:
 		# Stopped at a counter, they look at it.
 		if (person.get(&"path") as PackedVector2Array).is_empty():
@@ -70,6 +89,8 @@ func _draw_room(art: Node2D) -> void:
 		art.draw_rect(Rect2(x+5, 4, 54, 4), Color("ffedbc"))
 	art.draw_rect(Rect2(0, 28, room_size.x, 5), WALL)
 	art.draw_rect(Rect2(0, 33, room_size.x, 8), Color("241b3438"))
+	if _floor_wear != null:
+		art.draw_texture(_floor_wear, Vector2.ZERO)
 	var table := 0
 	for feature: Dictionary in features:
 		var r: Rect2 = feature["rect"]

@@ -7,6 +7,8 @@ extends Node2D
 const ART: String = "res://assets/environment/flushing/fl02/traffic/"
 
 var id: String = ""
+## The art worn: the ID, or a second paint job of it.
+var skin: String = ""
 ## "e", "w", "n" or "s".
 var heading: String = "e"
 var length: float = 184.0
@@ -27,14 +29,15 @@ var _pivot := Vector2.ZERO
 
 
 func _ready() -> void:
-	var path: String = ART + "%s_%s.png" % [id, heading]
+	var worn: String = skin if skin != "" else id
+	var path: String = ART + "%s_%s.png" % [worn, heading]
 	if ResourceLoader.exists(path):
 		_texture = load(path)
 		_pivot = Vector2(_texture.get_width() / 2.0, _texture.get_height() - _footprint().y / 2.0)
 		var handoff: String = ART + "traffic.json"
 		if FileAccess.file_exists(handoff):
 			var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(handoff))
-			var entry: Dictionary = table.get("%s_%s" % [id, heading], {})
+			var entry: Dictionary = table.get("%s_%s" % [worn, heading], {})
 			if entry.has("pivot"):
 				_pivot = Vector2(entry["pivot"][0], entry["pivot"][1])
 

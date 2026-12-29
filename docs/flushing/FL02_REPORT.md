@@ -5,6 +5,19 @@ DEV FL01 build `7cc7c42`, which was `main` when work started. **This is a
 systems preview:** no FL02 art or audio has arrived, so vehicles, counter staff
 and street edges are stand-ins. Not to be merged before James has played it.
 
+## Art and audio integrated (2026-12-29)
+
+The systems preview below merged as PR 96. ChatGPT's art and audio
+([FL02_ASSETS.md](FL02_ASSETS.md), PR 95) is now wired in: street pieces and the
+two curb accents, vehicle views (sedans in two paints), counters with props and
+floor wear, vendors on their own frame times, shopper and student browsers, nine
+beds and three street cues. Full suite 1281 passed, 0 failed; `ttb.sh validate`
+passed. Soak: nobody driven into, longest queue 4, no stalls, 19 face-on-face
+events over half a second. Frames are in the project files at `fl02/art/`
+(seeded jumps, software renderer). **Still open:** a signed build with this art,
+its Mac frame times, sound by ear, bus wheels against heads, the route display,
+and the repeated AC units on the east roof that the art notes flag.
+
 ## What changed
 
 - **Q14 stop:** Sergio steps off 48 px further west and Alex stands beside him,

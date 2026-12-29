@@ -3,7 +3,7 @@ extends SceneTree
 ## fresh Flushing slice. Seeded jumps, for iteration and art reference only:
 ## final review evidence is walked. Prints where the party stands at each.
 ##
-##   godot --path . --resolution 640x360 -s res://tools/capture_flushing_fl02.gd -- <out_dir>
+##   godot --path . --fixed-fps 60 --resolution 640x360 -s res://tools/capture_flushing_fl02.gd -- <out_dir>
 
 const TILE: float = 32.0
 const STREET: String = "res://src/levels/queens/streets/flushing.tscn"
@@ -73,8 +73,14 @@ func _jump(tile: Vector2) -> void:
 
 
 func _wait(frames: int) -> void:
+	# Only frames that get saved are drawn: a software renderer is slow. Needs
+	# --fixed-fps 60, and must go if the game ever gets GPU particles.
+	RenderingServer.render_loop_enabled = false
 	for i: int in frames:
+		if i == frames - 5:
+			RenderingServer.render_loop_enabled = true
 		await process_frame
+	RenderingServer.render_loop_enabled = true
 
 
 func _shot(shot_name: String) -> void:

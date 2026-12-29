@@ -8,10 +8,9 @@ _Last updated: 2026-12-29._
 
 ## Active work
 
-FL02 systems preview on `claude/project-thread-6iiqjg` (James's brief of 2026-12-29):
-the Q14 arrival, traffic, crowd spacing, arcade staff and sound hooks, with stand-ins until
-art and audio arrive. [Report](flushing/FL02_REPORT.md), [placement list](flushing/FL02_PLACEMENT.md).
-James merges.
+FL02 on `claude/project-thread-6iiqjg`: the systems preview merged (PR 96); ChatGPT's
+art and audio (PR 95) is being wired in on top. Signed build and James's play pass still
+to come. [Report](flushing/FL02_REPORT.md), [assets](flushing/FL02_ASSETS.md). James merges.
 
 Flushing pedestrians on `art/flushing-pedestrians`, stacked on #91. All 12 looks have native idle and walk sets. [Motion proofs and review route](flushing/PEDESTRIANS.md).
 
