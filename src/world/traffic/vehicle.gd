@@ -1,12 +1,14 @@
 extends Node2D
-## One moving vehicle. Its origin is the middle of the tyre footprint. No body:
-## nothing can be trapped, pushed or hurt by it; [TrafficDirector] keeps it off
-## the party. Art replaces the drawn stand-in by ID
+## One moving vehicle. Its origin is the middle of the tyre footprint, which is
+## solid: nobody walks through it. [TrafficDirector] stops it short of the party
+## and beside anyone against it, so it never pushes or traps them. Art replaces the drawn stand-in by ID
 ## (docs/flushing/FL02_PLACEMENT.md).
 
 const ART: String = "res://assets/environment/flushing/fl02/traffic/"
 
 var id: String = ""
+## The art worn: the ID, or a second paint job of it.
+var skin: String = ""
 ## "e", "w", "n" or "s".
 var heading: String = "e"
 var length: float = 184.0
@@ -27,16 +29,32 @@ var _pivot := Vector2.ZERO
 
 
 func _ready() -> void:
-	var path: String = ART + "%s_%s.png" % [id, heading]
+	_add_body()
+	var worn: String = skin if skin != "" else id
+	var path: String = ART + "%s_%s.png" % [worn, heading]
 	if ResourceLoader.exists(path):
 		_texture = load(path)
 		_pivot = Vector2(_texture.get_width() / 2.0, _texture.get_height() - _footprint().y / 2.0)
 		var handoff: String = ART + "traffic.json"
 		if FileAccess.file_exists(handoff):
 			var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(handoff))
-			var entry: Dictionary = table.get("%s_%s" % [id, heading], {})
+			var entry: Dictionary = table.get("%s_%s" % [worn, heading], {})
 			if entry.has("pivot"):
 				_pivot = Vector2(entry["pivot"][0], entry["pivot"][1])
+
+
+## On the world layer, like a wall.
+func _add_body() -> void:
+	var body := StaticBody2D.new()
+	body.name = "Body"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var shape := CollisionShape2D.new()
+	var box := RectangleShape2D.new()
+	box.size = _footprint()
+	shape.shape = box
+	body.add_child(shape)
+	add_child(body)
 
 
 ## The floor it covers, across the map.

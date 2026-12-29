@@ -95,3 +95,34 @@ func test_a_stair_mouth_and_a_crosswalk_move_walkers_over() -> void:
 	person.position = Vector2(50, 200)
 	assert_eq(crowd._shift_for(person), Vector2(0, -50))
 	crowd.free()
+
+
+## The shift is taken off before asking for the next one, so it must not be
+## taken off twice: walkers used to drift off the sidewalk into the road.
+func test_passing_the_party_never_drifts_a_walker_off_their_side() -> void:
+	var crowd := Director.new()
+	tree.root.add_child(crowd)
+	crowd.party = func() -> Array[Rect2]: return [Rect2(-18, -16, 36, 16)] as Array[Rect2]
+	var person: Node2D = crowd._make(Vector2(150, 16), "student", Vector2.LEFT, false)
+	person.path = PackedVector2Array([Vector2(-600, 16)])
+	var highest: float = INF
+	for i: int in 300:
+		crowd._physics_process(1.0 / 60.0)
+		if not is_instance_valid(person) or person.get_parent() != crowd:
+			break
+		highest = minf(highest, person.position.y)
+	assert_true(highest >= -Director.BEHIND - 0.5, "went up to %.1f" % highest)
+	assert_true(highest <= -Director.BEHIND + 0.5, "never got behind: %.1f" % highest)
+	crowd.free()
+
+
+func test_a_walker_holds_the_crosswalk_line_while_crossing() -> void:
+	var crowd := Director.new()
+	tree.root.add_child(crowd)
+	crowd.crosswalks = [{"axis": "x", "line": 200.0, "from": -300.0, "to": 300.0, "at": 150.0}]
+	var person: Node2D = crowd._make(Vector2(250, 200), "student", Vector2.LEFT, false)
+	person.path = PackedVector2Array([Vector2(-600, 200)])
+	for i: int in 120:
+		crowd._physics_process(1.0 / 60.0)
+	assert_true(absf(person.position.y - 150.0) < 1.0, "at %.1f" % person.position.y)
+	crowd.free()

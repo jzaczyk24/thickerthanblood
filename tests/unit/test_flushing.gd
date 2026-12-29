@@ -330,3 +330,18 @@ func test_passers_by_do_not_stand_over_the_brothers_at_the_stop() -> void:
 			longest = maxi(longest, run[person])
 	assert_true(longest <= 30, "nobody hides a brother for over half a second: %d ticks" % longest)
 	TrafficDirector.qa_seed = 0
+
+
+func test_the_arcade_wears_its_art_and_the_vendors_reach() -> void:
+	Density.call(&"set_id", &"normal")
+	var level: Level = await _open(ARCADE + "arcade_ground.tscn", &"front")
+	assert_true(level.get(&"_floor_wear") != null, "the floor texture is held, not loaded while drawing")
+	var world: Node = level.get_node(^"World")
+	for id: String in ["watches", "music", "phones", "bags"]:
+		assert_true(world.has_node("Counter_" + id + "_props"), id)
+		var sprite := world.get_node("Staff_" + id).get_child(0) as AnimatedSprite2D
+		assert_eq(sprite.sprite_frames.get_frame_count(&"reach_s"), 4, id)
+		assert_eq(sprite.sprite_frames.get_frame_count(&"idle_s"), 4, id)
+	var vendor := world.get_node("Staff_watches").get_child(0) as AnimatedSprite2D
+	level._physics_process(3.0)
+	assert_eq(vendor.animation, &"reach_s")

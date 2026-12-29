@@ -120,6 +120,8 @@ func _make(lane: Dictionary, kind: String, u: float) -> Node2D:
 	var vehicle: Node2D = Vehicle.new()
 	vehicle.set(&"id", kind)
 	vehicle.set(&"heading", lane["dirname"])
+	var skins: Array = spec.get("skins", [kind])
+	vehicle.set(&"skin", skins[rng.randi() % skins.size()])
 	vehicle.set(&"length", float(spec["length"]))
 	vehicle.set(&"depth", float(spec["depth"]))
 	vehicle.set(&"height", float(spec["height"]))

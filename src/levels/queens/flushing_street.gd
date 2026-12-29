@@ -107,11 +107,13 @@ func _add_street_art() -> void:
 	holder.z_index = -8
 	add_child(holder)
 	for piece: Dictionary in layout["pieces"]:
-		var rect: Rect2 = _rect(piece["rect"])
 		var node := Node2D.new()
 		node.name = String(piece["id"])
 		var path: String = ART + String(piece["id"]) + ".png"
 		var texture: Texture2D = load(path) if ResourceLoader.exists(path) else null
+		# A loose accent is placed by its top left, at its own size.
+		var rect: Rect2 = _rect(piece["rect"]) if piece.has("rect") \
+				else Rect2(Vector2(piece["at"][0], piece["at"][1]), texture.get_size() if texture != null else Vector2.ZERO)
 		node.draw.connect(_draw_piece.bind(node, rect, String(piece["kind"]), texture))
 		holder.add_child(node)
 

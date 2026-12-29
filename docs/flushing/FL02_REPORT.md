@@ -2,8 +2,72 @@
 
 Branch `claude/project-thread-6iiqjg`, 2026-12-29. Compared against the signed
 DEV FL01 build `7cc7c42`, which was `main` when work started. **This is a
-systems preview:** no FL02 art or audio has arrived, so vehicles, counter staff
-and street edges are stand-ins. Not to be merged before James has played it.
+systems preview:** it was written before the FL02 art and audio arrived. They are
+in now; see the next section for the candidate and its evidence.
+
+## Signed candidate with the art and audio (2026-12-29, `52257a4e`)
+
+ChatGPT's art and audio ([FL02_ASSETS.md](FL02_ASSETS.md), PR 95) is wired in.
+PR 97. For James to play; James merges.
+
+**Fixed while checking.** A walker's sideways shift was taken off twice, so it
+fed itself: passers-by drifted from the sidewalk into the eastbound lane (the
+arriving Q14 stood about 13 s waiting for them) and crosswalk walkers did not
+hold the paint. Two tests hold the fix. The bus now pulls out after 2.5 s.
+
+**Build.** `ThickerThanBlood-DEV-FL02-52257a4e-signed.zip`, 139,973,722 bytes,
+SHA-256 `827b13915af2df25c74f4ea772b2c6bce28a636c35a49c70f3e33fd377fad672`.
+Extracted with `ditto`: `codesign --verify --deep --strict`, `stapler validate`
+and `spctl` (Notarized Developer ID) pass. The app itself launched and kept
+running on a throwaway profile; James's saves were unchanged.
+
+**Tests** (James's Mac, saves isolated): `ttb.sh validate` passed; full suite
+1283 passed, 0 failed. Traffic soak: nobody driven into, longest queue 3, no
+stalls, 24 face-on-face events over half a second.
+
+**Frame times** (M4 Pro, Mac16,8, rendered, vsync off, at Main and Roosevelt,
+ms as average / 95th / worst, median of three; load about 3). Budget 16.7.
+
+| Density | Frame times |
+|---|---|
+| Off | 2.27 / 4.93 / 5.82 |
+| Low | 2.54 / 5.41 / 7.79 |
+| Normal | 2.30 / 4.58 / 5.72 |
+| High | 2.56 / 5.53 / 7.16 |
+
+**Checked from the signed app's pack** (run with the Godot 4.8 binary, scripted):
+six street pieces, curb papers, delivery stack, 22 vehicle views with both sedan
+paints, `traffic.json`, nine looping beds, three events; wheel marks and bus
+doors on the side views; arcade floor, four counters, staff and props over
+repeated visits; staggered reaches; one to three browsers clear of the aisle;
+Q14 to Whitestone and back with party, car state and no duplicates; one bed
+leading at 0 dB, a second at -12 dB, the departure at 0 dB, passes at -4 dB.
+
+**Footage** (on James's Mac, `~/Downloads/ttb-fl02-52257a4e-footage/`): A to E in
+one scripted run and F, Normal density, with game audio, 1280x720 (2x). Run from
+the pack, not the packaged program; scripted input.
+
+**Solid cars** (James, 2026-12-29, after the build above). A vehicle's footprint
+is now on the world layer: the brothers stop at it, and it waits while he is
+against it. Soak: neither brother inside a vehicle (0 of 9230 ticks), nobody
+driven into; where a standing car held him he could still walk away. Full suite
+1284 passed, 0 failed. A standing queue now blocks the way until it moves. The
+footage above was recorded before this change. James reports the controller is
+good, so that check is closed.
+
+### Open
+
+- The signed app's window has not been seen: no DEV label, slice menu or Flushing
+  entry was confirmed on the packaged program itself.
+- The build shows no DEV word or commit on screen. The title has Development
+  Slices; the commit is in the file name and `build_info.json`.
+- Nothing was listened to. Keyboard by hand untested.
+- Whitestone stop: walking right up to the pole can select the 2002 route sign
+  instead of "Wait for the Q14". From where you step off, it works.
+- Development build: the Flushing guides overlay shows for one faint frame on
+  entering the street, although switched off.
+- East roof run: the same air conditioning unit repeats, as the art notes flag.
+- Walkers still overlap each other, and the brothers, at times.
 
 ## What changed
 
@@ -69,7 +133,7 @@ layout, median of three runs. The Mac was not fully quiet (load about 2 to 4).
 
 All are well inside the 16.7 ms target.
 
-## Signed build
+## Earlier signed build (systems preview)
 
 At `3f0c8f03`: codesign, stapler and Gatekeeper (notarized Developer ID)
 passed; the production export has nothing from `src/dev` or `data/dev`. That
@@ -82,13 +146,3 @@ In the project files under `fl02/`: `baseline/` and `preview/` hold A to F
 frames at 640x360 (seeded jumps). `preview_walk.mp4` is A to E walked in one
 run with no teleports, Normal density, scripted keyboard input, silent. F is
 covered by the Q14 round-trip tests and frames.
-
-## Not done or not tested
-
-- Art and audio from ChatGPT: all stand-ins.
-- Keyboard and Steam controller by hand, sound by ear, OGG looping.
-- The packaged app's window was not seen; the title, slice and pause page were
-  checked by running its pack with the Godot binary and simulated keys.
-- Vehicles go straight only. Traffic is only on this stretch of Roosevelt and Main.
-- Walkers still overlap at times where they cross, mostly on Main's narrow
-  sidewalks.

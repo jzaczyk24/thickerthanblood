@@ -9,7 +9,7 @@
  "crossing": {"flows": {"x": ["roosevelt_wb", "roosevelt_eb"], "y": ["main_sb", "main_nb"]}},
  "kerb_bay": {"lane": "roosevelt_eb", "at": 19200},
  "vehicles": {
-  "sedan": {"length": 184, "depth": 72, "height": 92, "colors": ["8c2f3b", "2f4d7a", "3f6b52", "b9b6ad", "3a3540"]},
+  "sedan": {"skins": ["sedan", "sedan_burgundy"], "length": 184, "depth": 72, "height": 92, "colors": ["8c2f3b", "2f4d7a", "3f6b52", "b9b6ad", "3a3540"]},
   "taxi": {"length": 184, "depth": 72, "height": 92, "colors": ["f2b71f"]},
   "minivan": {"length": 192, "depth": 76, "height": 112, "colors": ["6d5a86", "8a8f98", "1f5f66"]},
   "delivery": {"length": 224, "depth": 80, "height": 128, "colors": ["d8d2c4", "b7c3c9"]},

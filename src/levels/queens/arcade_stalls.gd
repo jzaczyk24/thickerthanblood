@@ -9,6 +9,8 @@ const ART: String = "res://assets/environment/flushing/fl02/arcade/"
 const Ped: GDScript = preload("res://src/world/pedestrians/pedestrian.gd")
 const Density: GDScript = preload("res://src/world/pedestrians/pedestrian_density.gd")
 const LOOKS_DIR: String = "res://assets/sprites/flushing/"
+const TIMES: String = "res://data/flushing/arcade_staff.json"
+const FLOOR_WEAR: String = ART + "floor_wear.png"
 ## In the order the builder lists the stalls: {id, FL01 art, stand-in staff}.
 const STALLS: Array[Dictionary] = [
 	{"id": "watches", "old": "jewelry", "look": "vendor"},
@@ -25,7 +27,7 @@ const BEATS: Array[Array] = [
 	[Vector2(624, 262), Vector2(548, 262), Vector2(548, 454), Vector2(624, 454)],
 	[Vector2(240, 454), Vector2(168, 454)],
 ]
-const BROWSER_LOOKS: Array[String] = ["grandmother", "reader", "nurse"]
+const BROWSER_LOOKS: Array[String] = ["shopper", "student", "reader"]
 
 
 ## Puts the counters into [param world], sorted by feet with everyone else.
@@ -37,6 +39,9 @@ static func add_counters(world: Node2D, counters: Array[Rect2]) -> void:
 		var rear: String = ART + id + ".png"
 		if ResourceLoader.exists(rear):
 			_counter(world, "Counter_" + id + "_rear", rect, load(rear), rect.position.y + 1.0)
+		var props: String = ART + id + "_props.png"
+		if ResourceLoader.exists(props):
+			_counter(world, "Counter_" + id + "_props", rect, load(props), rect.position.y + 2.0)
 		var staff: Node2D = _staff(id, stall["look"])
 		staff.name = "Staff_" + id
 		staff.position = Vector2(rect.get_center().x, rect.position.y + STAFF_DEPTH)
@@ -60,22 +65,28 @@ static func _counter(world: Node2D, node_name: String, rect: Rect2, texture: Tex
 
 static func _staff(id: String, look: String) -> Node2D:
 	var path: String = ART + id + "_staff.png"
-	var frames: SpriteFrames
-	if ResourceLoader.exists(path):
-		var sheet: Texture2D = load(path)
-		frames = SpriteFrames.new()
-		frames.add_animation(&"idle_s")
-		frames.set_animation_speed(&"idle_s", 4.0)
-		for i: int in sheet.get_width() / 48:
-			var cell := AtlasTexture.new()
-			cell.atlas = sheet
-			cell.region = Rect2(i * 48, 0, 48, 64)
-			frames.add_frame(&"idle_s", cell)
-	else:
-		frames = load(LOOKS_DIR + look + ".frames.tres")
+	var frames: SpriteFrames = _sheet(id, load(path)) if ResourceLoader.exists(path) \
+			else load(LOOKS_DIR + look + ".frames.tres")
 	var person: Node2D = Ped.new()
 	person.call(&"setup", frames, Vector2.DOWN, false)
 	return person
+
+
+## A vendor's row of cells: four to stand by, four to reach for something,
+## each held for its own time.
+static func _sheet(id: String, sheet: Texture2D) -> SpriteFrames:
+	var ms: Array = (JSON.parse_string(FileAccess.get_file_as_string(TIMES)) as Dictionary)[id]
+	var frames := SpriteFrames.new()
+	for row: Array in [[&"idle_s", 0, true], [&"reach_s", 4, false]]:
+		frames.add_animation(row[0])
+		frames.set_animation_speed(row[0], 1.0)
+		frames.set_animation_loop(row[0], row[2])
+		for i: int in range(row[1], int(row[1]) + 4):
+			var cell := AtlasTexture.new()
+			cell.atlas = sheet
+			cell.region = Rect2(i * 48, 0, 48, 64)
+			frames.add_frame(row[0], cell, float(ms[i]) / 1000.0)
+	return frames
 
 
 ## How many browse at each crowd setting: off 0, low 1, normal 2, high 3.
