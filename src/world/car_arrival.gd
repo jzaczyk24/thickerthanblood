@@ -22,11 +22,10 @@ var playing: bool = false
 func play(level: Level) -> void:
 	playing = true
 	var player: Player = level.player
-	var follower: Node2D = level.get_node_or_null(^"World/Alex") as Node2D
 	player.lock_controls(&"arrival")
 	player.visible = false
-	if follower != null:
-		follower.visible = false
+	if level.field_party != null:
+		level.field_party.set_hidden(true)
 	var car := Sprite2D.new()
 	car.name = "Car"
 	car.texture = load(CAR_ART)
@@ -40,8 +39,8 @@ func play(level: Level) -> void:
 	PlaceholderSfx.play(self, &"bump", -12.0)
 	await get_tree().create_timer(0.3, false, true).timeout
 	player.visible = true
-	if follower != null:
-		follower.visible = true
+	if level.field_party != null:
+		level.field_party.set_hidden(false)
 	await get_tree().create_timer(0.3, false, true).timeout
 	PlaceholderSfx.play(self, &"engine", -14.0)
 	await _drive(car, stop + Vector2(0.0, APPROACH + 80.0), 0.9, Tween.EASE_IN)

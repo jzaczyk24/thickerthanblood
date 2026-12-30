@@ -51,6 +51,8 @@ COUNTER GUY: Take it easy.
 | `[if flag]` | Put at the start of any line, jump, command or choice: it only happens when the flag is set. |
 | `[if not flag]` | Only when the flag is not set. |
 | `[if flag = 3]` | Only when the flag equals that value. |
+| `[if leading darius]` | Only when that person is in front (`player`, `alex`, `tina`, `darius`). |
+| `[if present darius]` | Only when they are walking here, leading or not. `[if not present darius]` works too. |
 | `# anything` | A note to yourself; the game ignores it. |
 
 For a conditional choice, the condition goes after the star:

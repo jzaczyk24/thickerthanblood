@@ -47,6 +47,8 @@ var inventory: Inventory = Inventory.new()
 ## Sergio (party[0], [member player]) and whoever has joined, sharing
 ## [member inventory] and the wardrobe of looks.
 var party: Party = _new_party(player, inventory)
+## Who walks the neighborhoods and who leads (Party 01).
+var travel: TravelingParty = TravelingParty.new(_can_travel)
 var level_path: String = ""
 var spawn: StringName = &""
 ## The fight in progress, between [method start_encounter] and
@@ -144,6 +146,7 @@ func reset() -> void:
 	inventory.clear()
 	party = _new_party(player, inventory)
 	_watch_party()
+	travel.reset()
 	_flags.clear()
 	level_path = ""
 	spawn = &""
@@ -275,6 +278,11 @@ func join_party(id: StringName) -> CharacterState:
 		member.gain_xp(member.curve.get_xp_for(character.growth.join_level))
 	party.add_member(member)
 	return member
+
+
+## Joined, and not away for the story.
+func _can_travel(id: StringName) -> bool:
+	return party.get_member(id) != null and not is_flag_set(StringName(TravelingParty.ABSENT_PREFIX + String(id)))
 
 
 ## What the brothers have on in 2002 (member id -> pieces under

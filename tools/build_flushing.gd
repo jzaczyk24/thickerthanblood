@@ -679,7 +679,7 @@ func _build_room(room: String, spec: Dictionary = {}, title: String = "") -> boo
 	camera.limit_top = 0
 	camera.limit_right = maxi(int(size.x), 640)
 	camera.limit_bottom = maxi(int(size.y), 360)
-	Parts.add_dialogue_box(root, player)
+	var box_layer: CanvasLayer = Parts.add_dialogue_box(root, player)
 	Parts.add_menus(root, player)
 	var packed := PackedScene.new()
 	var err: Error = packed.pack(root)

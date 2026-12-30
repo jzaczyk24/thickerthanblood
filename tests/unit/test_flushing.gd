@@ -499,6 +499,8 @@ func test_marlowes_music_and_banter_rotate_only_on_completed_visits() -> void:
 	assert_true(GameState.party.get_member(&"darius") == null)
 	assert_eq(GameState.get_flag(&"marlowes_next_exchange", 0), 0)
 	GameState.join_party(&"darius")
+	assert_true(not GameState.travel.is_present(&"darius"), "joined, not walking here")
+	GameState.travel.join(&"darius")
 	for visit: int in 4:
 		room = await _open(path, &"entrance")
 		await physics_frames(192)

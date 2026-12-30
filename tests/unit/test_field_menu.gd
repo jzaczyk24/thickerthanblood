@@ -288,3 +288,42 @@ func test_two_accessory_slots() -> void:
 		menu._on_pick((menu._rows as Array).find(pair[1]))
 	assert_eq(GameState.player.get_equipped(EquipmentData.Slot.ACCESSORY_1), chain)
 	assert_eq(GameState.player.get_equipped(EquipmentData.Slot.ACCESSORY_2), other)
+
+
+func test_formation_alone_offers_no_reorder() -> void:
+	GameState.reset()
+	var menu: ItemMenu = _menu()
+	_pick(menu, "formation")
+	assert_eq(menu.mode, ItemMenu.Mode.FORMATION)
+	assert_eq(menu.formation_blocked(), "Walking alone: there is nothing to reorder.")
+	menu._on_pick(0)
+	assert_eq(menu.move_step, ItemMenu.Move.PERSON, "nothing to pick up")
+	menu._back()
+	assert_eq(menu.mode, ItemMenu.Mode.MAIN)
+
+
+func test_formation_explains_a_story_lock() -> void:
+	GameState.join_party(&"alex")
+	GameState.travel.join(&"alex")
+	GameState.travel.lock(&"test", "Alex stays close for now.")
+	var menu: ItemMenu = _menu()
+	_pick(menu, "formation")
+	menu._on_pick(1)
+	assert_eq(menu.move_step, ItemMenu.Move.PERSON)
+	assert_eq(menu.get_message(), "Alex stays close for now.")
+	assert_eq(GameState.travel.leader(), &"player")
+
+
+func test_reordering_the_walk_leaves_equipment_targets_alone() -> void:
+	var alex: CharacterState = GameState.join_party(&"alex")
+	GameState.travel.join(&"alex")
+	GameState.party.acquire(JACKET)
+	assert_true(GameState.travel.reorder([&"alex", &"player"]))
+	var menu: ItemMenu = _menu()
+	_pick(menu, "equipment")
+	assert_eq(menu.get_party().members[0].data.id, &"player", "the roster keeps its order")
+	menu._on_pick(1)
+	menu._on_pick(int(EquipmentData.Slot.TOP))
+	menu._on_pick((menu._rows as Array).find(JACKET))
+	assert_eq(alex.get_equipped(EquipmentData.Slot.TOP), JACKET)
+	assert_true(GameState.player.get_equipped(EquipmentData.Slot.TOP) != JACKET)
