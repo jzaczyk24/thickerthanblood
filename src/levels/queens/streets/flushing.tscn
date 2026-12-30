@@ -199,34 +199,34 @@ size = Vector2(48, 24)
 size = Vector2(48, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0083"]
-size = Vector2(48, 24)
+size = Vector2(48, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0084"]
-size = Vector2(48, 24)
+size = Vector2(48, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0085"]
-size = Vector2(48, 24)
+size = Vector2(48, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0086"]
-size = Vector2(48, 24)
+size = Vector2(48, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0087"]
 size = Vector2(48, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0088"]
-size = Vector2(48, 24)
+size = Vector2(48, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0089"]
-size = Vector2(48, 24)
+size = Vector2(48, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0090"]
-size = Vector2(48, 24)
+size = Vector2(48, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0091"]
 size = Vector2(48, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0092"]
-size = Vector2(48, 24)
+size = Vector2(48, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0093"]
 size = Vector2(48, 12)
@@ -3070,16 +3070,22 @@ sign_text = "OVERTIME SPORTS"
 width = 376.0
 wall = Color(0.36078432, 0.2901961, 0.41960785, 1)
 
-[node name="ModellsDoor" type="Area2D" parent="World" unique_id=440142476]
-position = Vector2(12096, 17600)
-collision_layer = 8
-collision_mask = 0
-monitoring = false
-script = ExtResource("8_fl0008")
-prompt_verb = "Enter Overtime Sports"
+[node name="Door_modells" type="Area2D" parent="World" unique_id=109076267]
+position = Vector2(12096, 17606)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_fl0009")
+target_level = "res://src/levels/queens/shops/modells.tscn"
+target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/ModellsDoor" unique_id=707780044]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_modells" unique_id=617541035]
 shape = SubResource("RectangleShape2D_fl0083")
+
+[node name="Spawn_modells" type="Marker2D" parent="World" unique_id=1585671457]
+position = Vector2(12096, 17640)
+script = ExtResource("6_fl0006")
+id = &"modells"
 
 [node name="ShanghaiJohnnys" type="Node2D" parent="World" unique_id=1067128821]
 position = Vector2(12608, 17600)
@@ -3088,30 +3094,42 @@ sign_text = "SHANGHAI JOHNNY'S"
 width = 312.0
 wall = Color(0.36078432, 0.2901961, 0.41960785, 1)
 
-[node name="ShanghaiJohnnysDoor" type="Area2D" parent="World" unique_id=1186276009]
-position = Vector2(12608, 17600)
-collision_layer = 8
-collision_mask = 0
-monitoring = false
-script = ExtResource("8_fl0008")
-prompt_verb = "Enter Shanghai Johnny's"
+[node name="Door_shanghai_johnnys" type="Area2D" parent="World" unique_id=1705744295]
+position = Vector2(12608, 17606)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_fl0009")
+target_level = "res://src/levels/queens/shops/shanghai_johnnys.tscn"
+target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/ShanghaiJohnnysDoor" unique_id=1853463272]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_shanghai_johnnys" unique_id=834623078]
 shape = SubResource("RectangleShape2D_fl0084")
+
+[node name="Spawn_shanghai_johnnys" type="Marker2D" parent="World" unique_id=1485449532]
+position = Vector2(12608, 17640)
+script = ExtResource("6_fl0006")
+id = &"shanghai_johnnys"
 
 [node name="FlushingElectronics" parent="World" unique_id=1352231971 instance=ExtResource("10_fl0010")]
 position = Vector2(9120, 17600)
 
-[node name="FlushingElectronicsDoor" type="Area2D" parent="World" unique_id=437253720]
-position = Vector2(9116, 17600)
-collision_layer = 8
-collision_mask = 0
-monitoring = false
-script = ExtResource("8_fl0008")
-prompt_verb = "Enter Electronics dealer"
+[node name="Door_flushing_electronics" type="Area2D" parent="World" unique_id=2114654326]
+position = Vector2(9116, 17606)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_fl0009")
+target_level = "res://src/levels/queens/shops/flushing_electronics.tscn"
+target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/FlushingElectronicsDoor" unique_id=1014379992]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_flushing_electronics" unique_id=1613753973]
 shape = SubResource("RectangleShape2D_fl0085")
+
+[node name="Spawn_flushing_electronics" type="Marker2D" parent="World" unique_id=2052220042]
+position = Vector2(9116, 17640)
+script = ExtResource("6_fl0006")
+id = &"flushing_electronics"
 
 [node name="WushuTea" type="Node2D" parent="World" unique_id=2074040575]
 position = Vector2(19264, 17600)
@@ -3120,16 +3138,22 @@ sign_text = "WUSHU TEA"
 width = 216.0
 wall = Color(0.47843137, 0.41568628, 0.27058825, 1)
 
-[node name="WushuTeaDoor" type="Area2D" parent="World" unique_id=2108086451]
-position = Vector2(19264, 17600)
-collision_layer = 8
-collision_mask = 0
-monitoring = false
-script = ExtResource("8_fl0008")
-prompt_verb = "Enter Wushu Tea"
+[node name="Door_wushu_tea" type="Area2D" parent="World" unique_id=1220613040]
+position = Vector2(19264, 17606)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_fl0009")
+target_level = "res://src/levels/queens/shops/wushu_tea.tscn"
+target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/WushuTeaDoor" unique_id=1059205234]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_wushu_tea" unique_id=130560496]
 shape = SubResource("RectangleShape2D_fl0086")
+
+[node name="Spawn_wushu_tea" type="Marker2D" parent="World" unique_id=767521509]
+position = Vector2(19264, 17640)
+script = ExtResource("6_fl0006")
+id = &"wushu_tea"
 
 [node name="FlushingClub" type="Node2D" parent="World" unique_id=2101532654]
 position = Vector2(12256, 14336)
@@ -3162,16 +3186,22 @@ sign_text = "KOWLOON BAKERY"
 width = 280.0
 wall = Color(0.36078432, 0.2901961, 0.41960785, 1)
 
-[node name="KowloonBakeryDoor" type="Area2D" parent="World" unique_id=1173915235]
-position = Vector2(11136, 22784)
-collision_layer = 8
-collision_mask = 0
-monitoring = false
-script = ExtResource("8_fl0008")
-prompt_verb = "Enter Kowloon Bakery"
+[node name="Door_kowloon_bakery" type="Area2D" parent="World" unique_id=1837128194]
+position = Vector2(11136, 22790)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_fl0009")
+target_level = "res://src/levels/queens/shops/kowloon_bakery.tscn"
+target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/KowloonBakeryDoor" unique_id=340106979]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_kowloon_bakery" unique_id=1200697602]
 shape = SubResource("RectangleShape2D_fl0088")
+
+[node name="Spawn_kowloon_bakery" type="Marker2D" parent="World" unique_id=921928279]
+position = Vector2(11136, 22824)
+script = ExtResource("6_fl0006")
+id = &"kowloon_bakery"
 
 [node name="MainStreetDeli" type="Node2D" parent="World" unique_id=1008729794]
 position = Vector2(12000, 9600)
@@ -3180,30 +3210,42 @@ sign_text = "MAIN ST DELI"
 width = 248.0
 wall = Color(0.28627452, 0.41960785, 0.29803923, 1)
 
-[node name="MainStreetDeliDoor" type="Area2D" parent="World" unique_id=902611062]
-position = Vector2(12000, 9600)
-collision_layer = 8
-collision_mask = 0
-monitoring = false
-script = ExtResource("8_fl0008")
-prompt_verb = "Enter Main Street Deli"
+[node name="Door_main_street_deli" type="Area2D" parent="World" unique_id=732772020]
+position = Vector2(12000, 9606)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_fl0009")
+target_level = "res://src/levels/queens/shops/main_street_deli.tscn"
+target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/MainStreetDeliDoor" unique_id=2070928183]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_main_street_deli" unique_id=150031155]
 shape = SubResource("RectangleShape2D_fl0089")
+
+[node name="Spawn_main_street_deli" type="Marker2D" parent="World" unique_id=512477257]
+position = Vector2(12000, 9640)
+script = ExtResource("6_fl0006")
+id = &"main_street_deli"
 
 [node name="FlushingDumplings" parent="World" unique_id=1246627899 instance=ExtResource("11_fl0011")]
 position = Vector2(12000, 16256)
 
-[node name="FlushingDumplingsDoor" type="Area2D" parent="World" unique_id=1449451119]
-position = Vector2(12011, 16256)
-collision_layer = 8
-collision_mask = 0
-monitoring = false
-script = ExtResource("8_fl0008")
-prompt_verb = "Enter Dumpling house"
+[node name="Door_flushing_dumplings" type="Area2D" parent="World" unique_id=671510542]
+position = Vector2(12011, 16262)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_fl0009")
+target_level = "res://src/levels/queens/shops/flushing_dumplings.tscn"
+target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/FlushingDumplingsDoor" unique_id=1716441071]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_flushing_dumplings" unique_id=1804247054]
 shape = SubResource("RectangleShape2D_fl0090")
+
+[node name="Spawn_flushing_dumplings" type="Marker2D" parent="World" unique_id=1288682211]
+position = Vector2(12011, 16296)
+script = ExtResource("6_fl0006")
+id = &"flushing_dumplings"
 
 [node name="ArcadeMain" type="Node2D" parent="World" unique_id=621125646]
 position = Vector2(11360, 15104)
@@ -3236,16 +3278,22 @@ sign_text = "GOLDEN DRAGON BBQ"
 width = 280.0
 wall = Color(0.30980393, 0.41960785, 0.44705883, 1)
 
-[node name="GoldenDragonBbqDoor" type="Area2D" parent="World" unique_id=1169343237]
-position = Vector2(5184, 13120)
-collision_layer = 8
-collision_mask = 0
-monitoring = false
-script = ExtResource("8_fl0008")
-prompt_verb = "Enter Golden Dragon BBQ"
+[node name="Door_golden_dragon_bbq" type="Area2D" parent="World" unique_id=693686754]
+position = Vector2(5184, 13126)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_fl0009")
+target_level = "res://src/levels/queens/shops/golden_dragon_bbq.tscn"
+target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/GoldenDragonBbqDoor" unique_id=1410813190]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_golden_dragon_bbq" unique_id=2140556706]
 shape = SubResource("RectangleShape2D_fl0092")
+
+[node name="Spawn_golden_dragon_bbq" type="Marker2D" parent="World" unique_id=2013894167]
+position = Vector2(5184, 13160)
+script = ExtResource("6_fl0006")
+id = &"golden_dragon_bbq"
 
 [node name="ServiceDoor" type="Node2D" parent="World" unique_id=608269517]
 position = Vector2(8320, 15488)

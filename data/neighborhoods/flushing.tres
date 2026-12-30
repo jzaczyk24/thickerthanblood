@@ -131,7 +131,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(378, 550),
 "id": "modells",
-"interior": "",
+"interior": "res://src/levels/queens/shops/modells.tscn",
 "kind": "shop",
 "known": false,
 "map": "flushing",
@@ -139,7 +139,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(394, 550),
 "id": "shanghai_johnnys",
-"interior": "",
+"interior": "res://src/levels/queens/shops/shanghai_johnnys.tscn",
 "kind": "food",
 "known": false,
 "map": "flushing",
@@ -147,7 +147,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(285, 550),
 "id": "flushing_electronics",
-"interior": "",
+"interior": "res://src/levels/queens/shops/flushing_electronics.tscn",
 "kind": "shop",
 "known": false,
 "map": "flushing",
@@ -155,7 +155,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(602, 550),
 "id": "wushu_tea",
-"interior": "",
+"interior": "res://src/levels/queens/shops/wushu_tea.tscn",
 "kind": "food",
 "known": false,
 "map": "flushing",
@@ -171,7 +171,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(348, 712),
 "id": "kowloon_bakery",
-"interior": "",
+"interior": "res://src/levels/queens/shops/kowloon_bakery.tscn",
 "kind": "food",
 "known": false,
 "map": "flushing",
@@ -179,7 +179,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(375, 300),
 "id": "main_street_deli",
-"interior": "",
+"interior": "res://src/levels/queens/shops/main_street_deli.tscn",
 "kind": "shop",
 "known": false,
 "map": "flushing",
@@ -187,7 +187,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(375, 508),
 "id": "flushing_dumplings",
-"interior": "",
+"interior": "res://src/levels/queens/shops/flushing_dumplings.tscn",
 "kind": "food",
 "known": false,
 "map": "flushing",
@@ -203,7 +203,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(162, 410),
 "id": "golden_dragon_bbq",
-"interior": "",
+"interior": "res://src/levels/queens/shops/golden_dragon_bbq.tscn",
 "kind": "food",
 "known": false,
 "map": "flushing",

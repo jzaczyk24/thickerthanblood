@@ -8,6 +8,8 @@ _Last updated: 2026-12-29._
 
 ## Active work
 
+[Flushing interiors](flushing/SHOPS.md) on `feature/flushing-interiors` adds eight walkable shops on Transit 01. Local DEV build for review. Check the four-person formation after Party 01 integration.
+
 Transit 01 on `feature/transit-01` connects the Q14 poles and adds DEV bus, subway and outdoor travel across slices. [Route and save guide](transit/TRANSIT01.md). Test with Party 01 after integration.
 
 FL02 on `claude/project-thread-6iiqjg` (PR 97): the systems preview merged (PR 96); ChatGPT's
