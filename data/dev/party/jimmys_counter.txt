@@ -1,0 +1,23 @@
+# DEV ONLY (Party 01): proves "who leads" and "who is here" at Jimmy's.
+# Test text, not approved writing. PLACEHOLDER: James to replace or drop.
+
+== start
+[if leading darius] COUNTER GUY: PLACEHOLDER. Darius. You're up front today.
+[if leading darius] -> menu
+[if present darius] COUNTER GUY: PLACEHOLDER. Hey, Darius, I see you back there.
+[if present darius] -> menu
+COUNTER GUY: PLACEHOLDER. Welcome to Jimmy's.
+-> menu
+
+== menu
+COUNTER GUY: What can I get you?
+* Buy a slice. -> buy
+* Never mind. -> goodbye
+
+== buy
+~ do open_shop
+-> END
+
+== goodbye
+COUNTER GUY: All right. Take it easy.
+-> END

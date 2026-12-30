@@ -47,7 +47,7 @@ func _ready() -> void:
 
 
 func should_play() -> bool:
-	return not GameState.is_flag_set(SEEN_FLAG)
+	return not GameState.is_flag_set(SEEN_FLAG) and PartyGate.missing([&"player", &"alex"]).is_empty()
 
 
 func play() -> void:
@@ -58,12 +58,11 @@ func play() -> void:
 	beats.clear()
 	var level: Level = owner as Level
 	var player: Player = level.player if level != null else null
-	var follower: Node2D = level.get_node_or_null(^"World/Alex") as Node2D if level != null else null
 	if player != null:
 		player.lock_controls(&"car_callback")
 		player.visible = false
-	if follower != null:
-		follower.visible = false
+	if level != null and level.field_party != null:
+		level.field_party.set_hidden(true)
 	var old_target: Node2D = level.camera.target if level != null else null
 	if level != null:
 		level.camera.target = _camera_point
@@ -109,10 +108,8 @@ func play() -> void:
 	if player != null:
 		player.visible = true
 		player.unlock_controls(&"car_callback")
-	if follower != null:
-		follower.visible = true
-		if follower.has_method(&"snap_behind_leader"):
-			follower.call(&"snap_behind_leader")
+	if level != null and level.field_party != null:
+		level.field_party.set_hidden(false)
 	beats.append("done")
 	playing = false
 	finished.emit()

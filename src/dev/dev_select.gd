@@ -7,7 +7,7 @@ const PAPER := Color("#ffebcc")
 const DIM := Color("#afaec3")
 const OXBLOOD := Color("#a51c30")
 const GOLD := Color("#ffb36b")
-const TOP: int = 58
+const TOP: int = 52
 const STEP: int = 18
 const LEFT: int = 62
 
@@ -19,6 +19,11 @@ var _selected: int = 0
 var _asking: StringName = &""
 var _guard := PressGuard.new()
 var _done: bool = false
+## The custom start being set up, &"" elsewhere: its neighborhood, who is
+## ticked and who leads.
+var _custom: StringName = &""
+var _cast: Array[StringName] = [&"player", &"alex"]
+var _leader: StringName = &"player"
 
 
 func _ready() -> void:
@@ -39,6 +44,9 @@ func _show_list() -> void:
 	for entry: Dictionary in Slices.SLICES:
 		var id: StringName = entry["id"]
 		rows.append({"label": entry["label"], "note": entry["status"], "pick": _choose.bind(id)})
+	for hood: StringName in Slices.CUSTOM_HOODS:
+		rows.append({"label": "Custom party: %s" % String(Slices.find(hood)["label"]), "note": "choose who walks",
+				"pick": _show_custom.bind(hood)})
 	rows.append({"label": "Back", "note": "", "pick": _back})
 	_selected = 0
 	queue_redraw()
@@ -58,7 +66,77 @@ func _choose(id: StringName) -> void:
 	queue_redraw()
 
 
+## The four-person checklist, the leader and the presets.
+func _show_custom(hood: StringName, at: int = 0) -> void:
+	_custom = hood
+	rows = []
+	for id: StringName in TravelingParty.IDS:
+		rows.append({"label": "[%s] %s" % ["x" if _cast.has(id) else " ", person(id)],
+				"note": "", "pick": _toggle.bind(id)})
+	rows.append({"label": "Leader: %s" % (person(_leader) if _cast.has(_leader) else "nobody"),
+			"note": "press to change", "pick": _next_leader})
+	for preset: Dictionary in Slices.PRESETS:
+		rows.append({"label": "Preset: %s" % preset["label"], "note": "", "pick": _preset.bind(preset["ids"])})
+	rows.append({"label": "Start", "note": "new game for this lineup", "pick": _start_custom})
+	if Slices.has_save(Slices.custom_slot(hood)):
+		rows.append({"label": "Continue", "note": "saved", "pick": func() -> void: _go(Slices.resume_custom(_custom))})
+	rows.append({"label": "Back", "note": "", "pick": _back})
+	_selected = clampi(at, 0, rows.size() - 1)
+	queue_redraw()
+
+
+static func person(id: StringName) -> String:
+	return "Sergio" if id == &"player" else String(id).capitalize()
+
+
+## The line shown before launching, leader first.
+func lineup_text() -> String:
+	var order: Array[StringName] = Slices.lineup(_cast, _leader)
+	if order.is_empty():
+		return "Lineup: tick someone and choose a leader who is coming."
+	var names := PackedStringArray()
+	for i: int in order.size():
+		names.append("%d %s%s" % [i + 1, person(order[i]), " (leads)" if i == 0 else ""])
+	return "Lineup: " + ",  ".join(names)
+
+
+func _toggle(id: StringName) -> void:
+	if _cast.has(id):
+		_cast.erase(id)
+	else:
+		_cast.append(id)
+		_cast.sort_custom(func(a: StringName, b: StringName) -> bool:
+			return TravelingParty.IDS.find(a) < TravelingParty.IDS.find(b))
+	_show_custom(_custom, _selected)
+
+
+## Only someone ticked can lead.
+func _next_leader() -> void:
+	if not _cast.is_empty():
+		_leader = _cast[(_cast.find(_leader) + 1) % _cast.size()]
+	_show_custom(_custom, _selected)
+
+
+func _preset(ids: Array) -> void:
+	_cast.assign(ids)
+	if not _cast.has(_leader):
+		_leader = _cast[0]
+	_show_custom(_custom, _selected)
+
+
+func _start_custom() -> void:
+	var scene: String = Slices.start_custom(_custom, _cast, _leader)
+	if scene != "":
+		_go(scene)
+
+
 func _back() -> void:
+	if _custom != &"":
+		var was: StringName = _custom
+		_custom = &""
+		_show_list()
+		_selected = Slices.SLICES.size() + Slices.CUSTOM_HOODS.find(was)
+		return
 	if _asking != &"":
 		var at: StringName = _asking
 		_show_list()
@@ -118,6 +196,9 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.065, 0.16))
 	var font: Font = get_theme_default_font()
 	var title: String = "DEVELOPMENT SLICES" if _asking == &"" else String(Slices.find(_asking)["label"]).to_upper()
+	if _custom != &"":
+		title = "CUSTOM PARTY · %s" % String(Slices.find(_custom)["label"]).to_upper()
+		draw_string(font, Vector2(43, size.y - 30), lineup_text(), 0, -1, 10, PAPER)
 	draw_string(font, Vector2(43, 32), title, 0, -1, 14, GOLD)
 	for i: int in rows.size():
 		var y: int = TOP + i * STEP

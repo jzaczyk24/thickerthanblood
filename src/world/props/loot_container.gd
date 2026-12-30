@@ -63,6 +63,8 @@ func is_empty() -> bool:
 func is_present(member: StringName) -> bool:
 	if not present_override.is_empty():
 		return present_override.has(member)
+	if GameState.travel.custom:
+		return GameState.travel.is_present(member)
 	if GameState.party.get_member(member) != null:
 		return true
 	return member == &"alex" and is_inside_tree() and _has_follower(get_tree().current_scene)
@@ -105,6 +107,7 @@ func interact() -> PackedStringArray:
 	else:
 		_say(found)
 	if is_truck and confrontation != null and confrontation_chance > 0 \
+			and PartyGate.missing_for_fight(confrontation).is_empty() \
 			and rng.randi_range(1, 100) <= confrontation_chance:
 		_confront_after_lines()
 	return found

@@ -82,6 +82,8 @@ func _walk_off() -> void:
 		return
 	_player = level.player
 	_player.lock_controls(&"walk_off")
+	# It is Sergio who walks off, whoever was in front.
+	GameState.travel.stage(&"walk_off", TravelingParty.SERGIO)
 	_end = end_point()
 	var lane: float = (get_parent() as Node2D).global_position.x + LANE_OFFSET
 	var path: Array[Vector2] = []
@@ -118,4 +120,10 @@ func _finish() -> void:
 	_player.scripted_moving = false
 	_player.reset_physics_interpolation()
 	_player.unlock_controls(&"walk_off")
+	GameState.travel.release(&"walk_off")
 	_player = null
+
+
+## A scene change mid-walk hands the lead back too.
+func _exit_tree() -> void:
+	GameState.travel.release(&"walk_off")

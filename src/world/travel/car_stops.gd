@@ -147,15 +147,15 @@ func _park_here(stop: Dictionary) -> void:
 	car.used.connect(func(_by: Node2D) -> void: ask_to_drive())
 
 
-## After a drive: Alex stands on the sidewalk beside Sergio, not behind him
-## (which can be a wall or the car).
+## After a drive: the others stand on the sidewalk beside the leader, not
+## behind (which can be a wall or the car).
 func seat_companion() -> void:
-	var alex: Follower = level.get_node_or_null(^"World/Alex") as Follower
-	if alex == null or car == null:
+	if level.field_party == null or car == null:
 		return
 	var stop: Dictionary = find(current())
 	var beside := Vector2(0.0, -48.0) if stop["end_on"] else Vector2(48.0, 0.0)
-	alex.place_at((stop["spawn"] as Vector2) + beside)
+	var other := Vector2(0.0, 48.0) if stop["end_on"] else Vector2(-48.0, 0.0)
+	level.field_party.place(stop["spawn"] as Vector2, [beside, other, beside * 2.0] as Array[Vector2])
 
 
 func ask_to_drive() -> void:

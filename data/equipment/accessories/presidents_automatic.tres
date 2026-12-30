@@ -10,7 +10,7 @@ script = ExtResource("3_stats")
 [sub_resource type="Resource" id="Effect_bonus_action"]
 script = ExtResource("2_passive")
 effect = &"bonus_action"
-display_name = "President’s Automatic"
+display_name = "Gold Calendar Automatic"
 description = "12% chance of a bonus action after a normal action. Cannot chain."
 amount = 12
 
@@ -20,6 +20,7 @@ kind = 4
 modifiers = SubResource("Stats")
 passives = Array[ExtResource("2_passive")]([SubResource("Effect_bonus_action")])
 id = &"presidents_automatic"
-display_name = "President’s Automatic"
+display_name = "Gold Calendar Automatic"
+description = "Congratulations on your recent promotion to regional cocaine distributor."
 price = 245000
 usable_in_combat = false

@@ -71,6 +71,8 @@ func redraw() -> void:
 			_status()
 		ItemMenu.Mode.ITEMS, ItemMenu.Mode.SLOT, ItemMenu.Mode.LOOK, ItemMenu.Mode.SKILLS:
 			_small_header()
+		ItemMenu.Mode.FORMATION:
+			_formation()
 	_commands()
 	_ledger()
 	_window(&"plaque", PLACE)
@@ -129,6 +131,41 @@ func _stat_line(label: String, value: int, maximum: int, x: float, y: float, fil
 	_text("%d/%d" % [value, maximum], Vector2(x + 20, y), 13, color, 80, HORIZONTAL_ALIGNMENT_RIGHT)
 	var from: float = x + 106
 	_bar(Rect2(from, y + 7, maxf(294 - from, 24), 7), float(value) / float(maxi(maximum, 1)), fill)
+
+
+## Who walks, in order, as the move being made would leave it: a number, a
+## face, a name and the leader's mark. The hand is on the place being chosen.
+func _formation() -> void:
+	var line: Array[StringName] = menu.formation_preview()
+	var before: Array[StringName] = GameState.travel.present()
+	var held: StringName = &""
+	if menu.move_step != ItemMenu.Move.PERSON and menu.move_from >= 0 and menu.move_from < before.size():
+		held = before[menu.move_from]
+	_text("Formation", Vector2(26, 34), 15, GOLD, 200)
+	var cursor_at: int = menu.move_to if menu.move_step == ItemMenu.Move.CONFIRM else menu.get_selected()
+	for i: int in line.size():
+		var m: CharacterState = menu.get_party().get_member(line[i])
+		if m == null:
+			continue
+		var top: float = 58.0 + i * 64.0
+		if i == cursor_at:
+			_highlight(Rect2(20, top - 2, 450, 60))
+		var color: Color = GOLD if line[i] == held else IVORY
+		_text(str(i + 1), Vector2(46, top + 18), 16, CYAN, 20)
+		_portrait(m, Rect2(68, top, 56, 56))
+		_text(m.data.display_name, Vector2(136, top + 18), 16, color, 150)
+		if i == 0:
+			_text("LEADER", Vector2(290, top + 18), 14, GOLD, 80)
+		if line[i] == held:
+			_text("MOVING", Vector2(374, top + 18), 14, CYAN, 80)
+		if i == cursor_at:
+			_cursor(Vector2(42, top + 28))
+	var keys: String = "Q / R"
+	if InteractPrompt.using_gamepad:
+		var names: Dictionary[String, String] = {"playstation": "L2 / R2", "nintendo": "ZL / ZR", "xbox": "LT / RT"}
+		keys = names[InteractPrompt.pad_family()]
+	if line.size() > 1:
+		_text("Walking, %s changes the leader." % keys, Vector2(180, 34), 11, DIM, 280)
 
 
 ## The chosen member, large: Equipment and Status.

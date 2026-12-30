@@ -1,0 +1,76 @@
+{
+  "bag": {},
+  "equipment": {
+    "looks": {
+      "alex": {},
+      "player": {}
+    },
+    "version": 2,
+    "wardrobe": [
+      "sergio_teal_hoodie",
+      "sergio_cargos",
+      "sergio_white_sneakers",
+      "alex_black_jacket",
+      "alex_black_trousers",
+      "alex_black_shoes"
+    ],
+    "worn": {
+      "alex": {
+        "Bottom": "alex_black_trousers",
+        "Footwear": "alex_black_shoes",
+        "Top": "alex_black_jacket"
+      },
+      "player": {
+        "Bottom": "sergio_cargos",
+        "Footwear": "sergio_white_sneakers",
+        "Top": "sergio_teal_hoodie"
+      }
+    }
+  },
+  "flags": [
+    [
+      "outfit_given_player",
+      "b",
+      true
+    ],
+    [
+      "outfit_given_alex",
+      "b",
+      true
+    ],
+    [
+      "sub_pizzeria_met",
+      "b",
+      true
+    ]
+  ],
+  "location": {
+    "facing_x": 0.0,
+    "facing_y": 1.0,
+    "level": "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn",
+    "spawn": "",
+    "x": 900.0,
+    "y": 900.0
+  },
+  "members": [
+    {
+      "health": 100,
+      "id": "player",
+      "loaded_rounds": 0,
+      "stamina": 30,
+      "taser_cartridges": 0,
+      "xp": 0
+    },
+    {
+      "health": 100,
+      "id": "alex",
+      "loaded_rounds": 0,
+      "stamina": 36,
+      "taser_cartridges": 0,
+      "xp": 0
+    }
+  ],
+  "money": 4242,
+  "playtime": 0.0,
+  "version": 2
+}
