@@ -34,6 +34,28 @@ func _ready() -> void:
 	for node: Node in get_node(^"World").get_children():
 		if node.is_in_group(&"overhead"):
 			(node.get_node(^"Art") as CanvasItem).modulate.a = OVERHEAD_ALPHA
+	_people_the_street()
+
+
+## The floor the party takes up, for walkers and traffic to keep off.
+func party_feet() -> Array[Rect2]:
+	var out: Array[Rect2] = [Rect2(player.global_position + Vector2(-18, -16), Vector2(36, 16))]
+	if field_party != null:
+		for follower: Follower in field_party.active():
+			out.append(Rect2(follower.global_position + Vector2(-18, -16), Vector2(36, 16)))
+	return out
+
+
+## Flushing sets its own crowd up, after its traffic.
+func _people_the_street() -> void:
+	var crowd := get_node_or_null(^"World/Pedestrians") as PedestrianDirector
+	if crowd == null or crowd.neighborhood == "flushing":
+		return
+	crowd.party = party_feet
+	crowd.view = func() -> Vector2: return camera.get_screen_center_position()
+	for feet: Rect2 in party_feet():
+		crowd.reserved.append(feet.grow(24.0))
+	crowd.prewarm = true
 
 
 ## Malba's front gate: swung open for the rest of the visit.

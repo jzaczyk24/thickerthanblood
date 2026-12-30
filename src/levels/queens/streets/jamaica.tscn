@@ -1,137 +1,142 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/levels/queens/queens_street.gd" id="1_4kx8j"]
-[ext_resource type="Script" path="res://src/world/neighborhood/queens_ground.gd" id="2_s0ogm"]
-[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_ffaua"]
-[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="4_0irc3"]
-[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="5_qk53u"]
-[ext_resource type="Script" path="res://src/world/neighborhood/queens_arch.gd" id="6_0vva1"]
-[ext_resource type="Texture2D" path="res://assets/environment/jamaica/shops.png" id="7_p0qvr"]
-[ext_resource type="Script" path="res://src/world/door.gd" id="8_p23cm"]
-[ext_resource type="Texture2D" path="res://assets/environment/jamaica/corner.png" id="9_sfpps"]
-[ext_resource type="Script" path="res://src/world/neighborhood/queens_sign.gd" id="10_ayx18"]
-[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="11_dekx1"]
-[ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="12_amm6n"]
-[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="13_sjk1o"]
-[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="14_b40xp"]
-[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="15_1rr82"]
-[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="16_m18pb"]
-[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="17_s4j1x"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5fbwv"]
-size = Vector2(24608, 192)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v7t0c"]
-size = Vector2(192, 8800)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g1lfu"]
-size = Vector2(192, 8800)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e3i7o"]
-size = Vector2(2976, 2848)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_567bb"]
-size = Vector2(4064, 2848)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxecc"]
-size = Vector2(4064, 2848)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7cc58"]
-size = Vector2(2592, 2848)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pvv2p"]
-size = Vector2(8256, 2848)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_clfb2"]
-size = Vector2(704, 2848)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ceo4"]
-size = Vector2(2976, 2144)
+[ext_resource type="Script" path="res://src/levels/queens/queens_street.gd" id="1_0vva1"]
+[ext_resource type="Script" path="res://src/world/neighborhood/queens_ground.gd" id="2_p0qvr"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="3_p23cm"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="4_sfpps"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="5_ayx18"]
+[ext_resource type="Script" path="res://src/world/neighborhood/queens_arch.gd" id="6_dekx1"]
+[ext_resource type="Texture2D" path="res://assets/environment/jamaica/shops.png" id="7_amm6n"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="8_sjk1o"]
+[ext_resource type="Texture2D" path="res://assets/environment/jamaica/corner.png" id="9_b40xp"]
+[ext_resource type="Script" path="res://src/world/neighborhood/queens_sign.gd" id="10_1rr82"]
+[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="11_m18pb"]
+[ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="12_s4j1x"]
+[ext_resource type="Texture2D" path="res://assets/environment/whitestone/props/sedan.png" id="13_5fbwv"]
+[ext_resource type="Script" path="res://src/world/neighborhood/subway_stair.gd" id="14_v7t0c"]
+[ext_resource type="PackedScene" path="res://src/world/props/street_prop.tscn" id="15_g1lfu"]
+[ext_resource type="Script" path="res://src/world/props/bus_stop.gd" id="16_e3i7o"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/props/bus_stop.png" id="17_567bb"]
+[ext_resource type="Script" path="res://src/world/pedestrians/pedestrian_director.gd" id="18_hxecc"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="19_7cc58"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="20_pvv2p"]
+[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="21_clfb2"]
+[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="22_6ceo4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sajy4"]
-size = Vector2(4064, 2144)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x7d6e"]
-size = Vector2(4064, 2144)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uc0ke"]
-size = Vector2(2592, 2144)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rxnr"]
-size = Vector2(4960, 736)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k2cto"]
-size = Vector2(3072, 1280)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_to54v"]
-size = Vector2(704, 2144)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_11as0"]
-size = Vector2(4608, 128)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ahvw"]
-size = Vector2(4960, 1280)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8fb8"]
-size = Vector2(2784, 128)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3i0o"]
-size = Vector2(3072, 736)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_macd2"]
-size = Vector2(2976, 2912)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nrcbw"]
-size = Vector2(4064, 2912)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r4tyq"]
-size = Vector2(4064, 2912)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_chs75"]
-size = Vector2(2592, 2912)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ejlt8"]
-size = Vector2(8256, 2912)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8omnw"]
-size = Vector2(704, 2912)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1y57"]
 size = Vector2(24608, 192)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_khce4"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x7d6e"]
+size = Vector2(192, 8800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uc0ke"]
+size = Vector2(192, 8800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rxnr"]
+size = Vector2(2976, 2848)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k2cto"]
+size = Vector2(4064, 2848)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_to54v"]
+size = Vector2(4064, 2848)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11as0"]
+size = Vector2(2592, 2848)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ahvw"]
+size = Vector2(8256, 2848)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8fb8"]
+size = Vector2(704, 2848)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3i0o"]
+size = Vector2(2976, 2144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_macd2"]
+size = Vector2(4064, 2144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nrcbw"]
+size = Vector2(4064, 2144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r4tyq"]
+size = Vector2(2592, 2144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chs75"]
+size = Vector2(4960, 736)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ejlt8"]
+size = Vector2(3072, 1280)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8omnw"]
+size = Vector2(704, 2144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1y57"]
+size = Vector2(4608, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khce4"]
+size = Vector2(4960, 1280)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2hlmf"]
+size = Vector2(2784, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qqxh8"]
+size = Vector2(3072, 736)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aydxw"]
+size = Vector2(2976, 2912)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lf8hr"]
+size = Vector2(4064, 2912)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14fop"]
+size = Vector2(4064, 2912)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6orl"]
+size = Vector2(2592, 2912)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jegbb"]
+size = Vector2(8256, 2912)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d1cfb"]
+size = Vector2(704, 2912)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmjyl"]
+size = Vector2(24608, 192)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_h3ikn"]
 normal = Vector2(0, 1)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2hlmf"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o72fa"]
 distance = -9184.0
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qqxh8"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pun1q"]
 normal = Vector2(1, 0)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_aydxw"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l7dho"]
 normal = Vector2(-1, 0)
 distance = -24608.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lf8hr"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lx1rv"]
 size = Vector2(48, 12)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_14fop"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7r46"]
 size = Vector2(48, 12)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6orl"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgjvo"]
 size = Vector2(48, 12)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jegbb"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1fjcs"]
 size = Vector2(48, 12)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d1cfb"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_girhd"]
 size = Vector2(48, 12)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmjyl"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8wf8"]
 size = Vector2(48, 12)
 
-[node name="Jamaica" type="Node2D" unique_id=87892720]
-script = ExtResource("1_4kx8j")
+[node name="Jamaica" type="Node2D" unique_id=2094394430]
+script = ExtResource("1_0vva1")
 door_prompts = {
 "Door_indoor_mall": "Indoor mall",
 "Door_jamaica_grocery": "Jamaica Avenue Grocery",
@@ -141,9 +146,9 @@ door_prompts = {
 "Door_kingston_flame": "Kingston Flame"
 }
 
-[node name="Streets" type="Node2D" parent="." unique_id=2034141672]
+[node name="Streets" type="Node2D" parent="." unique_id=1933540005]
 z_index = -10
-script = ExtResource("2_s0ogm")
+script = ExtResource("2_p0qvr")
 style = "jamaica"
 size = Vector2(24608, 9184)
 blocks = Array[Rect2]([Rect2(0, 0, 24608, 192), Rect2(0, 192, 192, 8800), Rect2(24416, 192, 192, 8800), Rect2(416, 416, 2976, 2848), Rect2(3616, 416, 4064, 2848), Rect2(7904, 416, 4064, 2848), Rect2(12192, 416, 2592, 2848), Rect2(15008, 416, 8256, 2848), Rect2(23488, 416, 704, 2848), Rect2(416, 3488, 2976, 2144), Rect2(3616, 3488, 4064, 2144), Rect2(7904, 3488, 4064, 2144), Rect2(12192, 3488, 2592, 2144), Rect2(15008, 3488, 4960, 736), Rect2(20192, 3488, 3072, 1280), Rect2(23488, 3488, 704, 2144), Rect2(15008, 4224, 4608, 128), Rect2(15008, 4352, 4960, 1280), Rect2(20480, 4768, 2784, 128), Rect2(20192, 4896, 3072, 736), Rect2(416, 5856, 2976, 2912), Rect2(3616, 5856, 4064, 2912), Rect2(7904, 5856, 4064, 2912), Rect2(12192, 5856, 2592, 2912), Rect2(15008, 5856, 8256, 2912), Rect2(23488, 5856, 704, 2912), Rect2(0, 8992, 24608, 192)])
@@ -155,486 +160,486 @@ notes = Array[Dictionary]([{
 "text": "165 ST BUS TERMINAL"
 }])
 
-[node name="Blocks" type="StaticBody2D" parent="." unique_id=167542242]
+[node name="Blocks" type="StaticBody2D" parent="." unique_id=464237159]
 collision_mask = 0
 
-[node name="Block0" type="CollisionShape2D" parent="Blocks" unique_id=815243980]
+[node name="Block0" type="CollisionShape2D" parent="Blocks" unique_id=477694935]
 position = Vector2(12304, 96)
-shape = SubResource("RectangleShape2D_5fbwv")
-
-[node name="Block1" type="CollisionShape2D" parent="Blocks" unique_id=1874193824]
-position = Vector2(96, 4592)
-shape = SubResource("RectangleShape2D_v7t0c")
-
-[node name="Block2" type="CollisionShape2D" parent="Blocks" unique_id=537513039]
-position = Vector2(24512, 4592)
-shape = SubResource("RectangleShape2D_g1lfu")
-
-[node name="Block3" type="CollisionShape2D" parent="Blocks" unique_id=969018424]
-position = Vector2(1904, 1840)
-shape = SubResource("RectangleShape2D_e3i7o")
-
-[node name="Block4" type="CollisionShape2D" parent="Blocks" unique_id=475121688]
-position = Vector2(5648, 1840)
-shape = SubResource("RectangleShape2D_567bb")
-
-[node name="Block5" type="CollisionShape2D" parent="Blocks" unique_id=1938225338]
-position = Vector2(9936, 1840)
-shape = SubResource("RectangleShape2D_hxecc")
-
-[node name="Block6" type="CollisionShape2D" parent="Blocks" unique_id=162839134]
-position = Vector2(13488, 1840)
-shape = SubResource("RectangleShape2D_7cc58")
-
-[node name="Block7" type="CollisionShape2D" parent="Blocks" unique_id=1948871312]
-position = Vector2(19136, 1840)
-shape = SubResource("RectangleShape2D_pvv2p")
-
-[node name="Block8" type="CollisionShape2D" parent="Blocks" unique_id=95405636]
-position = Vector2(23840, 1840)
-shape = SubResource("RectangleShape2D_clfb2")
-
-[node name="Block9" type="CollisionShape2D" parent="Blocks" unique_id=1362992766]
-position = Vector2(1904, 4560)
-shape = SubResource("RectangleShape2D_6ceo4")
-
-[node name="Block10" type="CollisionShape2D" parent="Blocks" unique_id=1203622466]
-position = Vector2(5648, 4560)
 shape = SubResource("RectangleShape2D_sajy4")
 
-[node name="Block11" type="CollisionShape2D" parent="Blocks" unique_id=722820997]
-position = Vector2(9936, 4560)
+[node name="Block1" type="CollisionShape2D" parent="Blocks" unique_id=658313466]
+position = Vector2(96, 4592)
 shape = SubResource("RectangleShape2D_x7d6e")
 
-[node name="Block12" type="CollisionShape2D" parent="Blocks" unique_id=121110877]
-position = Vector2(13488, 4560)
+[node name="Block2" type="CollisionShape2D" parent="Blocks" unique_id=459953833]
+position = Vector2(24512, 4592)
 shape = SubResource("RectangleShape2D_uc0ke")
 
-[node name="Block13" type="CollisionShape2D" parent="Blocks" unique_id=1565415009]
-position = Vector2(17488, 3856)
+[node name="Block3" type="CollisionShape2D" parent="Blocks" unique_id=1046148831]
+position = Vector2(1904, 1840)
 shape = SubResource("RectangleShape2D_5rxnr")
 
-[node name="Block14" type="CollisionShape2D" parent="Blocks" unique_id=881492840]
-position = Vector2(21728, 4128)
+[node name="Block4" type="CollisionShape2D" parent="Blocks" unique_id=1529203378]
+position = Vector2(5648, 1840)
 shape = SubResource("RectangleShape2D_k2cto")
 
-[node name="Block15" type="CollisionShape2D" parent="Blocks" unique_id=716023536]
-position = Vector2(23840, 4560)
+[node name="Block5" type="CollisionShape2D" parent="Blocks" unique_id=409484123]
+position = Vector2(9936, 1840)
 shape = SubResource("RectangleShape2D_to54v")
 
-[node name="Block16" type="CollisionShape2D" parent="Blocks" unique_id=1834235689]
-position = Vector2(17312, 4288)
+[node name="Block6" type="CollisionShape2D" parent="Blocks" unique_id=724376086]
+position = Vector2(13488, 1840)
 shape = SubResource("RectangleShape2D_11as0")
 
-[node name="Block17" type="CollisionShape2D" parent="Blocks" unique_id=1859034523]
-position = Vector2(17488, 4992)
+[node name="Block7" type="CollisionShape2D" parent="Blocks" unique_id=1795789884]
+position = Vector2(19136, 1840)
 shape = SubResource("RectangleShape2D_6ahvw")
 
-[node name="Block18" type="CollisionShape2D" parent="Blocks" unique_id=190038665]
-position = Vector2(21872, 4832)
+[node name="Block8" type="CollisionShape2D" parent="Blocks" unique_id=552869052]
+position = Vector2(23840, 1840)
 shape = SubResource("RectangleShape2D_d8fb8")
 
-[node name="Block19" type="CollisionShape2D" parent="Blocks" unique_id=1773698588]
-position = Vector2(21728, 5264)
+[node name="Block9" type="CollisionShape2D" parent="Blocks" unique_id=1619116257]
+position = Vector2(1904, 4560)
 shape = SubResource("RectangleShape2D_q3i0o")
 
-[node name="Block20" type="CollisionShape2D" parent="Blocks" unique_id=2103199350]
-position = Vector2(1904, 7312)
+[node name="Block10" type="CollisionShape2D" parent="Blocks" unique_id=1484022273]
+position = Vector2(5648, 4560)
 shape = SubResource("RectangleShape2D_macd2")
 
-[node name="Block21" type="CollisionShape2D" parent="Blocks" unique_id=1269259183]
-position = Vector2(5648, 7312)
+[node name="Block11" type="CollisionShape2D" parent="Blocks" unique_id=790224298]
+position = Vector2(9936, 4560)
 shape = SubResource("RectangleShape2D_nrcbw")
 
-[node name="Block22" type="CollisionShape2D" parent="Blocks" unique_id=900149581]
-position = Vector2(9936, 7312)
+[node name="Block12" type="CollisionShape2D" parent="Blocks" unique_id=1251914997]
+position = Vector2(13488, 4560)
 shape = SubResource("RectangleShape2D_r4tyq")
 
-[node name="Block23" type="CollisionShape2D" parent="Blocks" unique_id=646466477]
-position = Vector2(13488, 7312)
+[node name="Block13" type="CollisionShape2D" parent="Blocks" unique_id=669788262]
+position = Vector2(17488, 3856)
 shape = SubResource("RectangleShape2D_chs75")
 
-[node name="Block24" type="CollisionShape2D" parent="Blocks" unique_id=1921625485]
-position = Vector2(19136, 7312)
+[node name="Block14" type="CollisionShape2D" parent="Blocks" unique_id=887694091]
+position = Vector2(21728, 4128)
 shape = SubResource("RectangleShape2D_ejlt8")
 
-[node name="Block25" type="CollisionShape2D" parent="Blocks" unique_id=1726420281]
-position = Vector2(23840, 7312)
+[node name="Block15" type="CollisionShape2D" parent="Blocks" unique_id=1713419285]
+position = Vector2(23840, 4560)
 shape = SubResource("RectangleShape2D_8omnw")
 
-[node name="Block26" type="CollisionShape2D" parent="Blocks" unique_id=147315937]
-position = Vector2(12304, 9088)
+[node name="Block16" type="CollisionShape2D" parent="Blocks" unique_id=800970331]
+position = Vector2(17312, 4288)
 shape = SubResource("RectangleShape2D_r1y57")
 
-[node name="Bounds" type="StaticBody2D" parent="." unique_id=696366412]
+[node name="Block17" type="CollisionShape2D" parent="Blocks" unique_id=1860316716]
+position = Vector2(17488, 4992)
+shape = SubResource("RectangleShape2D_khce4")
+
+[node name="Block18" type="CollisionShape2D" parent="Blocks" unique_id=1819529168]
+position = Vector2(21872, 4832)
+shape = SubResource("RectangleShape2D_2hlmf")
+
+[node name="Block19" type="CollisionShape2D" parent="Blocks" unique_id=1455917908]
+position = Vector2(21728, 5264)
+shape = SubResource("RectangleShape2D_qqxh8")
+
+[node name="Block20" type="CollisionShape2D" parent="Blocks" unique_id=412482498]
+position = Vector2(1904, 7312)
+shape = SubResource("RectangleShape2D_aydxw")
+
+[node name="Block21" type="CollisionShape2D" parent="Blocks" unique_id=218133722]
+position = Vector2(5648, 7312)
+shape = SubResource("RectangleShape2D_lf8hr")
+
+[node name="Block22" type="CollisionShape2D" parent="Blocks" unique_id=1412620770]
+position = Vector2(9936, 7312)
+shape = SubResource("RectangleShape2D_14fop")
+
+[node name="Block23" type="CollisionShape2D" parent="Blocks" unique_id=1584415957]
+position = Vector2(13488, 7312)
+shape = SubResource("RectangleShape2D_s6orl")
+
+[node name="Block24" type="CollisionShape2D" parent="Blocks" unique_id=1406056418]
+position = Vector2(19136, 7312)
+shape = SubResource("RectangleShape2D_jegbb")
+
+[node name="Block25" type="CollisionShape2D" parent="Blocks" unique_id=1582989898]
+position = Vector2(23840, 7312)
+shape = SubResource("RectangleShape2D_d1cfb")
+
+[node name="Block26" type="CollisionShape2D" parent="Blocks" unique_id=1934238876]
+position = Vector2(12304, 9088)
+shape = SubResource("RectangleShape2D_qmjyl")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1364024251]
 collision_mask = 0
 
-[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=659482164]
-shape = SubResource("WorldBoundaryShape2D_khce4")
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=878339723]
+shape = SubResource("WorldBoundaryShape2D_h3ikn")
 
-[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=443831099]
-shape = SubResource("WorldBoundaryShape2D_2hlmf")
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=1243573198]
+shape = SubResource("WorldBoundaryShape2D_o72fa")
 
-[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1428810215]
-shape = SubResource("WorldBoundaryShape2D_qqxh8")
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1820637282]
+shape = SubResource("WorldBoundaryShape2D_pun1q")
 
-[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=787305511]
-shape = SubResource("WorldBoundaryShape2D_aydxw")
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=1780024207]
+shape = SubResource("WorldBoundaryShape2D_l7dho")
 
-[node name="World" type="Node2D" parent="." unique_id=545886378]
+[node name="World" type="Node2D" parent="." unique_id=481169295]
 y_sort_enabled = true
 
-[node name="Player" parent="World" unique_id=2006565716 instance=ExtResource("3_ffaua")]
+[node name="Player" parent="World" unique_id=615311689 instance=ExtResource("3_p23cm")]
 unique_name_in_owner = true
 position = Vector2(11680, 8816)
 
-[node name="Alex" parent="World" unique_id=505345078 node_paths=PackedStringArray("leader") instance=ExtResource("4_0irc3")]
+[node name="Alex" parent="World" unique_id=1768323072 node_paths=PackedStringArray("leader") instance=ExtResource("4_sfpps")]
 position = Vector2(11680, 8776)
 leader = NodePath("../Player")
 
-[node name="Spawn_car" type="Marker2D" parent="World" unique_id=2013101089]
+[node name="Spawn_car" type="Marker2D" parent="World" unique_id=1560661295]
 position = Vector2(11680, 8816)
-script = ExtResource("5_qk53u")
+script = ExtResource("5_ayx18")
 id = &"car"
 
-[node name="Arch" type="Node2D" parent="World" unique_id=495510748]
+[node name="Arch" type="Node2D" parent="World" unique_id=1275986865]
 position = Vector2(20080, 5632)
-script = ExtResource("6_0vva1")
+script = ExtResource("6_dekx1")
 
-[node name="JamaicaSneakers" type="Sprite2D" parent="World" unique_id=1386408801]
+[node name="JamaicaSneakers" type="Sprite2D" parent="World" unique_id=1102160641]
 position = Vector2(20320, 4768)
 scale = Vector2(0.41357028, 0.36187398)
-texture = ExtResource("7_p0qvr")
+texture = ExtResource("7_amm6n")
 offset = Vector2(0, -309.5)
 region_enabled = true
 region_rect = Rect2(4, 4, 619, 619)
 
-[node name="Door_jamaica_sneakers" type="Area2D" parent="World" unique_id=1882888376]
+[node name="Door_jamaica_sneakers" type="Area2D" parent="World" unique_id=1533346884]
 position = Vector2(20320, 4774)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("8_p23cm")
+script = ExtResource("8_sjk1o")
 target_level = "res://src/levels/queens/jamaica_sneakers.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_jamaica_sneakers" unique_id=468939489]
-shape = SubResource("RectangleShape2D_lf8hr")
+[node name="Shape" type="CollisionShape2D" parent="World/Door_jamaica_sneakers" unique_id=211796893]
+shape = SubResource("RectangleShape2D_lx1rv")
 
-[node name="Spawn_jamaica_sneakers" type="Marker2D" parent="World" unique_id=831543372]
+[node name="Spawn_jamaica_sneakers" type="Marker2D" parent="World" unique_id=622070043]
 position = Vector2(20320, 4808)
-script = ExtResource("5_qk53u")
+script = ExtResource("5_ayx18")
 id = &"jamaica_sneakers"
 
-[node name="JamaicaRecords" type="Sprite2D" parent="World" unique_id=2059097747]
+[node name="JamaicaRecords" type="Sprite2D" parent="World" unique_id=1894415247]
 position = Vector2(19616, 5632)
 scale = Vector2(0.36187398, 0.36187398)
-texture = ExtResource("7_p0qvr")
+texture = ExtResource("7_amm6n")
 offset = Vector2(0, -309.5)
 region_enabled = true
 region_rect = Rect2(631, 4, 619, 619)
 
-[node name="Door_jamaica_records" type="Area2D" parent="World" unique_id=1031365829]
+[node name="Door_jamaica_records" type="Area2D" parent="World" unique_id=1782819958]
 position = Vector2(19616, 5638)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("8_p23cm")
+script = ExtResource("8_sjk1o")
 target_level = "res://src/levels/queens/jamaica_records.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_jamaica_records" unique_id=1996379083]
-shape = SubResource("RectangleShape2D_14fop")
+[node name="Shape" type="CollisionShape2D" parent="World/Door_jamaica_records" unique_id=1982731204]
+shape = SubResource("RectangleShape2D_h7r46")
 
-[node name="Spawn_jamaica_records" type="Marker2D" parent="World" unique_id=1399790588]
+[node name="Spawn_jamaica_records" type="Marker2D" parent="World" unique_id=1919809372]
 position = Vector2(19616, 5672)
-script = ExtResource("5_qk53u")
+script = ExtResource("5_ayx18")
 id = &"jamaica_records"
 
-[node name="IndoorMall" type="Sprite2D" parent="World" unique_id=700797727]
+[node name="IndoorMall" type="Sprite2D" parent="World" unique_id=1823204073]
 position = Vector2(19776, 4224)
 scale = Vector2(0.5169628, 0.36187398)
-texture = ExtResource("7_p0qvr")
+texture = ExtResource("7_amm6n")
 offset = Vector2(0, -309.5)
 region_enabled = true
 region_rect = Rect2(4, 631, 619, 619)
 
-[node name="Door_indoor_mall" type="Area2D" parent="World" unique_id=1712637431]
+[node name="Door_indoor_mall" type="Area2D" parent="World" unique_id=253357097]
 position = Vector2(19776, 4230)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("8_p23cm")
+script = ExtResource("8_sjk1o")
 target_level = "res://src/levels/queens/indoor_mall.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_indoor_mall" unique_id=916222605]
-shape = SubResource("RectangleShape2D_s6orl")
+[node name="Shape" type="CollisionShape2D" parent="World/Door_indoor_mall" unique_id=810764137]
+shape = SubResource("RectangleShape2D_rgjvo")
 
-[node name="Spawn_indoor_mall" type="Marker2D" parent="World" unique_id=495979027]
+[node name="Spawn_indoor_mall" type="Marker2D" parent="World" unique_id=585644677]
 position = Vector2(19776, 4264)
-script = ExtResource("5_qk53u")
+script = ExtResource("5_ayx18")
 id = &"indoor_mall"
 
-[node name="JamaicaStorefront" type="Sprite2D" parent="World" unique_id=1046161008]
+[node name="JamaicaStorefront" type="Sprite2D" parent="World" unique_id=351189045]
 position = Vector2(12512, 5632)
 scale = Vector2(0.36187398, 0.36187398)
-texture = ExtResource("9_sfpps")
+texture = ExtResource("9_b40xp")
 offset = Vector2(0, -309.5)
 region_enabled = true
 region_rect = Rect2(4, 4, 619, 619)
 
-[node name="Door_jamaica_storefront" type="Area2D" parent="World" unique_id=1060949630]
+[node name="Door_jamaica_storefront" type="Area2D" parent="World" unique_id=400232163]
 position = Vector2(12512, 5638)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("8_p23cm")
+script = ExtResource("8_sjk1o")
 target_level = "res://src/levels/queens/jamaica_storefront.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_jamaica_storefront" unique_id=1345080814]
-shape = SubResource("RectangleShape2D_jegbb")
+[node name="Shape" type="CollisionShape2D" parent="World/Door_jamaica_storefront" unique_id=1167509034]
+shape = SubResource("RectangleShape2D_1fjcs")
 
-[node name="Spawn_jamaica_storefront" type="Marker2D" parent="World" unique_id=375793639]
+[node name="Spawn_jamaica_storefront" type="Marker2D" parent="World" unique_id=728620291]
 position = Vector2(12512, 5672)
-script = ExtResource("5_qk53u")
+script = ExtResource("5_ayx18")
 id = &"jamaica_storefront"
 
-[node name="KingstonFlame" type="Sprite2D" parent="World" unique_id=1204412574]
+[node name="KingstonFlame" type="Sprite2D" parent="World" unique_id=799961736]
 position = Vector2(15296, 5632)
 scale = Vector2(0.36187398, 0.36187398)
-texture = ExtResource("7_p0qvr")
+texture = ExtResource("7_amm6n")
 offset = Vector2(0, -309.5)
 region_enabled = true
 region_rect = Rect2(631, 631, 619, 619)
 
-[node name="Door_kingston_flame" type="Area2D" parent="World" unique_id=359702952]
+[node name="Door_kingston_flame" type="Area2D" parent="World" unique_id=537160617]
 position = Vector2(15296, 5638)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("8_p23cm")
+script = ExtResource("8_sjk1o")
 target_level = "res://src/levels/queens/kingston_flame.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_kingston_flame" unique_id=364316102]
-shape = SubResource("RectangleShape2D_d1cfb")
+[node name="Shape" type="CollisionShape2D" parent="World/Door_kingston_flame" unique_id=61017576]
+shape = SubResource("RectangleShape2D_girhd")
 
-[node name="Spawn_kingston_flame" type="Marker2D" parent="World" unique_id=505566153]
+[node name="Spawn_kingston_flame" type="Marker2D" parent="World" unique_id=1471186309]
 position = Vector2(15296, 5672)
-script = ExtResource("5_qk53u")
+script = ExtResource("5_ayx18")
 id = &"kingston_flame"
 
-[node name="JamaicaGrocery" type="Sprite2D" parent="World" unique_id=1160797700]
+[node name="JamaicaGrocery" type="Sprite2D" parent="World" unique_id=207254628]
 position = Vector2(22944, 5632)
 scale = Vector2(0.36187398, 0.36187398)
-texture = ExtResource("9_sfpps")
+texture = ExtResource("9_b40xp")
 offset = Vector2(0, -309.5)
 region_enabled = true
 region_rect = Rect2(631, 4, 619, 619)
 
-[node name="Door_jamaica_grocery" type="Area2D" parent="World" unique_id=1052429047]
+[node name="Door_jamaica_grocery" type="Area2D" parent="World" unique_id=429545100]
 position = Vector2(22944, 5638)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("8_p23cm")
+script = ExtResource("8_sjk1o")
 target_level = "res://src/levels/queens/jamaica_grocery.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_jamaica_grocery" unique_id=846032793]
-shape = SubResource("RectangleShape2D_qmjyl")
+[node name="Shape" type="CollisionShape2D" parent="World/Door_jamaica_grocery" unique_id=361496652]
+shape = SubResource("RectangleShape2D_m8wf8")
 
-[node name="Spawn_jamaica_grocery" type="Marker2D" parent="World" unique_id=273364311]
+[node name="Spawn_jamaica_grocery" type="Marker2D" parent="World" unique_id=559141719]
 position = Vector2(22944, 5672)
-script = ExtResource("5_qk53u")
+script = ExtResource("5_ayx18")
 id = &"jamaica_grocery"
 
-[node name="Corner0" type="Node2D" parent="World" unique_id=1014102655]
-position = Vector2(404, 220)
-script = ExtResource("10_ayx18")
+[node name="Corner0" type="Node2D" parent="World" unique_id=784285150]
+position = Vector2(412, 200)
+script = ExtResource("10_1rr82")
 across = "HILLSIDE AVE"
 down = "VAN WYCK"
 
-[node name="Corner1" type="Node2D" parent="World" unique_id=1637501296]
-position = Vector2(404, 3292)
-script = ExtResource("10_ayx18")
+[node name="Corner1" type="Node2D" parent="World" unique_id=1625170756]
+position = Vector2(412, 3272)
+script = ExtResource("10_1rr82")
 across = "89 AVE"
 down = "VAN WYCK"
 
-[node name="Corner2" type="Node2D" parent="World" unique_id=150158062]
-position = Vector2(404, 5660)
-script = ExtResource("10_ayx18")
+[node name="Corner2" type="Node2D" parent="World" unique_id=793298669]
+position = Vector2(412, 5640)
+script = ExtResource("10_1rr82")
 across = "JAMAICA AVE"
 down = "VAN WYCK"
 
-[node name="Corner3" type="Node2D" parent="World" unique_id=1386846848]
-position = Vector2(404, 8796)
-script = ExtResource("10_ayx18")
+[node name="Corner3" type="Node2D" parent="World" unique_id=124624085]
+position = Vector2(412, 8776)
+script = ExtResource("10_1rr82")
 across = "ARCHER AVE"
 down = "VAN WYCK"
 
-[node name="Corner4" type="Node2D" parent="World" unique_id=1309723512]
-position = Vector2(3604, 220)
-script = ExtResource("10_ayx18")
+[node name="Corner4" type="Node2D" parent="World" unique_id=1187721534]
+position = Vector2(3612, 200)
+script = ExtResource("10_1rr82")
 across = "HILLSIDE AVE"
 down = "SUTPHIN BLVD"
 
-[node name="Corner5" type="Node2D" parent="World" unique_id=490964928]
-position = Vector2(3604, 3292)
-script = ExtResource("10_ayx18")
+[node name="Corner5" type="Node2D" parent="World" unique_id=489442193]
+position = Vector2(3612, 3272)
+script = ExtResource("10_1rr82")
 across = "89 AVE"
 down = "SUTPHIN BLVD"
 
-[node name="Corner6" type="Node2D" parent="World" unique_id=1754317450]
-position = Vector2(3604, 5660)
-script = ExtResource("10_ayx18")
+[node name="Corner6" type="Node2D" parent="World" unique_id=315649235]
+position = Vector2(3612, 5640)
+script = ExtResource("10_1rr82")
 across = "JAMAICA AVE"
 down = "SUTPHIN BLVD"
 
-[node name="Corner7" type="Node2D" parent="World" unique_id=1415994780]
-position = Vector2(3604, 8796)
-script = ExtResource("10_ayx18")
+[node name="Corner7" type="Node2D" parent="World" unique_id=1353201245]
+position = Vector2(3612, 8776)
+script = ExtResource("10_1rr82")
 across = "ARCHER AVE"
 down = "SUTPHIN BLVD"
 
-[node name="Corner8" type="Node2D" parent="World" unique_id=2101430512]
-position = Vector2(7892, 220)
-script = ExtResource("10_ayx18")
+[node name="Corner8" type="Node2D" parent="World" unique_id=33343492]
+position = Vector2(7900, 200)
+script = ExtResource("10_1rr82")
 across = "HILLSIDE AVE"
 down = "150 ST"
 
-[node name="Corner9" type="Node2D" parent="World" unique_id=58551494]
-position = Vector2(7892, 3292)
-script = ExtResource("10_ayx18")
+[node name="Corner9" type="Node2D" parent="World" unique_id=919661395]
+position = Vector2(7900, 3272)
+script = ExtResource("10_1rr82")
 across = "89 AVE"
 down = "150 ST"
 
-[node name="Corner10" type="Node2D" parent="World" unique_id=1013151315]
-position = Vector2(7892, 5660)
-script = ExtResource("10_ayx18")
+[node name="Corner10" type="Node2D" parent="World" unique_id=1410535948]
+position = Vector2(7900, 5640)
+script = ExtResource("10_1rr82")
 across = "JAMAICA AVE"
 down = "150 ST"
 
-[node name="Corner11" type="Node2D" parent="World" unique_id=1039407892]
-position = Vector2(7892, 8796)
-script = ExtResource("10_ayx18")
+[node name="Corner11" type="Node2D" parent="World" unique_id=1139706970]
+position = Vector2(7900, 8776)
+script = ExtResource("10_1rr82")
 across = "ARCHER AVE"
 down = "150 ST"
 
-[node name="Corner12" type="Node2D" parent="World" unique_id=1619422952]
-position = Vector2(12180, 220)
-script = ExtResource("10_ayx18")
+[node name="Corner12" type="Node2D" parent="World" unique_id=1147781989]
+position = Vector2(12188, 200)
+script = ExtResource("10_1rr82")
 across = "HILLSIDE AVE"
 down = "PARSONS BLVD"
 
-[node name="Corner13" type="Node2D" parent="World" unique_id=1737257472]
-position = Vector2(12180, 3292)
-script = ExtResource("10_ayx18")
+[node name="Corner13" type="Node2D" parent="World" unique_id=533601421]
+position = Vector2(12188, 3272)
+script = ExtResource("10_1rr82")
 across = "89 AVE"
 down = "PARSONS BLVD"
 
-[node name="Corner14" type="Node2D" parent="World" unique_id=1859639224]
-position = Vector2(12180, 5660)
-script = ExtResource("10_ayx18")
+[node name="Corner14" type="Node2D" parent="World" unique_id=273984757]
+position = Vector2(12188, 5640)
+script = ExtResource("10_1rr82")
 across = "JAMAICA AVE"
 down = "PARSONS BLVD"
 
-[node name="Corner15" type="Node2D" parent="World" unique_id=2038661375]
-position = Vector2(12180, 8796)
-script = ExtResource("10_ayx18")
+[node name="Corner15" type="Node2D" parent="World" unique_id=1470432221]
+position = Vector2(12188, 8776)
+script = ExtResource("10_1rr82")
 across = "ARCHER AVE"
 down = "PARSONS BLVD"
 
-[node name="Corner16" type="Node2D" parent="World" unique_id=1225526377]
-position = Vector2(14996, 220)
-script = ExtResource("10_ayx18")
+[node name="Corner16" type="Node2D" parent="World" unique_id=1033808349]
+position = Vector2(15004, 200)
+script = ExtResource("10_1rr82")
 across = "HILLSIDE AVE"
 down = "160 ST"
 
-[node name="Corner17" type="Node2D" parent="World" unique_id=1291217182]
-position = Vector2(14996, 3292)
-script = ExtResource("10_ayx18")
+[node name="Corner17" type="Node2D" parent="World" unique_id=1273293439]
+position = Vector2(15004, 3272)
+script = ExtResource("10_1rr82")
 across = "89 AVE"
 down = "160 ST"
 
-[node name="Corner18" type="Node2D" parent="World" unique_id=281093028]
-position = Vector2(14996, 5660)
-script = ExtResource("10_ayx18")
+[node name="Corner18" type="Node2D" parent="World" unique_id=1497487887]
+position = Vector2(15004, 5640)
+script = ExtResource("10_1rr82")
 across = "JAMAICA AVE"
 down = "160 ST"
 
-[node name="Corner19" type="Node2D" parent="World" unique_id=1644879031]
-position = Vector2(14996, 8796)
-script = ExtResource("10_ayx18")
+[node name="Corner19" type="Node2D" parent="World" unique_id=1456804280]
+position = Vector2(15004, 8776)
+script = ExtResource("10_1rr82")
 across = "ARCHER AVE"
 down = "160 ST"
 
-[node name="Corner20" type="Node2D" parent="World" unique_id=993286454]
-position = Vector2(20180, 3292)
-script = ExtResource("10_ayx18")
+[node name="Corner20" type="Node2D" parent="World" unique_id=1887763913]
+position = Vector2(20188, 3272)
+script = ExtResource("10_1rr82")
 across = "89 AVE"
 down = "165 ST"
 
-[node name="Corner21" type="Node2D" parent="World" unique_id=56211682]
-position = Vector2(20180, 5660)
-script = ExtResource("10_ayx18")
+[node name="Corner21" type="Node2D" parent="World" unique_id=408472634]
+position = Vector2(20188, 5640)
+script = ExtResource("10_1rr82")
 across = "JAMAICA AVE"
 down = "165 ST"
 
-[node name="Corner22" type="Node2D" parent="World" unique_id=656554008]
-position = Vector2(23476, 220)
-script = ExtResource("10_ayx18")
+[node name="Corner22" type="Node2D" parent="World" unique_id=651973722]
+position = Vector2(23484, 200)
+script = ExtResource("10_1rr82")
 across = "HILLSIDE AVE"
 down = "168 ST"
 
-[node name="Corner23" type="Node2D" parent="World" unique_id=1873931688]
-position = Vector2(23476, 3292)
-script = ExtResource("10_ayx18")
+[node name="Corner23" type="Node2D" parent="World" unique_id=2135035665]
+position = Vector2(23484, 3272)
+script = ExtResource("10_1rr82")
 across = "89 AVE"
 down = "168 ST"
 
-[node name="Corner24" type="Node2D" parent="World" unique_id=439699724]
-position = Vector2(23476, 5660)
-script = ExtResource("10_ayx18")
+[node name="Corner24" type="Node2D" parent="World" unique_id=1140445236]
+position = Vector2(23484, 5640)
+script = ExtResource("10_1rr82")
 across = "JAMAICA AVE"
 down = "168 ST"
 
-[node name="Corner25" type="Node2D" parent="World" unique_id=1289545666]
-position = Vector2(23476, 8796)
-script = ExtResource("10_ayx18")
+[node name="Corner25" type="Node2D" parent="World" unique_id=1864802427]
+position = Vector2(23484, 8776)
+script = ExtResource("10_1rr82")
 across = "ARCHER AVE"
 down = "168 ST"
 
-[node name="Corner26" type="Node2D" parent="World" unique_id=39023441]
-position = Vector2(24404, 220)
-script = ExtResource("10_ayx18")
+[node name="Corner26" type="Node2D" parent="World" unique_id=114881721]
+position = Vector2(24412, 200)
+script = ExtResource("10_1rr82")
 across = "HILLSIDE AVE"
 down = "MERRICK BLVD"
 
-[node name="Corner27" type="Node2D" parent="World" unique_id=1254672212]
-position = Vector2(24404, 3292)
-script = ExtResource("10_ayx18")
+[node name="Corner27" type="Node2D" parent="World" unique_id=1382650328]
+position = Vector2(24412, 3272)
+script = ExtResource("10_1rr82")
 across = "89 AVE"
 down = "MERRICK BLVD"
 
-[node name="Corner28" type="Node2D" parent="World" unique_id=1663044648]
-position = Vector2(24404, 5660)
-script = ExtResource("10_ayx18")
+[node name="Corner28" type="Node2D" parent="World" unique_id=728982545]
+position = Vector2(24412, 5640)
+script = ExtResource("10_1rr82")
 across = "JAMAICA AVE"
 down = "MERRICK BLVD"
 
-[node name="Corner29" type="Node2D" parent="World" unique_id=802184520]
-position = Vector2(24404, 8796)
-script = ExtResource("10_ayx18")
+[node name="Corner29" type="Node2D" parent="World" unique_id=300675579]
+position = Vector2(24412, 8776)
+script = ExtResource("10_1rr82")
 across = "ARCHER AVE"
 down = "MERRICK BLVD"
 
-[node name="DiStefanoCar" parent="World" unique_id=334627646 instance=ExtResource("11_dekx1")]
+[node name="DiStefanoCar" parent="World" unique_id=747167252 instance=ExtResource("11_m18pb")]
 unique_name_in_owner = true
 position = Vector2(11680, 8928)
-script = ExtResource("12_amm6n")
+script = ExtResource("12_s4j1x")
 label_text = ""
 solid = true
 interactive = true
@@ -646,13 +651,763 @@ size = Vector2(192, 89.6)
 footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
-[node name="Art" type="Sprite2D" parent="World/DiStefanoCar" unique_id=42435172]
+[node name="Art" type="Sprite2D" parent="World/DiStefanoCar" unique_id=112072139]
 position = Vector2(0, -48)
 rotation = -1.5707964
 scale = Vector2(1.6, 1.6)
-texture = ExtResource("13_sjk1o")
+texture = ExtResource("13_5fbwv")
 
-[node name="GameCamera" parent="." unique_id=266446872 node_paths=PackedStringArray("target") instance=ExtResource("14_b40xp")]
+[node name="Subway1" type="Node2D" parent="World" unique_id=259709727]
+position = Vector2(12320, 8972)
+script = ExtResource("14_v7t0c")
+unmarked = true
+
+[node name="Subway2" type="Node2D" parent="World" unique_id=749793092]
+position = Vector2(3744, 8972)
+script = ExtResource("14_v7t0c")
+unmarked = true
+
+[node name="BusStop1" parent="World" unique_id=64193964 instance=ExtResource("15_g1lfu")]
+position = Vector2(11808, 5836)
+script = ExtResource("16_e3i7o")
+routes = PackedStringArray()
+texture = ExtResource("17_567bb")
+base = Vector2i(12, 84)
+footprint_radius = 3.0
+
+[node name="BusStop2" parent="World" unique_id=1634971828 instance=ExtResource("15_g1lfu")]
+position = Vector2(24000, 5836)
+script = ExtResource("16_e3i7o")
+routes = PackedStringArray()
+texture = ExtResource("17_567bb")
+base = Vector2i(12, 84)
+footprint_radius = 3.0
+
+[node name="BusStop3" parent="World" unique_id=201929357 instance=ExtResource("15_g1lfu")]
+position = Vector2(15168, 8824)
+script = ExtResource("16_e3i7o")
+routes = PackedStringArray()
+texture = ExtResource("17_567bb")
+base = Vector2i(12, 84)
+footprint_radius = 3.0
+
+[node name="Pedestrians" type="Node2D" parent="World" unique_id=1287317297]
+script = ExtResource("18_hxecc")
+neighborhood = "jamaica"
+crowding = 1.15
+discreet = true
+blocked = Array[Rect2]([Rect2(0, 0, 24608, 192), Rect2(0, 192, 192, 8800), Rect2(24416, 192, 192, 8800), Rect2(416, 416, 2976, 2848), Rect2(3616, 416, 4064, 2848), Rect2(7904, 416, 4064, 2848), Rect2(12192, 416, 2592, 2848), Rect2(15008, 416, 8256, 2848), Rect2(23488, 416, 704, 2848), Rect2(416, 3488, 2976, 2144), Rect2(3616, 3488, 4064, 2144), Rect2(7904, 3488, 4064, 2144), Rect2(12192, 3488, 2592, 2144), Rect2(15008, 3488, 4960, 736), Rect2(20192, 3488, 3072, 1280), Rect2(23488, 3488, 704, 2144), Rect2(15008, 4224, 4608, 128), Rect2(15008, 4352, 4960, 1280), Rect2(20480, 4768, 2784, 128), Rect2(20192, 4896, 3072, 736), Rect2(416, 5856, 2976, 2912), Rect2(3616, 5856, 4064, 2912), Rect2(7904, 5856, 4064, 2912), Rect2(12192, 5856, 2592, 2912), Rect2(15008, 5856, 8256, 2912), Rect2(23488, 5856, 704, 2912), Rect2(0, 8992, 24608, 192), Rect2(-100, 0, 200, 30), Rect2(-100, 9154, 200, 30), Rect2(0, -100, 30, 200), Rect2(24578, -100, 30, 200), Rect2(12280, 8916, 80, 56), Rect2(3704, 8916, 80, 56), Rect2(11804, 5830, 8, 8), Rect2(23996, 5830, 8, 8), Rect2(15164, 8818, 8, 8)])
+routes = Array[PackedVector2Array]([PackedVector2Array(224, 224, 224, 8960), PackedVector2Array(384, 224, 384, 8960), PackedVector2Array(3424, 224, 3424, 8960), PackedVector2Array(3584, 224, 3584, 8960), PackedVector2Array(7712, 224, 7712, 8960), PackedVector2Array(7872, 224, 7872, 8960), PackedVector2Array(12000, 224, 12000, 8960), PackedVector2Array(12160, 224, 12160, 8960), PackedVector2Array(14816, 224, 14816, 8960), PackedVector2Array(14976, 224, 14976, 8960), PackedVector2Array(20000, 3296, 20000, 5824), PackedVector2Array(20160, 3296, 20160, 5824), PackedVector2Array(20080, 3296, 20080, 5824), PackedVector2Array(23296, 224, 23296, 8960), PackedVector2Array(23456, 224, 23456, 8960), PackedVector2Array(24224, 224, 24224, 8960), PackedVector2Array(24384, 224, 24384, 8960), PackedVector2Array(224, 224, 24384, 224), PackedVector2Array(224, 384, 24384, 384), PackedVector2Array(224, 3296, 24384, 3296), PackedVector2Array(224, 3456, 24384, 3456), PackedVector2Array(224, 5664, 24384, 5664), PackedVector2Array(224, 5824, 11792, 5824), PackedVector2Array(11824, 5824, 23984, 5824), PackedVector2Array(24016, 5824, 24384, 5824), PackedVector2Array(224, 8800, 15152, 8800), PackedVector2Array(15176, 8800, 24384, 8800), PackedVector2Array(224, 8960, 3696, 8960), PackedVector2Array(3792, 8960, 12272, 8960), PackedVector2Array(12368, 8960, 24384, 8960)])
+doors = Array[PackedVector2Array]([PackedVector2Array(20320, 4776, 20320, 4808, 20160, 4808), PackedVector2Array(19616, 5640, 19616, 5672, 19616, 5664), PackedVector2Array(19776, 4232, 19776, 4264, 20000, 4264), PackedVector2Array(12512, 5640, 12512, 5672, 12512.001, 5664), PackedVector2Array(15296, 5640, 15296, 5672, 15296, 5664), PackedVector2Array(22944, 5640, 22944, 5672, 22944, 5664)])
+subway = PackedVector2Array(12320, 8980, 3744, 8980)
+waits = PackedVector2Array(11760, 5840, 11784, 5840, 11832, 5840, 11856, 5840, 23952, 5840, 23976, 5840, 24024, 5840, 24048, 5840, 15120, 8828, 15144, 8828, 15192, 8828, 15216, 8828)
+groups = PackedVector2Array(20192, 4792, 19488, 5656, 19904, 4248, 12384, 5656, 15168, 5656, 22816, 5656)
+deliveries = Array[PackedVector2Array]([PackedVector2Array(20416, 4808, 20224, 4808), PackedVector2Array(19712, 5672, 19520, 5672), PackedVector2Array(15392, 5672, 15200, 5672), PackedVector2Array(23040, 5672, 22848, 5672)])
+crosswalks = Array[Dictionary]([{
+"at": 432.0,
+"axis": "y",
+"from": 224.0,
+"line": 384.0,
+"to": 384.0
+}, {
+"at": 432.0,
+"axis": "y",
+"from": 3296.0,
+"line": 384.0,
+"to": 3456.0
+}, {
+"at": 432.0,
+"axis": "y",
+"from": 5664.0,
+"line": 384.0,
+"to": 5824.0
+}, {
+"at": 432.0,
+"axis": "y",
+"from": 8800.0,
+"line": 384.0,
+"to": 8960.0
+}, {
+"at": 3376.0,
+"axis": "y",
+"from": 224.0,
+"line": 3424.0,
+"to": 384.0
+}, {
+"at": 3376.0,
+"axis": "y",
+"from": 3296.0,
+"line": 3424.0,
+"to": 3456.0
+}, {
+"at": 3376.0,
+"axis": "y",
+"from": 5664.0,
+"line": 3424.0,
+"to": 5824.0
+}, {
+"at": 3376.0,
+"axis": "y",
+"from": 8800.0,
+"line": 3424.0,
+"to": 8960.0
+}, {
+"at": 3632.0,
+"axis": "y",
+"from": 224.0,
+"line": 3584.0,
+"to": 384.0
+}, {
+"at": 3632.0,
+"axis": "y",
+"from": 3296.0,
+"line": 3584.0,
+"to": 3456.0
+}, {
+"at": 3632.0,
+"axis": "y",
+"from": 5664.0,
+"line": 3584.0,
+"to": 5824.0
+}, {
+"at": 3632.0,
+"axis": "y",
+"from": 8800.0,
+"line": 3584.0,
+"to": 8960.0
+}, {
+"at": 7664.0,
+"axis": "y",
+"from": 224.0,
+"line": 7712.0,
+"to": 384.0
+}, {
+"at": 7664.0,
+"axis": "y",
+"from": 3296.0,
+"line": 7712.0,
+"to": 3456.0
+}, {
+"at": 7664.0,
+"axis": "y",
+"from": 5664.0,
+"line": 7712.0,
+"to": 5824.0
+}, {
+"at": 7664.0,
+"axis": "y",
+"from": 8800.0,
+"line": 7712.0,
+"to": 8960.0
+}, {
+"at": 7920.0,
+"axis": "y",
+"from": 224.0,
+"line": 7872.0,
+"to": 384.0
+}, {
+"at": 7920.0,
+"axis": "y",
+"from": 3296.0,
+"line": 7872.0,
+"to": 3456.0
+}, {
+"at": 7920.0,
+"axis": "y",
+"from": 5664.0,
+"line": 7872.0,
+"to": 5824.0
+}, {
+"at": 7920.0,
+"axis": "y",
+"from": 8800.0,
+"line": 7872.0,
+"to": 8960.0
+}, {
+"at": 11952.0,
+"axis": "y",
+"from": 224.0,
+"line": 12000.0,
+"to": 384.0
+}, {
+"at": 11952.0,
+"axis": "y",
+"from": 3296.0,
+"line": 12000.0,
+"to": 3456.0
+}, {
+"at": 11952.0,
+"axis": "y",
+"from": 5664.0,
+"line": 12000.0,
+"to": 5824.0
+}, {
+"at": 11952.0,
+"axis": "y",
+"from": 8800.0,
+"line": 12000.0,
+"to": 8960.0
+}, {
+"at": 12208.0,
+"axis": "y",
+"from": 224.0,
+"line": 12160.0,
+"to": 384.0
+}, {
+"at": 12208.0,
+"axis": "y",
+"from": 3296.0,
+"line": 12160.0,
+"to": 3456.0
+}, {
+"at": 12208.0,
+"axis": "y",
+"from": 5664.0,
+"line": 12160.0,
+"to": 5824.0
+}, {
+"at": 12208.0,
+"axis": "y",
+"from": 8800.0,
+"line": 12160.0,
+"to": 8960.0
+}, {
+"at": 14768.0,
+"axis": "y",
+"from": 224.0,
+"line": 14816.0,
+"to": 384.0
+}, {
+"at": 14768.0,
+"axis": "y",
+"from": 3296.0,
+"line": 14816.0,
+"to": 3456.0
+}, {
+"at": 14768.0,
+"axis": "y",
+"from": 5664.0,
+"line": 14816.0,
+"to": 5824.0
+}, {
+"at": 14768.0,
+"axis": "y",
+"from": 8800.0,
+"line": 14816.0,
+"to": 8960.0
+}, {
+"at": 15024.0,
+"axis": "y",
+"from": 224.0,
+"line": 14976.0,
+"to": 384.0
+}, {
+"at": 15024.0,
+"axis": "y",
+"from": 3296.0,
+"line": 14976.0,
+"to": 3456.0
+}, {
+"at": 15024.0,
+"axis": "y",
+"from": 5664.0,
+"line": 14976.0,
+"to": 5824.0
+}, {
+"at": 15024.0,
+"axis": "y",
+"from": 8800.0,
+"line": 14976.0,
+"to": 8960.0
+}, {
+"at": 19952.0,
+"axis": "y",
+"from": 3296.0,
+"line": 20000.0,
+"to": 3456.0
+}, {
+"at": 19952.0,
+"axis": "y",
+"from": 5664.0,
+"line": 20000.0,
+"to": 5824.0
+}, {
+"at": 20208.0,
+"axis": "y",
+"from": 3296.0,
+"line": 20160.0,
+"to": 3456.0
+}, {
+"at": 20208.0,
+"axis": "y",
+"from": 5664.0,
+"line": 20160.0,
+"to": 5824.0
+}, {
+"at": 20208.0,
+"axis": "y",
+"from": 3296.0,
+"line": 20080.0,
+"to": 3456.0
+}, {
+"at": 20208.0,
+"axis": "y",
+"from": 5664.0,
+"line": 20080.0,
+"to": 5824.0
+}, {
+"at": 23248.0,
+"axis": "y",
+"from": 224.0,
+"line": 23296.0,
+"to": 384.0
+}, {
+"at": 23248.0,
+"axis": "y",
+"from": 3296.0,
+"line": 23296.0,
+"to": 3456.0
+}, {
+"at": 23248.0,
+"axis": "y",
+"from": 5664.0,
+"line": 23296.0,
+"to": 5824.0
+}, {
+"at": 23248.0,
+"axis": "y",
+"from": 8800.0,
+"line": 23296.0,
+"to": 8960.0
+}, {
+"at": 23504.0,
+"axis": "y",
+"from": 224.0,
+"line": 23456.0,
+"to": 384.0
+}, {
+"at": 23504.0,
+"axis": "y",
+"from": 3296.0,
+"line": 23456.0,
+"to": 3456.0
+}, {
+"at": 23504.0,
+"axis": "y",
+"from": 5664.0,
+"line": 23456.0,
+"to": 5824.0
+}, {
+"at": 23504.0,
+"axis": "y",
+"from": 8800.0,
+"line": 23456.0,
+"to": 8960.0
+}, {
+"at": 24176.0,
+"axis": "y",
+"from": 224.0,
+"line": 24224.0,
+"to": 384.0
+}, {
+"at": 24176.0,
+"axis": "y",
+"from": 3296.0,
+"line": 24224.0,
+"to": 3456.0
+}, {
+"at": 24176.0,
+"axis": "y",
+"from": 5664.0,
+"line": 24224.0,
+"to": 5824.0
+}, {
+"at": 24176.0,
+"axis": "y",
+"from": 8800.0,
+"line": 24224.0,
+"to": 8960.0
+}, {
+"at": 432.0,
+"axis": "x",
+"from": 224.0,
+"line": 384.0,
+"to": 384.0
+}, {
+"at": 432.0,
+"axis": "x",
+"from": 3424.0,
+"line": 384.0,
+"to": 3584.0
+}, {
+"at": 432.0,
+"axis": "x",
+"from": 7712.0,
+"line": 384.0,
+"to": 7872.0
+}, {
+"at": 432.0,
+"axis": "x",
+"from": 12000.0,
+"line": 384.0,
+"to": 12160.0
+}, {
+"at": 432.0,
+"axis": "x",
+"from": 14816.0,
+"line": 384.0,
+"to": 14976.0
+}, {
+"at": 432.0,
+"axis": "x",
+"from": 23296.0,
+"line": 384.0,
+"to": 23456.0
+}, {
+"at": 432.0,
+"axis": "x",
+"from": 24224.0,
+"line": 384.0,
+"to": 24384.0
+}, {
+"at": 3248.0,
+"axis": "x",
+"from": 224.0,
+"line": 3296.0,
+"to": 384.0
+}, {
+"at": 3248.0,
+"axis": "x",
+"from": 3424.0,
+"line": 3296.0,
+"to": 3584.0
+}, {
+"at": 3248.0,
+"axis": "x",
+"from": 7712.0,
+"line": 3296.0,
+"to": 7872.0
+}, {
+"at": 3248.0,
+"axis": "x",
+"from": 12000.0,
+"line": 3296.0,
+"to": 12160.0
+}, {
+"at": 3248.0,
+"axis": "x",
+"from": 14816.0,
+"line": 3296.0,
+"to": 14976.0
+}, {
+"at": 3248.0,
+"axis": "x",
+"from": 23296.0,
+"line": 3296.0,
+"to": 23456.0
+}, {
+"at": 3248.0,
+"axis": "x",
+"from": 24224.0,
+"line": 3296.0,
+"to": 24384.0
+}, {
+"at": 3504.0,
+"axis": "x",
+"from": 224.0,
+"line": 3456.0,
+"to": 384.0
+}, {
+"at": 3504.0,
+"axis": "x",
+"from": 3424.0,
+"line": 3456.0,
+"to": 3584.0
+}, {
+"at": 3504.0,
+"axis": "x",
+"from": 7712.0,
+"line": 3456.0,
+"to": 7872.0
+}, {
+"at": 3504.0,
+"axis": "x",
+"from": 12000.0,
+"line": 3456.0,
+"to": 12160.0
+}, {
+"at": 3504.0,
+"axis": "x",
+"from": 14816.0,
+"line": 3456.0,
+"to": 14976.0
+}, {
+"at": 3504.0,
+"axis": "x",
+"from": 23296.0,
+"line": 3456.0,
+"to": 23456.0
+}, {
+"at": 3504.0,
+"axis": "x",
+"from": 24224.0,
+"line": 3456.0,
+"to": 24384.0
+}, {
+"at": 5616.0,
+"axis": "x",
+"from": 224.0,
+"line": 5664.0,
+"to": 384.0
+}, {
+"at": 5616.0,
+"axis": "x",
+"from": 3424.0,
+"line": 5664.0,
+"to": 3584.0
+}, {
+"at": 5616.0,
+"axis": "x",
+"from": 7712.0,
+"line": 5664.0,
+"to": 7872.0
+}, {
+"at": 5616.0,
+"axis": "x",
+"from": 12000.0,
+"line": 5664.0,
+"to": 12160.0
+}, {
+"at": 5616.0,
+"axis": "x",
+"from": 14816.0,
+"line": 5664.0,
+"to": 14976.0
+}, {
+"at": 5616.0,
+"axis": "x",
+"from": 23296.0,
+"line": 5664.0,
+"to": 23456.0
+}, {
+"at": 5616.0,
+"axis": "x",
+"from": 24224.0,
+"line": 5664.0,
+"to": 24384.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 224.0,
+"line": 5824.0,
+"to": 384.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 3424.0,
+"line": 5824.0,
+"to": 3584.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 7712.0,
+"line": 5824.0,
+"to": 7872.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 12000.0,
+"line": 5824.0,
+"to": 12160.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 14816.0,
+"line": 5824.0,
+"to": 14976.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 23296.0,
+"line": 5824.0,
+"to": 23456.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 24224.0,
+"line": 5824.0,
+"to": 24384.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 224.0,
+"line": 5824.0,
+"to": 384.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 3424.0,
+"line": 5824.0,
+"to": 3584.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 7712.0,
+"line": 5824.0,
+"to": 7872.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 12000.0,
+"line": 5824.0,
+"to": 12160.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 14816.0,
+"line": 5824.0,
+"to": 14976.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 23296.0,
+"line": 5824.0,
+"to": 23456.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 24224.0,
+"line": 5824.0,
+"to": 24384.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 224.0,
+"line": 5824.0,
+"to": 384.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 3424.0,
+"line": 5824.0,
+"to": 3584.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 7712.0,
+"line": 5824.0,
+"to": 7872.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 12000.0,
+"line": 5824.0,
+"to": 12160.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 14816.0,
+"line": 5824.0,
+"to": 14976.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 23296.0,
+"line": 5824.0,
+"to": 23456.0
+}, {
+"at": 5872.0,
+"axis": "x",
+"from": 24224.0,
+"line": 5824.0,
+"to": 24384.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 224.0,
+"line": 8800.0,
+"to": 384.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 3424.0,
+"line": 8800.0,
+"to": 3584.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 7712.0,
+"line": 8800.0,
+"to": 7872.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 12000.0,
+"line": 8800.0,
+"to": 12160.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 14816.0,
+"line": 8800.0,
+"to": 14976.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 23296.0,
+"line": 8800.0,
+"to": 23456.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 24224.0,
+"line": 8800.0,
+"to": 24384.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 224.0,
+"line": 8800.0,
+"to": 384.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 3424.0,
+"line": 8800.0,
+"to": 3584.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 7712.0,
+"line": 8800.0,
+"to": 7872.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 12000.0,
+"line": 8800.0,
+"to": 12160.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 14816.0,
+"line": 8800.0,
+"to": 14976.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 23296.0,
+"line": 8800.0,
+"to": 23456.0
+}, {
+"at": 8752.0,
+"axis": "x",
+"from": 24224.0,
+"line": 8800.0,
+"to": 24384.0
+}])
+
+[node name="GameCamera" parent="." unique_id=1075997211 node_paths=PackedStringArray("target") instance=ExtResource("19_7cc58")]
 unique_name_in_owner = true
 limit_left = 0
 limit_top = 0
@@ -660,21 +1415,21 @@ limit_right = 24608
 limit_bottom = 9184
 target = NodePath("../World/Player")
 
-[node name="DialogueBox" parent="." unique_id=2040109449 node_paths=PackedStringArray("player") instance=ExtResource("15_1rr82")]
+[node name="DialogueBox" parent="." unique_id=1990987089 node_paths=PackedStringArray("player") instance=ExtResource("20_pvv2p")]
 unique_name_in_owner = true
 player = NodePath("../World/Player")
 
-[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=97094520 node_paths=PackedStringArray("player")]
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=1355361877 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 layer = 60
 visible = false
-script = ExtResource("16_m18pb")
+script = ExtResource("21_clfb2")
 player = NodePath("../World/Player")
 
-[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1425840132 node_paths=PackedStringArray("player")]
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1750461473 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 process_mode = 3
 layer = 60
 visible = false
-script = ExtResource("17_s4j1x")
+script = ExtResource("22_6ceo4")
 player = NodePath("../World/Player")

@@ -29,10 +29,27 @@ const OPEN_TILES_PER_METRE: float = 0.5
 const METRES_LAT: float = 111132.0
 const METRES_LON: float = 84360.0
 const KIT: String = "res://src/world/queens/"
+const Crowd := preload("res://tools/queens_crowd_builder.gd")
 const VENUES: String = "res://src/levels/queens/"
 ## Shopfronts without art: wide by tall, in tiles.
 const FRONT := Vector2i(7, 5)
 const WALLS: Array[Color] = [Color("8d4b3e"), Color("4f6b72"), Color("7a6a45"), Color("5c4a6b"), Color("496b4c")]
+
+
+## The shopfronts of the street being saved, for its crowd.
+var plan_fronts: Array
+
+
+## Each street's rectangle in tiles, by name.
+static func _street_rects(plan: Dictionary) -> Dictionary[String, Rect2i]:
+	var out: Dictionary[String, Rect2i] = {}
+	for street: Dictionary in plan["streets"]:
+		var points: PackedVector2Array = street["points"]
+		var from := Vector2i(points[0].floor())
+		var to := Vector2i(points[1].floor())
+		out[street["name"]] = Rect2i(from.x - STREET / 2, from.y, STREET, to.y - from.y) if from.x == to.x \
+				else Rect2i(from.x, from.y - STREET / 2, to.x - from.x, STREET)
+	return out
 
 
 func _initialize() -> void:
@@ -134,7 +151,7 @@ func _streets(data: Dictionary) -> Dictionary:
 			var a: Rect2i = rects[across[i]["name"]]
 			var b: Rect2i = rects[down[j]["name"]]
 			if a.intersects(b):
-				plan["signs"].append({"at": Vector2i(a.end.x, b.position.y + 1) * TILE + Vector2i(-12, -4),
+				plan["signs"].append({"at": Vector2i(a.end.x, b.position.y + 1) * TILE + Vector2i(-4, -24),
 						"across": down[j]["sign"], "down": across[i]["sign"]})
 	for side: String in water:
 		var rect := Rect2i(0, 0, WATER_DEPTH, size.y) if side == "west" else Rect2i(0, 0, size.x, WATER_DEPTH)
@@ -157,7 +174,8 @@ static func _empty(size: Vector2i) -> Dictionary:
 	return {"size": size, "open": [] as Array[Rect2i], "roads": [] as Array[Rect2i], "paved": [] as Array[Rect2i],
 			"lawns": [] as Array[Rect2i], "water": [] as Array[Rect2i], "rails": [] as Array[Rect2i],
 			"notes": [] as Array[Dictionary], "streets": [] as Array[Dictionary], "signs": [] as Array[Dictionary],
-			"art": [] as Array[Dictionary], "places": [] as Array[Dictionary], "drive": PackedVector2Array()}
+			"art": [] as Array[Dictionary], "places": [] as Array[Dictionary], "drive": PackedVector2Array(),
+			"fronts": [] as Array[Dictionary], "walks": [] as Array[Rect2i], "diagonals": [] as Array[Dictionary]}
 
 
 ## The pieces only one neighborhood has: a delivery court, a rail crossing, a
@@ -187,6 +205,7 @@ func _extras(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Rect2
 			var step := Rect2i(corner.x - 2 * i, corner.y - 2 * (i + 1), STREET, 2)
 			plan["open"].append(step)
 			plan["paved"].append(step)
+		plan["diagonals"].append({"corner": corner, "steps": int(diagonal["steps"])})
 		plan["notes"].append({"text": diagonal["name"], "at": Vector2(corner.x - 14, corner.y - 18) * TILE})
 	if data.has("arch"):
 		var road: Rect2i = rects[data["arch"]["street"]]
@@ -199,6 +218,7 @@ func _extras(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Rect2
 		var walk := Rect2i(WATER_DEPTH, road.position.y - 2, road.position.x - WATER_DEPTH, STREET + 4)
 		plan["open"].append(walk)
 		plan["paved"].append(walk)
+		plan["walks"].append(walk)
 		plan["art"].append({"scene": "lic_gantry", "name": "Gantry", "door": "gantry_plaza", "label": "Gantry Plaza", "at": Vector2(walk.position.x + 6, walk.position.y + 4) * TILE})
 		plan["places"].append({"id": "gantry_plaza", "name": "Gantry Plaza", "kind": "landmark",
 				"interior": VENUES + "gantry_plaza.tscn", "cell": Vector2i(walk.position.x + 6, walk.position.y + 5)})
@@ -254,7 +274,10 @@ func _buildings(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Re
 			assert(not other.intersects(box), "%s: %s overlaps another front" % [data["id"], entry["id"]])
 		assert(Rect2i(Vector2i.ZERO, plan["size"]).encloses(box), "%s: %s is off the map" % [data["id"], entry["id"]])
 		taken.append(box)
-		var piece: Dictionary = {"name": String(entry["id"]).to_pascal_case(), "at": Vector2(foot * TILE), "door_x": 0.0}
+		var piece: Dictionary = {"name": String(entry["id"]).to_pascal_case(), "at": Vector2(foot * TILE)}
+		if entry["kind"] != "home":
+			piece["door_x"] = 0.0
+			piece["kind"] = entry["kind"]
 		if entry.has("shop_tile"):
 			piece["shop_tile"] = int(entry["shop_tile"])
 			piece["atlas"] = "res://assets/environment/%s/%s.png" % [data["id"], entry.get("atlas", "shops")]
@@ -449,6 +472,7 @@ func _save(data: Dictionary, plan: Dictionary) -> bool:
 	Parts.add_follower(root, world, player)
 	Parts.add_spawn(root, world, &"car", plan["spawn"], Vector2.DOWN)
 	var prompts: Dictionary = {}
+	plan_fronts = plan["fronts"]
 	for piece: Dictionary in plan["art"]:
 		_place(Parts, root, world, piece, prompts)
 	root.set(&"door_prompts", prompts)
@@ -461,6 +485,8 @@ func _save(data: Dictionary, plan: Dictionary) -> bool:
 		post.set(&"down", plan["signs"][i]["down"])
 		Parts.own(root, world, post)
 	_park(Parts, root, world, plan["car"])
+	if data.has("crowd"):
+		Crowd.new().build(Parts, root, world, data, plan, _street_rects(plan))
 	var camera: Camera2D = (load("res://src/camera/game_camera.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	Parts.own(root, root, camera)
 	camera.unique_name_in_owner = true
@@ -533,6 +559,9 @@ func _place(Parts: GDScript, root: Node, world: Node2D, piece: Dictionary, promp
 		node.set(&"wall", WALLS[absi(String(piece["front"]).hash()) % WALLS.size()])
 	node.position = at
 	Parts.own(root, world, node)
+	if piece.has("door_x"):
+		var venue_kind: String = piece.get("kind", "")
+		plan_fronts.append({"at": at, "door_x": door_x, "goods": venue_kind in ["food", "shop"]})
 	if piece.get("overhead", false):
 		node.add_to_group(&"overhead", true)
 	if piece.has("door"):

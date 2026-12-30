@@ -8,6 +8,12 @@ _Last updated: 2026-12-30._
 
 ## Active work
 
+Queens Pedestrians (James, 2026-12-30) on `claude/project-thread-355ans`: PR 108's four casts
+walk Astoria, Jackson Heights, Jamaica and Long Island City (`tools/queens_crowd_builder.gd`,
+`crowd` in `tools/data/queens/*.json`, notes in [queens_crowds](queens_crowds/README.md)).
+Controller playtest pending. Open: stair art for the Astoria and Jamaica subway (drawn
+stand-in), elevated station stairs, moving traffic in these four streets.
+
 [Queens Environment Integration 01](levels/QUEENS01.md) (James, 2026-12-30) on
 `claude/project-thread-355ans`: PRs 105 to 107 stacked over main, hidden back walls and a Darius
 dead end fixed, thirteen counters selling, every neighborhood in the custom party start. Signed DEV

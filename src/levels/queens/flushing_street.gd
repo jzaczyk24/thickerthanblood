@@ -42,15 +42,6 @@ func _ready() -> void:
 		add_child(overlay)
 
 
-## The floor the party takes up, for traffic and anything else to keep off.
-func party_feet() -> Array[Rect2]:
-	var out: Array[Rect2] = [Rect2(player.global_position + Vector2(-18, -16), Vector2(36, 16))]
-	if field_party != null:
-		for follower: Follower in field_party.active():
-			out.append(Rect2(follower.global_position + Vector2(-18, -16), Vector2(36, 16)))
-	return out
-
-
 ## Walkers on the road count too.
 func _people_in_the_way() -> Array[Rect2]:
 	var out: Array[Rect2] = party_feet()

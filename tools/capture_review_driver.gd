@@ -11,12 +11,18 @@ func _ready() -> void:
 	_out = args[0]
 	DirAccess.make_dir_recursive_absolute(_out)
 	var only: PackedStringArray = args.slice(1)
+	var crowds: bool = only.has("crowds")
+	if crowds:
+		only.remove_at(only.find("crowds"))
 	for hood: Neighborhood in Neighborhood.get_all():
 		if not only.is_empty() and not only.has(String(hood.id)):
 			continue
 		if hood.id == &"whitestone":
 			continue
-		await _hood(hood)
+		if crowds:
+			await _crowds(hood)
+		else:
+			await _hood(hood)
 	get_tree().quit()
 
 
@@ -59,6 +65,33 @@ func _hood(hood: Neighborhood) -> void:
 		var stem: String = "%s_room_%s" % [hood.id, room.get_file().get_basename()]
 		_save(stem, get_tree().root.get_texture().get_image())
 		await _whole(stem + "_whole", level)
+
+
+## Street-level views of the sidewalks in use: the arrival, a stair, a bus
+## queue, a conversation and a shop door, each after a few seconds of life.
+func _crowds(hood: Neighborhood) -> void:
+	_fresh()
+	for map_id: String in hood.maps:
+		var level: Level = await _enter(hood.maps[map_id]["scene"], &"car")
+		var crowd: PedestrianDirector = level.get_node_or_null(^"World/Pedestrians")
+		if crowd == null:
+			continue
+		var spots: Dictionary[String, Vector2] = {"arrival": level.player.global_position}
+		if not crowd.subway.is_empty():
+			spots["subway"] = crowd.subway[0] + Vector2(90, 0)
+		if not crowd.waits.is_empty():
+			spots["busstop"] = crowd.waits[0] + Vector2(140, 0)
+		if not crowd.groups.is_empty():
+			spots["talking"] = crowd.groups[0] + Vector2(100, 30)
+		for i: int in mini(2, crowd.doors.size()):
+			spots["door%d" % i] = crowd.doors[i][1] + Vector2(60, 10)
+		for spot: String in spots:
+			level.player.global_position = spots[spot]
+			level.player.reset_physics_interpolation()
+			level.field_party.place(spots[spot], [Vector2(-48, 4), Vector2(48, 4), Vector2(-96, 0)])
+			level.camera.snap_to_target()
+			await _frames(240)
+			_save("%s_%s" % [hood.id, spot], get_tree().root.get_texture().get_image())
 
 
 func _fresh() -> void:
