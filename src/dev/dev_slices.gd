@@ -18,10 +18,10 @@ const SLICES: Array[Dictionary] = [
 	{"id": &"whitestone", "label": "Whitestone 2002", "status": PLAYABLE},
 	{"id": &"malba", "label": "Malba (the house)", "status": PLAYABLE},
 	{"id": &"flushing", "label": "Flushing", "status": IN_DEVELOPMENT},
-	{"id": &"astoria", "label": "Astoria", "status": BLOCKOUT},
-	{"id": &"long_island_city", "label": "Long Island City", "status": BLOCKOUT},
-	{"id": &"jamaica", "label": "Jamaica", "status": BLOCKOUT},
-	{"id": &"jackson_heights", "label": "Jackson Heights", "status": BLOCKOUT},
+	{"id": &"astoria", "label": "Astoria", "status": IN_DEVELOPMENT},
+	{"id": &"long_island_city", "label": "Long Island City", "status": IN_DEVELOPMENT},
+	{"id": &"jamaica", "label": "Jamaica", "status": IN_DEVELOPMENT},
+	{"id": &"jackson_heights", "label": "Jackson Heights", "status": IN_DEVELOPMENT},
 	{"id": &"malba_grounds", "label": "Malba grounds", "status": BLOCKOUT},
 	{"id": &"hands", "label": "His Father's Hands (memory)", "status": IN_DEVELOPMENT},
 	{"id": &"gantry", "label": "Gantry Plaza lab", "status": IN_DEVELOPMENT},
@@ -35,7 +35,8 @@ const LABS: Dictionary[StringName, String] = {
 
 
 ## Where a custom party can start (Party 01).
-const CUSTOM_HOODS: Array[StringName] = [&"whitestone", &"flushing"]
+const CUSTOM_HOODS: Array[StringName] = [&"whitestone", &"flushing", &"astoria", &"jackson_heights",
+		&"jamaica", &"long_island_city"]
 ## {label, ids}
 const PRESETS: Array[Dictionary] = [
 	{"label": "Sergio only", "ids": [&"player"]},

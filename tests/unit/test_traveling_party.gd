@@ -159,7 +159,7 @@ func test_a_release_build_ignores_a_custom_cast_flag() -> void:
 func test_custom_starts() -> void:
 	assert_eq(Slices.start_custom(&"flushing", [&"tina"], &"darius"), "", "an absent leader")
 	assert_eq(Slices.start_custom(&"flushing", [], &"player"), "")
-	assert_eq(Slices.start_custom(&"astoria", [&"player"], &"player"), "")
+	assert_eq(Slices.start_custom(&"prologue", [&"player"], &"player"), "", "no custom start there")
 	var path: String = Slices.start_custom(&"flushing", [&"darius"], &"darius")
 	assert_eq(path, FLUSHING)
 	assert_eq(SaveGame.path, "user://dev/slice_custom_flushing.json")
