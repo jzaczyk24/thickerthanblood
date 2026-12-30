@@ -10,17 +10,37 @@ signal sold(item: ItemData, cents: int)
 
 ## Most item lines a sale's breakdown lists, so the totals stay on screen.
 const BREAKDOWN_LINES: int = 8
+const CAT_REST := preload("res://assets/portraits/npc/bodega_cat_neutral.png")
+const CAT_GLARE := preload("res://assets/portraits/npc/bodega_cat_annoyed.png")
 
 var _shop: ShopData
 var _selling: bool = false
+## The preview and purchase both refer to the exact rows currently shown.
+var _stock: Array[ItemData] = []
 var _for_sale: Array[ItemData] = []
 ## Sell rows: "all" (Sell All Valuables), an ItemData, or "back".
 var _sell_rows: Array = []
 ## A valuables sale waiting for confirmation (item -> count); empty if none.
 var _basket: Dictionary = {}
 
+var _cat := TextureRect.new()
+var _reaction: Tween
+
+
+func _init() -> void:
+	super()
+	_cat.name = "BodegaCat"
+	_cat.texture = CAT_REST
+	_cat.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_cat.position = Vector2(470, 66)
+	_cat.size = Vector2(82, 82)
+	_cat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cat.visible = false
+	add_child(_cat)
+
 
 func open(shop: ShopData) -> void:
+	_guard.arm(&"menu_prev")
 	_shop = shop
 	_selling = false
 	_basket = {}
@@ -28,6 +48,9 @@ func open(shop: ShopData) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_open() and _guard.take(&"menu_prev") and _cat.visible:
+		_test_spray()
+		return
 	if is_open() and not _basket.is_empty() and _guard.take(&"cancel"):
 		_basket = {}
 		_refresh()
@@ -59,6 +82,7 @@ func get_breakdown() -> String:
 
 
 func _refresh() -> void:
+	_stock = []
 	var options := PackedStringArray()
 	if not is_open_now():
 		show_list(_shop.display_name, PackedStringArray(["Leave"]), "Not open yet.")
@@ -97,20 +121,115 @@ func _refresh() -> void:
 		show_list("Sell", options, "Money %s" % ShopData.format_money(GameState.money))
 		return
 	var discount: int = GameState.progression.wholesale_discount()
-	for item: ItemData in _shelves():
-		var line: String = "%s   %s" % [item.display_name, ShopData.format_money(_shop.price_for(item, discount))]
-		if item is EquipmentData:
-			var gear: EquipmentData = item
-			line += "   %s, %s" % [EquipmentData.kind_name(gear.kind), gear.describe_modifiers()]
-		options.append(line)
+	_stock = _shelves()
+	for item: ItemData in _stock:
+		options.append("%s   %s" % [item.display_name, ShopData.format_money(_shop.price_for(item, discount))])
 	options.append("Sell")
 	options.append("Leave")
-	show_list(_shop.display_name, options, "Money %s%s" % [ShopData.format_money(GameState.money),
-			("   Wholesale %d%% off" % discount) if discount > 0 else ""])
+	var cash: String = "Money %s" % ShopData.format_money(GameState.money)
+	if discount > 0:
+		cash += "   Wholesale %d%% off" % discount
+	var next_level: int = _shop.next_stock_level(GameState.player.get_level())
+	if next_level > 0:
+		cash += "   Next stock Lv %d" % next_level
+	show_list("%s     %s" % [_shop.display_name, cash], options)
+
+
+func _select(index: int) -> void:
+	_cat.visible = _shop.id == &"bodega" and index < _stock.size() and _stock[index].fragrance != null
+	if _stock.is_empty():
+		super(index)
+		return
+	_selected = index
+	for i: int in _list.get_child_count():
+		var row: Label = _list.get_child(i) as Label
+		row.text = (CURSOR if i == index else "  ") + _options[i]
+		row.add_theme_color_override(&"font_color", FieldMenuView.GOLD if i == index else FieldMenuView.IVORY)
+	var preview: String = _preview(_stock[index]) if index < _stock.size() else ""
+	if _cat.visible:
+		var key: String = ItemMenu.PAD_SHOULDERS[InteractPrompt.pad_family()].get_slice("/", 0) \
+				if InteractPrompt.using_gamepad else InteractPrompt.key_name(&"menu_prev")
+		preview += "\n%s  Test spray     %s  Buy" % [key, InteractPrompt.interact_glyph()]
+	set_footer(preview)
+
+
+## A tester is free. The cat takes it personally. No inventory or status changes.
+func _test_spray() -> void:
+	if _reaction != null:
+		_reaction.kill()
+	_cat.texture = CAT_GLARE
+	_cat.position.y = 66
+	_reaction = _cat.create_tween()
+	_reaction.tween_property(_cat, ^"position:y", 59.0, 0.07)
+	_reaction.tween_property(_cat, ^"position:y", 66.0, 0.14)
+	_reaction.tween_interval(1.8)
+	_reaction.tween_callback(func() -> void: _cat.texture = CAT_REST)
+
+
+## Keep the stock and preview in a stable window. Sale confirmations still use
+## ListMenu's full breakdown layout and its own scrolling rules.
+func _layout() -> void:
+	if _stock.is_empty():
+		_box.custom_minimum_size.y = 0
+		super()
+		return
+	_box.custom_minimum_size = Vector2(560, 306)
+	_footer.max_lines_visible = -1
+	var font: Font = _title.get_theme_font(&"font")
+	var line: float = ceilf(font.get_height(FONT_SIZE))
+	var room: float = _box.custom_minimum_size.y - 2 * (line + SEPARATION)
+	for label: Label in [_title, _message, _footer]:
+		if label.visible:
+			room -= ceilf(font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT,
+					_box.custom_minimum_size.x, FONT_SIZE).y) + SEPARATION
+	var count: int = _list.get_child_count()
+	var rows: int = mini(count, clampi(floori(room / line), MIN_ROWS, MAX_ROWS))
+	_first = clampi(_first, maxi(_selected - rows + 1, 0), mini(_selected, count - rows))
+	for i: int in count:
+		(_list.get_child(i) as Label).visible = i >= _first and i < _first + rows
+	_more_up.visible = count > rows
+	_more_down.visible = count > rows
+	_more_up.text = MORE_UP if _first > 0 else ""
+	_more_down.text = MORE_DOWN if _first + rows < count else ""
+
+
+static func _preview(item: ItemData) -> String:
+	var lines := PackedStringArray()
+	if item is EquipmentData:
+		var gear: EquipmentData = item
+		var stats := PackedStringArray([EquipmentData.kind_name(gear.kind)])
+		if gear.describe_modifiers() != "":
+			stats.append(gear.describe_modifiers())
+		if not gear.allowed_characters.is_empty():
+			stats.append("Only " + _wearers(gear.allowed_characters))
+		if gear.unique:
+			stats.append("Unique")
+		lines.append("   ·   ".join(stats))
+		for passive: PassiveData in gear.passives:
+			var effect: String = passive.description if passive.description != "" else passive.display_name
+			if passive.dormant_reason != "":
+				effect += " (Inactive: %s)" % passive.dormant_reason
+			elif not passive.benefits.is_empty() and passive.benefits != gear.allowed_characters:
+				effect = "%s only: %s" % [_wearers(passive.benefits), effect]
+			lines.append(effect)
+	else:
+		var restored: String = ItemData.describe_restored(item.restore_health - item.cost_health, item.restore_stamina)
+		if restored != "":
+			lines.append(restored)
+	if item.description != "" and not item.description.begins_with("PLACEHOLDER"):
+		lines.append(item.description)
+	return "\n".join(lines)
+
+
+static func _wearers(ids: Array[StringName]) -> String:
+	var names := PackedStringArray()
+	for id: StringName in ids:
+		names.append(CharacterState.display_name_for(id))
+	return " or ".join(names)
 
 
 func _shelves() -> Array[ItemData]:
-	return _shop.get_stock(GameState.progression.wholesale_items())
+	return _shop.get_stock(GameState.progression.wholesale_items(), GameState.player.get_level())
 
 
 ## Darius's storefront opens with the story (its flag).
@@ -133,7 +252,7 @@ func _on_pick(index: int) -> void:
 	if _selling:
 		_sell(index)
 		return
-	var shelves: Array[ItemData] = _shelves()
+	var shelves: Array[ItemData] = _stock
 	if index == shelves.size():
 		_selling = true
 		_refresh()

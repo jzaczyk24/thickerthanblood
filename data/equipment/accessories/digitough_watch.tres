@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_uftyv"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_h77et"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_1vok2"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_o2i05"]
+
+[sub_resource type="Resource" id="Resource_grd6b"]
+script = ExtResource("2_h77et")
+
+[sub_resource type="Resource" id="Resource_unarmed_damage"]
+script = ExtResource("3_1vok2")
+effect = &"unarmed_damage"
+display_name = "DigiTough Watch"
+description = "+10% unarmed damage."
+amount = 10
+affects = "Unarmed attacks"
+
+[resource]
+script = ExtResource("4_o2i05")
+kind = 4
+modifiers = SubResource("Resource_grd6b")
+passives = Array[ExtResource("3_1vok2")]([SubResource("Resource_unarmed_damage")])
+allowed_characters = Array[StringName]([&"player"])
+id = &"digitough_watch"
+display_name = "DigiTough Watch"
+description = "Told you Alex. Brass knux in a pinch"
+price = 2000
+usable_in_combat = false

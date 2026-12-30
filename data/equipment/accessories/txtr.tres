@@ -12,19 +12,28 @@ script = ExtResource("2_pfbik")
 script = ExtResource("3_xl3kh")
 effect = &"call_delay"
 display_name = "TXTR"
-description = "Shortens summon wait times."
+description = "-10% summon wait time."
+amount = 10
 affects = "Sergio's summons"
 dormant_reason = "Sergio has no summons yet."
+
+[sub_resource type="Resource" id="Resource_confusion_resist"]
+script = ExtResource("3_xl3kh")
+effect = &"confusion_resist"
+display_name = "TXTR"
+description = "-10 percentage points to the chance of being confused."
+amount = 10
+affects = "Confusion"
 
 [resource]
 script = ExtResource("4_yxt88")
 kind = 4
 modifiers = SubResource("Resource_oh7uy")
-passives = Array[ExtResource("3_xl3kh")]([SubResource("Resource_2o4v1")])
+passives = Array[ExtResource("3_xl3kh")]([SubResource("Resource_2o4v1"), SubResource("Resource_confusion_resist")])
 tags = Array[StringName]([&"handheld_device"])
 allowed_characters = Array[StringName]([&"player"])
 id = &"txtr"
 display_name = "TXTR"
-description = ""
+description = "Alex says it's a waste of money. Sergio says not having to actually talk to Alex is priceless."
 price = 15000
 usable_in_combat = false

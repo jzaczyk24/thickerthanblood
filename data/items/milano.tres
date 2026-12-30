@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_item"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_passive"]
+
+[sub_resource type="Resource" id="Effect_scent_charisma"]
+script = ExtResource("2_passive")
+effect = &"scent_charisma"
+display_name = "Milano"
+description = "Charisma +30% · support and calls"
+amount = 30
+
+[resource]
+script = ExtResource("1_item")
+id = &"milano"
+display_name = "Milano"
+description = "Charisma +30% · support and calls · next fight\nThe box says made in Italy. It actually was. Ettore thought it was excessive. Alex thinks it's perfection."
+price = 6500
+usable_in_combat = false
+fragrance = SubResource("Effect_scent_charisma")

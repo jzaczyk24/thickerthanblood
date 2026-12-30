@@ -15,6 +15,7 @@ signal leveled_up(level: int)
 const MAX_XP: int = 9999999
 
 var data: CharacterData
+var scent: ItemData
 var health: int
 var stamina: int
 ## Total XP earned, never spent; the level comes from it. Setting it heals
@@ -144,6 +145,13 @@ func _stats_for(worn: Dictionary[int, EquipmentData]) -> StatBlock:
 	var total: StatBlock = _scaled(_permanent_stats(), percent)
 	for item: EquipmentData in worn.values():
 		total = StatBlock.sum(total, item.modifiers)
+	var luck_percent: int = 0
+	for item: EquipmentData in worn.values():
+		for passive: PassiveData in item.passives:
+			if passive.effect == &"luck_percent" and passive.helps(data) and passive.dormant_reason.is_empty():
+				luck_percent = maxi(luck_percent, passive.amount)
+	if luck_percent > 0:
+		total.luck += roundi(total.luck * luck_percent / 100.0)
 	return total
 
 
@@ -285,6 +293,8 @@ func get_passives() -> Array[PassiveData]:
 		for passive: PassiveData in item.passives:
 			if passive.helps(data):
 				out.append(passive)
+	if scent != null:
+		out.append(scent.fragrance)
 	out.append_array(get_proficiency_passives())
 	return out
 

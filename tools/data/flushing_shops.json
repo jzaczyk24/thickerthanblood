@@ -2,7 +2,7 @@
   "marlowes": {
     "size": [28, 16],
     "look": "accountant", "catalog": "marlowes", "music": "hold_the_door",
-    "second": {"look": "shopper", "catalog": "templates/jewelry", "label": "Jewelry"},
+    "second": {"look": "shopper", "catalog": "marlowes_accessories", "label": "Accessories"},
     "fixtures": [
       ["menswear_desk", 104, 136, 240, 32], ["jewelry_desk", 552, 136, 240, 32],
       ["suit_rail", 68, 257, 144, 40], ["folded_denim", 266, 257, 104, 40],

@@ -53,6 +53,7 @@ static func snapshot(state: GameStateNode, position: Vector2, facing: Vector2) -
 		members.append({
 			"id": String(member.data.id),
 			"xp": member.xp,
+			"scent": String(member.scent.id) if member.scent != null else "",
 			"health": member.health,
 			"stamina": member.stamina,
 			"loaded_rounds": member.loaded_rounds,
@@ -99,6 +100,11 @@ static func restore(state: GameStateNode, data: Dictionary) -> bool:
 		var member: CharacterState = state.join_party(id_)
 		if member == null:
 			continue
+		var scent_id := StringName(str(saved.get("scent", "")))
+		if not scent_id.is_empty():
+			var spray: ItemData = ItemCatalog.find(scent_id)
+			if spray != null and spray.fragrance != null:
+				member.scent = spray
 		member.loaded_rounds = int(saved.get("loaded_rounds", 0))
 		member.taser_cartridges = int(saved.get("taser_cartridges", 0))
 	state.apply_weapon_progress()

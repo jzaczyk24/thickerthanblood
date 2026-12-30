@@ -123,17 +123,53 @@ func _accessories() -> void:
 				{"benefits": [&"alex"], "affects": "Alex's delayed calls",
 				"dormant_reason": "Every call in the phonebook is instant, and instant calls stay instant."})],
 		"tags": [&"handheld_device"]})
-	# James, 2026-12-20 (Volkov's belief model): Alex's ChirpTec and Sergio's
-	# TXTR, both handheld communication devices anyone can see in use.
-	# ChirpTec: +15% summon effectiveness. TXTR: summon wait times, amount
-	# not given and Sergio has no calls yet, so it waits. Prices PLACEHOLDER.
-	_piece(d, "chirptec", "ChirpTec", K.ACCESSORY, NO_TEXT, 15000, {}, {"allowed": [&"alex"], "passives": [
+	# Personal phones and watch. Keep the TXTR delay dormant until Sergio has a summon.
+	_piece(d, "chirptec", "ChirpTec", K.ACCESSORY,
+			"For the guy who has a guy. And who wants the surrounding three blocks to know he has said guy.", 15000, {},
+			{"allowed": [&"alex"], "passives": [
 		_passive(&"call_power", "ChirpTec", "+15% to damage and recovery from Alex's calls.", 15,
 				{"benefits": [&"alex"], "affects": "Alex's calls"})], "tags": [&"handheld_device"]})
-	_piece(d, "txtr", "TXTR", K.ACCESSORY, NO_TEXT, 15000, {}, {"allowed": [&"player"], "passives": [
-		_passive(&"call_delay", "TXTR", "Shortens summon wait times.", 0,
-				{"affects": "Sergio's summons",
-				"dormant_reason": "Sergio has no summons yet."})], "tags": [&"handheld_device"]})
+	_piece(d, "txtr", "TXTR", K.ACCESSORY,
+			"Alex says it's a waste of money. Sergio says not having to actually talk to Alex is priceless.", 15000, {},
+			{"allowed": [&"player"], "passives": [
+		_passive(&"call_delay", "TXTR", "-10% summon wait time.", 10,
+				{"affects": "Sergio's summons", "dormant_reason": "Sergio has no summons yet."}),
+		_passive(&"confusion_resist", "TXTR", "-10 percentage points to the chance of being confused.", 10,
+				{"affects": "Confusion"})], "tags": [&"handheld_device"]})
+	_piece(d, "digitough_watch", "DigiTough Watch", K.ACCESSORY,
+			"Told you Alex. Brass knux in a pinch", 2000, {},
+			{"allowed": [&"player"], "passives": [
+		_passive(&"unarmed_damage", "DigiTough Watch", "+10% unarmed damage.", 10,
+				{"affects": "Unarmed attacks"})]})
+	_piece(d, "tec150", "Tec150", K.ACCESSORY,
+			"I outgrew walkie talkies when I turned twelve, but you do you, Alex.", 15000, {},
+			{"allowed": [&"tina"], "passives": [
+		_passive(&"triage_recharge", "Tec150", "10% chance of an extra Triage charge per normal charge recovered.", 10,
+				{"affects": "Triage recharge"})], "tags": [&"handheld_device"]})
+	_piece(d, "spring_110", "Spring 110", K.ACCESSORY,
+			"No it doesn't call in a drive by. Or have the whole damn internet. BUT IT SLIDES OUT LIKE I'M MORPHEUS.....and it has Snake", 15000, {},
+			{"allowed": [&"darius"], "passives": [
+		_passive(&"luck_percent", "Spring 110", "+10% Luck.", 10,
+				{"affects": "Luck"}),
+		_passive(&"charisma", "Spring 110", "+10% Charisma for support healing, SP restoration and calls.", 10,
+				{"affects": "Support and calls"})], "tags": [&"handheld_device"]})
+	# Marlowe’s additional pairs, in level order. See marlowes_accessories.tres.
+	_piece(d, "onyx_cufflinks", "Onyx Cufflinks", K.ACCESSORY, NO_TEXT, 22000, {}, {"passives": [
+		_passive(&"counter_points", "Onyx Cufflinks", "Counter chance +8 points.", 8)]})
+	_piece(d, "pearl_pendant", "Pearl Pendant", K.ACCESSORY, NO_TEXT, 26000, {}, {"passives": [
+		_passive(&"charisma", "Pearl Pendant", "Charisma +12% to support healing, SP recovery and calls.", 12)]})
+	_piece(d, "pilots_chronograph", "Pilot’s Chronograph", K.ACCESSORY, NO_TEXT, 62500, {}, {"passives": [
+		_passive(&"accuracy", "Pilot’s Chronograph", "Accuracy +15 points.", 15)]})
+	_piece(d, "sapphire_band", "Sapphire Band", K.ACCESSORY, NO_TEXT, 78000, {}, {"passives": [
+		_passive(&"evasion_points", "Sapphire Band", "Evasion +9 points.", 9)]})
+	_piece(d, "platinum_tie_bar", "Platinum Tie Bar", K.ACCESSORY, NO_TEXT, 125000, {}, {"passives": [
+		_passive(&"crit_damage", "Platinum Tie Bar", "Critical damage +35%.", 35)]})
+	_piece(d, "emerald_brooch", "Emerald Brooch", K.ACCESSORY, NO_TEXT, 148000, {}, {"passives": [
+		_passive(&"charisma", "Emerald Brooch", "Charisma +22% to support healing, SP recovery and calls.", 22)]})
+	_piece(d, "black_diamond_ring", "Black Diamond Ring", K.ACCESSORY, NO_TEXT, 215000, {}, {"passives": [
+		_passive(&"bypass", "Black Diamond Ring", "Attacks ignore 15% of the target’s VIT.", 15)]})
+	_piece(d, "presidents_automatic", "President’s Automatic", K.ACCESSORY, NO_TEXT, 245000, {}, {"passives": [
+		_passive(&"bonus_action", "President’s Automatic", "12% chance of a bonus action after a normal action. Cannot chain.", 12)]})
 	_piece(d, "knicks_championship_ring", "Rooks Championship Ring (1973)", K.ACCESSORY,
 			"You’ve suffered enough.", 50000, {}, {"passives": [
 		_passive(&"immune", "Rooks Championship Ring", "Immunity to Despair.", 0, {"tags": [&"despair"]})]})
