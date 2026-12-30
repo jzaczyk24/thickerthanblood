@@ -7,8 +7,19 @@ extends Interactable
 @export var line: String = ""
 
 
+## A live service can take over a reserved entrance without two prompts.
+var service: Callable
+
+
 func _ready() -> void:
-	interacted.connect(func(_by: Node2D) -> void: _say())
+	interacted.connect(_use)
+
+
+func _use(by: Node2D) -> void:
+	if service.is_valid():
+		service.call(by)
+	else:
+		_say()
 
 
 func _say() -> void:

@@ -8,6 +8,8 @@ _Last updated: 2026-12-29._
 
 ## Active work
 
+Transit 01 on `feature/transit-01` connects the Q14 poles and adds DEV bus, subway and outdoor travel across slices. [Route and save guide](transit/TRANSIT01.md). Test with Party 01 after integration.
+
 FL02 on `claude/project-thread-6iiqjg` (PR 97): the systems preview merged (PR 96); ChatGPT's
 art and audio (PR 95) is wired in. A signed DEV build of `52257a4e` is made; James's play and
 listening pass is still to come. [Report](flushing/FL02_REPORT.md), [assets](flushing/FL02_ASSETS.md).

@@ -48,7 +48,6 @@ func setup(for_level: Level) -> void:
 	level = for_level
 	stop = stop_in(level.scene_file_path)
 	var world: Node = level.get_node(^"World")
-	var at := Vector2(stop["pole"][0], stop["pole"][1])
 	# The street's builder may have drawn the arrival spawn already.
 	if level.find_spawn(StringName(String(stop["spawn"]))) == null:
 		var spawn := SpawnPoint.new()
@@ -57,18 +56,30 @@ func setup(for_level: Level) -> void:
 		spawn.position = Vector2(stop["arrive"][0], stop["arrive"][1])
 		spawn.facing = Vector2.DOWN
 		world.add_child(spawn)
-	var pole := Interactable.new()
-	pole.name = "Q14Boarding"
-	pole.prompt_verb = "Wait for the Q14"
-	pole.position = at
-	var shape := CollisionShape2D.new()
+	for child: Node in world.get_children():
+		if child is BusStop and "Q14" in (child as BusStop).routes:
+			var pole := boarding_area(child as BusStop)
+			pole.prompt_verb = "Take the Q14"
+			pole.interacted.connect(func(by: Node2D) -> void:
+				if by == level.player:
+					ask())
+
+
+## Use the sign's own interaction area when present. A second, overlapping
+## target can steal the player's probe and show a dead "Check" prompt.
+static func boarding_area(signpost: BusStop) -> Interactable:
+	var pole := signpost.get_node_or_null(^"Interactable") as Interactable
+	if pole == null:
+		pole = Interactable.new()
+		pole.name = "Interactable"
+		signpost.add_child(pole)
+		pole.add_child(CollisionShape2D.new())
+	var shape := pole.get_child(0) as CollisionShape2D
 	var box := RectangleShape2D.new()
-	box.size = Vector2(36, 40)
+	box.size = Vector2(64, 40)
 	shape.shape = box
 	shape.position = Vector2(0, -12)
-	pole.add_child(shape)
-	world.add_child(pole)
-	pole.interacted.connect(func(_by: Node2D) -> void: ask())
+	return pole
 
 
 func ask() -> void:
