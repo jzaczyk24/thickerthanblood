@@ -10,8 +10,8 @@ const PLACES: Dictionary = {
 	"flushing": ["closed_palace", "flushing_dumplings", "flushing_electronics", "flushing_club",
 			"shanghai_johnnys", "kowloon_bakery", "wushu_tea", "arcade", "arcade_main", "modells", "marlowes",
 			"main_street_deli", "golden_dragon_bbq", "loading_court", "lirr_crossing"],
-	"jackson_heights": ["jackson_saris", "jackson_bakery", "jackson_heights_restaurant", "spice_lotus", "abuelas"],
-	"jamaica": ["jamaica_sneakers", "jamaica_records", "indoor_mall", "jamaica_storefront", "kingston_flame"],
+	"jackson_heights": ["jackson_saris", "jackson_bakery", "jackson_heights_restaurant", "spice_lotus", "abuelas", "roosevelt_grocery"],
+	"jamaica": ["jamaica_sneakers", "jamaica_records", "indoor_mall", "jamaica_storefront", "kingston_flame", "jamaica_grocery"],
 	"long_island_city": ["gantry_plaza", "lic_warehouse", "lic_works", "vernon_jackson_diner", "tio_pepes", "distefano_office"],
 	"malba": ["distefano_house"],
 }
@@ -152,10 +152,26 @@ func test_the_map_button_on_the_title_opens_the_picker() -> void:
 
 
 func test_astoria_shop_round_trips() -> void:
-	var street: String = _street("astoria")
+	await _round_trips("astoria", ["jupiter_diner", "taverna_athena", "prague_hall", "astoria_cafe"])
+
+
+func test_jackson_heights_shop_round_trips() -> void:
+	await _round_trips("jackson_heights", ["jackson_saris", "jackson_bakery", "spice_lotus", "abuelas", "roosevelt_grocery"])
+
+
+func test_jamaica_shop_round_trips() -> void:
+	await _round_trips("jamaica", ["jamaica_sneakers", "jamaica_records", "indoor_mall", "kingston_flame", "jamaica_grocery"])
+
+
+func test_lic_shop_round_trips() -> void:
+	await _round_trips("long_island_city", ["lic_works", "vernon_jackson_diner", "tio_pepes", "distefano_office"])
+
+
+func _round_trips(area: String, shops: Array[String]) -> void:
+	var street: String = _street(area)
 	tree.change_scene_to_file(street)
 	var outside: QueensStreet = await _wait_for(street) as QueensStreet
-	for shop: String in ["jupiter_diner", "taverna_athena", "prague_hall", "astoria_cafe"]:
+	for shop: String in shops:
 		var door: Door = outside.get_node("World/Door_" + shop)
 		var path: String = door.target_level
 		var at: Vector2 = door.position
@@ -168,10 +184,15 @@ func test_astoria_shop_round_trips() -> void:
 		if room == null:
 			return
 		player = room.get_node("World/Player")
-		assert_true(not player.test_move(player.global_transform, Vector2(0, -100)), shop + " aisle")
+		# Probe from the entrance itself: how far the held stick carried them
+		# in while the room loaded depends on frame pacing.
+		player.position = room.find_spawn(&"entrance").position
+		await physics_frames(2)
+		assert_true(not player.test_move(player.global_transform, Vector2(0, -100 if area == "astoria" else -60)), shop + " aisle")
 		assert_true(player.test_move(player.global_transform, Vector2(0, -180)), shop + " counter")
-		assert_true(player.test_move(player.global_transform, Vector2(-180, 0)), shop + " left")
-		assert_true(player.test_move(player.global_transform, Vector2(180, 0)), shop + " right")
+		var edge: float = player.position.x - 12.0
+		assert_true(player.test_move(player.global_transform, Vector2(-edge, 0)), shop + " left")
+		assert_true(player.test_move(player.global_transform, Vector2(edge, 0)), shop + " right")
 		# Let go as the door takes them: holding on walks away from the return spot.
 		var room_id: int = room.get_instance_id()
 		Input.action_press(&"move_down")
@@ -187,3 +208,126 @@ func test_astoria_shop_round_trips() -> void:
 		assert_eq(tree.current_scene, outside, shop)
 		player = outside.get_node("World/Player")
 		assert_true(player.position.distance_to(at + Vector2(0, 34)) < 14.0, shop)
+
+
+func test_jackson_teacher_is_reachable_between_tables() -> void:
+	var path := "res://src/levels/queens/jackson_heights_restaurant.tscn"
+	GameState.set_location(path, &"entrance")
+	tree.change_scene_to_file(path)
+	var room: Node = await _wait_for(path)
+	if room == null:
+		return
+	var player: Player = room.get_node("World/Player")
+	Input.action_press(&"move_right")
+	await physics_frames(24)
+	Input.action_release(&"move_right")
+	Input.action_press(&"move_up")
+	await physics_frames(62)
+	Input.action_release(&"move_up")
+	Input.action_press(&"move_right")
+	await physics_frames(12)
+	Input.action_release(&"move_right")
+	await physics_frames(2)
+	player.facing = Vector2.UP
+	assert_true(player.try_interact(), "owner reachable from entrance at %s" % player.position)
+	await physics_frames(2)
+	assert_true(room.get_node("DialogueBox").is_open(), "teacher dialogue opens")
+
+
+func test_jamaica_storefront_reaches_darius_from_the_door() -> void:
+	var street: String = _street("jamaica")
+	GameState.set_location(street, &"jamaica_storefront")
+	tree.change_scene_to_file(street)
+	var outside: QueensStreet = await _wait_for(street) as QueensStreet
+	var door: Door = outside.get_node("World/Door_jamaica_storefront")
+	Input.action_press(&"move_up")
+	var room: Node = await _wait_for(door.target_level)
+	Input.action_release(&"move_up")
+	if room == null:
+		return
+	var player: Player = room.get_node("World/Player")
+	Input.action_press(&"move_left")
+	await physics_frames(24)
+	Input.action_release(&"move_left")
+	Input.action_press(&"move_up")
+	await physics_frames(72)
+	Input.action_release(&"move_up")
+	await physics_frames(2)
+	assert_true(player.try_interact(), "reach Darius from the entrance")
+	await physics_frames(2)
+	assert_true(room.get_node("DialogueBox").is_open(), "storefront dialogue opens")
+
+
+func test_jamaica_stages_only_one_darius() -> void:
+	GameState.join_party(&"darius")
+	GameState.travel.set_order([&"player", &"darius"])
+	var path := "res://src/levels/queens/jamaica_storefront.tscn"
+	GameState.set_location(path, &"entrance")
+	tree.change_scene_to_file(path)
+	var room: Level = await _wait_for(path) as Level
+	if room == null:
+		return
+	var actor: Npc = room.get_node("World/Darius")
+	assert_true(actor.visible)
+	for follower: Follower in room.field_party.active():
+		if follower.get_meta(&"member") == &"darius":
+			assert_true(not follower.visible)
+	GameState.travel.set_order([&"darius", &"player"])
+	assert_true(not actor.visible and actor.collision_layer == 0)
+	GameState.travel.set_order([&"player", &"darius"])
+	assert_true(actor.visible and actor.collision_layer != 0)
+
+
+func test_lic_overlook_walk_and_return() -> void:
+	var street: String = _street("long_island_city")
+	GameState.set_location(street, &"gantry_plaza")
+	tree.change_scene_to_file(street)
+	var outside: QueensStreet = await _wait_for(street) as QueensStreet
+	var door: Door = outside.get_node("World/Door_gantry_plaza")
+	Input.action_press(&"move_up")
+	var deck: Node = await _wait_for(door.target_level)
+	Input.action_release(&"move_up")
+	if deck == null:
+		return
+	var player: Player = deck.get_node("World/Player")
+	assert_true(player.test_move(player.global_transform, Vector2(0, -150)), "rail stops the party")
+	for distance: int in [-400, 400]:
+		assert_true(not player.test_move(player.global_transform, Vector2(distance, 0)), "open boardwalk")
+	assert_true(GameState.encounter == null)
+	Input.action_press(&"move_down")
+	outside = await _wait_for(street) as QueensStreet
+	Input.action_release(&"move_down")
+	await physics_frames(6)
+	assert_eq(tree.current_scene, outside, "no bounce on 48th Ave")
+
+
+func test_lic_warehouse_stock_and_relocation_board() -> void:
+	var path := "res://src/levels/queens/lic_warehouse.tscn"
+	GameState.set_location(path, &"entrance")
+	tree.change_scene_to_file(path)
+	var room: Node = await _wait_for(path)
+	if room == null:
+		return
+	var stock: LootContainer = room.get_node("World/DariusStock")
+	assert_true(stock.art != null and not stock.visible)
+	assert_true(room.get_node("World/RelocationPlan").art != null)
+	GameState.set_flag(&"quest_paid_in_full", 2)
+	await physics_frames(2)
+	assert_true(stock.visible and stock.interactable.enabled)
+	GameState.set_flag(&"quest_paid_in_full", 3)
+	await physics_frames(2)
+	assert_true(not stock.visible and not stock.interactable.enabled)
+
+
+func test_painted_venue_walls_never_cover_the_art() -> void:
+	# The tile walls once drew over the painted back wall, hiding Darius's gloves.
+	for id: String in ["astoria_gym", "jackson_heights_restaurant", "jamaica_storefront", "lic_warehouse"]:
+		var room: Node = (load("res://src/levels/queens/%s.tscn" % id) as PackedScene).instantiate()
+		var walls := room.get_node(^"World/Buildings") as TileMapLayer
+		var painted: int = 0
+		for child: Node in room.get_children():
+			if child is Sprite2D:
+				painted += 1
+				assert_true((child as Sprite2D).z_index > walls.z_index, "%s: %s is behind the walls" % [id, child.name])
+		assert_true(painted > 0, id)
+		room.free()

@@ -174,5 +174,6 @@
    "every": 14
   }
  ],
- "north_extra": 8
+ "north_extra": 8,
+	"crowd": {"cast": "astoria", "crowding": 0.9, "subway": [{"street": "30th Ave", "at": "31st St", "dx": 6, "side": "south"}, {"street": "Broadway", "at": "31st St", "dx": -7, "side": "south"}], "bus_stops": [{"street": "Broadway", "at": "Steinway St", "dx": -13, "side": "south"}, {"street": "30th Ave", "at": "33rd St", "dx": 5}]}
 }

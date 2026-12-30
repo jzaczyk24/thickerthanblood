@@ -17,6 +17,18 @@ const BOX: Color = Color(0.62, 0.48, 0.3)
 
 func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(VENUES))
+	if "--lic-only" in OS.get_cmdline_user_args():
+		_lic_warehouse()
+		quit(0 if _ok else 1)
+		return
+	if "--jamaica-only" in OS.get_cmdline_user_args():
+		_jamaica_storefront()
+		quit(0 if _ok else 1)
+		return
+	if "--jackson-only" in OS.get_cmdline_user_args():
+		_jackson_heights_restaurant()
+		quit(0 if _ok else 1)
+		return
 	_astoria_gym()
 	if "--astoria-only" in OS.get_cmdline_user_args():
 		quit(0 if _ok else 1)
@@ -38,6 +50,18 @@ func _venue(root_name: String, size: Vector2i, music: StringName, script_path: S
 	_room(root_name, size, WEST if hood == "" else String(car.HOOD_DIR) + hood + ".tscn",
 			&"car_west" if hood == "" else venue, script_path)
 	_root.set(&"music_cue", music)
+
+
+## Painted venues: the tile walls drop under the art, which would otherwise be
+## hidden behind them. They keep their collision.
+func _art_over_walls() -> void:
+	var walls := _world.get_node(^"Buildings") as TileMapLayer
+	walls.z_index = -9
+	# The plain wall face left beside the art reads as the side walls do.
+	var width: int = walls.get_used_rect().size.x
+	for y: int in 3:
+		walls.set_cell(Vector2i(0, y), SOURCE, WALL_TOP)
+		walls.set_cell(Vector2i(width - 1, y), SOURCE, WALL_TOP)
 
 
 ## Preserve the venue's NPCs, challenge hooks and collision footprints.
@@ -72,6 +96,7 @@ func _astoria_gym() -> void:
 	Parts.add_feet(_root, _world, "SpeedBag", Rect2(153, 114, 14, 14))
 	_npc("Boxer", Vector2(6 * TILE, 7 * TILE), D + "queens_boxer.txt", 0, "PLACEHOLDER retired Astoria boxer")
 	_npc("SparringPartner", Vector2(10 * TILE, 6 * TILE), "", 0, "PLACEHOLDER sparring partner")
+	_art_over_walls()
 	_save(VENUES + "astoria_gym.tscn")
 
 
@@ -101,28 +126,90 @@ func _flushing_club() -> void:
 func _jackson_heights_restaurant() -> void:
 	var size := Vector2i(14, 10)
 	_venue("JacksonHeightsRestaurant", size, &"roosevelt_after_five", ROOM_SCRIPT, &"jackson_heights_restaurant")
+	# Fit the painted wall to the existing training counter and keep the exit exposed.
+	var back := Sprite2D.new()
+	back.name = "CoffeeCounter"
+	back.texture = load("res://assets/environment/jackson_heights/corner.png")
+	back.region_enabled = true
+	back.region_rect = Rect2(4, 631, 619, 619)
+	back.centered = false
+	back.position = Vector2(32, 0)
+	back.scale = Vector2(384, 288) / back.region_rect.size
+	back.z_index = -8
+	Parts.own(_root, _root, back)
 	for i: int in 3:
-		_block("Table%d" % (i + 1), Vector2((3 + i * 4) * TILE, 6 * TILE), Vector2(2 * TILE, 36), 28.0, FABRIC)
-	_block("Counter", Vector2(10 * TILE, 4 * TILE), Vector2(5 * TILE, 28), 26.0, WOOD)
-	_npc("Owner", Vector2(10 * TILE, 3 * TILE + 24), D + "queens_restaurant_owner.txt", 0, "PLACEHOLDER Jackson Heights restaurant owner", 32.0)
+		var at := Vector2((3 + i * 4) * TILE, 6 * TILE)
+		var table := Sprite2D.new()
+		table.name = "DiningSet%d" % (i + 1)
+		table.texture = load("res://assets/environment/jackson_heights/table.png")
+		table.offset.y = -table.texture.get_height() / 2.0
+		table.position = at
+		table.scale = Vector2(78, 44) / table.texture.get_size()
+		Parts.own(_root, _world, table)
+		Parts.add_feet(_root, _world, "Table%d" % (i + 1), Rect2(at - Vector2(32, 28), Vector2(64, 28)))
+	Parts.add_feet(_root, _world, "Counter", Rect2(240, 102, 160, 26))
+	var owner := _npc("Owner", Vector2(320, 120), D + "queens_restaurant_owner.txt", 0, "Restaurant owner", 32.0)
+	owner.set(&"frames", load(TOWNSFOLK % "deli_counter_guy"))
+	_art_over_walls()
 	_save(VENUES + "jackson_heights_restaurant.tscn")
+
+
+func _store_art() -> void:
+	# Align the lower counter edge with the original walkable floor at y=120.
+	for wall: bool in [true, false]:
+		var art := Sprite2D.new()
+		art.name = "Shelves" if wall else "Floor"
+		art.texture = load("res://assets/environment/jamaica/corner.png")
+		art.region_enabled = true
+		art.region_rect = Rect2(4, 631, 619, 346) if wall else Rect2(4, 977, 619, 273)
+		art.centered = false
+		art.position = Vector2(32, 0 if wall else 120)
+		art.scale = Vector2(448, 120 if wall else 232) / art.region_rect.size
+		art.z_index = -8
+		Parts.own(_root, _root, art)
+	Parts.add_feet(_root, _world, "EmptyShelves", Rect2(144, 96, 336, 24))
+	var gloves := Sprite2D.new()
+	gloves.name = "ShelfGloves"
+	gloves.texture = load("res://assets/environment/jamaica/gloves.png")
+	gloves.position = Vector2(210, 60)
+	gloves.scale = Vector2(42, 21) / gloves.texture.get_size()
+	gloves.z_index = -7
+	gloves.visible = false
+	Parts.own(_root, _world, gloves)
+	var gate := Node.new()
+	gate.name = "FlagGate"
+	gate.set_script(load(GATE_SCRIPT))
+	gate.set(&"show_if", &"darius_storefront_open")
+	gate.set(&"or_show_if", &"quest_paid_in_full_done")
+	Parts.own(_root, gloves, gate)
+
+
+func _haul_art(prop: Node2D, truck: bool) -> void:
+	var art := AtlasTexture.new()
+	art.atlas = load("res://assets/environment/jamaica/haul.png")
+	art.region = Rect2(60, 44, 1256, 648) if truck else Rect2(1698, 204, 394, 358)
+	prop.set(&"art", art)
+	prop.set(&"art_rect", Rect2(-72, -74, 144, 74) if truck else Rect2(-13, -24, 26, 24))
 
 
 ## Jamaica: Darius's storefront (Paid in Full) and the Jamaica teacher.
 func _jamaica_storefront() -> void:
 	var size := Vector2i(16, 12)
 	_venue("JamaicaStorefront", size, &"sutphin", STOREFRONT_SCRIPT, &"jamaica_storefront")
-	_block("EmptyShelves", Vector2(4 * TILE, 3 * TILE + 24), Vector2(5 * TILE, 20), 30.0, Color(0.45, 0.45, 0.5))
-	var darius: Node2D = _npc("Darius", Vector2(6 * TILE, 5 * TILE), D + "queens_darius_storefront.txt", 0, "PLACEHOLDER Darius (stand-in figure)")
+	_store_art()
+	var darius: Node2D = _npc("Darius", Vector2(192, 160), D + "queens_darius_storefront.txt", 0, "Darius")
+	darius.set(&"frames", load("res://assets/characters/darius/darius_frames.tres"))
 	_marker(darius, &"paid_in_full", [0, 5])
 	var tenant: Node2D = _npc("NextTenant", Vector2(8 * TILE, 5 * TILE), "", 0, "PLACEHOLDER next tenant")
+	tenant.set(&"frames", load(TOWNSFOLK % "electronics_clerk"))
 	var gate := Node.new()
 	gate.set_script(load(GATE_SCRIPT))
 	gate.name = "FlagGate"
 	gate.set(&"show_if", &"quest_paid_in_full")
 	gate.set(&"show_if_value", "5")
 	Parts.own(_root, tenant, gate)
-	_npc("Teacher", Vector2(13 * TILE, 4 * TILE), D + "queens_jamaica_teacher.txt", 0, "PLACEHOLDER Jamaica teacher")
+	var teacher := _npc("Teacher", Vector2(13 * TILE, 5 * TILE), D + "queens_jamaica_teacher.txt", 0, "PLACEHOLDER Jamaica teacher")
+	teacher.set(&"frames", load(TOWNSFOLK % "mechanic"))
 	# The morning after: four boxes on the floor and Darius's truck out front.
 	var haul := Node2D.new()
 	haul.set_script(load(HAUL_SCRIPT))
@@ -132,9 +219,12 @@ func _jamaica_storefront() -> void:
 	var world: Node2D = _world
 	_world = haul
 	for i: int in 4:
-		_prop("Box%d" % (i + 1), Rect2(Vector2((2 + i * 1.5) * TILE, 8 * TILE), Vector2(24, 20)), BOX, "box", true, true)
-	_prop("Truck", Rect2(Vector2(11 * TILE, 8 * TILE), Vector2(3 * TILE, 40)), Color(0.85, 0.85, 0.85), "Darius's truck", true, true)
+		var carton := _prop("Box%d" % (i + 1), Rect2(Vector2((2 + i * 1.5) * TILE, 8 * TILE), Vector2(24, 20)), BOX, "box", true, true)
+		_haul_art(carton, false)
+	var truck := _prop("Truck", Rect2(Vector2(11 * TILE, 8 * TILE), Vector2(3 * TILE, 40)), Color(0.85, 0.85, 0.85), "Darius's truck", true, true)
+	_haul_art(truck, true)
 	_world = world
+	_art_over_walls()
 	_save(VENUES + "jamaica_storefront.tscn")
 
 
@@ -143,22 +233,50 @@ func _jamaica_storefront() -> void:
 func _lic_warehouse() -> void:
 	var size := Vector2i(18, 12)
 	_venue("LicWarehouse", size, &"eminent_domain", ROOM_SCRIPT, &"lic_warehouse")
-	_prop("RelocationPlan", Rect2(Vector2(8 * TILE, 2 * TILE + 8), Vector2(3 * TILE, 20)), Color(0.9, 0.9, 0.8), "relocation plan", false)
+	var sheet: Texture2D = load("res://assets/environment/long_island_city/storage.png")
+	# Keep the original aisle and stage-two pickup clear of the back wall.
+	for wall: bool in [true, false]:
+		var art := Sprite2D.new()
+		art.name = "Racks" if wall else "Concrete"
+		art.texture = sheet
+		art.region_enabled = true
+		art.region_rect = Rect2(631, 4, 619, 252) if wall else Rect2(631, 256, 619, 367)
+		art.centered = false
+		art.position = Vector2(32, 0 if wall else 96)
+		art.scale = Vector2(512, 96 if wall else 256) / art.region_rect.size
+		art.z_index = -8
+		Parts.own(_root, _root, art)
+	var board := AtlasTexture.new()
+	board.atlas = sheet
+	board.region = Rect2(4, 631, 619, 619)
+	var plan := _prop("RelocationPlan", Rect2(256, 72, 96, 20), Color.WHITE, "relocation plan", false)
+	plan.set(&"art", board)
+	plan.set(&"art_rect", Rect2(-48, -74, 96, 74))
 	var tenant: Node2D = _npc("OlderTenant", Vector2(9 * TILE, 5 * TILE), D + "queens_lic_tenant.txt", 0, "PLACEHOLDER older tenant")
+	tenant.set(&"frames", load(TOWNSFOLK % "driveway_old_man"))
 	_marker(tenant, &"the_walking_stick", [0, 3])
 	for n: int in range(1, 4):
-		_npc("TenantMove%d" % n, Vector2((2 + n * 3) * TILE, 8 * TILE), D + "queens_lic_tenant_move_%d.txt" % n, 0,
+		var mover := _npc("TenantMove%d" % n, Vector2((2 + n * 3) * TILE, 8 * TILE), D + "queens_lic_tenant_move_%d.txt" % n, 0,
 				"PLACEHOLDER tenant moving out %d" % n)
+		var look: String = ["neighbor_a", "neighbor_b", "mechanic"][n - 1]
+		mover.set(&"frames", load(TOWNSFOLK % look))
 	_loot("DariusStock", Vector2(15 * TILE, 4 * TILE), &"darius_stock_pickup", "Darius's stock",
 			["res://data/items/quest/darius_stock.tres"])
 	var stock: Node = _world.get_node(^"DariusStock")
+	var carton := AtlasTexture.new()
+	carton.atlas = sheet
+	carton.region = Rect2(631, 631, 619, 619)
+	stock.set(&"art", carton)
+	stock.set(&"art_rect", Rect2(-17, -32, 34, 32))
 	var gate := Node.new()
 	gate.set_script(load(GATE_SCRIPT))
 	gate.name = "FlagGate"
 	gate.set(&"show_if", &"quest_paid_in_full")
 	gate.set(&"show_if_value", "2")
 	Parts.own(_root, stock, gate)
-	_npc("Teacher", Vector2(15 * TILE, 8 * TILE), D + "queens_lic_teacher.txt", 0, "PLACEHOLDER LIC teacher")
+	var teacher := _npc("Teacher", Vector2(15 * TILE, 8 * TILE), D + "queens_lic_teacher.txt", 0, "PLACEHOLDER LIC teacher")
+	teacher.set(&"frames", load(TOWNSFOLK % "driveway_man_1"))
+	_art_over_walls()
 	_save(VENUES + "lic_warehouse.tscn")
 
 

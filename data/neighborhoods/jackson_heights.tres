@@ -90,38 +90,45 @@ streets = Array[Dictionary]([{
 places = Array[Dictionary]([{
 "cell": Vector2i(41, 34),
 "id": "jackson_saris",
-"interior": "",
+"interior": "res://src/levels/queens/jackson_saris.tscn",
 "kind": "shop",
 "map": "jackson_heights",
 "name": "Sari shop"
 }, {
 "cell": Vector2i(138, 125),
 "id": "jackson_bakery",
-"interior": "",
+"interior": "res://src/levels/queens/jackson_bakery.tscn",
 "kind": "food",
 "map": "jackson_heights",
-"name": "Bakery"
+"name": "Dhaka Sweets"
 }, {
 "cell": Vector2i(47, 55),
 "id": "jackson_heights_restaurant",
 "interior": "",
 "kind": "venue",
 "map": "jackson_heights",
-"name": "Restaurant"
+"name": "La Esquina Colombiana"
 }, {
 "cell": Vector2i(84, 6),
 "id": "spice_lotus",
-"interior": "",
+"interior": "res://src/levels/queens/spice_lotus.tscn",
 "kind": "food",
 "map": "jackson_heights",
 "name": "Spice Lotus"
 }, {
 "cell": Vector2i(285, 125),
 "id": "abuelas",
-"interior": "",
+"interior": "res://src/levels/queens/abuelas.tscn",
 "kind": "food",
 "map": "jackson_heights",
 "name": "Abuela's Empanadas"
+}, {
+"cell": Vector2i(210, 125),
+"id": "roosevelt_grocery",
+"interior": "res://src/levels/queens/roosevelt_grocery.tscn",
+"kind": "shop",
+"map": "jackson_heights",
+"name": "Roosevelt Grocery"
 }])
 arrivals = Array[Dictionary]([{
 "id": "car",

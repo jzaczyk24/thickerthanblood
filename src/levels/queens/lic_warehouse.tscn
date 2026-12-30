@@ -1,121 +1,137 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://src/levels/neighborhood_level.gd" id="1_oxrio"]
-[ext_resource type="TileSet" path="res://assets/placeholder/tiles/street_tiles.tres" id="2_vibxn"]
-[ext_resource type="Script" path="res://src/world/door.gd" id="3_ypvmf"]
-[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="4_wvqgd"]
-[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="5_lqrr3"]
-[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="6_6it5h"]
-[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="7_osmyp"]
-[ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="8_wwxjn"]
-[ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="9_of15i"]
-[ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="10_iycwf"]
-[ext_resource type="PackedScene" path="res://src/world/props/loot_container.tscn" id="11_pyy8x"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="12_7icsc"]
-[ext_resource type="Resource" path="res://data/items/quest/darius_stock.tres" id="13_2qwt4"]
-[ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="14_n4u1i"]
-[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="15_fv5r4"]
-[ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="16_quluk"]
-[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="17_j6t7h"]
-[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="18_mqpau"]
-[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="19_v2m7m"]
+[ext_resource type="Script" path="res://src/levels/neighborhood_level.gd" id="1_osmyp"]
+[ext_resource type="TileSet" path="res://assets/placeholder/tiles/street_tiles.tres" id="2_wwxjn"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="3_of15i"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="4_iycwf"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="5_pyy8x"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="6_7icsc"]
+[ext_resource type="PackedScene" path="res://src/world/props/placeholder_block.tscn" id="7_2qwt4"]
+[ext_resource type="Script" path="res://src/world/props/story_prop.gd" id="8_n4u1i"]
+[ext_resource type="Texture2D" path="res://assets/environment/long_island_city/storage.png" id="9_fv5r4"]
+[ext_resource type="PackedScene" path="res://src/actors/npc/npc.tscn" id="10_quluk"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/driveway_old_man_frames.tres" id="11_j6t7h"]
+[ext_resource type="Script" path="res://src/world/neighborhood/quest_marker.gd" id="12_mqpau"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/neighbor_a_frames.tres" id="13_v2m7m"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/neighbor_b_frames.tres" id="14_0u04k"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/mechanic_frames.tres" id="15_ylgyw"]
+[ext_resource type="PackedScene" path="res://src/world/props/loot_container.tscn" id="16_501ro"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="17_8q6xs"]
+[ext_resource type="Resource" path="res://data/items/quest/darius_stock.tres" id="18_v4f3h"]
+[ext_resource type="Script" path="res://src/world/neighborhood/flag_gate.gd" id="19_02is0"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/townsfolk/driveway_man_1_frames.tres" id="20_iy8es"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="21_den0g"]
+[ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="22_hnxs1"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="23_xuanq"]
+[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="24_j5ydx"]
+[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="25_7opw3"]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0u04k"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4xwrt"]
 normal = Vector2(0, 1)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ylgyw"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8qsrm"]
 distance = -384.0
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_501ro"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ruxmp"]
 normal = Vector2(1, 0)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8q6xs"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_iv2j5"]
 normal = Vector2(-1, 0)
 distance = -576.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4f3h"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hfdny"]
 size = Vector2(64, 12)
 
-[node name="LicWarehouse" type="Node2D" unique_id=623682413]
-script = ExtResource("1_oxrio")
+[sub_resource type="AtlasTexture" id="AtlasTexture_up1va"]
+atlas = ExtResource("9_fv5r4")
+region = Rect2(4, 631, 619, 619)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gbga"]
+atlas = ExtResource("9_fv5r4")
+region = Rect2(631, 631, 619, 619)
+
+[node name="LicWarehouse" type="Node2D" unique_id=1329273640]
+script = ExtResource("1_osmyp")
 music_cue = &"eminent_domain"
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=743323365]
+[node name="Ground" type="TileMapLayer" parent="." unique_id=441433801]
 z_index = -10
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAgAAAABAAAAAAAAAAgAAAACAAAAAAAAAAgAAAADAAAAAAAAAAgAAAAEAAAAAAAAAAgAAAAFAAAAAAAAAAgAAAAGAAAAAAAAAAgAAAAHAAAAAAAAAAgAAAAIAAAAAAAAAAgAAAAJAAAAAAAAAAgAAAAKAAAAAAAAAAgAAAALAAAAAAAAAAgAAAAMAAAAAAAAAAgAAAANAAAAAAAAAAgAAAAOAAAAAAAAAAgAAAAPAAAAAAAAAAgAAAAQAAAAAAAAAAgAAAARAAAAAAAAAAgAAAAAAAEAAAAAAAgAAAABAAEAAAAAAAgAAAACAAEAAAAAAAgAAAADAAEAAAAAAAgAAAAEAAEAAAAAAAgAAAAFAAEAAAAAAAgAAAAGAAEAAAAAAAgAAAAHAAEAAAAAAAgAAAAIAAEAAAAAAAgAAAAJAAEAAAAAAAgAAAAKAAEAAAAAAAgAAAALAAEAAAAAAAgAAAAMAAEAAAAAAAgAAAANAAEAAAAAAAgAAAAOAAEAAAAAAAgAAAAPAAEAAAAAAAgAAAAQAAEAAAAAAAgAAAARAAEAAAAAAAgAAAAAAAIAAAAAAAgAAAABAAIAAAAAAAgAAAACAAIAAAAAAAgAAAADAAIAAAAAAAgAAAAEAAIAAAAAAAgAAAAFAAIAAAAAAAgAAAAGAAIAAAAAAAgAAAAHAAIAAAAAAAgAAAAIAAIAAAAAAAgAAAAJAAIAAAAAAAgAAAAKAAIAAAAAAAgAAAALAAIAAAAAAAgAAAAMAAIAAAAAAAgAAAANAAIAAAAAAAgAAAAOAAIAAAAAAAgAAAAPAAIAAAAAAAgAAAAQAAIAAAAAAAgAAAARAAIAAAAAAAgAAAAAAAMAAAAAAAgAAAABAAMAAAAAAAgAAAACAAMAAAAAAAgAAAADAAMAAAAAAAgAAAAEAAMAAAAAAAgAAAAFAAMAAAAAAAgAAAAGAAMAAAAAAAgAAAAHAAMAAAAAAAgAAAAIAAMAAAAAAAgAAAAJAAMAAAAAAAgAAAAKAAMAAAAAAAgAAAALAAMAAAAAAAgAAAAMAAMAAAAAAAgAAAANAAMAAAAAAAgAAAAOAAMAAAAAAAgAAAAPAAMAAAAAAAgAAAAQAAMAAAAAAAgAAAARAAMAAAAAAAgAAAAAAAQAAAAAAAgAAAABAAQAAAAAAAgAAAACAAQAAAAAAAgAAAADAAQAAAAAAAgAAAAEAAQAAAAAAAgAAAAFAAQAAAAAAAgAAAAGAAQAAAAAAAgAAAAHAAQAAAAAAAgAAAAIAAQAAAAAAAgAAAAJAAQAAAAAAAgAAAAKAAQAAAAAAAgAAAALAAQAAAAAAAgAAAAMAAQAAAAAAAgAAAANAAQAAAAAAAgAAAAOAAQAAAAAAAgAAAAPAAQAAAAAAAgAAAAQAAQAAAAAAAgAAAARAAQAAAAAAAgAAAAAAAUAAAAAAAgAAAABAAUAAAAAAAgAAAACAAUAAAAAAAgAAAADAAUAAAAAAAgAAAAEAAUAAAAAAAgAAAAFAAUAAAAAAAgAAAAGAAUAAAAAAAgAAAAHAAUAAAAAAAgAAAAIAAUAAAAAAAgAAAAJAAUAAAAAAAgAAAAKAAUAAAAAAAgAAAALAAUAAAAAAAgAAAAMAAUAAAAAAAgAAAANAAUAAAAAAAgAAAAOAAUAAAAAAAgAAAAPAAUAAAAAAAgAAAAQAAUAAAAAAAgAAAARAAUAAAAAAAgAAAAAAAYAAAAAAAgAAAABAAYAAAAAAAgAAAACAAYAAAAAAAgAAAADAAYAAAAAAAgAAAAEAAYAAAAAAAgAAAAFAAYAAAAAAAgAAAAGAAYAAAAAAAgAAAAHAAYAAAAAAAgAAAAIAAYAAAAAAAgAAAAJAAYAAAAAAAgAAAAKAAYAAAAAAAgAAAALAAYAAAAAAAgAAAAMAAYAAAAAAAgAAAANAAYAAAAAAAgAAAAOAAYAAAAAAAgAAAAPAAYAAAAAAAgAAAAQAAYAAAAAAAgAAAARAAYAAAAAAAgAAAAAAAcAAAAAAAgAAAABAAcAAAAAAAgAAAACAAcAAAAAAAgAAAADAAcAAAAAAAgAAAAEAAcAAAAAAAgAAAAFAAcAAAAAAAgAAAAGAAcAAAAAAAgAAAAHAAcAAAAAAAgAAAAIAAcAAAAAAAgAAAAJAAcAAAAAAAgAAAAKAAcAAAAAAAgAAAALAAcAAAAAAAgAAAAMAAcAAAAAAAgAAAANAAcAAAAAAAgAAAAOAAcAAAAAAAgAAAAPAAcAAAAAAAgAAAAQAAcAAAAAAAgAAAARAAcAAAAAAAgAAAAAAAgAAAAAAAgAAAABAAgAAAAAAAgAAAACAAgAAAAAAAgAAAADAAgAAAAAAAgAAAAEAAgAAAAAAAgAAAAFAAgAAAAAAAgAAAAGAAgAAAAAAAgAAAAHAAgAAAAAAAgAAAAIAAgAAAAAAAgAAAAJAAgAAAAAAAgAAAAKAAgAAAAAAAgAAAALAAgAAAAAAAgAAAAMAAgAAAAAAAgAAAANAAgAAAAAAAgAAAAOAAgAAAAAAAgAAAAPAAgAAAAAAAgAAAAQAAgAAAAAAAgAAAARAAgAAAAAAAgAAAAAAAkAAAAAAAgAAAABAAkAAAAAAAgAAAACAAkAAAAAAAgAAAADAAkAAAAAAAgAAAAEAAkAAAAAAAgAAAAFAAkAAAAAAAgAAAAGAAkAAAAAAAgAAAAHAAkAAAAAAAgAAAAIAAkAAAAAAAgAAAAJAAkAAAAAAAgAAAAKAAkAAAAAAAgAAAALAAkAAAAAAAgAAAAMAAkAAAAAAAgAAAANAAkAAAAAAAgAAAAOAAkAAAAAAAgAAAAPAAkAAAAAAAgAAAAQAAkAAAAAAAgAAAARAAkAAAAAAAgAAAAAAAoAAAAAAAgAAAABAAoAAAAAAAgAAAACAAoAAAAAAAgAAAADAAoAAAAAAAgAAAAEAAoAAAAAAAgAAAAFAAoAAAAAAAgAAAAGAAoAAAAAAAgAAAAHAAoAAAAAAAgAAAAIAAoAAAAAAAgAAAAJAAoAAAAAAAgAAAAKAAoAAAAAAAgAAAALAAoAAAAAAAgAAAAMAAoAAAAAAAgAAAANAAoAAAAAAAgAAAAOAAoAAAAAAAgAAAAPAAoAAAAAAAgAAAAQAAoAAAAAAAgAAAARAAoAAAAAAAgAAAAAAAsAAAAAAAgAAAABAAsAAAAAAAgAAAACAAsAAAAAAAgAAAADAAsAAAAAAAgAAAAEAAsAAAAAAAgAAAAFAAsAAAAAAAgAAAAGAAsAAAAAAAgAAAAHAAsAAAAAAAgAAAAIAAsAAAAAAAgAAAAJAAsAAAAAAAgAAAAKAAsAAAAAAAgAAAALAAsAAAAAAAgAAAAMAAsAAAAAAAgAAAANAAsAAAAAAAgAAAAOAAsAAAAAAAgAAAAPAAsAAAAAAAgAAAAQAAsAAAAAAAgAAAARAAsAAAAAAAgAAAA=")
-tile_set = ExtResource("2_vibxn")
+tile_set = ExtResource("2_wwxjn")
 
-[node name="Bounds" type="StaticBody2D" parent="." unique_id=809646258]
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=509283433]
 collision_mask = 0
 
-[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=214851283]
-shape = SubResource("WorldBoundaryShape2D_0u04k")
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1672428289]
+shape = SubResource("WorldBoundaryShape2D_4xwrt")
 
-[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=806975876]
-shape = SubResource("WorldBoundaryShape2D_ylgyw")
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=1353890308]
+shape = SubResource("WorldBoundaryShape2D_8qsrm")
 
-[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=71238923]
-shape = SubResource("WorldBoundaryShape2D_501ro")
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1011314757]
+shape = SubResource("WorldBoundaryShape2D_ruxmp")
 
-[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=193452701]
-shape = SubResource("WorldBoundaryShape2D_8q6xs")
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=933148620]
+shape = SubResource("WorldBoundaryShape2D_iv2j5")
 
-[node name="World" type="Node2D" parent="." unique_id=225539831]
+[node name="World" type="Node2D" parent="." unique_id=635791354]
 y_sort_enabled = true
 
-[node name="Buildings" type="TileMapLayer" parent="World" unique_id=1223687665]
+[node name="Buildings" type="TileMapLayer" parent="World" unique_id=1336580846]
+z_index = -9
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAMAAAAAAABAAYAAAANAAAAAAABAAYAAAAOAAAAAAABAAYAAAAPAAAAAAABAAYAAAAQAAAAAAABAAYAAAARAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAMAAEAAAABAAYAAAANAAEAAAABAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAQAAEAAAABAAYAAAARAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAMAAIAAAABAAYAAAANAAIAAAABAAYAAAAOAAIAAAACAAYAAAAPAAIAAAABAAYAAAAQAAIAAAABAAYAAAARAAIAAAABAAYAAAAAAAMAAAAAAAYAAAARAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAARAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAARAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAARAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAARAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAARAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAARAAkAAAAAAAYAAAAAAAoAAAAAAAYAAAARAAoAAAAAAAYAAAAAAAsAAAAAAAYAAAABAAsAAAAAAAYAAAACAAsAAAAAAAYAAAADAAsAAAAAAAYAAAAEAAsAAAAAAAYAAAAFAAsAAAAAAAYAAAAGAAsAAAAAAAYAAAAHAAsAAAAAAAYAAAAKAAsAAAAAAAYAAAALAAsAAAAAAAYAAAAMAAsAAAAAAAYAAAANAAsAAAAAAAYAAAAOAAsAAAAAAAYAAAAPAAsAAAAAAAYAAAAQAAsAAAAAAAYAAAARAAsAAAAAAAYAAAA=")
-tile_set = ExtResource("2_vibxn")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAMAAAAAAABAAYAAAANAAAAAAABAAYAAAAOAAAAAAABAAYAAAAPAAAAAAABAAYAAAAQAAAAAAABAAYAAAARAAAAAAAAAAYAAAAAAAEAAAAAAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAMAAEAAAABAAYAAAANAAEAAAABAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAQAAEAAAABAAYAAAARAAEAAAAAAAYAAAAAAAIAAAAAAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAMAAIAAAABAAYAAAANAAIAAAABAAYAAAAOAAIAAAACAAYAAAAPAAIAAAABAAYAAAAQAAIAAAABAAYAAAARAAIAAAAAAAYAAAAAAAMAAAAAAAYAAAARAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAARAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAARAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAARAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAARAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAARAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAARAAkAAAAAAAYAAAAAAAoAAAAAAAYAAAARAAoAAAAAAAYAAAAAAAsAAAAAAAYAAAABAAsAAAAAAAYAAAACAAsAAAAAAAYAAAADAAsAAAAAAAYAAAAEAAsAAAAAAAYAAAAFAAsAAAAAAAYAAAAGAAsAAAAAAAYAAAAHAAsAAAAAAAYAAAAKAAsAAAAAAAYAAAALAAsAAAAAAAYAAAAMAAsAAAAAAAYAAAANAAsAAAAAAAYAAAAOAAsAAAAAAAYAAAAPAAsAAAAAAAYAAAAQAAsAAAAAAAYAAAARAAsAAAAAAAYAAAA=")
+tile_set = ExtResource("2_wwxjn")
 
-[node name="ExitDoor" type="Area2D" parent="World" unique_id=1844863502]
+[node name="ExitDoor" type="Area2D" parent="World" unique_id=857383881]
 position = Vector2(288, 378)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
-script = ExtResource("3_ypvmf")
+script = ExtResource("3_of15i")
 target_level = "res://src/levels/queens/streets/long_island_city.tscn"
 target_spawn = &"lic_warehouse"
 
-[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=905469350]
-shape = SubResource("RectangleShape2D_v4f3h")
+[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=466566597]
+shape = SubResource("RectangleShape2D_hfdny")
 
-[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=1324149883]
+[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=1304638654]
 position = Vector2(288, 352)
-script = ExtResource("4_wvqgd")
+script = ExtResource("4_iycwf")
 id = &"entrance"
 facing = Vector2(0, -1)
 
-[node name="Player" parent="World" unique_id=640971808 instance=ExtResource("5_lqrr3")]
+[node name="Player" parent="World" unique_id=1065644707 instance=ExtResource("5_pyy8x")]
 unique_name_in_owner = true
 position = Vector2(288, 352)
 
-[node name="Alex" parent="World" unique_id=2053716518 node_paths=PackedStringArray("leader") instance=ExtResource("6_6it5h")]
+[node name="Alex" parent="World" unique_id=1441309124 node_paths=PackedStringArray("leader") instance=ExtResource("6_7icsc")]
 position = Vector2(288, 312)
 leader = NodePath("../Player")
 
-[node name="RelocationPlan" parent="World" unique_id=30528250 instance=ExtResource("7_osmyp")]
+[node name="RelocationPlan" parent="World" unique_id=733405240 instance=ExtResource("7_2qwt4")]
 unique_name_in_owner = true
 position = Vector2(304, 92)
-script = ExtResource("8_wwxjn")
+script = ExtResource("8_n4u1i")
 label_text = "relocation plan"
 solid = false
 interactive = false
 reach = Vector2(40, 40)
-art = null
-art_rect = Rect2(0, 0, 0, 0)
+art = SubResource("AtlasTexture_up1va")
+art_rect = Rect2(-48, -74, 96, 74)
 art_modulate = Color(1, 1, 1, 1)
 size = Vector2(96, 20)
 footprint_height = 20.0
-color = Color(0.9, 0.9, 0.8, 1)
+color = Color(1, 1, 1, 1)
 
-[node name="OlderTenant" parent="World" unique_id=105592294 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("9_of15i")]
+[node name="OlderTenant" parent="World" unique_id=647912432 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("10_quluk")]
 position = Vector2(288, 160)
 dialogue_path = "res://data/dialogue/queens_lic_tenant.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("11_j6t7h")
 
-[node name="DebugName" type="Label" parent="World/OlderTenant" unique_id=1217556718 groups=["debug_only"]]
+[node name="DebugName" type="Label" parent="World/OlderTenant" unique_id=637382831 groups=["debug_only"]]
 z_index = 50
 offset_left = -60.0
 offset_top = -64.0
@@ -127,18 +143,19 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER older tenant"
 horizontal_alignment = 1
 
-[node name="QuestMarker" type="Node2D" parent="World/OlderTenant" unique_id=72028195]
-script = ExtResource("10_iycwf")
+[node name="QuestMarker" type="Node2D" parent="World/OlderTenant" unique_id=1600105148]
+script = ExtResource("12_mqpau")
 quest_id = &"the_walking_stick"
 stages = Array[int]([0, 3])
 
-[node name="TenantMove1" parent="World" unique_id=1700352981 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("9_of15i")]
+[node name="TenantMove1" parent="World" unique_id=825013921 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("10_quluk")]
 position = Vector2(160, 256)
 dialogue_path = "res://data/dialogue/queens_lic_tenant_move_1.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("13_v2m7m")
 
-[node name="DebugName" type="Label" parent="World/TenantMove1" unique_id=1971463159 groups=["debug_only"]]
+[node name="DebugName" type="Label" parent="World/TenantMove1" unique_id=452072808 groups=["debug_only"]]
 z_index = 50
 offset_left = -60.0
 offset_top = -64.0
@@ -150,13 +167,14 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER tenant moving out 1"
 horizontal_alignment = 1
 
-[node name="TenantMove2" parent="World" unique_id=1762961300 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("9_of15i")]
+[node name="TenantMove2" parent="World" unique_id=599426661 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("10_quluk")]
 position = Vector2(256, 256)
 dialogue_path = "res://data/dialogue/queens_lic_tenant_move_2.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("14_0u04k")
 
-[node name="DebugName" type="Label" parent="World/TenantMove2" unique_id=1140598703 groups=["debug_only"]]
+[node name="DebugName" type="Label" parent="World/TenantMove2" unique_id=932821312 groups=["debug_only"]]
 z_index = 50
 offset_left = -60.0
 offset_top = -64.0
@@ -168,13 +186,14 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER tenant moving out 2"
 horizontal_alignment = 1
 
-[node name="TenantMove3" parent="World" unique_id=862652022 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("9_of15i")]
+[node name="TenantMove3" parent="World" unique_id=1278302709 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("10_quluk")]
 position = Vector2(352, 256)
 dialogue_path = "res://data/dialogue/queens_lic_tenant_move_3.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("15_ylgyw")
 
-[node name="DebugName" type="Label" parent="World/TenantMove3" unique_id=1110260394 groups=["debug_only"]]
+[node name="DebugName" type="Label" parent="World/TenantMove3" unique_id=1745183640 groups=["debug_only"]]
 z_index = 50
 offset_left = -60.0
 offset_top = -64.0
@@ -186,27 +205,31 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER tenant moving out 3"
 horizontal_alignment = 1
 
-[node name="DariusStock" parent="World" unique_id=820002049 instance=ExtResource("11_pyy8x")]
+[node name="DariusStock" parent="World" unique_id=1941868614 instance=ExtResource("16_501ro")]
 position = Vector2(480, 128)
 loot_id = &"darius_stock_pickup"
-contents = Array[ExtResource("12_7icsc")]([ExtResource("13_2qwt4")])
+contents = Array[ExtResource("17_8q6xs")]([ExtResource("18_v4f3h")])
 label_text = "Darius's stock"
+art = SubResource("AtlasTexture_4gbga")
+art_rect = Rect2(-17, -32, 34, 32)
 size = Vector2(28, 28)
 footprint_height = 16.0
 color = Color(0.5, 0.36, 0.24, 1)
+style = &"closet"
 
-[node name="FlagGate" type="Node" parent="World/DariusStock" unique_id=2084042230]
-script = ExtResource("14_n4u1i")
+[node name="FlagGate" type="Node" parent="World/DariusStock" unique_id=1611146002]
+script = ExtResource("19_02is0")
 show_if = &"quest_paid_in_full"
 show_if_value = "2"
 
-[node name="Teacher" parent="World" unique_id=1990857197 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("9_of15i")]
+[node name="Teacher" parent="World" unique_id=406338870 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("10_quluk")]
 position = Vector2(480, 256)
 dialogue_path = "res://data/dialogue/queens_lic_teacher.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
+frames = ExtResource("20_iy8es")
 
-[node name="DebugName" type="Label" parent="World/Teacher" unique_id=1295883914 groups=["debug_only"]]
+[node name="DebugName" type="Label" parent="World/Teacher" unique_id=1082111866 groups=["debug_only"]]
 z_index = 50
 offset_left = -60.0
 offset_top = -64.0
@@ -218,7 +241,7 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER LIC teacher"
 horizontal_alignment = 1
 
-[node name="GameCamera" parent="." unique_id=46303593 node_paths=PackedStringArray("target") instance=ExtResource("15_fv5r4")]
+[node name="GameCamera" parent="." unique_id=1551378018 node_paths=PackedStringArray("target") instance=ExtResource("21_den0g")]
 unique_name_in_owner = true
 limit_left = 0
 limit_top = 0
@@ -226,23 +249,42 @@ limit_right = 576
 limit_bottom = 384
 target = NodePath("../World/Player")
 
-[node name="DebugOverlay" parent="." unique_id=1770713369 node_paths=PackedStringArray("player") instance=ExtResource("16_quluk")]
+[node name="DebugOverlay" parent="." unique_id=1721753792 node_paths=PackedStringArray("player") instance=ExtResource("22_hnxs1")]
 player = NodePath("../World/Player")
 
-[node name="DialogueBox" parent="." unique_id=1678701462 node_paths=PackedStringArray("player") instance=ExtResource("17_j6t7h")]
+[node name="DialogueBox" parent="." unique_id=1911781196 node_paths=PackedStringArray("player") instance=ExtResource("23_xuanq")]
 unique_name_in_owner = true
 player = NodePath("../World/Player")
 
-[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=252663835 node_paths=PackedStringArray("player")]
-unique_name_in_owner = true
-layer = 60
-visible = false
-script = ExtResource("18_mqpau")
-player = NodePath("../World/Player")
-
-[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=646795448 node_paths=PackedStringArray("player")]
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=1307799693 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 layer = 60
 visible = false
-script = ExtResource("19_v2m7m")
+script = ExtResource("24_j5ydx")
 player = NodePath("../World/Player")
+
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1883914600 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+process_mode = 3
+layer = 60
+visible = false
+script = ExtResource("25_7opw3")
+player = NodePath("../World/Player")
+
+[node name="Racks" type="Sprite2D" parent="." unique_id=109945969]
+z_index = -8
+position = Vector2(32, 0)
+scale = Vector2(0.82714057, 0.3809524)
+texture = ExtResource("9_fv5r4")
+centered = false
+region_enabled = true
+region_rect = Rect2(631, 4, 619, 252)
+
+[node name="Concrete" type="Sprite2D" parent="." unique_id=1401153779]
+z_index = -8
+position = Vector2(32, 96)
+scale = Vector2(0.82714057, 0.6975477)
+texture = ExtResource("9_fv5r4")
+centered = false
+region_enabled = true
+region_rect = Rect2(631, 256, 619, 367)

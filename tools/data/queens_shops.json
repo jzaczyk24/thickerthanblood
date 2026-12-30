@@ -1,0 +1,15 @@
+{
+  "jupiter_diner": {"name": "Jupiter Diner", "look": "deli_counter_guy", "x": 192, "top": 126, "catalog": "whitestone_deli"},
+  "taverna_athena": {"name": "Taverna Athena", "look": "pizza_counter_guy", "x": 150, "top": 136, "items": ["spark_cola", "diet_spark", "chillsteep_lemon"]},
+  "prague_hall": {"name": "Prague Hall & Beer Garden", "look": "slice_man", "x": 192, "top": 140, "items": ["spark_cola", "spark_orange", "chillsteep_lemon"]},
+  "astoria_cafe": {"name": "Bakery Cafe", "look": "q14_woman", "x": 128, "top": 142, "items": ["blue_paper_coffee", "candy_bar", "chillsteep_peach"]},
+  "jackson_bakery": {"name": "Dhaka Sweets", "look": "porch_neighbor", "x": 192, "top": 126, "items": ["blue_paper_coffee", "candy_bar", "chillsteep_peach"]},
+  "spice_lotus": {"name": "Spice Lotus", "look": "barber", "x": 192, "top": 140, "items": ["chillsteep_peach", "chillsteep_raspberry", "spark_cola"]},
+  "abuelas": {"name": "Abuela’s Empanadas", "look": "communion_mother", "x": 192, "top": 146, "items": ["spark_orange", "spark_cola", "chillsteep_raspberry"]},
+  "roosevelt_grocery": {"name": "Roosevelt Grocery", "look": "bodega_clerk", "x": 150, "top": 150, "catalog": "whitestone_deli"},
+  "kingston_flame": {"name": "Kingston Flame", "look": "summit_guy_1", "x": 192, "top": 144, "items": ["spark_citrus", "spark_cola", "chillsteep_lemon"]},
+  "jamaica_grocery": {"name": "Jamaica Avenue Grocery", "look": "bodega_clerk", "x": 192, "top": 150, "catalog": "whitestone_deli"},
+  "vernon_jackson_diner": {"name": "Vernon-Jackson Diner", "look": "deli_counter_guy", "x": 320, "top": 132, "catalog": "whitestone_deli"},
+  "tio_pepes": {"name": "Tio Pepe’s", "look": "pizza_counter_guy", "x": 192, "top": 128, "items": ["spark_cola", "spark_citrus", "diet_spark"]},
+  "distefano_office": {"name": "DiStefano Construction", "look": "clothing_clerk", "x": 288, "top": 170, "items": ["blue_paper_coffee", "chips", "candy_bar", "spark_cola"]}
+}

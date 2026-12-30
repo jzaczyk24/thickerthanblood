@@ -44,9 +44,8 @@ func _show_list() -> void:
 	for entry: Dictionary in Slices.SLICES:
 		var id: StringName = entry["id"]
 		rows.append({"label": entry["label"], "note": entry["status"], "pick": _choose.bind(id)})
-	for hood: StringName in Slices.CUSTOM_HOODS:
-		rows.append({"label": "Custom party: %s" % String(Slices.find(hood)["label"]), "note": "choose who walks",
-				"pick": _show_custom.bind(hood)})
+	rows.append({"label": "Custom party", "note": "choose who walks, and where",
+			"pick": func() -> void: _show_custom(Slices.CUSTOM_HOODS[0])})
 	rows.append({"label": "Back", "note": "", "pick": _back})
 	_selected = 0
 	queue_redraw()
@@ -75,6 +74,8 @@ func _show_custom(hood: StringName, at: int = 0) -> void:
 				"note": "", "pick": _toggle.bind(id)})
 	rows.append({"label": "Leader: %s" % (person(_leader) if _cast.has(_leader) else "nobody"),
 			"note": "press to change", "pick": _next_leader})
+	rows.append({"label": "Where: %s" % String(Slices.find(hood)["label"]), "note": "press to change",
+			"pick": _next_hood})
 	for preset: Dictionary in Slices.PRESETS:
 		rows.append({"label": "Preset: %s" % preset["label"], "note": "", "pick": _preset.bind(preset["ids"])})
 	rows.append({"label": "Start", "note": "new game for this lineup", "pick": _start_custom})
@@ -117,6 +118,11 @@ func _next_leader() -> void:
 	_show_custom(_custom, _selected)
 
 
+func _next_hood() -> void:
+	var next: int = (Slices.CUSTOM_HOODS.find(_custom) + 1) % Slices.CUSTOM_HOODS.size()
+	_show_custom(Slices.CUSTOM_HOODS[next], _selected)
+
+
 func _preset(ids: Array) -> void:
 	_cast.assign(ids)
 	if not _cast.has(_leader):
@@ -132,10 +138,9 @@ func _start_custom() -> void:
 
 func _back() -> void:
 	if _custom != &"":
-		var was: StringName = _custom
 		_custom = &""
 		_show_list()
-		_selected = Slices.SLICES.size() + Slices.CUSTOM_HOODS.find(was)
+		_selected = Slices.SLICES.size()
 		return
 	if _asking != &"":
 		var at: StringName = _asking

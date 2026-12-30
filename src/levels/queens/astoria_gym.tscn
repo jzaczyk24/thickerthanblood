@@ -49,39 +49,40 @@ shader = ExtResource("14_ld5se")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vo4ua"]
 shader = ExtResource("14_ld5se")
 
-[node name="AstoriaGym" type="Node2D" unique_id=1086172131]
+[node name="AstoriaGym" type="Node2D" unique_id=733882057]
 script = ExtResource("1_ukd7g")
 music_cue = &"last_stop_on_the_n"
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=686299942]
+[node name="Ground" type="TileMapLayer" parent="." unique_id=967532322]
 z_index = -10
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAgAAAABAAAAAAAAAAgAAAACAAAAAAAAAAgAAAADAAAAAAAAAAgAAAAEAAAAAAAAAAgAAAAFAAAAAAAAAAgAAAAGAAAAAAAAAAgAAAAHAAAAAAAAAAgAAAAIAAAAAAAAAAgAAAAJAAAAAAAAAAgAAAAKAAAAAAAAAAgAAAALAAAAAAAAAAgAAAAMAAAAAAAAAAgAAAANAAAAAAAAAAgAAAAOAAAAAAAAAAgAAAAPAAAAAAAAAAgAAAAAAAEAAAAAAAgAAAABAAEAAAAAAAgAAAACAAEAAAAAAAgAAAADAAEAAAAAAAgAAAAEAAEAAAAAAAgAAAAFAAEAAAAAAAgAAAAGAAEAAAAAAAgAAAAHAAEAAAAAAAgAAAAIAAEAAAAAAAgAAAAJAAEAAAAAAAgAAAAKAAEAAAAAAAgAAAALAAEAAAAAAAgAAAAMAAEAAAAAAAgAAAANAAEAAAAAAAgAAAAOAAEAAAAAAAgAAAAPAAEAAAAAAAgAAAAAAAIAAAAAAAgAAAABAAIAAAAAAAgAAAACAAIAAAAAAAgAAAADAAIAAAAAAAgAAAAEAAIAAAAAAAgAAAAFAAIAAAAAAAgAAAAGAAIAAAAAAAgAAAAHAAIAAAAAAAgAAAAIAAIAAAAAAAgAAAAJAAIAAAAAAAgAAAAKAAIAAAAAAAgAAAALAAIAAAAAAAgAAAAMAAIAAAAAAAgAAAANAAIAAAAAAAgAAAAOAAIAAAAAAAgAAAAPAAIAAAAAAAgAAAAAAAMAAAAAAAgAAAABAAMAAAAAAAgAAAACAAMAAAAAAAgAAAADAAMAAAAAAAgAAAAEAAMAAAAAAAgAAAAFAAMAAAAAAAgAAAAGAAMAAAAAAAgAAAAHAAMAAAAAAAgAAAAIAAMAAAAAAAgAAAAJAAMAAAAAAAgAAAAKAAMAAAAAAAgAAAALAAMAAAAAAAgAAAAMAAMAAAAAAAgAAAANAAMAAAAAAAgAAAAOAAMAAAAAAAgAAAAPAAMAAAAAAAgAAAAAAAQAAAAAAAgAAAABAAQAAAAAAAgAAAACAAQAAAAAAAgAAAADAAQAAAAAAAgAAAAEAAQAAAAAAAgAAAAFAAQAAAAAAAgAAAAGAAQAAAAAAAgAAAAHAAQAAAAAAAgAAAAIAAQAAAAAAAgAAAAJAAQAAAAAAAgAAAAKAAQAAAAAAAgAAAALAAQAAAAAAAgAAAAMAAQAAAAAAAgAAAANAAQAAAAAAAgAAAAOAAQAAAAAAAgAAAAPAAQAAAAAAAgAAAAAAAUAAAAAAAgAAAABAAUAAAAAAAgAAAACAAUAAAAAAAgAAAADAAUAAAAAAAgAAAAEAAUAAAAAAAgAAAAFAAUAAAAAAAgAAAAGAAUAAAAAAAgAAAAHAAUAAAAAAAgAAAAIAAUAAAAAAAgAAAAJAAUAAAAAAAgAAAAKAAUAAAAAAAgAAAALAAUAAAAAAAgAAAAMAAUAAAAAAAgAAAANAAUAAAAAAAgAAAAOAAUAAAAAAAgAAAAPAAUAAAAAAAgAAAAAAAYAAAAAAAgAAAABAAYAAAAAAAgAAAACAAYAAAAAAAgAAAADAAYAAAAAAAgAAAAEAAYAAAAAAAgAAAAFAAYAAAAAAAgAAAAGAAYAAAAAAAgAAAAHAAYAAAAAAAgAAAAIAAYAAAAAAAgAAAAJAAYAAAAAAAgAAAAKAAYAAAAAAAgAAAALAAYAAAAAAAgAAAAMAAYAAAAAAAgAAAANAAYAAAAAAAgAAAAOAAYAAAAAAAgAAAAPAAYAAAAAAAgAAAAAAAcAAAAAAAgAAAABAAcAAAAAAAgAAAACAAcAAAAAAAgAAAADAAcAAAAAAAgAAAAEAAcAAAAAAAgAAAAFAAcAAAAAAAgAAAAGAAcAAAAAAAgAAAAHAAcAAAAAAAgAAAAIAAcAAAAAAAgAAAAJAAcAAAAAAAgAAAAKAAcAAAAAAAgAAAALAAcAAAAAAAgAAAAMAAcAAAAAAAgAAAANAAcAAAAAAAgAAAAOAAcAAAAAAAgAAAAPAAcAAAAAAAgAAAAAAAgAAAAAAAgAAAABAAgAAAAAAAgAAAACAAgAAAAAAAgAAAADAAgAAAAAAAgAAAAEAAgAAAAAAAgAAAAFAAgAAAAAAAgAAAAGAAgAAAAAAAgAAAAHAAgAAAAAAAgAAAAIAAgAAAAAAAgAAAAJAAgAAAAAAAgAAAAKAAgAAAAAAAgAAAALAAgAAAAAAAgAAAAMAAgAAAAAAAgAAAANAAgAAAAAAAgAAAAOAAgAAAAAAAgAAAAPAAgAAAAAAAgAAAAAAAkAAAAAAAgAAAABAAkAAAAAAAgAAAACAAkAAAAAAAgAAAADAAkAAAAAAAgAAAAEAAkAAAAAAAgAAAAFAAkAAAAAAAgAAAAGAAkAAAAAAAgAAAAHAAkAAAAAAAgAAAAIAAkAAAAAAAgAAAAJAAkAAAAAAAgAAAAKAAkAAAAAAAgAAAALAAkAAAAAAAgAAAAMAAkAAAAAAAgAAAANAAkAAAAAAAgAAAAOAAkAAAAAAAgAAAAPAAkAAAAAAAgAAAAAAAoAAAAAAAgAAAABAAoAAAAAAAgAAAACAAoAAAAAAAgAAAADAAoAAAAAAAgAAAAEAAoAAAAAAAgAAAAFAAoAAAAAAAgAAAAGAAoAAAAAAAgAAAAHAAoAAAAAAAgAAAAIAAoAAAAAAAgAAAAJAAoAAAAAAAgAAAAKAAoAAAAAAAgAAAALAAoAAAAAAAgAAAAMAAoAAAAAAAgAAAANAAoAAAAAAAgAAAAOAAoAAAAAAAgAAAAPAAoAAAAAAAgAAAAAAAsAAAAAAAgAAAABAAsAAAAAAAgAAAACAAsAAAAAAAgAAAADAAsAAAAAAAgAAAAEAAsAAAAAAAgAAAAFAAsAAAAAAAgAAAAGAAsAAAAAAAgAAAAHAAsAAAAAAAgAAAAIAAsAAAAAAAgAAAAJAAsAAAAAAAgAAAAKAAsAAAAAAAgAAAALAAsAAAAAAAgAAAAMAAsAAAAAAAgAAAANAAsAAAAAAAgAAAAOAAsAAAAAAAgAAAAPAAsAAAAAAAgAAAA=")
 tile_set = ExtResource("2_v8qgy")
 
-[node name="Bounds" type="StaticBody2D" parent="." unique_id=479521764]
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1614193304]
 collision_mask = 0
 
-[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1461109798]
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1475562837]
 shape = SubResource("WorldBoundaryShape2D_1jq81")
 
-[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=1671147852]
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=1167292000]
 shape = SubResource("WorldBoundaryShape2D_8sp4b")
 
-[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1719714278]
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=827747721]
 shape = SubResource("WorldBoundaryShape2D_skqfl")
 
-[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=1189752601]
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=1096338984]
 shape = SubResource("WorldBoundaryShape2D_f67aq")
 
-[node name="World" type="Node2D" parent="." unique_id=525319216]
+[node name="World" type="Node2D" parent="." unique_id=54765743]
 y_sort_enabled = true
 
-[node name="Buildings" type="TileMapLayer" parent="World" unique_id=1004114176]
+[node name="Buildings" type="TileMapLayer" parent="World" unique_id=767719471]
+z_index = -9
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAMAAAAAAABAAYAAAANAAAAAAABAAYAAAAOAAAAAAABAAYAAAAPAAAAAAABAAYAAAAAAAEAAAABAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAMAAEAAAABAAYAAAANAAEAAAABAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAAAAIAAAABAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAMAAIAAAABAAYAAAANAAIAAAABAAYAAAAOAAIAAAACAAYAAAAPAAIAAAABAAYAAAAAAAMAAAAAAAYAAAAPAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAAPAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAAPAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAAPAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAAPAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAAPAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAAPAAkAAAAAAAYAAAAAAAoAAAAAAAYAAAAPAAoAAAAAAAYAAAAAAAsAAAAAAAYAAAABAAsAAAAAAAYAAAACAAsAAAAAAAYAAAADAAsAAAAAAAYAAAAEAAsAAAAAAAYAAAAFAAsAAAAAAAYAAAAGAAsAAAAAAAYAAAAJAAsAAAAAAAYAAAAKAAsAAAAAAAYAAAALAAsAAAAAAAYAAAAMAAsAAAAAAAYAAAANAAsAAAAAAAYAAAAOAAsAAAAAAAYAAAAPAAsAAAAAAAYAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAYAAAABAAAAAAABAAYAAAACAAAAAAABAAYAAAADAAAAAAABAAYAAAAEAAAAAAABAAYAAAAFAAAAAAABAAYAAAAGAAAAAAABAAYAAAAHAAAAAAABAAYAAAAIAAAAAAABAAYAAAAJAAAAAAABAAYAAAAKAAAAAAABAAYAAAALAAAAAAABAAYAAAAMAAAAAAABAAYAAAANAAAAAAABAAYAAAAOAAAAAAABAAYAAAAPAAAAAAAAAAYAAAAAAAEAAAAAAAYAAAABAAEAAAABAAYAAAACAAEAAAABAAYAAAADAAEAAAABAAYAAAAEAAEAAAABAAYAAAAFAAEAAAABAAYAAAAGAAEAAAABAAYAAAAHAAEAAAABAAYAAAAIAAEAAAABAAYAAAAJAAEAAAABAAYAAAAKAAEAAAABAAYAAAALAAEAAAABAAYAAAAMAAEAAAABAAYAAAANAAEAAAABAAYAAAAOAAEAAAABAAYAAAAPAAEAAAAAAAYAAAAAAAIAAAAAAAYAAAABAAIAAAABAAYAAAACAAIAAAACAAYAAAADAAIAAAABAAYAAAAEAAIAAAABAAYAAAAFAAIAAAABAAYAAAAGAAIAAAACAAYAAAAHAAIAAAABAAYAAAAIAAIAAAABAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAABAAYAAAAMAAIAAAABAAYAAAANAAIAAAABAAYAAAAOAAIAAAACAAYAAAAPAAIAAAAAAAYAAAAAAAMAAAAAAAYAAAAPAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAAPAAQAAAAAAAYAAAAAAAUAAAAAAAYAAAAPAAUAAAAAAAYAAAAAAAYAAAAAAAYAAAAPAAYAAAAAAAYAAAAAAAcAAAAAAAYAAAAPAAcAAAAAAAYAAAAAAAgAAAAAAAYAAAAPAAgAAAAAAAYAAAAAAAkAAAAAAAYAAAAPAAkAAAAAAAYAAAAAAAoAAAAAAAYAAAAPAAoAAAAAAAYAAAAAAAsAAAAAAAYAAAABAAsAAAAAAAYAAAACAAsAAAAAAAYAAAADAAsAAAAAAAYAAAAEAAsAAAAAAAYAAAAFAAsAAAAAAAYAAAAGAAsAAAAAAAYAAAAJAAsAAAAAAAYAAAAKAAsAAAAAAAYAAAALAAsAAAAAAAYAAAAMAAsAAAAAAAYAAAANAAsAAAAAAAYAAAAOAAsAAAAAAAYAAAAPAAsAAAAAAAYAAAA=")
 tile_set = ExtResource("2_v8qgy")
 
-[node name="ExitDoor" type="Area2D" parent="World" unique_id=542334588]
+[node name="ExitDoor" type="Area2D" parent="World" unique_id=1463746798]
 position = Vector2(256, 378)
 collision_layer = 0
 collision_mask = 2
@@ -90,51 +91,51 @@ script = ExtResource("3_kh4ld")
 target_level = "res://src/levels/queens/streets/astoria.tscn"
 target_spawn = &"astoria_gym"
 
-[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=752066835]
+[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=1050271037]
 shape = SubResource("RectangleShape2D_ccisg")
 
-[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=611829132]
+[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=867691852]
 position = Vector2(256, 352)
 script = ExtResource("4_euy84")
 id = &"entrance"
 facing = Vector2(0, -1)
 
-[node name="Player" parent="World" unique_id=586602766 instance=ExtResource("5_bfc5s")]
+[node name="Player" parent="World" unique_id=831266747 instance=ExtResource("5_bfc5s")]
 unique_name_in_owner = true
 position = Vector2(256, 352)
 
-[node name="Alex" parent="World" unique_id=2035966090 node_paths=PackedStringArray("leader") instance=ExtResource("6_eo1ls")]
+[node name="Alex" parent="World" unique_id=2042480951 node_paths=PackedStringArray("leader") instance=ExtResource("6_eo1ls")]
 position = Vector2(256, 312)
 leader = NodePath("../Player")
 
-[node name="Ring" type="StaticBody2D" parent="World" unique_id=200940924]
+[node name="Ring" type="StaticBody2D" parent="World" unique_id=604647259]
 position = Vector2(320, 202)
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="World/Ring" unique_id=987898791]
+[node name="Shape" type="CollisionShape2D" parent="World/Ring" unique_id=1631115933]
 shape = SubResource("RectangleShape2D_sjw7h")
 
-[node name="HeavyBag" type="StaticBody2D" parent="World" unique_id=1420039546]
+[node name="HeavyBag" type="StaticBody2D" parent="World" unique_id=595051802]
 position = Vector2(96, 151)
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="World/HeavyBag" unique_id=394702269]
+[node name="Shape" type="CollisionShape2D" parent="World/HeavyBag" unique_id=1293386706]
 shape = SubResource("RectangleShape2D_0vipu")
 
-[node name="SpeedBag" type="StaticBody2D" parent="World" unique_id=1979944839]
+[node name="SpeedBag" type="StaticBody2D" parent="World" unique_id=1663276309]
 position = Vector2(160, 121)
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="World/SpeedBag" unique_id=887575553]
+[node name="Shape" type="CollisionShape2D" parent="World/SpeedBag" unique_id=1512670632]
 shape = SubResource("RectangleShape2D_lbkug")
 
-[node name="Boxer" parent="World" unique_id=1385334387 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("7_cgffn")]
+[node name="Boxer" parent="World" unique_id=1284207629 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("7_cgffn")]
 position = Vector2(192, 224)
 dialogue_path = "res://data/dialogue/queens_boxer.txt"
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
 
-[node name="DebugName" type="Label" parent="World/Boxer" unique_id=508132227 groups=["debug_only"]]
+[node name="DebugName" type="Label" parent="World/Boxer" unique_id=1627106219 groups=["debug_only"]]
 z_index = 50
 offset_left = -60.0
 offset_top = -64.0
@@ -146,12 +147,12 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER retired Astoria boxer"
 horizontal_alignment = 1
 
-[node name="SparringPartner" parent="World" unique_id=1111432850 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("7_cgffn")]
+[node name="SparringPartner" parent="World" unique_id=1114703040 node_paths=PackedStringArray("dialogue_box") instance=ExtResource("7_cgffn")]
 position = Vector2(320, 192)
 dialogue_box = NodePath("../../DialogueBox")
 start_facing = 0
 
-[node name="DebugName" type="Label" parent="World/SparringPartner" unique_id=990680138 groups=["debug_only"]]
+[node name="DebugName" type="Label" parent="World/SparringPartner" unique_id=671331724 groups=["debug_only"]]
 z_index = 50
 offset_left = -60.0
 offset_top = -64.0
@@ -163,7 +164,7 @@ theme_override_constants/outline_size = 3
 text = "PLACEHOLDER sparring partner"
 horizontal_alignment = 1
 
-[node name="GameCamera" parent="." unique_id=1509002292 node_paths=PackedStringArray("target") instance=ExtResource("8_c4fmc")]
+[node name="GameCamera" parent="." unique_id=1165648762 node_paths=PackedStringArray("target") instance=ExtResource("8_c4fmc")]
 unique_name_in_owner = true
 limit_left = 0
 limit_top = 0
@@ -171,21 +172,21 @@ limit_right = 512
 limit_bottom = 384
 target = NodePath("../World/Player")
 
-[node name="DebugOverlay" parent="." unique_id=1841023367 node_paths=PackedStringArray("player") instance=ExtResource("9_uoejd")]
+[node name="DebugOverlay" parent="." unique_id=430127665 node_paths=PackedStringArray("player") instance=ExtResource("9_uoejd")]
 player = NodePath("../World/Player")
 
-[node name="DialogueBox" parent="." unique_id=1342752127 node_paths=PackedStringArray("player") instance=ExtResource("10_kwxsv")]
+[node name="DialogueBox" parent="." unique_id=1528694945 node_paths=PackedStringArray("player") instance=ExtResource("10_kwxsv")]
 unique_name_in_owner = true
 player = NodePath("../World/Player")
 
-[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=1578152555 node_paths=PackedStringArray("player")]
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=834057268 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 layer = 60
 visible = false
 script = ExtResource("11_co82v")
 player = NodePath("../World/Player")
 
-[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1618837503 node_paths=PackedStringArray("player")]
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1603415989 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 process_mode = 3
 layer = 60
@@ -193,7 +194,7 @@ visible = false
 script = ExtResource("12_am6i4")
 player = NodePath("../World/Player")
 
-[node name="Back" type="Sprite2D" parent="." unique_id=808394520]
+[node name="Back" type="Sprite2D" parent="." unique_id=528619701]
 z_index = -8
 position = Vector2(32, 0)
 scale = Vector2(0.72374797, 0.5686591)
@@ -202,7 +203,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(631, 4, 619, 619)
 
-[node name="RingArt" type="Sprite2D" parent="." unique_id=735364878]
+[node name="RingArt" type="Sprite2D" parent="." unique_id=82236648]
 z_index = -6
 material = SubResource("ShaderMaterial_dojtt")
 position = Vector2(208, 80)
@@ -212,7 +213,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(7, 778, 613, 362)
 
-[node name="HeavyBagArt" type="Sprite2D" parent="." unique_id=1496168038]
+[node name="HeavyBagArt" type="Sprite2D" parent="." unique_id=1375882028]
 z_index = -6
 material = SubResource("ShaderMaterial_lobxm")
 position = Vector2(83, 62)
@@ -222,7 +223,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(710, 640, 148, 558)
 
-[node name="SpeedBagArt" type="Sprite2D" parent="." unique_id=1624626170]
+[node name="SpeedBagArt" type="Sprite2D" parent="." unique_id=759567840]
 z_index = -6
 material = SubResource("ShaderMaterial_vo4ua")
 position = Vector2(137, 79)

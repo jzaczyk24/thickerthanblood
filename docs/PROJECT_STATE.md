@@ -4,9 +4,27 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-29._
+_Last updated: 2026-12-30._
 
 ## Active work
+
+Queens Pedestrians (James, 2026-12-30) on `claude/project-thread-355ans`: PR 108's four casts
+walk Astoria, Jackson Heights, Jamaica and Long Island City (`tools/queens_crowd_builder.gd`,
+`crowd` in `tools/data/queens/*.json`, notes in [queens_crowds](queens_crowds/README.md)).
+Controller playtest pending. Open: stair art for the Astoria and Jamaica subway (drawn
+stand-in), elevated station stairs, moving traffic in these four streets.
+
+[Queens Environment Integration 01](levels/QUEENS01.md) (James, 2026-12-30) on
+`claude/project-thread-355ans`: PRs 105 to 107 stacked over main, hidden back walls and a Darius
+dead end fixed, thirteen counters selling, every neighborhood in the custom party start. Signed DEV
+build Queens01 for James's playtest; he merges. Malba production has not started.
+
+- [Long Island City field art](levels/LIC.md) on `art/lic-01` adds the waterfront overlook and four businesses, and repaints the warehouse. Controller review pending.
+
+- [Jamaica field art](levels/JAMAICA.md) on `art/jamaica-01` adds five walkable rooms and stages the Paid in Full gloves. Graphical controller review pending.
+
+- [Jackson Heights field art](levels/JACKSON_HEIGHTS.md) on `art/jackson-heights-01` adds five walkable rooms and refreshes the restaurant. Three proposed signs and graphical controller review remain open.
+- [Queens pedestrian casts](queens_crowds/README.md) ready for street integration. Set the director neighborhood before tree entry. Flushing remains the default.
 
 - [Astoria field art](levels/ASTORIA.md) on `art/astoria-01` adds four walkable rooms, gym art and residential facades. Controller review pending.
 

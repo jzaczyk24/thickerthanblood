@@ -362,6 +362,11 @@ func test_paid_in_full_takes_a_night_and_a_truck() -> void:
 	var haul: BoxHaul = tree.current_scene.get_node(^"World/BoxHaul")
 	assert_true(haul.visible)
 	assert_eq(haul.boxes().size(), 4)
+	var gloves: Sprite2D = tree.current_scene.get_node("World/ShelfGloves")
+	assert_true(not gloves.visible, "empty shelf before the invoice")
+	assert_true(haul.get_node("Truck").art != null)
+	for carton: StoryProp in haul.boxes():
+		assert_true(carton.art != null)
 	assert_true(not haul.load_box(), "nothing in hand")
 	for box: StoryProp in haul.boxes():
 		assert_true(haul.pick_up(BoxHaul.box_number(box)))
@@ -373,6 +378,7 @@ func test_paid_in_full_takes_a_night_and_a_truck() -> void:
 	assert_eq(lines[lines.size() - 1], "DARIUS: You see a price on ’em?")
 	assert_true(GameState.party.owns(PAID))
 	assert_true(GameState.is_flag_set(&"darius_storefront_open"))
+	assert_true(gloves.visible, "the gloves are the first thing on the shelf")
 
 
 func test_night_shift() -> void:

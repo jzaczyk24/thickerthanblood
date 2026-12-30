@@ -88,7 +88,7 @@ func _draw_base(node: Node2D, _rect: Rect2) -> void:
 
 func _draw_sidewalk(node: Node2D, part: Rect2) -> void:
 	node.draw_rect(part, SIDEWALK)
-	if style not in ["flushing", "astoria"]:
+	if style not in ["flushing", "astoria", "jackson_heights", "jamaica", "long_island_city"]:
 		return
 	# Expansion joints and scattered chips. Only detail the two visible strips.
 	var vertical := part.size.y > part.size.x
@@ -116,7 +116,7 @@ func _draw_road(node: Node2D, part: Rect2, whole: Rect2) -> void:
 	node.draw_rect(mine, ASPHALT)
 	var from: float = mine.position.y if down else mine.position.x
 	var to: float = mine.end.y if down else mine.end.x
-	if style in ["flushing", "astoria"]:
+	if style in ["flushing", "astoria", "jackson_heights", "jamaica", "long_island_city"]:
 		for t: int in range(int(from), int(to), 32):
 			var point := Vector2(road.position.x,t) if down else Vector2(t,road.position.y)
 			var normal := Vector2.RIGHT if down else Vector2.DOWN
@@ -154,6 +154,14 @@ func _draw_road(node: Node2D, part: Rect2, whole: Rect2) -> void:
 
 
 func _draw_paving(node: Node2D, rect: Rect2) -> void:
+	if style == "long_island_city" and rect.position.x == 16 * TILE:
+		for plank: int in range(0, int(rect.size.y), 8):
+			var timber := Color("745251").lightened(posmod(plank * 3, 7) * 0.014)
+			node.draw_rect(Rect2(rect.position + Vector2(0, plank), Vector2(rect.size.x, 8)), Color("392d38"))
+			node.draw_rect(Rect2(rect.position + Vector2(0, plank), Vector2(rect.size.x, 7)), timber)
+			for x: int in range(4, int(rect.size.x), 48):
+				node.draw_rect(Rect2(rect.position + Vector2(x, plank + 3), Vector2(2, 2)), Color("392d38"))
+		return
 	node.draw_rect(rect, PAVING)
 	var x: float = rect.position.x + TILE
 	while x < rect.end.x:
@@ -195,9 +203,15 @@ func _draw_block(node: Node2D, part: Rect2, whole: Rect2) -> void:
 		y += lot.y
 	if not is_equal_approx(part.end.y, whole.end.y):
 		return
-	if style == "astoria":
+	if style in ["astoria", "jackson_heights", "jamaica", "long_island_city"]:
 		# Clip the same run across chunk seams, including short end lots.
 		var row: Texture2D = preload("res://assets/environment/astoria/row.png")
+		if style == "jackson_heights":
+			row = preload("res://assets/environment/jackson_heights/row.png")
+		elif style == "jamaica":
+			row = preload("res://assets/environment/jamaica/row.png")
+		elif style == "long_island_city":
+			row = preload("res://assets/environment/long_island_city/row.png")
 		var height: float = minf(192.0, whole.size.y)
 		var start: float = part.position.x
 		while start < part.end.x:

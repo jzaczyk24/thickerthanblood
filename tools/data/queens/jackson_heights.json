@@ -97,7 +97,7 @@
  "car": {
   "street": "Roosevelt Ave",
   "at": "74th St",
-  "dx": 6
+  "dx": 6, "row": 2.1
  },
  "buildings": [
   {
@@ -108,27 +108,30 @@
    "to": "37th Ave",
    "side": "east",
    "t": 0.5,
-   "art": "jackson_saris",
-   "kind": "shop"
+   "kind": "shop",
+   "door": "jackson_saris",
+   "shop_tile": 0
   },
   {
    "id": "jackson_bakery",
-   "name": "Bakery",
+   "name": "Dhaka Sweets",
    "street": "Roosevelt Ave",
    "at": "77th St",
-   "dx": -6,
-   "art": "jackson_bakery",
-   "kind": "food"
+   "dx": -7,
+   "kind": "food",
+   "door": "jackson_bakery",
+   "shop_tile": 1
   },
   {
    "id": "jackson_heights_restaurant",
-   "name": "Restaurant",
+   "name": "La Esquina Colombiana",
    "street": "37th Rd",
    "at": "74th St",
    "dx": 7,
    "kind": "venue",
    "door": "jackson_heights_restaurant",
-   "sign": "RESTAURANT"
+   "shop_tile": 0,
+   "atlas": "corner"
   },
   {
    "id": "spice_lotus",
@@ -137,7 +140,9 @@
    "at": "75th St",
    "dx": 5,
    "kind": "food",
-   "sign": "SPICE LOTUS"
+   "door": "spice_lotus",
+   "shop_tile": 2,
+   "height": 6
   },
   {
    "id": "abuelas",
@@ -146,7 +151,19 @@
    "at": "80th St",
    "dx": 5,
    "kind": "food",
-   "sign": "ABUELA'S EMPANADAS"
+   "door": "abuelas",
+   "shop_tile": 3
+  },
+  {
+   "id": "roosevelt_grocery",
+   "name": "Roosevelt Grocery",
+   "street": "Roosevelt Ave",
+   "at": "78th St",
+   "dx": 10,
+   "kind": "shop",
+   "door": "roosevelt_grocery",
+   "shop_tile": 1,
+   "atlas": "corner"
   }
  ],
  "spans": [
@@ -157,5 +174,6 @@
    "to": "82nd St",
    "every": 14
   }
- ]
+ ],
+	"crowd": {"cast": "jackson_heights", "crowding": 1.25, "subway": [{"street": "Roosevelt Ave", "at": "74th St", "dx": 3, "side": "south"}, {"street": "Roosevelt Ave", "at": "82nd St", "dx": -4, "side": "south"}], "bus_stops": [{"street": "Roosevelt Ave", "at": "75th St", "dx": 5, "side": "south"}, {"street": "37th Ave", "at": "77th St", "dx": 5}]}
 }

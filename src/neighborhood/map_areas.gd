@@ -16,7 +16,7 @@ const VENUES: String = "res://src/levels/queens/"
 const AREAS: Dictionary[String, Array] = {
 	VENUES + "astoria_gym.tscn": ["Astoria", "Boxing gym", true],
 	VENUES + "flushing_club.tscn": ["Flushing", "Club", true],
-	VENUES + "jackson_heights_restaurant.tscn": ["Jackson Heights", "Restaurant", true],
+	VENUES + "jackson_heights_restaurant.tscn": ["Jackson Heights", "La Esquina Colombiana", true],
 	VENUES + "jamaica_storefront.tscn": ["Jamaica", "Darius's storefront", true],
 	VENUES + "lic_warehouse.tscn": ["Long Island City", "Warehouse", true],
 	VENUES + "ems_station.tscn": ["Queens", "EMS station", true],
