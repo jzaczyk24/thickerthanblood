@@ -43,6 +43,8 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(SCENE_DIR)
 	var failed: int = 0
 	for file: String in DirAccess.get_files_at(SOURCE_DIR):
+		if "--jackson-only" in OS.get_cmdline_user_args() and file != "jackson_heights.json":
+			continue
 		if not file.ends_with(".json"):
 			continue
 		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SOURCE_DIR + file))
@@ -218,7 +220,7 @@ func _buildings(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Re
 	for entry: Dictionary in data.get("buildings", []):
 		var road: Rect2i = rects[entry["street"]]
 		var wide: int = int(entry.get("wide", FRONT.x))
-		var tall: int = 7 if entry.has("shop_tile") else FRONT.y
+		var tall: int = int(entry.get("height", 7)) if entry.has("shop_tile") else FRONT.y
 		if entry.has("art"):
 			var probe: Node2D = (load(KIT + String(entry["art"]) + ".tscn") as PackedScene).instantiate()
 			var texture: Texture2D = (probe.get_node(^"Art") as Sprite2D).texture
@@ -251,7 +253,8 @@ func _buildings(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Re
 		var piece: Dictionary = {"name": String(entry["id"]).to_pascal_case(), "at": Vector2(foot * TILE), "door_x": 0.0}
 		if entry.has("shop_tile"):
 			piece["shop_tile"] = int(entry["shop_tile"])
-			piece["atlas"] = entry.get("atlas", "shops")
+			piece["atlas"] = "res://assets/environment/%s/%s.png" % [data["id"], entry.get("atlas", "shops")]
+			piece["height"] = tall * TILE
 		elif entry.has("art"):
 			piece["scene"] = entry["art"]
 		else:
@@ -261,7 +264,7 @@ func _buildings(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Re
 			piece["door"] = entry["door"]
 			piece["label"] = entry["name"]
 		plan["art"].append(piece)
-		var room: String = VENUES + String(entry["door"]) + ".tscn" if entry.has("shop_tile") and entry["kind"] == "food" else ""
+		var room: String = VENUES + String(entry["door"]) + ".tscn" if entry.has("shop_tile") and entry["kind"] in ["food", "shop"] else ""
 		plan["places"].append({"interior": room, "id": entry["id"], "name": entry["name"], "kind": entry["kind"], "cell": Vector2i(foot.x, foot.y)})
 
 
@@ -498,11 +501,12 @@ func _place(Parts: GDScript, root: Node, world: Node2D, piece: Dictionary, promp
 		var tile: int = piece["shop_tile"]
 		var shop := Sprite2D.new()
 		shop.name = piece["name"]
-		shop.texture = load("res://assets/environment/astoria/%s.png" % piece["atlas"])
+		shop.texture = load(piece["atlas"])
 		shop.region_enabled = true
-		shop.region_rect = Rect2(4 + (tile % 2) * 627, 4 + (tile / 2) * 627, 619, 619)
-		shop.offset.y = -309.5
-		shop.scale = Vector2.ONE * 224.0 / 619.0
+		var cell := shop.texture.get_size() / 2.0
+		shop.region_rect = Rect2(Vector2(tile % 2, tile / 2) * cell, cell).grow(-4)
+		shop.offset.y = -shop.region_rect.size.y / 2.0
+		shop.scale = Vector2(224, piece["height"]) / shop.region_rect.size
 		node = shop
 	elif piece.has("scene"):
 		node = (load(KIT + String(piece["scene"]) + ".tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)

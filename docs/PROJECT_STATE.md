@@ -4,9 +4,11 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-29._
+_Last updated: 2026-12-30._
 
 ## Active work
+
+- [Jackson Heights field art](levels/JACKSON_HEIGHTS.md) on `art/jackson-heights-01` adds five walkable rooms and refreshes the restaurant. Three proposed signs and graphical controller review remain open.
 
 - [Astoria field art](levels/ASTORIA.md) on `art/astoria-01` adds four walkable rooms, gym art and residential facades. Controller review pending.
 

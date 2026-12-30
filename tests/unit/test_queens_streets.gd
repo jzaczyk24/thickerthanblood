@@ -10,7 +10,7 @@ const PLACES: Dictionary = {
 	"flushing": ["closed_palace", "flushing_dumplings", "flushing_electronics", "flushing_club",
 			"shanghai_johnnys", "kowloon_bakery", "wushu_tea", "arcade", "arcade_main", "modells", "marlowes",
 			"main_street_deli", "golden_dragon_bbq", "loading_court", "lirr_crossing"],
-	"jackson_heights": ["jackson_saris", "jackson_bakery", "jackson_heights_restaurant", "spice_lotus", "abuelas"],
+	"jackson_heights": ["jackson_saris", "jackson_bakery", "jackson_heights_restaurant", "spice_lotus", "abuelas", "roosevelt_grocery"],
 	"jamaica": ["jamaica_sneakers", "jamaica_records", "indoor_mall", "jamaica_storefront", "kingston_flame"],
 	"long_island_city": ["gantry_plaza", "lic_warehouse", "lic_works", "vernon_jackson_diner", "tio_pepes", "distefano_office"],
 	"malba": ["distefano_house"],
@@ -152,10 +152,18 @@ func test_the_map_button_on_the_title_opens_the_picker() -> void:
 
 
 func test_astoria_shop_round_trips() -> void:
-	var street: String = _street("astoria")
+	await _round_trips("astoria", ["jupiter_diner", "taverna_athena", "prague_hall", "astoria_cafe"])
+
+
+func test_jackson_heights_shop_round_trips() -> void:
+	await _round_trips("jackson_heights", ["jackson_saris", "jackson_bakery", "spice_lotus", "abuelas", "roosevelt_grocery"])
+
+
+func _round_trips(area: String, shops: Array[String]) -> void:
+	var street: String = _street(area)
 	tree.change_scene_to_file(street)
 	var outside: QueensStreet = await _wait_for(street) as QueensStreet
-	for shop: String in ["jupiter_diner", "taverna_athena", "prague_hall", "astoria_cafe"]:
+	for shop: String in shops:
 		var door: Door = outside.get_node("World/Door_" + shop)
 		var path: String = door.target_level
 		var at: Vector2 = door.position
@@ -168,7 +176,7 @@ func test_astoria_shop_round_trips() -> void:
 		if room == null:
 			return
 		player = room.get_node("World/Player")
-		assert_true(not player.test_move(player.global_transform, Vector2(0, -100)), shop + " aisle")
+		assert_true(not player.test_move(player.global_transform, Vector2(0, -100 if area == "astoria" else -60)), shop + " aisle")
 		assert_true(player.test_move(player.global_transform, Vector2(0, -180)), shop + " counter")
 		assert_true(player.test_move(player.global_transform, Vector2(-180, 0)), shop + " left")
 		assert_true(player.test_move(player.global_transform, Vector2(180, 0)), shop + " right")
@@ -187,3 +195,27 @@ func test_astoria_shop_round_trips() -> void:
 		assert_eq(tree.current_scene, outside, shop)
 		player = outside.get_node("World/Player")
 		assert_true(player.position.distance_to(at + Vector2(0, 34)) < 14.0, shop)
+
+
+func test_jackson_teacher_is_reachable_between_tables() -> void:
+	var path := "res://src/levels/queens/jackson_heights_restaurant.tscn"
+	GameState.set_location(path, &"entrance")
+	tree.change_scene_to_file(path)
+	var room: Node = await _wait_for(path)
+	if room == null:
+		return
+	var player: Player = room.get_node("World/Player")
+	Input.action_press(&"move_right")
+	await physics_frames(24)
+	Input.action_release(&"move_right")
+	Input.action_press(&"move_up")
+	await physics_frames(62)
+	Input.action_release(&"move_up")
+	Input.action_press(&"move_right")
+	await physics_frames(12)
+	Input.action_release(&"move_right")
+	await physics_frames(2)
+	player.facing = Vector2.UP
+	assert_true(player.try_interact(), "owner reachable from entrance at %s" % player.position)
+	await physics_frames(2)
+	assert_true(room.get_node("DialogueBox").is_open(), "teacher dialogue opens")

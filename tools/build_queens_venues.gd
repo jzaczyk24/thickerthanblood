@@ -17,6 +17,10 @@ const BOX: Color = Color(0.62, 0.48, 0.3)
 
 func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(VENUES))
+	if "--jackson-only" in OS.get_cmdline_user_args():
+		_jackson_heights_restaurant()
+		quit(0 if _ok else 1)
+		return
 	_astoria_gym()
 	if "--astoria-only" in OS.get_cmdline_user_args():
 		quit(0 if _ok else 1)
@@ -101,10 +105,30 @@ func _flushing_club() -> void:
 func _jackson_heights_restaurant() -> void:
 	var size := Vector2i(14, 10)
 	_venue("JacksonHeightsRestaurant", size, &"roosevelt_after_five", ROOM_SCRIPT, &"jackson_heights_restaurant")
+	# Fit the painted wall to the existing training counter and keep the exit exposed.
+	var back := Sprite2D.new()
+	back.name = "CoffeeCounter"
+	back.texture = load("res://assets/environment/jackson_heights/corner.png")
+	back.region_enabled = true
+	back.region_rect = Rect2(4, 631, 619, 619)
+	back.centered = false
+	back.position = Vector2(32, 0)
+	back.scale = Vector2(384, 288) / back.region_rect.size
+	back.z_index = -8
+	Parts.own(_root, _root, back)
 	for i: int in 3:
-		_block("Table%d" % (i + 1), Vector2((3 + i * 4) * TILE, 6 * TILE), Vector2(2 * TILE, 36), 28.0, FABRIC)
-	_block("Counter", Vector2(10 * TILE, 4 * TILE), Vector2(5 * TILE, 28), 26.0, WOOD)
-	_npc("Owner", Vector2(10 * TILE, 3 * TILE + 24), D + "queens_restaurant_owner.txt", 0, "PLACEHOLDER Jackson Heights restaurant owner", 32.0)
+		var at := Vector2((3 + i * 4) * TILE, 6 * TILE)
+		var table := Sprite2D.new()
+		table.name = "DiningSet%d" % (i + 1)
+		table.texture = load("res://assets/environment/jackson_heights/table.png")
+		table.offset.y = -table.texture.get_height() / 2.0
+		table.position = at
+		table.scale = Vector2(78, 44) / table.texture.get_size()
+		Parts.own(_root, _world, table)
+		Parts.add_feet(_root, _world, "Table%d" % (i + 1), Rect2(at - Vector2(32, 28), Vector2(64, 28)))
+	Parts.add_feet(_root, _world, "Counter", Rect2(240, 102, 160, 26))
+	var owner := _npc("Owner", Vector2(320, 120), D + "queens_restaurant_owner.txt", 0, "Restaurant owner", 32.0)
+	owner.set(&"frames", load(TOWNSFOLK % "deli_counter_guy"))
 	_save(VENUES + "jackson_heights_restaurant.tscn")
 
 

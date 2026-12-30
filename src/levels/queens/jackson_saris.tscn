@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/neighborhood_level.gd" id="1_2ql6p"]
+[ext_resource type="TileSet" path="res://assets/placeholder/tiles/street_tiles.tres" id="2_xuvp4"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="3_0voi5"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="4_pnyws"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="5_a1ka0"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="6_k2cyn"]
+[ext_resource type="Texture2D" path="res://assets/environment/jackson_heights/rooms.png" id="7_8j1ge"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="8_5ko1u"]
+[ext_resource type="PackedScene" path="res://src/debug/debug_overlay.tscn" id="9_u87u1"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="10_ve3co"]
+[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="11_bph8e"]
+[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="12_hlwot"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vekd3"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bv3kp"]
+distance = -384.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_audyq"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mnyv0"]
+normal = Vector2(-1, 0)
+distance = -384.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_id0fq"]
+size = Vector2(384, 230)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c7oj5"]
+size = Vector2(40, 154)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_53b78"]
+size = Vector2(40, 154)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h0f7l"]
+size = Vector2(160, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vsfq"]
+size = Vector2(160, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p0ya8"]
+size = Vector2(64, 12)
+
+[node name="JacksonSaris" type="Node2D" unique_id=1005978589]
+script = ExtResource("1_2ql6p")
+music_cue = &"roosevelt_after_five"
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=386535738]
+z_index = -10
+tile_set = ExtResource("2_xuvp4")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1193113954]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1040346193]
+shape = SubResource("WorldBoundaryShape2D_vekd3")
+
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=1697447877]
+shape = SubResource("WorldBoundaryShape2D_bv3kp")
+
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1699237299]
+shape = SubResource("WorldBoundaryShape2D_audyq")
+
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=773437533]
+shape = SubResource("WorldBoundaryShape2D_mnyv0")
+
+[node name="World" type="Node2D" parent="." unique_id=567364282]
+y_sort_enabled = true
+
+[node name="Counter" type="StaticBody2D" parent="World" unique_id=1360282375]
+position = Vector2(192, 115)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="World/Counter" unique_id=1839346421]
+shape = SubResource("RectangleShape2D_id0fq")
+
+[node name="LeftSeats" type="StaticBody2D" parent="World" unique_id=1801829498]
+position = Vector2(20, 307)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="World/LeftSeats" unique_id=887630689]
+shape = SubResource("RectangleShape2D_c7oj5")
+
+[node name="RightSeats" type="StaticBody2D" parent="World" unique_id=1201865298]
+position = Vector2(364, 307)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="World/RightSeats" unique_id=1478206382]
+shape = SubResource("RectangleShape2D_53b78")
+
+[node name="LeftWall" type="StaticBody2D" parent="World" unique_id=1798899654]
+position = Vector2(80, 377)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="World/LeftWall" unique_id=1237845112]
+shape = SubResource("RectangleShape2D_h0f7l")
+
+[node name="RightWall" type="StaticBody2D" parent="World" unique_id=650837572]
+position = Vector2(304, 377)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="World/RightWall" unique_id=1833346203]
+shape = SubResource("RectangleShape2D_5vsfq")
+
+[node name="ExitDoor" type="Area2D" parent="World" unique_id=1178322554]
+position = Vector2(192, 378)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("3_0voi5")
+target_level = "res://src/levels/queens/streets/jackson_heights.tscn"
+target_spawn = &"jackson_saris"
+
+[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=1077986472]
+shape = SubResource("RectangleShape2D_p0ya8")
+
+[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=1120962237]
+position = Vector2(192, 330)
+script = ExtResource("4_pnyws")
+id = &"entrance"
+facing = Vector2(0, -1)
+
+[node name="Player" parent="World" unique_id=1873811394 instance=ExtResource("5_a1ka0")]
+unique_name_in_owner = true
+position = Vector2(192, 330)
+
+[node name="Alex" parent="World" unique_id=1551254606 node_paths=PackedStringArray("leader") instance=ExtResource("6_k2cyn")]
+position = Vector2(192, 290)
+leader = NodePath("../Player")
+
+[node name="DiningRoom" type="Sprite2D" parent="." unique_id=108971908]
+z_index = -1
+position = Vector2(192, 192)
+scale = Vector2(0.6203554, 0.6203554)
+texture = ExtResource("7_8j1ge")
+region_enabled = true
+region_rect = Rect2(4, 4, 619, 619)
+
+[node name="ExitMat" type="Polygon2D" parent="." unique_id=471217536]
+z_index = -1
+color = Color(0.39607844, 0.14901961, 0.21960784, 1)
+polygon = PackedVector2Array(160, 368, 224, 368, 224, 384, 160, 384)
+
+[node name="GameCamera" parent="." unique_id=2049722522 node_paths=PackedStringArray("target") instance=ExtResource("8_5ko1u")]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+limit_right = 384
+limit_bottom = 384
+target = NodePath("../World/Player")
+
+[node name="DebugOverlay" parent="." unique_id=2072138735 node_paths=PackedStringArray("player") instance=ExtResource("9_u87u1")]
+player = NodePath("../World/Player")
+
+[node name="DialogueBox" parent="." unique_id=1185036341 node_paths=PackedStringArray("player") instance=ExtResource("10_ve3co")]
+unique_name_in_owner = true
+player = NodePath("../World/Player")
+
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=1901676257 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+layer = 60
+visible = false
+script = ExtResource("11_bph8e")
+player = NodePath("../World/Player")
+
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=86179116 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+process_mode = 3
+layer = 60
+visible = false
+script = ExtResource("12_hlwot")
+player = NodePath("../World/Player")
