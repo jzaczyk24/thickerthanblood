@@ -462,7 +462,7 @@ func test_marlowes_has_two_walkable_departments_and_a_clear_aisle() -> void:
 		assert_true(player.try_interact())
 		await physics_frames(3)
 		var stock: PackedStringArray = room.shop_menu.get_options()
-		assert_true(stock[0].begins_with("Heavyweight hoodie" if left else "Lucky chain"))
+		assert_true(stock[0].begins_with("Heavyweight hoodie" if left else "Lucky Chain"))
 		var cash: int = GameState.money
 		var item: ItemData = load("res://data/equipment/clothing/heavyweight_hoodie.tres" if left
 				else "res://data/equipment/lucky_chain.tres")

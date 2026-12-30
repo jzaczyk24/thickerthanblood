@@ -231,7 +231,7 @@ func test_the_loop_on_a_gamepad_through_both_fights_and_a_reload() -> void:
 			break
 		await _tap(&"interact")
 	assert_true(shop.is_open(), "the shop opens")
-	if await _highlight(shop, "Lucky chain"):
+	if await _highlight(shop, "Lucky Chain"):
 		await _tap(&"interact")
 	assert_true(GameState.inventory.has(SHOPPING), "bought")
 	await _tap(&"cancel")
@@ -255,7 +255,7 @@ func test_the_loop_on_a_gamepad_through_both_fights_and_a_reload() -> void:
 		await _tap(&"move_right")
 	await _tap(&"interact")
 	assert_eq(menu.mode, ItemMenu.Mode.SLOT)
-	if await _highlight(menu, "Lucky chain"):
+	if await _highlight(menu, "Lucky Chain"):
 		await _tap(&"interact")
 	var alex: CharacterState = GameState.party.get_member(&"alex")
 	assert_true(alex.get_worn().any(func(g: EquipmentData) -> bool: return g.id == &"lucky_chain"),

@@ -8,6 +8,8 @@ _Last updated: 2026-12-29._
 
 ## Active work
 
+[Accessory copy](flushing/ACCESSORIES.md) on `content/accessory-copy` updates eight pieces on top of #101. The 29 additional designs await balance approval.
+
 [Accessories and fragrance](flushing/SHOPS.md#accessories-and-fragrance) on `feature/flushing-accessories` adds four stock updates at Marlowe’s, six knockoffs at Corpodega, personal gear and wearer-specific Charisma. Prices, new stock thresholds and combat tuning are ready for playtesting.
 
 [Hold the Door](flushing/SHOPS.md#hold-the-door) on `feature/marlowes-music` adds Marlowe’s store music and three rotating Darius and Sergio exchanges. Uses roster presence until Party 01 integrates.
