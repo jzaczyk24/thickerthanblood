@@ -43,6 +43,8 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(SCENE_DIR)
 	var failed: int = 0
 	for file: String in DirAccess.get_files_at(SOURCE_DIR):
+		if "--lic-only" in OS.get_cmdline_user_args() and file != "long_island_city.json":
+			continue
 		if "--jamaica-only" in OS.get_cmdline_user_args() and file != "jamaica.json":
 			continue
 		if "--jackson-only" in OS.get_cmdline_user_args() and file != "jackson_heights.json":
@@ -197,9 +199,9 @@ func _extras(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Rect2
 		var walk := Rect2i(WATER_DEPTH, road.position.y - 2, road.position.x - WATER_DEPTH, STREET + 4)
 		plan["open"].append(walk)
 		plan["paved"].append(walk)
-		plan["art"].append({"scene": "lic_gantry", "name": "Gantry", "at": Vector2(walk.position.x + 6, walk.position.y + 4) * TILE})
+		plan["art"].append({"scene": "lic_gantry", "name": "Gantry", "door": "gantry_plaza", "label": "Gantry Plaza", "at": Vector2(walk.position.x + 6, walk.position.y + 4) * TILE})
 		plan["places"].append({"id": "gantry_plaza", "name": "Gantry Plaza", "kind": "landmark",
-				"cell": Vector2i(walk.position.x + 6, walk.position.y + 5)})
+				"interior": VENUES + "gantry_plaza.tscn", "cell": Vector2i(walk.position.x + 6, walk.position.y + 5)})
 	for span: Dictionary in data.get("spans", []):
 		var road: Rect2i = rects[span["street"]]
 		var down: bool = road.size.y > road.size.x
@@ -267,7 +269,7 @@ func _buildings(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Re
 			piece["door"] = entry["door"]
 			piece["label"] = entry["name"]
 		plan["art"].append(piece)
-		var room: String = VENUES + String(entry["door"]) + ".tscn" if entry.has("shop_tile") and entry["kind"] in ["food", "shop", "landmark"] else ""
+		var room: String = VENUES + String(entry["door"]) + ".tscn" if entry.has("shop_tile") and entry["kind"] in ["food", "shop", "landmark", "office"] else ""
 		plan["places"].append({"interior": room, "id": entry["id"], "name": entry["name"], "kind": entry["kind"], "cell": Vector2i(foot.x, foot.y)})
 
 
@@ -506,7 +508,7 @@ func _place(Parts: GDScript, root: Node, world: Node2D, piece: Dictionary, promp
 		shop.name = piece["name"]
 		shop.texture = load(piece["atlas"])
 		shop.region_enabled = true
-		var cell := shop.texture.get_size() / 2.0
+		var cell := shop.texture.get_size() / Vector2(2, 1 if String(piece["atlas"]).ends_with("/truck.png") else 2)
 		shop.region_rect = Rect2(Vector2(tile % 2, tile / 2) * cell, cell).grow(-4)
 		shop.offset.y = -shop.region_rect.size.y / 2.0
 		shop.scale = Vector2(piece["width"], piece["height"]) / shop.region_rect.size

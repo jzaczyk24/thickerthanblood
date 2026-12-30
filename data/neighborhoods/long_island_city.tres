@@ -72,7 +72,7 @@ streets = Array[Dictionary]([{
 places = Array[Dictionary]([{
 "cell": Vector2i(22, 305),
 "id": "gantry_plaza",
-"interior": "",
+"interior": "res://src/levels/queens/gantry_plaza.tscn",
 "kind": "landmark",
 "map": "long_island_city",
 "name": "Gantry Plaza"
@@ -86,28 +86,28 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(197, 302),
 "id": "lic_works",
-"interior": "",
+"interior": "res://src/levels/queens/lic_works.tscn",
 "kind": "landmark",
 "map": "long_island_city",
-"name": "Works"
+"name": "Iron Works"
 }, {
 "cell": Vector2i(224, 240),
 "id": "vernon_jackson_diner",
-"interior": "",
+"interior": "res://src/levels/queens/vernon_jackson_diner.tscn",
 "kind": "food",
 "map": "long_island_city",
 "name": "Vernon-Jackson Diner"
 }, {
 "cell": Vector2i(38, 622),
 "id": "tio_pepes",
-"interior": "",
+"interior": "res://src/levels/queens/tio_pepes.tscn",
 "kind": "food",
 "map": "long_island_city",
 "name": "Tio Pepe's"
 }, {
 "cell": Vector2i(388, 384),
 "id": "distefano_office",
-"interior": "",
+"interior": "res://src/levels/queens/distefano_office.tscn",
 "kind": "office",
 "map": "long_island_city",
 "name": "DiStefano Construction"

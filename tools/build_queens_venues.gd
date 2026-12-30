@@ -17,6 +17,10 @@ const BOX: Color = Color(0.62, 0.48, 0.3)
 
 func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(VENUES))
+	if "--lic-only" in OS.get_cmdline_user_args():
+		_lic_warehouse()
+		quit(0 if _ok else 1)
+		return
 	if "--jamaica-only" in OS.get_cmdline_user_args():
 		_jamaica_storefront()
 		quit(0 if _ok else 1)
@@ -214,22 +218,49 @@ func _jamaica_storefront() -> void:
 func _lic_warehouse() -> void:
 	var size := Vector2i(18, 12)
 	_venue("LicWarehouse", size, &"eminent_domain", ROOM_SCRIPT, &"lic_warehouse")
-	_prop("RelocationPlan", Rect2(Vector2(8 * TILE, 2 * TILE + 8), Vector2(3 * TILE, 20)), Color(0.9, 0.9, 0.8), "relocation plan", false)
+	var sheet: Texture2D = load("res://assets/environment/long_island_city/storage.png")
+	# Keep the original aisle and stage-two pickup clear of the back wall.
+	for wall: bool in [true, false]:
+		var art := Sprite2D.new()
+		art.name = "Racks" if wall else "Concrete"
+		art.texture = sheet
+		art.region_enabled = true
+		art.region_rect = Rect2(631, 4, 619, 252) if wall else Rect2(631, 256, 619, 367)
+		art.centered = false
+		art.position = Vector2(32, 0 if wall else 96)
+		art.scale = Vector2(512, 96 if wall else 256) / art.region_rect.size
+		art.z_index = -8
+		Parts.own(_root, _root, art)
+	var board := AtlasTexture.new()
+	board.atlas = sheet
+	board.region = Rect2(4, 631, 619, 619)
+	var plan := _prop("RelocationPlan", Rect2(256, 72, 96, 20), Color.WHITE, "relocation plan", false)
+	plan.set(&"art", board)
+	plan.set(&"art_rect", Rect2(-48, -74, 96, 74))
 	var tenant: Node2D = _npc("OlderTenant", Vector2(9 * TILE, 5 * TILE), D + "queens_lic_tenant.txt", 0, "PLACEHOLDER older tenant")
+	tenant.set(&"frames", load(TOWNSFOLK % "driveway_old_man"))
 	_marker(tenant, &"the_walking_stick", [0, 3])
 	for n: int in range(1, 4):
-		_npc("TenantMove%d" % n, Vector2((2 + n * 3) * TILE, 8 * TILE), D + "queens_lic_tenant_move_%d.txt" % n, 0,
+		var mover := _npc("TenantMove%d" % n, Vector2((2 + n * 3) * TILE, 8 * TILE), D + "queens_lic_tenant_move_%d.txt" % n, 0,
 				"PLACEHOLDER tenant moving out %d" % n)
+		var look: String = ["neighbor_a", "neighbor_b", "mechanic"][n - 1]
+		mover.set(&"frames", load(TOWNSFOLK % look))
 	_loot("DariusStock", Vector2(15 * TILE, 4 * TILE), &"darius_stock_pickup", "Darius's stock",
 			["res://data/items/quest/darius_stock.tres"])
 	var stock: Node = _world.get_node(^"DariusStock")
+	var carton := AtlasTexture.new()
+	carton.atlas = sheet
+	carton.region = Rect2(631, 631, 619, 619)
+	stock.set(&"art", carton)
+	stock.set(&"art_rect", Rect2(-17, -32, 34, 32))
 	var gate := Node.new()
 	gate.set_script(load(GATE_SCRIPT))
 	gate.name = "FlagGate"
 	gate.set(&"show_if", &"quest_paid_in_full")
 	gate.set(&"show_if_value", "2")
 	Parts.own(_root, stock, gate)
-	_npc("Teacher", Vector2(15 * TILE, 8 * TILE), D + "queens_lic_teacher.txt", 0, "PLACEHOLDER LIC teacher")
+	var teacher := _npc("Teacher", Vector2(15 * TILE, 8 * TILE), D + "queens_lic_teacher.txt", 0, "PLACEHOLDER LIC teacher")
+	teacher.set(&"frames", load(TOWNSFOLK % "driveway_man_1"))
 	_save(VENUES + "lic_warehouse.tscn")
 
 

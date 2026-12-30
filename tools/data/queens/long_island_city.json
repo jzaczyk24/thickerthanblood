@@ -91,18 +91,22 @@
    "to": "Borden Ave",
    "side": "east",
    "t": 0.6,
-   "art": "lic_loading",
    "kind": "venue",
-   "door": "lic_warehouse"
+   "door": "lic_warehouse",
+   "shop_tile": 0,
+   "wide": 9,
+   "atlas": "storage"
   },
   {
    "id": "lic_works",
-   "name": "Works",
+   "name": "Iron Works",
    "street": "48th Ave",
    "at": "Vernon Blvd",
    "dx": -7,
-   "art": "lic_works",
-   "kind": "landmark"
+   "kind": "landmark",
+   "door": "lic_works",
+   "shop_tile": 3,
+   "wide": 8
   },
   {
    "id": "vernon_jackson_diner",
@@ -111,16 +115,20 @@
    "at": "Vernon Blvd",
    "dx": 6,
    "kind": "food",
-   "sign": "VERNON-JACKSON DINER"
+   "door": "vernon_jackson_diner",
+   "shop_tile": 0
   },
   {
    "id": "tio_pepes",
    "name": "Tio Pepe's",
    "street": "Borden Ave",
    "at": "5th St",
-   "dx": 6,
+   "dx": 5,
    "kind": "food",
-   "sign": "TIO PEPE'S"
+   "door": "tio_pepes",
+   "shop_tile": 0,
+   "atlas": "truck",
+   "wide": 8
   },
   {
    "id": "distefano_office",
@@ -129,7 +137,8 @@
    "at": "11th St",
    "dx": -6,
    "kind": "office",
-   "sign": "DISTEFANO CONSTRUCTION"
+   "door": "distefano_office",
+   "shop_tile": 2
   }
  ],
  "gantry": {

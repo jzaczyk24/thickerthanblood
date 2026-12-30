@@ -163,6 +163,10 @@ func test_jamaica_shop_round_trips() -> void:
 	await _round_trips("jamaica", ["jamaica_sneakers", "jamaica_records", "indoor_mall", "kingston_flame", "jamaica_grocery"])
 
 
+func test_lic_shop_round_trips() -> void:
+	await _round_trips("long_island_city", ["lic_works", "vernon_jackson_diner", "tio_pepes", "distefano_office"])
+
+
 func _round_trips(area: String, shops: Array[String]) -> void:
 	var street: String = _street(area)
 	tree.change_scene_to_file(street)
@@ -182,8 +186,9 @@ func _round_trips(area: String, shops: Array[String]) -> void:
 		player = room.get_node("World/Player")
 		assert_true(not player.test_move(player.global_transform, Vector2(0, -100 if area == "astoria" else -60)), shop + " aisle")
 		assert_true(player.test_move(player.global_transform, Vector2(0, -180)), shop + " counter")
-		assert_true(player.test_move(player.global_transform, Vector2(-180, 0)), shop + " left")
-		assert_true(player.test_move(player.global_transform, Vector2(180, 0)), shop + " right")
+		var edge: float = player.position.x - 12.0
+		assert_true(player.test_move(player.global_transform, Vector2(-edge, 0)), shop + " left")
+		assert_true(player.test_move(player.global_transform, Vector2(edge, 0)), shop + " right")
 		# Let go as the door takes them: holding on walks away from the return spot.
 		var room_id: int = room.get_instance_id()
 		Input.action_press(&"move_down")
@@ -267,3 +272,44 @@ func test_jamaica_stages_only_one_darius() -> void:
 	assert_true(not actor.visible and actor.collision_layer == 0)
 	GameState.travel.set_order([&"player", &"darius"])
 	assert_true(actor.visible and actor.collision_layer != 0)
+
+
+func test_lic_overlook_walk_and_return() -> void:
+	var street: String = _street("long_island_city")
+	GameState.set_location(street, &"gantry_plaza")
+	tree.change_scene_to_file(street)
+	var outside: QueensStreet = await _wait_for(street) as QueensStreet
+	var door: Door = outside.get_node("World/Door_gantry_plaza")
+	Input.action_press(&"move_up")
+	var deck: Node = await _wait_for(door.target_level)
+	Input.action_release(&"move_up")
+	if deck == null:
+		return
+	var player: Player = deck.get_node("World/Player")
+	assert_true(player.test_move(player.global_transform, Vector2(0, -150)), "rail stops the party")
+	for distance: int in [-400, 400]:
+		assert_true(not player.test_move(player.global_transform, Vector2(distance, 0)), "open boardwalk")
+	assert_true(GameState.encounter == null)
+	Input.action_press(&"move_down")
+	outside = await _wait_for(street) as QueensStreet
+	Input.action_release(&"move_down")
+	await physics_frames(6)
+	assert_eq(tree.current_scene, outside, "no bounce on 48th Ave")
+
+
+func test_lic_warehouse_stock_and_relocation_board() -> void:
+	var path := "res://src/levels/queens/lic_warehouse.tscn"
+	GameState.set_location(path, &"entrance")
+	tree.change_scene_to_file(path)
+	var room: Node = await _wait_for(path)
+	if room == null:
+		return
+	var stock: LootContainer = room.get_node("World/DariusStock")
+	assert_true(stock.art != null and not stock.visible)
+	assert_true(room.get_node("World/RelocationPlan").art != null)
+	GameState.set_flag(&"quest_paid_in_full", 2)
+	await physics_frames(2)
+	assert_true(stock.visible and stock.interactable.enabled)
+	GameState.set_flag(&"quest_paid_in_full", 3)
+	await physics_frames(2)
+	assert_true(not stock.visible and not stock.interactable.enabled)
