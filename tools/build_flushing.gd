@@ -609,6 +609,7 @@ func _build_room(room: String, spec: Dictionary = {}, title: String = "") -> boo
 	var root := Node2D.new()
 	if shop:
 		root.set_script(load(SHOP_DIR + "flushing_shop.gd"))
+		root.set(&"music_cue", StringName(spec.get("music", "")))
 		if spec.has("second"):
 			var second: Dictionary = spec["second"]
 			root.set(&"second_shop", _catalog(room + "_second", title + " · " + second["label"], second))

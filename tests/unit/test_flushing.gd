@@ -483,3 +483,50 @@ func _hold_action(action: StringName, ticks: int) -> void:
 	await physics_frames(ticks)
 	Input.action_release(action)
 	await physics_frames(3)
+
+
+func test_marlowes_music_and_banter_rotate_only_on_completed_visits() -> void:
+	var path: String = SHOPS + "marlowes.tscn"
+	var old_mute: bool = MusicManager.muted
+	var old_volume: float = MusicManager.music_volume
+	MusicManager.muted = false
+	MusicManager.music_volume = 1.0
+	var room: Level = await _open(path, &"entrance")
+	assert_eq(MusicManager.get_current_key(), &"hold_the_door")
+	await physics_frames(192)
+	var aside: CanvasLayer = room.get_node("MarlowesBanter")
+	assert_eq(aside.get(&"_speaker").text, "Sergio")
+	assert_true(GameState.party.get_member(&"darius") == null)
+	assert_eq(GameState.get_flag(&"marlowes_next_exchange", 0), 0)
+	GameState.join_party(&"darius")
+	for visit: int in 4:
+		room = await _open(path, &"entrance")
+		await physics_frames(192)
+		aside = room.get_node("MarlowesBanter")
+		assert_true(aside.visible and room.player.controls_enabled)
+		assert_eq(aside.get(&"_speaker").text, "Sergio" if visit == 1 else "Darius")
+		assert_eq(GameState.get_flag(&"marlowes_next_exchange", 0), visit % 3)
+		await physics_frames(176)
+		assert_eq(aside.get(&"_speaker").text, "Darius" if visit == 1 else "Sergio")
+		assert_eq(GameState.get_flag(&"marlowes_next_exchange"), (visit + 1) % 3)
+		if visit == 0 or visit == 3:
+			assert_eq(aside.get(&"_line").text, "Hold the door.")
+		await physics_frames(180)
+		assert_true(not room.has_node("MarlowesBanter"))
+	var snap: Dictionary = SaveGame.snapshot(GameState, room.player.position, Vector2.UP)
+	GameState.reset()
+	assert_true(SaveGame.restore(GameState, snap))
+	tree.change_scene_to_file(path)
+	await tree.scene_changed
+	room = await _wait_for(path)
+	assert_true(not room.has_node("MarlowesBanter"))
+	assert_eq(GameState.get_flag(&"marlowes_next_exchange"), 1)
+	assert_eq(MusicManager.get_current_key(), &"hold_the_door")
+	room = await _through(room, "ExitDoor")
+	assert_eq(MusicManager.get_current_key(), &"cash_only")
+	MusicManager.muted = true
+	room = await _open(path, &"entrance")
+	assert_true(not room.has_node("MarlowesBanter"))
+	assert_eq(GameState.get_flag(&"marlowes_next_exchange"), 1)
+	MusicManager.muted = old_mute
+	MusicManager.music_volume = old_volume

@@ -151,6 +151,7 @@ features = Array[Dictionary]([{
 "rect": Rect2(698, 390, 128, 40),
 "text": ""
 }])
+music_cue = &"hold_the_door"
 
 [node name="Bounds" type="StaticBody2D" parent="." unique_id=793850630]
 collision_mask = 0

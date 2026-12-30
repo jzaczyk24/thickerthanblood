@@ -4,6 +4,16 @@ Choose Development Slices → Flushing. From the Q14 at Union and Roosevelt, cro
 
 For Marlowe’s, walk east past Overtime Sports and Shanghai Johnny’s. Look for the burgundy marquee on the north side. Enter through the double doors. Follow the carpet to the far end and turn left for menswear or right for jewelry. The two counters have separate stock and share the party inventory.
 
+### Hold the Door
+
+For the three exchanges, use Pause → Development → Darius fights → on before entering. This DEV control also adds him to the roster. It changes combat selection, so use the Flushing slice for the playtest. This branch still draws Sergio and Alex in the field. Darius appears in the portrait strip. When Party 01 lands, switch the roster check to actual field attendance and verify solo Darius and absent Sergio.
+
+Leave the music audible. Walk around for six seconds after entering, then leave and return. The flute complaint, the five o’clock answer and the resignation joke rotate in order. The next index advances on the reply. Without Darius, Sergio complains once per save without advancing the pair’s rotation. Continue inside the store skips the entrance joke. The shop and map hide the strip while open.
+
+Cue 27 is an original 40-second loop in `assets/music/marlowes/` with 16 bars at 96 BPM. The supplementary manifest keeps the V3 soundtrack unchanged. The store crossfades back to Cash Only on Roosevelt.
+
+### Shopping
+
 Walk into a door or face it and press Interact (E or Space). Walk up to the register, face north and press Interact to shop. Cancel to leave the menu. Walk south over the arrow to return to the same block. Try buying tea, saving inside, then using Continue on the same slice and checking money, inventory and the exit.
 
 | Street | Store | Stock for this pass |
@@ -18,7 +28,7 @@ Walk into a door or face it and press Interact (E or Space). Walk up to the regi
 | Prince St between 38th and 39th | Golden Dragon BBQ | Soda and raspberry tea |
 | 41st Ave west of Main | Kowloon Bakery | Coffee, candy and tea |
 
-The food counters use existing items at existing prices. Signature dishes need a menu and balance decision. No new dialogue, quests or story gates. RKO Keith's remains shuttered. The arcade and nightclub retain their existing interiors.
+The food counters use existing items at existing prices. Signature dishes need a menu and balance decision. The Marlowe’s asides add no quests or story gates. RKO Keith's remains shuttered. The arcade and nightclub retain their existing interiors.
 
 ## Integration
 
@@ -42,3 +52,7 @@ Godot 4.8 headless with `--fixed-fps 60` and an isolated user directory passed 1
 ## Marlowe’s verification
 
 Godot 4.8 at fixed 60 FPS reported 1,286 passed and one failure in the Whitestone pizzeria music timing check. All 38 music tests passed at normal speed, including that check. The test process still logs certificate, dialogue and shutdown cleanup diagnostics. The nine-shop round trip and both department purchases passed. The extracted Mac DEV app passed signature verification and headless startup. Simulated movement in the packaged game data reached the store from the Main St 7 landing, bought the hoodie and lucky chain, and returned to the Marlowe’s sidewalk. Checked the marquee from the normal gameplay camera. No physical controller or four-person pass. Ad hoc signature only.
+
+## Music and banter verification
+
+Godot 4.8 headless with fixed 60 FPS passed 1,288 tests with zero failures. All 38 music tests also passed at normal speed. The runner still logged cleanup warnings on shutdown. In the exported pack, simulated input from the Main St landing produced four successive visits in order 1, 2, 3, 1 with Cash Only restored outside each time. Captured the first exchange in Godot with music. Verified ad hoc signature and headless startup of the extracted Mac app. No notarization or hardware controller check.

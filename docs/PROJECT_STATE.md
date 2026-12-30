@@ -8,6 +8,8 @@ _Last updated: 2026-12-29._
 
 ## Active work
 
+[Hold the Door](flushing/SHOPS.md#hold-the-door) on `feature/marlowes-music` adds Marlowe’s store music and three rotating Darius and Sergio exchanges. Uses roster presence until Party 01 integrates.
+
 [Flushing interiors](flushing/SHOPS.md) on `feature/marlowes` adds Marlowe’s department store to the eight walkable shops on Transit 01. Local DEV build for review. Check the four-person formation after Party 01 integration.
 
 Transit 01 on `feature/transit-01` connects the Q14 poles and adds DEV bus, subway and outdoor travel across slices. [Route and save guide](transit/TRANSIT01.md). Test with Party 01 after integration.

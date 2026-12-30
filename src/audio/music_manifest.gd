@@ -12,6 +12,7 @@ const DEFAULT_PATH: String = "res://assets/music/v3/cues.json"
 ## Supplementary manifests keep cue IDs stable across music revisions.
 const AUDITION_PATH: String = "res://assets/music/pt06/cues.json"
 const PT09_PATH: String = "res://assets/music/pt09/cues.json"
+const MARLOWES_PATH: String = "res://assets/music/marlowes/cues.json"
 const REQUIRED: PackedStringArray = ["id", "title", "bpm", "bars", "loop", "frames", "rate", "ogg"]
 
 var source_path: String = ""

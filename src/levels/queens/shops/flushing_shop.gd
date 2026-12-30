@@ -12,6 +12,7 @@ const Ped := preload("res://src/world/pedestrians/pedestrian.gd")
 
 
 func _ready() -> void:
+	var returning: bool = is_resuming()
 	super()
 	var floor_art := Sprite2D.new()
 	floor_art.name = "RoomArt"
@@ -31,6 +32,8 @@ func _ready() -> void:
 	if second_shop != null:
 		_add_counter(1, second_shop, second_staff, "2")
 	$World/ExitDoor.offer_prompt("Exit")
+	if music_cue == &"hold_the_door" and not returning:
+		add_child(preload("res://src/levels/queens/shops/marlowes_banter.gd").new())
 
 
 func _add_counter(index: int, stock: ShopData, frames: SpriteFrames, suffix: String) -> void:
