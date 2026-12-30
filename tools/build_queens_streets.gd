@@ -269,7 +269,9 @@ func _buildings(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Re
 			piece["door"] = entry["door"]
 			piece["label"] = entry["name"]
 		plan["art"].append(piece)
-		var room: String = VENUES + String(entry["door"]) + ".tscn" if entry.has("shop_tile") and entry["kind"] in ["food", "shop", "landmark", "office"] else ""
+		# Every front with a door has a room, so the map follows the party in.
+		var room: String = VENUES + String(entry["door"]) + ".tscn" if entry.has("door") else ""
+		assert(room == "" or ResourceLoader.exists(room), "%s: no room %s" % [entry["id"], room])
 		plan["places"].append({"interior": room, "id": entry["id"], "name": entry["name"], "kind": entry["kind"], "cell": Vector2i(foot.x, foot.y)})
 
 

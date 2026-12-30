@@ -79,7 +79,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(34, 588),
 "id": "lic_warehouse",
-"interior": "",
+"interior": "res://src/levels/queens/lic_warehouse.tscn",
 "kind": "venue",
 "map": "long_island_city",
 "name": "Warehouse"

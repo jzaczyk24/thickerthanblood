@@ -104,7 +104,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(47, 55),
 "id": "jackson_heights_restaurant",
-"interior": "",
+"interior": "res://src/levels/queens/jackson_heights_restaurant.tscn",
 "kind": "venue",
 "map": "jackson_heights",
 "name": "La Esquina Colombiana"

@@ -111,7 +111,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(391, 176),
 "id": "jamaica_storefront",
-"interior": "",
+"interior": "res://src/levels/queens/jamaica_storefront.tscn",
 "kind": "venue",
 "map": "jamaica",
 "name": "Darius's storefront"

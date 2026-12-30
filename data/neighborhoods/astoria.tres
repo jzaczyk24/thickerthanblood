@@ -116,7 +116,7 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(597, 265),
 "id": "astoria_gym",
-"interior": "",
+"interior": "res://src/levels/queens/astoria_gym.tscn",
 "kind": "venue",
 "map": "astoria",
 "name": "Boxing gym"
