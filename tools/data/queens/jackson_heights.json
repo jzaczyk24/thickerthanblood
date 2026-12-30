@@ -97,7 +97,7 @@
  "car": {
   "street": "Roosevelt Ave",
   "at": "74th St",
-  "dx": 6
+  "dx": 6, "row": 2.1
  },
  "buildings": [
   {

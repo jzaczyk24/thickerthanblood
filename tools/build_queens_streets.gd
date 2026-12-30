@@ -303,7 +303,7 @@ func _car(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Rect2i])
 	var dx: int = int(car["dx"])
 	var x: int = cross.end.x + dx if dx > 0 else cross.position.x + dx
 	plan["car"] = Vector2(x, road.position.y + 5) * TILE
-	plan["spawn"] = Vector2(x, road.position.y + 1.5) * TILE
+	plan["spawn"] = Vector2(x, road.position.y + float(car.get("row", 1.5))) * TILE
 	var arrive: Array = data["arrival"]
 	plan["arrival_name"] = "%s & %s" % arrive
 

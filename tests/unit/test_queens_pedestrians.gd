@@ -169,3 +169,22 @@ func test_a_discreet_walker_turns_back_at_the_end_and_flushing_stands() -> void:
 				break
 		assert_eq(person.path.is_empty(), not discreet)
 		crowd.free()
+
+
+## The elevated pillars line Roosevelt Avenue: the party arrives clear of them.
+func test_the_party_can_walk_along_the_street_from_every_arrival() -> void:
+	for area: String in CASTS:
+		var street: QueensStreet = await _street(area)
+		var start: Vector2 = street.player.global_position
+		for action: StringName in [&"move_left", &"move_right"]:
+			street.player.global_position = start
+			street.player.reset_physics_interpolation()
+			await physics_frames(2)
+			Input.action_press(action)
+			await physics_frames(150)
+			Input.action_release(action)
+			assert_true(absf(street.player.global_position.x - start.x) > 190.0,
+					"%s %s stopped after %.0f" % [area, action, absf(street.player.global_position.x - start.x)])
+		street.free()
+		_streets.clear()
+		await physics_frames(2)
