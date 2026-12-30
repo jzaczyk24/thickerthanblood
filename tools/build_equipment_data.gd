@@ -48,7 +48,8 @@ func _initialize() -> void:
 func _prototype() -> void:
 	_piece("", "track_jacket", "Track jacket", K.TOP, NO_TEXT, 800, {"defense": 2})
 	_piece("", "leather_jacket", "Leather jacket", K.TOP, NO_TEXT, 1500, {"defense": 5})
-	_piece("", "lucky_chain", "Lucky chain", K.ACCESSORY, NO_TEXT, 600, {"speed": 2, "max_stamina": 5})
+	_piece("", "lucky_chain", "Lucky Chain", K.ACCESSORY,
+			"Hasn't worked yet, but taking it off seems like a bad idea.", 600, {"speed": 2, "max_stamina": 5})
 
 
 ## What the brothers have on when they arrive in Whitestone
@@ -95,15 +96,18 @@ func _accessories() -> void:
 	var d: String = "accessories/"
 	_piece(d, "digital_shock_watch", "Digital Shock Watch", K.ACCESSORY, NO_TEXT, 3000, {}, {"passives": [
 		_passive(&"unarmed_damage", "Shock Watch", "+15% unarmed damage.", 15, {"affects": "Unarmed attacks"})]})
-	_piece(d, "swiss_automatic", "Swiss Automatic", K.ACCESSORY, NO_TEXT, 250000, {}, {"passives": [
+	_piece(d, "swiss_automatic", "Swiss Automatic", K.ACCESSORY,
+			"Nothing like wearing a museum piece on your wrist.", 250000, {}, {"passives": [
 		_passive(&"call_power", "Swiss Automatic",
 				"+20% to damage and recovery from Alex's calls. Fixed outcomes such as removing a foe stay fixed.",
 				20, {"benefits": [&"alex"], "affects": "Alex's calls"})]})
-	_piece(d, "gold_cuban_link", "Gold Cuban Link", K.ACCESSORY, NO_TEXT, 120000, {}, {"passives": [
+	_piece(d, "gold_cuban_link", "Gold Cuban Link", K.ACCESSORY,
+			"TBF you deserve to be punched in the face for wearing this.", 120000, {}, {"passives": [
 		_passive(&"threat", "Gold Cuban Link",
 				"Enemies are more likely to target the wearer when choosing their next target.", 2,
 				{"affects": "Enemy targeting"})]})
-	_piece(d, "mirrored_aviators", "Mirrored Aviators", K.ACCESSORY, NO_TEXT, 6000, {}, {"passives": [
+	_piece(d, "mirrored_aviators", "Mirrored Aviators", K.ACCESSORY,
+			"When you feel the need. The need....for speed.", 6000, {}, {"passives": [
 		_passive(&"immune", "Mirrored Aviators", "Immunity to Blind.", 0, {"tags": [&"blind"]})]})
 	_piece(d, "ems_trauma_shears", "EMS Trauma Shears", K.ACCESSORY, NO_TEXT, 2500, {}, {"passives": [
 		_passive(&"item_heal", "Trauma Shears", "Healing items used by the wearer restore 50% more HP.", 50,
@@ -112,13 +116,16 @@ func _accessories() -> void:
 		_passive(&"bonus_action", "Lucky Subway Token",
 				"10% chance of a bonus action after a normal action. Cannot chain.", 10,
 				{"affects": "Attack, skills, Guard, items"})]})
-	_piece(d, "diamond_studs", "Diamond Studs", K.ACCESSORY, NO_TEXT, 90000, {}, {"passives": [
+	_piece(d, "diamond_studs", "Diamond Studs", K.ACCESSORY,
+			"Real enough that nobody needs to know. Fake enough that nobody should ask.", 90000, {}, {"passives": [
 		_passive(&"crit_points", "Diamond Studs", "+10 percentage points to critical chance.", 10)]})
-	_piece(d, "rosary", "Rosary", K.ACCESSORY, NO_TEXT, 2000, {}, {"passives": [
+	_piece(d, "rosary", "Rosary", K.ACCESSORY,
+			"Can't hurt to get on the big guy's good side.", 2000, {}, {"passives": [
 		_passive(&"survive_fatal", "Rosary",
 				"Survive a fatal blow at 1 HP once per battle. Resolve before Tina spends charges on Emergency Response.",
 				0, {"group": &"rosary"})]})
-	_piece(d, "two_way_pager", "Two-Way Pager", K.ACCESSORY, NO_TEXT, 9000, {}, {"passives": [
+	_piece(d, "two_way_pager", "Two-Way Pager", K.ACCESSORY,
+			"Do you know the importance of one of these?", 9000, {}, {"passives": [
 		_passive(&"call_delay", "Two-Way Pager", "Backup arrives one turn sooner. Instant calls stay instant.", 1,
 				{"benefits": [&"alex"], "affects": "Alex's delayed calls",
 				"dormant_reason": "Every call in the phonebook is instant, and instant calls stay instant."})],
@@ -168,8 +175,9 @@ func _accessories() -> void:
 		_passive(&"charisma", "Emerald Brooch", "Charisma +22% to support healing, SP recovery and calls.", 22)]})
 	_piece(d, "black_diamond_ring", "Black Diamond Ring", K.ACCESSORY, NO_TEXT, 215000, {}, {"passives": [
 		_passive(&"bypass", "Black Diamond Ring", "Attacks ignore 15% of the target’s VIT.", 15)]})
-	_piece(d, "presidents_automatic", "President’s Automatic", K.ACCESSORY, NO_TEXT, 245000, {}, {"passives": [
-		_passive(&"bonus_action", "President’s Automatic", "12% chance of a bonus action after a normal action. Cannot chain.", 12)]})
+	_piece(d, "presidents_automatic", "Gold Calendar Automatic", K.ACCESSORY,
+			"Congratulations on your recent promotion to regional cocaine distributor.", 245000, {}, {"passives": [
+		_passive(&"bonus_action", "Gold Calendar Automatic", "12% chance of a bonus action after a normal action. Cannot chain.", 12)]})
 	_piece(d, "knicks_championship_ring", "Rooks Championship Ring (1973)", K.ACCESSORY,
 			"You’ve suffered enough.", 50000, {}, {"passives": [
 		_passive(&"immune", "Rooks Championship Ring", "Immunity to Despair.", 0, {"tags": [&"despair"]})]})

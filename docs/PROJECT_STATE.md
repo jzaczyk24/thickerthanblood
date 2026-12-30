@@ -8,6 +8,8 @@ _Last updated: 2026-12-29._
 
 ## Active work
 
+[Accessory copy](flushing/ACCESSORIES.md) on `content/accessory-copy` updates eight pieces on top of #101. The 29 additional designs await balance approval.
+
 Party 01 (James, 2026-12-29) on `claude/project-thread-6wmgvz`: a four-person traveling party,
 Formation menu and DEV custom lineups, with PR 98's Tina and
 Darius field art included. [Report](party/PARTY01_REPORT.md), ADR 0050. PR 100; James's playtest still to come. No Astoria work until then.
