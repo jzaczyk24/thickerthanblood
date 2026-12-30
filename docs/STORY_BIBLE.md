@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.17 · James Zaczyk**
+**Story bible · Draft 0.18 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -56,22 +56,22 @@ Viktor Volkov, the man across the table in 2002, personally shot and killed both
 
 - **The game opens in the past.** Play as the protagonist at about sixteen in the time leading up to his parents’ murders. His best friend’s father takes him in informally. The main story picks up in 2002.
 - **The brothers are both in their late twenties in 2002.** Both were sixteen in the prologue. Birth order is open.
-- **The adviser is a Latino New Yorker from Whitestone.** His family’s country of origin stays deliberately ambiguous.
+- **Sergio is a Latino New Yorker from Whitestone.** His family’s country of origin stays deliberately ambiguous.
 - **He wasn’t there.** He remembers his parents. Anything he knows about what happened inside the restaurant came from someone else.
 - **The first loss was incidental.** His parents were bystanders. A reveal that either parent was secretly the target would undo the premise.
 - **The friendship came first.** The two were best friends before the Don took him in.
 - **He makes the case for joining the business himself.** “I can move in spaces nobody else in the family can.” The Don accepts his argument and lets him in. He’s unhappy about it. The timing of that conversation is open.
-- **The brothers have distinct silhouettes in 2002.** The Don’s son wears a suit. The adviser is most comfortable in cargo pants, a hoodie and Nike Air Force 1s. Those are his own clothes, the same things he’d wear on a day off.
-- **The lead is an adviser who can fight.** He can speak for the family. His formal title and when he gets it are open.
+- **The brothers have distinct silhouettes in 2002.** The Don’s son wears a suit. Sergio is most comfortable in cargo pants, a hoodie and Nike Air Force 1s. Those are his own clothes, the same things he’d wear on a day off.
+- **The lead is an adviser who can fight.** He can speak for the family. His formal title is Chief of Staff to the Chairman; when he receives it remains open.
 - **The Don dies at the midpoint.** The same organization is responsible for both losses. Whether the same individual ordered both events is open.
 - **Queens in 2002 is the point of view.** New York still has its soul. It’s trying to figure out what that soul is. The Twin Towers are gone. One World Trade Center has yet to rise.
 - **The game is a 16-bit-style crime JRPG.** Three-quarter overhead exploration, turn-based fights with timed inputs, and food and drink that restore health. Restaurants, bodegas and carts all matter. Clothing bonuses and equipment remain open.
 
-The adviser is Sergio Morales. His brother is Alessandro “Alex” DiStefano. Their father is Ettore DiStefano. The playable boundaries in “Queens on foot” are established. Scene ideas and traversal times remain pitches.
+The protagonist is Sergio Morales. His brother is Alessandro “Alex” DiStefano. Their father is Ettore DiStefano. The playable boundaries in “Queens on foot” are established. Scene ideas and traversal times remain pitches.
 
 ## The brothers
 
-### The adviser · Player character
+### Sergio · Player character
 
 He’s good at figuring out what somebody can afford to give up. He can get a guy to take half of what he came for and walk out convinced he won. His blind spot is that he’s spent years doing the same math on his own place in the family.
 
@@ -117,19 +117,19 @@ He keeps making himself useful to a man who already considers him a son. When th
 
 A man the Don’s been trying to reach for a week called the house this morning and asked for the kid. They used to work Saturdays together. The man knows exactly whose house he called. He also knows which of the people living there once covered six Saturdays in a row so he could spend them with his daughter.
 
-**ADVISER**
+**SERGIO**
 I can move in spaces nobody else in the family can.
 
 **DON**
 What’d he want?
 
-**ADVISER**
+**SERGIO**
 Somebody to sit down with him. Hear his side of it.
 
 **DON**
 And if you hear it and you think he’s right?
 
-**ADVISER**
+**SERGIO**
 Then you’re gonna hear his side of it, too.
 
 The Don takes a minute.
@@ -137,13 +137,13 @@ The Don takes a minute.
 **DON**
 All right. Go see him.
 
-**ADVISER**
+**SERGIO**
 What’s the matter?
 
 **DON**
 I liked that you had people who’d call here for you.
 
-**ADVISER**
+**SERGIO**
 They still do.
 
 **DON**
@@ -471,18 +471,18 @@ Darius and Tina have spent half the night giving each other shit. It’s three i
 
 | Character | Role | How they play |
 | --- | --- | --- |
-| The adviser | Fully customizable protagonist | The player builds him to fill any role and can mix skills across roles. |
+| Sergio | Fully customizable protagonist | The player builds him to fill any role and can mix skills across roles. |
 | The Don’s son | Summoner | **Call for Backup** lets him pick a contact who comes through for the crew. |
 | Darius | Glass cannon | Exceptional speed and heavy damage. Low HP and vitality make getting caught expensive. |
 | Tina | Medic | Restores HP and gives allies temporary status buffs. |
 
 **Skills to try.** Darius opens with Limited Release for heavy first-turn damage. Double or Nothing stakes his next turn on a second hit. His contacts unlock wholesale gear. Tina’s Triage lets her set standing orders between turns, Stay With Me revives a fallen teammate and Scene Safe raises party defense. She can cover Darius when he takes a chance.
 
-### Can the adviser learn everything?
+### Can Sergio learn everything?
 
 **Open proposal.** Finish every side story and he can do everything. Let the player earn it one relationship at a time. Tina teaches him to patch somebody up. Darius teaches him how to get the jump on somebody. Eventually people who used to ask for his brother will take his call directly.
 
-**Balance idea to test.** Give him the whole list and one turn to spend. If Darius’s about to go down, the adviser can patch him up or finish the fight. Bring Tina and he can count on somebody else to keep Darius standing while he takes his shot.
+**Balance idea to test.** Give him the whole list and one turn to spend. If Darius’s about to go down, Sergio can patch him up or finish the fight. Bring Tina and he can count on somebody else to keep Darius standing while he takes his shot.
 
 ### Who picks up?
 
@@ -552,7 +552,7 @@ Darius and Tina have spent half the night giving each other shit. It’s three i
 
 **Proposed deal.** A group of small businesses leases a waterfront warehouse. The family controls the remaining years on the lease and has promised the tenants time to relocate. A developer will pay handsomely for early possession of the entire building. The Brighton Beach organization has already promised it can deliver the building empty. Viktor acts on its behalf.
 
-The Don wants replacement space secured before anybody signs. His son sees enough money in the offer to move every business twice over. The adviser knows one tenant who can’t afford to close for even a week. All three can be right about the numbers.
+The Don wants replacement space secured before anybody signs. His son sees enough money in the offer to move every business twice over. Sergio knows one tenant who can’t afford to close for even a week. All three can be right about the numbers.
 
 This gives the player a concrete job early on. Find out what it would take to move the tenants. After the murder, the player knows exactly whose livelihoods the brothers are bargaining with. Keep the property fictional and separate from the public park.
 
@@ -562,9 +562,9 @@ This gives the player a concrete job early on. Find out what it would take to mo
 | --- | --- | --- |
 | Prologue · Whitestone and Malba | Spend time with both parents and your best friend before the murders. | The house you’ve been visiting for years becomes home. |
 | I · Whitestone and Malba | Settle a neighborhood dispute with your brother. Get home in time for dinner. | Establish who gets to interrupt the Don and get away with it. |
-| II · The offer | Visit the tenants, chase down relocation promises and bring the family a deal that might work. | The Don backs the adviser over his son. The son has a good reason to be pissed. |
+| II · The offer | Visit the tenants, chase down relocation promises and bring the family a deal that might work. | The Don backs Sergio over his son. The son has a good reason to be pissed. |
 | III · Halfway | Lose the Don just as an agreement looks possible. Take the first call meant for him. | Both boys reach for the phone. Only one gets to answer as the boss. |
-| IV · The chair | Learn that Volkov himself pulled the trigger. Negotiate a truce for your brother while deciding what to tell him about the past. | The adviser starts withholding information. His brother recognizes it because they used to do it to their father together. |
+| IV · The chair | Learn that Volkov himself pulled the trigger. Negotiate a truce for your brother while deciding what to tell him about the past. | Sergio starts withholding information. His brother recognizes it because they used to do it to their father together. |
 | Interlude · The Last Free Night in Queens | Play all four separately before Gantry. | Each decides how to spend what could be their last evening home. |
 | V · Gantry Plaza | Return to the waterfront for the final confrontation. | Decide whether the brothers can still ask something of each other without making it an order. |
 
@@ -736,31 +736,31 @@ Give the player that choice. Either way, the Don drives him home and brings him 
 **BROTHER**
 You know you can buy a watch that isn't a toy right?
 
-**ADVISER**
+**SERGIO**
 Yeah but I can use this when I can't bring brass knuckles
 
 He keeps straightening his tie. You catch him trying not to smile.
 
-For the overhead sprites, give the suit a clean shoulder line and a narrow strip of shirt down the front. Give the adviser a bunched hood, wide cargo pockets and bright white sneakers. Put them side by side and check that you can tell them apart from behind.
+For the overhead sprites, give the suit a clean shoulder line and a narrow strip of shirt down the front. Give Sergio a bunched hood, wide cargo pockets and bright white sneakers. Put them side by side and check that you can tell them apart from behind.
 
 ### Chapter one · The good plates, Malba
 
-Start in control of the adviser, carrying a stack of plates across the Don’s kitchen. The brother is on the phone in the next room, promising somebody his father will take care of it. The Don is at the sink.
+Start in control of Sergio, carrying a stack of plates across the Don’s kitchen. The brother is on the phone in the next room, promising somebody his father will take care of it. The Don is at the sink.
 
 **DON**
 What’s he volunteering me for now?
 
-**ADVISER**
+**SERGIO**
 You want the version he’s gonna tell you or you want me to go find out?
 
 **DON**
 Put those down first. Your mother’ll kill me.
 
-The adviser puts the plates down. In the next room his brother is still talking. The player can go listen or stay and help dry.
+Sergio puts the plates down. In the next room his brother is still talking. The player can go listen or stay and help dry.
 
 If the player stays, the Don hands him another plate. Let them work in comfortable silence. The player remembers the last time they used the phone in this kitchen. Let “your mother” pass without comment.
 
-*Continuity choice.* This version introduces a living maternal figure in the Don’s household. Decide who she is and what the adviser calls her before keeping the line.
+*Continuity choice.* This version introduces a living maternal figure in the Don’s household. Decide who she is and what Sergio calls her before keeping the line.
 
 ### Finale · Gantry Plaza State Park
 
@@ -829,10 +829,10 @@ Sergio’s hands settle. The player has had **I Got You** for hours. Now Volkov 
 
 **The last hit.** Anyone can end it, even Tina alone on a counter. Leave the result on screen. Sergio gets his moment afterward regardless of whose turn it was. Leave Volkov’s fate open.
 
-*Ending still open.* Let the fight resolve the waterfront conflict. Give the brothers the last scene. One possible ending brings them back to the kitchen, where the new Don starts washing and the adviser picks up a towel.
+*Ending still open.* Let the fight resolve the waterfront conflict. Give the brothers the last scene. One possible ending brings them back to the kitchen, where the new Don starts washing and Sergio picks up a towel.
 
 ## Decisions for the next pass
 
-1. **What does the brother do when he gets the chair?** My pick is to have him ask for peace. It gives the adviser a job he’s uniquely qualified to do and every personal reason to hate.
+1. **What does the brother do when he gets the chair?** My pick is to have him ask for peace. It gives Sergio a job he’s uniquely qualified to do and every personal reason to hate.
 2. **What does he bring back from his parents’ place?** Pick one ordinary thing the player can find in the Don’s house twelve years later.
 3. **Family dinner.** Giulia's role and Sergio calling her Ma are established. Write the dinner scene and settle any remaining household details.
