@@ -169,3 +169,71 @@ func test_every_counter_sells_from_the_floor() -> void:
 			assert_true(item is ItemData and item.resource_path.begins_with("res://data/items/"), id + ": existing items only")
 		room.shop_menu.close()
 		await physics_frames(3)
+
+
+## Stands the leader just under [param target] and presses Interact.
+func _use(room: Level, at: Vector2) -> void:
+	room.player.global_position = at + Vector2(0, 34)
+	room.player.reset_physics_interpolation()
+	room.player.facing = Vector2.UP
+	await physics_frames(3)
+	assert_true(room.player.try_interact(), "something answers at %s" % at)
+	await physics_frames(2)
+
+
+## Reads a conversation through, taking the first choice.
+func _read(room: Level) -> void:
+	for i: int in 60:
+		if not room.dialogue_box.is_open():
+			return
+		Input.action_press(&"interact")
+		await physics_frames(2)
+		Input.action_release(&"interact")
+		await physics_frames(8)
+	fail("the conversation never ended")
+
+
+func _enter(path: String) -> Level:
+	GameState.set_location(path, &"entrance")
+	tree.change_scene_to_file(path)
+	await physics_frames(2)
+	return await _wait_for(path)
+
+
+func test_paid_in_full_can_be_played_leading_as_darius() -> void:
+	var storefront := "res://src/levels/queens/jamaica_storefront.tscn"
+	var warehouse := "res://src/levels/queens/lic_warehouse.tscn"
+	_four(&"darius")
+	var room: Level = await _enter(storefront)
+	if room == null:
+		return
+	var spot: Vector2 = (room.get_node("World/Darius") as Node2D).position
+	assert_true(not (room.get_node("World/Darius") as Npc).visible, "only one Darius")
+	await _use(room, spot)
+	await _read(room)
+	assert_eq(Quests.stage(&"paid_in_full"), 2, "secured")
+	room = await _enter(warehouse)
+	# With Darius along, a first look previews and a second takes it.
+	for look: int in 2:
+		await _use(room, (room.get_node("World/DariusStock") as Node2D).position)
+		await _read(room)
+	room = await _enter(storefront)
+	await _use(room, spot)
+	await _read(room)
+	assert_eq(Quests.stage(&"paid_in_full"), 3, "stock handed over")
+	room = await _enter(storefront)
+	assert_eq(Quests.stage(&"paid_in_full"), 4, "the next morning")
+	for box: StoryProp in (room.get_node("World/BoxHaul") as BoxHaul).boxes():
+		await _use(room, box.position)
+		await _read(room)
+		await _use(room, (room.get_node("World/BoxHaul/Truck") as Node2D).position)
+		await _read(room)
+	assert_eq(Quests.stage(&"paid_in_full"), 5, "truck loaded")
+	await _use(room, spot)
+	await _read(room)
+	assert_true(Quests.is_done(&"paid_in_full"), "invoice")
+	assert_true(SaveGame.write(SaveGame.snapshot(GameState, room.player.global_position, Vector2.UP)))
+	GameState.reset()
+	assert_true(SaveGame.restore(GameState, SaveGame.read()))
+	room = await _enter(storefront)
+	assert_true((room.get_node("World/ShelfGloves") as CanvasItem).is_visible_in_tree(), "gloves stay on the shelf")
