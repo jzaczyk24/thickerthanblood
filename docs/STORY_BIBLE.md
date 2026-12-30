@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.18 · James Zaczyk**
+**Story bible · Draft 0.19 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -43,6 +43,12 @@ For every major character, ask: **If we removed organized crime from the story e
 For every proposed expansion, ask whether it deepens the player's relationship with a person or place, or merely makes the game bigger. For every major emotional beat, ask whether earlier ordinary interactions have earned it.
 
 These principles govern writing, quest design, environmental art, combat presentation and scope decisions. Specific illustrative scenes remain pitches unless separately established as canon.
+
+**Status markers used in this document:**
+- **Established canon:** Locked by James; governs earlier pitches and drafts (including entries `039–068`).
+- **Scene pitch / Proposed / Open proposal:** Illustrative or draft material; not locked canon or approved dialogue.
+- **Superseded:** Earlier framing replaced by newer established canon; preserved for reference only where noted.
+- **Open decision / Production task:** Unresolved creative call or non-creative clearance item awaiting James.
 
 ## The story so far
 
@@ -359,7 +365,7 @@ Keep the restaurant offscreen. Hold the shooter’s identity until after the pla
 
 ### Darius Campbell · 26 · Jamaica, Queens
 
-*Working name. His part in [Before Eleven](TTB-Playable-Prologue.md) is settled.*
+*Name locked (no nickname Dee). His part in [Before Eleven](TTB-Playable-Prologue.md) is settled.*
 
 At fourteen, Darius sold Sergio a stereo on his aunt’s stoop in Whitestone. Fifty dollars, one dead speaker, a shoebox of tapes thrown in because his aunt wanted them gone. He warned Sergio about the speaker twice. He’ll remember that part.
 
@@ -409,7 +415,7 @@ Dark curls tied back, a little gold Orthodox cross, a green zip sweatshirt off d
 
 She was on duty on September 11. She gets to decide what she talks about and when. Keep the details out of flashbacks.
 
-**The move (earlier scene pitch, not locked).** The following upholstery-shop scenario predates the established Jupiter recruitment direction; the Markous' confirmed business is Jupiter Diner. If retained, the upholstery tenant must be reassigned or independently justified. In that earlier pitch, Tina spends her mornings after night shifts finding him a replacement. When he turns down a space in Jackson Heights that fits his budget, she calls Alex. She expects him to help talk her father into it. Sergio asks her father to walk them through a delivery. At the back stairs Tina gets there first.
+**The move (scene pitch · not locked · tenant unassigned).** *Superseded attribution:* an earlier draft tied this upholstery-shop relocation pitch to Tina’s father; the Markou family’s established business is Jupiter Diner. The scenario below is preserved only as an unassigned tenant pitch (not assigned to Jupiter Diner or Tina’s family). In this pitch, a tenant turns down a Jackson Heights replacement space that fits his budget; Alex expects to help talk him into it, Sergio asks him to walk them through a delivery, and at the back stairs Tina gets there first.
 
 > **Tina**  Shit.
 >
@@ -472,7 +478,7 @@ Darius and Tina have spent half the night giving each other shit. It’s three i
 | Character | Role | How they play |
 | --- | --- | --- |
 | Sergio | Fully customizable protagonist | The player builds him to fill any role and can mix skills across roles. |
-| The Don’s son | Summoner | **Call for Backup** lets him pick a contact who comes through for the crew. |
+| Alex (The Don’s son) | Summoner | **Call for Backup** lets him pick a contact who comes through for the crew. |
 | Darius | Glass cannon | Exceptional speed and heavy damage. Low HP and vitality make getting caught expensive. |
 | Tina | Medic | Restores HP and gives allies temporary status buffs. |
 
@@ -650,9 +656,7 @@ Pack Main Street and Roosevelt Avenue with pedestrians, deliveries, multilingual
 
 Eight blocks along the avenues. Under the Roosevelt Avenue tracks, a passing train cuts a conversation in half. By 37th Avenue the same two people can talk quietly enough that Alex has to lean in. Leave the score open until we’ve walked the route with the scene.
 
-Tina has found a possible replacement space. She needs somebody to come see why her father won’t take it. Let Sergio do what he told Ettore he could do. He can get into rooms nobody else in the family can.
-
-**Scene pitch.** Alex brings the floor plan. The dimensions work. Sergio asks the father to walk him through a normal delivery. The father takes him around back and points up a flight of stairs. Now they have something useful to take back to the negotiating table.
+**Scene pitch · not locked · tenant unassigned.** *Superseded attribution:* an earlier draft tied this replacement-space scenario to Tina’s father; the Markous’ established business is Jupiter Diner. An unassigned tenant won’t take a replacement space that looks right on paper. Let Sergio do what he told Ettore he could do. He can get into rooms nobody else in the family can. Alex brings the floor plan. The dimensions work. Sergio asks the tenant to walk him through a normal delivery. The tenant takes him around back and points up a flight of stairs. Now they have something useful to take back to the negotiating table.
 
 ### Astoria · Friendship
 
@@ -760,7 +764,7 @@ Sergio puts the plates down. In the next room his brother is still talking. The 
 
 If the player stays, the Don hands him another plate. Let them work in comfortable silence. The player remembers the last time they used the phone in this kitchen. Let “your mother” pass without comment.
 
-*Continuity choice.* This version introduces a living maternal figure in the Don’s household. Decide who she is and what Sergio calls her before keeping the line.
+*Continuity resolved (scene remains a pitch).* The living maternal figure in the Don’s household is Giulia DiStefano, and Sergio calling her “Ma” is established canon (see Giulia’s character foundations above).
 
 ### Finale · Gantry Plaza State Park
 
@@ -800,7 +804,7 @@ Volkov takes off his jacket, folds it, slips the Vostok into the inside pocket a
 
 #### Thicker Than Blood · Final battle
 
-Read both battle sheets left to right, then down. The numbers below are portrait positions. The files use zero-based indices. Keep Sergio on the left and Volkov on the right.
+Read both battle sheets left to right, then down. The numbers below are portrait positions. The files use zero-based indices. On screen, keep **Volkov on the left** and **Sergio on the right** (with the Phase III cut to Alex appearing on Sergio’s side). Source: approved gameplay implementation in `src/combat/boss/boss_hud.gd` (lines 5–6, 28, 115–116, 289–297, 305–307) and `tests/unit/test_gantry.gd` (`line 842`); `get_portraits()` preserves the `[Sergio, Volkov]` data order independently of screen placement.
 
 | Beat | Movement | Sergio | Volkov |
 | --- | --- | --- | --- |
@@ -833,6 +837,18 @@ Sergio’s hands settle. The player has had **I Got You** for hours. Now Volkov 
 
 ## Decisions for the next pass
 
-1. **What does the brother do when he gets the chair?** My pick is to have him ask for peace. It gives Sergio a job he’s uniquely qualified to do and every personal reason to hate.
-2. **What does he bring back from his parents’ place?** Pick one ordinary thing the player can find in the Don’s house twelve years later.
-3. **Family dinner.** Giulia's role and Sergio calling her Ma are established. Write the dinner scene and settle any remaining household details.
+*Status: open decisions and production tasks only — none of the items below are resolved by this cleanup.*
+
+### Open creative decisions
+
+1. **Truce and negotiation details after succession.** *Established canon:* Alex assumes overall leadership after Ettore’s death (`061`; Giulia remains unofficially consulted). *Still proposed / open:* how Alex responds immediately (the pitch to seek peace/truce, giving Sergio a negotiation role he hates) and the exact commercial settlement terms.
+2. **Sergio’s keepsakes (consolidated reference; no new objects added).** Established keepsakes referenced elsewhere in this bible are his mother’s rosary, the $50 stereo and shoebox of tapes bought from Darius, and the choice around Ettore’s watch and gun (plus *His Father’s Hands*). *Open decision:* whether an additional ordinary item from his parents’ Whitestone apartment is still wanted in Malba, or whether the existing keepsakes cover this beat.
+3. **Family dinner.** Giulia’s identity and Sergio calling her “Ma” are established canon. Write the dinner scene and settle any remaining household details.
+4. **Ettore’s murder (open).** Who ordered the killing, who carried it out, and the exact circumstances remain open (`045`, `065`, “The other table”).
+5. **Sergio’s entry into the business (open).** The exact timing and mechanism remain open (preserve the first-favor pitch and Chief of Staff role, `055`).
+6. **Darius’s middle-act arc (open).** Whether and how his established flaw (overconfidence on a large score) plays out in a specific middle-act scene remains open.
+7. **Unassigned tenant relocation pitch (open).** Whether to assign the preserved Jackson Heights back-stairs / replacement-space pitch (formerly attributed to Tina’s father) to another tenant or drop it.
+
+### Outstanding production tasks
+
+- **Sever Group name clearance (`049`).** Name is approved creatively; legal/name clearance remains outstanding.
