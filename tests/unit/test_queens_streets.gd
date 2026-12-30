@@ -184,6 +184,10 @@ func _round_trips(area: String, shops: Array[String]) -> void:
 		if room == null:
 			return
 		player = room.get_node("World/Player")
+		# Probe from the entrance itself: how far the held stick carried them
+		# in while the room loaded depends on frame pacing.
+		player.position = room.find_spawn(&"entrance").position
+		await physics_frames(2)
 		assert_true(not player.test_move(player.global_transform, Vector2(0, -100 if area == "astoria" else -60)), shop + " aisle")
 		assert_true(player.test_move(player.global_transform, Vector2(0, -180)), shop + " counter")
 		var edge: float = player.position.x - 12.0
