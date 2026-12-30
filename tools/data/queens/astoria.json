@@ -106,12 +106,13 @@
  "buildings": [
   {
    "id": "astoria_cafe",
-   "name": "Cafe",
+   "name": "Bakery Cafe",
    "street": "30th Ave",
    "at": "31st St",
-   "dx": 6,
-   "art": "astoria_cafe",
-   "kind": "food"
+   "dx": 7,
+   "kind": "food",
+   "shop_tile": 3,
+   "door": "astoria_cafe"
   },
   {
    "id": "astoria_stoops",
@@ -130,7 +131,8 @@
    "dx": -6,
    "kind": "venue",
    "door": "astoria_gym",
-   "sign": "BOXING GYM"
+   "shop_tile": 0,
+   "atlas": "gym"
   },
   {
    "id": "taverna_athena",
@@ -139,7 +141,8 @@
    "at": "Steinway St",
    "dx": -6,
    "kind": "food",
-   "sign": "TAVERNA ATHENA"
+   "shop_tile": 1,
+   "door": "taverna_athena"
   },
   {
    "id": "jupiter_diner",
@@ -148,7 +151,8 @@
    "at": "31st St",
    "dx": 7,
    "kind": "food",
-   "sign": "JUPITER DINER"
+   "shop_tile": 0,
+   "door": "jupiter_diner"
   },
   {
    "id": "prague_hall",
@@ -157,7 +161,8 @@
    "at": "33rd St",
    "dx": 7,
    "kind": "food",
-   "sign": "PRAGUE HALL"
+   "shop_tile": 2,
+   "door": "prague_hall"
   }
  ],
  "spans": [

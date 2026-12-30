@@ -102,10 +102,10 @@ streets = Array[Dictionary]([{
 places = Array[Dictionary]([{
 "cell": Vector2i(152, 14),
 "id": "astoria_cafe",
-"interior": "",
+"interior": "res://src/levels/queens/astoria_cafe.tscn",
 "kind": "food",
 "map": "astoria",
-"name": "Cafe"
+"name": "Bakery Cafe"
 }, {
 "cell": Vector2i(268, 265),
 "id": "astoria_stoops",
@@ -123,21 +123,21 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(597, 495),
 "id": "taverna_athena",
-"interior": "",
+"interior": "res://src/levels/queens/taverna_athena.tscn",
 "kind": "food",
 "map": "astoria",
 "name": "Taverna Athena"
 }, {
 "cell": Vector2i(152, 495),
 "id": "jupiter_diner",
-"interior": "",
+"interior": "res://src/levels/queens/jupiter_diner.tscn",
 "kind": "food",
 "map": "astoria",
 "name": "Jupiter Diner"
 }, {
 "cell": Vector2i(268, 495),
 "id": "prague_hall",
-"interior": "",
+"interior": "res://src/levels/queens/prague_hall.tscn",
 "kind": "food",
 "map": "astoria",
 "name": "Prague Hall & Beer Garden"
