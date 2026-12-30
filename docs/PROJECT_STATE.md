@@ -8,6 +8,8 @@ _Last updated: 2026-12-29._
 
 ## Active work
 
+- Queens panorama masters in source/art/queens/panoramas for review. Runtime backgrounds unchanged.
+
 [Accessory copy](flushing/ACCESSORIES.md) on `content/accessory-copy` updates eight pieces on top of #101. The 29 additional designs await balance approval.
 
 Party 01 (James, 2026-12-29) on `claude/project-thread-6wmgvz`: a four-person traveling party,
