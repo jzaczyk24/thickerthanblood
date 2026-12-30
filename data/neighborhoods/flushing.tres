@@ -145,6 +145,14 @@ places = Array[Dictionary]([{
 "map": "flushing",
 "name": "Shanghai Johnny's"
 }, {
+"cell": Vector2i(412, 550),
+"id": "marlowes",
+"interior": "res://src/levels/queens/shops/marlowes.tscn",
+"kind": "shop",
+"known": false,
+"map": "flushing",
+"name": "Marlowe’s"
+}, {
 "cell": Vector2i(285, 550),
 "id": "flushing_electronics",
 "interior": "res://src/levels/queens/shops/flushing_electronics.tscn",

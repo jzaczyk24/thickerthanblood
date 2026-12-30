@@ -7,7 +7,7 @@ const STREET: String = "res://src/levels/queens/streets/flushing.tscn"
 const ARCADE: String = "res://src/levels/queens/arcade/"
 const SHOPS: String = "res://src/levels/queens/shops/"
 const STORES: Array[String] = [
-	"modells", "shanghai_johnnys", "flushing_electronics", "wushu_tea",
+	"modells", "marlowes", "shanghai_johnnys", "flushing_electronics", "wushu_tea",
 	"kowloon_bakery", "main_street_deli", "flushing_dumplings", "golden_dragon_bbq",
 ]
 const WHITESTONE: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
@@ -444,3 +444,42 @@ func test_a_counter_purchase_and_position_survive_continue() -> void:
 	assert_eq(GameState.money, cash - tea.price)
 	assert_eq(GameState.inventory.get_count(tea), count + 1)
 	assert_true(room.player.controls_enabled and not room.shop_menu.is_open())
+
+
+func test_marlowes_has_two_walkable_departments_and_a_clear_aisle() -> void:
+	var room: Level = await _open(SHOPS + "marlowes.tscn", &"entrance")
+	var player: Player = room.player
+	var origin: Vector2 = player.position
+	await _hold_action(&"move_up", 90)
+	assert_true(player.position.y < 215, "clear from the mat to the counters")
+	for side: int in [-1, 1]:
+		var left: bool = side == -1
+		await _hold_action(&"move_left" if left else &"move_right", 84)
+		await _hold_action(&"move_up", 16)
+		var counter: Node = room.get_node("World/Counter" if left else "World/Counter2")
+		assert_eq(player.find_interact_target(), counter)
+		assert_true(player.position.y >= 184, "the desk stops the player")
+		assert_true(player.try_interact())
+		await physics_frames(3)
+		var stock: PackedStringArray = room.shop_menu.get_options()
+		assert_true(stock[0].begins_with("Heavyweight hoodie" if left else "Lucky chain"))
+		var cash: int = GameState.money
+		var item: ItemData = load("res://data/equipment/clothing/heavyweight_hoodie.tres" if left
+				else "res://data/equipment/lucky_chain.tres")
+		GameState.add_money(item.price)
+		await _hold_action(&"interact", 1)
+		assert_eq(GameState.money, cash)
+		assert_true(GameState.party.owns(item))
+		room.shop_menu.close()
+		await _hold_action(&"move_down", 6)
+		await _hold_action(&"move_right" if left else &"move_left", 84)
+		assert_true(absf(player.position.x - origin.x) < 6)
+	await _hold_action(&"move_down", 86)
+	assert_true(player.position.distance_to(origin) < 12, "back at the entrance")
+
+
+func _hold_action(action: StringName, ticks: int) -> void:
+	Input.action_press(action)
+	await physics_frames(ticks)
+	Input.action_release(action)
+	await physics_frames(3)

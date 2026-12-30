@@ -1,4 +1,16 @@
 {
+  "marlowes": {
+    "size": [28, 16],
+    "look": "accountant", "catalog": "marlowes",
+    "second": {"look": "shopper", "catalog": "templates/jewelry", "label": "Jewelry"},
+    "fixtures": [
+      ["menswear_desk", 104, 136, 240, 32], ["jewelry_desk", 552, 136, 240, 32],
+      ["suit_rail", 68, 257, 144, 40], ["folded_denim", 266, 257, 104, 40],
+      ["watch_case", 526, 257, 128, 40], ["jewels", 710, 257, 120, 40],
+      ["folded_denim", 86, 390, 104, 40], ["suit_rail", 234, 390, 144, 40],
+      ["jewels", 526, 390, 120, 40], ["watch_case", 698, 390, 128, 40]
+    ]
+  },
   "modells": {"look": "point_guard", "fixtures": [["sport_checkout", 224, 136, 192, 32], ["jerseys", 64, 202, 104, 36], ["ball_bin", 470, 218, 108, 42], ["sneakers", 64, 290, 104, 38], ["jerseys", 470, 300, 104, 36]], "catalog": "templates/sporting_goods"},
   "shanghai_johnnys": {"look": "cook", "fixtures": [["johnny_checkout", 56, 136, 224, 32], ["banquet", 409, 149, 135, 68], ["supper", 104, 264, 112, 56], ["supper", 408, 275, 112, 56]], "items": ["chillsteep_lemon", "spark_cola", "spark_orange"]},
   "flushing_electronics": {"look": "commuter", "fixtures": [["tech_checkout", 348, 136, 224, 32], ["tv_stand", 60, 168, 146, 48], ["phone_case", 416, 270, 146, 36], ["stereos", 60, 278, 146, 40]], "catalog": "templates/electronics"},

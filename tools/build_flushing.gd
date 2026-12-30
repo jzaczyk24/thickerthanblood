@@ -574,15 +574,17 @@ static func _room_plan(room: String) -> Dictionary:
 		"draw": [["door", Rect2(9, 0.3, 2, 1), "LOADING COURT"], ["door", Rect2(9, 11, 2, 1), "ARCADE"]]}
 
 
-## The first fixture is the register. Its staff lane extends to the back wall.
+## Registers come first. Their staff lanes extend to the back wall.
 func _shop_plan(id: String, spec: Dictionary) -> Dictionary:
 	var fixtures: Array[Array] = []
 	for row: Array in spec["fixtures"]:
 		fixtures.append([row[0], Rect2(Vector2(row[1], row[2]) / TILE, Vector2(row[3], row[4]) / TILE), ""])
-	return {"size": Vector2i(20, 12), "solid": fixtures, "draw": [],
+	var size: Array = spec.get("size", [20, 12])
+	var center: float = size[0] * 0.5
+	return {"size": Vector2i(size[0], size[1]), "solid": fixtures, "draw": [],
 			"zone": "shopping_arcade" if spec.has("catalog") else "basement_restaurant",
-			"spawns": [["entrance", Vector2(10, 9.5), Vector2.UP]],
-			"doors": [["ExitDoor", Rect2(8.5, 11, 3, 0.5), STREET_SCENE, id]]}
+			"spawns": [["entrance", Vector2(center, size[1] - 2.5), Vector2.UP]],
+			"doors": [["ExitDoor", Rect2(center - 1.5, size[1] - 1, 3, 0.5), STREET_SCENE, id]]}
 
 
 func _catalog(id: String, title: String, spec: Dictionary) -> Resource:
@@ -607,6 +609,10 @@ func _build_room(room: String, spec: Dictionary = {}, title: String = "") -> boo
 	var root := Node2D.new()
 	if shop:
 		root.set_script(load(SHOP_DIR + "flushing_shop.gd"))
+		if spec.has("second"):
+			var second: Dictionary = spec["second"]
+			root.set(&"second_shop", _catalog(room + "_second", title + " · " + second["label"], second))
+			root.set(&"second_staff", load("res://assets/sprites/flushing/%s.frames.tres" % second["look"]))
 		root.set(&"shop", _catalog(room, title, spec))
 		root.set(&"staff_frames", load("res://assets/sprites/flushing/%s.frames.tres" % spec["look"]))
 	else:
@@ -629,8 +635,9 @@ func _build_room(room: String, spec: Dictionary = {}, title: String = "") -> boo
 			Rect2(0, cells.y - 0.5, cells.x, 0.5)]
 	if shop:
 		solid[0].size.y = 3
-		var desk: Rect2 = plan["solid"][0][1]
-		solid.append(Rect2(desk.position.x, 3, desk.size.x, desk.position.y - 3))
+		for index: int in range(2 if spec.has("second") else 1):
+			var desk: Rect2 = plan["solid"][index][1]
+			solid.append(Rect2(desk.position.x, 3, desk.size.x, desk.position.y - 3))
 	for entry: Array in plan["solid"]:
 		solid.append(entry[1])
 	for i: int in solid.size():
