@@ -4,9 +4,11 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-29._
+_Last updated: 2026-12-30._
 
 ## Active work
+
+- [Queens pedestrian casts](queens_crowds/README.md) ready for street integration. Set the director neighborhood before tree entry. Flushing remains the default.
 
 - [Astoria field art](levels/ASTORIA.md) on `art/astoria-01` adds four walkable rooms, gym art and residential facades. Controller review pending.
 

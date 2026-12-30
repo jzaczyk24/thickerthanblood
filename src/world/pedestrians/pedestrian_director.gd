@@ -33,6 +33,15 @@ const BEHIND: float = 14.0
 ## Nobody wears what someone this close is wearing.
 const SAME_LOOK: float = 120.0
 
+## Select before entering the tree. Only the selected cast loads.
+@export_enum("flushing", "astoria", "jackson_heights", "jamaica", "lic")
+var neighborhood: String = "flushing"
+
+var _looks: Array[String] = LOOKS
+var _waiting: Array[String] = WAITING
+var _chatting: Array[String] = CHATTING
+var _delivery: String = DELIVERY_LOOK
+
 ## Sidewalk centre lines, each two points.
 @export var routes: Array[PackedVector2Array] = []
 ## Commercial doors people use: each the way from the door to its sidewalk.
@@ -71,8 +80,41 @@ var _held: Dictionary[int, bool] = {}
 
 func _ready() -> void:
 	y_sort_enabled = true
-	for look: String in LOOKS + [DELIVERY_LOOK]:
-		_frames[look] = load(LOOKS_DIR + look + ".frames.tres")
+	var directory := LOOKS_DIR
+	match neighborhood:
+		"astoria":
+			_looks = ["architect", "film_student", "florist", "market_regular", "diner_cook",
+					"barista", "record_digger", "park_pair", "chess_regular", "boxer", "diner_server"]
+			_waiting = ["record_digger", "film_student", "chess_regular", "diner_server", "architect", "florist"]
+			_chatting = ["florist", "barista", "diner_cook", "chess_regular", "boxer", "diner_server"]
+			_delivery = "bakery_run"
+		"jackson_heights":
+			_looks = ["travel_agent", "language_student", "produce_regular", "fabric_buyer", "tea_counter",
+					"flower_seller", "radio_fan", "plaza_pair", "crossword", "cricket_player", "pharmacy_clerk"]
+			_waiting = ["radio_fan", "language_student", "crossword", "pharmacy_clerk", "travel_agent", "produce_regular"]
+			_chatting = ["produce_regular", "flower_seller", "tea_counter", "crossword", "cricket_player", "pharmacy_clerk"]
+			_delivery = "fruit_run"
+		"jamaica":
+			_looks = ["court_clerk", "campus_reader", "sunday_shopper", "sneaker_buyer", "grill_cook",
+					"salon_stylist", "beatmaker", "avenue_pair", "racing_form", "ballplayer", "boutique_clerk"]
+			_waiting = ["beatmaker", "campus_reader", "racing_form", "boutique_clerk", "court_clerk", "sunday_shopper"]
+			_chatting = ["sunday_shopper", "salon_stylist", "grill_cook", "racing_form", "ballplayer", "boutique_clerk"]
+			_delivery = "stereo_run"
+		"lic":
+			_looks = ["draftsman", "art_student", "gallery_regular", "lunch_run", "welder",
+					"printmaker", "bike_courier", "ferry_pair", "yard_foreman", "track_runner", "studio_assistant"]
+			_waiting = ["bike_courier", "art_student", "yard_foreman", "studio_assistant", "draftsman", "gallery_regular"]
+			_chatting = ["gallery_regular", "printmaker", "welder", "yard_foreman", "track_runner", "studio_assistant"]
+			_delivery = "freight_run"
+		"flushing":
+			pass
+		_:
+			push_error("Unknown pedestrian neighborhood " + neighborhood)
+			return
+	if neighborhood != "flushing":
+		directory = "res://assets/sprites/queens/" + neighborhood + "/"
+	for look: String in _looks + [_delivery]:
+		_frames[look] = load(directory + look + ".frames.tres")
 
 
 func player_position() -> Vector2:
@@ -279,7 +321,7 @@ func _fill_standing(centre: Vector2, target: int, anywhere: bool = false) -> voi
 	for i: int in deliveries.size():
 		var key: int = 2000 + i
 		if standing < limit and _within(deliveries[i][0], centre, NEAR) and not _held.has(key):
-			var worker: Node2D = _make(deliveries[i][0], DELIVERY_LOOK, Vector2.DOWN, false)
+			var worker: Node2D = _make(deliveries[i][0], _delivery, Vector2.DOWN, false)
 			worker.set(&"kind", Ped.Kind.WORKER)
 			worker.set(&"spot", key)
 			worker.set(&"loop", deliveries[i])
@@ -289,7 +331,7 @@ func _fill_standing(centre: Vector2, target: int, anywhere: bool = false) -> voi
 
 
 func _stand(key: int, at: Vector2, facing: Vector2, kind: int) -> void:
-	var roster: Array[String] = WAITING if kind == Ped.Kind.WAITING else CHATTING
+	var roster: Array[String] = _waiting if kind == Ped.Kind.WAITING else _chatting
 	var person: Node2D = _make(at, roster[posmod(key, roster.size())], facing, false)
 	person.call(&"stand", kind, facing, key)
 	person.set(&"spot", key)
@@ -309,7 +351,7 @@ func _add_moving(centre: Vector2, anywhere: bool = false) -> void:
 	var roll: float = rng.randf()
 	# Draw without replacement so consecutive arrivals do not all wear the same coat.
 	if _remaining.is_empty():
-		_remaining.assign(LOOKS)
+		_remaining.assign(_looks)
 	var look: String = _remaining.pop_at(rng.randi_range(0, _remaining.size() - 1))
 	# Out of the subway or a door in view, or in from just off screen.
 	if not anywhere and roll < 0.12 and _emerge(centre, _subway_ways(), look):
@@ -369,7 +411,7 @@ func _unlike_neighbours(look: String, at: Vector2) -> String:
 			worn.append(String(node.get_meta(&"look", "")))
 	if not worn.has(look):
 		return look
-	var free: Array[String] = LOOKS.filter(func(l: String) -> bool: return not worn.has(l))
+	var free: Array[String] = _looks.filter(func(l: String) -> bool: return not worn.has(l))
 	return look if free.is_empty() else free[rng.randi() % free.size()]
 
 
