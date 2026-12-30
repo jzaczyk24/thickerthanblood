@@ -45,7 +45,7 @@ For every proposed expansion, ask whether it deepens the player's relationship w
 These principles govern writing, quest design, environmental art, combat presentation and scope decisions. Specific illustrative scenes remain pitches unless separately established as canon.
 
 **Status markers used in this document:**
-- **Established canon:** Locked by James; governs earlier pitches and drafts (including entries `039–068`).
+- **Established canon:** Locked by James; governs earlier pitches and drafts (including entries `039–068`, except where an entry marks something as proposed, optional or open).
 - **Scene pitch / Proposed / Open proposal:** Illustrative or draft material; not locked canon or approved dialogue.
 - **Superseded:** Earlier framing replaced by newer established canon; preserved for reference only where noted.
 - **Open decision / Production task:** Unresolved creative call or non-creative clearance item awaiting James.
@@ -415,7 +415,7 @@ Dark curls tied back, a little gold Orthodox cross, a green zip sweatshirt off d
 
 She was on duty on September 11. She gets to decide what she talks about and when. Keep the details out of flashbacks.
 
-**The move (scene pitch · not locked · tenant unassigned).** *Superseded attribution:* an earlier draft tied this upholstery-shop relocation pitch to Tina’s father; the Markou family’s established business is Jupiter Diner. The scenario below is preserved only as an unassigned tenant pitch (not assigned to Jupiter Diner or Tina’s family). In this pitch, a tenant turns down a Jackson Heights replacement space that fits his budget; Alex expects to help talk him into it, Sergio asks him to walk them through a delivery, and at the back stairs Tina gets there first.
+**The move (scene pitch · not locked · tenant unassigned).** *Superseded attribution:* an earlier draft tied this upholstery-shop relocation pitch to Tina’s father; the Markou family’s established business is Jupiter Diner. The scenario below is preserved only as an unassigned tenant pitch (not assigned to Jupiter Diner or Tina’s family). In this pitch, Tina spends her mornings after night shifts finding a tenant a replacement. When he turns down a space in Jackson Heights that fits his budget, she calls Alex. She expects him to help talk the tenant into it. Sergio asks him to walk them through a delivery, and at the back stairs Tina gets there first.
 
 > **Tina**  Shit.
 >
@@ -656,7 +656,7 @@ Pack Main Street and Roosevelt Avenue with pedestrians, deliveries, multilingual
 
 Eight blocks along the avenues. Under the Roosevelt Avenue tracks, a passing train cuts a conversation in half. By 37th Avenue the same two people can talk quietly enough that Alex has to lean in. Leave the score open until we’ve walked the route with the scene.
 
-**Scene pitch · not locked · tenant unassigned.** *Superseded attribution:* an earlier draft tied this replacement-space scenario to Tina’s father; the Markous’ established business is Jupiter Diner. An unassigned tenant won’t take a replacement space that looks right on paper. Let Sergio do what he told Ettore he could do. He can get into rooms nobody else in the family can. Alex brings the floor plan. The dimensions work. Sergio asks the tenant to walk him through a normal delivery. The tenant takes him around back and points up a flight of stairs. Now they have something useful to take back to the negotiating table.
+**Scene pitch · not locked · tenant unassigned.** *Superseded attribution:* an earlier draft tied this replacement-space scenario to Tina’s father; the Markous’ established business is Jupiter Diner. Tina has found a possible replacement space. She needs somebody to come see why the tenant won’t take it. Let Sergio do what he told Ettore he could do. He can get into rooms nobody else in the family can. Alex brings the floor plan. The dimensions work. Sergio asks the tenant to walk him through a normal delivery. The tenant takes him around back and points up a flight of stairs. Now they have something useful to take back to the negotiating table.
 
 ### Astoria · Friendship
 
@@ -804,7 +804,7 @@ Volkov takes off his jacket, folds it, slips the Vostok into the inside pocket a
 
 #### Thicker Than Blood · Final battle
 
-Read both battle sheets left to right, then down. The numbers below are portrait positions. The files use zero-based indices. On screen, keep **Volkov on the left** and **Sergio on the right** (with the Phase III cut to Alex appearing on Sergio’s side). Source: approved gameplay implementation in `src/combat/boss/boss_hud.gd` (lines 5–6, 28, 115–116, 289–297, 305–307) and `tests/unit/test_gantry.gd` (`line 842`); `get_portraits()` preserves the `[Sergio, Volkov]` data order independently of screen placement.
+Read both battle sheets left to right, then down. The numbers below are portrait positions. The files use zero-based indices. On screen, keep **Sergio on the left** and **Volkov on the right** (the Phase III cut to Alex appears on Sergio’s side).
 
 | Beat | Movement | Sergio | Volkov |
 | --- | --- | --- | --- |

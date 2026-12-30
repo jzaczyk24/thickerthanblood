@@ -139,7 +139,7 @@ Three bars (independent, labelled I/II/III), movement title, intent in words wit
 ("lands after 2 more party moves"), what's on him (his statuses, "plan disrupted xN" in I), OPEN on
 his name while he's exposed, a floating word where a counter worked (Open, Off balance, Ready, Plan
 off, Presses), full status names under each party row, two portraits
-(Volkov left, the speaker right), staging line, party marks as "TARGET" / "ALL" in words (no color
+(Sergio left, Volkov right), staging line, party marks as "TARGET" / "ALL" in words (no color
 needed), stall panel. Music follows the phase: section loops hold a long movement, I jumps to its
 last four bars to lead into II, victory jumps to III's bar 25 cadence, defeat cancels transitions.
 
