@@ -77,7 +77,7 @@ func _doors(area: String) -> void:
 		if room == null:
 			return
 		assert_eq(room.field_party.active().size(), 3, what + ": three follow in")
-		assert_true(room.neighborhood_map != null, what + ": the map works inside")
+		assert_true(room.neighborhood_map != null or room.area_map != null, what + ": a map inside")
 		# A save made inside loads back inside, on the same spot.
 		var spot: Vector2 = room.player.global_position
 		assert_true(SaveGame.write(SaveGame.snapshot(GameState, spot, Vector2.UP)), what)

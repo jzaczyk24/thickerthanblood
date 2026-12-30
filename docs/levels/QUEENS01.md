@@ -16,7 +16,6 @@ Travel, the station markers, or Return to slice selector. Malba is as it was.
 - The gym, the training restaurant, Darius's storefront and the warehouse drew their placeholder
   tile walls over the painted back wall. This hid the gym posters, the mural, the shelves, Darius's
   gloves and the warehouse racks.
-- Those four rooms had no neighborhood map or location inside.
 - Leading as Darius left his storefront with nobody to talk to, so *Paid in Full* could not move on.
   Checking his spot by the shelves now plays the same script.
 
