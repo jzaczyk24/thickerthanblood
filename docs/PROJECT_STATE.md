@@ -8,6 +8,8 @@ _Last updated: 2026-12-29._
 
 ## Active work
 
+- [Astoria field art](levels/ASTORIA.md) on `art/astoria-01` adds four walkable rooms, gym art and residential facades. Controller review pending.
+
 - Queens panorama masters in source/art/queens/panoramas for review. Runtime backgrounds unchanged.
 
 [Accessory copy](flushing/ACCESSORIES.md) on `content/accessory-copy` updates eight pieces on top of #101. The 29 additional designs await balance approval.

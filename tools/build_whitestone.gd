@@ -799,8 +799,10 @@ func _room(root_name: String, size: Vector2i, street: String, street_spawn: Stri
 				walls.set_cell(cell, SOURCE, WALL_TOP)
 	var door_left: float = door_columns[0] * TILE
 	var bottom: float = size.y * TILE
-	var look: Array = ROOM_LOOKS[root_name]
-	Parts.add_interior_shell(_root, walls, Vector2(size * TILE), door_left, look[0], look[1], look[2])
+	# Queens venues share the tile collisions but supply their own visuals.
+	if ROOM_LOOKS.has(root_name):
+		var look: Array = ROOM_LOOKS[root_name]
+		Parts.add_interior_shell(_root, walls, Vector2(size * TILE), door_left, look[0], look[1], look[2])
 	Parts.add_door(_root, _world, "ExitDoor", Rect2(door_left, bottom - 12.0, 2 * TILE, 12.0), street, street_spawn)
 	var spawn_at := Vector2(door_left + TILE, bottom - 32.0)
 	Parts.add_spawn(_root, _world, &"entrance", spawn_at, Vector2.UP)

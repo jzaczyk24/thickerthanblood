@@ -218,7 +218,7 @@ func _buildings(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Re
 	for entry: Dictionary in data.get("buildings", []):
 		var road: Rect2i = rects[entry["street"]]
 		var wide: int = int(entry.get("wide", FRONT.x))
-		var tall: int = FRONT.y
+		var tall: int = 7 if entry.has("shop_tile") else FRONT.y
 		if entry.has("art"):
 			var probe: Node2D = (load(KIT + String(entry["art"]) + ".tscn") as PackedScene).instantiate()
 			var texture: Texture2D = (probe.get_node(^"Art") as Sprite2D).texture
@@ -249,7 +249,10 @@ func _buildings(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Re
 		assert(Rect2i(Vector2i.ZERO, plan["size"]).encloses(box), "%s: %s is off the map" % [data["id"], entry["id"]])
 		taken.append(box)
 		var piece: Dictionary = {"name": String(entry["id"]).to_pascal_case(), "at": Vector2(foot * TILE), "door_x": 0.0}
-		if entry.has("art"):
+		if entry.has("shop_tile"):
+			piece["shop_tile"] = int(entry["shop_tile"])
+			piece["atlas"] = entry.get("atlas", "shops")
+		elif entry.has("art"):
 			piece["scene"] = entry["art"]
 		else:
 			piece["front"] = entry["sign"]
@@ -258,7 +261,8 @@ func _buildings(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Re
 			piece["door"] = entry["door"]
 			piece["label"] = entry["name"]
 		plan["art"].append(piece)
-		plan["places"].append({"id": entry["id"], "name": entry["name"], "kind": entry["kind"], "cell": Vector2i(foot.x, foot.y)})
+		var room: String = VENUES + String(entry["door"]) + ".tscn" if entry.has("shop_tile") and entry["kind"] == "food" else ""
+		plan["places"].append({"interior": room, "id": entry["id"], "name": entry["name"], "kind": entry["kind"], "cell": Vector2i(foot.x, foot.y)})
 
 
 func _car(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Rect2i]) -> void:
@@ -474,7 +478,7 @@ func _save(data: Dictionary, plan: Dictionary) -> bool:
 	hood.streets.assign(plan["streets"])
 	for place: Dictionary in plan["places"]:
 		hood.places.append({"id": place["id"], "name": place["name"], "kind": place["kind"], "map": id,
-				"cell": place["cell"], "interior": ""})
+				"cell": place["cell"], "interior": place.get("interior", "")})
 	hood.arrivals.append({"id": "car", "name": plan["arrival_name"], "map": id, "spawn": "car"})
 	if err == OK:
 		err = ResourceSaver.save(hood, TABLE_DIR + id + ".tres")
@@ -490,7 +494,17 @@ func _place(Parts: GDScript, root: Node, world: Node2D, piece: Dictionary, promp
 	var at: Vector2 = piece["at"]
 	var node: Node2D
 	var door_x: float = 0.0
-	if piece.has("scene"):
+	if piece.has("shop_tile"):
+		var tile: int = piece["shop_tile"]
+		var shop := Sprite2D.new()
+		shop.name = piece["name"]
+		shop.texture = load("res://assets/environment/astoria/%s.png" % piece["atlas"])
+		shop.region_enabled = true
+		shop.region_rect = Rect2(4 + (tile % 2) * 627, 4 + (tile / 2) * 627, 619, 619)
+		shop.offset.y = -309.5
+		shop.scale = Vector2.ONE * 224.0 / 619.0
+		node = shop
+	elif piece.has("scene"):
 		node = (load(KIT + String(piece["scene"]) + ".tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 		node.name = piece["name"]
 		var entrance: Node2D = node.get_node_or_null(^"Entrance") as Node2D

@@ -18,6 +18,9 @@ const BOX: Color = Color(0.62, 0.48, 0.3)
 func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(VENUES))
 	_astoria_gym()
+	if "--astoria-only" in OS.get_cmdline_user_args():
+		quit(0 if _ok else 1)
+		return
 	_underground_venue()
 	_flushing_club()
 	_jackson_heights_restaurant()
@@ -37,14 +40,36 @@ func _venue(root_name: String, size: Vector2i, music: StringName, script_path: S
 	_root.set(&"music_cue", music)
 
 
+## Preserve the venue's NPCs, challenge hooks and collision footprints.
+func _gym_art(label: String, region: Rect2, dest: Rect2, layer: int) -> void:
+	var sprite := Sprite2D.new()
+	sprite.name = label
+	sprite.texture = load("res://assets/environment/astoria/gym.png")
+	sprite.centered = false
+	sprite.region_enabled = true
+	sprite.region_rect = region
+	sprite.position = dest.position
+	sprite.scale = dest.size / region.size
+	sprite.z_index = layer
+	if layer != -8:
+		var key := ShaderMaterial.new()
+		key.shader = load("res://assets/environment/astoria/equipment.gdshader")
+		sprite.material = key
+	Parts.own(_root, _root, sprite)
+
+
 ## Astoria: the retired boxer, his sparring partner (the mastery bout) and
 ## the exhibition (COMBAT_DESIGN.md, "The Golden Gloves").
 func _astoria_gym() -> void:
 	var size := Vector2i(16, 12)
 	_venue("AstoriaGym", size, &"last_stop_on_the_n", ROOM_SCRIPT, &"astoria_gym")
-	_block("Ring", Vector2(10 * TILE, 6.5 * TILE), Vector2(7 * TILE, 4 * TILE), 12.0, RING)
-	_block("HeavyBag", Vector2(3 * TILE, 5 * TILE), Vector2(18, 18), 40.0, Color(0.3, 0.2, 0.15))
-	_block("SpeedBag", Vector2(5 * TILE, 4 * TILE), Vector2(14, 14), 30.0, Color(0.5, 0.15, 0.15))
+	_gym_art("Back", Rect2(631, 4, 619, 619), Rect2(32, 0, 448, 352), -8)
+	_gym_art("RingArt", Rect2(7, 778, 613, 362), Rect2(208, 80, 224, 128), -6)
+	_gym_art("HeavyBagArt", Rect2(710, 640, 148, 558), Rect2(83, 62, 26, 98), -6)
+	_gym_art("SpeedBagArt", Rect2(956, 768, 280, 298), Rect2(137, 79, 46, 49), -6)
+	Parts.add_feet(_root, _world, "Ring", Rect2(208, 196, 224, 12))
+	Parts.add_feet(_root, _world, "HeavyBag", Rect2(87, 142, 18, 18))
+	Parts.add_feet(_root, _world, "SpeedBag", Rect2(153, 114, 14, 14))
 	_npc("Boxer", Vector2(6 * TILE, 7 * TILE), D + "queens_boxer.txt", 0, "PLACEHOLDER retired Astoria boxer")
 	_npc("SparringPartner", Vector2(10 * TILE, 6 * TILE), "", 0, "PLACEHOLDER sparring partner")
 	_save(VENUES + "astoria_gym.tscn")

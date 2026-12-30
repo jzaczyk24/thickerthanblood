@@ -149,3 +149,41 @@ func test_the_map_button_on_the_title_opens_the_picker() -> void:
 	var picker: QueensPicker = await _wait_for(QueensPicker.PATH) as QueensPicker
 	assert_eq(picker.buttons.size(), AREAS.size())
 	assert_true(picker.buttons[0].has_focus(), "a pad can choose without a mouse")
+
+
+func test_astoria_shop_round_trips() -> void:
+	var street: String = _street("astoria")
+	tree.change_scene_to_file(street)
+	var outside: QueensStreet = await _wait_for(street) as QueensStreet
+	for shop: String in ["jupiter_diner", "taverna_athena", "prague_hall", "astoria_cafe"]:
+		var door: Door = outside.get_node("World/Door_" + shop)
+		var path: String = door.target_level
+		var at: Vector2 = door.position
+		var player: Player = outside.get_node("World/Player")
+		player.position = at + Vector2(0, 34)
+		await physics_frames(4)
+		Input.action_press(&"move_up")
+		var room: Node = await _wait_for(path)
+		Input.action_release(&"move_up")
+		if room == null:
+			return
+		player = room.get_node("World/Player")
+		assert_true(not player.test_move(player.global_transform, Vector2(0, -100)), shop + " aisle")
+		assert_true(player.test_move(player.global_transform, Vector2(0, -180)), shop + " counter")
+		assert_true(player.test_move(player.global_transform, Vector2(-180, 0)), shop + " left")
+		assert_true(player.test_move(player.global_transform, Vector2(180, 0)), shop + " right")
+		# Let go as the door takes them: holding on walks away from the return spot.
+		var room_id: int = room.get_instance_id()
+		Input.action_press(&"move_down")
+		for i: int in 240:
+			if tree.current_scene == null or tree.current_scene.get_instance_id() != room_id:
+				break
+			await tree.physics_frame
+		Input.action_release(&"move_down")
+		outside = await _wait_for(street) as QueensStreet
+		if outside == null:
+			return
+		await physics_frames(5)
+		assert_eq(tree.current_scene, outside, shop)
+		player = outside.get_node("World/Player")
+		assert_true(player.position.distance_to(at + Vector2(0, 34)) < 14.0, shop)

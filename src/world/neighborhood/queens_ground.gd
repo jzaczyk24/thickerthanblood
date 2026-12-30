@@ -88,7 +88,7 @@ func _draw_base(node: Node2D, _rect: Rect2) -> void:
 
 func _draw_sidewalk(node: Node2D, part: Rect2) -> void:
 	node.draw_rect(part, SIDEWALK)
-	if style != "flushing":
+	if style not in ["flushing", "astoria"]:
 		return
 	# Expansion joints and scattered chips. Only detail the two visible strips.
 	var vertical := part.size.y > part.size.x
@@ -116,7 +116,7 @@ func _draw_road(node: Node2D, part: Rect2, whole: Rect2) -> void:
 	node.draw_rect(mine, ASPHALT)
 	var from: float = mine.position.y if down else mine.position.x
 	var to: float = mine.end.y if down else mine.end.x
-	if style == "flushing":
+	if style in ["flushing", "astoria"]:
 		for t: int in range(int(from), int(to), 32):
 			var point := Vector2(road.position.x,t) if down else Vector2(t,road.position.y)
 			var normal := Vector2.RIGHT if down else Vector2.DOWN
@@ -194,6 +194,18 @@ func _draw_block(node: Node2D, part: Rect2, whole: Rect2) -> void:
 			x += lot.x
 		y += lot.y
 	if not is_equal_approx(part.end.y, whole.end.y):
+		return
+	if style == "astoria":
+		# Clip the same run across chunk seams, including short end lots.
+		var row: Texture2D = preload("res://assets/environment/astoria/row.png")
+		var height: float = minf(192.0, whole.size.y)
+		var start: float = part.position.x
+		while start < part.end.x:
+			var offset: float = fposmod(start - whole.position.x, 576.0)
+			var width: float = minf(576.0 - offset, part.end.x - start)
+			var source := Rect2(offset / 576.0 * row.get_width(), 0, width / 576.0 * row.get_width(), row.get_height())
+			node.draw_texture_rect_region(row, Rect2(start, part.end.y - height, width, height), source)
+			start += width
 		return
 	var tall: float = minf(3 * TILE, whole.size.y)
 	var at: float = part.position.x
