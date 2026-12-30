@@ -41,7 +41,7 @@ var plan_fronts: Array
 
 
 ## Each street's rectangle in tiles, by name.
-static func _street_rects(plan: Dictionary) -> Dictionary[String, Rect2i]:
+static func _table_rects(plan: Dictionary) -> Dictionary[String, Rect2i]:
 	var out: Dictionary[String, Rect2i] = {}
 	for street: Dictionary in plan["streets"]:
 		var points: PackedVector2Array = street["points"]
@@ -486,7 +486,7 @@ func _save(data: Dictionary, plan: Dictionary) -> bool:
 		Parts.own(root, world, post)
 	_park(Parts, root, world, plan["car"])
 	if data.has("crowd"):
-		Crowd.new().build(Parts, root, world, data, plan, _street_rects(plan))
+		Crowd.new().build(Parts, root, world, data, plan, _table_rects(plan))
 	var camera: Camera2D = (load("res://src/camera/game_camera.tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	Parts.own(root, root, camera)
 	camera.unique_name_in_owner = true
