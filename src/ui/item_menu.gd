@@ -19,7 +19,9 @@ signal used(item: ItemData)
 ## Set the first time the menu opens, which retires the corner tag's hint.
 const OPENED_FLAG: StringName = &"menu_opened"
 
-enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS, CHALLENGES, KEY_ITEMS, ITEMS, PICK, EQUIP, STATUS, SKILLS }
+enum Mode { MAIN, SLOT, LOOK, VALUABLES, QUESTS, CHALLENGES, KEY_ITEMS, ITEMS, PICK, EQUIP, STATUS, SKILLS, FORMATION }
+## Formation: choose a person, choose where they go, confirm.
+enum Move { PERSON, PLACE, CONFIRM }
 
 ## Rows of a list shown at once; the rest scroll.
 const LIST_ROWS: int = 7
@@ -29,6 +31,10 @@ const PAD_BACK: Dictionary[String, String] = {"playstation": "○", "nintendo": 
 const PAD_SHOULDERS: Dictionary[String, String] = {"playstation": "L1/R1", "nintendo": "L/R", "xbox": "LB/RB"}
 
 var mode: Mode = Mode.MAIN
+var move_step: Move = Move.PERSON
+## Formation: the line position of who is being moved, and where to.
+var move_from: int = -1
+var move_to: int = -1
 ## Who Equipment, Status, Skills and Items act on (index into the party).
 var member_index: int = 0
 ## The slot being changed in SLOT and LOOK modes.
@@ -143,13 +149,74 @@ func _physics_process(delta: float) -> void:
 
 ## The slot grid is two wide: up and down stay in their column.
 func _move(step: int) -> void:
+	if mode == Mode.FORMATION and move_step == Move.CONFIRM:
+		return
 	super(step * 2 if mode == Mode.EQUIP else step)
+
+
+## The line as it would be after the move being made: ids, leader first.
+func formation_preview() -> Array[StringName]:
+	var line: Array[StringName] = GameState.travel.present()
+	if mode != Mode.FORMATION or move_step == Move.PERSON or move_from < 0 or move_from >= line.size():
+		return line
+	var at: int = move_to if move_step == Move.CONFIRM else _selected
+	var who: StringName = line.pop_at(move_from)
+	line.insert(clampi(at, 0, line.size()), who)
+	return line
+
+
+## Why the line can't be changed now ("" if it can).
+func formation_blocked() -> String:
+	if GameState.travel.is_locked():
+		return GameState.travel.lock_reason()
+	if GameState.travel.present().size() < 2:
+		return "Walking alone: there is nothing to reorder."
+	return ""
+
+
+func _show_formation(row: int = 0) -> void:
+	mode = Mode.FORMATION
+	move_step = Move.PERSON
+	move_from = -1
+	move_to = -1
+	_rows.clear()
+	var options := PackedStringArray()
+	for id: StringName in GameState.travel.present():
+		_rows.append(id)
+		options.append(String(id))
+	show_list("", options, "")
+	_select(clampi(row, 0, _rows.size() - 1))
+	set_message(formation_blocked())
+
+
+func _pick_formation(index: int) -> void:
+	if formation_blocked() != "":
+		set_message(formation_blocked())
+		return
+	match move_step:
+		Move.PERSON:
+			move_from = index
+			move_step = Move.PLACE
+			set_message("")
+			_select(index)
+		Move.PLACE:
+			if index == move_from:
+				_show_formation(index)
+				return
+			move_to = index
+			move_step = Move.CONFIRM
+			_select(index)
+		Move.CONFIRM:
+			var line: Array[StringName] = formation_preview()
+			var done: bool = GameState.travel.reorder(line)
+			_show_formation(move_to)
+			set_message("Line changed." if done else formation_blocked())
 
 
 ## Shoulder buttons: the next member, in the same section.
 func _cycle(step: int) -> void:
 	var count: int = get_party().members.size()
-	if count < 2 or mode in [Mode.MAIN, Mode.VALUABLES, Mode.QUESTS, Mode.CHALLENGES, Mode.KEY_ITEMS]:
+	if count < 2 or mode in [Mode.MAIN, Mode.FORMATION, Mode.VALUABLES, Mode.QUESTS, Mode.CHALLENGES, Mode.KEY_ITEMS]:
 		return
 	member_index = wrapi(member_index + step, 0, count)
 	set_message("")
@@ -251,7 +318,7 @@ func _exit_tree() -> void:
 ## The command window: [id, label] rows, top to bottom.
 func get_commands() -> Array:
 	var out: Array = [["items", "Items"], ["equipment", "Equipment"], ["status", "Status"],
-			["skills", "Skills"], ["relationships", "Relationships"], ["map", "Map"], ["save", "Save"],
+			["skills", "Skills"], ["formation", "Formation"], ["relationships", "Relationships"], ["map", "Map"], ["save", "Save"],
 			["key_items", "Key Items"], ["valuables", "Valuables"], ["quests", "Side stories"],
 			["challenges", "Challenges"]]
 	if pause_menu != null:
@@ -610,6 +677,15 @@ func _back() -> void:
 			_select(_slot_row)
 		Mode.SLOT:
 			_show_equip()
+		Mode.FORMATION:
+			match move_step:
+				Move.CONFIRM:
+					move_step = Move.PLACE
+					_select(move_to)
+				Move.PLACE:
+					_show_formation(move_from)
+				_:
+					_return_to_main()
 		Mode.EQUIP, Mode.STATUS, Mode.SKILLS:
 			if get_party().members.size() > 1:
 				_show_pick(mode)
@@ -728,12 +804,14 @@ func hint_text() -> String:
 				InteractPrompt.key_name(&"menu_prev"), InteractPrompt.key_name(&"menu_next")])
 	if mode == Mode.PICK:
 		text = "Choose who.   " + text
+	elif mode == Mode.FORMATION:
+		text = ["Who moves?", "To which place?", "Press again to confirm."][move_step] + "   " + text
 	return text
 
 
 ## The comparison for the highlighted piece, or the member's stats.
 func _update_footer() -> void:
-	if mode in [Mode.MAIN, Mode.PICK, Mode.STATUS]:
+	if mode in [Mode.MAIN, Mode.PICK, Mode.STATUS, Mode.FORMATION]:
 		return
 	var index: int = get_selected()
 	if index < 0 or index >= _rows.size():
@@ -821,6 +899,8 @@ func _on_pick(index: int) -> void:
 	match mode:
 		Mode.MAIN:
 			_pick_command(index)
+		Mode.FORMATION:
+			_pick_formation(index)
 		Mode.ITEMS:
 			_pick_item(index)
 		Mode.PICK:
@@ -891,6 +971,8 @@ func _pick_command(index: int) -> void:
 			_open_section(Mode.STATUS)
 		"skills":
 			_open_section(Mode.SKILLS)
+		"formation":
+			_show_formation()
 		"relationships":
 			open_relationships()
 		"map":

@@ -1,0 +1,45 @@
+extends SceneTree
+func _initialize() -> void:
+    call_deferred("check")
+
+func check() -> void:
+    var total := 0
+    for who: String in ["sergio", "alex", "tina", "darius"]:
+        var actor := DirectionalSprite.new()
+        var frames: SpriteFrames = load("res://assets/characters/%s/%s_frames.tres" % [who,who])
+        actor.sprite_frames = frames
+        actor.offset = Vector2(0,-32)
+        root.add_child(actor)
+        var proof := Image.create(240,512,false,Image.FORMAT_RGBA8)
+        for d in range(8):
+            for moving: bool in [false,true]:
+                var anim := DirectionalSprite.animation_name(d,moving)
+                assert(frames.has_animation(anim))
+                actor.show_state(d,moving)
+                assert(actor.animation == anim)
+                assert(frames.get_animation_loop(anim))
+                assert(frames.get_animation_speed(anim)==(8.0 if moving else 5.0))
+                assert(frames.get_frame_count(anim)==(4 if moving else 1))
+                var hashes: Array[int] = []
+                for f in range(frames.get_frame_count(anim)):
+                    var im := frames.get_frame_texture(anim,f).get_image()
+                    assert(im.get_size()==Vector2i(48,64))
+                    var rect := im.get_used_rect()
+                    assert(rect.has_area())
+                    assert(rect.end.y == 64)
+                    if rect.end.y != 64:
+                        print(who,anim,f," feet ",rect.end.y)
+                    hashes.append(hash(im.get_data()))
+                    proof.blit_rect(im,Rect2(0,0,48,64),Vector2i((f+(1 if moving else 0))*48,64*d))
+                    total+=1
+                if moving:
+                    var unique := {}
+                    for h in hashes:
+                        unique[h]=true
+                    if unique.size()<4:
+                        print(who,anim," distinct frames ",unique.size())
+        proof.save_png("res://"+who+".png")
+        print(who," OK")
+        actor.free()
+    print(total," validated")
+    quit()

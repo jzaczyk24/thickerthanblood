@@ -80,6 +80,10 @@ func is_active() -> bool:
 func start(player: Player) -> void:
 	if _started or not is_active() or DevBuild.encounters_off:
 		return
+	var needed: Array[StringName] = PartyGate.missing_for_fight(encounter)
+	if not needed.is_empty():
+		PartyGate.explain(get_tree(), needed)
+		return
 	_started = true
 	player.lock_controls(&"encounter")
 	GameState.start_encounter(encounter, player.global_position, player.facing)

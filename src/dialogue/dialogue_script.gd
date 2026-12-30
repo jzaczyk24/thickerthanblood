@@ -67,7 +67,7 @@ func get_flags_set() -> Array[StringName]:
 
 func _collect_condition_flag(item: Dictionary, found: Array[StringName]) -> void:
 	var condition: Dictionary = item["condition"]
-	if not condition.is_empty() and not found.has(condition["flag"]):
+	if condition.has("flag") and not found.has(condition["flag"]):
 		found.append(condition["flag"])
 
 
@@ -168,12 +168,20 @@ func _parse_command(command: String, number: int) -> Dictionary:
 	return {}
 
 
-## Supports "flag" (is set), "not flag" and "flag = value".
+## Supports "flag" (is set), "not flag", "flag = value", and who is walking
+## here: "leading <id>" and "present <id>" (which includes the leader).
 func _parse_condition(text: String, number: int) -> Dictionary:
 	var negate: bool = false
 	if text.begins_with("not "):
 		negate = true
 		text = text.substr(4).strip_edges()
+	for kind: String in ["leading", "present"]:
+		if text.begins_with(kind + " "):
+			var who := StringName(text.substr(kind.length()).strip_edges())
+			if not TravelingParty.IDS.has(who):
+				_error(number, "[if %s ...] takes player, alex, tina or darius" % kind)
+				return {}
+			return {"party": kind, "who": who, "negate": negate}
 	var parts: PackedStringArray = text.split("=", true, 1)
 	var flag: String = parts[0].strip_edges()
 	if flag.is_empty() or " " in flag:
