@@ -78,3 +78,16 @@ func test_scent_survives_save_and_waits_for_wearers_fight() -> void:
 	GameState.start_encounter(fight, Vector2.ZERO, Vector2.UP)
 	GameState.finish_encounter(true)
 	assert_eq(darius.scent, null)
+
+
+func test_accessory_copy_keeps_legacy_lookup_and_watch_effect() -> void:
+	for key: StringName in [&"lucky_chain", &"gold_cuban_link", &"diamond_studs",
+			&"swiss_automatic", &"mirrored_aviators", &"rosary", &"two_way_pager",
+			&"presidents_automatic"]:
+		var gear: EquipmentData = EquipmentCatalog.find(key)
+		assert_true(not gear.description.is_empty(), String(key))
+	var watch: EquipmentData = EquipmentCatalog.find(&"presidents_automatic")
+	assert_eq(watch.display_name, "Gold Calendar Automatic")
+	assert_eq(watch.passives[0].display_name, watch.display_name)
+	assert_eq(watch.passives[0].effect, &"bonus_action")
+	assert_eq(watch.passives[0].amount, 12)

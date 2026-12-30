@@ -10,18 +10,24 @@ _Last updated: 2026-12-29._
 
 - [Astoria field art](levels/ASTORIA.md) on `art/astoria-01` adds four walkable rooms, gym art and residential facades. Controller review pending.
 
-[Accessories and fragrance](flushing/SHOPS.md#accessories-and-fragrance) on `feature/flushing-accessories` adds four stock updates at Marlowe’s, six knockoffs at Corpodega, personal gear and wearer-specific Charisma. Prices, new stock thresholds and combat tuning are ready for playtesting.
+- Queens panorama masters in source/art/queens/panoramas for review. Runtime backgrounds unchanged.
 
-[Hold the Door](flushing/SHOPS.md#hold-the-door) on `feature/marlowes-music` adds Marlowe’s store music and three rotating Darius and Sergio exchanges. Uses roster presence until Party 01 integrates.
+[Accessory copy](flushing/ACCESSORIES.md) on `content/accessory-copy` updates eight pieces on top of #101. The 29 additional designs await balance approval.
 
-[Flushing interiors](flushing/SHOPS.md) on `feature/marlowes` adds Marlowe’s department store to the eight walkable shops on Transit 01. Local DEV build for review. Check the four-person formation after Party 01 integration.
+Party 01 (James, 2026-12-29) on `claude/project-thread-6wmgvz`: a four-person traveling party,
+Formation menu and DEV custom lineups, with PR 98's Tina and
+Darius field art included. [Report](party/PARTY01_REPORT.md), ADR 0050. PR 100; James's playtest still to come. No Astoria work until then.
 
-Transit 01 on `feature/transit-01` connects the Q14 poles and adds DEV bus, subway and outdoor travel across slices. [Route and save guide](transit/TRANSIT01.md). Test with Party 01 after integration.
+[Accessories and fragrance](flushing/SHOPS.md#accessories-and-fragrance) (merged in PR 101) adds four stock updates at Marlowe’s, six knockoffs at Corpodega, personal gear and wearer-specific Charisma. Prices, new stock thresholds and combat tuning are ready for playtesting.
 
-FL02 on `claude/project-thread-6iiqjg` (PR 97): the systems preview merged (PR 96); ChatGPT's
-art and audio (PR 95) is wired in. A signed DEV build of `52257a4e` is made; James's play and
-listening pass is still to come. [Report](flushing/FL02_REPORT.md), [assets](flushing/FL02_ASSETS.md).
-James merges.
+[Hold the Door](flushing/SHOPS.md#hold-the-door) (merged in PR 101) adds Marlowe’s store music and three rotating Darius and Sergio exchanges. Speaks only for those walking with the party.
+
+[Flushing interiors](flushing/SHOPS.md) (merged in PR 101) adds Marlowe’s department store to the eight walkable shops on Transit 01. Local DEV build for review. Four-person movement is covered by tests; playtest still to come.
+
+Transit 01 (merged in PR 99) connects the Q14 poles and adds DEV bus, subway and outdoor travel across slices. [Route and save guide](transit/TRANSIT01.md).
+
+FL02 is merged (PRs 95 to 97, 2026-12-29): the systems preview (PR 96) and ChatGPT's
+art and audio (PR 95), wired in. [Report](flushing/FL02_REPORT.md), [assets](flushing/FL02_ASSETS.md).
 
 Flushing pedestrians on `art/flushing-pedestrians`, stacked on #91. All 12 looks have native idle and walk sets. [Motion proofs and review route](flushing/PEDESTRIANS.md).
 

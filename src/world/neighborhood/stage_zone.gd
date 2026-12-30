@@ -39,7 +39,7 @@ func is_armed() -> bool:
 
 ## Fires if armed. True if it did.
 func reach() -> bool:
-	if not is_armed():
+	if not is_armed() or not PartyGate.missing([&"player"]).is_empty():
 		return false
 	if once_flag != &"":
 		GameState.set_flag(once_flag)

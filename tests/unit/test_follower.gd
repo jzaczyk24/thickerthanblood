@@ -90,3 +90,37 @@ func test_player_is_sergio_at_48x64() -> void:
 	assert_eq(sprite.sprite_frames.resource_path, "res://assets/characters/sergio/sergio_frames.tres")
 	assert_eq(sprite.offset, Vector2(0, -32))
 	assert_eq(Vector2i(sprite.sprite_frames.get_frame_texture(&"idle_s", 0).get_size()), Vector2i(48, 64))
+
+
+## Party 01: the same path, each companion at their own distance, no cutting
+## the corner and nobody on top of anybody.
+func test_three_companions_hold_their_own_distances_on_one_path() -> void:
+	var others: Array[Follower] = [follower]
+	for i: int in [2, 3]:
+		var next: Follower = FollowerScene.instantiate()
+		next.follow_distance = follower.follow_distance * i
+		next.ahead = others.duplicate()
+		next.leader = player
+		scratch.add_child(next)
+		others.append(next)
+	await _walk(&"move_right", 90)
+	for i: int in others.size():
+		assert_almost_eq(player.global_position.x - others[i].global_position.x,
+				follower.follow_distance * (i + 1), 1.5, "companion %d" % i)
+	var corner: Vector2 = player.global_position
+	await _walk(&"move_down", 6)
+	for other: Follower in others:
+		assert_almost_eq(other.global_position.y, corner.y, 0.5, "still on the first leg")
+	await _walk(&"move_down", 30)
+	for i: int in 120:
+		await tree.physics_frame
+	for a: int in others.size():
+		var gap: Vector2 = (others[a].global_position - player.global_position).abs()
+		assert_true(gap.x >= 12.0 or gap.y >= 12.0, "companion %d is not under the leader" % a)
+		for b: int in range(a + 1, others.size()):
+			assert_true(others[a].global_position.distance_to(others[b].global_position) > 16.0,
+					"companions %d and %d apart" % [a, b])
+
+
+func test_companions_have_nothing_to_collide_or_interact_with() -> void:
+	assert_true(follower.find_children("*", "CollisionObject2D", true, false).is_empty())

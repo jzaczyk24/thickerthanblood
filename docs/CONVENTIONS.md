@@ -88,6 +88,8 @@ re-run it rather than hand-editing the input map, so bindings stay reviewable.
 | `run` (on foot, remappable in Pause > Controls) | Shift | right shoulder |
 | `run_hold` (on foot, always hold, not remappable) | none | B, the right face button |
 | `map_open` | M | Y (top face button) |
+| `leader_prev` | Q | left trigger |
+| `leader_next` | R | right trigger |
 | `menu_prev` | Q, Page Up | left shoulder |
 | `menu_next` | R, Page Down | right shoulder |
 | `debug_toggle_overlay` | F3 | Back / Select / View |

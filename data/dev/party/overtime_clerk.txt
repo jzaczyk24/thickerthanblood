@@ -1,0 +1,10 @@
+# DEV ONLY (Party 01): proves "who leads" and "who is here" at Overtime Sports.
+# Test text, not approved writing. PLACEHOLDER: James to replace or drop.
+
+== start
+[if leading darius] CLERK: PLACEHOLDER. Darius! Good to see you.
+[if leading darius] -> END
+[if present darius] CLERK: PLACEHOLDER. Darius, over there. Didn't see you.
+[if present darius] -> END
+CLERK: PLACEHOLDER. Welcome to Overtime Sports.
+-> END

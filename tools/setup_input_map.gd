@@ -46,6 +46,15 @@ func _initialize() -> void:
 	_set_action(&"run_hold", DEFAULT_DEADZONE, [
 		_joy_button(JOY_BUTTON_B),
 	])
+	# Traveling party (Party 01): previous and next leader while walking. The
+	# right shoulder is run, so these are the triggers; Q and R match the menus'
+	# member keys, which only the menus listen to.
+	_set_action(&"leader_prev", DEFAULT_DEADZONE, [
+		_key(KEY_Q), _joy_axis(JOY_AXIS_TRIGGER_LEFT, 1.0),
+	])
+	_set_action(&"leader_next", DEFAULT_DEADZONE, [
+		_key(KEY_R), _joy_axis(JOY_AXIS_TRIGGER_RIGHT, 1.0),
+	])
 	_set_action(&"map_open", DEFAULT_DEADZONE, [
 		_key(KEY_M), _joy_button(JOY_BUTTON_Y),
 	])

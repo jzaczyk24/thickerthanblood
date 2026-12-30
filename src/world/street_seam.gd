@@ -20,8 +20,10 @@ func _before_use(player: Player) -> void:
 		at.y = clampf(at.y, open_range.x, open_range.y)
 	else:
 		at.x = clampf(at.x, open_range.x, open_range.y)
-	var companion: Vector2 = -player.facing * 40.0
+	var crossing: Dictionary[StringName, Vector2] = {&"position": at, &"facing": player.facing,
+			&"companion": -player.facing * 40.0}
+	var keys: Array[StringName] = [&"companion", &"companion1", &"companion2"]
 	for node: Node in player.get_parent().get_children():
-		if node is Follower and (node as Follower).leader == player:
-			companion = (node as Follower).global_position - player.global_position
-	GameState.seam_crossing = {&"position": at, &"facing": player.facing, &"companion": companion}
+		if node is Follower and (node as Follower).leader == player and (node as Follower).visible and not keys.is_empty():
+			crossing[keys.pop_front() as StringName] = (node as Follower).global_position - player.global_position
+	GameState.seam_crossing = crossing

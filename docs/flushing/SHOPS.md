@@ -21,7 +21,7 @@ The right register under Jewelry starts with 13 products, including the original
 | 8 | Onyx Cufflinks (+8 counter points) | Pearl Pendant (+12% Charisma) |
 | 18 | Pilot’s Chronograph (+15 accuracy) | Sapphire Band (+9 evasion points) |
 | 30 | Platinum Tie Bar (+35% critical damage) | Emerald Brooch (+22% Charisma) |
-| 40 | Black Diamond Ring (ignore 15% VIT) | President’s Automatic (12% bonus action, cannot chain) |
+| 40 | Black Diamond Ring (ignore 15% VIT) | Gold Calendar Automatic (12% bonus action, cannot chain) |
 
 Sergio’s DigiTough Watch adds 10% unarmed damage. TXTR cuts confusion odds by ten percentage points. Its summon delay reduction stays dormant until Sergio has summons. Alex’s ChirpTec adds 15% to calls. Tina’s Tec150 has a provisional 10% chance per normal Triage charge to recover another. Darius’s Spring 110 adds 10% Luck and 10% Charisma.
 
@@ -78,4 +78,6 @@ Godot 4.8 headless with fixed 60 FPS passed 1,288 tests with zero failures. All 
 
 ## Accessories verification
 
-Godot 4.8 at fixed 60 FPS passed all 1,296 tests. All 38 music tests passed separately at normal speed. Certificate, dialogue and engine cleanup diagnostics remain. Verified the extracted macOS DEV app’s ad hoc signature and headless launch. With simulated input and test money in the packaged game data, walked from Main St 7 to both registers, bought the hoodie and Milano, reopened at level 40, bought the President’s Automatic and returned to Roosevelt. Loaded Corpodega separately and verified the free tester, purchase and all four Swing reactions in Items. Checked all 21 Marlowe’s accessory counter entries and 17 Corpodega entries for panel overflow at 640 by 360. No hardware controller pass or natural level 1–40 economy playthrough.
+Godot 4.8 at fixed 60 FPS passed all 1,296 tests. All 38 music tests passed separately at normal speed. Certificate, dialogue and engine cleanup diagnostics remain. Verified the extracted macOS DEV app’s ad hoc signature and headless launch. With simulated input and test money in the packaged game data, walked from Main St 7 to both registers, bought the hoodie and Milano, reopened at level 40, bought the Gold Calendar Automatic and returned to Roosevelt. Loaded Corpodega separately and verified the free tester, purchase and all four Swing reactions in Items. Checked all 21 Marlowe’s accessory counter entries and 17 Corpodega entries for panel overflow at 640 by 360. No hardware controller pass or natural level 1–40 economy playthrough.
+
+See the [accessory catalog](ACCESSORIES.md) for proposed additions.

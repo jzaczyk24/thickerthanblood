@@ -462,7 +462,7 @@ func test_marlowes_has_two_walkable_departments_and_a_clear_aisle() -> void:
 		assert_true(player.try_interact())
 		await physics_frames(3)
 		var stock: PackedStringArray = room.shop_menu.get_options()
-		assert_true(stock[0].begins_with("Heavyweight hoodie" if left else "Lucky chain"))
+		assert_true(stock[0].begins_with("Heavyweight hoodie" if left else "Lucky Chain"))
 		var cash: int = GameState.money
 		var item: ItemData = load("res://data/equipment/clothing/heavyweight_hoodie.tres" if left
 				else "res://data/equipment/lucky_chain.tres")
@@ -499,6 +499,8 @@ func test_marlowes_music_and_banter_rotate_only_on_completed_visits() -> void:
 	assert_true(GameState.party.get_member(&"darius") == null)
 	assert_eq(GameState.get_flag(&"marlowes_next_exchange", 0), 0)
 	GameState.join_party(&"darius")
+	assert_true(not GameState.travel.is_present(&"darius"), "joined, not walking here")
+	GameState.travel.join(&"darius")
 	for visit: int in 4:
 		room = await _open(path, &"entrance")
 		await physics_frames(192)

@@ -76,6 +76,7 @@ static func snapshot(state: GameStateNode, position: Vector2, facing: Vector2) -
 		"members": members,
 		"bag": bag,
 		"equipment": state.party.save_equipment(),
+		"travel": state.travel.to_save(),
 	}
 
 
@@ -130,6 +131,10 @@ static func restore(state: GameStateNode, data: Dictionary) -> bool:
 			member.gain_xp(int(_number(saved.get("xp_credit"), CharacterState.MAX_XP)))
 			member.health_changed.emit(member.health, member.get_max_health())
 			member.stamina_changed.emit(member.stamina, member.get_max_stamina())
+	var joined: Array = []
+	for member: CharacterState in state.party.members:
+		joined.append(String(member.data.id))
+	state.travel.load_save(data.get("travel"), joined, DevBuild.enabled())
 	var place: Dictionary = data["location"]
 	if not ResourceLoader.exists(String(place["level"])):
 		_arrive_at_fallback(state)

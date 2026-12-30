@@ -172,9 +172,15 @@ func test_astoria_shop_round_trips() -> void:
 		assert_true(player.test_move(player.global_transform, Vector2(0, -180)), shop + " counter")
 		assert_true(player.test_move(player.global_transform, Vector2(-180, 0)), shop + " left")
 		assert_true(player.test_move(player.global_transform, Vector2(180, 0)), shop + " right")
+		# Let go as the door takes them: holding on walks away from the return spot.
+		var room_id: int = room.get_instance_id()
 		Input.action_press(&"move_down")
-		outside = await _wait_for(street) as QueensStreet
+		for i: int in 240:
+			if tree.current_scene == null or tree.current_scene.get_instance_id() != room_id:
+				break
+			await tree.physics_frame
 		Input.action_release(&"move_down")
+		outside = await _wait_for(street) as QueensStreet
 		if outside == null:
 			return
 		await physics_frames(5)

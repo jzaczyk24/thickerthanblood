@@ -67,8 +67,11 @@ func _process(delta: float) -> void:
 	if _remaining > 0.0:
 		return
 	if _step == 0:
-		# This branch tracks the roster. Never recruit anyone for a line.
-		if GameState.party.get_member(&"darius") != null:
+		# Only people walking here speak. Never recruit anyone for a line.
+		if not GameState.travel.is_present(TravelingParty.SERGIO):
+			queue_free()
+			return
+		if GameState.travel.is_present(&"darius"):
 			_index = posmod(int(GameState.get_flag(NEXT, 0)), LINES.size())
 		elif GameState.is_flag_set(SOLO):
 			queue_free()
