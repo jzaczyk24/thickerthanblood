@@ -5,6 +5,11 @@ extends TestCase
 const Density: GDScript = preload("res://src/world/pedestrians/pedestrian_density.gd")
 const STREET: String = "res://src/levels/queens/streets/flushing.tscn"
 const ARCADE: String = "res://src/levels/queens/arcade/"
+const SHOPS: String = "res://src/levels/queens/shops/"
+const STORES: Array[String] = [
+	"modells", "marlowes", "shanghai_johnnys", "flushing_electronics", "wushu_tea",
+	"kowloon_bakery", "main_street_deli", "flushing_dumplings", "golden_dragon_bbq",
+]
 const WHITESTONE: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
 
 
@@ -49,6 +54,10 @@ func _through(level: Level, door_name: String) -> Level:
 	var target: String = door.target_level
 	var spawn: StringName = door.target_spawn
 	level.player.global_position = shape.global_position + Vector2(0, 8)
+	return await _arrival(target, spawn, door_name)
+
+
+func _arrival(target: String, spawn: StringName, door_name: String) -> Level:
 	var next: Level = await _wait_for(target)
 	if next != null:
 		assert_true(next.player.global_position.distance_to(next.find_spawn(spawn).global_position) < 2.0,
@@ -112,6 +121,59 @@ func test_the_nightclub_still_opens_and_lets_out_outside() -> void:
 	var level: Level = await _open(STREET, &"flushing_club")
 	level = await _through(level, "Door_flushing_club")
 	level = await _through(level, "ExitDoor")
+
+
+func test_flushing_shops_can_be_entered_used_and_left_at_the_same_door() -> void:
+	var hood: Neighborhood = Neighborhood.for_level(STREET)
+	var level: Level = await _open(STREET, &"q14")
+	var cash: int = GameState.money
+	for id: String in STORES:
+		var path: String = SHOPS + id + ".tscn"
+		assert_eq(Neighborhood.for_level(path), hood, id)
+		var place: Dictionary = hood.place_inside(path)
+		assert_eq(place.get("id"), id, path)
+		var door: Door = level.get_node("World/Door_" + id)
+		assert_eq(door.target_level, path, id)
+		assert_eq(door.target_spawn, &"entrance", id)
+		level.player.global_position = level.find_spawn(StringName(id)).global_position
+		level.player.facing = Vector2.UP
+		await physics_frames(2)
+		var prompt: Interactable = door.get_node(^"Prompt")
+		assert_eq(door.find_children("*", "Area2D", false, false).size(), 1, "%s has one prompt" % id)
+		assert_eq(prompt.prompt_verb, "Enter %s" % place.get("name"), id)
+		assert_eq(level.player.find_interact_target(), prompt, id)
+		assert_true(level.player.try_interact(), id)
+		level = await _arrival(path, &"entrance", id)
+		if level == null:
+			return
+		var counter: Interactable = level.get_node(^"World/Counter")
+		level.player.global_position = counter.global_position + Vector2(0, 26)
+		level.player.facing = Vector2.UP
+		await physics_frames(2)
+		assert_eq(level.player.find_interact_target(), counter, id)
+		assert_true(level.player.try_interact(), id)
+		await physics_frames(2)
+		assert_true(level.shop_menu.is_open() and not level.player.controls_enabled, id)
+		assert_true(level.shop_menu.get_options().size() > 2, "%s has stock before Sell and Leave" % id)
+		Input.action_press(&"cancel")
+		await tree.physics_frame
+		Input.action_release(&"cancel")
+		await physics_frames(3)
+		assert_true(not level.shop_menu.is_open() and level.player.controls_enabled, id)
+		level.player.global_position = level.find_spawn(&"entrance").global_position
+		var exit_door: Door = level.get_node(^"World/ExitDoor")
+		assert_eq(exit_door.target_level, STREET, id)
+		assert_eq(exit_door.target_spawn, StringName(id), id)
+		Input.action_press(&"move_down")
+		for tick: int in 90:
+			await tree.physics_frame
+			if tree.current_scene == null or tree.current_scene.scene_file_path == STREET:
+				break
+		Input.action_release(&"move_down")
+		level = await _arrival(STREET, StringName(id), id)
+		if level == null:
+			return
+		assert_eq(GameState.money, cash, "%s browsing is free" % id)
 
 
 func test_the_q14_goes_to_flushing_and_back_with_everything_kept() -> void:
@@ -218,7 +280,7 @@ func test_flushing_storefronts_have_art_and_overtime_keeps_its_map_key() -> void
 		var front := level.get_node("World/"+key) as QueensFront
 		assert_true(front != null and front.get_script() == load("res://src/world/neighborhood/flushing_front.gd"),key)
 		assert_true(absf(front.width - fronts[key].get_width()) <= 8.0,key)
-	assert_eq(level.get_node(^"World/ModellsDoor").get(&"prompt_verb"),"Enter Overtime Sports")
+	assert_eq(level.get_node(^"World/Door_modells/Prompt").get(&"prompt_verb"), "Enter Overtime Sports")
 	assert_eq(level.get_node(^"World/Modells").get(&"sign_text"),"OVERTIME SPORTS")
 	var hood: Neighborhood = load("res://data/neighborhoods/flushing.tres")
 	var sports := hood.places.filter(func(place: Dictionary) -> bool: return place["id"] == "modells")
@@ -345,3 +407,126 @@ func test_the_arcade_wears_its_art_and_the_vendors_reach() -> void:
 	var vendor := world.get_node("Staff_watches").get_child(0) as AnimatedSprite2D
 	level._physics_process(3.0)
 	assert_eq(vendor.animation, &"reach_s")
+
+
+func test_a_counter_purchase_and_position_survive_continue() -> void:
+	var path: String = SHOPS + "wushu_tea.tscn"
+	var room: Level = await _open(path, &"entrance")
+	var at := Vector2(320, 194)
+	room.player.global_position = at
+	room.player.facing = Vector2.UP
+	await physics_frames(3)
+	var tea: ItemData = load("res://data/items/chillsteep_peach.tres")
+	var count: int = GameState.inventory.get_count(tea)
+	GameState.add_money(tea.price)
+	var cash: int = GameState.money
+	assert_true(room.player.try_interact())
+	await physics_frames(3)
+	Input.action_press(&"interact")
+	await tree.physics_frame
+	Input.action_release(&"interact")
+	await physics_frames(3)
+	assert_eq(GameState.money, cash - tea.price)
+	assert_eq(GameState.inventory.get_count(tea), count + 1)
+	room.shop_menu.close()
+	var real: String = SaveGame.path
+	SaveGame.path = "user://test_flushing_shop.json"
+	assert_true(SaveGame.write(SaveGame.snapshot(GameState, room.player.global_position, room.player.facing)))
+	GameState.reset()
+	assert_true(SaveGame.restore(GameState, SaveGame.read()))
+	SaveGame.delete()
+	SaveGame.path = real
+	assert_eq(GameState.level_path, path)
+	tree.change_scene_to_file(GameState.level_path)
+	await tree.scene_changed
+	room = await _wait_for(path)
+	assert_eq(room.player.global_position, at)
+	assert_eq(GameState.money, cash - tea.price)
+	assert_eq(GameState.inventory.get_count(tea), count + 1)
+	assert_true(room.player.controls_enabled and not room.shop_menu.is_open())
+
+
+func test_marlowes_has_two_walkable_departments_and_a_clear_aisle() -> void:
+	var room: Level = await _open(SHOPS + "marlowes.tscn", &"entrance")
+	var player: Player = room.player
+	var origin: Vector2 = player.position
+	await _hold_action(&"move_up", 90)
+	assert_true(player.position.y < 215, "clear from the mat to the counters")
+	for side: int in [-1, 1]:
+		var left: bool = side == -1
+		await _hold_action(&"move_left" if left else &"move_right", 84)
+		await _hold_action(&"move_up", 16)
+		var counter: Node = room.get_node("World/Counter" if left else "World/Counter2")
+		assert_eq(player.find_interact_target(), counter)
+		assert_true(player.position.y >= 184, "the desk stops the player")
+		assert_true(player.try_interact())
+		await physics_frames(3)
+		var stock: PackedStringArray = room.shop_menu.get_options()
+		assert_true(stock[0].begins_with("Heavyweight hoodie" if left else "Lucky chain"))
+		var cash: int = GameState.money
+		var item: ItemData = load("res://data/equipment/clothing/heavyweight_hoodie.tres" if left
+				else "res://data/equipment/lucky_chain.tres")
+		GameState.add_money(item.price)
+		await _hold_action(&"interact", 1)
+		assert_eq(GameState.money, cash)
+		assert_true(GameState.party.owns(item))
+		room.shop_menu.close()
+		await _hold_action(&"move_down", 6)
+		await _hold_action(&"move_right" if left else &"move_left", 84)
+		assert_true(absf(player.position.x - origin.x) < 6)
+	await _hold_action(&"move_down", 86)
+	assert_true(player.position.distance_to(origin) < 12, "back at the entrance")
+
+
+func _hold_action(action: StringName, ticks: int) -> void:
+	Input.action_press(action)
+	await physics_frames(ticks)
+	Input.action_release(action)
+	await physics_frames(3)
+
+
+func test_marlowes_music_and_banter_rotate_only_on_completed_visits() -> void:
+	var path: String = SHOPS + "marlowes.tscn"
+	var old_mute: bool = MusicManager.muted
+	var old_volume: float = MusicManager.music_volume
+	MusicManager.muted = false
+	MusicManager.music_volume = 1.0
+	var room: Level = await _open(path, &"entrance")
+	assert_eq(MusicManager.get_current_key(), &"hold_the_door")
+	await physics_frames(192)
+	var aside: CanvasLayer = room.get_node("MarlowesBanter")
+	assert_eq(aside.get(&"_speaker").text, "Sergio")
+	assert_true(GameState.party.get_member(&"darius") == null)
+	assert_eq(GameState.get_flag(&"marlowes_next_exchange", 0), 0)
+	GameState.join_party(&"darius")
+	for visit: int in 4:
+		room = await _open(path, &"entrance")
+		await physics_frames(192)
+		aside = room.get_node("MarlowesBanter")
+		assert_true(aside.visible and room.player.controls_enabled)
+		assert_eq(aside.get(&"_speaker").text, "Sergio" if visit == 1 else "Darius")
+		assert_eq(GameState.get_flag(&"marlowes_next_exchange", 0), visit % 3)
+		await physics_frames(176)
+		assert_eq(aside.get(&"_speaker").text, "Darius" if visit == 1 else "Sergio")
+		assert_eq(GameState.get_flag(&"marlowes_next_exchange"), (visit + 1) % 3)
+		if visit == 0 or visit == 3:
+			assert_eq(aside.get(&"_line").text, "Hold the door.")
+		await physics_frames(180)
+		assert_true(not room.has_node("MarlowesBanter"))
+	var snap: Dictionary = SaveGame.snapshot(GameState, room.player.position, Vector2.UP)
+	GameState.reset()
+	assert_true(SaveGame.restore(GameState, snap))
+	tree.change_scene_to_file(path)
+	await tree.scene_changed
+	room = await _wait_for(path)
+	assert_true(not room.has_node("MarlowesBanter"))
+	assert_eq(GameState.get_flag(&"marlowes_next_exchange"), 1)
+	assert_eq(MusicManager.get_current_key(), &"hold_the_door")
+	room = await _through(room, "ExitDoor")
+	assert_eq(MusicManager.get_current_key(), &"cash_only")
+	MusicManager.muted = true
+	room = await _open(path, &"entrance")
+	assert_true(not room.has_node("MarlowesBanter"))
+	assert_eq(GameState.get_flag(&"marlowes_next_exchange"), 1)
+	MusicManager.muted = old_mute
+	MusicManager.music_volume = old_volume

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_item"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_passive"]
+
+[sub_resource type="Resource" id="Effect_crit_points"]
+script = ExtResource("2_passive")
+effect = &"crit_points"
+display_name = "Le Man"
+description = "Critical chance +5 points"
+amount = 5
+
+[resource]
+script = ExtResource("1_item")
+id = &"le_man"
+display_name = "Le Man"
+description = "Critical chance +5 points · next fight\nTina: That's....generous"
+price = 599
+usable_in_combat = false
+fragrance = SubResource("Effect_crit_points")

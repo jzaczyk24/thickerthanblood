@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_item"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_passive"]
+
+[sub_resource type="Resource" id="Effect_item_heal"]
+script = ExtResource("2_passive")
+effect = &"item_heal"
+display_name = "Forever"
+description = "Healing items restore 25% more HP"
+amount = 25
+
+[resource]
+script = ExtResource("1_item")
+id = &"forever"
+display_name = "Forever"
+description = "Healing items restore 25% more HP · next fight\nLasts about 45 minutes. 30 if it's hot out."
+price = 499
+usable_in_combat = false
+fragrance = SubResource("Effect_item_heal")

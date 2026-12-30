@@ -201,16 +201,21 @@ func damage_percent(ability: AbilityData, _single: bool) -> int:
 	if owner.is_unarmed() and _is_unarmed_move(ability):
 		percent += amount(&"unarmed_damage")
 	if ability != null and ability.tags.has(&"call"):
-		percent += amount(&"call_power")
+		percent += amount(&"call_power") + charisma_percent()
 	var gloves: PassiveData = owner.passive(&"streak_damage")
 	if gloves != null:
 		percent += mini(streak * gloves.amount, gloves.limit)
 	return percent
 
 
+## One scent adds to the strongest worn Charisma bonus.
+func charisma_percent() -> int:
+	return amount(&"charisma") + amount(&"scent_charisma")
+
+
 ## Percent more healing and SP from [param ability] (Swiss Automatic on calls).
 func support_percent(ability: AbilityData) -> int:
-	return amount(&"call_power") if ability != null and ability.tags.has(&"call") else 0
+	return charisma_percent() + (amount(&"call_power") if ability != null and ability.tags.has(&"call") else 0)
 
 
 ## Percent more HP from healing items the owner uses (EMS Trauma Shears).

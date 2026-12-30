@@ -1,0 +1,14 @@
+[
+  {
+    "id": 27,
+    "title": "Hold the Door",
+    "scene": "Marlowe’s, Roosevelt Avenue",
+    "bpm": 96,
+    "bars": 16,
+    "loop": true,
+    "frames": 1920000,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "hold_the_door.ogg"
+  }
+]

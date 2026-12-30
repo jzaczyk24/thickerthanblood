@@ -4,6 +4,7 @@ extends QueensFront
 const FRONTS := {
 	"ClosedPalace": preload("res://assets/environment/flushing/keiths.png"),
 	"Arcade": preload("res://assets/environment/flushing/arcade.png"),
+	"Marlowes": preload("res://assets/environment/flushing/marlowes.png"),
 	"Modells": preload("res://assets/environment/flushing/overtime.png"),
 	"ShanghaiJohnnys": preload("res://assets/environment/flushing/johnnys.png"),
 	"WushuTea": preload("res://assets/environment/flushing/wushu.png"),

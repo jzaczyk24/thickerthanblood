@@ -1,0 +1,230 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/queens/shops/flushing_shop.gd" id="1_fl0001"]
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="2_fl0002"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="3_fl0003"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/ordinary/wooden_baseball_bat.tres" id="4_fl0004"]
+[ext_resource type="Resource" path="res://data/equipment/aluminum_bat.tres" id="5_fl0005"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/ordinary/hockey_stick.tres" id="6_fl0006"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/ordinary/imported_fighting_gloves.tres" id="7_fl0007"]
+[ext_resource type="Resource" path="res://data/equipment/weapons/ordinary/boxing_wraps.tres" id="8_fl0008"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/basketball_sneakers.tres" id="9_fl0009"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/black_fitted.tres" id="10_fl0010"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/throwback_jersey.tres" id="11_fl0011"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/flushing/point_guard.frames.tres" id="12_fl0012"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="13_fl0013"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="14_fl0014"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="15_fl0015"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="16_fl0016"]
+[ext_resource type="Script" path="res://src/world/audio_zone.gd" id="17_fl0017"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="18_fl0018"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="19_fl0019"]
+[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="20_fl0020"]
+[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="21_fl0021"]
+
+[sub_resource type="Resource" id="Resource_fl0022"]
+script = ExtResource("2_fl0002")
+id = &"modells"
+display_name = "Overtime Sports"
+stock = Array[ExtResource("3_fl0003")]([ExtResource("4_fl0004"), ExtResource("5_fl0005"), ExtResource("6_fl0006"), ExtResource("7_fl0007"), ExtResource("8_fl0008"), ExtResource("9_fl0009"), ExtResource("10_fl0010"), ExtResource("11_fl0011")])
+template = &"sporting_goods"
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fl0023"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fl0024"]
+distance = -384.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fl0025"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fl0026"]
+normal = Vector2(-1, 0)
+distance = -640.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0027"]
+size = Vector2(640, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0028"]
+size = Vector2(16, 384)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0029"]
+size = Vector2(16, 384)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0030"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0031"]
+size = Vector2(192, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0032"]
+size = Vector2(192, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0033"]
+size = Vector2(104, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0034"]
+size = Vector2(108, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0035"]
+size = Vector2(104, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0036"]
+size = Vector2(104, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0037"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0038"]
+size = Vector2(640, 384)
+
+[node name="Modells" type="Node2D" unique_id=1506151780]
+script = ExtResource("1_fl0001")
+shop = SubResource("Resource_fl0022")
+staff_frames = ExtResource("12_fl0012")
+features = Array[Dictionary]([{
+"kind": "sport_checkout",
+"rect": Rect2(224, 136, 192, 32),
+"text": ""
+}, {
+"kind": "jerseys",
+"rect": Rect2(64, 202, 104, 36),
+"text": ""
+}, {
+"kind": "ball_bin",
+"rect": Rect2(470, 218, 108, 42),
+"text": ""
+}, {
+"kind": "sneakers",
+"rect": Rect2(64, 290, 104, 38),
+"text": ""
+}, {
+"kind": "jerseys",
+"rect": Rect2(470, 300, 104, 36),
+"text": ""
+}])
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=577709]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1505964196]
+shape = SubResource("WorldBoundaryShape2D_fl0023")
+
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=1505964197]
+shape = SubResource("WorldBoundaryShape2D_fl0024")
+
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1505964198]
+shape = SubResource("WorldBoundaryShape2D_fl0025")
+
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=1505964199]
+shape = SubResource("WorldBoundaryShape2D_fl0026")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=219634660]
+collision_mask = 0
+
+[node name="Wall0" type="CollisionShape2D" parent="Walls" unique_id=623300503]
+position = Vector2(320, 48)
+shape = SubResource("RectangleShape2D_fl0027")
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls" unique_id=623300504]
+position = Vector2(8, 192)
+shape = SubResource("RectangleShape2D_fl0028")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls" unique_id=623300505]
+position = Vector2(632, 192)
+shape = SubResource("RectangleShape2D_fl0029")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls" unique_id=623300506]
+position = Vector2(320, 376)
+shape = SubResource("RectangleShape2D_fl0030")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls" unique_id=623300507]
+position = Vector2(320, 116)
+shape = SubResource("RectangleShape2D_fl0031")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls" unique_id=623300508]
+position = Vector2(320, 152)
+shape = SubResource("RectangleShape2D_fl0032")
+
+[node name="Wall6" type="CollisionShape2D" parent="Walls" unique_id=623300509]
+position = Vector2(116, 220)
+shape = SubResource("RectangleShape2D_fl0033")
+
+[node name="Wall7" type="CollisionShape2D" parent="Walls" unique_id=623300510]
+position = Vector2(524, 239)
+shape = SubResource("RectangleShape2D_fl0034")
+
+[node name="Wall8" type="CollisionShape2D" parent="Walls" unique_id=623300511]
+position = Vector2(116, 309)
+shape = SubResource("RectangleShape2D_fl0035")
+
+[node name="Wall9" type="CollisionShape2D" parent="Walls" unique_id=623300512]
+position = Vector2(522, 318)
+shape = SubResource("RectangleShape2D_fl0036")
+
+[node name="World" type="Node2D" parent="." unique_id=220144297]
+y_sort_enabled = true
+
+[node name="Player" parent="World" unique_id=1172553993 instance=ExtResource("13_fl0013")]
+unique_name_in_owner = true
+position = Vector2(320, 304)
+
+[node name="Alex" parent="World" unique_id=596075046 node_paths=PackedStringArray("leader") instance=ExtResource("14_fl0014")]
+position = Vector2(320, 264)
+leader = NodePath("../Player")
+
+[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=838460531]
+position = Vector2(320, 304)
+script = ExtResource("15_fl0015")
+id = &"entrance"
+facing = Vector2(0, -1)
+
+[node name="ExitDoor" type="Area2D" parent="World" unique_id=1425771113]
+position = Vector2(320, 360)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("16_fl0016")
+target_level = "res://src/levels/queens/streets/flushing.tscn"
+target_spawn = &"modells"
+
+[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=1348013930]
+shape = SubResource("RectangleShape2D_fl0037")
+
+[node name="Zone_shopping_arcade" type="Area2D" parent="World" unique_id=1314768861]
+position = Vector2(320, 192)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("17_fl0017")
+zone_id = &"shopping_arcade"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone_shopping_arcade" unique_id=1293456349]
+shape = SubResource("RectangleShape2D_fl0038")
+
+[node name="GameCamera" parent="." unique_id=1419948196 node_paths=PackedStringArray("target") instance=ExtResource("18_fl0018")]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 384
+target = NodePath("../World/Player")
+
+[node name="DialogueBox" parent="." unique_id=1119884181 node_paths=PackedStringArray("player") instance=ExtResource("19_fl0019")]
+unique_name_in_owner = true
+player = NodePath("../World/Player")
+
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=757045488 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+layer = 60
+visible = false
+script = ExtResource("20_fl0020")
+player = NodePath("../World/Player")
+
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1992180069 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+process_mode = 3
+layer = 60
+visible = false
+script = ExtResource("21_fl0021")
+player = NodePath("../World/Player")

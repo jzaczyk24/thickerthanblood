@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_shop"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/heavyweight_hoodie.tres" id="3_heavyweight_hoodie"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/baggy_denim.tres" id="4_baggy_denim"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/tailored_trousers.tres" id="5_tailored_trousers"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/italian_loafers.tres" id="6_italian_loafers"]
+[ext_resource type="Resource" path="res://data/equipment/clothing/italian_suit_jacket.tres" id="7_italian_suit_jacket"]
+
+[resource]
+script = ExtResource("1_shop")
+id = &"marlowes"
+display_name = "Marlowe’s"
+stock = Array[ExtResource("2_item")]([ExtResource("3_heavyweight_hoodie"), ExtResource("4_baggy_denim"), ExtResource("5_tailored_trousers"), ExtResource("6_italian_loafers"), ExtResource("7_italian_suit_jacket")])

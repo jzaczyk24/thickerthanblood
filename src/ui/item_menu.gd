@@ -996,11 +996,26 @@ func _apply_item(item: ItemData) -> void:
 	if GameState.inventory.use(item, m):
 		# With company, say whose it was.
 		var who: String = "%s, " % m.data.display_name if get_party().members.size() > 1 else ""
-		set_message("%s: %s (%s%s)" % [item.get_use_verb(), item.display_name, who, ItemData.describe_restored(
-				m.health - health_before, m.stamina - stamina_before)])
+		if item.fragrance != null:
+			var reaction: String = ""
+			if item.id == &"swing_for_men":
+				reaction = {
+					&"player": "what, someone said it smelled nice on me",
+					&"alex": '“SOMEONE” who usually smells like iodine',
+					&"darius": "Bro, that smells like gasoline",
+					&"tina": "oooo, what is that????",
+				}.get(m.data.id, "")
+			set_message("%s: %s" % [m.data.display_name, reaction] if reaction != "" else
+					"%s · %s · next fight" % [m.data.display_name, item.display_name])
+		else:
+			set_message("%s: %s (%s%s)" % [item.get_use_verb(), item.display_name, who, ItemData.describe_restored(
+					m.health - health_before, m.stamina - stamina_before)])
 		used.emit(item)
 	else:
-		set_message("Not needed right now.")
+		if item.fragrance != null and m.scent != null:
+			set_message("%s already has %s on." % [m.data.display_name, m.scent.display_name])
+		else:
+			set_message("Not needed right now.")
 	_reopen()
 
 

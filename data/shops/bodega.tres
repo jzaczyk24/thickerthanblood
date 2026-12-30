@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ShopData" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="ShopData" format=3]
 
 [ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_shop"]
 [ext_resource type="Resource" path="res://data/items/sandwich.tres" id="2_sandwich"]
@@ -12,9 +12,15 @@
 [ext_resource type="Resource" path="res://data/items/chillsteep_peach.tres" id="10_chillsteep_peach"]
 [ext_resource type="Resource" path="res://data/items/chillsteep_raspberry.tres" id="11_chillsteep_raspberry"]
 [ext_resource type="Resource" path="res://data/items/turbolixr.tres" id="12_turbolixr"]
+[ext_resource type="Resource" path="res://data/items/swing_for_men.tres" id="add_swing_for_men"]
+[ext_resource type="Resource" path="res://data/items/blue_water.tres" id="add_blue_water"]
+[ext_resource type="Resource" path="res://data/items/le_man.tres" id="add_le_man"]
+[ext_resource type="Resource" path="res://data/items/degrees_451.tres" id="add_degrees_451"]
+[ext_resource type="Resource" path="res://data/items/forever.tres" id="add_forever"]
+[ext_resource type="Resource" path="res://data/items/equestrian.tres" id="add_equestrian"]
 
 [resource]
 script = ExtResource("1_shop")
 id = &"bodega"
 display_name = "Corpodega"
-stock = Array[Resource]([ExtResource("2_sandwich"), ExtResource("3_chips"), ExtResource("4_candy_bar"), ExtResource("5_spark_cola"), ExtResource("6_spark_orange"), ExtResource("7_spark_citrus"), ExtResource("8_diet_spark"), ExtResource("9_chillsteep_lemon"), ExtResource("10_chillsteep_peach"), ExtResource("11_chillsteep_raspberry"), ExtResource("12_turbolixr")])
+stock = Array[Resource]([ExtResource("2_sandwich"), ExtResource("3_chips"), ExtResource("4_candy_bar"), ExtResource("5_spark_cola"), ExtResource("6_spark_orange"), ExtResource("7_spark_citrus"), ExtResource("8_diet_spark"), ExtResource("9_chillsteep_lemon"), ExtResource("10_chillsteep_peach"), ExtResource("11_chillsteep_raspberry"), ExtResource("12_turbolixr"), ExtResource("add_swing_for_men"), ExtResource("add_blue_water"), ExtResource("add_le_man"), ExtResource("add_degrees_451"), ExtResource("add_forever"), ExtResource("add_equestrian")])

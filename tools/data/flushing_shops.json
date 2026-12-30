@@ -1,0 +1,22 @@
+{
+  "marlowes": {
+    "size": [28, 16],
+    "look": "accountant", "catalog": "marlowes", "music": "hold_the_door",
+    "second": {"look": "shopper", "catalog": "marlowes_accessories", "label": "Accessories"},
+    "fixtures": [
+      ["menswear_desk", 104, 136, 240, 32], ["jewelry_desk", 552, 136, 240, 32],
+      ["suit_rail", 68, 257, 144, 40], ["folded_denim", 266, 257, 104, 40],
+      ["watch_case", 526, 257, 128, 40], ["jewels", 710, 257, 120, 40],
+      ["folded_denim", 86, 390, 104, 40], ["suit_rail", 234, 390, 144, 40],
+      ["jewels", 526, 390, 120, 40], ["watch_case", 698, 390, 128, 40]
+    ]
+  },
+  "modells": {"look": "point_guard", "fixtures": [["sport_checkout", 224, 136, 192, 32], ["jerseys", 64, 202, 104, 36], ["ball_bin", 470, 218, 108, 42], ["sneakers", 64, 290, 104, 38], ["jerseys", 470, 300, 104, 36]], "catalog": "templates/sporting_goods"},
+  "shanghai_johnnys": {"look": "cook", "fixtures": [["johnny_checkout", 56, 136, 224, 32], ["banquet", 409, 149, 135, 68], ["supper", 104, 264, 112, 56], ["supper", 408, 275, 112, 56]], "items": ["chillsteep_lemon", "spark_cola", "spark_orange"]},
+  "flushing_electronics": {"look": "commuter", "fixtures": [["tech_checkout", 348, 136, 224, 32], ["tv_stand", 60, 168, 146, 48], ["phone_case", 416, 270, 146, 36], ["stereos", 60, 278, 146, 40]], "catalog": "templates/electronics"},
+  "wushu_tea": {"look": "student", "fixtures": [["tea_checkout", 200, 136, 240, 32], ["tea_tins", 54, 173, 92, 40], ["tea_table", 74, 270, 112, 56], ["tea_table", 454, 270, 112, 56], ["tea_tins", 494, 173, 92, 40]], "items": ["chillsteep_peach", "chillsteep_raspberry", "chillsteep_lemon"]},
+  "kowloon_bakery": {"look": "grandmother", "fixtures": [["cake_checkout", 304, 136, 256, 32], ["buns", 62, 176, 140, 42], ["cakes", 410, 262, 140, 42], ["bread", 62, 278, 140, 42]], "items": ["blue_paper_coffee", "candy_bar", "chillsteep_peach"]},
+  "main_street_deli": {"look": "vendor", "fixtures": [["deli_checkout", 56, 136, 208, 32], ["magazines", 448, 160, 134, 44], ["fruit", 448, 274, 134, 40], ["chips", 86, 266, 134, 44]], "catalog": "whitestone_deli"},
+  "flushing_dumplings": {"look": "porter", "fixtures": [["bun_checkout", 208, 136, 224, 32], ["supper", 66, 206, 112, 56], ["supper", 462, 206, 112, 56], ["stool", 106, 312, 32, 26], ["stool", 502, 312, 32, 26]], "items": ["chillsteep_lemon", "spark_citrus"]},
+  "golden_dragon_bbq": {"look": "shopper", "fixtures": [["bbq_checkout", 328, 136, 240, 32], ["meat_case", 56, 168, 156, 40], ["banquet", 90, 270, 135, 68], ["supper", 410, 264, 112, 56]], "items": ["spark_cola", "diet_spark", "chillsteep_raspberry"]}
+}

@@ -21,6 +21,8 @@ extends Resource
 ## Drinks say "drank" rather than "ate" in menus and combat.
 @export var is_drink: bool = false
 @export var icon: Texture2D
+## Field-only spray for the wearer's next encounter. One active per member.
+@export var fragrance: PassiveData
 ## Kept for good: never sold or thrown away (Sergio's secondhand stereo).
 @export var keepsake: bool = false
 ## Needed by a story: never sold or thrown away while carried.
@@ -34,6 +36,8 @@ extends Resource
 func would_help(target: CharacterState) -> bool:
 	if target.is_defeated() or revive_health > 0:
 		return target.is_defeated() and revive_health > 0
+	if fragrance != null:
+		return target.scent == null
 	return (restore_health > 0 and not target.is_full_health()) \
 		or (restore_stamina > 0 and not target.is_full_stamina())
 
@@ -42,6 +46,8 @@ func would_help(target: CharacterState) -> bool:
 ## wouldn't help, so food isn't wasted at full health.
 ## "Drank" or "Ate", for messages.
 func get_use_verb() -> String:
+	if fragrance != null:
+		return "Applied"
 	return "Drank" if is_drink else "Ate"
 
 
@@ -61,6 +67,9 @@ static func describe_restored(health: int, stamina: int) -> String:
 func use_on(target: CharacterState) -> bool:
 	if not would_help(target):
 		return false
+	if fragrance != null:
+		target.scent = self
+		return true
 	if target.is_defeated():
 		target.revive(revive_health)
 		return true

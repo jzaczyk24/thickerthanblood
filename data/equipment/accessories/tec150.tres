@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/combat/ability_data.gd" id="1_uftyv"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="2_h77et"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="3_1vok2"]
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="4_o2i05"]
+
+[sub_resource type="Resource" id="Resource_grd6b"]
+script = ExtResource("2_h77et")
+
+[sub_resource type="Resource" id="Resource_triage_recharge"]
+script = ExtResource("3_1vok2")
+effect = &"triage_recharge"
+display_name = "Tec150"
+description = "10% chance of an extra Triage charge per normal charge recovered."
+amount = 10
+affects = "Triage recharge"
+
+[resource]
+script = ExtResource("4_o2i05")
+kind = 4
+modifiers = SubResource("Resource_grd6b")
+passives = Array[ExtResource("3_1vok2")]([SubResource("Resource_triage_recharge")])
+tags = Array[StringName]([&"handheld_device"])
+allowed_characters = Array[StringName]([&"tina"])
+id = &"tec150"
+display_name = "Tec150"
+description = "I outgrew walkie talkies when I turned twelve, but you do you, Alex."
+price = 15000
+usable_in_combat = false

@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/queens/shops/flushing_shop.gd" id="1_fl0001"]
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="2_fl0002"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="3_fl0003"]
+[ext_resource type="Resource" path="res://data/items/chillsteep_lemon.tres" id="4_fl0004"]
+[ext_resource type="Resource" path="res://data/items/spark_citrus.tres" id="5_fl0005"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/flushing/porter.frames.tres" id="6_fl0006"]
+[ext_resource type="PackedScene" path="res://src/actors/player/player.tscn" id="7_fl0007"]
+[ext_resource type="PackedScene" path="res://src/actors/follower/follower.tscn" id="8_fl0008"]
+[ext_resource type="Script" path="res://src/world/spawn_point.gd" id="9_fl0009"]
+[ext_resource type="Script" path="res://src/world/door.gd" id="10_fl0010"]
+[ext_resource type="Script" path="res://src/world/audio_zone.gd" id="11_fl0011"]
+[ext_resource type="PackedScene" path="res://src/camera/game_camera.tscn" id="12_fl0012"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="13_fl0013"]
+[ext_resource type="Script" path="res://src/ui/shop_menu.gd" id="14_fl0014"]
+[ext_resource type="Script" path="res://src/ui/item_menu.gd" id="15_fl0015"]
+
+[sub_resource type="Resource" id="Resource_fl0016"]
+script = ExtResource("2_fl0002")
+id = &"flushing_dumplings"
+display_name = "Dumpling house"
+stock = Array[ExtResource("3_fl0003")]([ExtResource("4_fl0004"), ExtResource("5_fl0005")])
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fl0017"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fl0018"]
+distance = -384.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fl0019"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fl0020"]
+normal = Vector2(-1, 0)
+distance = -640.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0021"]
+size = Vector2(640, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0022"]
+size = Vector2(16, 384)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0023"]
+size = Vector2(16, 384)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0024"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0025"]
+size = Vector2(224, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0026"]
+size = Vector2(224, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0027"]
+size = Vector2(112, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0028"]
+size = Vector2(112, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0029"]
+size = Vector2(32, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0030"]
+size = Vector2(32, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0031"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0032"]
+size = Vector2(640, 384)
+
+[node name="FlushingDumplings" type="Node2D" unique_id=1619068616]
+script = ExtResource("1_fl0001")
+shop = SubResource("Resource_fl0016")
+staff_frames = ExtResource("6_fl0006")
+features = Array[Dictionary]([{
+"kind": "bun_checkout",
+"rect": Rect2(208, 136, 224, 32),
+"text": ""
+}, {
+"kind": "supper",
+"rect": Rect2(66, 206, 112, 56),
+"text": ""
+}, {
+"kind": "supper",
+"rect": Rect2(462, 206, 112, 56),
+"text": ""
+}, {
+"kind": "stool",
+"rect": Rect2(106, 312, 32, 26),
+"text": ""
+}, {
+"kind": "stool",
+"rect": Rect2(502, 312, 32, 26),
+"text": ""
+}])
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1871997806]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=121789542]
+shape = SubResource("WorldBoundaryShape2D_fl0017")
+
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=121789543]
+shape = SubResource("WorldBoundaryShape2D_fl0018")
+
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=121789544]
+shape = SubResource("WorldBoundaryShape2D_fl0019")
+
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=121789545]
+shape = SubResource("WorldBoundaryShape2D_fl0020")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=341419622]
+collision_mask = 0
+
+[node name="Wall0" type="CollisionShape2D" parent="Walls" unique_id=1101957913]
+position = Vector2(320, 48)
+shape = SubResource("RectangleShape2D_fl0021")
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls" unique_id=1101957914]
+position = Vector2(8, 192)
+shape = SubResource("RectangleShape2D_fl0022")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls" unique_id=1101957915]
+position = Vector2(632, 192)
+shape = SubResource("RectangleShape2D_fl0023")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls" unique_id=1101957916]
+position = Vector2(320, 376)
+shape = SubResource("RectangleShape2D_fl0024")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls" unique_id=1101957917]
+position = Vector2(320, 116)
+shape = SubResource("RectangleShape2D_fl0025")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls" unique_id=1101957918]
+position = Vector2(320, 152)
+shape = SubResource("RectangleShape2D_fl0026")
+
+[node name="Wall6" type="CollisionShape2D" parent="Walls" unique_id=1101957919]
+position = Vector2(122, 234)
+shape = SubResource("RectangleShape2D_fl0027")
+
+[node name="Wall7" type="CollisionShape2D" parent="Walls" unique_id=1101957920]
+position = Vector2(518, 234)
+shape = SubResource("RectangleShape2D_fl0028")
+
+[node name="Wall8" type="CollisionShape2D" parent="Walls" unique_id=1101957921]
+position = Vector2(122, 325)
+shape = SubResource("RectangleShape2D_fl0029")
+
+[node name="Wall9" type="CollisionShape2D" parent="Walls" unique_id=1101957922]
+position = Vector2(518, 325)
+shape = SubResource("RectangleShape2D_fl0030")
+
+[node name="World" type="Node2D" parent="." unique_id=341929259]
+y_sort_enabled = true
+
+[node name="Player" parent="World" unique_id=1935862986 instance=ExtResource("7_fl0007")]
+unique_name_in_owner = true
+position = Vector2(320, 304)
+
+[node name="Alex" parent="World" unique_id=610579816 node_paths=PackedStringArray("leader") instance=ExtResource("8_fl0008")]
+position = Vector2(320, 264)
+leader = NodePath("../Player")
+
+[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=465678901]
+position = Vector2(320, 304)
+script = ExtResource("9_fl0009")
+id = &"entrance"
+facing = Vector2(0, -1)
+
+[node name="ExitDoor" type="Area2D" parent="World" unique_id=1593093803]
+position = Vector2(320, 360)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("10_fl0010")
+target_level = "res://src/levels/queens/streets/flushing.tscn"
+target_spawn = &"flushing_dumplings"
+
+[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=975232300]
+shape = SubResource("RectangleShape2D_fl0031")
+
+[node name="Zone_basement_restaurant" type="Area2D" parent="World" unique_id=712082960]
+position = Vector2(320, 192)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("11_fl0011")
+zone_id = &"basement_restaurant"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Zone_basement_restaurant" unique_id=1835184016]
+shape = SubResource("RectangleShape2D_fl0032")
+
+[node name="GameCamera" parent="." unique_id=35773542 node_paths=PackedStringArray("target") instance=ExtResource("12_fl0012")]
+unique_name_in_owner = true
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 384
+target = NodePath("../World/Player")
+
+[node name="DialogueBox" parent="." unique_id=539277206 node_paths=PackedStringArray("player") instance=ExtResource("13_fl0013")]
+unique_name_in_owner = true
+player = NodePath("../World/Player")
+
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=771550258 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+layer = 60
+visible = false
+script = ExtResource("14_fl0014")
+player = NodePath("../World/Player")
+
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=2006684839 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+process_mode = 3
+layer = 60
+visible = false
+script = ExtResource("15_fl0015")
+player = NodePath("../World/Player")
