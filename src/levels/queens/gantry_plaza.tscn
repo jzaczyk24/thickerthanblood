@@ -38,54 +38,54 @@ size = Vector2(448, 14)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v1fyt"]
 size = Vector2(64, 12)
 
-[node name="GantryPlaza" type="Node2D" unique_id=84227565]
+[node name="GantryPlaza" type="Node2D" unique_id=2091859829]
 script = ExtResource("1_ba67y")
 music_cue = &"eminent_domain"
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=986445616]
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1254338717]
 z_index = -10
 tile_set = ExtResource("2_o4d2f")
 
-[node name="Bounds" type="StaticBody2D" parent="." unique_id=275816980]
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1661326129]
 collision_mask = 0
 
-[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1122605673]
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1656817359]
 shape = SubResource("WorldBoundaryShape2D_blx3g")
 
-[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=2145040733]
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=1813392016]
 shape = SubResource("WorldBoundaryShape2D_1mt7m")
 
-[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1796218782]
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1906891763]
 shape = SubResource("WorldBoundaryShape2D_3h1iv")
 
-[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=625748824]
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=1593575370]
 shape = SubResource("WorldBoundaryShape2D_qmtxa")
 
-[node name="World" type="Node2D" parent="." unique_id=2108193998]
+[node name="World" type="Node2D" parent="." unique_id=155619738]
 y_sort_enabled = true
 
-[node name="Railing" type="StaticBody2D" parent="World" unique_id=1460877036]
+[node name="Railing" type="StaticBody2D" parent="World" unique_id=536965142]
 position = Vector2(480, 101.5)
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="World/Railing" unique_id=537898684]
+[node name="Shape" type="CollisionShape2D" parent="World/Railing" unique_id=899652336]
 shape = SubResource("RectangleShape2D_8i8x0")
 
-[node name="SouthWest" type="StaticBody2D" parent="World" unique_id=946070950]
+[node name="SouthWest" type="StaticBody2D" parent="World" unique_id=1544180833]
 position = Vector2(224, 377)
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="World/SouthWest" unique_id=1879412067]
+[node name="Shape" type="CollisionShape2D" parent="World/SouthWest" unique_id=668650319]
 shape = SubResource("RectangleShape2D_4qgri")
 
-[node name="SouthEast" type="StaticBody2D" parent="World" unique_id=949610383]
+[node name="SouthEast" type="StaticBody2D" parent="World" unique_id=1120874138]
 position = Vector2(736, 377)
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="World/SouthEast" unique_id=1915026936]
+[node name="Shape" type="CollisionShape2D" parent="World/SouthEast" unique_id=217752548]
 shape = SubResource("RectangleShape2D_nonc1")
 
-[node name="ExitDoor" type="Area2D" parent="World" unique_id=799276226]
+[node name="ExitDoor" type="Area2D" parent="World" unique_id=908438361]
 position = Vector2(480, 378)
 collision_layer = 0
 collision_mask = 2
@@ -94,35 +94,35 @@ script = ExtResource("3_huh7d")
 target_level = "res://src/levels/queens/streets/long_island_city.tscn"
 target_spawn = &"gantry_plaza"
 
-[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=357407069]
+[node name="Shape" type="CollisionShape2D" parent="World/ExitDoor" unique_id=1360356493]
 shape = SubResource("RectangleShape2D_v1fyt")
 
-[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=1280754872]
+[node name="Spawn_entrance" type="Marker2D" parent="World" unique_id=240910347]
 position = Vector2(480, 328)
 script = ExtResource("4_uedc4")
 id = &"entrance"
 facing = Vector2(0, -1)
 
-[node name="Player" parent="World" unique_id=59119725 instance=ExtResource("5_ai3p7")]
+[node name="Player" parent="World" unique_id=1516526114 instance=ExtResource("5_ai3p7")]
 unique_name_in_owner = true
 position = Vector2(480, 328)
 
-[node name="Alex" parent="World" unique_id=1472502249 node_paths=PackedStringArray("leader") instance=ExtResource("6_6t10g")]
+[node name="Alex" parent="World" unique_id=1250948193 node_paths=PackedStringArray("leader") instance=ExtResource("6_6t10g")]
 position = Vector2(480, 288)
 leader = NodePath("../Player")
 
-[node name="EastRiver" type="Sprite2D" parent="." unique_id=497983924]
+[node name="EastRiver" type="Sprite2D" parent="." unique_id=1869090437]
 z_index = -2
 scale = Vector2(0.48805287, 0.48)
 texture = ExtResource("7_4jpns")
 centered = false
 
-[node name="ReturnTo48th" type="Polygon2D" parent="." unique_id=1010884854]
+[node name="ReturnTo48th" type="Polygon2D" parent="." unique_id=1229992457]
 z_index = -1
 color = Color(0.972549, 0.8039216, 0.5254902, 1)
 polygon = PackedVector2Array(464, 366, 480, 374, 496, 366, 496, 372, 480, 380, 464, 372)
 
-[node name="GameCamera" parent="." unique_id=243992850 node_paths=PackedStringArray("target") instance=ExtResource("8_x7bfw")]
+[node name="GameCamera" parent="." unique_id=2011986508 node_paths=PackedStringArray("target") instance=ExtResource("8_x7bfw")]
 unique_name_in_owner = true
 limit_left = 0
 limit_top = 0
@@ -130,21 +130,21 @@ limit_right = 960
 limit_bottom = 384
 target = NodePath("../World/Player")
 
-[node name="DebugOverlay" parent="." unique_id=1875344784 node_paths=PackedStringArray("player") instance=ExtResource("9_45htv")]
+[node name="DebugOverlay" parent="." unique_id=658025748 node_paths=PackedStringArray("player") instance=ExtResource("9_45htv")]
 player = NodePath("../World/Player")
 
-[node name="DialogueBox" parent="." unique_id=1924058558 node_paths=PackedStringArray("player") instance=ExtResource("10_207ko")]
+[node name="DialogueBox" parent="." unique_id=2025723666 node_paths=PackedStringArray("player") instance=ExtResource("10_207ko")]
 unique_name_in_owner = true
 player = NodePath("../World/Player")
 
-[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=1753649867 node_paths=PackedStringArray("player")]
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=1998336221 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 layer = 60
 visible = false
 script = ExtResource("11_rj0bc")
 player = NodePath("../World/Player")
 
-[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=373497844 node_paths=PackedStringArray("player")]
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=964726776 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 process_mode = 3
 layer = 60

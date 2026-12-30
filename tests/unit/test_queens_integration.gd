@@ -140,3 +140,32 @@ func test_gantry_overlook_leaves_the_story_alone() -> void:
 		if not before.has(flag):
 			assert_true(String(flag).begins_with("hood_") or String(flag).begins_with("map_found_"),
 					"story flag set: %s" % flag)
+
+
+func test_every_counter_sells_from_the_floor() -> void:
+	var shops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/data/queens_shops.json"))
+	for id: String in shops:
+		var path: String = "res://src/levels/queens/%s.tscn" % id
+		_four(&"tina")
+		GameState.set_location(path, &"entrance")
+		tree.change_scene_to_file(path)
+		var room: Level = await _wait_for(path)
+		if room == null:
+			return
+		var spec: Dictionary = shops[id]
+		# The counter is straight up from the floor in front of the clerk.
+		room.player.global_position = Vector2(float(spec["x"]), room.player.global_position.y)
+		room.player.reset_physics_interpolation()
+		Input.action_press(&"move_up")
+		await physics_frames(100)
+		Input.action_release(&"move_up")
+		await physics_frames(3)
+		assert_true(room.player.try_interact(), "%s: the counter answers at %s" % [id, room.player.global_position])
+		await physics_frames(3)
+		assert_true(room.shop_menu.is_open(), id + ": the shop opens")
+		var stock: ShopData = room.get(&"shop")
+		assert_true(stock.stock.size() >= 3, id)
+		for item: Resource in stock.stock:
+			assert_true(item is ItemData and item.resource_path.begins_with("res://data/items/"), id + ": existing items only")
+		room.shop_menu.close()
+		await physics_frames(3)

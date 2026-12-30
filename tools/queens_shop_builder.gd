@@ -1,6 +1,8 @@
 extends "res://tools/build_whitestone.gd"
 ## Shared walk-in room shell. Dimensions and collision limits are in game pixels.
 const VENUE_DIR := "res://src/levels/queens/"
+const SHOP_DATA: String = "res://tools/data/queens_shops.json"
+const COUNTER_SCRIPT: String = "res://src/levels/queens/queens_counter_room.gd"
 
 
 func _shop(id: String, area: String, cue: StringName, atlas: String, tile: int,
@@ -11,7 +13,14 @@ func _shop(id: String, area: String, cue: StringName, atlas: String, tile: int,
 	var size := Vector2i(2 * roundi(6.0 * cell.aspect()), 12)
 	var width: int = size.x * TILE
 	var center: int = width / 2
-	_begin(id.to_pascal_case(), ROOM_SCRIPT, size)
+	var all: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SHOP_DATA))
+	var spec: Dictionary = all.get(id, {})
+	_begin(id.to_pascal_case(), ROOM_SCRIPT if spec.is_empty() else COUNTER_SCRIPT, size)
+	if not spec.is_empty():
+		_root.set(&"shop", _stock(id, spec))
+		_root.set(&"staff_frames", load(TOWNSFOLK % spec["look"]))
+		_root.set(&"staff_at", Vector2(spec["x"], spec["top"]))
+		_root.set(&"counter_y", counter)
 	_root.set(&"music_cue", cue)
 	Parts.add_room_surround(_root, id, Vector2(size * TILE))
 	var art := Sprite2D.new()
@@ -40,3 +49,17 @@ func _shop(id: String, area: String, cue: StringName, atlas: String, tile: int,
 	_player.position = Vector2(center, 330)
 	_world.get_node(^"Alex").position = Vector2(center, 290)
 	_save(VENUE_DIR + id + ".tscn")
+
+
+## An existing shop table, or a short list of existing items, under this
+## room's own name.
+func _stock(id: String, spec: Dictionary) -> Resource:
+	var shop: Resource = load("res://src/items/shop_data.gd").new()
+	if spec.has("catalog"):
+		shop = load("res://data/shops/%s.tres" % spec["catalog"]).duplicate()
+	else:
+		for item: String in spec["items"]:
+			shop.stock.append(load("res://data/items/%s.tres" % item))
+	shop.id = StringName(id)
+	shop.display_name = spec["name"]
+	return shop
