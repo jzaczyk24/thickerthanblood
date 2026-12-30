@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.16 · James Zaczyk**
+**Story bible · Draft 0.17 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -17,7 +17,7 @@ Scale is never a substitute for intimacy. Spectacle is never a substitute for co
 
 ### Thematic pillars
 
-**Established canon (2026-12-23).** Found family is the primary theme: family is constituted by the people who choose to love and stand beside one another, not exclusively by blood. The secondary theme is that trauma must be sat with and processed, not merely endured. Survival, competence and productivity are not substitutes for healing. Sergio solves others' problems, Alex assumes responsibility, Giulia keeps busy and Tina works herself into the ground. Darius is comparatively well-adjusted; not everyone needs foundational trauma. Defeating Viktor is not in itself healing. Viktor's own relationship with trauma remains open.
+**Established canon (2026-12-23).** Found family is the primary theme: family is constituted by the people who choose to love and stand beside one another, not exclusively by blood. The secondary theme is that trauma must be sat with and processed, not merely endured. Survival, competence and productivity are not substitutes for healing. Sergio solves others' problems, Alex assumes responsibility, Giulia keeps busy and Tina works herself into the ground. Darius is comparatively well-adjusted; not everyone needs foundational trauma. Defeating Viktor is not in itself healing. Viktor suppresses his trauma until the final confrontation; see entry 045.
 
 ### Believability over realism
 
@@ -157,7 +157,7 @@ He’s the only person in the organization who remembers what his brother was li
 
 **Car.** In 2002 Alex drives an [Adler B32](../assets/vehicles/2002/README.md) in Sapphire Blue Metallic. A German two-door coupe with silver split-spoke wheels, a subtle trunk lip and a 3.2-liter inline-six driving the rear wheels through a six-speed manual. Alex likes to bring up horsepower. Sergio likes to bring up how much the Adler weighs.
 
-**Proposed succession.** He takes his father’s chair. His first priority is keeping everyone who worked for the old man alive through the week. That may require sitting down with the people who killed him. He needs his brother to tell him whether the deal is any good. He’s terrified his brother will say yes and then go settle things alone.
+**Established succession; proposed response.** He takes his father’s chair. His first priority is keeping everyone who worked for the old man alive through the week. That may require sitting down with the people who killed him. He needs his brother to tell him whether the deal is any good. He’s terrified his brother will say yes and then go settle things alone.
 
 **Voice.** He asks blunt questions in private. In public he’s started borrowing his father’s expressions. His brother notices the first time he gets one wrong.
 
@@ -277,7 +277,7 @@ At Gantry he can carry his mother’s rosary, wear Ettore’s watch and fight wi
 
 ### Viktor Andreyevich Volkov · Виктор Андреевич Волков
 
-**Principal antagonist.** The Brighton Beach organization is the Russian mob presence the brothers keep running into throughout the game. In 1990 Viktor is the man the crew hires to solve a problem. In 2002 he remains its specialist fixer, not its boss or underboss. His employer sends him when a problem absolutely must be resolved with extreme prejudice. His authority derives from professional competence rather than leadership of the organization. At thirty-two he did for them what Sergio now does for the DiStefanos; the parallel remains in 2002. The boss and underboss are distinct characters. The organization's name and leadership identities remain open.
+**Principal antagonist.** The Brighton Beach organization is the Russian mob presence the brothers keep running into throughout the game. In 1990 Viktor is the man the crew hires to solve a problem. In 2002 he remains its specialist fixer, not its boss or underboss. His employer sends him when a problem absolutely must be resolved with extreme prejudice. His authority derives from professional competence rather than leadership of the organization. At thirty-two he did for them what Sergio now does for the DiStefanos; the parallel remains in 2002. The boss and underboss are distinct characters. The organization is Sever Group; see entries 046–052 and 068. The chairman's name remains open.
 
 #### How he got here
 
@@ -310,7 +310,7 @@ At Gantry he can carry his mother’s rosary, wear Ettore’s watch and fight wi
 
 **Narrative and combat direction.** The final encounter should reward understanding the existing battle system, particularly party protection and mutual support. Viktor's deterioration and resurfacing memories are established story beats. **Proposed implementation, not locked:** every player sees the essential psychological arc; effective use of established party mechanics can reveal additional memory fragments. Avoid requiring a new boss-exclusive mechanic or an exposition-heavy flashback. Just Business presents the professional, Collateral Damage the survivor, and His Father's Son the man whose detachment is failing. Exact triggers, presentation and balance remain to be designed and playtested. An optional gesture of checking his Vostok for reassurance remains a scene pitch.
 
-**Foundation complete.** Remaining plot questions include the organization's name, leadership, commercial objectives and the circumstances of Ettore's death.
+**Foundation complete.** See the organizational foundations below for Sever's established identity and leadership relationship. Exact commercial objectives and circumstances of Ettore's death remain open.
 
 #### The professional
 
@@ -351,7 +351,7 @@ Let that sit until Gantry Plaza. Volkov can imagine wanting Alex’s chair. He c
 
 Volkov fired the shots that killed both of Sergio’s parents. His intended target was at the next table. He remembers the room, the target and Sergio’s father trying to shield his wife. He never learned their names that night. He remembers what was on the plate.
 
-The client paid. Volkov reviewed what went wrong and changed how he worked. In his mind that settled his responsibility. That same evening Ettore sat down on the edge of Alex’s bed.
+The client paid. Volkov reviewed what went wrong and changed how he worked. He moved on professionally, but the incident remains a regret by 2002, before he learns its significance to Sergio. That same evening Ettore sat down on the edge of Alex’s bed.
 
 Keep the restaurant offscreen. Hold the shooter’s identity until after the player has had time to grieve Ettore. The Brighton Beach organization is responsible for Ettore’s death. Who ordered each killing and who killed Ettore remain open.
 
@@ -489,6 +489,64 @@ Darius and Tina have spent half the night giving each other shit. It’s three i
 **Scene pitch.** Early on, the son opens every call with “It’s me. My father needs a favor.” After the funeral, give the player the same list of names. The first time he calls, he gets as far as “It’s me.”
 
 “Yeah, kid. Where are you?”
+
+## Organizational foundations and the original sin · Entries 046–068
+
+**Established canon (December 2026), except where explicitly marked as a proposal.** These entries govern earlier scene pitches and organizational references.
+
+### Sever Group
+
+**046 · The capitalists.** Former Soviet institutional operators adapted exceptionally well to capitalism after the USSR collapsed. Their professional relationships and expertise became the foundation of an international enterprise. A former KGB administrator who knew Viktor's capabilities is the proposed chairman archetype; his name and exact biography remain open.
+
+**047 · Vito.** Sever regards the DiStefanos as relics of a bygone age. Its members mockingly call Ettore “Vito,” referring to his old-school approach. The contrast is commercial and institutional, not ethnic hatred. Ettore's competence is not in question; his voluntary restraints are what Sever finds antiquated.
+
+**048 · Brighton Beach.** International in scale, with Russian origins and continuing overseas interests. By 2002 Brighton Beach is more important to the organization than Moscow or Saint Petersburg (formerly Leningrad). New York is its principal center of power.
+
+**049 · Sever Group.** Approved name. Corporate identity should suggest institutional competence and a private military contractor aesthetic without requiring Sever to be an actual PMC. Gunmetal, restrained typography and a directional emblem are visual proposals, not approved assets. Name clearance remains outstanding.
+
+**050 · The cost of doing business.** Predominantly legitimate multinational business that gets its hands filthy. Criminal activity is an instrument of commercial strategy rather than its principal revenue source. Ordinary employees need not know about criminal operations. Executive decisions are driven by commercial calculation, not Ettore's moral restrictions. Exact portfolio and revenue proportions remain open.
+
+**051 · The indispensable employee.** The chairman respects Viktor's professional abilities and understands how terrifying he is. Their relationship resembles Vito and Luca Brasi in professional respect and power dynamics, not a literal reproduction. There is reciprocal loyalty, principally between employer and indispensable employee rather than personal friendship. Viktor is neither heir nor organizational leader.
+
+**052 · The battle, not the war.** Sever survives Gantry and the events of the game. The party wins its fight, not a war against an international enterprise. The precise commercial settlement and future relationship remain open; no sequel hook is required.
+
+### The DiStefano organization
+
+**053 · The elder statesman.** One of the traditional New York metropolitan crime families, firmly entrenched in Queens and Long Island, with longstanding arrangements and rivalries with other families. An outright mob war has not occurred in a long time. Ettore is an effective, respected elder statesman.
+
+**054 · The family business.** Roughly equal legitimate and criminal interests. Construction, real estate, carting and waste management, docks, gambling, prostitution and some narcotics activity subject to strict rules about what and where. Ettore's existing red lines remain in force. Specific restrictions remain open; his principles do not absolve the enterprise's harms.
+
+**055 · Chief of Staff to the Chairman.** Sergio is formally employed in that role at DiStefano Construction. His voice is understood to carry Ettore's authority. His responsibilities span legitimate and criminal interests.
+
+**056 · The executive.** Alex is COO, handling day-to-day operations while Ettore concentrates on larger strategic decisions. Creative analogy: Alex is Patton while Ettore is Eisenhower, referring to the division of operational and strategic responsibilities.
+
+**057 · The Italian question.** The old guard is roughly evenly divided over Sergio's standing. His competence is respected, but traditionalists object to his non-Italian ancestry regardless of which other ancestry he might have. Distinguish professional respect, delegated authority and acceptance within the traditional Family. Approved old-guard dialogue: “Ya know, if ya squint, he could look Sicilian.”
+
+**058 · Two brothers, one chair.** Alex's business qualifications are not seriously disputed; the concern is whether he has the stomach for the criminal side. Some anticipate an unofficial co-boss arrangement in which Alex runs DiStefano Construction and Sergio increasingly controls the Family. This is a concern, not an established arrangement. Neither brother seeks to displace the other.
+
+**059 · The last of the old guard.** Ettore's underboss is a close friend from the old neighborhood, approximately Ettore's age. He recognizes that taking over would likely mean two successions within a few years. There is no serious succession dispute. His name and individual characterization remain open.
+
+**060 · Hiding in plain sight.** Sergio is well known yet unknown. Well-resourced organizations and informed individuals know both his corporate position and his true role. Lower-level players and less sophisticated organizations generally know him only as a civilian. Recognition should vary with the observer's knowledge, not universal notoriety.
+
+**061 · The brothers after Ettore.** Alex assumes overall leadership; the brothers retain formal roles in the legitimate business, with Sergio continuing as chief of staff and their private working relationship becoming less formal. They have a serious argument over Sergio's near-death-wish approach to dangerous problems, particularly where company and Family interests intersect. Alex fears losing his brother, not merely losing authority. Exact timing and dialogue remain unwritten; proposed exchange ends with Alex insisting that being capable of doing something does not mean Sergio has to do it.
+
+### The original sin · 1990
+
+**062 · A small job.** The restaurant incident originated in a petty gangland dispute, the kind of assignment Viktor accepted before establishing his reputation and commanding a higher price. Sergio's parents were innocent collateral victims. By 2002 Viktor would not accept or conduct such a job in the same manner. He already regrets the incident before the Gantry confrontation. The balance of professional and personal regret remains open.
+
+**063 · The telephone call.** The restaurant was a DiStefano front. A detective on Ettore's payroll informs him of significant incidents in Queens, including this one. Ettore knows the Morales parents were not involved in organized crime and concludes they were collateral victims. Ettore's personal guilt is a working interpretation, not an admission of responsibility.
+
+**064 · An unsolved case.** The official investigation never solves the murders. Viktor's avoidance of identification despite the deaths of a mobster and two civilians contributes to his emerging underworld reputation.
+
+**065 · The limits of Ettore's knowledge.** Ettore's private investigation connects the incident to the network that becomes Sever Group, but never identifies Viktor personally. He knows the organizational connection before the 2002 conflict. The precise intended target and person commissioning the job remain open.
+
+**066 · Nothing withheld.** Ettore answers teenage Sergio's questions truthfully to the best of his knowledge, distinguishing facts from speculation. Sergio knows substantially what Ettore knows, including the restaurant's connection to Ettore, his parents' innocence and the investigation's limits. No foundational deception or secret criminal affiliation of the parents.
+
+**067 · The missing piece.** Sergio gradually pieces together Viktor's responsibility in 2002. The decisive clue is an old-guard member recounting an early incident involving a man who escaped identification after a restaurant killing that left one mobster and two civilians dead. This connects facts Sergio already knows. Preserve time to grieve Ettore before the revelation. Exact speaker, timing and cinematic treatment remain open; understated presentation is preferred. Sergio already has reasons to oppose Viktor before learning the truth.
+
+**068 · An organization without a country.** Sever's predecessor is a fictional, deeply compartmentalized KGB network operating in the United States before the Soviet collapse. When its country and original institutional purpose disappear, its members go into business for themselves. By 1990 the network is already involved in independent criminal interests; the restaurant incident is petty gangland business, not a geopolitical assassination. By 2002 Sever is a capitalist enterprise, not a covert Soviet restoration project. Exact original mandate, founding dates and degree of pre-collapse autonomy remain open. Do not attach the fictional network to a real KGB directorate.
+
+**068 addendum · The significance of Sever (approved authorial note).** Russian Север (Sever) means north; English sever means to separate or break a connection. The double meaning evokes the organization severed from its country, the chairman's abandoned institutional loyalties, Viktor's emotional detachment, Sergio's forcibly severed biological family and LIC's threatened connection to its history. Sever is the thematic counterpoint to Thicker Than Blood: detachment versus deliberately maintained bonds. Sergio derives purpose from attachment; Viktor derives professional effectiveness from detachment, which breaks down at Gantry. Keep symbolism implicit, without explanatory dialogue. Whether the chairman consciously chose the English double meaning remains unspecified.
 
 ## What everyone wants in Long Island City
 
