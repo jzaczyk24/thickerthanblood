@@ -110,17 +110,20 @@
    "to": "Jamaica Ave",
    "side": "east",
    "t": 0.6,
-   "art": "jamaica_sneakers",
-   "kind": "shop"
+   "kind": "shop",
+   "door": "jamaica_sneakers",
+   "shop_tile": 0,
+   "wide": 8
   },
   {
    "id": "jamaica_records",
    "name": "Record shop",
    "street": "Jamaica Ave",
    "at": "165th St",
-   "dx": -7,
-   "art": "jamaica_records",
-   "kind": "shop"
+   "dx": -8,
+   "kind": "shop",
+   "door": "jamaica_records",
+   "shop_tile": 1
   },
   {
    "id": "indoor_mall",
@@ -131,8 +134,9 @@
    "side": "west",
    "t": 0.35,
    "kind": "landmark",
-   "sign": "INDOOR MALL",
-   "wide": 10
+   "wide": 10,
+   "door": "indoor_mall",
+   "shop_tile": 2
   },
   {
    "id": "jamaica_storefront",
@@ -142,7 +146,8 @@
    "dx": 7,
    "kind": "venue",
    "door": "jamaica_storefront",
-   "sign": "STOREFRONT"
+   "shop_tile": 0,
+   "atlas": "corner"
   },
   {
    "id": "kingston_flame",
@@ -151,7 +156,19 @@
    "at": "160th St",
    "dx": 6,
    "kind": "food",
-   "sign": "KINGSTON FLAME"
+   "door": "kingston_flame",
+   "shop_tile": 3
+  },
+  {
+   "id": "jamaica_grocery",
+   "name": "Jamaica Avenue Grocery",
+   "street": "Jamaica Ave",
+   "at": "168th St",
+   "dx": -7,
+   "kind": "shop",
+   "door": "jamaica_grocery",
+   "shop_tile": 1,
+   "atlas": "corner"
   }
  ],
  "arch": {

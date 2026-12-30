@@ -88,7 +88,7 @@ func _draw_base(node: Node2D, _rect: Rect2) -> void:
 
 func _draw_sidewalk(node: Node2D, part: Rect2) -> void:
 	node.draw_rect(part, SIDEWALK)
-	if style not in ["flushing", "astoria", "jackson_heights"]:
+	if style not in ["flushing", "astoria", "jackson_heights", "jamaica"]:
 		return
 	# Expansion joints and scattered chips. Only detail the two visible strips.
 	var vertical := part.size.y > part.size.x
@@ -116,7 +116,7 @@ func _draw_road(node: Node2D, part: Rect2, whole: Rect2) -> void:
 	node.draw_rect(mine, ASPHALT)
 	var from: float = mine.position.y if down else mine.position.x
 	var to: float = mine.end.y if down else mine.end.x
-	if style in ["flushing", "astoria", "jackson_heights"]:
+	if style in ["flushing", "astoria", "jackson_heights", "jamaica"]:
 		for t: int in range(int(from), int(to), 32):
 			var point := Vector2(road.position.x,t) if down else Vector2(t,road.position.y)
 			var normal := Vector2.RIGHT if down else Vector2.DOWN
@@ -195,11 +195,13 @@ func _draw_block(node: Node2D, part: Rect2, whole: Rect2) -> void:
 		y += lot.y
 	if not is_equal_approx(part.end.y, whole.end.y):
 		return
-	if style in ["astoria", "jackson_heights"]:
+	if style in ["astoria", "jackson_heights", "jamaica"]:
 		# Clip the same run across chunk seams, including short end lots.
 		var row: Texture2D = preload("res://assets/environment/astoria/row.png")
 		if style == "jackson_heights":
 			row = preload("res://assets/environment/jackson_heights/row.png")
+		elif style == "jamaica":
+			row = preload("res://assets/environment/jamaica/row.png")
 		var height: float = minf(192.0, whole.size.y)
 		var start: float = part.position.x
 		while start < part.end.x:

@@ -43,6 +43,8 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(SCENE_DIR)
 	var failed: int = 0
 	for file: String in DirAccess.get_files_at(SOURCE_DIR):
+		if "--jamaica-only" in OS.get_cmdline_user_args() and file != "jamaica.json":
+			continue
 		if "--jackson-only" in OS.get_cmdline_user_args() and file != "jackson_heights.json":
 			continue
 		if not file.ends_with(".json"):
@@ -255,6 +257,7 @@ func _buildings(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Re
 			piece["shop_tile"] = int(entry["shop_tile"])
 			piece["atlas"] = "res://assets/environment/%s/%s.png" % [data["id"], entry.get("atlas", "shops")]
 			piece["height"] = tall * TILE
+			piece["width"] = wide * TILE
 		elif entry.has("art"):
 			piece["scene"] = entry["art"]
 		else:
@@ -264,7 +267,7 @@ func _buildings(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Re
 			piece["door"] = entry["door"]
 			piece["label"] = entry["name"]
 		plan["art"].append(piece)
-		var room: String = VENUES + String(entry["door"]) + ".tscn" if entry.has("shop_tile") and entry["kind"] in ["food", "shop"] else ""
+		var room: String = VENUES + String(entry["door"]) + ".tscn" if entry.has("shop_tile") and entry["kind"] in ["food", "shop", "landmark"] else ""
 		plan["places"].append({"interior": room, "id": entry["id"], "name": entry["name"], "kind": entry["kind"], "cell": Vector2i(foot.x, foot.y)})
 
 
@@ -506,7 +509,7 @@ func _place(Parts: GDScript, root: Node, world: Node2D, piece: Dictionary, promp
 		var cell := shop.texture.get_size() / 2.0
 		shop.region_rect = Rect2(Vector2(tile % 2, tile / 2) * cell, cell).grow(-4)
 		shop.offset.y = -shop.region_rect.size.y / 2.0
-		shop.scale = Vector2(224, piece["height"]) / shop.region_rect.size
+		shop.scale = Vector2(piece["width"], piece["height"]) / shop.region_rect.size
 		node = shop
 	elif piece.has("scene"):
 		node = (load(KIT + String(piece["scene"]) + ".tscn") as PackedScene).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)

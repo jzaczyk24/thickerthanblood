@@ -8,6 +8,8 @@ _Last updated: 2026-12-30._
 
 ## Active work
 
+- [Jamaica field art](levels/JAMAICA.md) on `art/jamaica-01` adds five walkable rooms and stages the Paid in Full gloves. Graphical controller review pending.
+
 - [Jackson Heights field art](levels/JACKSON_HEIGHTS.md) on `art/jackson-heights-01` adds five walkable rooms and refreshes the restaurant. Three proposed signs and graphical controller review remain open.
 
 - [Astoria field art](levels/ASTORIA.md) on `art/astoria-01` adds four walkable rooms, gym art and residential facades. Controller review pending.

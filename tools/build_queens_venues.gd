@@ -17,6 +17,10 @@ const BOX: Color = Color(0.62, 0.48, 0.3)
 
 func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(VENUES))
+	if "--jamaica-only" in OS.get_cmdline_user_args():
+		_jamaica_storefront()
+		quit(0 if _ok else 1)
+		return
 	if "--jackson-only" in OS.get_cmdline_user_args():
 		_jackson_heights_restaurant()
 		quit(0 if _ok else 1)
@@ -132,21 +136,62 @@ func _jackson_heights_restaurant() -> void:
 	_save(VENUES + "jackson_heights_restaurant.tscn")
 
 
+func _store_art() -> void:
+	# Align the lower counter edge with the original walkable floor at y=120.
+	for wall: bool in [true, false]:
+		var art := Sprite2D.new()
+		art.name = "Shelves" if wall else "Floor"
+		art.texture = load("res://assets/environment/jamaica/corner.png")
+		art.region_enabled = true
+		art.region_rect = Rect2(4, 631, 619, 346) if wall else Rect2(4, 977, 619, 273)
+		art.centered = false
+		art.position = Vector2(32, 0 if wall else 120)
+		art.scale = Vector2(448, 120 if wall else 232) / art.region_rect.size
+		art.z_index = -8
+		Parts.own(_root, _root, art)
+	Parts.add_feet(_root, _world, "EmptyShelves", Rect2(144, 96, 336, 24))
+	var gloves := Sprite2D.new()
+	gloves.name = "ShelfGloves"
+	gloves.texture = load("res://assets/environment/jamaica/gloves.png")
+	gloves.position = Vector2(210, 60)
+	gloves.scale = Vector2(42, 21) / gloves.texture.get_size()
+	gloves.z_index = -7
+	gloves.visible = false
+	Parts.own(_root, _world, gloves)
+	var gate := Node.new()
+	gate.name = "FlagGate"
+	gate.set_script(load(GATE_SCRIPT))
+	gate.set(&"show_if", &"darius_storefront_open")
+	gate.set(&"or_show_if", &"quest_paid_in_full_done")
+	Parts.own(_root, gloves, gate)
+
+
+func _haul_art(prop: Node2D, truck: bool) -> void:
+	var art := AtlasTexture.new()
+	art.atlas = load("res://assets/environment/jamaica/haul.png")
+	art.region = Rect2(60, 44, 1256, 648) if truck else Rect2(1698, 204, 394, 358)
+	prop.set(&"art", art)
+	prop.set(&"art_rect", Rect2(-72, -74, 144, 74) if truck else Rect2(-13, -24, 26, 24))
+
+
 ## Jamaica: Darius's storefront (Paid in Full) and the Jamaica teacher.
 func _jamaica_storefront() -> void:
 	var size := Vector2i(16, 12)
 	_venue("JamaicaStorefront", size, &"sutphin", STOREFRONT_SCRIPT, &"jamaica_storefront")
-	_block("EmptyShelves", Vector2(4 * TILE, 3 * TILE + 24), Vector2(5 * TILE, 20), 30.0, Color(0.45, 0.45, 0.5))
-	var darius: Node2D = _npc("Darius", Vector2(6 * TILE, 5 * TILE), D + "queens_darius_storefront.txt", 0, "PLACEHOLDER Darius (stand-in figure)")
+	_store_art()
+	var darius: Node2D = _npc("Darius", Vector2(192, 160), D + "queens_darius_storefront.txt", 0, "Darius")
+	darius.set(&"frames", load("res://assets/characters/darius/darius_frames.tres"))
 	_marker(darius, &"paid_in_full", [0, 5])
 	var tenant: Node2D = _npc("NextTenant", Vector2(8 * TILE, 5 * TILE), "", 0, "PLACEHOLDER next tenant")
+	tenant.set(&"frames", load(TOWNSFOLK % "electronics_clerk"))
 	var gate := Node.new()
 	gate.set_script(load(GATE_SCRIPT))
 	gate.name = "FlagGate"
 	gate.set(&"show_if", &"quest_paid_in_full")
 	gate.set(&"show_if_value", "5")
 	Parts.own(_root, tenant, gate)
-	_npc("Teacher", Vector2(13 * TILE, 4 * TILE), D + "queens_jamaica_teacher.txt", 0, "PLACEHOLDER Jamaica teacher")
+	var teacher := _npc("Teacher", Vector2(13 * TILE, 5 * TILE), D + "queens_jamaica_teacher.txt", 0, "PLACEHOLDER Jamaica teacher")
+	teacher.set(&"frames", load(TOWNSFOLK % "mechanic"))
 	# The morning after: four boxes on the floor and Darius's truck out front.
 	var haul := Node2D.new()
 	haul.set_script(load(HAUL_SCRIPT))
@@ -156,8 +201,10 @@ func _jamaica_storefront() -> void:
 	var world: Node2D = _world
 	_world = haul
 	for i: int in 4:
-		_prop("Box%d" % (i + 1), Rect2(Vector2((2 + i * 1.5) * TILE, 8 * TILE), Vector2(24, 20)), BOX, "box", true, true)
-	_prop("Truck", Rect2(Vector2(11 * TILE, 8 * TILE), Vector2(3 * TILE, 40)), Color(0.85, 0.85, 0.85), "Darius's truck", true, true)
+		var carton := _prop("Box%d" % (i + 1), Rect2(Vector2((2 + i * 1.5) * TILE, 8 * TILE), Vector2(24, 20)), BOX, "box", true, true)
+		_haul_art(carton, false)
+	var truck := _prop("Truck", Rect2(Vector2(11 * TILE, 8 * TILE), Vector2(3 * TILE, 40)), Color(0.85, 0.85, 0.85), "Darius's truck", true, true)
+	_haul_art(truck, true)
 	_world = world
 	_save(VENUES + "jamaica_storefront.tscn")
 

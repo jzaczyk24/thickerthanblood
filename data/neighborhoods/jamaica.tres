@@ -90,21 +90,21 @@ streets = Array[Dictionary]([{
 places = Array[Dictionary]([{
 "cell": Vector2i(635, 149),
 "id": "jamaica_sneakers",
-"interior": "",
+"interior": "res://src/levels/queens/jamaica_sneakers.tscn",
 "kind": "shop",
 "map": "jamaica",
 "name": "Sneaker shop"
 }, {
 "cell": Vector2i(613, 176),
 "id": "jamaica_records",
-"interior": "",
+"interior": "res://src/levels/queens/jamaica_records.tscn",
 "kind": "shop",
 "map": "jamaica",
 "name": "Record shop"
 }, {
 "cell": Vector2i(618, 132),
 "id": "indoor_mall",
-"interior": "",
+"interior": "res://src/levels/queens/indoor_mall.tscn",
 "kind": "landmark",
 "map": "jamaica",
 "name": "Indoor mall"
@@ -118,10 +118,17 @@ places = Array[Dictionary]([{
 }, {
 "cell": Vector2i(478, 176),
 "id": "kingston_flame",
-"interior": "",
+"interior": "res://src/levels/queens/kingston_flame.tscn",
 "kind": "food",
 "map": "jamaica",
 "name": "Kingston Flame"
+}, {
+"cell": Vector2i(717, 176),
+"id": "jamaica_grocery",
+"interior": "res://src/levels/queens/jamaica_grocery.tscn",
+"kind": "shop",
+"map": "jamaica",
+"name": "Jamaica Avenue Grocery"
 }])
 arrivals = Array[Dictionary]([{
 "id": "car",

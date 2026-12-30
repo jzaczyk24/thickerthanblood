@@ -11,7 +11,7 @@ const PLACES: Dictionary = {
 			"shanghai_johnnys", "kowloon_bakery", "wushu_tea", "arcade", "arcade_main", "modells", "marlowes",
 			"main_street_deli", "golden_dragon_bbq", "loading_court", "lirr_crossing"],
 	"jackson_heights": ["jackson_saris", "jackson_bakery", "jackson_heights_restaurant", "spice_lotus", "abuelas", "roosevelt_grocery"],
-	"jamaica": ["jamaica_sneakers", "jamaica_records", "indoor_mall", "jamaica_storefront", "kingston_flame"],
+	"jamaica": ["jamaica_sneakers", "jamaica_records", "indoor_mall", "jamaica_storefront", "kingston_flame", "jamaica_grocery"],
 	"long_island_city": ["gantry_plaza", "lic_warehouse", "lic_works", "vernon_jackson_diner", "tio_pepes", "distefano_office"],
 	"malba": ["distefano_house"],
 }
@@ -159,6 +159,10 @@ func test_jackson_heights_shop_round_trips() -> void:
 	await _round_trips("jackson_heights", ["jackson_saris", "jackson_bakery", "spice_lotus", "abuelas", "roosevelt_grocery"])
 
 
+func test_jamaica_shop_round_trips() -> void:
+	await _round_trips("jamaica", ["jamaica_sneakers", "jamaica_records", "indoor_mall", "kingston_flame", "jamaica_grocery"])
+
+
 func _round_trips(area: String, shops: Array[String]) -> void:
 	var street: String = _street(area)
 	tree.change_scene_to_file(street)
@@ -219,3 +223,47 @@ func test_jackson_teacher_is_reachable_between_tables() -> void:
 	assert_true(player.try_interact(), "owner reachable from entrance at %s" % player.position)
 	await physics_frames(2)
 	assert_true(room.get_node("DialogueBox").is_open(), "teacher dialogue opens")
+
+
+func test_jamaica_storefront_reaches_darius_from_the_door() -> void:
+	var street: String = _street("jamaica")
+	GameState.set_location(street, &"jamaica_storefront")
+	tree.change_scene_to_file(street)
+	var outside: QueensStreet = await _wait_for(street) as QueensStreet
+	var door: Door = outside.get_node("World/Door_jamaica_storefront")
+	Input.action_press(&"move_up")
+	var room: Node = await _wait_for(door.target_level)
+	Input.action_release(&"move_up")
+	if room == null:
+		return
+	var player: Player = room.get_node("World/Player")
+	Input.action_press(&"move_left")
+	await physics_frames(24)
+	Input.action_release(&"move_left")
+	Input.action_press(&"move_up")
+	await physics_frames(72)
+	Input.action_release(&"move_up")
+	await physics_frames(2)
+	assert_true(player.try_interact(), "reach Darius from the entrance")
+	await physics_frames(2)
+	assert_true(room.get_node("DialogueBox").is_open(), "storefront dialogue opens")
+
+
+func test_jamaica_stages_only_one_darius() -> void:
+	GameState.join_party(&"darius")
+	GameState.travel.set_order([&"player", &"darius"])
+	var path := "res://src/levels/queens/jamaica_storefront.tscn"
+	GameState.set_location(path, &"entrance")
+	tree.change_scene_to_file(path)
+	var room: Level = await _wait_for(path) as Level
+	if room == null:
+		return
+	var actor: Npc = room.get_node("World/Darius")
+	assert_true(actor.visible)
+	for follower: Follower in room.field_party.active():
+		if follower.get_meta(&"member") == &"darius":
+			assert_true(not follower.visible)
+	GameState.travel.set_order([&"darius", &"player"])
+	assert_true(not actor.visible and actor.collision_layer == 0)
+	GameState.travel.set_order([&"player", &"darius"])
+	assert_true(actor.visible and actor.collision_layer != 0)

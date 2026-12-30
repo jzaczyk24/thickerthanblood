@@ -10,6 +10,20 @@ func _ready() -> void:
 	if not is_resuming():
 		morning()
 	super()
+	GameState.travel.changed.connect(_stage_darius)
+	player.placed.connect(_stage_darius)
+	_stage_darius()
+
+
+## Darius stands by the shelves unless the player is controlling him.
+## FieldParty refreshes the line first. Keep the saved formation intact.
+func _stage_darius() -> void:
+	var shopkeeper: Npc = get_node(^"World/Darius")
+	shopkeeper.set_present(not GameState.travel.is_leader(&"darius"))
+	if field_party != null:
+		for follower: Follower in field_party.active():
+			if follower.get_meta(&"member") == &"darius":
+				follower.hide()
 
 
 ## Moves Paid in Full on to the boxes if the stock went in on an earlier
