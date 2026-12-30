@@ -8,6 +8,11 @@ _Last updated: 2026-12-30._
 
 ## Active work
 
+[Queens Environment Integration 01](levels/QUEENS01.md) (James, 2026-12-30) on
+`claude/project-thread-355ans`: PRs 105 to 107 stacked over main, hidden back walls and a Darius
+dead end fixed, thirteen counters selling, every neighborhood in the custom party start. Signed DEV
+build Queens01 for James's playtest; he merges. Malba production has not started.
+
 - [Long Island City field art](levels/LIC.md) on `art/lic-01` adds the waterfront overlook and four businesses, and repaints the warehouse. Controller review pending.
 
 - [Jamaica field art](levels/JAMAICA.md) on `art/jamaica-01` adds five walkable rooms and stages the Paid in Full gloves. Graphical controller review pending.
