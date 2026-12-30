@@ -52,6 +52,18 @@ func _venue(root_name: String, size: Vector2i, music: StringName, script_path: S
 	_root.set(&"music_cue", music)
 
 
+## Painted venues: the tile walls drop under the art, which would otherwise be
+## hidden behind them. They keep their collision.
+func _art_over_walls() -> void:
+	var walls := _world.get_node(^"Buildings") as TileMapLayer
+	walls.z_index = -9
+	# The plain wall face left beside the art reads as the side walls do.
+	var width: int = walls.get_used_rect().size.x
+	for y: int in 3:
+		walls.set_cell(Vector2i(0, y), SOURCE, WALL_TOP)
+		walls.set_cell(Vector2i(width - 1, y), SOURCE, WALL_TOP)
+
+
 ## Preserve the venue's NPCs, challenge hooks and collision footprints.
 func _gym_art(label: String, region: Rect2, dest: Rect2, layer: int) -> void:
 	var sprite := Sprite2D.new()
@@ -84,6 +96,7 @@ func _astoria_gym() -> void:
 	Parts.add_feet(_root, _world, "SpeedBag", Rect2(153, 114, 14, 14))
 	_npc("Boxer", Vector2(6 * TILE, 7 * TILE), D + "queens_boxer.txt", 0, "PLACEHOLDER retired Astoria boxer")
 	_npc("SparringPartner", Vector2(10 * TILE, 6 * TILE), "", 0, "PLACEHOLDER sparring partner")
+	_art_over_walls()
 	_save(VENUES + "astoria_gym.tscn")
 
 
@@ -137,6 +150,7 @@ func _jackson_heights_restaurant() -> void:
 	Parts.add_feet(_root, _world, "Counter", Rect2(240, 102, 160, 26))
 	var owner := _npc("Owner", Vector2(320, 120), D + "queens_restaurant_owner.txt", 0, "Restaurant owner", 32.0)
 	owner.set(&"frames", load(TOWNSFOLK % "deli_counter_guy"))
+	_art_over_walls()
 	_save(VENUES + "jackson_heights_restaurant.tscn")
 
 
@@ -210,6 +224,7 @@ func _jamaica_storefront() -> void:
 	var truck := _prop("Truck", Rect2(Vector2(11 * TILE, 8 * TILE), Vector2(3 * TILE, 40)), Color(0.85, 0.85, 0.85), "Darius's truck", true, true)
 	_haul_art(truck, true)
 	_world = world
+	_art_over_walls()
 	_save(VENUES + "jamaica_storefront.tscn")
 
 
@@ -261,6 +276,7 @@ func _lic_warehouse() -> void:
 	Parts.own(_root, stock, gate)
 	var teacher := _npc("Teacher", Vector2(15 * TILE, 8 * TILE), D + "queens_lic_teacher.txt", 0, "PLACEHOLDER LIC teacher")
 	teacher.set(&"frames", load(TOWNSFOLK % "driveway_man_1"))
+	_art_over_walls()
 	_save(VENUES + "lic_warehouse.tscn")
 
 

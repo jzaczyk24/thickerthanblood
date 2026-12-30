@@ -317,3 +317,17 @@ func test_lic_warehouse_stock_and_relocation_board() -> void:
 	GameState.set_flag(&"quest_paid_in_full", 3)
 	await physics_frames(2)
 	assert_true(not stock.visible and not stock.interactable.enabled)
+
+
+func test_painted_venue_walls_never_cover_the_art() -> void:
+	# The tile walls once drew over the painted back wall, hiding Darius's gloves.
+	for id: String in ["astoria_gym", "jackson_heights_restaurant", "jamaica_storefront", "lic_warehouse"]:
+		var room: Node = (load("res://src/levels/queens/%s.tscn" % id) as PackedScene).instantiate()
+		var walls := room.get_node(^"World/Buildings") as TileMapLayer
+		var painted: int = 0
+		for child: Node in room.get_children():
+			if child is Sprite2D:
+				painted += 1
+				assert_true((child as Sprite2D).z_index > walls.z_index, "%s: %s is behind the walls" % [id, child.name])
+		assert_true(painted > 0, id)
+		room.free()
