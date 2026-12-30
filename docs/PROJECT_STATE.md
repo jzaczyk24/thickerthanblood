@@ -8,6 +8,10 @@ _Last updated: 2026-12-30._
 
 ## Active work
 
+Story bible Draft 0.19 (James, 2026-12-30) on `claude/project-thread-2qz13j`: PR 110's cleanup with a
+portrait-orientation correction, the open narrative priorities and development order, and
+narrative governance in `AGENTS.md`. Docs only; James merges.
+
 Queens Pedestrians (James, 2026-12-30) on `claude/project-thread-355ans`: PR 108's four casts
 walk Astoria, Jackson Heights, Jamaica and Long Island City (`tools/queens_crowd_builder.gd`,
 `crowd` in `tools/data/queens/*.json`, notes in [queens_crowds](queens_crowds/README.md)).

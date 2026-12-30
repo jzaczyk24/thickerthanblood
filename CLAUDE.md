@@ -20,6 +20,7 @@ routine engineering, model choice and agent use yourself.
   `docs/CONVENTIONS.md` (style, folders, layers, input), `docs/adr/README.md` (decisions),
   `docs/COMBAT_DESIGN.md` (combat authority, large: search it, don't read it whole),
   `docs/STORY_BIBLE.md` (canon, large: search it).
+- Anything that touches the story: follow "Narrative Governance" in `AGENTS.md`.
 
 ## Commands
 

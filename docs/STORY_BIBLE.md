@@ -844,10 +844,34 @@ Sergio’s hands settle. The player has had **I Got You** for hours. Now Volkov 
 1. **Truce and negotiation details after succession.** *Established canon:* Alex assumes overall leadership after Ettore’s death (`061`; Giulia remains unofficially consulted). *Still proposed / open:* how Alex responds immediately (the pitch to seek peace/truce, giving Sergio a negotiation role he hates) and the exact commercial settlement terms.
 2. **Sergio’s keepsakes (consolidated reference; no new objects added).** Established keepsakes referenced elsewhere in this bible are his mother’s rosary, the $50 stereo and shoebox of tapes bought from Darius, and the choice around Ettore’s watch and gun (plus *His Father’s Hands*). *Open decision:* whether an additional ordinary item from his parents’ Whitestone apartment is still wanted in Malba, or whether the existing keepsakes cover this beat.
 3. **Family dinner.** Giulia’s identity and Sergio calling her “Ma” are established canon. Write the dinner scene and settle any remaining household details.
-4. **Ettore’s murder (open).** Who ordered the killing, who carried it out, and the exact circumstances remain open (`045`, `065`, “The other table”).
-5. **Sergio’s entry into the business (open).** The exact timing and mechanism remain open (preserve the first-favor pitch and Chief of Staff role, `055`).
-6. **Darius’s middle-act arc (open).** Whether and how his established flaw (overconfidence on a large score) plays out in a specific middle-act scene remains open.
-7. **Unassigned tenant relocation pitch (open).** Whether to assign the preserved Jackson Heights back-stairs / replacement-space pitch (formerly attributed to Tina’s father) to another tenant or drop it.
+4. **Unassigned tenant relocation pitch (open).** Whether to assign the preserved Jackson Heights back-stairs / replacement-space pitch (formerly attributed to Tina’s father) to another tenant or drop it.
+
+### Narrative development priorities
+
+Accepted by James on 2026-12-30 from two independent reviews. These are open development questions, not canon. Nothing here is answered.
+
+| Topic | Development requirement |
+| --- | --- |
+| Movement III | Establish who orders Ettore’s death, who carries it out, why it happens and its consequences. |
+| Sergio and Sever | Address Sergio knowingly negotiating with an organization linked to his parents’ deaths. |
+| Ettore and the restaurant | Explore his emotional relationship with the incident without assuming personal culpability. |
+| Viktor’s regret | Distinguish professional regret from personal remorse. Preserve the emotional significance of the veal exchange at Gantry. |
+| Darius | Develop a middle-act incident in which his overconfidence has meaningful consequences. |
+| Sergio’s missing years | Establish his entry into the business, professional development and eventual appointment as Chief of Staff to the Chairman. |
+| Post-9/11 Queens | Develop restrained, period-appropriate environmental storytelling throughout the borough. |
+| Epilogue | Demonstrate progress toward healing without suggesting that defeating Viktor resolves Sergio’s trauma. |
+
+### Development sequence
+
+The next creative sessions go in this order. Narrative implementation does not run ahead of approved story development.
+
+1. The intervening twelve years, 1990–2002.
+2. The LIC dispute and initial confrontation with Sever.
+3. Ettore’s death.
+4. Succession, grief and escalation.
+5. Gantry Plaza and the resolution.
+6. Epilogue.
+7. Detailed movement and chapter outlines.
 
 ### Outstanding production tasks
 
