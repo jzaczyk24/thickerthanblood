@@ -1,0 +1,11 @@
+# Flushing, 2002. A young Action Bronson, years before the stage name.
+== start
+KID: Yo, listen. I just wrote this.
+KID: Lamb chop, mint jelly, pink in the middle,
+KID: Seven train screamin' like the grease on the griddle.
+KID: White kicks, first day, stepped in the sauce,
+KID: Dipped the other one in, now they match. I'm a boss.
+[if present darius] DARIUS: Yo. Run that back.
+[if present darius] KID: Which part?
+[if present darius] DARIUS: From the lamb chop.
+-> END

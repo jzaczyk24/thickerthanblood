@@ -422,3 +422,22 @@ func test_every_traveler_walks_all_eight_ways_and_a_swap_keeps_the_step() -> voi
 		assert_eq(sprite.frame, sprite.sprite_frames.get_frame_count(&"walk_s") / 2, "same point of the step, %s" % id)
 		assert_true(sprite.is_playing())
 		assert_eq(sprite.offset, Vector2(0, -32), "feet stay")
+
+
+func test_overtime_kid_only_gets_a_response_when_darius_is_here() -> void:
+	_join_all()
+	var script := DialogueScript.load_file("res://data/dialogue/overtime_kid.txt")
+	assert_true(script.is_valid(), str(script.errors))
+	for order: Array in [[&"player"], [&"player", &"darius"], [&"darius", &"player"]]:
+		GameState.travel.set_order(order)
+		var runner := DialogueRunner.new(script, GameState)
+		var speakers: Array[String] = []
+		runner.line_shown.connect(func(who: String, _text: String) -> void: speakers.append(who))
+		runner.start()
+		for i: int in 10:
+			if not runner.is_running():
+				break
+			runner.advance()
+		assert_true(not runner.is_running())
+		assert_eq(speakers.count("DARIUS"), 2 if order.has(&"darius") else 0)
+		assert_eq(speakers[0], "KID")

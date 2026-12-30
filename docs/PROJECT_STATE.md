@@ -4,6 +4,8 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
+Flushing | Overtime Sports: optional kid verse and Darius response pending in-room playtest on feature/overtime-bars.
+
 _Last updated: 2026-12-30._
 
 ## Active work
