@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.19 · James Zaczyk**
+**Story bible · Draft 0.20 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -834,6 +834,67 @@ Sergio’s hands settle. The player has had **I Got You** for hours. Now Volkov 
 **The last hit.** Anyone can end it, even Tina alone on a counter. Leave the result on screen. Sergio gets his moment afterward regardless of whose turn it was. Leave Volkov’s fate open.
 
 *Ending still open.* Let the fight resolve the waterfront conflict. Give the brothers the last scene. One possible ending brings them back to the kitchen, where the new Don starts washing and Sergio picks up a towel.
+
+## Side stories · approved backlog
+
+### Substory #02 · Hot Off the Burner (`069`)
+
+*Status: approved concept (James, 2026-12-30). Backlog, not built. Only the prerequisite flag exists in the game.*
+
+Optional Darius character story and Easter egg. It starts in Flushing and plays out from Jamaica. Entirely missable, with no main story dependency.
+
+**Prerequisites.** `overtime_kid_met` (the Overtime Sports verse, heard to the end), Darius recruited and present, and a later story milestone (chapter TBD).
+
+**Premise.** The aspiring rapper from Overtime Sports turns up outside Darius’s electronics shop in Jamaica with a backpack full of burned CDs in slim jewel cases, track listings in Sharpie. Darius recognizes him.
+
+**Approved opening dialogue.**
+
+```
+DARIUS: Hold up. Lamb chop?
+KID: Yo! You remembered!
+DARIUS: What you got there?
+KID: Recorded some shit at my boy's house. Trying to get it out there.
+DARIUS: How many you got?
+KID: Fifty.
+DARIUS: How many you sold?
+KID: ...My cousin bought one.
+DARIUS: Aight. Come inside.
+```
+
+**Objectives.** Take promotional copies to three independent businesses, in any order, then return to Jamaica:
+
+1. The Whitestone barbershop.
+2. Full Court Press, Whitestone.
+3. An independent record store in Jackson Heights (venue TBD).
+
+Each proprietor reacts differently: one genuinely likes the music, one accepts because he owes Darius a favor, and one wants to know why the kid keeps rapping about food. No mandatory combat. Keep it small and conversational.
+
+**Approved closing dialogue.**
+
+```
+KID: How much I owe you?
+DARIUS: Nothing.
+SERGIO: ...You feeling alright?
+DARIUS: Shut the fuck up, Sergio.
+```
+
+**Resolution.** The kid takes everyone out to eat, following the substory meal tradition and recovery mechanics. He knows a spot. Of course he does. Restaurant and meal TBD.
+
+**Reward.** Handwritten Mix CD: “Someone's going places. Hopefully somewhere with a decent recording studio.” It unlocks an original instrumental for the car stereo, to be commissioned separately from ChatGPT. No licensed recordings, sampled vocals or existing lyrics.
+
+**Narrative intent.** This is a Darius moment. A man who habitually finds a way to monetize everything recognizes talent and ambition in somebody younger and helps without expecting anything back. No extra dialogue explains it. Sergio noticing that Darius declined payment is enough.
+
+**Guardrails.**
+
+- The kid is an implicit Action Bronson Easter egg, Flushing, 2002.
+- Player-facing content always calls him KID and never reveals who he is.
+- No future celebrity references or fourth-wall acknowledgement.
+- No bespoke likeness, voice imitation or celebrity portrait.
+- No appearances after this substory.
+- No connection to organized crime or the central narrative.
+- No achievement that gives away the reference.
+- Keep the period’s CD-R culture and distribution.
+- It has to work for someone who has never heard of Action Bronson.
 
 ## Decisions for the next pass
 

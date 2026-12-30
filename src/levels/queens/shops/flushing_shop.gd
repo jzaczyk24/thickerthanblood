@@ -3,6 +3,7 @@ extends NeighborhoodLevel
 
 const ART: String = "res://assets/environment/flushing/shops/"
 const Ped := preload("res://src/world/pedestrians/pedestrian.gd")
+const OvertimeKid := preload("res://src/levels/queens/shops/overtime_kid.gd")
 
 @export var shop: ShopData
 @export var staff_frames: SpriteFrames
@@ -28,6 +29,8 @@ func _ready() -> void:
 		sprite.position = Vector2(rect.position.x, rect.end.y)
 		sprite.offset.y = -sprite.texture.get_height()
 		$World.add_child(sprite)
+	if shop.id == &"modells":  # Overtime Sports
+		_add_kid()
 	_add_counter(0, shop, staff_frames, "")
 	if second_shop != null:
 		_add_counter(1, second_shop, second_staff, "2")
@@ -54,3 +57,33 @@ func _add_counter(index: int, stock: ShopData, frames: SpriteFrames, suffix: Str
 	register.add_child(reach)
 	register.interacted.connect(func(_by: Node2D) -> void: shop_menu.open(stock))
 	$World.add_child(register)
+
+
+func _add_kid() -> void:
+	var kid: Interactable = OvertimeKid.new()
+	kid.name = "OvertimeKid"
+	kid.position = Vector2(194, 224)
+	kid.prompt_verb = "Talk"
+	var frames: SpriteFrames = load("res://assets/sprites/flushing/point_guard.frames.tres")
+	var shopper := Sprite2D.new()
+	shopper.texture = frames.get_frame_texture(&"idle_s", 0)
+	shopper.offset.y = -shopper.texture.get_height() / 2.0
+	kid.add_child(shopper)
+	var reach := CollisionShape2D.new()
+	var shape := CircleShape2D.new()
+	shape.radius = 14.0
+	reach.shape = shape
+	kid.add_child(reach)
+	var body := StaticBody2D.new()
+	body.collision_layer = 4
+	var feet := CollisionShape2D.new()
+	var footprint := CircleShape2D.new()
+	footprint.radius = 8.0
+	feet.shape = footprint
+	body.add_child(feet)
+	kid.add_child(body)
+	kid.interacted.connect(func(_by: Node2D) -> void:
+		if not dialogue_box.is_open():
+			dialogue_box.play(DialogueScript.load_file("res://data/dialogue/overtime_kid.txt"))
+	)
+	$World.add_child(kid)
