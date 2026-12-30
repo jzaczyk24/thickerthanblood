@@ -38,6 +38,7 @@ The triggers were unused. The right shoulder is already Run.
 
 ## Choices to check
 
+- **Update 2026-12-29:** PR 101 gave Overtime Sports a real shop, which replaced the blockout below at merge. The PLACEHOLDER clerk now stands in that shop in development sessions.
 - **Overtime Sports** had no interior. This adds a blockout room that opens only
   in a development session. Normal play keeps the closed storefront.
 - **Dialogue test lines** at Jimmy's and Overtime are PLACEHOLDER, development

@@ -9,9 +9,16 @@ _Last updated: 2026-12-29._
 ## Active work
 
 Party 01 (James, 2026-12-29) on `claude/project-thread-6wmgvz`: a four-person traveling party,
-Formation menu, DEV custom lineups and a blockout Overtime Sports interior, with PR 98's Tina and
-Darius field art included. [Report](party/PARTY01_REPORT.md), ADR 0050. Waits on James's playtest
-and merge. No Astoria work until then.
+Formation menu and DEV custom lineups, with PR 98's Tina and
+Darius field art included. [Report](party/PARTY01_REPORT.md), ADR 0050. PR 100; James's playtest still to come. No Astoria work until then.
+
+[Accessories and fragrance](flushing/SHOPS.md#accessories-and-fragrance) (merged in PR 101) adds four stock updates at Marlowe’s, six knockoffs at Corpodega, personal gear and wearer-specific Charisma. Prices, new stock thresholds and combat tuning are ready for playtesting.
+
+[Hold the Door](flushing/SHOPS.md#hold-the-door) (merged in PR 101) adds Marlowe’s store music and three rotating Darius and Sergio exchanges. Speaks only for those walking with the party.
+
+[Flushing interiors](flushing/SHOPS.md) (merged in PR 101) adds Marlowe’s department store to the eight walkable shops on Transit 01. Local DEV build for review. Four-person movement is covered by tests; playtest still to come.
+
+Transit 01 (merged in PR 99) connects the Q14 poles and adds DEV bus, subway and outdoor travel across slices. [Route and save guide](transit/TRANSIT01.md).
 
 FL02 is merged (PRs 95 to 97, 2026-12-29): the systems preview (PR 96) and ChatGPT's
 art and audio (PR 95), wired in. [Report](flushing/FL02_REPORT.md), [assets](flushing/FL02_ASSETS.md).

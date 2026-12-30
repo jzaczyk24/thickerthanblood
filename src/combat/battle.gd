@@ -236,6 +236,9 @@ func passives_for(ability: AbilityData) -> PackedStringArray:
 		match passive.effect:
 			&"unarmed_damage":
 				applies = damaging and _current.is_unarmed() and (basic or ability.tags.has(&"strike") or ability.tags.has(&"kick"))
+			&"charisma", &"scent_charisma":
+				applies = not basic and (ability.tags.has(&"call") or ability.heal_percent > 0 \
+						or ability.heal_missing_percent > 0 or ability.restore_stamina > 0)
 			&"call_power":
 				applies = not basic and ability.tags.has(&"call")
 			&"combo_damage":
@@ -1556,7 +1559,10 @@ func _status_odds(by: Combatant, on: Combatant, chance: int, status: StatusData 
 				bonus += 20
 			if effect.data.tags.has(&"intimidation_resistant"):
 				bonus -= 25
-	return clampi(chance + bonus + (by.get_stat(&"technique") - on.get_stat(&"luck")) / 2, 0, 100)
+	var odds: int = clampi(chance + bonus + (by.get_stat(&"technique") - on.get_stat(&"luck")) / 2, 0, 100)
+	if status != null and status.tags.has(&"confusion"):
+		odds = maxi(0, odds - on.passive_amount(&"confusion_resist"))
+	return odds
 
 
 ## Public for kits: ends the actor's turn with [param recovery] and

@@ -99,6 +99,15 @@ func on_action(action: BattleAction) -> void:
 				helped = true
 	var gain: int = kit().charges_per_action + (kit().charges_for_care if cared else 0)
 	charges = mini(charges + gain, kit().max_charges)
+	var phone: PassiveData = owner.passive(&"triage_recharge")
+	if phone != null:
+		# Only normal recovery rolls, never a bonus charge or a reaction.
+		for _point: int in gain:
+			if charges >= kit().max_charges:
+				break
+			if battle.roll(phone.amount):
+				charges += 1
+				action.notes.append("%s: Triage %d." % [phone.display_name, charges])
 	_night_shift(action)
 	if helped:
 		_mark(action)
@@ -174,7 +183,10 @@ func _respond(order: StringName, action: BattleAction) -> bool:
 						and (worst == null or _percent(ally.state.health, ally) < _percent(worst.state.health, worst)):
 					worst = ally
 			var amount: int = worst.state.get_max_health() * kit().stabilize_heal_percent / 100
-			var healed: int = battle.heal(worst, amount * (100 + owner.get_stat(&"technique")) / 100)
+			amount = amount * (100 + owner.get_stat(&"technique")) / 100
+			if owner.gear != null:
+				amount += amount * owner.gear.charisma_percent() / 100
+			var healed: int = battle.heal(worst, amount)
 			if healed > 0:
 				action.other_healing.append({"by": owner, "on": worst, "amount": healed})
 			action.notes.append("Stabilize: %s recovers %d HP." % [worst.get_display_name(), healed])

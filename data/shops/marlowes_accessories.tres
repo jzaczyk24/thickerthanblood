@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://src/items/shop_data.gd" id="1_icxb1"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="2_lxy0b"]
+[ext_resource type="Resource" path="res://data/equipment/lucky_chain.tres" id="3_ocydw"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/gold_cuban_link.tres" id="4_5h8s6"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/diamond_studs.tres" id="5_anxjo"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/swiss_automatic.tres" id="6_554hc"]
+[ext_resource type="Resource" path="res://data/items/milano.tres" id="add_milano"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/digitough_watch.tres" id="add_digitough_watch"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/mirrored_aviators.tres" id="add_mirrored_aviators"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/rosary.tres" id="add_rosary"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/two_way_pager.tres" id="add_two_way_pager"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/txtr.tres" id="add_txtr"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/chirptec.tres" id="add_chirptec"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/tec150.tres" id="add_tec150"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/spring_110.tres" id="add_spring_110"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/onyx_cufflinks.tres" id="add_onyx_cufflinks"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/pearl_pendant.tres" id="add_pearl_pendant"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/pilots_chronograph.tres" id="add_pilots_chronograph"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/sapphire_band.tres" id="add_sapphire_band"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/platinum_tie_bar.tres" id="add_platinum_tie_bar"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/emerald_brooch.tres" id="add_emerald_brooch"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/black_diamond_ring.tres" id="add_black_diamond_ring"]
+[ext_resource type="Resource" path="res://data/equipment/accessories/presidents_automatic.tres" id="add_presidents_automatic"]
+
+[resource]
+script = ExtResource("1_icxb1")
+id = &"marlowes_accessories"
+display_name = "Marlowe’s · Accessories"
+stock = Array[ExtResource("2_lxy0b")]([ExtResource("3_ocydw"), ExtResource("4_5h8s6"), ExtResource("5_anxjo"), ExtResource("6_554hc"), ExtResource("add_milano"), ExtResource("add_digitough_watch"), ExtResource("add_mirrored_aviators"), ExtResource("add_rosary"), ExtResource("add_two_way_pager"), ExtResource("add_txtr"), ExtResource("add_chirptec"), ExtResource("add_tec150"), ExtResource("add_spring_110"), ExtResource("add_onyx_cufflinks"), ExtResource("add_pearl_pendant"), ExtResource("add_pilots_chronograph"), ExtResource("add_sapphire_band"), ExtResource("add_platinum_tie_bar"), ExtResource("add_emerald_brooch"), ExtResource("add_black_diamond_ring"), ExtResource("add_presidents_automatic")])
+stock_levels = Dictionary[StringName, int]({&"onyx_cufflinks": 8, &"pearl_pendant": 8, &"pilots_chronograph": 18, &"sapphire_band": 18, &"platinum_tie_bar": 30, &"emerald_brooch": 30, &"black_diamond_ring": 40, &"presidents_automatic": 40})

@@ -26,6 +26,6 @@ tags = Array[StringName]([&"handheld_device"])
 allowed_characters = Array[StringName]([&"alex"])
 id = &"chirptec"
 display_name = "ChirpTec"
-description = ""
+description = "For the guy who has a guy. And who wants the surrounding three blocks to know he has said guy."
 price = 15000
 usable_in_combat = false

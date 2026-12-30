@@ -251,7 +251,10 @@ func run_ultimate(_target: Combatant) -> BattleAction:
 		battle.strike(action, owner, foe, move, {"single": false})
 	for ally: Combatant in battle.get_living_party():
 		var hit := BattleAction.Hit.new(ally)
-		hit.healed = battle.heal(ally, ally.state.get_max_health() * heal_percent / 100)
+		var healing: int = ally.state.get_max_health() * heal_percent / 100
+		if owner.gear != null:
+			healing += healing * owner.gear.charisma_percent() / 100
+		hit.healed = battle.heal(ally, healing)
 		if kit().eats_boost != null and ally.add_status(kit().eats_boost, owner):
 			hit.statuses_added.append(kit().eats_boost)
 		action.add_hit(hit)

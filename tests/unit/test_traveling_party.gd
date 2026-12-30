@@ -6,7 +6,7 @@ const Slices: GDScript = preload("res://src/dev/dev_slices.gd")
 const STREET: String = "res://src/levels/whitestone_150th_st/whitestone_150th_st.tscn"
 const PIZZERIA: String = "res://src/levels/pizzeria/pizzeria.tscn"
 const FLUSHING: String = "res://src/levels/queens/streets/flushing.tscn"
-const OVERTIME: String = "res://src/levels/queens/arcade/overtime_sports.tscn"
+const OVERTIME: String = "res://src/levels/queens/shops/modells.tscn"
 const PRE_PARTY_SAVE: String = "res://tests/fixtures/save_pre_traveling.json"
 const FOUR: Array[StringName] = [&"player", &"alex", &"tina", &"darius"]
 
@@ -274,19 +274,38 @@ func test_dev_lines_at_jimmys_only_in_a_development_session() -> void:
 	assert_true(paths.call(level).has("res://data/dev/party/jimmys_counter.txt"))
 
 
-func test_overtime_opens_in_a_session_and_lets_everyone_in_and_out() -> void:
+func test_overtime_lets_everyone_in_and_out_and_keeps_dev_lines_to_sessions() -> void:
 	var path: String = Slices.start_custom(&"flushing", FOUR, &"darius")
 	var level: Level = await _open(path)
 	assert_true(level.get_node_or_null(^"World/Door_modells") != null)
 	var inside: Level = await _open(OVERTIME)
 	assert_eq(inside.field_party.active().size(), 3)
-	GameState.set_location(FLUSHING, &"overtime")
+	var talker: Npc = inside.get_node_or_null(^"World/PartyTalk") as Npc
+	assert_true(talker != null and talker.dialogue_path == "res://data/dev/party/overtime_clerk.txt")
+	GameState.set_location(FLUSHING, &"modells")
 	var out: Level = await _open(FLUSHING)
 	assert_eq(out.field_party.active().size(), 3)
 	assert_eq(GameState.travel.leader(), &"darius")
 	DevBuild.leave()
-	out = await _open(FLUSHING)
-	assert_true(out.get_node_or_null(^"World/Door_modells") == null, "closed outside a session")
+	inside = await _open(OVERTIME)
+	assert_true(inside.get_node_or_null(^"World/PartyTalk") == null, "no test lines outside a session")
+
+
+func test_four_walk_into_every_flushing_shop_and_marlowes_speaks_only_for_who_is_here() -> void:
+	Slices.start_custom(&"flushing", FOUR, &"darius")
+	var shops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/data/flushing_shops.json"))
+	assert_eq(shops.size(), 9)
+	for id: String in shops:
+		var level: Level = await _open("res://src/levels/queens/shops/%s.tscn" % id)
+		var line: Array[Follower] = level.field_party.active()
+		assert_eq(line.size(), 3, id)
+		Input.action_press(&"move_up")
+		await physics_frames(30)
+		Input.action_release(&"move_up")
+		await physics_frames(90)
+		for follower: Follower in line:
+			assert_true(follower.visible and follower.call(&"_is_free", follower.global_position),
+					"%s: on open floor %s" % [id, follower.global_position])
 
 
 func test_story_scenes_wait_for_their_people() -> void:

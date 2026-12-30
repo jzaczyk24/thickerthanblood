@@ -5,6 +5,8 @@ extends Resource
 @export var id: StringName = &""
 @export var display_name: String = ""
 @export var stock: Array[ItemData] = []
+## Earliest Sergio level for each piece. Unlisted items are always available.
+@export var stock_levels: Dictionary[StringName, int] = {}
 ## Item id -> price in cents, where it differs from the item's own price.
 @export var price_overrides: Dictionary[StringName, int] = {}
 ## Valuables categories this shop buys (pawnshop, electronics reseller,
@@ -19,6 +21,14 @@ extends Resource
 @export var template: StringName = &""
 
 
+func next_stock_level(level: int) -> int:
+	var next: int = 0
+	for threshold: int in stock_levels.values():
+		if threshold > level and (next == 0 or threshold < next):
+			next = threshold
+	return next
+
+
 func price_of(item: ItemData) -> int:
 	return price_overrides.get(item.id, item.price)
 
@@ -31,11 +41,14 @@ func price_for(item: ItemData, discount_percent: int) -> int:
 
 ## What's on the shelves: the stock, plus [param wholesale] pieces in any
 ## shop that sells equipment.
-func get_stock(wholesale: Array[ItemData] = []) -> Array[ItemData]:
-	var out: Array[ItemData] = stock.duplicate()
+func get_stock(wholesale: Array[ItemData] = [], level: int = 1) -> Array[ItemData]:
+	var out: Array[ItemData] = []
+	for item: ItemData in stock:
+		if level >= int(stock_levels.get(item.id, 1)):
+			out.append(item)
 	if stock.any(func(i: ItemData) -> bool: return i is EquipmentData):
 		for item: ItemData in wholesale:
-			if not out.has(item):
+			if not stock.has(item) and not out.has(item):
 				out.append(item)
 	return out
 
@@ -44,7 +57,7 @@ func get_stock(wholesale: Array[ItemData] = []) -> Array[ItemData]:
 ## item to the party (and its look to the wardrobe), or changes nothing if
 ## it isn't sold here, can't be afforded or is a unique piece already owned.
 func buy(item: ItemData, state: GameStateNode) -> bool:
-	if not get_stock(state.progression.wholesale_items()).has(item):
+	if not get_stock(state.progression.wholesale_items(), state.player.get_level()).has(item):
 		return false
 	var cost: int = price_for(item, state.progression.wholesale_discount())
 	if not state.spend_money(cost):

@@ -123,15 +123,6 @@ func _draw_room(art: Node2D) -> void:
 				for x: int in range(0, int(r.size.x), 40):
 					art.draw_rect(Rect2(r.position.x+x, r.position.y, 4, r.size.y), WALL)
 				art.draw_rect(r, WALL, false, 4)
-			"shelf":
-				# A blockout aisle: DEV art until Overtime Sports has its own.
-				art.draw_rect(Rect2(r.position + Vector2(-3, 5), r.size), Color("1e132d59"))
-				art.draw_rect(r, Color("1d2a52"))
-				for y: int in range(int(r.position.y) + 8, int(r.end.y) - 8, 24):
-					art.draw_rect(Rect2(r.position.x + 6, y, r.size.x - 12, 14), Color("d7d3c8"))
-					art.draw_rect(Rect2(r.position.x + 6, y + 14, r.size.x - 12, 3), Color("a8232b"))
-				art.draw_string(ThemeDB.fallback_font, r.position + Vector2(2, -4), label,
-						HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 4, 9, Color("fff2ce"))
 			"partition":
 				art.draw_rect(r, WALL)
 				art.draw_rect(r.grow(-4), accent.lightened(0.2))

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="1_item"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_passive"]
+
+[sub_resource type="Resource" id="Effect_evasion_points"]
+script = ExtResource("2_passive")
+effect = &"evasion_points"
+display_name = "Blue Water"
+description = "Evasion +6 points"
+amount = 6
+
+[resource]
+script = ExtResource("1_item")
+id = &"blue_water"
+display_name = "Blue Water"
+description = "Evasion +6 points · next fight\nDarius: As opposed to what other color of water?\nSergio: Whatever the hell color the East River is.\nDarius: Fair."
+price = 699
+usable_in_combat = false
+fragrance = SubResource("Effect_evasion_points")

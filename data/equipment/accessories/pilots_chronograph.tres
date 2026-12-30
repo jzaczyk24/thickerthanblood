@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="1_gear"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_passive"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="3_stats"]
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("3_stats")
+
+[sub_resource type="Resource" id="Effect_accuracy"]
+script = ExtResource("2_passive")
+effect = &"accuracy"
+display_name = "Pilot’s Chronograph"
+description = "Accuracy +15 points."
+amount = 15
+
+[resource]
+script = ExtResource("1_gear")
+kind = 4
+modifiers = SubResource("Stats")
+passives = Array[ExtResource("2_passive")]([SubResource("Effect_accuracy")])
+id = &"pilots_chronograph"
+display_name = "Pilot’s Chronograph"
+price = 62500
+usable_in_combat = false

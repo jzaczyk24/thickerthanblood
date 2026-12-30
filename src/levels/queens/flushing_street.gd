@@ -8,7 +8,6 @@ const PLACEMENT: String = "res://data/flushing/street.json"
 const ART: String = "res://assets/environment/flushing/fl02/street/"
 const SHELTER: Texture2D = preload("res://assets/environment/flushing/shelter.png")
 const AWNINGS: Texture2D = preload("res://assets/environment/flushing/awnings.png")
-const OVERTIME: String = "res://src/levels/queens/arcade/overtime_sports.tscn"
 const OVERLAY: String = "res://src/dev/flushing_overlay.gd"
 ## Where the others stand beside the leader on stepping off the bus: east,
 ## west and further east, clear of one another and the pole.
@@ -23,10 +22,6 @@ func _ready() -> void:
 	var stepped_off: bool = not resuming and GameState.spawn == &"q14" and GameState.level_path == scene_file_path
 	var by_ride: bool = BusService.just_arrived
 	BusService.just_arrived = false
-	# Party 01: Overtime Sports opens on a blockout floor, in development
-	# sessions only. Everywhere else the storefront stays closed.
-	if DevBuild.enabled() and DevBuild.in_session():
-		_open_overtime()
 	super()
 	var car: StoryProp = get_node_or_null(^"%DiStefanoCar") as StoryProp
 	if car != null and GameState.is_flag_set(BusService.BY_BUS_FLAG):
@@ -45,23 +40,6 @@ func _ready() -> void:
 		overlay.name = "Guides"
 		overlay.set(&"street", self)
 		add_child(overlay)
-
-
-func _open_overtime() -> void:
-	var anchor: Node2D = get_node(^"World/ModellsDoor") as Node2D
-	var door := Door.new()
-	door.name = "Door_modells"
-	door.position = anchor.position
-	door.target_level = OVERTIME
-	door.target_spawn = &"front"
-	var shape := CollisionShape2D.new()
-	var box := RectangleShape2D.new()
-	box.size = Vector2(48, 12)
-	shape.shape = box
-	shape.position = Vector2(0, 6)
-	door.add_child(shape)
-	$World.add_child(door)
-	anchor.free()
 
 
 ## The floor the party takes up, for traffic and anything else to keep off.

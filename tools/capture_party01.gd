@@ -112,10 +112,9 @@ func _go() -> void:
 	await _push_through(Vector2.UP)
 	await _wait(60)
 	await _shot("11_inside_overtime")
-	for leg: Vector2 in [Vector2(208, 336), Vector2(208, 64), Vector2(368, 64), Vector2(368, 368), Vector2(608, 368)]:
-		await _walk_to(leg)
+	await _walk_to(Vector2(440, 232))
 	await _wait(30)
-	await _shot("12a_overtime_aisles")
+	await _shot("12a_overtime_floor")
 	await _face(Vector2.UP)
 	await _tap(JOY_BUTTON_A)
 	await _wait(60)

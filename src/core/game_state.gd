@@ -399,6 +399,8 @@ func finish_encounter(won: bool) -> String:
 	encounter = null
 	var fighters: Array[CharacterState] = get_encounter_fighters(fight)
 	if fight != null:
+		for fighter: CharacterState in fighters:
+			fighter.scent = null
 		var result: BattleResults.Outcome = BattleResults.Outcome.DEFEAT
 		if won:
 			result = BattleResults.Outcome.NEGOTIATED if bool(last_battle.get("peaceful", false)) \
@@ -448,6 +450,8 @@ func finish_encounter(won: bool) -> String:
 func leave_encounter() -> String:
 	var fighters: Array[CharacterState] = get_encounter_fighters(encounter)
 	if encounter != null:
+		for fighter: CharacterState in fighters:
+			fighter.scent = null
 		_open_results = BattleResults.new(encounter, BattleResults.Outcome.ESCAPED, fighters)
 		_close_results()
 	_back_on_their_feet(fighters)

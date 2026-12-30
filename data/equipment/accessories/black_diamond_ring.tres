@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" path="res://src/items/equipment_data.gd" id="1_gear"]
+[ext_resource type="Script" path="res://src/items/passive_data.gd" id="2_passive"]
+[ext_resource type="Script" path="res://src/stats/stat_block.gd" id="3_stats"]
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("3_stats")
+
+[sub_resource type="Resource" id="Effect_bypass"]
+script = ExtResource("2_passive")
+effect = &"bypass"
+display_name = "Black Diamond Ring"
+description = "Attacks ignore 15% of the target’s VIT."
+amount = 15
+
+[resource]
+script = ExtResource("1_gear")
+kind = 4
+modifiers = SubResource("Stats")
+passives = Array[ExtResource("2_passive")]([SubResource("Effect_bypass")])
+id = &"black_diamond_ring"
+display_name = "Black Diamond Ring"
+price = 215000
+usable_in_combat = false
