@@ -8,4 +8,5 @@ KID: Dipped the other one in, now they match. I'm a boss.
 [if present darius] DARIUS: Yo. Run that back.
 [if present darius] KID: Which part?
 [if present darius] DARIUS: From the lamb chop.
+~ set overtime_kid_met
 -> END

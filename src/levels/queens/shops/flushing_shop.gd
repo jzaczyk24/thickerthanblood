@@ -3,6 +3,7 @@ extends NeighborhoodLevel
 
 const ART: String = "res://assets/environment/flushing/shops/"
 const Ped := preload("res://src/world/pedestrians/pedestrian.gd")
+const OvertimeKid := preload("res://src/levels/queens/shops/overtime_kid.gd")
 
 @export var shop: ShopData
 @export var staff_frames: SpriteFrames
@@ -59,7 +60,7 @@ func _add_counter(index: int, stock: ShopData, frames: SpriteFrames, suffix: Str
 
 
 func _add_kid() -> void:
-	var kid := Interactable.new()
+	var kid: Interactable = OvertimeKid.new()
 	kid.name = "OvertimeKid"
 	kid.position = Vector2(194, 224)
 	kid.prompt_verb = "Talk"
