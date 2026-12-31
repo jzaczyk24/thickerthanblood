@@ -11,6 +11,8 @@ extends Resource
 ## Stats, health and moves for this phase. Battle swaps the boss's
 ## [member CharacterState.data] to it at the handoff.
 @export var character: CharacterData
+## The battle background for this movement; null keeps the fight's own.
+@export var backdrop: Texture2D
 @export_group("Score")
 ## The cue this phase plays (docs/MUSIC.md keys).
 @export var music_cue: StringName = &""

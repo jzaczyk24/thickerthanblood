@@ -16,7 +16,7 @@ const ENCOUNTERS: Array[Array] = [
 	["Bout: Flushing mastery", "res://data/encounters/challenges/flushing_mastery.tres"],
 ]
 
-enum Row { BACK, SELECT, RESTART, RESTORE, MONEY, ENCOUNTERS, COLLISION, TRIGGERS, STATS, DENSITY, PARTY_ROW, FIGHT, GUIDES, TRAVEL }
+enum Row { BACK, SELECT, RESTART, RESTORE, MONEY, ENCOUNTERS, COLLISION, TRIGGERS, STATS, DENSITY, PARTY_ROW, FIGHT, GUIDES, TRAVEL, LIGHT }
 
 var _rows: Array[Array] = []
 
@@ -35,6 +35,8 @@ func rows(tree: SceneTree) -> PackedStringArray:
 	if Transit.active() and tree.current_scene is Level and (tree.current_scene is QueensStreet or CarStops.stops_in(tree.current_scene.scene_file_path)):
 		for id: String in Transit.STOPS:
 			_rows.append([Row.TRAVEL, id])
+	if tree.current_scene is GantryPark:
+		_rows.append([Row.LIGHT, 0])
 	var out := PackedStringArray()
 	for row: Array in _rows:
 		out.append(_label(row, hud))
@@ -43,6 +45,8 @@ func rows(tree: SceneTree) -> PackedStringArray:
 
 func _label(row: Array, hud: Node) -> String:
 	match row[0]:
+		Row.LIGHT:
+			return "Gantry light: %s" % String(GantryPark.current_time()).replace("night", "midnight")
 		Row.TRAVEL:
 			return "Travel: " + String(Transit.STOPS[row[1]][0])
 		Row.BACK:
@@ -110,6 +114,10 @@ func pick(index: int, tree: SceneTree) -> String:
 	match row[0]:
 		Row.BACK:
 			return "back"
+		Row.LIGHT:
+			var times: Array[StringName] = GantryParkPlan.TIMES
+			GantryPark.forced_time = times[(times.find(GantryPark.current_time()) + 1) % times.size()]
+			(tree.current_scene as GantryPark).apply_time()
 		Row.TRAVEL:
 			if Transit.travel(tree, row[1]):
 				return "close"

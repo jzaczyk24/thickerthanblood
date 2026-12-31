@@ -34,6 +34,71 @@ const LABS: Dictionary[StringName, String] = {
 }
 
 
+## Which movement the selector's next fight starts in, and whether it is the
+## whole encounter with its conversation (read by gantry_fight.gd).
+static var gantry_movement: int = 0
+static var gantry_whole: bool = false
+## Gantry Plaza's entries (GP01), in menu order: {id, label}.
+const GANTRY_ENTRIES: Array[Dictionary] = [
+	{"id": &"gp01_day", "label": "Day exploration"},
+	{"id": &"gp01_sunset", "label": "Sunset exploration"},
+	{"id": &"gp01_night", "label": "Midnight exploration"},
+	{"id": &"gp01_before", "label": "Before the confrontation"},
+	{"id": &"gp01_i", "label": "Movement I · Just Business"},
+	{"id": &"gp01_ii", "label": "Movement II · Collateral Damage"},
+	{"id": &"gp01_iii", "label": "Movement III · His Father's Son"},
+	{"id": &"gp01_fight", "label": "Full final encounter"},
+	{"id": &"gp01_review", "label": "Cinematic review (13 shots)"},
+	{"id": &"gp01_finale", "label": "Complete finale, arrival to ending"},
+]
+
+
+## Starts a Gantry Plaza entry. Returns the scene to change to, "" if there
+## is no such entry. The explorations and the finale save to their own slot.
+static func start_gantry(id: StringName) -> String:
+	if not GANTRY_ENTRIES.any(func(entry: Dictionary) -> bool: return entry["id"] == id):
+		return ""
+	_enter(id)
+	_clean()
+	match id:
+		&"gp01_review":
+			return "res://src/dev/gantry_review.tscn"
+		&"gp01_i", &"gp01_ii", &"gp01_iii", &"gp01_fight":
+			gantry_movement = maxi([&"gp01_i", &"gp01_ii", &"gp01_iii"].find(id), 0)
+			gantry_whole = id == &"gp01_fight"
+			return "res://src/dev/gantry_fight.tscn"
+	SaveGame.delete()
+	_gantry_party()
+	var map: StringName = &"approach"
+	match id:
+		&"gp01_day", &"gp01_sunset", &"gp01_night":
+			GantryPark.forced_time = StringName(String(id).trim_prefix("gp01_"))
+		&"gp01_before", &"gp01_finale":
+			for flag: StringName in GantryGate.FREE_NIGHT_FLAGS.values():
+				GameState.set_flag(flag)
+			if id == &"gp01_before":
+				map = &"arena"
+	GameState.set_flag(FLAG, String(id))
+	var scene: String = GantryParkPlan.scene_of(map)
+	GameState.set_location(scene, &"entrance")
+	return scene
+
+
+## All four, dressed and stocked as the main story's preset has them.
+static func _gantry_party() -> void:
+	var preset: GantryPreset = GantrySetup.load_preset(&"main_story")
+	for id: StringName in TravelingParty.IDS:
+		var member: CharacterState = GameState.join_party(id)
+		GameState.travel.join(id)
+		var loadout: LoadoutData = preset.loadouts.get(id) as LoadoutData
+		if loadout != null:
+			GameState.party.apply_loadout(member, loadout)
+		member.heal(member.get_max_health())
+		member.restore_stamina(member.get_max_stamina())
+	for path: String in preset.bag:
+		GameState.award_item(load(path) as ItemData, preset.bag[path])
+
+
 ## Where a custom party can start (Party 01).
 const CUSTOM_HOODS: Array[StringName] = [&"whitestone", &"flushing", &"astoria", &"jackson_heights",
 		&"jamaica", &"long_island_city"]
@@ -137,11 +202,14 @@ static func _clean() -> void:
 	(load("res://src/world/pedestrians/pedestrian_density.gd") as GDScript).call(&"reset")
 	BusService.just_arrived = false
 	TrafficDirector.qa_seed = 0
+	GantryPark.forced_time = &""
 
 
 ## Starts [param id] from the beginning. Returns the scene to change to, "" if
 ## there is no such slice.
 static func start(id: StringName) -> String:
+	if String(id).begins_with("gp01_"):
+		return start_gantry(id)
 	if find(id).is_empty():
 		return ""
 	if LABS.has(id):

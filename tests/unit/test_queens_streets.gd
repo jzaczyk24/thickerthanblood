@@ -290,15 +290,18 @@ func test_lic_overlook_walk_and_return() -> void:
 	if deck == null:
 		return
 	var player: Player = deck.get_node("World/Player")
-	assert_true(player.test_move(player.global_transform, Vector2(0, -150)), "rail stops the party")
+	# GP01: the single overlook is now the park's approach on 49th Avenue.
+	assert_true(player.test_move(player.global_transform, Vector2(0, -150)), "buildings and curb stop the party")
+	for distance: int in [-200, 200]:
+		assert_true(not player.test_move(player.global_transform, Vector2(distance, 0)), "open street")
 	for distance: int in [-400, 400]:
-		assert_true(not player.test_move(player.global_transform, Vector2(distance, 0)), "open boardwalk")
+		assert_true(player.test_move(player.global_transform, Vector2(distance, 0)), "walls at the sides")
 	assert_true(GameState.encounter == null)
 	Input.action_press(&"move_down")
 	outside = await _wait_for(street) as QueensStreet
 	Input.action_release(&"move_down")
 	await physics_frames(6)
-	assert_eq(tree.current_scene, outside, "no bounce on 48th Ave")
+	assert_eq(tree.current_scene, outside, "no bounce on 49th Ave")
 
 
 func test_lic_warehouse_stock_and_relocation_board() -> void:
