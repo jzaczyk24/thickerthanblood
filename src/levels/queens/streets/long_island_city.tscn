@@ -28,7 +28,7 @@
 size = Vector2(12608, 192)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r7lca"]
-size = Vector2(192, 8896)
+size = Vector2(192, 11520)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ik0xj"]
 size = Vector2(192, 19424)
@@ -52,13 +52,13 @@ size = Vector2(5728, 2400)
 size = Vector2(5824, 2400)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_glmac"]
-size = Vector2(192, 10176)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5fwx"]
 size = Vector2(5728, 4448)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uiulk"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5fwx"]
 size = Vector2(5824, 4448)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uiulk"]
+size = Vector2(192, 7552)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6fweo"]
 size = Vector2(5728, 1632)
@@ -112,7 +112,7 @@ size = Vector2(48, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mx61q"]
 size = Vector2(48, 12)
 
-[node name="LongIslandCity" type="Node2D" unique_id=1369565575]
+[node name="LongIslandCity" type="Node2D" unique_id=1001510560]
 script = ExtResource("1_80pb5")
 door_prompts = {
 "Door_distefano_office": "DiStefano Construction",
@@ -123,15 +123,15 @@ door_prompts = {
 "Door_vernon_jackson_diner": "Vernon-Jackson Diner"
 }
 
-[node name="Streets" type="Node2D" parent="." unique_id=1193477618]
+[node name="Streets" type="Node2D" parent="." unique_id=207113675]
 z_index = -10
 script = ExtResource("2_kqni4")
 style = "long_island_city"
 size = Vector2(13120, 20320)
-blocks = Array[Rect2]([Rect2(512, 512, 12608, 192), Rect2(512, 704, 192, 8896), Rect2(12928, 704, 192, 19424), Rect2(928, 928, 5728, 6752), Rect2(6880, 928, 5824, 6752), Rect2(928, 7904, 5728, 1760), Rect2(6880, 7904, 5824, 1760), Rect2(928, 9888, 5728, 2400), Rect2(6880, 9888, 5824, 2400), Rect2(512, 9952, 192, 10176), Rect2(928, 12512, 5728, 4448), Rect2(6880, 12512, 5824, 4448), Rect2(928, 17184, 5728, 1632), Rect2(6880, 17184, 5824, 2720), Rect2(1248, 18816, 5408, 128), Rect2(928, 18944, 5728, 960), Rect2(512, 20128, 12608, 192)])
+blocks = Array[Rect2]([Rect2(512, 512, 12608, 192), Rect2(512, 704, 192, 11520), Rect2(12928, 704, 192, 19424), Rect2(928, 928, 5728, 6752), Rect2(6880, 928, 5824, 6752), Rect2(928, 7904, 5728, 1760), Rect2(6880, 7904, 5824, 1760), Rect2(928, 9888, 5728, 2400), Rect2(6880, 9888, 5824, 2400), Rect2(928, 12512, 5728, 4448), Rect2(6880, 12512, 5824, 4448), Rect2(512, 12576, 192, 7552), Rect2(928, 17184, 5728, 1632), Rect2(6880, 17184, 5824, 2720), Rect2(1248, 18816, 5408, 128), Rect2(928, 18944, 5728, 960), Rect2(512, 20128, 12608, 192)])
 water = Array[Rect2]([Rect2(0, 0, 512, 20320), Rect2(0, 0, 13120, 512)])
 streets = Array[Rect2]([Rect2(704, 704, 224, 19424), Rect2(6656, 704, 224, 19424), Rect2(12704, 704, 224, 19424), Rect2(704, 704, 12224, 224), Rect2(704, 7680, 12224, 224), Rect2(704, 9664, 12224, 224), Rect2(704, 12288, 12224, 224), Rect2(704, 16960, 12224, 224), Rect2(704, 19904, 12224, 224)])
-paved = Array[Rect2]([Rect2(512, 9600, 192, 352), Rect2(928, 18816, 320, 128)])
+paved = Array[Rect2]([Rect2(512, 12224, 192, 352), Rect2(928, 18816, 320, 128)])
 drive = PackedVector2Array()
 notes = Array[Dictionary]([{
 "at": Vector2(256, 10144),
@@ -144,121 +144,121 @@ notes = Array[Dictionary]([{
 "text": "LIE & MIDTOWN TUNNEL APPROACH"
 }])
 
-[node name="Blocks" type="StaticBody2D" parent="." unique_id=155504375]
+[node name="Blocks" type="StaticBody2D" parent="." unique_id=1657993088]
 collision_mask = 0
 
-[node name="Block0" type="CollisionShape2D" parent="Blocks" unique_id=393888762]
+[node name="Block0" type="CollisionShape2D" parent="Blocks" unique_id=2030067693]
 position = Vector2(6816, 608)
 shape = SubResource("RectangleShape2D_8jc55")
 
-[node name="Block1" type="CollisionShape2D" parent="Blocks" unique_id=611956809]
-position = Vector2(608, 5152)
+[node name="Block1" type="CollisionShape2D" parent="Blocks" unique_id=1902966405]
+position = Vector2(608, 6464)
 shape = SubResource("RectangleShape2D_r7lca")
 
-[node name="Block2" type="CollisionShape2D" parent="Blocks" unique_id=1874817531]
+[node name="Block2" type="CollisionShape2D" parent="Blocks" unique_id=1027002114]
 position = Vector2(13024, 10416)
 shape = SubResource("RectangleShape2D_ik0xj")
 
-[node name="Block3" type="CollisionShape2D" parent="Blocks" unique_id=1022076601]
+[node name="Block3" type="CollisionShape2D" parent="Blocks" unique_id=271194267]
 position = Vector2(3792, 4304)
 shape = SubResource("RectangleShape2D_qygvp")
 
-[node name="Block4" type="CollisionShape2D" parent="Blocks" unique_id=226176317]
+[node name="Block4" type="CollisionShape2D" parent="Blocks" unique_id=1208341965]
 position = Vector2(9792, 4304)
 shape = SubResource("RectangleShape2D_2e210")
 
-[node name="Block5" type="CollisionShape2D" parent="Blocks" unique_id=1223234819]
+[node name="Block5" type="CollisionShape2D" parent="Blocks" unique_id=98507766]
 position = Vector2(3792, 8784)
 shape = SubResource("RectangleShape2D_5k7eo")
 
-[node name="Block6" type="CollisionShape2D" parent="Blocks" unique_id=19140918]
+[node name="Block6" type="CollisionShape2D" parent="Blocks" unique_id=967752168]
 position = Vector2(9792, 8784)
 shape = SubResource("RectangleShape2D_3mbnp")
 
-[node name="Block7" type="CollisionShape2D" parent="Blocks" unique_id=508757459]
+[node name="Block7" type="CollisionShape2D" parent="Blocks" unique_id=740245797]
 position = Vector2(3792, 11088)
 shape = SubResource("RectangleShape2D_e530y")
 
-[node name="Block8" type="CollisionShape2D" parent="Blocks" unique_id=1521302393]
+[node name="Block8" type="CollisionShape2D" parent="Blocks" unique_id=573185675]
 position = Vector2(9792, 11088)
 shape = SubResource("RectangleShape2D_wpru1")
 
-[node name="Block9" type="CollisionShape2D" parent="Blocks" unique_id=1290328027]
-position = Vector2(608, 15040)
+[node name="Block9" type="CollisionShape2D" parent="Blocks" unique_id=2076627031]
+position = Vector2(3792, 14736)
 shape = SubResource("RectangleShape2D_glmac")
 
-[node name="Block10" type="CollisionShape2D" parent="Blocks" unique_id=932825849]
-position = Vector2(3792, 14736)
+[node name="Block10" type="CollisionShape2D" parent="Blocks" unique_id=1806533650]
+position = Vector2(9792, 14736)
 shape = SubResource("RectangleShape2D_u5fwx")
 
-[node name="Block11" type="CollisionShape2D" parent="Blocks" unique_id=1400504553]
-position = Vector2(9792, 14736)
+[node name="Block11" type="CollisionShape2D" parent="Blocks" unique_id=461395323]
+position = Vector2(608, 16352)
 shape = SubResource("RectangleShape2D_uiulk")
 
-[node name="Block12" type="CollisionShape2D" parent="Blocks" unique_id=477435938]
+[node name="Block12" type="CollisionShape2D" parent="Blocks" unique_id=1147170195]
 position = Vector2(3792, 18000)
 shape = SubResource("RectangleShape2D_6fweo")
 
-[node name="Block13" type="CollisionShape2D" parent="Blocks" unique_id=146741712]
+[node name="Block13" type="CollisionShape2D" parent="Blocks" unique_id=2021613814]
 position = Vector2(9792, 18544)
 shape = SubResource("RectangleShape2D_mhgn2")
 
-[node name="Block14" type="CollisionShape2D" parent="Blocks" unique_id=530561942]
+[node name="Block14" type="CollisionShape2D" parent="Blocks" unique_id=764025429]
 position = Vector2(3952, 18880)
 shape = SubResource("RectangleShape2D_2fb6l")
 
-[node name="Block15" type="CollisionShape2D" parent="Blocks" unique_id=1672463576]
+[node name="Block15" type="CollisionShape2D" parent="Blocks" unique_id=1985401883]
 position = Vector2(3792, 19424)
 shape = SubResource("RectangleShape2D_sa5nm")
 
-[node name="Block16" type="CollisionShape2D" parent="Blocks" unique_id=681074991]
+[node name="Block16" type="CollisionShape2D" parent="Blocks" unique_id=1761657624]
 position = Vector2(6816, 20224)
 shape = SubResource("RectangleShape2D_lr4r5")
 
-[node name="Block17" type="CollisionShape2D" parent="Blocks" unique_id=1587547129]
+[node name="Block17" type="CollisionShape2D" parent="Blocks" unique_id=2135599635]
 position = Vector2(256, 10160)
 shape = SubResource("RectangleShape2D_2qg2b")
 
-[node name="Block18" type="CollisionShape2D" parent="Blocks" unique_id=709748612]
+[node name="Block18" type="CollisionShape2D" parent="Blocks" unique_id=2120355420]
 position = Vector2(6560, 256)
 shape = SubResource("RectangleShape2D_pg5vl")
 
-[node name="Bounds" type="StaticBody2D" parent="." unique_id=2143395285]
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1990674036]
 collision_mask = 0
 
-[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1637004255]
+[node name="Edge0" type="CollisionShape2D" parent="Bounds" unique_id=1671508715]
 shape = SubResource("WorldBoundaryShape2D_awmc1")
 
-[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=447783415]
+[node name="Edge1" type="CollisionShape2D" parent="Bounds" unique_id=219633148]
 shape = SubResource("WorldBoundaryShape2D_cmrni")
 
-[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1155521960]
+[node name="Edge2" type="CollisionShape2D" parent="Bounds" unique_id=1891066255]
 shape = SubResource("WorldBoundaryShape2D_tg2lb")
 
-[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=2092479200]
+[node name="Edge3" type="CollisionShape2D" parent="Bounds" unique_id=598224071]
 shape = SubResource("WorldBoundaryShape2D_i3jpt")
 
-[node name="World" type="Node2D" parent="." unique_id=1254846758]
+[node name="World" type="Node2D" parent="." unique_id=1075740694]
 y_sort_enabled = true
 
-[node name="Player" parent="World" unique_id=1340142985 instance=ExtResource("3_dmetn")]
+[node name="Player" parent="World" unique_id=480383023 instance=ExtResource("3_dmetn")]
 unique_name_in_owner = true
 position = Vector2(6368, 12336)
 
-[node name="Alex" parent="World" unique_id=1475319733 node_paths=PackedStringArray("leader") instance=ExtResource("4_ehw5v")]
+[node name="Alex" parent="World" unique_id=218726977 node_paths=PackedStringArray("leader") instance=ExtResource("4_ehw5v")]
 position = Vector2(6368, 12296)
 leader = NodePath("../Player")
 
-[node name="Spawn_car" type="Marker2D" parent="World" unique_id=1327850562]
+[node name="Spawn_car" type="Marker2D" parent="World" unique_id=1277505768]
 position = Vector2(6368, 12336)
 script = ExtResource("5_ojbad")
 id = &"car"
 
-[node name="Gantry" parent="World" unique_id=312055620 instance=ExtResource("6_txnyi")]
-position = Vector2(704, 9728)
+[node name="Gantry" parent="World" unique_id=995427337 instance=ExtResource("6_txnyi")]
+position = Vector2(704, 12352)
 
-[node name="Door_gantry_plaza" type="Area2D" parent="World" unique_id=1015979259]
-position = Vector2(704, 9734)
+[node name="Door_gantry_plaza" type="Area2D" parent="World" unique_id=872586191]
+position = Vector2(704, 12358)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -266,15 +266,15 @@ script = ExtResource("7_e33q2")
 target_level = "res://src/levels/queens/gantry_plaza.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_gantry_plaza" unique_id=388286558]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_gantry_plaza" unique_id=1122393176]
 shape = SubResource("RectangleShape2D_qg15t")
 
-[node name="Spawn_gantry_plaza" type="Marker2D" parent="World" unique_id=2079005116]
-position = Vector2(704, 9768)
+[node name="Spawn_gantry_plaza" type="Marker2D" parent="World" unique_id=739362250]
+position = Vector2(704, 12392)
 script = ExtResource("5_ojbad")
 id = &"gantry_plaza"
 
-[node name="LicWarehouse" type="Sprite2D" parent="World" unique_id=1994256319]
+[node name="LicWarehouse" type="Sprite2D" parent="World" unique_id=1517742926]
 position = Vector2(1088, 18816)
 scale = Vector2(0.46526656, 0.36187398)
 texture = ExtResource("8_4e1fy")
@@ -282,7 +282,7 @@ offset = Vector2(0, -309.5)
 region_enabled = true
 region_rect = Rect2(4, 4, 619, 619)
 
-[node name="Door_lic_warehouse" type="Area2D" parent="World" unique_id=37138555]
+[node name="Door_lic_warehouse" type="Area2D" parent="World" unique_id=1579945872]
 position = Vector2(1088, 18822)
 collision_layer = 0
 collision_mask = 2
@@ -291,15 +291,15 @@ script = ExtResource("7_e33q2")
 target_level = "res://src/levels/queens/lic_warehouse.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_lic_warehouse" unique_id=1398621074]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_lic_warehouse" unique_id=1850321153]
 shape = SubResource("RectangleShape2D_runal")
 
-[node name="Spawn_lic_warehouse" type="Marker2D" parent="World" unique_id=454889985]
+[node name="Spawn_lic_warehouse" type="Marker2D" parent="World" unique_id=1397327749]
 position = Vector2(1088, 18856)
 script = ExtResource("5_ojbad")
 id = &"lic_warehouse"
 
-[node name="LicWorks" type="Sprite2D" parent="World" unique_id=268322738]
+[node name="LicWorks" type="Sprite2D" parent="World" unique_id=2062930157]
 position = Vector2(6304, 9664)
 scale = Vector2(0.41357028, 0.36187398)
 texture = ExtResource("9_tiamo")
@@ -307,7 +307,7 @@ offset = Vector2(0, -309.5)
 region_enabled = true
 region_rect = Rect2(631, 631, 619, 619)
 
-[node name="Door_lic_works" type="Area2D" parent="World" unique_id=534576218]
+[node name="Door_lic_works" type="Area2D" parent="World" unique_id=2056102996]
 position = Vector2(6304, 9670)
 collision_layer = 0
 collision_mask = 2
@@ -316,15 +316,15 @@ script = ExtResource("7_e33q2")
 target_level = "res://src/levels/queens/lic_works.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_lic_works" unique_id=2138735347]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_lic_works" unique_id=1102931086]
 shape = SubResource("RectangleShape2D_ltucs")
 
-[node name="Spawn_lic_works" type="Marker2D" parent="World" unique_id=1531810903]
+[node name="Spawn_lic_works" type="Marker2D" parent="World" unique_id=341924870]
 position = Vector2(6304, 9704)
 script = ExtResource("5_ojbad")
 id = &"lic_works"
 
-[node name="VernonJacksonDiner" type="Sprite2D" parent="World" unique_id=1715971273]
+[node name="VernonJacksonDiner" type="Sprite2D" parent="World" unique_id=1744634115]
 position = Vector2(7168, 7680)
 scale = Vector2(0.36187398, 0.36187398)
 texture = ExtResource("9_tiamo")
@@ -332,7 +332,7 @@ offset = Vector2(0, -309.5)
 region_enabled = true
 region_rect = Rect2(4, 4, 619, 619)
 
-[node name="Door_vernon_jackson_diner" type="Area2D" parent="World" unique_id=246055886]
+[node name="Door_vernon_jackson_diner" type="Area2D" parent="World" unique_id=1062191136]
 position = Vector2(7168, 7686)
 collision_layer = 0
 collision_mask = 2
@@ -341,15 +341,15 @@ script = ExtResource("7_e33q2")
 target_level = "res://src/levels/queens/vernon_jackson_diner.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_vernon_jackson_diner" unique_id=336872052]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_vernon_jackson_diner" unique_id=1130411944]
 shape = SubResource("RectangleShape2D_u6udx")
 
-[node name="Spawn_vernon_jackson_diner" type="Marker2D" parent="World" unique_id=859773384]
+[node name="Spawn_vernon_jackson_diner" type="Marker2D" parent="World" unique_id=91270149]
 position = Vector2(7168, 7720)
 script = ExtResource("5_ojbad")
 id = &"vernon_jackson_diner"
 
-[node name="TioPepes" type="Sprite2D" parent="World" unique_id=1225695709]
+[node name="TioPepes" type="Sprite2D" parent="World" unique_id=771139679]
 position = Vector2(1216, 19904)
 scale = Vector2(0.29124004, 0.25483504)
 texture = ExtResource("10_s8yjp")
@@ -357,7 +357,7 @@ offset = Vector2(0, -439.5)
 region_enabled = true
 region_rect = Rect2(4, 4, 879, 879)
 
-[node name="Door_tio_pepes" type="Area2D" parent="World" unique_id=680240812]
+[node name="Door_tio_pepes" type="Area2D" parent="World" unique_id=2005766864]
 position = Vector2(1216, 19910)
 collision_layer = 0
 collision_mask = 2
@@ -366,15 +366,15 @@ script = ExtResource("7_e33q2")
 target_level = "res://src/levels/queens/tio_pepes.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_tio_pepes" unique_id=408508414]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_tio_pepes" unique_id=196461509]
 shape = SubResource("RectangleShape2D_mn43k")
 
-[node name="Spawn_tio_pepes" type="Marker2D" parent="World" unique_id=342243047]
+[node name="Spawn_tio_pepes" type="Marker2D" parent="World" unique_id=1744264193]
 position = Vector2(1216, 19944)
 script = ExtResource("5_ojbad")
 id = &"tio_pepes"
 
-[node name="DistefanoOffice" type="Sprite2D" parent="World" unique_id=1368197884]
+[node name="DistefanoOffice" type="Sprite2D" parent="World" unique_id=1618687695]
 position = Vector2(12416, 12288)
 scale = Vector2(0.36187398, 0.36187398)
 texture = ExtResource("9_tiamo")
@@ -382,7 +382,7 @@ offset = Vector2(0, -309.5)
 region_enabled = true
 region_rect = Rect2(4, 631, 619, 619)
 
-[node name="Door_distefano_office" type="Area2D" parent="World" unique_id=452463987]
+[node name="Door_distefano_office" type="Area2D" parent="World" unique_id=1190425401]
 position = Vector2(12416, 12294)
 collision_layer = 0
 collision_mask = 2
@@ -391,123 +391,123 @@ script = ExtResource("7_e33q2")
 target_level = "res://src/levels/queens/distefano_office.tscn"
 target_spawn = &"entrance"
 
-[node name="Shape" type="CollisionShape2D" parent="World/Door_distefano_office" unique_id=87857341]
+[node name="Shape" type="CollisionShape2D" parent="World/Door_distefano_office" unique_id=1893147426]
 shape = SubResource("RectangleShape2D_mx61q")
 
-[node name="Spawn_distefano_office" type="Marker2D" parent="World" unique_id=916018428]
+[node name="Spawn_distefano_office" type="Marker2D" parent="World" unique_id=1916303983]
 position = Vector2(12416, 12328)
 script = ExtResource("5_ojbad")
 id = &"distefano_office"
 
-[node name="Corner0" type="Node2D" parent="World" unique_id=864199829]
+[node name="Corner0" type="Node2D" parent="World" unique_id=1421191160]
 position = Vector2(924, 712)
 script = ExtResource("11_387yj")
 across = "46 AVE"
 down = "5 ST"
 
-[node name="Corner1" type="Node2D" parent="World" unique_id=245012778]
+[node name="Corner1" type="Node2D" parent="World" unique_id=371394087]
 position = Vector2(924, 7688)
 script = ExtResource("11_387yj")
 across = "47 RD"
 down = "5 ST"
 
-[node name="Corner2" type="Node2D" parent="World" unique_id=1108877425]
+[node name="Corner2" type="Node2D" parent="World" unique_id=1627441860]
 position = Vector2(924, 9672)
 script = ExtResource("11_387yj")
 across = "48 AVE"
 down = "5 ST"
 
-[node name="Corner3" type="Node2D" parent="World" unique_id=395369227]
+[node name="Corner3" type="Node2D" parent="World" unique_id=61412479]
 position = Vector2(924, 12296)
 script = ExtResource("11_387yj")
 across = "49 AVE"
 down = "5 ST"
 
-[node name="Corner4" type="Node2D" parent="World" unique_id=655503600]
+[node name="Corner4" type="Node2D" parent="World" unique_id=1989581596]
 position = Vector2(924, 16968)
 script = ExtResource("11_387yj")
 across = "51 AVE"
 down = "5 ST"
 
-[node name="Corner5" type="Node2D" parent="World" unique_id=206596578]
+[node name="Corner5" type="Node2D" parent="World" unique_id=493909540]
 position = Vector2(924, 19912)
 script = ExtResource("11_387yj")
 across = "BORDEN AVE"
 down = "5 ST"
 
-[node name="Corner6" type="Node2D" parent="World" unique_id=1505485462]
+[node name="Corner6" type="Node2D" parent="World" unique_id=1755796743]
 position = Vector2(6876, 712)
 script = ExtResource("11_387yj")
 across = "46 AVE"
 down = "VERNON BLVD"
 
-[node name="Corner7" type="Node2D" parent="World" unique_id=1703985478]
+[node name="Corner7" type="Node2D" parent="World" unique_id=1086084668]
 position = Vector2(6876, 7688)
 script = ExtResource("11_387yj")
 across = "47 RD"
 down = "VERNON BLVD"
 
-[node name="Corner8" type="Node2D" parent="World" unique_id=2136873689]
+[node name="Corner8" type="Node2D" parent="World" unique_id=266132962]
 position = Vector2(6876, 9672)
 script = ExtResource("11_387yj")
 across = "48 AVE"
 down = "VERNON BLVD"
 
-[node name="Corner9" type="Node2D" parent="World" unique_id=312335016]
+[node name="Corner9" type="Node2D" parent="World" unique_id=1641535844]
 position = Vector2(6876, 12296)
 script = ExtResource("11_387yj")
 across = "49 AVE"
 down = "VERNON BLVD"
 
-[node name="Corner10" type="Node2D" parent="World" unique_id=1751371285]
+[node name="Corner10" type="Node2D" parent="World" unique_id=957179175]
 position = Vector2(6876, 16968)
 script = ExtResource("11_387yj")
 across = "51 AVE"
 down = "VERNON BLVD"
 
-[node name="Corner11" type="Node2D" parent="World" unique_id=381865899]
+[node name="Corner11" type="Node2D" parent="World" unique_id=453533881]
 position = Vector2(6876, 19912)
 script = ExtResource("11_387yj")
 across = "BORDEN AVE"
 down = "VERNON BLVD"
 
-[node name="Corner12" type="Node2D" parent="World" unique_id=188093640]
+[node name="Corner12" type="Node2D" parent="World" unique_id=336678517]
 position = Vector2(12924, 712)
 script = ExtResource("11_387yj")
 across = "46 AVE"
 down = "11 ST"
 
-[node name="Corner13" type="Node2D" parent="World" unique_id=935709418]
+[node name="Corner13" type="Node2D" parent="World" unique_id=1880853602]
 position = Vector2(12924, 7688)
 script = ExtResource("11_387yj")
 across = "47 RD"
 down = "11 ST"
 
-[node name="Corner14" type="Node2D" parent="World" unique_id=1869961412]
+[node name="Corner14" type="Node2D" parent="World" unique_id=1894269927]
 position = Vector2(12924, 9672)
 script = ExtResource("11_387yj")
 across = "48 AVE"
 down = "11 ST"
 
-[node name="Corner15" type="Node2D" parent="World" unique_id=1939225357]
+[node name="Corner15" type="Node2D" parent="World" unique_id=414111985]
 position = Vector2(12924, 12296)
 script = ExtResource("11_387yj")
 across = "49 AVE"
 down = "11 ST"
 
-[node name="Corner16" type="Node2D" parent="World" unique_id=2116017763]
+[node name="Corner16" type="Node2D" parent="World" unique_id=1584478334]
 position = Vector2(12924, 16968)
 script = ExtResource("11_387yj")
 across = "51 AVE"
 down = "11 ST"
 
-[node name="Corner17" type="Node2D" parent="World" unique_id=651121301]
+[node name="Corner17" type="Node2D" parent="World" unique_id=590623518]
 position = Vector2(12924, 19912)
 script = ExtResource("11_387yj")
 across = "BORDEN AVE"
 down = "11 ST"
 
-[node name="DiStefanoCar" parent="World" unique_id=1582435447 instance=ExtResource("12_x438y")]
+[node name="DiStefanoCar" parent="World" unique_id=263550527 instance=ExtResource("12_x438y")]
 unique_name_in_owner = true
 position = Vector2(6368, 12448)
 script = ExtResource("13_eam4u")
@@ -522,17 +522,17 @@ size = Vector2(192, 89.6)
 footprint_height = 89.6
 color = Color(0, 0, 0, 0)
 
-[node name="Art" type="Sprite2D" parent="World/DiStefanoCar" unique_id=585558419]
+[node name="Art" type="Sprite2D" parent="World/DiStefanoCar" unique_id=1139468741]
 position = Vector2(0, -48)
 rotation = -1.5707964
 scale = Vector2(1.6, 1.6)
 texture = ExtResource("14_w58sh")
 
-[node name="Subway1" type="Node2D" parent="World" unique_id=776404994]
+[node name="Subway1" type="Node2D" parent="World" unique_id=308865133]
 position = Vector2(7008, 17164)
 script = ExtResource("15_on3cm")
 
-[node name="BusStop1" parent="World" unique_id=150939198 instance=ExtResource("16_cibd7")]
+[node name="BusStop1" parent="World" unique_id=370079332 instance=ExtResource("16_cibd7")]
 position = Vector2(7040, 12492)
 script = ExtResource("17_c5hko")
 routes = PackedStringArray()
@@ -540,13 +540,14 @@ texture = ExtResource("18_qv5uh")
 base = Vector2i(12, 84)
 footprint_radius = 3.0
 
-[node name="Pedestrians" type="Node2D" parent="World" unique_id=1285038039]
+[node name="Pedestrians" type="Node2D" parent="World" unique_id=703571695]
 script = ExtResource("19_msuwo")
 neighborhood = "lic"
 crowding = 0.6
 discreet = true
-blocked = Array[Rect2]([Rect2(512, 512, 12608, 192), Rect2(512, 704, 192, 8896), Rect2(12928, 704, 192, 19424), Rect2(928, 928, 5728, 6752), Rect2(6880, 928, 5824, 6752), Rect2(928, 7904, 5728, 1760), Rect2(6880, 7904, 5824, 1760), Rect2(928, 9888, 5728, 2400), Rect2(6880, 9888, 5824, 2400), Rect2(512, 9952, 192, 10176), Rect2(928, 12512, 5728, 4448), Rect2(6880, 12512, 5824, 4448), Rect2(928, 17184, 5728, 1632), Rect2(6880, 17184, 5824, 2720), Rect2(1248, 18816, 5408, 128), Rect2(928, 18944, 5728, 960), Rect2(512, 20128, 12608, 192), Rect2(0, 0, 512, 20320), Rect2(0, 0, 13120, 512), Rect2(-100, 0, 200, 30), Rect2(-100, 20290, 200, 30), Rect2(0, -100, 30, 200), Rect2(13090, -100, 30, 200), Rect2(519, 9708, 78, 20), Rect2(811, 9708, 78, 20), Rect2(6968, 17108, 80, 56), Rect2(7036, 12486, 8, 8)])
-routes = Array[PackedVector2Array]([PackedVector2Array(736, 736, 736, 20096), PackedVector2Array(896, 736, 896, 9696), PackedVector2Array(896, 9736, 896, 20096), PackedVector2Array(6688, 736, 6688, 20096), PackedVector2Array(6848, 736, 6848, 20096), PackedVector2Array(12736, 736, 12736, 20096), PackedVector2Array(12896, 736, 12896, 20096), PackedVector2Array(736, 736, 12896, 736), PackedVector2Array(736, 896, 12896, 896), PackedVector2Array(736, 7712, 12896, 7712), PackedVector2Array(736, 7872, 12896, 7872), PackedVector2Array(896, 9696, 12896, 9696), PackedVector2Array(736, 9856, 12896, 9856), PackedVector2Array(736, 12320, 12896, 12320), PackedVector2Array(736, 12480, 7024, 12480), PackedVector2Array(7056, 12480, 12896, 12480), PackedVector2Array(736, 16992, 12896, 16992), PackedVector2Array(736, 17152, 6960, 17152), PackedVector2Array(7056, 17152, 12896, 17152), PackedVector2Array(736, 19936, 12896, 19936), PackedVector2Array(736, 20096, 12896, 20096), PackedVector2Array(544, 9640, 704, 9640), PackedVector2Array(544, 9912, 704, 9912)])
+blocked = Array[Rect2]([Rect2(512, 512, 12608, 192), Rect2(512, 704, 192, 11520), Rect2(12928, 704, 192, 19424), Rect2(928, 928, 5728, 6752), Rect2(6880, 928, 5824, 6752), Rect2(928, 7904, 5728, 1760), Rect2(6880, 7904, 5824, 1760), Rect2(928, 9888, 5728, 2400), Rect2(6880, 9888, 5824, 2400), Rect2(928, 12512, 5728, 4448), Rect2(6880, 12512, 5824, 4448), Rect2(512, 12576, 192, 7552), Rect2(928, 17184, 5728, 1632), Rect2(6880, 17184, 5824, 2720), Rect2(1248, 18816, 5408, 128), Rect2(928, 18944, 5728, 960), Rect2(512, 20128, 12608, 192), Rect2(0, 0, 512, 20320), Rect2(0, 0, 13120, 512), Rect2(-100, 0, 200, 30), Rect2(-100, 20290, 200, 30), Rect2(0, -100, 30, 200), Rect2(13090, -100, 30, 200), Rect2(519, 12332, 78, 20), Rect2(811, 12332, 78, 20), Rect2(6968, 17108, 80, 56), Rect2(7036, 12486, 8, 8)])
+cast = PackedStringArray()
+routes = Array[PackedVector2Array]([PackedVector2Array(736, 736, 736, 20096), PackedVector2Array(896, 736, 896, 12320), PackedVector2Array(896, 12360, 896, 20096), PackedVector2Array(6688, 736, 6688, 20096), PackedVector2Array(6848, 736, 6848, 20096), PackedVector2Array(12736, 736, 12736, 20096), PackedVector2Array(12896, 736, 12896, 20096), PackedVector2Array(736, 736, 12896, 736), PackedVector2Array(736, 896, 12896, 896), PackedVector2Array(736, 7712, 12896, 7712), PackedVector2Array(736, 7872, 12896, 7872), PackedVector2Array(736, 9696, 12896, 9696), PackedVector2Array(736, 9856, 12896, 9856), PackedVector2Array(896, 12320, 12896, 12320), PackedVector2Array(736, 12480, 7024, 12480), PackedVector2Array(7056, 12480, 12896, 12480), PackedVector2Array(736, 16992, 12896, 16992), PackedVector2Array(736, 17152, 6960, 17152), PackedVector2Array(7056, 17152, 12896, 17152), PackedVector2Array(736, 19936, 12896, 19936), PackedVector2Array(736, 20096, 12896, 20096), PackedVector2Array(544, 12264, 704, 12264), PackedVector2Array(544, 12536, 704, 12536)])
 doors = Array[PackedVector2Array]([PackedVector2Array(1088, 18824, 1088, 18856, 896, 18856), PackedVector2Array(6304, 9672, 6304, 9704, 6304, 9696), PackedVector2Array(7168, 7688, 7168, 7720, 7168, 7712), PackedVector2Array(1216, 19912, 1216, 19944, 1216, 19936), PackedVector2Array(12416, 12296, 12416, 12328, 12416, 12320)])
 subway = PackedVector2Array(7008, 17172)
 waits = PackedVector2Array(6992, 12496, 7016, 12496, 7064, 12496, 7088, 12496)
@@ -555,9 +556,9 @@ deliveries = Array[PackedVector2Array]([PackedVector2Array(7264, 7720, 7072, 772
 crosswalks = Array[Dictionary]([{
 "at": 688.0,
 "axis": "y",
-"from": 9696.0,
+"from": 12320.0,
 "line": 736.0,
-"to": 9856.0
+"to": 12480.0
 }, {
 "at": 944.0,
 "axis": "y",
@@ -956,7 +957,7 @@ crosswalks = Array[Dictionary]([{
 "to": 12896.0
 }])
 
-[node name="GameCamera" parent="." unique_id=1464312490 node_paths=PackedStringArray("target") instance=ExtResource("20_8bpwq")]
+[node name="GameCamera" parent="." unique_id=169366402 node_paths=PackedStringArray("target") instance=ExtResource("20_8bpwq")]
 unique_name_in_owner = true
 limit_left = 0
 limit_top = 0
@@ -964,18 +965,18 @@ limit_right = 13120
 limit_bottom = 20320
 target = NodePath("../World/Player")
 
-[node name="DialogueBox" parent="." unique_id=1512876347 node_paths=PackedStringArray("player") instance=ExtResource("21_rixv5")]
+[node name="DialogueBox" parent="." unique_id=1511226625 node_paths=PackedStringArray("player") instance=ExtResource("21_rixv5")]
 unique_name_in_owner = true
 player = NodePath("../World/Player")
 
-[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=792328790 node_paths=PackedStringArray("player")]
+[node name="ShopMenu" type="CanvasLayer" parent="." unique_id=894735306 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 layer = 60
 visible = false
 script = ExtResource("22_vib86")
 player = NodePath("../World/Player")
 
-[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=892365867 node_paths=PackedStringArray("player")]
+[node name="ItemMenu" type="CanvasLayer" parent="." unique_id=1522885602 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
 process_mode = 3
 layer = 60

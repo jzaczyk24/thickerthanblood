@@ -183,6 +183,7 @@ var _cut_in_text: Label
 var _drain: ColorRect
 var _flash_rect: ColorRect
 var _backdrop_label: Label
+var _home_backdrop: Texture2D
 ## The encounter's escalation state and warnings (ADR 0015).
 var _escalation_label: Label
 ## The enemy-mind inspector (development builds).
@@ -314,10 +315,19 @@ func _attach_boss_hud() -> void:
 			boss_hud_ready.emit(boss_hud)
 
 
+## Changes the battlefield for the rest of the fight.
+func set_backdrop(texture: Texture2D) -> void:
+	_home_backdrop = texture
+	_background.texture = texture
+
+
 ## A new movement: the boss wears that movement's sheet (Volkov comes apart
 ## across Gantry's three), and Sergio settles a step further each time:
 ## guard up and quick breaths in I, his stance in II, slow and even in III.
 func _on_boss_phase(index: int, boss: Combatant) -> void:
+	var movement: Texture2D = (boss.kit as BossKit).boss().phases[index].backdrop
+	if movement != null:
+		set_backdrop(movement)
 	var sprite: AnimatedSprite2D = _sprites.get(boss) as AnimatedSprite2D
 	var frames: SpriteFrames = boss.state.data.battle_frames
 	if sprite != null and frames != null and sprite.sprite_frames != frames:
@@ -1606,13 +1616,13 @@ func _present(action: BattleAction) -> void:
 	if not last_line.is_empty():
 		tween.tween_callback(_show_cut_in.bind(last_line))
 		tween.tween_interval(each)
-	var base: Texture2D = _background.texture
 	for i: int in action.backdrops.size():
 		tween.tween_callback(_show_backdrop.bind(action.backdrops[i], i))
 		tween.tween_interval(each)
 	tween.tween_callback(_hide_cut_in)
 	if not action.backdrops.is_empty():
-		tween.tween_callback(func() -> void: _background.texture = base)
+		# Back to the field as it is by then: a bar may have broken.
+		tween.tween_callback(func() -> void: _background.texture = _home_backdrop)
 	if action.effects.has(&"flash"):
 		tween.tween_callback(func() -> void: _flash_rect.modulate.a = 0.7)
 		tween.tween_property(_flash_rect, ^"modulate:a", 0.0, 0.35)
@@ -2135,6 +2145,7 @@ func _build() -> void:
 		_background.texture = backdrop
 	elif GameState.encounter != null and GameState.encounter.backdrop != null:
 		_background.texture = GameState.encounter.backdrop
+	_home_backdrop = _background.texture
 	_background.size = Vector2(640, 260)
 	_background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_background.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -79,7 +79,7 @@ func _sergio(combat: CombatScene) -> Combatant:
 func test_finale_shows_the_stage_volkov_and_a_tense_sergio() -> void:
 	var finale: GantryFinale = await _finale(&"main_story")
 	var combat: CombatScene = finale.combat
-	assert_true(combat._background.texture.resource_path.ends_with("lic_gantry_final.png"), "night stage, not 150th St")
+	assert_true(combat._background.texture.resource_path.ends_with("gantry/battle/01_just_business.png"), "GP01 movement I plate, not 150th St")
 	var boss: Combatant = combat.battle.enemies[0]
 	var sprite: AnimatedSprite2D = combat._sprites[boss]
 	assert_eq(sprite.sprite_frames, (load("res://data/bosses/volkov/volkov_i.tres") as CharacterData).battle_frames)
