@@ -3,6 +3,7 @@ extends Control
 ## choose, interact picks, cancel goes back.
 
 const Slices: GDScript = preload("res://src/dev/dev_slices.gd")
+const SOUNDTRACK_SCENE: String = "res://src/dev/dev_soundtrack.tscn"
 const PAPER := Color("#ffebcc")
 const DIM := Color("#afaec3")
 const OXBLOOD := Color("#a51c30")
@@ -46,6 +47,8 @@ func _show_list() -> void:
 		rows.append({"label": entry["label"], "note": entry["status"], "pick": _choose.bind(id)})
 	rows.append({"label": "Custom party", "note": "choose who walks, and where",
 			"pick": func() -> void: _show_custom(Slices.CUSTOM_HOODS[0])})
+	rows.append({"label": "Soundtrack", "note": "listen to the music",
+			"pick": func() -> void: _go(SOUNDTRACK_SCENE)})
 	rows.append({"label": "Back", "note": "", "pick": _back})
 	_selected = 0
 	queue_redraw()
