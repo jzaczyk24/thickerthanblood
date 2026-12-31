@@ -4,9 +4,12 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-30._
+_Last updated: 2026-12-31._
 
 ## Active work
+
+Soundtrack listening mode (James, 2026-12-31) on `claude/project-thread-0mlb5j`: Development
+Slices, Soundtrack, in the DEV build only. Lists every cue the game loads; White Label stays reserved. James merges.
 
 Lamb Chop music (James, 2026-12-30): three original records approved. Imported Goods plays in the
 DiStefano office, Market Price in Darius's Jamaica storefront, and White Label is reserved until
