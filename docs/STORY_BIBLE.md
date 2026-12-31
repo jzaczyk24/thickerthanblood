@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.21 · James Zaczyk**
+**Story bible · Draft 0.22 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -219,6 +219,28 @@ He’s the only person in the organization who remembers what his brother was li
 **Tina.** Very close, sibling-like friends independent of Sergio. Both come from Southern European American families several generations removed from immigration, with established family businesses. Alex is delighted by Sergio and Tina's romance and expresses affection through liberal teasing.
 
 **Writing guidance, not locked scenes.** Alex's network and organizing ability inform his Summoner identity. His devotion may lead to overcommitment or difficult decisions being delayed; exact manifestations and succession arc remain open. He wants everyone to be okay, not merely to like him. His fear of losing Sergio should inform their post-Ettore relationship. Exact banter, dating history and prior lethal violence remain open.
+
+### Alex's missing years · Narrative entries 078–086
+
+**Established canon (2026-12-31), except explicitly identified writing guidance.**
+
+**078 · The path of least resistance.** Alex never seriously considers a career outside the family business. There is no definitive decision or parental ultimatum: as Ettore's only biological child, everyone, including Alex, simply assumes he will take over. His education and professional development follow naturally. Writing guidance: the largely unspoken expectation should not be mistaken for Ettore coercing him into succession.
+
+**079 · More than the Chairman's son.** Alex earns professional credibility through accumulated accomplishments: academic achievement, an instinct for business and practical results. An early idea of his salvages a troubled project and helps establish his standing independently of his surname. The project and solution remain open.
+
+**080 · The brother he can't protect.** Alex welcomes Sergio's involvement because nobody in the world has his trust more completely. Sergio's aptitude and influence are not sources of professional insecurity or rivalry. Alex is even more worried than Ettore about Sergio getting himself killed. Writing guidance: distinguish the old guard's concerns about a possible unofficial co-boss arrangement from Alex's personal fear for his brother.
+
+**081 · Finding his aptitude.** Ettore introduces Alex gradually to criminal operations through lower-level responsibilities, including collections and running gambling operations. Practical experience reveals Alex's particular aptitude for administration across legitimate and illegitimate businesses, especially the fronts where they intersect. His eventual COO role reflects demonstrated strengths, not merely succession planning.
+
+**082 · From the ground up.** Ettore begins Alex's education with the people who actually make the business run. Alex knows employees personally and is genuinely popular. His management approach is more modern than Ettore's, but he understands the importance of being personable and retains that aspect of his father's leadership. Writing guidance: show this through ordinary workplace interactions rather than exposition.
+
+**083 · Death by paperwork.** By 2002 Alex routinely challenges Ettore's decisions, particularly on regulatory and compliance matters, drawing on his formal education. He recognizes the danger that financial and regulatory investigations, especially IRS scrutiny, pose to the organization. His willingness to disagree reflects independent professional judgment rather than rebellion. No specific regulatory incident is established.
+
+**084 · The weight of delegation.** Before 2002 Alex has personally authorized lethal violence under Ettore's delegated authority. Ettore gives him responsibility for resolving difficult situations, not predetermined instructions to order a killing, in order to prepare his heir to exercise independent judgment in consequential matters. The old guard's concerns about his temperament are perceptions, not proof that he cannot make such decisions. Specific incidents remain open.
+
+**085 · Comfortable, not entitled.** Alex is less grounded about money than Sergio, having grown up with considerable financial security, but is intelligent and self-aware enough to appreciate how fortunate he has been. Writing guidance: their different relationships with wealth can emerge naturally through everyday spending and conversation.
+
+**086 · Just brothers.** Alex and Sergio actively spend time together outside work: dinner, drives, watching sports, playing video games, throwing a baseball or football around, and going out socially. Nightlife is more difficult because of Alex's identity and recognizability, but they make an effort. Their relationship is sustained by genuine enjoyment of each other's company, not merely shared work or obligations. This remains true in 2002. Writing guidance: establish ordinary brotherhood before Ettore's death; a possible PS2 interaction at Malba is a scene pitch, not locked content.
 
 ### The Don · Their father
 
@@ -955,7 +977,9 @@ Accepted by James on 2026-12-30 from two independent reviews. These are developm
 | Ettore and the restaurant | Explore his emotional relationship with the incident without assuming personal culpability. |
 | Viktor’s regret | Distinguish professional regret from personal remorse. Preserve the emotional significance of the veal exchange at Gantry. |
 | Darius | Develop a middle-act incident in which his overconfidence has meaningful consequences. |
-| Sergio’s missing years | Entries 069–077 establish his entry, first killing, professional development and appointment. Exact appointment date, office conversation and remaining missing-years character histories remain open. |
+| Sergio’s missing years | Entries 069–077 establish his entry, first killing, professional development and appointment. Exact appointment date and office conversation remain open. |
+| Alex’s missing years | Entries 078–086 establish succession expectations, professional development, delegated authority and ordinary brotherhood. Specific salvaged project and delegated cases remain open. |
+| Tina and Darius’s missing years | Establish their intervening histories and relationships before the LIC dispute. |
 | Post-9/11 Queens | Develop restrained, period-appropriate environmental storytelling throughout the borough. |
 | Epilogue | Demonstrate progress toward healing without suggesting that defeating Viktor resolves Sergio’s trauma. |
 
