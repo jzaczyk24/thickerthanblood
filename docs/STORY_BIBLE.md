@@ -1,6 +1,6 @@
 # Thicker Than Blood
 
-**Story bible · Draft 0.20 · James Zaczyk**
+**Story bible · Draft 0.21 · James Zaczyk**
 Queens, New York · 2002 · Full story spoilers
 
 > “The person committing the act doesn’t always get to decide what’s personal to the person dealing with the aftermath.”
@@ -95,7 +95,7 @@ He keeps making himself useful to a man who already considers him a son. When th
 
 **Education and ambition.** As a teenager Sergio considered many different careers, changing his mind every few months. He wanted to earn good money but was not attached to a particular profession. He attended Queens College (CUNY), regularly passing through downtown Flushing on his commute from Whitestone/Malba. That exposure helped develop his adaptability and ability to operate across different communities. He dropped out because he felt he was learning more from observing Ettore and increasingly Alex. His major and dates are open. His intellectual and physical capabilities could plausibly have supported a demanding military special operations career in an alternate life; this is a characterization benchmark, not actual military service.
 
-**Entering the life.** Ettore emphatically did not want Sergio to enter organized crime. Sergio chose it out of a sense of obligation to Ettore and Alex for taking him in. His educated upbringing, observations of Jackson Heights and Corona, experience with Ettore and understanding of how things actually get done inform his pragmatic morality. He sees the business less as a necessary evil than as frequently the best of bad options. He is neither motivated by a lack of alternatives nor required to repay an explicit debt. Preserve the established first-favor pitch and his role as adviser; the exact timing and mechanism of his entry remain open.
+**Entering the life.** Ettore emphatically did not want Sergio to enter organized crime. Sergio chose it out of a sense of obligation to Ettore and Alex for taking him in. His educated upbringing, observations of Jackson Heights and Corona, experience with Ettore and understanding of how things actually get done inform his pragmatic morality. He sees the business less as a necessary evil than as frequently the best of bad options. He is neither motivated by a lack of alternatives nor required to repay an explicit debt. His informal intelligence work and first killing are established in entries 069–077 below. Preserve the first-favor scene as a pitch; exact placement and appointment date remain open.
 
 **Personality and voice.** Competent, observant, resourceful, exceptionally difficult to read at a poker table. Black cat energy: reserved and guarded until he lets someone in, dry and sarcastic, fiercely loyal. Much more comfortable solving other people's problems than his own. His reserve is not a lack of social competence. Preserve the established tendency to handle logistics when emotionally hurt.
 
@@ -118,6 +118,41 @@ He keeps making himself useful to a man who already considers him a son. When th
 - NPCs can know Sergio through school, college, cars, shops, neighborhood friendships or personal favors independently of the organization. Specific NPCs and scenes remain pitches.
 - Dialogue should distinguish his professional precision from relaxed sarcasm with trusted friends. Do not turn reserve into constant brooding.
 - Proposed Alex/Sergio fashion banter, exact lines, additional character perspectives and specific flashbacks are not locked dialogue.
+
+### Sergio's missing years · Narrative entries 069–077
+
+**Established canon (2026-12-31), except explicitly identified writing guidance.** These numbered entries belong to the main narrative foundation sequence; the separately catalogued substory reference 069 is unchanged.
+
+**069 · Hiding in plain sight.** Sergio's involvement begins informally as a source of intelligence, principally through Alex. As a Latino young adult in Jackson Heights and Corona, he can naturally socialize in environments where established Family associates would attract attention. He overhears information and passes it to Alex. His consistently excellent intelligence, observational ability and lived experience make him increasingly valuable. His ethnicity is one part of his access, not a substitute for competence.
+
+**070 · On the board.** Approximately 1998–1999, aged 24–25, Sergio overhears a plan to murder both Ettore and Alex. Instead of calling it in, he intervenes personally and kills the individual involved. His G-Shock is associated with the fatal blow. This is his first killing, motivated by the immediate prospect of losing his second family, not payment, ambition or a desire to establish a reputation. Exact date and scene presentation remain open.
+
+**071 · The indispensable outsider.** Sergio earns his eventual executive position through consistently good intelligence, unquestionable loyalty and a sharp outsider's perspective informed by his lived experience. Among many who know the full story, the uncomfortable private assessment is that Alex would be more likely than Sergio to betray the Family, although neither is considered likely to do so. Sergio's loyalty is chosen rather than inherited. His professional value predates his first killing.
+
+**072 · The promise Ettore couldn't keep.** Ettore is devastated when he learns of Sergio's first killing. At the Morales parents' funeral he silently promised to protect their son and keep him from the life that took theirs. He knows he has lost that argument and failed his promise. He also fully understands Sergio's response: having already lost one family to murder, the prospect of losing another triggers instinctive direct action rather than professional calculation or contacting Alex first. Writing guidance: gratitude for his family's survival and grief over Sergio's choice can coexist.
+
+**073 · Eighty-first and Roosevelt.** Alex learns before Ettore. Sergio calls Alex in a panic. Approved dialogue, verbatim:
+
+**SERGIO (PHONE)**  
+Some shit just went down. Chicken spot on 81st and Roosevelt, pick me up there. Alex....like fucking yesterday.
+
+Alex picks him up. Sergio breaks down in the car; Alex lets him vent and sends Ettore a text at a red light.
+
+**ALEX**  
+You know you're gonna need to tell Pop everything.
+
+**SERGIO**  
+Yeah.....I know.
+
+Writing guidance: Alex's presence is the reassurance; no additional speech is required. Exact staging remains open.
+
+**074 · The cost of getting better.** Sergio regards lethal violence as a necessary evil in the life he chose. He rationalizes it but hates how much easier it has become in the years since his first killing. His proficiency is not a source of pride. Unlike Viktor, whose professional identity rests on detachment, Sergio is troubled by his own desensitization. Do not imply Tina is responsible for redeeming him.
+
+**075 · Behind closed doors.** Ettore calls in substantial favors to divert police attention from Sergio. He then has a lengthy private conversation with Sergio in his office, with the door closed and locked. Sergio expects anger or even a physical reprimand. Instead Ettore is disappointed in himself, not Sergio. Paradoxically, this reinforces Sergio's conviction that he was right to protect Ettore and Alex. Exact dialogue remains unwritten. Writing guidance: neither man's sincere devotion should be portrayed as emotional manipulation.
+
+**076 · Those who know.** The full circumstances are known only to the upper echelon involved in both legitimate and criminal operations. Alex and Ettore also know Sergio's immediate emotional response. The wider organization understands Sergio's appointment as a decision based on trust and his demonstrated intelligence contributions, not as a reward for killing. Knowledge of the incident reinforces senior leadership's assessment of his loyalty.
+
+**077 · Chief of Staff to the Chairman.** A formal corporate announcement establishes Sergio as Chief of Staff to the Chairman of DiStefano Construction. A much less formal announcement communicates that the role and delegated authority extend to the Family as well. His authority is substantive, not ceremonial; the traditionalists' reservations about ancestry remain. Chairman is the approved title, not CEO, consistent with entry 055. Exact appointment date and announcement dialogue remain open.
 
 ### The first favor · Scene pitch from the missing years
 
@@ -911,7 +946,7 @@ DARIUS: Shut the fuck up, Sergio.
 
 ### Narrative development priorities
 
-Accepted by James on 2026-12-30 from two independent reviews. These are open development questions, not canon. Nothing here is answered.
+Accepted by James on 2026-12-30 from two independent reviews. These are development priorities, not canon in themselves. Refer to numbered entries for decisions already established.
 
 | Topic | Development requirement |
 | --- | --- |
@@ -920,7 +955,7 @@ Accepted by James on 2026-12-30 from two independent reviews. These are open dev
 | Ettore and the restaurant | Explore his emotional relationship with the incident without assuming personal culpability. |
 | Viktor’s regret | Distinguish professional regret from personal remorse. Preserve the emotional significance of the veal exchange at Gantry. |
 | Darius | Develop a middle-act incident in which his overconfidence has meaningful consequences. |
-| Sergio’s missing years | Establish his entry into the business, professional development and eventual appointment as Chief of Staff to the Chairman. |
+| Sergio’s missing years | Entries 069–077 establish his entry, first killing, professional development and appointment. Exact appointment date, office conversation and remaining missing-years character histories remain open. |
 | Post-9/11 Queens | Develop restrained, period-appropriate environmental storytelling throughout the borough. |
 | Epilogue | Demonstrate progress toward healing without suggesting that defeating Viktor resolves Sergio’s trauma. |
 
