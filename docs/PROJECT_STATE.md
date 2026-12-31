@@ -11,7 +11,8 @@ _Last updated: 2026-12-30._
 Overtime Sports easter egg (James, 2026-12-30, PR 113): an optional KID by the left rack; Darius answers
 when he is along. Hearing it through sets `overtime_kid_met`, silently. Goes into the next DEV build.
 Substory #02, Hot Off the Burner, is approved backlog in the story bible (Draft 0.20, entry `069`);
-not built.
+not built. The kid has his own field art (PR 114); the supplied portrait
+is imported but unused, held for the substory pending approval.
 
 Story bible Draft 0.19 (James, 2026-12-30) on `claude/project-thread-2qz13j`: PR 110's cleanup with a
 portrait-orientation correction, the open narrative priorities and development order, and

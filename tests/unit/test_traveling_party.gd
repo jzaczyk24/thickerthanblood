@@ -507,3 +507,21 @@ func test_the_overtime_kid_is_met_with_or_without_darius() -> void:
 				break
 			runner.advance()
 		assert_true(GameState.is_flag_set(&"overtime_kid_met"), str(order))
+
+
+## His own art (PR 114): 48x64, feet on the floor, and no portrait yet.
+func test_the_overtime_kid_wears_his_own_art_and_shows_no_portrait() -> void:
+	var level: Level = await _open("res://src/levels/queens/shops/modells.tscn")
+	var kid: Interactable = level.get_node(^"World/OvertimeKid")
+	var sprite: Sprite2D = kid.get_child(0) as Sprite2D
+	assert_eq(sprite.texture.resource_path, "res://assets/sprites/flushing/kid_e.png")
+	assert_eq(sprite.texture.get_size(), Vector2(48, 64))
+	assert_eq(sprite.offset, Vector2(0, -32))
+	var box: DialogueBox = level.get_node(^"%DialogueBox")
+	assert_true(kid.interact(level.player))
+	assert_true(box.find_portrait("KID", "") == null)
+	assert_true(box.find_portrait("KID", "smirk") == null)
+	for i: int in 20:
+		if not box.is_open():
+			break
+		await _press(&"interact")

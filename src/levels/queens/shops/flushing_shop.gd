@@ -64,9 +64,8 @@ func _add_kid() -> void:
 	kid.name = "OvertimeKid"
 	kid.position = Vector2(194, 224)
 	kid.prompt_verb = "Talk"
-	var frames: SpriteFrames = load("res://assets/sprites/flushing/point_guard.frames.tres")
 	var shopper := Sprite2D.new()
-	shopper.texture = frames.get_frame_texture(&"idle_s", 0)
+	shopper.texture = preload("res://assets/sprites/flushing/kid_e.png")
 	shopper.offset.y = -shopper.texture.get_height() / 2.0
 	kid.add_child(shopper)
 	var reach := CollisionShape2D.new()
