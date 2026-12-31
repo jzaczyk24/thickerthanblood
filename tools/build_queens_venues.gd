@@ -195,7 +195,7 @@ func _haul_art(prop: Node2D, truck: bool) -> void:
 ## Jamaica: Darius's storefront (Paid in Full) and the Jamaica teacher.
 func _jamaica_storefront() -> void:
 	var size := Vector2i(16, 12)
-	_venue("JamaicaStorefront", size, &"sutphin", STOREFRONT_SCRIPT, &"jamaica_storefront")
+	_venue("JamaicaStorefront", size, &"market_price", STOREFRONT_SCRIPT, &"jamaica_storefront")
 	_store_art()
 	var darius: Node2D = _npc("Darius", Vector2(192, 160), D + "queens_darius_storefront.txt", 0, "Darius")
 	darius.set(&"frames", load("res://assets/characters/darius/darius_frames.tres"))

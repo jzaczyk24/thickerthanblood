@@ -1,0 +1,32 @@
+[
+  {
+    "id": 28,
+    "title": "Imported Goods",
+    "scene": "DiStefano family business",
+    "bpm": 86,
+    "bars": 28,
+    "loop": true,
+    "frames": 3750698,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "imported_goods.ogg",
+    "key_signature": "A minor",
+    "source_record": "La stanza del notaio",
+    "sha256": "e3df3a1b0713779d51f80c3940ffdbd90d0a8d1a6ef98abff5de255a7ada5b36"
+  },
+  {
+    "id": 29,
+    "title": "Market Price",
+    "scene": "Darius’s electronics shop, Jamaica",
+    "bpm": 94,
+    "bars": 30,
+    "loop": true,
+    "frames": 3676596,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "market_price.ogg",
+    "key_signature": "D Dorian",
+    "source_record": "Weights and Measures",
+    "sha256": "3f0de1eb0f9caf09b9e8d25b540abc81d74f42728f159e4b6553417942c469c4"
+  }
+]

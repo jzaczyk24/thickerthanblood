@@ -2,6 +2,8 @@
 
 Use the neighborhood picker to arrive at Vernon Boulevard and 49th Avenue. The six original map pins and Eminent Domain cue stay in place. This pass adds four businesses and an explorable overlook, plus new art for the existing warehouse.
 
+**Music.** The DiStefano Construction office plays Imported Goods, the family business cue (James approved it on 2026-12-30, [music.md](../production/music.md)). The street, warehouse and other rooms keep Eminent Domain.
+
 ## Controller walk
 
 | Destination | Route | Check |

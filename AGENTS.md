@@ -32,6 +32,7 @@ Read only what the current assignment needs:
 - **Systems architecture:** `docs/ARCHITECTURE.md`
 - **Code/scene/git style:** `docs/CONVENTIONS.md`
 - **Architecture decisions:** `docs/adr/README.md` (never rewrite an accepted ADR)
+- **Music production (fictional source record):** `docs/production/music.md`; playback and cue list: `docs/MUSIC.md`
 - **Multi-agent workflow, ownership, onboarding & rollback:** `docs/engineering/multi-agent-workflow.md`
 - **Handoff format:** `docs/engineering/handoff-template.md`
 - **Resource efficiency policy (standing policy by James):** `.claude/rules/resource-management.md`

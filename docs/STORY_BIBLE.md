@@ -880,7 +880,9 @@ DARIUS: Shut the fuck up, Sergio.
 
 **Resolution.** The kid takes everyone out to eat, following the substory meal tradition and recovery mechanics. He knows a spot. Of course he does. Restaurant and meal TBD.
 
-**Reward.** Handwritten Mix CD: “Someone's going places. Hopefully somewhere with a decent recording studio.” It unlocks an original instrumental for the car stereo, to be commissioned separately from ChatGPT. No licensed recordings, sampled vocals or existing lyrics.
+**Reward.** Handwritten Mix CD: “Someone's going places. Hopefully somewhere with a decent recording studio.” It unlocks an original instrumental for the car stereo. No licensed recordings, sampled vocals or existing lyrics.
+
+*Instrumental approved (James, 2026-12-30):* **White Label**, reserved for this reward and not playable yet ([music.md](production/music.md)). "From the Lamb Chop" was its development name.
 
 **Narrative intent.** This is a Darius moment. A man who habitually finds a way to monetize everything recognizes talent and ambition in somebody younger and helps without expecting anything back. No extra dialogue explains it. Sergio noticing that Darius declined payment is enough.
 
