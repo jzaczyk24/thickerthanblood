@@ -8,4 +8,5 @@ id = &"malba"
 prompt = "Malba."
 order = 60
 neighborhood = &"malba"
-arrival = &"car"
+scene = "res://src/levels/malba/rooms/gate.tscn"
+spawn = &"car"

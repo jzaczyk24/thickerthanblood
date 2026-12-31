@@ -41,7 +41,9 @@ static func open_destinations() -> Array[TravelDestination]:
 
 ## {"scene", "spawn"} for [param entry], or {} if it leads nowhere.
 static func target_of(entry: TravelDestination) -> Dictionary:
-	if entry.neighborhood == &"":
+	# A scene of its own wins: a neighborhood can be entered through a place
+	# that is not one of its street maps (the Malba estate gate).
+	if entry.neighborhood == &"" or entry.scene != "":
 		return {"scene": entry.scene, "spawn": entry.spawn} if entry.scene != "" else {}
 	for hood: Neighborhood in Neighborhood.get_all():
 		if hood.id == entry.neighborhood:

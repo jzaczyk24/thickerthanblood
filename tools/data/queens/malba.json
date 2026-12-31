@@ -91,5 +91,22 @@
   "arrival_name": "Front gate"
  },
  "style": "malba",
- "music": "under_my_roof"
+ "music": "under_my_roof",
+ "rooms": {
+  "distefano_house": [
+   "res://src/levels/malba/rooms/gate.tscn",
+   "res://src/levels/malba/rooms/driveway.tscn",
+   "res://src/levels/malba/rooms/garden.tscn",
+   "res://src/levels/malba/rooms/terrace.tscn",
+   "res://src/levels/malba/rooms/foyer.tscn",
+   "res://src/levels/malba/rooms/office.tscn",
+   "res://src/levels/malba/rooms/dining_room.tscn",
+   "res://src/levels/malba/rooms/sitting_room.tscn",
+   "res://src/levels/malba/rooms/landing.tscn",
+   "res://src/levels/malba/rooms/alex_room.tscn",
+   "res://src/levels/malba/rooms/sergio_room.tscn",
+   "res://src/levels/malba/rooms/primary_bedroom.tscn",
+   "res://src/levels/malba/rooms/kitchen.tscn"
+  ]
+ }
 }
