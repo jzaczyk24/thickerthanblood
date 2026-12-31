@@ -8,6 +8,11 @@ _Last updated: 2026-12-30._
 
 ## Active work
 
+Lamb Chop music (James, 2026-12-30): three original records approved. Imported Goods plays in the
+DiStefano office, Market Price in Darius's Jamaica storefront, and White Label is reserved until
+Hot Off the Burner and a car stereo exist. New standard for sampled music:
+[production/music.md](production/music.md). James still has to hear the loop seams and levels in game.
+
 Overtime Sports easter egg (James, 2026-12-30, PR 113): an optional KID by the left rack; Darius answers
 when he is along. Hearing it through sets `overtime_kid_met`, silently. Goes into the next DEV build.
 Substory #02, Hot Off the Burner, is approved backlog in the story bible (Draft 0.20, entry `069`);

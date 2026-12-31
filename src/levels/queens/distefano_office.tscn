@@ -63,7 +63,7 @@ shop = SubResource("Resource_lhebg")
 staff_frames = ExtResource("8_m3q2t")
 staff_at = Vector2(288, 170)
 counter_y = 236.0
-music_cue = &"eminent_domain"
+music_cue = &"imported_goods"
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1637539648]
 z_index = -10

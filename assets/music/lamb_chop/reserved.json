@@ -1,0 +1,19 @@
+[
+  {
+    "id": 30,
+    "title": "White Label",
+    "scene": "Hot Off the Burner reward (car stereo)",
+    "bpm": 89,
+    "bars": 32,
+    "loop": false,
+    "frames": 4228422,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "white_label.ogg",
+    "key_signature": "G minor",
+    "source_record": "Walc dla dozorcy",
+    "reserved_for": "Substory #02, Hot Off the Burner",
+    "unlocked_by": "Handwritten Mix CD",
+    "sha256": "057c717eaf358bee04f677919f5eca1016eefeb1ceff573db513d2f23954a245"
+  }
+]

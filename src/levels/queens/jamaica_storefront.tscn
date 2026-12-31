@@ -65,7 +65,7 @@ region = Rect2(60, 44, 1256, 648)
 
 [node name="JamaicaStorefront" type="Node2D" unique_id=642263256]
 script = ExtResource("1_btfci")
-music_cue = &"sutphin"
+music_cue = &"market_price"
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=785425328]
 z_index = -10
