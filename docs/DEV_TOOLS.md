@@ -91,3 +91,10 @@ Playtest 06, one route each, about seven minutes of walking. Fights were settled
 `src/debug/dev_menu.gd` (the menu), `dev_tools.gd` (the actions) and
 `dev_collision_view.gd`. `Level` loads the menu by path only when
 `Level.dev_tools_allowed` returns true (`OS.is_debug_build()`; tests override it).
+
+## Malba estate (development build)
+
+Start the "Malba estate" slice (or drive there inside any slice). The pause
+menu's Development page then has **Malba year** (from the story, 1990, 2002,
+after Ettore) and **Malba door markers**. Neither is in a release build, and the
+year picked here is never saved.

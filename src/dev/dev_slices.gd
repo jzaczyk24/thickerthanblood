@@ -22,7 +22,7 @@ const SLICES: Array[Dictionary] = [
 	{"id": &"long_island_city", "label": "Long Island City", "status": IN_DEVELOPMENT},
 	{"id": &"jamaica", "label": "Jamaica", "status": IN_DEVELOPMENT},
 	{"id": &"jackson_heights", "label": "Jackson Heights", "status": IN_DEVELOPMENT},
-	{"id": &"malba_grounds", "label": "Malba grounds", "status": BLOCKOUT},
+	{"id": &"malba_grounds", "label": "Malba estate", "status": PLAYABLE},
 	{"id": &"hands", "label": "His Father's Hands (memory)", "status": IN_DEVELOPMENT},
 	{"id": &"gantry", "label": "Gantry Plaza lab", "status": IN_DEVELOPMENT},
 	{"id": &"combat_lab", "label": "Combat Sandbox", "status": IN_DEVELOPMENT},
@@ -137,6 +137,7 @@ static func _clean() -> void:
 	(load("res://src/world/pedestrians/pedestrian_density.gd") as GDScript).call(&"reset")
 	BusService.just_arrived = false
 	TrafficDirector.qa_seed = 0
+	(load("res://src/dev/malba_dev.gd") as GDScript).call(&"reset")
 
 
 ## Starts [param id] from the beginning. Returns the scene to change to, "" if
@@ -184,7 +185,15 @@ static func _set_up(id: StringName) -> String:
 		&"hands":
 			DevUnlocks.ready_fathers_hands_memory()
 			return "res://src/levels/prologue/fathers_hands_memory.tscn"
-	return _set_up_neighborhood(&"malba" if id == &"malba_grounds" else id)
+		&"malba_grounds":
+			GameState.set_flag(PrologueScene.STAGE_FLAG, "done")
+			GameState.set_flag(&"pro_complete")
+			GameState.join_party(&"alex")
+			GameState.travel.join(&"alex")
+			var scene: String = _supply(&"malba")
+			GameState.set_location(EstatePlan.scene("gate"), &"car")
+			return EstatePlan.scene("gate") if scene != "" else ""
+	return _set_up_neighborhood(id)
 
 
 ## Sergio and Alex, rested, with a little money and food, arriving where the

@@ -8,7 +8,10 @@ _Last updated: 2026-12-31._
 
 ## Active work
 
-Malba estate (2026-12-31) on `chatgpt/malba-estate`. Standalone 13-map, three-era walkthrough in `source/art/malba/Malba`. Claude owns production integration. Preserve the scripted kitchen and use the blue Alex coupe sprite in both 2002 states.
+Malba estate (2026-12-31) on `claude/project-thread-bm2eps`: PR 117's thirteen places are in the game
+(ADR 0051). The drive list's Malba arrives at the estate gate; Alex's coupe drives back. The year follows
+the story; "after Ettore" waits on `story_ettore_dead`, which nothing sets yet. The DEV pause page can pick
+the year and ring the doors. Controller playtest by James still to come; he merges.
 
 Soundtrack listening mode (James, 2026-12-31) on `claude/project-thread-0mlb5j`: Development
 Slices, Soundtrack, in the DEV build only. Lists every cue the game loads; White Label stays reserved. James merges.
@@ -37,7 +40,7 @@ stand-in), elevated station stairs, moving traffic in these four streets.
 [Queens Environment Integration 01](levels/QUEENS01.md) (James, 2026-12-30) on
 `claude/project-thread-355ans`: PRs 105 to 107 stacked over main, hidden back walls and a Darius
 dead end fixed, thirteen counters selling, every neighborhood in the custom party start. Signed DEV
-build Queens01 for James's playtest; he merges. Malba production has not started.
+build Queens01 for James's playtest; he merges.
 
 - [Long Island City field art](levels/LIC.md) on `art/lic-01` adds the waterfront overlook and four businesses, and repaints the warehouse. Controller review pending.
 

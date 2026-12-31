@@ -510,6 +510,10 @@ func _save(data: Dictionary, plan: Dictionary) -> bool:
 	hood.music_cue = StringName(String(data["music"]))
 	hood.maps[id] = {"scene": scene_path, "blockout": "", "origin": Vector2i.ZERO, "size": size}
 	hood.streets.assign(plan["streets"])
+	# Rooms built elsewhere that belong to a place here (the Malba estate).
+	for place_id: String in data.get("rooms", {}):
+		for room: String in data["rooms"][place_id]:
+			hood.interiors[room] = place_id
 	for place: Dictionary in plan["places"]:
 		hood.places.append({"id": place["id"], "name": place["name"], "kind": place["kind"], "map": id,
 				"cell": place["cell"], "interior": place.get("interior", "")})

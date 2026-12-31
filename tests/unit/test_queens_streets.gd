@@ -127,7 +127,10 @@ func test_the_car_drives_to_each_venue_and_its_door_lets_out_there() -> void:
 func test_the_parked_car_drives_home_and_malbas_gate_opens() -> void:
 	tree.change_scene_to_file(WhitestoneStreet.WEST_LEVEL)
 	var home: WhitestoneStreet = await _wait_for(WhitestoneStreet.WEST_LEVEL) as WhitestoneStreet
-	home.car_stops.drive_to_queens(&"malba")
+	assert_true(home.car_stops != null)
+	# The drive leads to the estate now (test_malba_estate.gd); the grounds
+	# blockout stays for saves made in it.
+	tree.change_scene_to_file(_street("malba"))
 	var level: QueensStreet = await _wait_for(_street("malba")) as QueensStreet
 	var shut: CollisionShape2D = level.get_node("World/Gate/Body/Base1")
 	assert_true(not shut.disabled, "the gate starts closed")

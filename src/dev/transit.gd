@@ -10,7 +10,7 @@ const STOPS := {
 	"lic": ["Long Island City", STREET + "long_island_city.tscn", &"car"],
 	"astoria": ["Astoria", STREET + "astoria.tscn", &"car"],
 	"jamaica": ["Jamaica", STREET + "jamaica.tscn", &"car"],
-	"malba": ["Malba grounds", STREET + "malba.tscn", &"car"],
+	"malba": ["Malba estate", "res://src/levels/malba/rooms/gate.tscn", &"car"],
 }
 # Until the remaining station maps exist, fold transfers into the choices.
 const TRAINS := {
