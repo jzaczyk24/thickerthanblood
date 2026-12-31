@@ -13,6 +13,9 @@ const DEFAULT_PATH: String = "res://assets/music/v3/cues.json"
 const AUDITION_PATH: String = "res://assets/music/pt06/cues.json"
 const PT09_PATH: String = "res://assets/music/pt09/cues.json"
 const MARLOWES_PATH: String = "res://assets/music/marlowes/cues.json"
+## Imported Goods and Market Price. [code]reserved.json[/code] beside it holds
+## White Label, which stays unloaded until Hot Off the Burner and the car stereo exist.
+const LAMB_CHOP_PATH: String = "res://assets/music/lamb_chop/cues.json"
 const REQUIRED: PackedStringArray = ["id", "title", "bpm", "bars", "loop", "frames", "rate", "ogg"]
 
 var source_path: String = ""

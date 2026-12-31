@@ -15,6 +15,8 @@ rules; each tool has its own page.
 | Godot 4.8 | Runtime, gameplay, presentation | `src/`, `data/` | builds in `build/` | `../ARCHITECTURE.md` |
 | GitHub | Versions, docs, issues | the repository | | |
 
+Sample-driven music follows the fictional source record standard in [music.md](music.md).
+
 ## Commands
 
 ```sh

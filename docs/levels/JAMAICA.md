@@ -1,6 +1,6 @@
 # Jamaica 01
 
-Start at Parsons Boulevard and Archer Avenue in the development picker. Walk north to Jamaica Avenue, then east toward 165th Street. The original five pins, car, mall arch, bus terminal marker and Sutphin cue are unchanged.
+Start at Parsons Boulevard and Archer Avenue in the development picker. Walk north to Jamaica Avenue, then east toward 165th Street. The original five pins, car, mall arch, bus terminal marker and the street's Sutphin cue are unchanged.
 
 | Stop | Location | Controller check |
 |---|---|---|
@@ -10,6 +10,8 @@ Start at Parsons Boulevard and Archer Avenue in the development picker. Walk nor
 | Indoor mall | West side of 165th toward 89th Ave | Check the wider facade and the jewelry and phone displays. The corridor beyond the lobby is painted scenery. |
 | Sneakers | East side of 165th | Enter the recessed court and check the display cases. |
 | Jamaica Avenue Grocery | Jamaica Ave west of 168th | Check the produce stand and the cat by the register. The shop name is provisional. |
+
+**Music.** Darius's storefront plays Market Price (James approved it on 2026-12-30, [music.md](../production/music.md)). The street keeps Sutphin, which resumes on the way out. The other rooms are unchanged.
 
 The five new rooms exit at the bottom mat. Verify native-scale lettering, follower clearance, held-input exits and map position. These rooms have no new transactions or staff. The grocery cat is scenery.
 

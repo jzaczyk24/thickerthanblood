@@ -58,6 +58,9 @@ editor (ADR 0047). `tools/macos/release.sh --dev FL01` builds, signs and notariz
 - Title screen, **Development Slices**: each entry is labeled Playable, In Development or
   Blockout and starts from a clean state. A slice with a save offers Continue or Restart.
   Slice saves live in `user://dev/` and never touch your own save.
+- **Development Slices, Soundtrack**: the listening mode. Every cue the game loads (reserved ones
+  stay out), from a pad or mouse: interact plays or pauses, left and right set the volume, "Play all" moves
+  on after one pass of each track, cancel goes back. Unlike F4, it works in the signed DEV build.
 - Pause menu, **Development** (inside a slice): selector, restart, restore HP/SP, +$500,
   encounters on/off, collision and trigger shapes, performance and position readout,
   pedestrian density, who fights beside Sergio, and in Flushing the optional test fights.

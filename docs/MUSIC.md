@@ -55,6 +55,17 @@ for Whitestone. [Editable arrangements and lossless mixes](../source/music/pt09/
 | 25 | `paid` | Ordinary victory, two bars at 96 BPM, once. |
 | 26 | `count_up` | Eight-bar results loop after `paid`. Early dismissal returns to the field. |
 
+The Lamb Chop cues (James approved them on 2026-12-30; [standard and assignments](production/music.md),
+[manifest](../assets/music/lamb_chop/cues.json)):
+
+| ID | Key | Placement |
+|---|---|---|
+| 28 | `imported_goods` | DiStefano Construction office, Long Island City |
+| 29 | `market_price` | Darius's storefront, Jamaica (interior) |
+| 30 | `white_label` | Reserved: Hot Off the Burner reward, in `reserved.json`, which nothing loads |
+
+28 and 29 loop from sample zero like the other cues: intro to the last bar before the run out.
+
 The news and the following morning stay quiet. Cue 06 returns with the bag and
 continues upstairs until the keys. The death-scene solo stays reserved.
 

@@ -422,3 +422,106 @@ func test_every_traveler_walks_all_eight_ways_and_a_swap_keeps_the_step() -> voi
 		assert_eq(sprite.frame, sprite.sprite_frames.get_frame_count(&"walk_s") / 2, "same point of the step, %s" % id)
 		assert_true(sprite.is_playing())
 		assert_eq(sprite.offset, Vector2(0, -32), "feet stay")
+
+
+func test_overtime_kid_only_gets_a_response_when_darius_is_here() -> void:
+	_join_all()
+	var script := DialogueScript.load_file("res://data/dialogue/overtime_kid.txt")
+	assert_true(script.is_valid(), str(script.errors))
+	for order: Array in [[&"player"], [&"player", &"darius"], [&"darius", &"player"]]:
+		GameState.travel.set_order(order)
+		var runner := DialogueRunner.new(script, GameState)
+		var speakers: Array[String] = []
+		runner.line_shown.connect(func(who: String, _text: String) -> void: speakers.append(who))
+		runner.start()
+		for i: int in 10:
+			if not runner.is_running():
+				break
+			runner.advance()
+		assert_true(not runner.is_running())
+		assert_eq(speakers.count("DARIUS"), 2 if order.has(&"darius") else 0)
+		assert_eq(speakers[0], "KID")
+
+
+## The kid by the racks: repeatable, in nobody's way, and remembers having been
+## heard. Walking in and shopping don't count.
+func test_the_overtime_kid_is_remembered_only_after_the_whole_verse() -> void:
+	var modells: String = "res://src/levels/queens/shops/modells.tscn"
+	var level: Level = await _open(modells)
+	var kid: Interactable = level.get_node(^"World/OvertimeKid")
+	assert_true(not GameState.is_flag_set(&"overtime_kid_met"), "walking in")
+	# A save from before he existed.
+	var old_save: Dictionary = SaveGame.snapshot(GameState, level.player.global_position, level.player.facing)
+
+	var shop_menu: ShopMenu = level.get_node(^"%ShopMenu")
+	GameState.add_money(100000)
+	(level.get_node(^"World/Counter") as Interactable).interact(level.player)
+	assert_true(shop_menu.is_open())
+	await physics_frames(3)
+	await _press(&"interact")
+	await _press(&"cancel")
+	await physics_frames(5)
+	assert_true(not GameState.is_flag_set(&"overtime_kid_met"), "shopping")
+
+	level.player.global_position = kid.global_position + Vector2(0, 26)
+	level.player.facing = Vector2.UP
+	await physics_frames(3)
+	assert_eq(level.player.find_interact_target(), kid)
+	assert_eq(kid.get_prompt_verb(), "Talk")
+	assert_true(kid.get_prompt_anchor().y <= kid.global_position.y - 64.0, "above the head")
+	var box: DialogueBox = level.get_node(^"%DialogueBox")
+	for talk: int in 2:
+		assert_true(kid.interact(level.player))
+		assert_true(box.is_open(), "talk %d" % talk)
+		if talk == 0:
+			assert_true(not GameState.is_flag_set(&"overtime_kid_met"), "not until he finishes")
+		for i: int in 20:
+			if not box.is_open():
+				break
+			await _press(&"interact")
+		assert_true(not box.is_open())
+		await physics_frames(3)
+		assert_true(GameState.is_flag_set(&"overtime_kid_met"))
+
+	var save: Dictionary = SaveGame.snapshot(GameState, level.player.global_position, level.player.facing)
+	await _open(FLUSHING)
+	assert_true(GameState.is_flag_set(&"overtime_kid_met"), "still met out on the street")
+	assert_true(SaveGame.write(save))
+	GameState.reset()
+	assert_true(not GameState.is_flag_set(&"overtime_kid_met"))
+	assert_true(SaveGame.restore(GameState, SaveGame.read()))
+	assert_true(GameState.is_flag_set(&"overtime_kid_met"), "through save and load")
+	assert_true(SaveGame.restore(GameState, old_save))
+	assert_true(not GameState.is_flag_set(&"overtime_kid_met"), "an older save")
+
+
+func test_the_overtime_kid_is_met_with_or_without_darius() -> void:
+	_join_all()
+	for order: Array in [[&"player"], [&"darius"]]:
+		GameState.clear_flag(&"overtime_kid_met")
+		GameState.travel.set_order(order)
+		var runner := DialogueRunner.new(DialogueScript.load_file("res://data/dialogue/overtime_kid.txt"), GameState)
+		runner.start()
+		for i: int in 10:
+			if not runner.is_running():
+				break
+			runner.advance()
+		assert_true(GameState.is_flag_set(&"overtime_kid_met"), str(order))
+
+
+## His own art (PR 114): 48x64, feet on the floor, and no portrait yet.
+func test_the_overtime_kid_wears_his_own_art_and_shows_no_portrait() -> void:
+	var level: Level = await _open("res://src/levels/queens/shops/modells.tscn")
+	var kid: Interactable = level.get_node(^"World/OvertimeKid")
+	var sprite: Sprite2D = kid.get_child(0) as Sprite2D
+	assert_eq(sprite.texture.resource_path, "res://assets/sprites/flushing/kid_e.png")
+	assert_eq(sprite.texture.get_size(), Vector2(48, 64))
+	assert_eq(sprite.offset, Vector2(0, -32))
+	var box: DialogueBox = level.get_node(^"%DialogueBox")
+	assert_true(kid.interact(level.player))
+	assert_true(box.find_portrait("KID", "") == null)
+	assert_true(box.find_portrait("KID", "smirk") == null)
+	for i: int in 20:
+		if not box.is_open():
+			break
+		await _press(&"interact")

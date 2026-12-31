@@ -4,9 +4,23 @@ Short, current snapshot for anyone (human or agent) starting work. Update at mil
 a PR opened or merged, a blocker found or cleared, a decision made. History lives in git,
 the ADRs and the milestone docs, not here.
 
-_Last updated: 2026-12-30._
+_Last updated: 2026-12-31._
 
 ## Active work
+
+Soundtrack listening mode (James, 2026-12-31) on `claude/project-thread-0mlb5j`: Development
+Slices, Soundtrack, in the DEV build only. Lists every cue the game loads; White Label stays reserved. James merges.
+
+Lamb Chop music (James, 2026-12-30): three original records approved. Imported Goods plays in the
+DiStefano office, Market Price in Darius's Jamaica storefront, and White Label is reserved until
+Hot Off the Burner and a car stereo exist. New standard for sampled music:
+[production/music.md](production/music.md). James still has to hear the loop seams and levels in game.
+
+Overtime Sports easter egg (James, 2026-12-30, PR 113): an optional KID by the left rack; Darius answers
+when he is along. Hearing it through sets `overtime_kid_met`, silently. Goes into the next DEV build.
+Substory #02, Hot Off the Burner, is approved backlog in the story bible (Draft 0.20, entry `069`);
+not built. The kid has his own field art (PR 114); the supplied portrait
+is imported but unused, held for the substory pending approval.
 
 Story bible Draft 0.19, the open narrative priorities and narrative governance (`AGENTS.md`) are
 merged (#111, which replaces #110).
