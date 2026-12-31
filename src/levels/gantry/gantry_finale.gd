@@ -5,6 +5,11 @@ extends Control
 ## then the fight in three movements, then Sergio's moment. Leaves Volkov's
 ## fate open.
 ##
+## Staged on James's plates (GP01): the establishing shot, the settlement with
+## Sergio's side on the left and Volkov on the right, the aftermath with
+## whoever landed the last hit, and His Father's Son. [GantryStage] holds the
+## storyboard.
+##
 ## The fight keeps a pre-fight snapshot of the party (HP, SP, rounds, the
 ## bag): Retry, from the stall report or after a loss, starts the fight
 ## again from it, and Return to Queens leaves with it restored. The Gantry
@@ -35,6 +40,11 @@ var skip_dialogue: bool = false
 var turn_delay: float = 0.9
 ## Where Return to Queens goes in the story.
 var return_scene: String = GameState.FIRST_LEVEL
+## Longest a wordless shot is held before moving on; a press moves on sooner.
+var hold_seconds: float = 6.0
+## Who landed the last hit, a party member id; &"" until somebody has.
+var finisher: StringName = &""
+var stage: GantryStage
 
 var combat: CombatScene
 var dialogue_box: DialogueBox
@@ -53,9 +63,18 @@ func _ready() -> void:
 	back.color = Color(0.07, 0.08, 0.14)
 	back.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(back)
+	stage = GantryStage.new()
+	stage.visible = false
+	add_child(stage)
+	if preset == null:
+		return_scene = GantryParkPlan.scene_of(&"arena")
 	dialogue_box = DIALOGUE_BOX.instantiate() as DialogueBox
 	dialogue_box.portraits = PORTRAITS
 	add_child(dialogue_box)
+	dialogue_box.show_portraits = false
+	# The plates put everyone on the boards at the bottom of the frame.
+	dialogue_box.set_at_top(true)
+	dialogue_box.line_staged.connect(_on_line_staged)
 	if skip_dialogue:
 		start_fight.call_deferred()
 	else:
@@ -64,8 +83,43 @@ func _ready() -> void:
 
 func _negotiate() -> void:
 	MusicManager.play(NEGOTIATION_CUE)
+	stage.show_plate("across_the_river")
+	if not await _hold():
+		return
+	stage.settlement(dialogue_box.find_portrait("sergio", ""), dialogue_box.find_portrait("volkov", ""))
 	dialogue_box.closed.connect(start_fight, CONNECT_ONE_SHOT)
 	dialogue_box.play(DialogueScript.load_file(BEFORE))
+
+
+func _on_line_staged(speaker: String, mood: String) -> void:
+	if not stage.visible:
+		return
+	match speaker.to_lower():
+		"sergio":
+			stage.set_faces(dialogue_box.find_portrait("sergio", mood), stage.right_face.texture)
+		"volkov":
+			stage.set_faces(stage.left_face.texture, dialogue_box.find_portrait("volkov", mood))
+		"":
+			# The one stage direction: he rolls up his sleeves. The art faces
+			# right, so it is mirrored to face them.
+			stage.pose(&"volkov", &"pose_sleeves", true)
+
+
+## Holds a shot until a press or [member hold_seconds]. False if the finale
+## was closed meanwhile. With no turn delay (tests, sims) it only takes a
+## frame.
+func _hold() -> bool:
+	var left: float = hold_seconds if turn_delay > 0.0 else 0.0
+	var guard := PressGuard.new()
+	guard.arm(&"interact")
+	while true:
+		if not is_inside_tree():
+			return false
+		await get_tree().physics_frame
+		left -= get_physics_process_delta_time()
+		if left <= 0.0 or guard.take(&"interact"):
+			break
+	return is_inside_tree()
 
 
 ## The party for this fight: the preset's, or the saved game's.
@@ -104,9 +158,27 @@ func start_fight() -> void:
 	allies.assign(members.slice(1))
 	combat.setup_party(allies, false, false)
 	combat.progression = party["progression"] as Progression
+	finisher = &""
+	stage.visible = false
 	combat.finished.connect(_on_finished)
-	combat.boss_hud_ready.connect(func(hud: BossHud) -> void: hud.stall_choice.connect(_on_stall_choice))
+	combat.boss_hud_ready.connect(func(hud: BossHud) -> void:
+		hud.stall_choice.connect(_on_stall_choice)
+		combat.battle.action_resolved.connect(_note_last_hit))
 	add_child(combat)
+
+
+## Keeps track of who hurt him last, so the aftermath shows the one who
+## actually finished it, counters and lingering damage included.
+func _note_last_hit(action: BattleAction) -> void:
+	var boss: Combatant = combat.battle.enemies[0]
+	for hit: BattleAction.Hit in action.hits:
+		var by: Combatant = hit.by if hit.by != null else action.actor
+		if hit.target == boss and hit.damage > 0 and combat.battle.party.has(by):
+			finisher = by.state.data.id
+	if action.actor == boss and action.tick_damage > 0 and boss.state.health <= 0:
+		for effect: StatusEffect in boss.statuses:
+			if effect.source != null and combat.battle.party.has(effect.source):
+				finisher = effect.source.state.data.id
 
 
 func _take_snapshot(members: Array[CharacterState], bag: Inventory) -> void:
@@ -169,13 +241,21 @@ func _on_finished(outcome: Battle.Outcome) -> void:
 	if outcome == Battle.Outcome.VICTORY:
 		combat.queue_free()
 		combat = null
-		dialogue_box.closed.connect(func() -> void: _finish(&"won"), CONNECT_ONE_SHOT)
+		stage.aftermath(finisher, dialogue_box.find_portrait("sergio", ""))
+		dialogue_box.closed.connect(_last_shot, CONNECT_ONE_SHOT)
 		dialogue_box.play(DialogueScript.load_file(AFTER))
 		return
 	MusicManager.cancel_transition()
 	MusicManager.clear_section_loop()
 	MusicManager.cancel_jump()
 	_finish(&"lost")
+
+
+## His Father's Son: the two brothers at the water.
+func _last_shot() -> void:
+	stage.last_shot()
+	if await _hold():
+		_finish(&"won")
 
 
 func _finish(result: StringName) -> void:
@@ -186,7 +266,19 @@ func _finish(result: StringName) -> void:
 			MusicManager.play_game_over()
 			get_tree().change_scene_to_file.call_deferred(GameState.GAME_OVER_SCENE)
 		elif return_scene != "":
+			if preset == null:
+				_come_back(result)
 			get_tree().change_scene_to_file.call_deferred(return_scene)
+
+
+## The story's finale returns to the transfer bridge; winning is remembered.
+func _come_back(result: StringName) -> void:
+	if result == &"won":
+		GameState.set_flag(GantryGate.WON_FLAG)
+		GameState.set_location(return_scene, GantryGate.AFTER_SPAWN)
+	else:
+		GameState.set_location(return_scene, &"entrance")
+	GameState.has_return_point = false
 
 
 func _keep_report() -> void:

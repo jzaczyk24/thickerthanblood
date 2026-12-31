@@ -8,6 +8,12 @@ _Last updated: 2026-12-31._
 
 ## Active work
 
+GP01, Across the River (James, 2026-12-31) on `claude/project-thread-lkcpnz`, stacked on the art PR
+#119: eight-screen Gantry Plaza at three hours, the finale staged on James's plates, a development
+selector. [GANTRY.md](GANTRY.md), ADR 0052. James playtests the signed DEV build and merges. Open:
+the four free-night sequences are not built (nothing sets their flags), no story beat sets sunset,
+the confirmation line needs James's approval.
+
 Soundtrack listening mode (James, 2026-12-31) on `claude/project-thread-0mlb5j`: Development
 Slices, Soundtrack, in the DEV build only. Lists every cue the game loads; White Label stays reserved. James merges.
 

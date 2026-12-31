@@ -48,6 +48,9 @@ var neighborhood: String = "flushing"
 @export var discreet: bool = false
 ## Ground with something on it: nobody steps aside into it.
 @export var blocked: Array[Rect2] = []
+## Only these looks of the neighborhood's cast, when not empty (an hour of
+## the day at Gantry Plaza).
+@export var cast: PackedStringArray = []
 
 var _looks: Array[String] = LOOKS
 var _waiting: Array[String] = WAITING
@@ -127,7 +130,16 @@ func _ready() -> void:
 			return
 	if neighborhood != "flushing":
 		directory = "res://assets/sprites/queens/" + neighborhood + "/"
-	for look: String in _looks + [_delivery]:
+	if not cast.is_empty():
+		var only := func(look: String) -> bool: return cast.has(look)
+		_looks = _looks.filter(only)
+		# Only some looks are drawn waiting or chatting, so each roster
+		# narrows on its own, and stays whole if nobody in it is out.
+		if not _waiting.filter(only).is_empty():
+			_waiting = _waiting.filter(only)
+		if not _chatting.filter(only).is_empty():
+			_chatting = _chatting.filter(only)
+	for look: String in _looks + _waiting + _chatting + [_delivery]:
 		_frames[look] = load(directory + look + ".frames.tres")
 
 

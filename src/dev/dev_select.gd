@@ -20,6 +20,8 @@ var _selected: int = 0
 var _asking: StringName = &""
 var _guard := PressGuard.new()
 var _done: bool = false
+## The Gantry Plaza page is open.
+var _gantry: bool = false
 ## The custom start being set up, &"" elsewhere: its neighborhood, who is
 ## ticked and who leads.
 var _custom: StringName = &""
@@ -45,6 +47,7 @@ func _show_list() -> void:
 	for entry: Dictionary in Slices.SLICES:
 		var id: StringName = entry["id"]
 		rows.append({"label": entry["label"], "note": entry["status"], "pick": _choose.bind(id)})
+	rows.append({"label": "Gantry Plaza (GP01)", "note": "park, finale and cinematics", "pick": _show_gantry})
 	rows.append({"label": "Custom party", "note": "choose who walks, and where",
 			"pick": func() -> void: _show_custom(Slices.CUSTOM_HOODS[0])})
 	rows.append({"label": "Soundtrack", "note": "listen to the music",
@@ -64,6 +67,17 @@ func _choose(id: StringName) -> void:
 		{"label": "Restart", "note": "erases this slice's save", "pick": func() -> void: _go(Slices.start(id))},
 		{"label": "Back", "note": "", "pick": _back},
 	]
+	_selected = 0
+	queue_redraw()
+
+
+func _show_gantry() -> void:
+	_gantry = true
+	rows = []
+	for entry: Dictionary in Slices.GANTRY_ENTRIES:
+		var id: StringName = entry["id"]
+		rows.append({"label": entry["label"], "note": "", "pick": func() -> void: _go(Slices.start_gantry(id))})
+	rows.append({"label": "Back", "note": "", "pick": _back})
 	_selected = 0
 	queue_redraw()
 
@@ -140,10 +154,15 @@ func _start_custom() -> void:
 
 
 func _back() -> void:
+	if _gantry:
+		_gantry = false
+		_show_list()
+		_selected = Slices.SLICES.size()
+		return
 	if _custom != &"":
 		_custom = &""
 		_show_list()
-		_selected = Slices.SLICES.size()
+		_selected = Slices.SLICES.size() + 1
 		return
 	if _asking != &"":
 		var at: StringName = _asking
@@ -204,6 +223,8 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.065, 0.16))
 	var font: Font = get_theme_default_font()
 	var title: String = "DEVELOPMENT SLICES" if _asking == &"" else String(Slices.find(_asking)["label"]).to_upper()
+	if _gantry:
+		title = "GANTRY PLAZA"
 	if _custom != &"":
 		title = "CUSTOM PARTY · %s" % String(Slices.find(_custom)["label"]).to_upper()
 		draw_string(font, Vector2(43, size.y - 30), lineup_text(), 0, -1, 10, PAPER)
