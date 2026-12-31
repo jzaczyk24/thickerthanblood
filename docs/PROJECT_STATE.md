@@ -8,6 +8,8 @@ _Last updated: 2026-12-31._
 
 ## Active work
 
+Malba estate (2026-12-31) on `chatgpt/malba-estate`. Standalone 13-map, three-era walkthrough in `source/art/malba/Malba`. Claude owns production integration. Preserve the scripted kitchen and use the blue Alex coupe sprite in both 2002 states.
+
 Soundtrack listening mode (James, 2026-12-31) on `claude/project-thread-0mlb5j`: Development
 Slices, Soundtrack, in the DEV build only. Lists every cue the game loads; White Label stays reserved. James merges.
 
