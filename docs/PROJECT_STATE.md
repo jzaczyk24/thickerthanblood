@@ -22,9 +22,8 @@ Substory #02, Hot Off the Burner, is approved backlog in the story bible (Draft 
 not built. The kid has his own field art (PR 114); the supplied portrait
 is imported but unused, held for the substory pending approval.
 
-Story bible Draft 0.19 (James, 2026-12-30) on `claude/project-thread-2qz13j`: PR 110's cleanup with a
-portrait-orientation correction, the open narrative priorities and development order, and
-narrative governance in `AGENTS.md`. Docs only; James merges.
+Story bible Draft 0.19, the open narrative priorities and narrative governance (`AGENTS.md`) are
+merged (#111, which replaces #110).
 
 Queens Pedestrians (James, 2026-12-30) on `claude/project-thread-355ans`: PR 108's four casts
 walk Astoria, Jackson Heights, Jamaica and Long Island City (`tools/queens_crowd_builder.gd`,

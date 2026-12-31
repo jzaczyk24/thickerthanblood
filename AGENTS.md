@@ -21,9 +21,7 @@ Single-player 16-bit-style crime JRPG, Queens NY 2002.
 - **James:** Creative Director, Product Owner, and final decision authority. Bring him creative decisions, material architectural tradeoffs, genuine blockers, and merge approvals.
 - **ChatGPT:** Creative development, narrative, character development, game design, art/music production, technical specifications, and independent engineering review.
 - **Claude Code:** Lead engineering agent, technical architecture, complex implementation, and engineering coordination.
-- **Antigravity:** Engineering implementation, automation, testing, tooling, independent review, and engineering continuity when Claude is resource-constrained.
-
-Antigravity and Claude Code are interchangeable engineering providers. Either may assume the other's assignments via the shared handoff workflow.
+- **Antigravity:** May undertake independently assigned engineering tasks, testing, tooling, and continuity reviews, subject to established ownership boundaries, approved specifications, and James's merge authority.
 
 ## Start Here
 
