@@ -82,7 +82,7 @@ func test_finale_shows_the_stage_volkov_and_a_tense_sergio() -> void:
 	assert_true(combat._background.texture.resource_path.ends_with("gantry/battle/01_just_business.png"), "GP01 movement I plate, not 150th St")
 	var boss: Combatant = combat.battle.enemies[0]
 	var sprite: AnimatedSprite2D = combat._sprites[boss]
-	assert_eq(sprite.sprite_frames, (load("res://data/bosses/volkov/volkov_i.tres") as CharacterData).battle_frames)
+	assert_eq(sprite.sprite_frames, BossArt.frames_for(load("res://data/bosses/volkov/volkov_i.tres") as CharacterData), "the approved render")
 	assert_eq(sprite.modulate, Color.WHITE, "no red placeholder tint on real art")
 	var sergio: Combatant = _sergio(combat)
 	assert_eq(combat.get_rest_pose(sergio), &"guard", "I: guard up at rest")
@@ -99,7 +99,7 @@ func test_movements_change_volkov_and_settle_sergio() -> void:
 	var sprite: AnimatedSprite2D = combat._sprites[boss]
 	for index: int in [1, 2]:
 		kit._enter(index, null)
-		var expected: SpriteFrames = (load("res://data/bosses/volkov/%s.tres" % PHASES[index]) as CharacterData).battle_frames
+		var expected: SpriteFrames = BossArt.frames_for(load("res://data/bosses/volkov/%s.tres" % PHASES[index]) as CharacterData)
 		assert_eq(sprite.sprite_frames, expected, "movement %d sheet" % (index + 1))
 		assert_eq(sprite.animation, &"idle_e", "back to his stance")
 		assert_eq(combat.get_rest_pose(sergio), &"", "Sergio's guard comes down after I")

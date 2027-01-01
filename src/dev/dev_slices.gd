@@ -53,6 +53,59 @@ const GANTRY_ENTRIES: Array[Dictionary] = [
 ]
 
 
+## The Boss Gallery (docs/bosses/BOSS_ART.md): which fight boss_preview.gd
+## runs, and whether the selector should open on the gallery again.
+static var boss_preview: StringName = &""
+static var gallery_return: bool = false
+const PREVIEW_SCENE: String = "res://src/dev/boss_preview.tscn"
+const CHALLENGE_DIR: String = "res://data/encounters/challenges/"
+## The chapter renders, in the order of [constant BossArt.CHAPTER].
+const CHAPTER_PREVIEWS: Array[StringName] = [&"bp_chapter_1", &"bp_chapter_2", &"bp_chapter_3", &"bp_chapter_4"]
+const CHAPTER_LABELS: PackedStringArray = ["pipe wrench", "boxer", "burgundy suit", "green coat"]
+const VIKTOR_MOVEMENTS: Array[StringName] = [&"bp_viktor_i", &"bp_viktor_ii", &"bp_viktor_iii"]
+const VIKTOR_FULL: StringName = &"bp_viktor_full"
+const VIKTOR_LABELS: PackedStringArray = ["Viktor I · Just Business", "Viktor II · Collateral Damage",
+		"Viktor III · His Father's Son", "Viktor, complete encounter"]
+
+
+## The gallery's own bosses, in menu order: {id, label}.
+static func boss_entries() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for i: int in CHAPTER_PREVIEWS.size():
+		out.append({"id": CHAPTER_PREVIEWS[i], "label": "Chapter boss %d (%s)" % [i + 1, CHAPTER_LABELS[i]]})
+	var viktor: Array[StringName] = VIKTOR_MOVEMENTS.duplicate()
+	viktor.append(VIKTOR_FULL)
+	for i: int in viktor.size():
+		out.append({"id": viktor[i], "label": VIKTOR_LABELS[i]})
+	return out
+
+
+## The existing challenge bouts: {id, label}.
+static func challenge_entries() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for file: String in ResourceLoader.list_directory(CHALLENGE_DIR):
+		if file.ends_with(".tres"):
+			var name: String = file.trim_suffix(".tres")
+			out.append({"id": StringName("bp_" + name), "label": name.capitalize()})
+	return out
+
+
+## The challenge encounter a preview id stands for, "" if it isn't one.
+static func challenge_path(id: StringName) -> String:
+	var path: String = CHALLENGE_DIR + String(id).trim_prefix("bp_") + ".tres"
+	return path if String(id).begins_with("bp_") and ResourceLoader.exists(path) else ""
+
+
+## Starts a gallery fight in a slot of its own. "" if there is no such one.
+static func start_boss(id: StringName) -> String:
+	if challenge_path(id) == "" and not boss_entries().any(func(e: Dictionary) -> bool: return e["id"] == id):
+		return ""
+	_enter(id)
+	_clean()
+	boss_preview = id
+	return PREVIEW_SCENE
+
+
 ## Starts a Gantry Plaza entry. Returns the scene to change to, "" if there
 ## is no such entry. The explorations and the finale save to their own slot.
 static func start_gantry(id: StringName) -> String:
@@ -211,6 +264,8 @@ static func _clean() -> void:
 static func start(id: StringName) -> String:
 	if String(id).begins_with("gp01_"):
 		return start_gantry(id)
+	if String(id).begins_with("bp_"):
+		return start_boss(id)
 	if find(id).is_empty():
 		return ""
 	if LABS.has(id):

@@ -9,7 +9,7 @@ const DIM := Color("#afaec3")
 const OXBLOOD := Color("#a51c30")
 const GOLD := Color("#ffb36b")
 const TOP: int = 52
-const STEP: int = 18
+const STEP: int = 17
 const LEFT: int = 62
 
 ## Each {label, pick: Callable, note}
@@ -22,6 +22,8 @@ var _guard := PressGuard.new()
 var _done: bool = false
 ## The Gantry Plaza page is open.
 var _gantry: bool = false
+## The Boss Gallery page open: &"bosses", &"bouts" or &"".
+var _gallery: StringName = &""
 ## The custom start being set up, &"" elsewhere: its neighborhood, who is
 ## ticked and who leads.
 var _custom: StringName = &""
@@ -33,6 +35,9 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	DevBuild.leave()
 	_show_list()
+	if Slices.gallery_return:
+		Slices.set(&"gallery_return", false)
+		_show_gallery()
 	_guard.arm(&"interact")
 	_guard.arm(&"cancel")
 
@@ -52,6 +57,8 @@ func _show_list() -> void:
 			"pick": func() -> void: _show_custom(Slices.CUSTOM_HOODS[0])})
 	rows.append({"label": "Soundtrack", "note": "listen to the music",
 			"pick": func() -> void: _go(SOUNDTRACK_SCENE)})
+	rows.append({"label": "Boss Gallery / Battle Preview", "note": "bosses, movements, bouts",
+			"pick": _show_gallery})
 	rows.append({"label": "Back", "note": "", "pick": _back})
 	_selected = 0
 	queue_redraw()
@@ -80,6 +87,31 @@ func _show_gantry() -> void:
 	rows.append({"label": "Back", "note": "", "pick": _back})
 	_selected = 0
 	queue_redraw()
+
+
+func _show_gallery() -> void:
+	_gallery = &"bosses"
+	rows = _boss_rows(Slices.boss_entries())
+	rows.append({"label": "Challenge bouts", "note": "existing", "pick": _show_bouts})
+	rows.append({"label": "Back", "note": "", "pick": _back})
+	_selected = 0
+	queue_redraw()
+
+
+func _show_bouts() -> void:
+	_gallery = &"bouts"
+	rows = _boss_rows(Slices.challenge_entries())
+	rows.append({"label": "Back", "note": "", "pick": _back})
+	_selected = 0
+	queue_redraw()
+
+
+func _boss_rows(entries: Array[Dictionary]) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for entry: Dictionary in entries:
+		var id: StringName = entry["id"]
+		out.append({"label": entry["label"], "note": "", "pick": func() -> void: _go(Slices.start_boss(id))})
+	return out
 
 
 ## The four-person checklist, the leader and the presets.
@@ -154,6 +186,15 @@ func _start_custom() -> void:
 
 
 func _back() -> void:
+	if _gallery == &"bouts":
+		_show_gallery()
+		_selected = rows.size() - 2
+		return
+	if _gallery == &"bosses":
+		_gallery = &""
+		_show_list()
+		_selected = Slices.SLICES.size() + 3
+		return
 	if _gantry:
 		_gantry = false
 		_show_list()
@@ -225,6 +266,8 @@ func _draw() -> void:
 	var title: String = "DEVELOPMENT SLICES" if _asking == &"" else String(Slices.find(_asking)["label"]).to_upper()
 	if _gantry:
 		title = "GANTRY PLAZA"
+	if _gallery != &"":
+		title = "BOSS GALLERY" if _gallery == &"bosses" else "CHALLENGE BOUTS"
 	if _custom != &"":
 		title = "CUSTOM PARTY · %s" % String(Slices.find(_custom)["label"]).to_upper()
 		draw_string(font, Vector2(43, size.y - 30), lineup_text(), 0, -1, 10, PAPER)

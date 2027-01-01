@@ -146,6 +146,7 @@ func pick(index: int, tree: SceneTree) -> String:
 			if markers != null:
 				markers.visible = Malba.get(&"show_markers")
 		Row.SELECT:
+			Slices.set(&"gallery_return", String(DevBuild.slice).begins_with("bp_"))
 			_leave_for(tree, SELECT_SCENE)
 			return "close"
 		Row.RESTART:

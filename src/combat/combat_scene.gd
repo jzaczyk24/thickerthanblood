@@ -228,6 +228,8 @@ var boss_hud: BossHud
 var results_screen: ResultsScreen
 ## Won: leave the music playing (the final battle's cadence plays out).
 var keep_music_on_victory: bool = false
+## The sides are swapped: a boss whose art faces left stands on the right.
+var mirrored_field: bool = false
 
 
 ## Who to fight, with whose health and items. [param rng] makes it repeatable.
@@ -329,7 +331,7 @@ func _on_boss_phase(index: int, boss: Combatant) -> void:
 	if movement != null:
 		set_backdrop(movement)
 	var sprite: AnimatedSprite2D = _sprites.get(boss) as AnimatedSprite2D
-	var frames: SpriteFrames = boss.state.data.battle_frames
+	var frames: SpriteFrames = BossArt.frames_for(boss.state.data)
 	if sprite != null and frames != null and sprite.sprite_frames != frames:
 		sprite.sprite_frames = frames
 		sprite.modulate = Color.WHITE
@@ -2112,7 +2114,7 @@ func popup_ceiling(x: float) -> float:
 	var ceiling: float = 0.0
 	if not _message.text.is_empty():
 		ceiling = _message.position.y + _message.get_line_count() * _message.get_line_height()
-	if boss_hud != null and x < boss_hud.right_edge():
+	if boss_hud != null and boss_hud.covers(x):
 		ceiling = maxf(ceiling, boss_hud.bottom_edge())
 	return ceiling
 
@@ -2137,6 +2139,12 @@ func _popup(target: Combatant, text: String, color: Color, raise: float = 0.0) -
 
 
 # ---- layout (placeholder) -------------------------------------------------
+
+## Where the party member in [param slot] stands.
+func party_spot(slot: int) -> Vector2:
+	var at: Vector2 = PARTY_SPOTS[slot]
+	return Vector2(640.0 - at.x, at.y) if mirrored_field else at
+
 
 func _build() -> void:
 	_background = TextureRect.new()
@@ -2163,13 +2171,19 @@ func _build() -> void:
 
 	var count: int = battle.enemies.size()
 	var rows: int = ceili(count / 2.0)
+	mirrored_field = battle.enemies.any(func(c: Combatant) -> bool:
+			return BossArt.faces_left(BossArt.frames_for(c.state.data)))
 	for i: int in count:
 		var enemy: Combatant = battle.enemies[i]
 		# Two columns, front (right) column first, rows centred on the ground.
 		var at := Vector2(210 - 90 * (i % 2), 196 + 46 * (i / 2) - 23 * (rows - 1))
+		if mirrored_field:
+			# Lower as well, clear of the boss overlay above.
+			at = Vector2(640.0 - at.x, at.y + 18.0)
 		# The red tint marks placeholder enemies only; real art keeps its colours.
-		var enemy_tint: Color = Color.WHITE if enemy.state.data.battle_frames != null else ENEMY_TINT
-		_sprites[enemy] = _sprite(at, Direction8.EAST, enemy_tint, enemy.state.data.battle_frames, enemy.state.data.battle_sprite_height)
+		var frames: SpriteFrames = BossArt.frames_for(enemy.state.data)
+		var enemy_tint: Color = Color.WHITE if frames != null else ENEMY_TINT
+		_sprites[enemy] = _sprite(at, Direction8.EAST, enemy_tint, frames, enemy.state.data.battle_sprite_height)
 		var name_label := _label(ENEMY_COLOR)
 		name_label.add_theme_font_size_override(&"font_size", SMALL_FONT)
 		name_label.add_theme_color_override(&"font_outline_color", NAME_OUTLINE)
@@ -2191,10 +2205,14 @@ func _build() -> void:
 			bar.position = at + Vector2(-15, 15)
 	for member: Combatant in battle.party:
 		var tint: Color = Color.WHITE if member.state.data.battle_frames != null else Color(0.7, 0.9, 1)
-		_sprites[member] = _sprite(PARTY_SPOTS[member.slot], Direction8.WEST, tint,
+		_sprites[member] = _sprite(party_spot(member.slot), Direction8.WEST, tint,
 				member.state.data.battle_frames, member.state.data.battle_sprite_height)
+		# The party's sheets face left; on the left they turn to face right.
+		if mirrored_field:
+			_sprites[member].scale.x = -1.0
 	_stage = CallStage.new()
 	_stage.name = "CallStage"
+	_stage.mirrored = mirrored_field
 	_stage.step_shown.connect(_on_call_step)
 	_stage.finished.connect(_on_call_finished)
 	add_child(_stage)

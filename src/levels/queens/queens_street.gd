@@ -12,11 +12,19 @@ const DRIVE_PROMPT: String = """== start
 -> END
 """
 const OVERHEAD_ALPHA: float = 0.7
+## A map with a table here has traffic (docs/traffic/QUEENS_TRAFFIC.md).
+const TRAFFIC: String = "res://data/traffic/%s.json"
 
 ## Door node name -> the name on its "Enter" prompt.
 @export var door_prompts: Dictionary = {}
 
+## Null where the map has none.
+var traffic: TrafficDirector
+
 var _home_requested: bool = false
+## Where the leader has just been, oldest first, as far back as the last
+## follower walks: they have yet to cover it.
+var _wake := PackedVector2Array()
 
 
 func _ready() -> void:
@@ -46,11 +54,57 @@ func party_feet() -> Array[Rect2]:
 	return out
 
 
+func _physics_process(_delta: float) -> void:
+	if traffic == null or field_party == null or field_party.active().is_empty():
+		return
+	var at: Vector2 = player.global_position
+	if not _wake.is_empty():
+		var moved: float = _wake[-1].distance_to(at)
+		# A door or a jump: the followers snap behind, the old path is done.
+		if moved > 80.0:
+			_wake.clear()
+		elif moved < 8.0:
+			return
+	_wake.append(at)
+	var reach: float = field_party.active()[-1].follow_distance
+	var length: float = 0.0
+	for i: int in range(_wake.size() - 1, 0, -1):
+		length += _wake[i].distance_to(_wake[i - 1])
+		if length >= reach:
+			_wake = _wake.slice(i - 1)
+			break
+
+
+## Walkers on the road count too, and the ground the followers are about to
+## cover, so nothing pulls into their path.
+func _people_in_the_way() -> Array[Rect2]:
+	var out: Array[Rect2] = party_feet()
+	for spot: Vector2 in _wake:
+		out.append(Rect2(spot + Vector2(-18, -16), Vector2(36, 16)))
+	for node: Node in $World/Pedestrians.get_children():
+		out.append(Rect2((node as Node2D).position + Vector2(-10, -8), Vector2(20, 10)))
+	return out
+
+
+func _add_traffic(table: String) -> void:
+	traffic = TrafficDirector.new(table)
+	traffic.name = "Traffic"
+	traffic.people = _people_in_the_way
+	traffic.view_center = func() -> Vector2: return camera.get_screen_center_position()
+	$World.add_child(traffic)
+
+
 ## Flushing sets its own crowd up, after its traffic.
 func _people_the_street() -> void:
 	var crowd := get_node_or_null(^"World/Pedestrians") as PedestrianDirector
 	if crowd == null or crowd.neighborhood == "flushing":
 		return
+	var table: String = TRAFFIC % scene_file_path.get_file().get_basename()
+	if FileAccess.file_exists(table):
+		_add_traffic(table)
+		crowd.traffic = traffic
+		if TrafficDirector.qa_seed != 0:
+			crowd.rng.seed = TrafficDirector.qa_seed
 	crowd.party = party_feet
 	crowd.view = func() -> Vector2: return camera.get_screen_center_position()
 	for feet: Rect2 in party_feet():
