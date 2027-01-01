@@ -23,7 +23,7 @@ SR = 48000
 LOUDNESS = -16.8  # the level of the other V3 cues
 CEILING = -1.5
 rng = np.random.default_rng(2002)
-NAMES = {"A": "A-Refinement", "A2": "A-Refinement-v2", "A3": "A-Refinement-v3", "A4": "A-Refinement-v4", "AP": "A-Piano-alone", "B": "B-Reinterpretation", "C": "C-Clean-Slate"}
+NAMES = {"A": "A-Refinement", "A2": "A-Refinement-v2", "A3": "A-Refinement-v3", "A4": "A-Refinement-v4", "A5": "A-Refinement-v5", "AP": "A-Piano-alone", "B": "B-Reinterpretation", "C": "C-Clean-Slate"}
 
 
 def db(x):
@@ -118,16 +118,16 @@ def channel(name, x, hall):
     return y + reverb(y * send, hall)
 
 
-def bus(x):
+def bus(x, window=0.08, ratio=1.6):
     """Centre the low end and glue gently."""
     side = (x[:, 0] - x[:, 1]) * 0.5
     low = filt(side, "lowpass", 120)
     x = x.copy()
     x[:, 0] -= low
     x[:, 1] += low
-    env = np.sqrt(uniform_filter1d((x ** 2).mean(1), int(0.08 * SR)) + 1e-12)
+    env = np.sqrt(uniform_filter1d((x ** 2).mean(1), int(window * SR)) + 1e-12)
     over = np.maximum(0.0, 20 * np.log10(env / db(-16)))
-    gain = db(-over * (1 - 1 / 1.6))
+    gain = db(-over * (1 - 1 / ratio))
     return x * uniform_filter1d(gain, int(0.05 * SR))[:, None]
 
 
@@ -279,17 +279,17 @@ def shape_v4(stems, at):
 
 
 def straight(key, tracks, hall):
-    bpm, bpb, bars = {"A": (76, 4, 34), "A2": (76, 4, 34), "A3": (76, 4, 34), "A4": (76, 4, 34), "AP": (76, 4, 34), "C": (92, 3, 52)}[key]
+    bpm, bpb, bars = {"A": (76, 4, 34), "A2": (76, 4, 34), "A3": (76, 4, 34), "A4": (76, 4, 34), "A5": (76, 4, 34), "AP": (76, 4, 34), "C": (92, 3, 52)}[key]
     stems = {k: channel(k, v, hall) for k, v in tracks.items()}
-    if key in ("A", "A2", "A3", "A4"):  # the violins sit under the piano here; in C they carry the tune
+    if key in ("A", "A2", "A3", "A4", "A5"):  # the violins sit under the piano here; in C they carry the tune
         stems["violins"] = stems["violins"] * db(-3)
-    if key in ("A2", "A3", "A4"):
+    if key in ("A2", "A3", "A4", "A5"):
         # More bottom, and the beat fades up out of the opening sigh (bars 3-4).
         at = grid(bpm, bpb)
         stems["upright_bass"] *= db(1.5)
         stems["beat_drums"] *= db(-2)
         stems["beat_bass"] *= db(-2)
-        if key in ("A3", "A4"):  # harder: driven drums, a little more of both
+        if key in ("A3", "A4", "A5"):  # harder: driven drums, a little more of both
             x = stems["beat_drums"]
             driven = np.tanh(x * (2.5 / np.abs(x).max()))
             driven *= np.sqrt((x ** 2).mean() / (driven ** 2).mean())
@@ -300,7 +300,7 @@ def straight(key, tracks, hall):
             ramp = np.clip((np.arange(len(x)) - at(3)) / (at(5) - at(3)), 0, 1)[:, None]
             muffled = filt(x, "lowpass", 900)
             stems[name] = (muffled * (1 - ramp) + x * ramp) * np.sqrt(ramp)
-    if key == "A4":
+    if key in ("A4", "A5"):
         shape_v4(stems, grid(bpm, bpb))
     return stems, grid(bpm, bpb)(bars + 1)
 
@@ -338,7 +338,8 @@ def build(key, folder, out, hall):
     else:
         stems, loop = straight(key, tracks, hall)
         mix = sum(stems.values())
-    mix = bus(filt(mix, "highpass", 28))
+    # A5: ride the level slowly, so the compressor no longer ducks around each drum hit.
+    mix = bus(filt(mix, "highpass", 28), *((0.6, 1.3) if key == "A5" else ()))
     # The loop master folds the tail back over bar 1, so the game can repeat it.
     tail = mix[loop:]
     looped = mix[:loop].copy()

@@ -372,6 +372,70 @@ def concept_c():
     return s
 
 
+# --------------------------------- A5: A4 with one groove for the rhythm section
+def regroove(src, dst):
+    """Retime A4's rhythm parts only. Notes, velocities and melodic tracks stay.
+
+    A4 swung the hats to 0.6 of the beat against straight comp, bass and kick
+    (a 79 ms flam), let snare and hat drift apart, doubled the snare at the
+    bar 24 fill and left the beat's bass off the kick in even-numbered bars.
+    """
+    swing, back = 0.53, 0.015  # off-beat position; backbeat lay-back (12 ms)
+    mid = mido.MidiFile(src)
+    for tr in mid.tracks:
+        if tr.name not in ("beat_drums", "beat_bass", "upright_bass", "piano_left"):
+            continue
+        tick, open_notes, notes, meta = 0, {}, [], []
+        for msg in tr:
+            tick += msg.time
+            if msg.type == "note_on" and msg.velocity:
+                open_notes.setdefault(msg.note, []).append((tick, msg))
+            elif msg.type in ("note_on", "note_off"):
+                start, on = open_notes[msg.note].pop(0)
+                notes.append([start / PPQ, (tick - start) / PPQ, on.note, on.velocity, on.channel])
+            elif msg.type != "end_of_track":
+                meta.append(msg.copy(time=0))
+        first_bar = 3 if tr.name.startswith("beat_") else 9
+        out, rolls = [], {}
+        for beat, dur, num, vel, ch in sorted(notes):
+            grid = round(beat * 4) / 4
+            bar, pos = int(grid // 4) + 1, grid % 4
+            if bar < first_bar or bar > 32:  # the opening and the ending, as played
+                out.append((beat, dur, num, vel, ch))
+                continue
+            # The ghost snare under the fill's first backbeat.
+            if tr.name == "beat_drums" and bar == 24 and num == 38 and pos == 3.0 and vel < 80:
+                continue
+            if tr.name == "beat_bass" and bar % 2 == 0:  # follow the kick
+                if pos == 0.75:
+                    grid, pos, dur = grid + 1.0, 1.75, 0.45
+                elif pos == 2.5:
+                    grid, pos, dur = grid - 0.25, 2.25, 1.45
+            at = grid
+            if pos % 1 == 0.5 and not (bar == 24 and pos == 3.5):  # the fill stays even
+                at += swing - 0.5
+            if tr.name == "beat_drums" and pos in (1.0, 3.0):
+                at += back
+            if tr.name == "piano_left":  # keep the small upward roll
+                k = rolls.get(grid, 0)
+                rolls[grid] = k + 1
+                at += 0.012 * k
+            out.append((at, dur, num, vel, ch))
+        events = []
+        for beat, dur, num, vel, ch in out:
+            start = round(beat * PPQ)
+            events.append((start, 1, num, vel, ch))
+            events.append((start + max(30, round(dur * PPQ)), 0, num, 0, ch))
+        tr.clear()
+        tr.extend(meta)
+        now = 0
+        for t, on, num, vel, ch in sorted(events, key=lambda e: (e[0], e[1])):
+            tr.append(mido.Message("note_on" if on else "note_off", channel=ch,
+                                   note=num, velocity=vel, time=t - now))
+            now = t
+    mid.save(dst)
+
+
 CONCEPTS = {"A": concept_a, "A2": concept_a2, "A4": concept_a4, "AP": concept_ap, "B": concept_b, "C": concept_c}
 
 if __name__ == "__main__":
@@ -382,3 +446,4 @@ if __name__ == "__main__":
         song.save(out / f"{key}.mid")
         print(key, song.bpm, "BPM", song.bars, "bars",
               f"{song.bars * song.bpb * 60 / song.bpm:.1f}s", list(song.tracks))
+    regroove(out / "A4.mid", out / "A5.mid")
