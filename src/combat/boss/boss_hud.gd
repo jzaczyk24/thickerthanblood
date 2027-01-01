@@ -2,7 +2,7 @@ class_name BossHud
 extends Control
 ## The Gantry Plaza overlay on the combat scene (ADR 0021): one health bar
 ## per movement (the current one live, broken ones empty, later ones full),
-## the movement's title, the expression portraits (Volkov left, Sergio
+## the movement's title, the expression portraits (Sergio left, Volkov
 ## right, eight beats in order), Volkov's announced move and who it's aimed
 ## at (in words, never color alone), and the stall report with its way out.
 ## It also keeps the score in step: each movement's cue, its repeatable
@@ -21,11 +21,13 @@ const BAR_SIZE := Vector2(86, 5)
 const TOP: float = 85.0
 ## Width the announced move wraps at, short of Volkov's portrait (x 300).
 const INTENT_WIDTH: float = 280.0
+## The column's left margin; on a swapped field it sits this far from the right.
+const MARGIN: float = 12.0
 const ALERT := Color(1, 0.45, 0.35)
 const TITLE := Color(1, 0.88, 0.45)
 const STALL_OPTIONS: PackedStringArray = ["Keep fighting", "Retry from the pre-fight save", "Return to Queens"]
 const STALL_CHOICES: Array[StringName] = [&"keep", &"retry", &"leave"]
-## Seconds the right portrait stays on Alex before Sergio's smile (III).
+## Seconds the left portrait stays on Alex before Sergio's smile (III).
 const ALEX_CUT: float = 1.2
 
 var combat: CombatScene
@@ -43,6 +45,9 @@ var _staging: Label
 var _sergio_face: TextureRect
 var _viktor_face: TextureRect
 var _marks: Dictionary[Combatant, Label] = {}
+## The column's left edge: the left of the screen, or the right when the
+## party stands on the left.
+var _left: float = MARGIN
 var _stall: PanelContainer
 var _stall_text: Label
 var _stall_menu: Label
@@ -74,9 +79,11 @@ func setup(scene: CombatScene, boss: BossKit) -> void:
 
 
 func _build() -> void:
-	var x: float = 12.0
+	var mirrored: bool = combat.mirrored_field
+	_left = 640.0 - MARGIN - INTENT_WIDTH if mirrored else MARGIN
+	var x: float = _left
 	_plate = ColorRect.new()
-	_plate.position = Vector2(6, TOP)
+	_plate.position = Vector2(x - 6.0, TOP)
 	_plate.color = Color(0.045, 0.055, 0.15, 0.89)
 	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_plate)
@@ -112,8 +119,9 @@ func _build() -> void:
 	_state = _label(Color(0.85, 0.88, 1.0), 8)
 	_state.position = Vector2(x, 134)
 	add_child(_state)
-	_sergio_face = _portrait(Vector2(364, 88))
-	_viktor_face = _portrait(Vector2(300, 88))
+	# Clear of the party's heads on a swapped field.
+	_sergio_face = _portrait(Vector2(220 if mirrored else 300, 88))
+	_viktor_face = _portrait(Vector2(284 if mirrored else 364, 88))
 	_viktor_face.flip_h = false
 	_staging = _label(Color(0.95, 0.95, 1), 10)
 	_staging.position = Vector2(200, 146)
@@ -124,7 +132,8 @@ func _build() -> void:
 	for member: Combatant in combat.battle.party:
 		var mark := _label(ALERT, 9)
 		mark.text = "TARGET"
-		mark.position = CombatScene.PARTY_SPOTS[member.slot] + Vector2(-66, -34)
+		# Beside them, on the boss's side.
+		mark.position = combat.party_spot(member.slot) + Vector2(26 if mirrored else -66, -34)
 		mark.visible = false
 		add_child(mark)
 		_marks[member] = mark
@@ -170,9 +179,11 @@ func _portrait(at: Vector2) -> TextureRect:
 	return face
 
 
-## The overlay's left column, for keeping popups off it.
-func right_edge() -> float:
-	return _intent.position.x + INTENT_WIDTH
+## Whether [param x] is under the overlay's column, for keeping popups off it.
+func covers(x: float) -> bool:
+	if _left > MARGIN:
+		return x > _plate.position.x - 40.0
+	return x < _intent.position.x + INTENT_WIDTH
 
 
 func bottom_edge() -> float:

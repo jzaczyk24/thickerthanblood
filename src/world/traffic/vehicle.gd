@@ -19,8 +19,12 @@ var speed: float = 0.0
 var cruise: float = 100.0
 ## Seconds still to stand before pulling away.
 var dwell: float = 0.0
-## Holds the crossing.
+## Holds a crossing: which one.
 var reserved: bool = false
+var holding: String = ""
+## The road's two ends along the way it goes, map px: nothing of it is drawn
+## past them. Zero leaves it whole.
+var clip := Vector2.ZERO
 ## Its pass-by sound has been decided.
 var sounded: bool = false
 
@@ -66,10 +70,27 @@ func footprint() -> Rect2:
 	return Rect2(position - _footprint() / 2.0, _footprint())
 
 
+## The art, cut off where the road ends.
+func _draw_art() -> void:
+	var at := Rect2(-_pivot, _texture.get_size())
+	if clip != Vector2.ZERO:
+		var seen := Rect2(at)
+		if heading in ["e", "w"]:
+			seen = at.intersection(Rect2(clip.x - position.x, at.position.y, clip.y - clip.x, at.size.y))
+		else:
+			# Going up the map the roof stands above the road's end.
+			seen = at.intersection(Rect2(at.position.x, clip.x - height - position.y, at.size.x, clip.y - clip.x + height))
+		if not seen.has_area():
+			return
+		draw_texture_rect_region(_texture, seen, Rect2(seen.position - at.position, seen.size))
+		return
+	draw_texture(_texture, -_pivot)
+
+
 func _draw() -> void:
 	var floor_size: Vector2 = _footprint()
 	if _texture != null:
-		draw_texture(_texture, -_pivot)
+		_draw_art()
 		return
 	draw_rect(Rect2(-floor_size / 2.0 + Vector2(4, 6), floor_size - Vector2(8, 6)), Color(0.08, 0.05, 0.12, 0.45))
 	var ink := Color("1d1826")

@@ -1,0 +1,6 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/queens/next_tenant.png" id="1"]
+
+[resource]
+animations = [{"frames":[{"duration":1.0,"texture":ExtResource("1")}],"loop":true,"name":&"idle_s","speed":8.0}]

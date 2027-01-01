@@ -97,10 +97,12 @@ func _initialize() -> void:
 
 	# The wrestling ladder. Fold the World on the first title win.
 	var before: StringName = &""
+	# The Stag Lodge ring: house backdrop for the rungs, the belt's for the title.
+	var house: Texture2D = load("res://assets/environment/stag_lodge/battle.png")
 	for i: int in wrestlers.size():
 		var id_: StringName = StringName("wrestling_bout_%d" % (i + 1))
 		var bout := _challenge(id_, "Underground card · bout %d" % (i + 1), &"bout", "Queens",
-				"Promoter", _encounter(String(id_), [wrestlers[i]], true, false))
+				"Promoter", _encounter(String(id_), [wrestlers[i]], true, false, house))
 		bout.rule_text = "One on one."
 		if before != &"":
 			bout.requires_challenges = [before]
@@ -110,7 +112,8 @@ func _initialize() -> void:
 		_save(bout, bout.resource_path)
 		before = id_
 	var title := _challenge(&"wrestling_championship", "Underground championship", &"championship", "Queens",
-			"Promoter", _encounter("wrestling_championship", [champion], true, false))
+			"Promoter", _encounter("wrestling_championship", [champion], true, false,
+			load("res://assets/environment/stag_lodge/title.png")))
 	title.rule_text = "One on one, for the belt."
 	title.requires_challenges = [before]
 	title.reward_items = [load(GRAILS + "fold_the_world.tres") as ItemData]
@@ -210,13 +213,16 @@ func _challenge(id_: StringName, title: String, kind: StringName, where: String,
 	return challenge
 
 
-func _encounter(id_: String, foes: Array[CharacterData], solo: bool, no_items: bool) -> EncounterData:
+func _encounter(id_: String, foes: Array[CharacterData], solo: bool, no_items: bool, backdrop: Texture2D = null) -> EncounterData:
 	var fight := EncounterData.new()
 	fight.id = StringName("challenge_" + id_)
 	fight.enemies = foes
 	fight.friendly = true
 	fight.solo = solo
 	fight.no_items = no_items
+	fight.backdrop = backdrop
+	# The ring's mat starts below the usual spots.
+	fight.party_drop = 46.0 if backdrop != null else 0.0
 	_save(fight, ENCOUNTERS + id_ + ".tres")
 	return fight
 

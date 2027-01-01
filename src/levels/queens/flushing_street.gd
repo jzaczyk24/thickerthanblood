@@ -13,7 +13,6 @@ const OVERLAY: String = "res://src/dev/flushing_overlay.gd"
 ## west and further east, clear of one another and the pole.
 const BESIDE: Array[Vector2] = [Vector2(52, 0), Vector2(-48, 4), Vector2(104, 0)]
 
-var traffic: TrafficDirector
 var layout: Dictionary = {}
 
 
@@ -42,20 +41,8 @@ func _ready() -> void:
 		add_child(overlay)
 
 
-## Walkers on the road count too.
-func _people_in_the_way() -> Array[Rect2]:
-	var out: Array[Rect2] = party_feet()
-	for node: Node in $World/Pedestrians.get_children():
-		out.append(Rect2((node as Node2D).position + Vector2(-10, -8), Vector2(20, 10)))
-	return out
-
-
 func _set_up_traffic(bus_leaving: bool) -> void:
-	traffic = TrafficDirector.new()
-	traffic.name = "Traffic"
-	traffic.people = _people_in_the_way
-	traffic.view_center = func() -> Vector2: return camera.get_screen_center_position()
-	$World.add_child(traffic)
+	_add_traffic(TrafficDirector.DATA)
 	if bus_leaving:
 		traffic.stage_bus()
 

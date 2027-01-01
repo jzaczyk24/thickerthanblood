@@ -29,3 +29,18 @@ arrivals = Array[Dictionary]([{
 "spawn": "car"
 }])
 music_cue = &"malba_sunday"
+interiors = {
+"res://src/levels/malba/rooms/gate.tscn": "distefano_house",
+"res://src/levels/malba/rooms/driveway.tscn": "distefano_house",
+"res://src/levels/malba/rooms/garden.tscn": "distefano_house",
+"res://src/levels/malba/rooms/terrace.tscn": "distefano_house",
+"res://src/levels/malba/rooms/foyer.tscn": "distefano_house",
+"res://src/levels/malba/rooms/office.tscn": "distefano_house",
+"res://src/levels/malba/rooms/dining_room.tscn": "distefano_house",
+"res://src/levels/malba/rooms/sitting_room.tscn": "distefano_house",
+"res://src/levels/malba/rooms/landing.tscn": "distefano_house",
+"res://src/levels/malba/rooms/alex_room.tscn": "distefano_house",
+"res://src/levels/malba/rooms/sergio_room.tscn": "distefano_house",
+"res://src/levels/malba/rooms/primary_bedroom.tscn": "distefano_house",
+"res://src/levels/malba/rooms/kitchen.tscn": "distefano_house"
+}

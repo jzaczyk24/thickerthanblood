@@ -127,7 +127,10 @@ func test_the_car_drives_to_each_venue_and_its_door_lets_out_there() -> void:
 func test_the_parked_car_drives_home_and_malbas_gate_opens() -> void:
 	tree.change_scene_to_file(WhitestoneStreet.WEST_LEVEL)
 	var home: WhitestoneStreet = await _wait_for(WhitestoneStreet.WEST_LEVEL) as WhitestoneStreet
-	home.car_stops.drive_to_queens(&"malba")
+	assert_true(home.car_stops != null)
+	# The drive leads to the estate now (test_malba_estate.gd); the grounds
+	# blockout stays for saves made in it.
+	tree.change_scene_to_file(_street("malba"))
 	var level: QueensStreet = await _wait_for(_street("malba")) as QueensStreet
 	var shut: CollisionShape2D = level.get_node("World/Gate/Body/Base1")
 	assert_true(not shut.disabled, "the gate starts closed")
@@ -290,15 +293,18 @@ func test_lic_overlook_walk_and_return() -> void:
 	if deck == null:
 		return
 	var player: Player = deck.get_node("World/Player")
-	assert_true(player.test_move(player.global_transform, Vector2(0, -150)), "rail stops the party")
+	# GP01: the single overlook is now the park's approach on 49th Avenue.
+	assert_true(player.test_move(player.global_transform, Vector2(0, -150)), "buildings and curb stop the party")
+	for distance: int in [-200, 200]:
+		assert_true(not player.test_move(player.global_transform, Vector2(distance, 0)), "open street")
 	for distance: int in [-400, 400]:
-		assert_true(not player.test_move(player.global_transform, Vector2(distance, 0)), "open boardwalk")
+		assert_true(player.test_move(player.global_transform, Vector2(distance, 0)), "walls at the sides")
 	assert_true(GameState.encounter == null)
 	Input.action_press(&"move_down")
 	outside = await _wait_for(street) as QueensStreet
 	Input.action_release(&"move_down")
 	await physics_frames(6)
-	assert_eq(tree.current_scene, outside, "no bounce on 48th Ave")
+	assert_eq(tree.current_scene, outside, "no bounce on 49th Ave")
 
 
 func test_lic_warehouse_stock_and_relocation_board() -> void:

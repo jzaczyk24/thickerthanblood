@@ -1,13 +1,16 @@
 [gd_resource type="Resource" script_class="EncounterData" format=3]
 
-[ext_resource type="Script" path="res://src/stats/character_data.gd" id="1_a7ng7"]
-[ext_resource type="Resource" path="res://data/enemies/challenges/wrestler_1.tres" id="2_a6vab"]
-[ext_resource type="Script" path="res://src/items/item_data.gd" id="3_rgu5f"]
-[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="4_ewuoy"]
+[ext_resource type="Texture2D" path="res://assets/environment/stag_lodge/battle.png" id="1_a6vab"]
+[ext_resource type="Script" path="res://src/stats/character_data.gd" id="2_rgu5f"]
+[ext_resource type="Resource" path="res://data/enemies/challenges/wrestler_1.tres" id="3_ewuoy"]
+[ext_resource type="Script" path="res://src/items/item_data.gd" id="4_pyn3a"]
+[ext_resource type="Script" path="res://src/combat/encounter_data.gd" id="5_sujgv"]
 
 [resource]
-script = ExtResource("4_ewuoy")
+script = ExtResource("5_sujgv")
 id = &"challenge_wrestling_bout_1"
-enemies = Array[ExtResource("1_a7ng7")]([ExtResource("2_a6vab")])
+enemies = Array[ExtResource("2_rgu5f")]([ExtResource("3_ewuoy")])
 friendly = true
 solo = true
+backdrop = ExtResource("1_a6vab")
+party_drop = 46.0

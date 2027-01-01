@@ -102,7 +102,7 @@ func ask() -> void:
 ## flags travel untouched: they are all in [code]GameState[/code].
 func ride() -> void:
 	var to: Dictionary = find(stop["to"])
-	if to.is_empty():
+	if to.is_empty() or TransitInsert.running():
 		return
 	if to["id"] == "flushing":
 		GameState.set_flag(BY_BUS_FLAG)
@@ -112,4 +112,6 @@ func ride() -> void:
 	GameState.has_return_point = false
 	if level.is_inside_tree():
 		just_arrived = true
-		level.get_tree().change_scene_to_file.call_deferred(to["scene"])
+		var tree: SceneTree = level.get_tree()
+		TransitInsert.depart(tree, "q14:%s>%s" % [stop["id"], to["id"]], "Q14", String(to["id"]),
+				tree.change_scene_to_file.bind(String(to["scene"])))

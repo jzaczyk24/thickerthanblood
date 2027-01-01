@@ -13,6 +13,8 @@ const PAINT := Color(0.86, 0.84, 0.70)
 const PAVING := Color(0.55, 0.50, 0.45)
 const LAWN := Color(0.28, 0.42, 0.24)
 const WATER := Color(0.20, 0.31, 0.44)
+## Height of the upper storey strips.
+const UPPER: float = 96.0
 const GLASS := Color(0.16, 0.20, 0.28)
 ## Per style: roof colours, then wall colours.
 const STYLES: Dictionary = {
@@ -42,7 +44,14 @@ const STYLES: Dictionary = {
 @export var notes: Array[Dictionary] = []
 
 
+## Held here: a texture loaded inside a draw call is freed before it shows.
+var _upper: Texture2D
+
+
 func _ready() -> void:
+	var upper: String = "res://assets/environment/%s/upper_wall.png" % style
+	if ResourceLoader.exists(upper):
+		_upper = load(upper)
 	var base := _piece(Rect2(Vector2.ZERO, size), _draw_base)
 	base.name = "Base"
 	for rect: Rect2 in streets:
@@ -220,6 +229,7 @@ func _draw_block(node: Node2D, part: Rect2, whole: Rect2) -> void:
 			var source := Rect2(offset / 576.0 * row.get_width(), 0, width / 576.0 * row.get_width(), row.get_height())
 			node.draw_texture_rect_region(row, Rect2(start, part.end.y - height, width, height), source)
 			start += width
+		_draw_upper(node, part, whole, height)
 		return
 	var tall: float = minf(3 * TILE, whole.size.y)
 	var at: float = part.position.x
@@ -236,6 +246,25 @@ func _draw_block(node: Node2D, part: Rect2, whole: Rect2) -> void:
 			w += 34.0
 		node.draw_rect(face, Color(0, 0, 0, 0.35), false, 2.0)
 		at += wide
+
+
+## An extra upper storey on some lots above the row, so the roofline varies:
+## a whole 384 px strip or one 96 px bay, fixed by where it stands.
+func _draw_upper(node: Node2D, part: Rect2, whole: Rect2, below: float) -> void:
+	if _upper == null or whole.size.y < below + UPPER:
+		return
+	var strip: Texture2D = _upper
+	var at: float = whole.position.x
+	while at < minf(part.end.x, whole.end.x):
+		var pick: int = absi(hash(Vector2i(int(at / TILE), int(whole.end.y / TILE))))
+		var wide: float = [384.0, 96.0, 96.0, 0.0][pick % 4]
+		var left: float = maxf(at, part.position.x)
+		var right: float = minf(at + wide, minf(part.end.x, whole.end.x))
+		if wide > 0.0 and right > left:
+			var bay: float = 0.0 if wide > 96.0 else float((pick / 4) % 4) * 96.0
+			node.draw_texture_rect_region(strip, Rect2(left, part.end.y - below - UPPER, right - left, UPPER),
+					Rect2(bay + left - at, 0.0, right - left, UPPER))
+		at += maxf(wide, 96.0) + 96.0
 
 
 func _draw_over(node: Node2D, _rect: Rect2) -> void:

@@ -2,6 +2,7 @@ extends "res://tools/build_whitestone.gd"
 ## Shared walk-in room shell. Dimensions and collision limits are in game pixels.
 const VENUE_DIR := "res://src/levels/queens/"
 const SHOP_DATA: String = "res://tools/data/queens_shops.json"
+const QUEENS_CAST: String = "res://assets/characters/queens/%s_frames.tres"
 const COUNTER_SCRIPT: String = "res://src/levels/queens/queens_counter_room.gd"
 
 
@@ -18,7 +19,7 @@ func _shop(id: String, area: String, cue: StringName, atlas: String, tile: int,
 	_begin(id.to_pascal_case(), ROOM_SCRIPT if spec.is_empty() else COUNTER_SCRIPT, size)
 	if not spec.is_empty():
 		_root.set(&"shop", _stock(id, spec))
-		_root.set(&"staff_frames", load(TOWNSFOLK % spec["look"]))
+		_root.set(&"staff_frames", load(QUEENS_CAST % id))
 		_root.set(&"staff_at", Vector2(spec["x"], spec["top"]))
 		_root.set(&"counter_y", counter)
 	_root.set(&"music_cue", cue)

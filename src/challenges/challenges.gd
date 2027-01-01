@@ -9,6 +9,10 @@ extends RefCounted
 const DIR: String = "res://data/challenges/"
 const PREFIX: String = "challenge_"
 const COMBAT_SCENE: String = "res://src/combat/combat_scene.tscn"
+## The Stag Lodge ring bell, struck once as a card bout opens (STAG_LODGE.md).
+const BELL: AudioStream = preload("res://assets/audio/stag_lodge/bell.wav")
+const BELL_CUE: StringName = &"stag_lodge_bell"
+const BELL_PREFIX: String = "wrestling_"
 
 static var _cache: Array[ChallengeData] = []
 ## Lines to play when the level loads after a challenge fight.
@@ -138,6 +142,8 @@ static func begin_requested(tree: SceneTree, player: Node2D) -> bool:
 		facing = value
 	if not begin(id, player.global_position, facing):
 		return false
+	if String(id).begins_with(BELL_PREFIX):
+		Sfx.play_stream(tree, BELL, BELL_CUE)
 	tree.change_scene_to_file.call_deferred(COMBAT_SCENE)
 	return true
 

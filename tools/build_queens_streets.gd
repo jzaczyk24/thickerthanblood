@@ -164,6 +164,7 @@ func _streets(data: Dictionary) -> Dictionary:
 				"at": Vector2(ends[note["street"]].y + 5, ends[note["at"]].x - 1) * TILE})
 	_extras(data, plan, rects)
 	_buildings(data, plan, rects)
+	_clear_fronts(plan)
 	_car(data, plan, rects)
 	plan["seconds"] = Vector2((columns[-1] - columns[0]) / TILES_PER_SECOND, (rows[-1] - rows[0]) / TILES_PER_SECOND)
 	plan["metres_per_tile"] = 1.0 / per_metre
@@ -235,6 +236,24 @@ func _extras(data: Dictionary, plan: Dictionary, rects: Dictionary[String, Rect2
 				var foot := Vector2(road.position.x + STREET / 2.0, at) if down else Vector2(at, road.position.y + 1.25)
 				plan["art"].append({"scene": span["art"], "name": "Elevated%d" % plan["art"].size(), "at": foot * TILE, "overhead": true})
 			at += int(span["every"])
+
+
+## An elevated bay whose column would stand in front of a shop on the same
+## kerb moves to straddle it: the columns are wider apart than a front.
+static func _clear_fronts(plan: Dictionary) -> void:
+	for bay: Dictionary in plan["art"]:
+		if not bay.get("overhead", false):
+			continue
+		for front: Dictionary in plan["art"]:
+			if not front.has("door_x"):
+				continue
+			var rise: float = bay["at"].y - front["at"].y
+			if rise < 0.0 or rise > 96.0:
+				continue
+			var half: float = float(front.get("width", 224.0)) / 2.0 + 16.0
+			if [-142.0, 142.0].any(func(x: float) -> bool: return absf(bay["at"].x + x - front["at"].x) < half):
+				bay["at"] = Vector2(front["at"].x, bay["at"].y)
+				break
 
 
 ## Each listed shopfront, on the north side of an avenue (art faces south) or
@@ -510,6 +529,10 @@ func _save(data: Dictionary, plan: Dictionary) -> bool:
 	hood.music_cue = StringName(String(data["music"]))
 	hood.maps[id] = {"scene": scene_path, "blockout": "", "origin": Vector2i.ZERO, "size": size}
 	hood.streets.assign(plan["streets"])
+	# Rooms built elsewhere that belong to a place here (the Malba estate).
+	for place_id: String in data.get("rooms", {}):
+		for room: String in data["rooms"][place_id]:
+			hood.interiors[room] = place_id
 	for place: Dictionary in plan["places"]:
 		hood.places.append({"id": place["id"], "name": place["name"], "kind": place["kind"], "map": id,
 				"cell": place["cell"], "interior": place.get("interior", "")})

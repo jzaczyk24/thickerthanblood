@@ -13,7 +13,8 @@ extends Resource
 @export var neighborhood: StringName = &""
 ## An arrival id in that neighborhood's table; empty for its first.
 @export var arrival: StringName = &""
-## Where to go when there is no neighborhood (a venue driven straight into).
+## Where to go when there is no neighborhood (a venue driven straight into),
+## or instead of the neighborhood's arrival when set with one.
 @export_file("*.tscn") var scene: String = ""
 @export var spawn: StringName = &"entrance"
 ## True when an interior of the same name exists in the venues folder.
