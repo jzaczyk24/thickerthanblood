@@ -16,14 +16,41 @@ const VOLKOV: Dictionary[StringName, String] = {
 }
 ## The chapter renders, left to right on the source sheet.
 const CHAPTER: Array[StringName] = [&"foreman", &"boxer", &"burgundy", &"umbrella"]
+## Challenge 01's opponents (docs/bosses/CHALLENGE_01.md), by enemy id. Wired
+## here, not into data/enemies/challenges, which the builder regenerates.
+const CHALLENGE: Array[StringName] = [&"retired_boxer", &"sparring_partner", &"wrestler_1", &"wrestler_2",
+		&"wrestler_3", &"wrestling_champion", &"mastery_whitestone", &"mastery_flushing_1"]
+const CHALLENGE_DIR: String = DIR + "challenge01/"
 
 
 ## The battle frames [param data] wears: the approved render where there is
 ## one, otherwise its own.
 static func frames_for(data: CharacterData) -> SpriteFrames:
+	if CHALLENGE.has(data.id):
+		return load(CHALLENGE_DIR + String(data.id) + ".tres") as SpriteFrames
 	if VOLKOV.has(data.id) and data.battle_frames != null:
 		return load(DIR + VOLKOV[data.id] + ".tres") as SpriteFrames
 	return data.battle_frames
+
+
+## The height of the cell [param data] stands in: its feet are at the bottom.
+static func height_for(data: CharacterData) -> int:
+	if CHALLENGE.has(data.id):
+		return int(frames_for(data).get_frame_texture(&"idle_e", 0).get_size().y)
+	return data.battle_sprite_height if data.battle_frames != null else 48
+
+
+## The turn-order face: the character's own portrait, else for a Challenge 01
+## opponent a crop of the battle pose (their portrait art is for speaking).
+static func face_for(data: CharacterData) -> Texture2D:
+	if data.portrait == null and CHALLENGE.has(data.id):
+		return load(CHALLENGE_DIR + String(data.id) + "_face.png") as Texture2D
+	return data.portrait
+
+
+## Challenge 01's portrait of [param id] for the development gallery, or null.
+static func preview_portrait(id: StringName) -> Texture2D:
+	return load(CHALLENGE_DIR + String(id) + "_portrait.png") as Texture2D if CHALLENGE.has(id) else null
 
 
 static func chapter_frames(id: StringName) -> SpriteFrames:

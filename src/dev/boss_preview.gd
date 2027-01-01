@@ -14,6 +14,8 @@ const FINALE: String = "res://src/levels/gantry/gantry_finale.tscn"
 const STAND_IN: String = "res://data/enemies/challenges/wrestling_champion.tres"
 const OPTIONS: PackedStringArray = ["Retry", "Back to the Boss Gallery"]
 const PRESET: StringName = &"main_story"
+## For a bout that wants an improvised weapon.
+const IMPROVISED: String = "res://data/equipment/weapons/ordinary/steering_wheel_lock.tres"
 
 ## Seconds between turns (tests set 0).
 static var turn_delay: float = 0.9
@@ -91,6 +93,7 @@ func _start_fight() -> void:
 		# The chapter previews bring everyone; a bout brings whom it names.
 		if Slices.CHAPTER_PREVIEWS.has(id) or (not encounter.solo and encounter.allies.has(member.data.id)):
 			allies.append(member)
+	_apply_rules(Challenges.for_encounter(encounter), setup)
 	combat = COMBAT.instantiate() as CombatScene
 	combat.turn_delay = turn_delay
 	combat.backdrop = encounter.backdrop
@@ -101,6 +104,20 @@ func _start_fight() -> void:
 	combat.finished.connect(func(_outcome: Battle.Outcome) -> void: _ask())
 	MusicManager.enter_battle(encounter.music_cue)
 	add_child(combat)
+
+
+## A bout's weapon rule holds in its preview too: bare hands, or something
+## improvised in Sergio's hand.
+func _apply_rules(challenge: ChallengeData, setup: GantrySetup) -> void:
+	if challenge == null:
+		return
+	var sergio: CharacterState = setup.members[0]
+	if challenge.bare_hands:
+		sergio.unequip(EquipmentData.Slot.WEAPON)
+	if challenge.required_family >= 0:
+		var weapon: EquipmentData = load(IMPROVISED)
+		setup.party.acquire(weapon)
+		setup.party.equip(sergio, weapon, EquipmentData.Slot.WEAPON)
 
 
 ## The fight is over: again, or back.

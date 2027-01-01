@@ -86,7 +86,9 @@ static func challenge_entries() -> Array[Dictionary]:
 	for file: String in ResourceLoader.list_directory(CHALLENGE_DIR):
 		if file.ends_with(".tres"):
 			var name: String = file.trim_suffix(".tres")
-			out.append({"id": StringName("bp_" + name), "label": name.capitalize()})
+			var encounter: EncounterData = load(CHALLENGE_DIR + file) as EncounterData
+			out.append({"id": StringName("bp_" + name), "label": name.capitalize(),
+					"foe": encounter.enemies[0]})
 	return out
 
 

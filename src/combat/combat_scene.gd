@@ -2015,7 +2015,7 @@ func _show_order(order: Array[Combatant], previewing: bool) -> void:
 		var who: Combatant = order[i]
 		var face: TextureRect = panel.get_node(^"Face") as TextureRect
 		var initial: Label = panel.get_node(^"Initial") as Label
-		var portrait: Texture2D = who.state.data.portrait
+		var portrait: Texture2D = BossArt.face_for(who.state.data)
 		face.texture = portrait
 		face.visible = portrait != null
 		initial.visible = portrait == null
@@ -2097,7 +2097,7 @@ func _point_at(target: Combatant) -> void:
 
 
 func _sprite_height(c: Combatant) -> int:
-	return c.state.data.battle_sprite_height if c.state.data.battle_frames != null else 48
+	return BossArt.height_for(c.state.data)
 
 
 func _flash(target: Combatant, hurt: bool) -> void:
@@ -2178,12 +2178,20 @@ func _build() -> void:
 		# Two columns, front (right) column first, rows centred on the ground.
 		var at := Vector2(210 - 90 * (i % 2), 196 + 46 * (i / 2) - 23 * (rows - 1))
 		if mirrored_field:
-			# Lower as well, clear of the boss overlay above.
-			at = Vector2(640.0 - at.x, at.y + 18.0)
+			at.x = 640.0 - at.x
+			# Lower as well where the boss overlay is, to clear it.
+			if battle.enemies.any(func(c: Combatant) -> bool: return c.state.data.kit is BossKitData):
+				at.y += 18.0
 		# The red tint marks placeholder enemies only; real art keeps its colours.
 		var frames: SpriteFrames = BossArt.frames_for(enemy.state.data)
 		var enemy_tint: Color = Color.WHITE if frames != null else ENEMY_TINT
-		_sprites[enemy] = _sprite(at, Direction8.EAST, enemy_tint, frames, enemy.state.data.battle_sprite_height)
+		# On a swapped field those without left-facing art turn round: the
+		# placeholder walks the other way, a drawn east-facing sheet mirrors.
+		var turn: bool = mirrored_field and not BossArt.faces_left(frames)
+		_sprites[enemy] = _sprite(at, Direction8.WEST if turn and frames == null else Direction8.EAST,
+				enemy_tint, frames, BossArt.height_for(enemy.state.data))
+		if turn and frames != null:
+			_sprites[enemy].scale.x = -1.0
 		var name_label := _label(ENEMY_COLOR)
 		name_label.add_theme_font_size_override(&"font_size", SMALL_FONT)
 		name_label.add_theme_color_override(&"font_outline_color", NAME_OUTLINE)

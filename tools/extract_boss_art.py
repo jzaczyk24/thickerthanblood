@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Cuts the approved boss renders (source/art/boss_review, never modified) into
-individual transparent sprites and builds the battle sheets in assets/bosses/.
+"""Cuts the approved boss renders (source/art/boss_review and
+source/art/challenge_01, never modified) into individual transparent sprites
+and builds the battle sheets in assets/bosses/.
 
     python3 tools/extract_boss_art.py
     godot --headless --path . --import
@@ -39,6 +40,26 @@ VIKTOR = [
     ("volkov_iii", ["idle", "guard", "strike", "hit", "shout", "lunge", "winded", "down"], ["idle", "winded"]),
 ]
 
+# Challenge 01: opponent id -> (battle height in pixels, head centre and size
+# for the turn-order face, as fractions of the figure's height). Each sheet was
+# rendered to fill its frame, so heights are set per figure, not by one factor.
+CHALLENGE = {
+    "retired_boxer": (58, (0.30, 0.11, 0.22)),
+    "sparring_partner": (60, (0.31, 0.11, 0.21)),
+    "wrestler_1": (66, (0.39, 0.165, 0.24)),
+    "wrestler_2": (70, (0.35, 0.18, 0.23)),
+    "wrestler_3": (68, (0.35, 0.16, 0.24)),
+    "wrestling_champion": (70, (0.37, 0.12, 0.23)),
+    "mastery_whitestone": (59, (0.375, 0.115, 0.22)),
+    "mastery_flushing_1": (60, (0.39, 0.12, 0.23)),
+}
+FACE = 32
+PREVIEW = 160  # portrait as the development gallery shows it
+# Dialogue speakers who are an opponent: id -> actor name in assets/portraits/npc
+# (DialogueBox picks the file up by name). Nobody else gets a portrait there.
+SPEAKERS = {"retired_boxer": "boxer"}
+PORTRAIT = 128
+
 
 def figures(path: Path, expected: int) -> list[Image.Image]:
     """The sheet's figures left to right: runs of columns with solid pixels."""
@@ -61,6 +82,52 @@ def figures(path: Path, expected: int) -> list[Image.Image]:
     return out
 
 
+def shrink(image: Image.Image, size: tuple[int, int]) -> Image.Image:
+    """Averaged premultiplied, then hard-edged."""
+    small = image.convert("RGBa").resize(size, Image.Resampling.BOX).convert("RGBA")
+    small.putdata([(r, g, b, 255) if a >= ALPHA_CUT else (0, 0, 0, 0) for r, g, b, a in small.get_flattened_data()])
+    return small
+
+
+def squared(image: Image.Image) -> Image.Image:
+    """On a transparent square: centred, standing on the bottom edge."""
+    side = max(image.size)
+    out = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    out.paste(image, ((side - image.width) // 2, side - image.height))
+    return out
+
+
+def challenge() -> None:
+    folder = OUT / "challenge01"
+    full = OUT / "full" / "challenge01"
+    for path in [folder, full]:
+        path.mkdir(parents=True, exist_ok=True)
+    for name, (height, (head_x, head_y, head)) in CHALLENGE.items():
+        # Left: the battle pose. Right: the dialogue portrait.
+        pose, portrait = figures(SOURCES.parent / "challenge_01" / f"{name}.png", 2)
+        pose.save(full / f"{name}.png")
+        portrait.save(full / f"{name}_portrait.png")
+        small = shrink(pose, (round(pose.width * height / pose.height), height))
+        # The node stands on the middle of the feet.
+        soles = small.crop((0, small.height - 6, small.width, small.height)).getbbox()
+        feet = (soles[0] + soles[2]) // 2
+        half = max(feet, small.width - feet)
+        cell = Image.new("RGBA", (half * 2, height + 1), (0, 0, 0, 0))
+        cell.paste(small, (half - feet, 0))
+        png = folder / f"{name}.png"
+        cell.save(png)
+        write_frames(png, [(anim, (0, 0)) for anim in names_of("idle")], cell.size)
+        side = head * pose.height
+        left, top = head_x * pose.height - side / 2, max(0.0, head_y * pose.height - side / 2)
+        face = pose.crop((round(left), round(top), round(left + side), round(top + side)))
+        shrink(face, (FACE, FACE)).save(folder / f"{name}_face.png")
+        framed = squared(portrait)
+        shrink(framed, (PREVIEW, PREVIEW)).save(folder / f"{name}_portrait.png")
+        if name in SPEAKERS:
+            npc = ROOT / "assets/portraits/npc" / f"{SPEAKERS[name]}_neutral.png"
+            shrink(framed, (PORTRAIT, PORTRAIT)).save(npc)
+
+
 def battle_cell(figure: Image.Image, feet_row: int) -> Image.Image:
     """[figure] at battle scale in one cell, feet centred, soles on feet_row."""
     size = (round(figure.width / SCALE), round(figure.height / SCALE))
@@ -76,14 +143,15 @@ def battle_cell(figure: Image.Image, feet_row: int) -> Image.Image:
     return cell
 
 
-def write_frames(png: Path, animations: list[tuple[str, tuple[int, int]]]) -> None:
+def write_frames(png: Path, animations: list[tuple[str, tuple[int, int]]],
+                 size: tuple[int, int] = CELL) -> None:
     """A SpriteFrames as text beside [png]: name -> cell (column, row)."""
     cells = sorted({cell for _, cell in animations}, key=lambda c: (c[1], c[0]))
     lines = [f'[gd_resource type="SpriteFrames" load_steps={len(cells) + 2} format=3]', "",
              f'[ext_resource type="Texture2D" path="res://{png.relative_to(ROOT).as_posix()}" id="1_frames"]', ""]
     for i, (column, row) in enumerate(cells):
         lines += [f'[sub_resource type="AtlasTexture" id="AtlasTexture_{i}"]', 'atlas = ExtResource("1_frames")',
-                  f"region = Rect2({column * CELL[0]}, {row * CELL[1]}, {CELL[0]}, {CELL[1]})", ""]
+                  f"region = Rect2({column * size[0]}, {row * size[1]}, {size[0]}, {size[1]})", ""]
     rows = []
     for name, cell in animations:
         rows.append('{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_%d")}], '
@@ -129,6 +197,8 @@ def main() -> None:
         png = OUT / "viktor" / f"{movement}.png"
         sheet.save(png)
         write_frames(png, animations)
+
+    challenge()
 
 
 if __name__ == "__main__":

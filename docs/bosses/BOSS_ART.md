@@ -51,4 +51,5 @@ complete encounter, and the challenge bouts. The party is the `main_story`
 preset's copy. When a fight ends: Retry or back to the gallery; during it, Pause,
 Development (Restart this slice / Return to slice selector). No save is touched.
 
-Screenshots: `tools/capture_bosses.gd` (command at its top).
+Screenshots: `tools/capture_bosses.gd` (command at its top). Challenge opponents:
+[CHALLENGE_01.md](CHALLENGE_01.md).

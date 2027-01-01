@@ -100,6 +100,7 @@ func _show_gallery() -> void:
 
 func _show_bouts() -> void:
 	_gallery = &"bouts"
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	rows = _boss_rows(Slices.challenge_entries())
 	rows.append({"label": "Back", "note": "", "pick": _back})
 	_selected = 0
@@ -110,7 +111,15 @@ func _boss_rows(entries: Array[Dictionary]) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for entry: Dictionary in entries:
 		var id: StringName = entry["id"]
-		out.append({"label": entry["label"], "note": "", "pick": func() -> void: _go(Slices.start_boss(id))})
+		var row: Dictionary = {"label": entry["label"], "note": "", "pick": func() -> void: _go(Slices.start_boss(id))}
+		# Held on the row: a texture loaded inside _draw is freed before it shows.
+		var foe: CharacterData = entry.get("foe") as CharacterData
+		if foe != null:
+			var frames: SpriteFrames = BossArt.frames_for(foe)
+			row["foe"] = foe.display_name
+			row["pose"] = frames.get_frame_texture(&"idle_e", 0) if frames != null else null
+			row["portrait"] = BossArt.preview_portrait(foe.id)
+		out.append(row)
 	return out
 
 
@@ -260,6 +269,22 @@ func _gui_input(event: InputEvent) -> void:
 				choose(i)
 
 
+## The selected bout's first opponent: battle pose and, for Challenge 01, the
+## portrait.
+func _draw_foe(font: Font) -> void:
+	var row: Dictionary = rows[_selected]
+	if not row.has("foe"):
+		return
+	draw_string(font, Vector2(330, 32), String(row["foe"]), 0, -1, 12, PAPER)
+	var pose: Texture2D = row["pose"]
+	if pose != null:
+		var drawn: Vector2 = pose.get_size() * 2.0
+		draw_texture_rect(pose, Rect2(Vector2(372 - drawn.x / 2.0, 230 - drawn.y), drawn), false)
+	var portrait: Texture2D = row["portrait"]
+	if portrait != null:
+		draw_texture(portrait, Vector2(455, 70))
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.065, 0.16))
 	var font: Font = get_theme_default_font()
@@ -279,4 +304,5 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -5), p + Vector2(7, 0), p + Vector2(0, 5)]), OXBLOOD)
 		draw_string(font, Vector2(LEFT, y), rows[i]["label"], 0, -1, 12, PAPER if i == _selected else DIM)
 		draw_string(font, Vector2(330, y), rows[i]["note"], 0, -1, 10, Color(GOLD, 0.8) if i == _selected else Color(DIM, 0.6))
+	_draw_foe(font)
 	draw_string(font, Vector2(43, size.y - 14), "Development build. Slices save apart from your game.", 0, -1, 9, Color(PAPER, 0.5))
