@@ -20,13 +20,9 @@ The Stag Lodge bouts stand Sergio 46 px lower, on the mat (`EncounterData.party_
 
 ## Art still needed
 
-- Darius's mirrored sheet: the jersey number reads wrong in the `hold_this` and winded
-  frames (and is broken up in the hit reel). The ordinary sheet is fine.
 - All fourteen challenge opponents and the chapter bosses: guard, strike, hit, windup,
   winded and down ([bosses/CHALLENGES_ART.md](bosses/CHALLENGES_ART.md)).
 - The Flushing bouncer is still a placeholder figure.
-- Transit plates `fare` and `jackson_hall` show MetroCard machines, against the
-  fictional-brands rule: repaint, or your call to keep them.
 - Not used: lodge `outside`, `hall`, `host`, `chairs1`, `belt`, `bell.png`, `chair`; EMS
   `exterior`, `night_shift`, `partner_smile`; transit `arcade`, `food_court`, `pool`,
   `restaurant`, `malba`, `warehouse`, `court`, `service`, `agency`, `whitestone`.

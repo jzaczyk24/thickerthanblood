@@ -95,6 +95,7 @@ func _initialize():
    if id=="darius":
     var alt=tile.duplicate()
     reverse_number(alt,i)
+    paint_24(alt,i)
     if i<4:
      tile.flip_x()
      alt.flip_x()
@@ -160,3 +161,23 @@ func reverse_number(tile,i):
  var piece=tile.get_region(Rect2i(p[0],p[1],p[2],p[3]))
  piece.flip_x()
  tile.blit_rect(piece,Rect2i(Vector2i.ZERO,piece.get_size()),Vector2i(p[0],p[1]))
+
+# Pixel masks are drawn in screen order before the combat renderer flips the sheet.
+func paint_24(tile: Image, i: int):
+ var panels = {
+  6: [24,16,9,8],
+  10: [26,21,9,9],
+  11: [19,19,9,9],
+  12: [26,25,9,7]
+ }
+ if not panels.has(i): return
+ var p = panels[i]
+ var digits = ["1110101","0010101","0010111","1110001","1000001","1110001"]
+ for y in p[3]:
+  for x in p[2]:
+   var pos = Vector2i(63-p[0]-x,p[1]+y)
+   var uv = Vector2i(x if p[2]==7 else x-1, y if p[3]==6 else y-1)
+   var c = Color("702e34").lerp(Color("451e29"),float(y)/p[3])
+   if Rect2i(0,0,7,6).has_point(uv) and digits[uv.y][uv.x]=="1":
+    c = Color("ffdea5").lerp(Color("c68560"),float(y)/p[3])
+   tile.set_pixelv(pos,c)
