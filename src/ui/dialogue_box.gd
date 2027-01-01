@@ -12,6 +12,9 @@ signal event_raised(event_name: StringName)
 ## A [code]~ do sfx_<id>[/code] line was reached, after the sound started.
 signal sound_raised(id: StringName)
 signal closed
+## A line is on screen: who says it and with what mood, for a scene that
+## draws its own portraits ([GantryFinale]).
+signal line_staged(speaker: String, mood: String)
 
 const CURSOR: String = "> "
 ## Events the box handles itself, for any conversation: [code]~ do
@@ -30,6 +33,8 @@ const SFX_EVENT: String = "sfx_"
 ## [code]tease.png[/code]; with no mood, [code]neutral.png[/code]. Speakers
 ## not listed get no portrait. Set by the scene (story scenes pick the year).
 @export var portraits: Dictionary[String, String] = {}
+## Off where the scene stages the faces itself.
+var show_portraits: bool = true
 
 var _runner: DialogueRunner
 ## The faces this one conversation brings ([DialoguePortraits]), over
@@ -177,7 +182,7 @@ func get_portrait() -> Texture2D:
 
 func _show_portrait(speaker: String, mood: String) -> void:
 	var texture: Texture2D = find_portrait(speaker, mood)
-	_portrait.visible = texture != null
+	_portrait.visible = texture != null and show_portraits
 	_portrait.texture = texture
 	if texture != null:
 		_portrait.flip_h = _faces_left(texture.resource_path.get_file().get_basename())
@@ -227,6 +232,7 @@ func _on_line(speaker: String, text: String) -> void:
 	var parts: PackedStringArray = split_speaker(speaker)
 	speaker = parts[0]
 	_show_portrait(speaker, parts[1])
+	line_staged.emit(speaker, parts[1])
 	_speaker.text = speaker
 	_speaker.visible = not speaker.is_empty()
 	_text.text = text

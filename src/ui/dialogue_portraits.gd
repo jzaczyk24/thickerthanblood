@@ -18,6 +18,8 @@ const PARTY_2002: Dictionary[String, String] = {
 	"darius": "res://assets/portraits/party/128/darius_2002_",
 	"tina": "res://assets/portraits/party/128/tina_civilian_",
 	"ettore": "res://assets/portraits/prologue/128/ettore_2002_",
+	# Also speaks after the exhibition, outside his own conversation.
+	"boxer": NPC_DIR + "boxer_",
 }
 ## Dialogue file (no extension) to {speaker, lower case: actor id}.
 const CONVERSATIONS: Dictionary[String, Dictionary] = {

@@ -6,6 +6,7 @@ const Transit: GDScript = preload("res://src/dev/transit.gd")
 const Slices: GDScript = preload("res://src/dev/dev_slices.gd")
 const Overlay: GDScript = preload("res://src/dev/flushing_overlay.gd")
 const Hud: GDScript = preload("res://src/dev/dev_hud.gd")
+const Malba: GDScript = preload("res://src/dev/malba_dev.gd")
 const Density: GDScript = preload("res://src/world/pedestrians/pedestrian_density.gd")
 const SELECT_SCENE: String = "res://src/dev/dev_select.tscn"
 const PARTY: Array[StringName] = [&"alex", &"tina", &"darius"]
@@ -16,7 +17,7 @@ const ENCOUNTERS: Array[Array] = [
 	["Bout: Flushing mastery", "res://data/encounters/challenges/flushing_mastery.tres"],
 ]
 
-enum Row { BACK, SELECT, RESTART, RESTORE, MONEY, ENCOUNTERS, COLLISION, TRIGGERS, STATS, DENSITY, PARTY_ROW, FIGHT, GUIDES, TRAVEL }
+enum Row { BACK, SELECT, RESTART, RESTORE, MONEY, ENCOUNTERS, COLLISION, TRIGGERS, STATS, DENSITY, PARTY_ROW, FIGHT, GUIDES, TRAVEL, MALBA_ERA, MALBA_MARKERS, LIGHT }
 
 var _rows: Array[Array] = []
 
@@ -32,9 +33,14 @@ func rows(tree: SceneTree) -> PackedStringArray:
 		_rows.append([Row.GUIDES, 0])
 		for i: int in ENCOUNTERS.size():
 			_rows.append([Row.FIGHT, i])
-	if Transit.active() and tree.current_scene is Level and (tree.current_scene is QueensStreet or CarStops.stops_in(tree.current_scene.scene_file_path)):
+	if Transit.active() and tree.current_scene is Level and (tree.current_scene is QueensStreet or tree.current_scene is EstateRoom or CarStops.stops_in(tree.current_scene.scene_file_path)):
 		for id: String in Transit.STOPS:
 			_rows.append([Row.TRAVEL, id])
+	if tree.current_scene is EstateRoom:
+		_rows.append([Row.MALBA_ERA, 0])
+		_rows.append([Row.MALBA_MARKERS, 0])
+	if tree.current_scene is GantryPark:
+		_rows.append([Row.LIGHT, 0])
 	var out := PackedStringArray()
 	for row: Array in _rows:
 		out.append(_label(row, hud))
@@ -43,6 +49,12 @@ func rows(tree: SceneTree) -> PackedStringArray:
 
 func _label(row: Array, hud: Node) -> String:
 	match row[0]:
+		Row.MALBA_ERA:
+			return "Malba year: " + String(Malba.call(&"era_label"))
+		Row.MALBA_MARKERS:
+			return "Malba door markers: %s" % _on(Malba.get(&"show_markers"))
+		Row.LIGHT:
+			return "Gantry light: %s" % String(GantryPark.current_time()).replace("night", "midnight")
 		Row.TRAVEL:
 			return "Travel: " + String(Transit.STOPS[row[1]][0])
 		Row.BACK:
@@ -110,10 +122,31 @@ func pick(index: int, tree: SceneTree) -> String:
 	match row[0]:
 		Row.BACK:
 			return "back"
+		Row.LIGHT:
+			var times: Array[StringName] = GantryParkPlan.TIMES
+			GantryPark.forced_time = times[(times.find(GantryPark.current_time()) + 1) % times.size()]
+			(tree.current_scene as GantryPark).apply_time()
 		Row.TRAVEL:
 			if Transit.travel(tree, row[1]):
 				return "close"
+		Row.MALBA_ERA:
+			Malba.call(&"cycle_era")
+			# The room is set out again for the new year, where he stands.
+			var room: EstateRoom = tree.current_scene as EstateRoom
+			GameState.set_location(room.scene_file_path, &"")
+			GameState.return_position = room.player.global_position
+			GameState.return_facing = room.player.facing
+			GameState.has_return_point = true
+			tree.paused = false
+			tree.reload_current_scene.call_deferred()
+			return "close"
+		Row.MALBA_MARKERS:
+			Malba.set(&"show_markers", not Malba.get(&"show_markers"))
+			var markers: Node2D = tree.current_scene.get_node_or_null(^"DevMarkers") as Node2D
+			if markers != null:
+				markers.visible = Malba.get(&"show_markers")
 		Row.SELECT:
+			Slices.set(&"gallery_return", String(DevBuild.slice).begins_with("bp_"))
 			_leave_for(tree, SELECT_SCENE)
 			return "close"
 		Row.RESTART:

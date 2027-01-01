@@ -85,6 +85,11 @@ const RECOVER_COLOR := Color(0.38, 0.4, 0.5)
 const WINDUP_COLOR := Color(1.0, 0.55, 0.2)
 ## Most fixed steps one frame may run, so a long hitch can't snowball.
 const MAX_STEPS_PER_FRAME: int = 8
+## Party battle sheets drawn for the swapped field, where the usual sheet turns
+## to face right: Darius's jersey number would read backwards.
+const MIRRORED_SHEETS: Dictionary[StringName, SpriteFrames] = {
+	&"darius": preload("res://assets/combat/party/darius_mirrored_battle.tres"),
+}
 const PARTY_SPOTS: Array[Vector2] = [Vector2(470, 150), Vector2(530, 182), Vector2(458, 214), Vector2(518, 246)]
 
 ## Seconds each action's message stays up before the next turn. Tests set 0.
@@ -183,6 +188,7 @@ var _cut_in_text: Label
 var _drain: ColorRect
 var _flash_rect: ColorRect
 var _backdrop_label: Label
+var _home_backdrop: Texture2D
 ## The encounter's escalation state and warnings (ADR 0015).
 var _escalation_label: Label
 ## The enemy-mind inspector (development builds).
@@ -227,6 +233,8 @@ var boss_hud: BossHud
 var results_screen: ResultsScreen
 ## Won: leave the music playing (the final battle's cadence plays out).
 var keep_music_on_victory: bool = false
+## The sides are swapped: a boss whose art faces left stands on the right.
+var mirrored_field: bool = false
 
 
 ## Who to fight, with whose health and items. [param rng] makes it repeatable.
@@ -314,12 +322,21 @@ func _attach_boss_hud() -> void:
 			boss_hud_ready.emit(boss_hud)
 
 
+## Changes the battlefield for the rest of the fight.
+func set_backdrop(texture: Texture2D) -> void:
+	_home_backdrop = texture
+	_background.texture = texture
+
+
 ## A new movement: the boss wears that movement's sheet (Volkov comes apart
 ## across Gantry's three), and Sergio settles a step further each time:
 ## guard up and quick breaths in I, his stance in II, slow and even in III.
 func _on_boss_phase(index: int, boss: Combatant) -> void:
+	var movement: Texture2D = (boss.kit as BossKit).boss().phases[index].backdrop
+	if movement != null:
+		set_backdrop(movement)
 	var sprite: AnimatedSprite2D = _sprites.get(boss) as AnimatedSprite2D
-	var frames: SpriteFrames = boss.state.data.battle_frames
+	var frames: SpriteFrames = BossArt.frames_for(boss.state.data)
 	if sprite != null and frames != null and sprite.sprite_frames != frames:
 		sprite.sprite_frames = frames
 		sprite.modulate = Color.WHITE
@@ -1606,13 +1623,13 @@ func _present(action: BattleAction) -> void:
 	if not last_line.is_empty():
 		tween.tween_callback(_show_cut_in.bind(last_line))
 		tween.tween_interval(each)
-	var base: Texture2D = _background.texture
 	for i: int in action.backdrops.size():
 		tween.tween_callback(_show_backdrop.bind(action.backdrops[i], i))
 		tween.tween_interval(each)
 	tween.tween_callback(_hide_cut_in)
 	if not action.backdrops.is_empty():
-		tween.tween_callback(func() -> void: _background.texture = base)
+		# Back to the field as it is by then: a bar may have broken.
+		tween.tween_callback(func() -> void: _background.texture = _home_backdrop)
 	if action.effects.has(&"flash"):
 		tween.tween_callback(func() -> void: _flash_rect.modulate.a = 0.7)
 		tween.tween_property(_flash_rect, ^"modulate:a", 0.0, 0.35)
@@ -2003,7 +2020,7 @@ func _show_order(order: Array[Combatant], previewing: bool) -> void:
 		var who: Combatant = order[i]
 		var face: TextureRect = panel.get_node(^"Face") as TextureRect
 		var initial: Label = panel.get_node(^"Initial") as Label
-		var portrait: Texture2D = who.state.data.portrait
+		var portrait: Texture2D = BossArt.face_for(who.state.data)
 		face.texture = portrait
 		face.visible = portrait != null
 		initial.visible = portrait == null
@@ -2066,6 +2083,10 @@ func _initials(who: Combatant) -> String:
 	var short: String = who.state.data.display_name.trim_prefix("PLACEHOLDER ").strip_edges()
 	if not who.letter.is_empty():
 		return short.left(2).capitalize() + who.letter
+	# "Rowdy club crowd 1" to "4" have no letter: keep the number, or all four read alike.
+	var last: String = short.get_slice(" ", short.get_slice_count(" ") - 1)
+	if last.is_valid_int():
+		return short.left(3).capitalize() + " " + last
 	return short.left(3).capitalize()
 
 
@@ -2085,7 +2106,7 @@ func _point_at(target: Combatant) -> void:
 
 
 func _sprite_height(c: Combatant) -> int:
-	return c.state.data.battle_sprite_height if c.state.data.battle_frames != null else 48
+	return BossArt.height_for(c.state.data)
 
 
 func _flash(target: Combatant, hurt: bool) -> void:
@@ -2102,7 +2123,7 @@ func popup_ceiling(x: float) -> float:
 	var ceiling: float = 0.0
 	if not _message.text.is_empty():
 		ceiling = _message.position.y + _message.get_line_count() * _message.get_line_height()
-	if boss_hud != null and x < boss_hud.right_edge():
+	if boss_hud != null and boss_hud.covers(x):
 		ceiling = maxf(ceiling, boss_hud.bottom_edge())
 	return ceiling
 
@@ -2128,6 +2149,14 @@ func _popup(target: Combatant, text: String, color: Color, raise: float = 0.0) -
 
 # ---- layout (placeholder) -------------------------------------------------
 
+## Where the party member in [param slot] stands.
+func party_spot(slot: int) -> Vector2:
+	var at: Vector2 = PARTY_SPOTS[slot]
+	if GameState.encounter != null:
+		at.y += GameState.encounter.party_drop
+	return Vector2(640.0 - at.x, at.y) if mirrored_field else at
+
+
 func _build() -> void:
 	_background = TextureRect.new()
 	_background.texture = DISTRICTS["Whitestone"]
@@ -2135,6 +2164,7 @@ func _build() -> void:
 		_background.texture = backdrop
 	elif GameState.encounter != null and GameState.encounter.backdrop != null:
 		_background.texture = GameState.encounter.backdrop
+	_home_backdrop = _background.texture
 	_background.size = Vector2(640, 260)
 	_background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2152,13 +2182,27 @@ func _build() -> void:
 
 	var count: int = battle.enemies.size()
 	var rows: int = ceili(count / 2.0)
+	mirrored_field = battle.enemies.any(func(c: Combatant) -> bool:
+			return BossArt.faces_left(BossArt.frames_for(c.state.data)))
 	for i: int in count:
 		var enemy: Combatant = battle.enemies[i]
 		# Two columns, front (right) column first, rows centred on the ground.
 		var at := Vector2(210 - 90 * (i % 2), 196 + 46 * (i / 2) - 23 * (rows - 1))
+		if mirrored_field:
+			at.x = 640.0 - at.x
+			# Lower as well where the boss overlay is, to clear it.
+			if battle.enemies.any(func(c: Combatant) -> bool: return c.state.data.kit is BossKitData):
+				at.y += 18.0
 		# The red tint marks placeholder enemies only; real art keeps its colours.
-		var enemy_tint: Color = Color.WHITE if enemy.state.data.battle_frames != null else ENEMY_TINT
-		_sprites[enemy] = _sprite(at, Direction8.EAST, enemy_tint, enemy.state.data.battle_frames, enemy.state.data.battle_sprite_height)
+		var frames: SpriteFrames = BossArt.frames_for(enemy.state.data)
+		var enemy_tint: Color = Color.WHITE if frames != null else ENEMY_TINT
+		# On a swapped field those without left-facing art turn round: the
+		# placeholder walks the other way, a drawn east-facing sheet mirrors.
+		var turn: bool = mirrored_field and not BossArt.faces_left(frames)
+		_sprites[enemy] = _sprite(at, Direction8.WEST if turn and frames == null else Direction8.EAST,
+				enemy_tint, frames, BossArt.height_for(enemy.state.data))
+		if turn and frames != null:
+			_sprites[enemy].scale.x = -1.0
 		var name_label := _label(ENEMY_COLOR)
 		name_label.add_theme_font_size_override(&"font_size", SMALL_FONT)
 		name_label.add_theme_color_override(&"font_outline_color", NAME_OUTLINE)
@@ -2180,10 +2224,17 @@ func _build() -> void:
 			bar.position = at + Vector2(-15, 15)
 	for member: Combatant in battle.party:
 		var tint: Color = Color.WHITE if member.state.data.battle_frames != null else Color(0.7, 0.9, 1)
-		_sprites[member] = _sprite(PARTY_SPOTS[member.slot], Direction8.WEST, tint,
-				member.state.data.battle_frames, member.state.data.battle_sprite_height)
+		var sheet: SpriteFrames = member.state.data.battle_frames
+		if mirrored_field and MIRRORED_SHEETS.has(member.state.data.id):
+			sheet = MIRRORED_SHEETS[member.state.data.id]
+		_sprites[member] = _sprite(party_spot(member.slot), Direction8.WEST, tint,
+				sheet, member.state.data.battle_sprite_height)
+		# The party's sheets face left; on the left they turn to face right.
+		if mirrored_field:
+			_sprites[member].scale.x = -1.0
 	_stage = CallStage.new()
 	_stage.name = "CallStage"
+	_stage.mirrored = mirrored_field
 	_stage.step_shown.connect(_on_call_step)
 	_stage.finished.connect(_on_call_finished)
 	add_child(_stage)

@@ -1,0 +1,66 @@
+{
+	"note": "37th Rd west, 75th St south (the pilot junction), 37th Ave east and 79th St north. Roosevelt Ave stays empty: the parked car is on it. Directions are gameplay proposals (docs/traffic/QUEENS_TRAFFIC.md).",
+	"neighborhood": "jackson_heights",
+	"lanes": [
+		{
+			"id": "jackson_heights_w",
+			"axis": "x",
+			"dir": -1,
+			"at": 1872,
+			"extent": [960, 3712],
+			"dirname": "w"
+		},
+		{
+			"id": "jackson_heights_s",
+			"axis": "y",
+			"dir": 1,
+			"at": 2320,
+			"extent": [192, 4224],
+			"dirname": "s"
+		},
+		{
+			"id": "jackson_heights_37av_e",
+			"axis": "x",
+			"dir": 1,
+			"at": 304,
+			"extent": [960, 11360],
+			"dirname": "e"
+		},
+		{
+			"id": "jackson_heights_79st_n",
+			"axis": "y",
+			"dir": -1,
+			"at": 7472,
+			"extent": [192, 4224],
+			"dirname": "n"
+		}
+	],
+	"vehicles": {
+		"sedan": {
+			"skins": ["sedan", "sedan_burgundy"],
+			"length": 184,
+			"depth": 72,
+			"height": 92,
+			"colors": ["8c2f3b", "2f4d7a", "3f6b52", "b9b6ad", "3a3540"]
+		},
+		"taxi": {
+			"length": 184,
+			"depth": 72,
+			"height": 92,
+			"colors": ["f2b71f"]
+		},
+		"minivan": {
+			"length": 192,
+			"depth": 76,
+			"height": 112,
+			"colors": ["6d5a86", "8a8f98", "1f5f66"]
+		},
+		"delivery": {
+			"length": 224,
+			"depth": 80,
+			"height": 128,
+			"colors": ["d8d2c4", "b7c3c9"]
+		}
+	},
+	"traffic": ["sedan", "taxi", "minivan", "taxi"]
+}

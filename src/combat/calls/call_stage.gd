@@ -24,6 +24,9 @@ var foes: Array[Node2D] = []
 var allies: Array[Node2D] = []
 ## The foe a tow takes away; only this one ever moves. Null if nobody left.
 var removed: Node2D
+## The sides are swapped (a boss fight): the shots play in a mirror, so their
+## art and offsets stay as authored.
+var mirrored: bool = false
 
 var _steps: Array[Dictionary] = []
 var _index: int = -1
@@ -99,7 +102,7 @@ func get_points(anchor: StringName) -> Array[Vector2]:
 	match anchor:
 		&"alex":
 			if is_instance_valid(caller):
-				out.append(caller.position)
+				out.append(_seen(caller.position))
 		&"target":
 			if not foes.is_empty():
 				out.append(_home(foes[0]))
@@ -116,11 +119,11 @@ func get_points(anchor: StringName) -> Array[Vector2]:
 				out.append(_home(foe))
 		&"allies":
 			for ally: Node2D in allies:
-				out.append(ally.position)
+				out.append(_seen(ally.position))
 		_:
 			var slot: int = String(anchor).trim_prefix("ally").to_int()
 			if String(anchor).begins_with("ally") and slot < allies.size():
-				out.append(allies[slot].position)
+				out.append(_seen(allies[slot].position))
 	return out
 
 
@@ -150,6 +153,8 @@ func is_phone_up() -> bool:
 
 
 func _draw() -> void:
+	if mirrored:
+		draw_set_transform(Vector2(BOUNDS.size.x, 0.0), 0.0, Vector2(-1, 1))
 	for layer: Dictionary in get_layers():
 		draw_texture_rect_region(_texture(layer["key"] as StringName), layer["rect"] as Rect2, layer["region"] as Rect2)
 
@@ -185,14 +190,23 @@ func _finish() -> void:
 ## Moves the towed foe by [param offset] from where it stood.
 func _drag(offset: Vector2) -> void:
 	if is_instance_valid(removed):
-		removed.position += offset - _dragged
+		removed.position += _seen_offset(offset - _dragged)
 		_dragged = offset
 	else:
 		_dragged = Vector2.ZERO
 
 
 func _home(fighter: Node2D) -> Vector2:
-	return fighter.position - (_dragged if fighter == removed else Vector2.ZERO)
+	return _seen(fighter.position - (_seen_offset(_dragged) if fighter == removed else Vector2.ZERO))
+
+
+## A battlefield point as the shots see it, and the reverse.
+func _seen(at: Vector2) -> Vector2:
+	return Vector2(BOUNDS.size.x - at.x, at.y) if mirrored else at
+
+
+func _seen_offset(by: Vector2) -> Vector2:
+	return Vector2(-by.x, by.y) if mirrored else by
 
 
 ## The phone is a child of the caller's sprite, so it keeps its place in the

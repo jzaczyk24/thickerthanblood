@@ -7,11 +7,16 @@ last in the tool order, after `build_challenges_data.gd`).
 
 ## How to play it
 
-- **Story path:** `src/levels/gantry/gantry_finale.tscn` (`GantryFinale`). Across the River plays,
+- **Story path:** the transfer bridge in the park (below) starts
+  `src/levels/gantry/gantry_finale.tscn` (`GantryFinale`). Across the River plays,
   the bible's exchange runs in the dialogue box (`data/dialogue/gantry_finale.txt`, verbatim), the
   game keeps a pre-fight snapshot, then the fight starts. Victory plays
-  `data/dialogue/gantry_after.txt` (PLACEHOLDER). Nothing in the story calls the finale yet.
-- **Development:** title screen, `DEV: GANTRY PLAZA` (debug builds only) opens the Gantry lab
+  `data/dialogue/gantry_after.txt` (PLACEHOLDER). Nothing sets the free-night flags yet, so normal play
+  cannot reach it.
+- **Development build:** title screen, Development Slices, **Gantry Plaza (GP01)**: day, sunset,
+  midnight, before the confrontation, each movement, the full fight, the shot-by-shot review and
+  the whole finale. Each has its own save slot. Pause menu, Development, cycles the light.
+- **Debug lab:** title screen, `DEV: GANTRY PLAZA` (debug builds only) opens the Gantry lab
   (`src/debug/gantry_lab.tscn`): preset, starting movement, bar HP, seed, conversation on or off.
   Same preset + same seed = the same Volkov decisions.
 
@@ -26,6 +31,37 @@ last in the tool order, after `build_challenges_data.gd`).
 | tina_alone_iii | Tina by herself in III, for the counter finish |
 | phase_ii / phase_iii | main_story starting in II or III |
 | endgame | Rank 3 Sergio, six neighborhoods, His Father's Hands |
+
+## The park (GP01)
+
+Eight 640x360 screens in `src/levels/queens/gantry/` (the approach keeps the path
+`src/levels/queens/gantry_plaza.tscn`), entered from LIC's 49th Avenue. Geometry and doorway pairs
+are in `src/levels/gantry_park/park_plan.gd`; rebuild with `tools/build_gantry_park.gd`. Art is
+James's, in `assets/environment/gantry/` (source package `docs/production/GP01/`). ADR 0052.
+
+| Screen | Connects to |
+|---|---|
+| Approach (49th Avenue) | LIC street, entrance |
+| Entrance | approach, promenade |
+| Promenade | entrance, overlook, pier, plaza |
+| Pier, Overlook, Tracks | one side route each |
+| Plaza (twin gantries) | promenade, tracks, arena |
+| Arena (transfer bridge) | plaza |
+
+- **Hours:** day, sunset, midnight, each with its own plates and crowd (lunch and jogging crowd by
+  day, couples and viewers at sunset, a few at midnight). No story beat sets sunset yet
+  (`gantry_time` is reserved for one).
+- **Point of no return:** with all four `free_night_*_done` flags set it is midnight, the bridge is
+  empty of civilians, and "Across the River" asks before starting. It saves first, plus a copy at
+  `<save>.before_gantry`. After a win it does not ask again.
+
+## The finale's staging (GP01)
+
+`GantryStage` holds the 13 shots: the establishing plate, the settlement (the four on the left,
+Volkov on the right, portraits Sergio left and Volkov right), the three movements' 640x260 battle
+plates, the cut to Alex on the left before Sergio smiles, the aftermath with whoever really landed
+the last hit, and His Father's Son. Volkov's fate is left open: he is not shown afterwards. The
+weather across the plates and the two-brother last composition are provisional.
 
 ## The three movements
 
@@ -199,12 +235,8 @@ Still open:
 
 ## Battlefield art (polish pass, 2026-12-20)
 
-- **Backdrop:** James's `assets/combat/backgrounds/lic_gantry_final.png` (art/queens-battlefields,
-  "a separate night stage under the gantries"): night, gantries framing the top, the East River and
-  Midtown behind the fighters. Checked by eye: no Twin Towers or One World Trade Center (from
-  Gantry Plaza the view is Midtown, Empire State, Chrysler, the UN). Individual buildings weren't
-  dated. The combat scene's usual shade keeps the HUD readable over it. Set by
-  `EncounterData.backdrop` and passed by GantryFinale as `CombatScene.backdrop`.
+- **Backdrop:** James's GP01 plates, one per movement
+  (`assets/environment/gantry/battle/`), set in the boss data by `tools/build_gantry_data.gd`.
 - **Volkov:** `tools/bake_volkov_battle.gd` box-averages James's three 1536x1024 sheets
   (art/enemy-palettes, `assets/combat/enemies/source/`, .gdignored) to 192x128 sheets of 48x64 cells
   in `assets/combat/enemies/volkov/`, one SpriteFrames per movement on `volkov_i/ii/iii.tres`. The

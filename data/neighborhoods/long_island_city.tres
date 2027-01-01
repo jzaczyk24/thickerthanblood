@@ -70,7 +70,7 @@ streets = Array[Dictionary]([{
 "width": 7.0
 }])
 places = Array[Dictionary]([{
-"cell": Vector2i(22, 305),
+"cell": Vector2i(22, 387),
 "id": "gantry_plaza",
 "interior": "res://src/levels/queens/gantry_plaza.tscn",
 "kind": "landmark",

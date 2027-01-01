@@ -24,6 +24,7 @@ const PORTRAITS: String = "res://assets/portraits/gantry/128/"
 ## Baked by tools/bake_volkov_battle.gd from James's three phase sheets.
 const BATTLE_FRAMES: String = "res://assets/combat/enemies/volkov/"
 ## James's night stage under the gantries (art/queens-battlefields).
+const MOVEMENT_ART: String = "res://assets/environment/gantry/battle/"
 const BACKDROP: String = "res://assets/combat/backgrounds/lic_gantry_final.png"
 const LOADOUTS: String = "res://data/loadouts/"
 const ITEMS: String = "res://data/items/"
@@ -177,6 +178,7 @@ func _initialize() -> void:
 	i.closing_lines = PackedStringArray(["Volkov checks the blood on his hand, wipes it off and straightens his tie."])
 	i.spares_party = true
 	i.stall_cycles = 2
+	i.backdrop = load(MOVEMENT_ART + "01_just_business.png")
 
 	var ii := BossPhaseData.new()
 	ii.id = &"collateral_damage"
@@ -188,6 +190,7 @@ func _initialize() -> void:
 	ii.opening_lines = PackedStringArray(["ALEX: Sergio."])
 	ii.closing_lines = PackedStringArray(["His eyes stay on her."])
 	ii.max_streak = 4
+	ii.backdrop = load(MOVEMENT_ART + "02_collateral_damage.png")
 
 	var iii := BossPhaseData.new()
 	iii.id = &"his_fathers_son"
@@ -200,6 +203,7 @@ func _initialize() -> void:
 	iii.vamp_to_bar = 24
 	iii.cadence_bar = 25
 	iii.beats = [5, 6, 7]
+	iii.backdrop = load(MOVEMENT_ART + "03_his_fathers_son.png")
 	iii.beat_below_percent = [67, 34]
 	iii.beat_lines = {6: PackedStringArray(["VOLKOV: PLACEHOLDER (he shouts in Russian, the first time he raises his voice)"])}
 
