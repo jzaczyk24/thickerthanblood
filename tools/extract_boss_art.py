@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cuts the approved boss renders (source/art/boss_review and
-source/art/challenge_01, never modified) into individual transparent sprites
+source/art/challenge_01 and _02, never modified) into individual transparent sprites
 and builds the battle sheets in assets/bosses/.
 
     python3 tools/extract_boss_art.py
@@ -40,7 +40,7 @@ VIKTOR = [
     ("volkov_iii", ["idle", "guard", "strike", "hit", "shout", "lunge", "winded", "down"], ["idle", "winded"]),
 ]
 
-# Challenge 01: opponent id -> (battle height in pixels, head centre and size
+# Challenge 01 and 02: opponent id -> (battle height in pixels, head centre and size
 # for the turn-order face, as fractions of the figure's height). Each sheet was
 # rendered to fill its frame, so heights are set per figure, not by one factor.
 CHALLENGE = {
@@ -52,6 +52,12 @@ CHALLENGE = {
     "wrestling_champion": (70, (0.37, 0.12, 0.23)),
     "mastery_whitestone": (59, (0.375, 0.115, 0.22)),
     "mastery_flushing_1": (60, (0.39, 0.12, 0.23)),
+    "mastery_flushing_2": (64, (0.34, 0.12, 0.22)),
+    "mastery_flushing_3": (62, (0.36, 0.17, 0.22)),
+    "mastery_flushing_4": (62, (0.41, 0.13, 0.22)),
+    "mastery_jackson_heights": (62, (0.45, 0.13, 0.22)),
+    "mastery_jamaica": (60, (0.42, 0.16, 0.23)),
+    "mastery_lic": (64, (0.49, 0.13, 0.22)),
 }
 FACE = 32
 PREVIEW = 160  # portrait as the development gallery shows it
@@ -98,13 +104,13 @@ def squared(image: Image.Image) -> Image.Image:
 
 
 def challenge() -> None:
-    folder = OUT / "challenge01"
-    full = OUT / "full" / "challenge01"
+    folder = OUT / "challenge"
+    full = OUT / "full" / "challenge"
     for path in [folder, full]:
         path.mkdir(parents=True, exist_ok=True)
     for name, (height, (head_x, head_y, head)) in CHALLENGE.items():
         # Left: the battle pose. Right: the dialogue portrait.
-        pose, portrait = figures(SOURCES.parent / "challenge_01" / f"{name}.png", 2)
+        pose, portrait = figures(next(SOURCES.parent.glob(f"challenge_0*/{name}.png")), 2)
         pose.save(full / f"{name}.png")
         portrait.save(full / f"{name}_portrait.png")
         small = shrink(pose, (round(pose.width * height / pose.height), height))

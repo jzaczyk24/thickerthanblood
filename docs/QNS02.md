@@ -1,7 +1,7 @@
 # QNS02: Queens playtest build
 
 Integrates art PRs 120, 121 and 122, Malba (118, with art 117), Gantry Plaza (123, with art 119)
-and James's Challenge 01 package onto `claude/project-thread-3uru4q`. James merges.
+and James's Challenge 01 and 02 packages (124, 126) onto `claude/project-thread-3uru4q`. James merges.
 
 ## In the build
 
@@ -14,7 +14,7 @@ and James's Challenge 01 package onto `claude/project-thread-3uru4q`. James merg
 | Traffic | four neighborhoods | [traffic/QUEENS_TRAFFIC.md](traffic/QUEENS_TRAFFIC.md) |
 | Sound | six local cues | `LocalSound`, files in `assets/audio/queens/`; the score is untouched |
 | Bosses | four chapter designs, three Viktor movements | [bosses/BOSS_ART.md](bosses/BOSS_ART.md) |
-| Challenge 01 | eight opponents in their bouts | [bosses/CHALLENGE_01.md](bosses/CHALLENGE_01.md) |
+| Challenge opponents | all fourteen in their bouts, with portraits | [bosses/CHALLENGES_ART.md](bosses/CHALLENGES_ART.md) |
 | Boss Gallery | title, Development Slices, Boss Gallery / Battle Preview | DEV build only |
 
 Where each sound plays: N train along 31st St (every 55 to 100 s), 7 train along Roosevelt
@@ -27,7 +27,7 @@ bag hits in the Astoria gym (8 to 20 s), fan loop in the LIC warehouse.
   party (jersey lettering reverses). Other fights are unchanged.
 - **Chapter bosses** are in no story encounter; the gallery gives them the underground
   champion's stats.
-- **Ring names** in Challenge 01 are proposals; in-game names are unchanged.
+- **Ring names** for the challenge opponents are proposals; in-game names are unchanged.
 - **Bus routes:** no stop in the four neighborhoods has a confirmed route number, so their
   poles are blank. Whitestone and Flushing keep Q14, Q20 and Q44.
 - **Traffic directions** are unverified proposals. The parked car keeps the arrival avenues
@@ -45,7 +45,6 @@ Physical controller, macOS audio mix by ear, and frame rate with traffic on the 
 - Viktor I: guard, strike, hit, tie, beckon, sleeves, blood.
 - Viktor II: strike, hit, crouch, lunge, winded, point.
 - Viktor III: guard, strike, hit, shout, lunge, down.
-- Chapter bosses and the eight Challenge 01 opponents (idle only): guard, strike, hit, windup,
-  winded, down. A guard-up idle for Garage Brawler and Frosted Tips.
-- Challenge opponents still without art: Flushing mastery 2, 3, 4, Jackson Heights, Jamaica, LIC.
+- Chapter bosses and all fourteen challenge opponents (idle only): guard, strike, hit, windup,
+  winded, down. Guard-up idles are listed in [bosses/CHALLENGES_ART.md](bosses/CHALLENGES_ART.md).
 - Station interiors and a bag-work animation for the Astoria gym.

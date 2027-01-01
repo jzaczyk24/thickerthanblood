@@ -269,8 +269,7 @@ func _gui_input(event: InputEvent) -> void:
 				choose(i)
 
 
-## The selected bout's first opponent: battle pose and, for Challenge 01, the
-## portrait.
+## The selected bout's first opponent: battle pose and portrait.
 func _draw_foe(font: Font) -> void:
 	var row: Dictionary = rows[_selected]
 	if not row.has("foe"):

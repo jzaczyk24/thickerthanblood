@@ -9,7 +9,7 @@ _Last updated: 2026-12-31._
 ## Active work
 
 QNS02 (James, 2026-12-31) on `claude/project-thread-3uru4q`: one integration branch with PRs
-117 to 123 and Challenge 01, plus a signed DEV build for controller playtesting. Open choices and
+117 to 124 and 126 (all fourteen challenge opponents), plus a signed DEV build for controller playtesting. Open choices and
 art requests: [QNS02.md](QNS02.md). James merges.
 
 Malba estate (2026-12-31) on `claude/project-thread-bm2eps`: PR 117's thirteen places are in the game

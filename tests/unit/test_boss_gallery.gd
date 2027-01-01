@@ -129,19 +129,19 @@ func test_viktor_movements_and_a_bout_open() -> void:
 			assert_eq(sprite.sprite_frames, BossArt.frames_for(foe.state.data), String(id))
 			assert_true(combat.mirrored_field and sprite.position.x > 320.0, String(id))
 		else:
-			assert_true(not combat.mirrored_field and sprite.position.x < 320.0, "a bout without new art stays as it was")
+			assert_true(combat.mirrored_field and sprite.position.x > 320.0, String(id))
 		tree.current_scene.free()
 		tree.current_scene = null
 	assert_true(not SaveGame.path == PRODUCTION or not SaveGame.exists())
 
 
-func test_the_bouts_page_previews_every_challenge_01_opponent() -> void:
+func test_the_bouts_page_previews_every_challenge_opponent() -> void:
 	var seen: Array[StringName] = []
 	for entry: Dictionary in Slices.challenge_entries():
 		var foe: CharacterData = entry["foe"]
 		if BossArt.CHALLENGE.has(foe.id):
 			seen.append(foe.id)
-	assert_eq(seen.size(), 8, "%s" % [seen])
+	assert_eq(seen.size(), 14, "%s" % [seen])
 	tree.change_scene_to_file(SELECT)
 	var menu: Node = await _wait_for(SELECT)
 	await _down_to(menu, "Boss Gallery / Battle Preview")

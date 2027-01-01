@@ -80,15 +80,18 @@ static func boss_entries() -> Array[Dictionary]:
 	return out
 
 
-## The existing challenge bouts: {id, label}.
+## The existing challenge bouts: {id, label, foe}, one row per opponent. The
+## rows of a bout with several opponents all start that bout.
 static func challenge_entries() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for file: String in ResourceLoader.list_directory(CHALLENGE_DIR):
 		if file.ends_with(".tres"):
 			var name: String = file.trim_suffix(".tres")
 			var encounter: EncounterData = load(CHALLENGE_DIR + file) as EncounterData
-			out.append({"id": StringName("bp_" + name), "label": name.capitalize(),
-					"foe": encounter.enemies[0]})
+			for i: int in encounter.enemies.size():
+				out.append({"id": StringName("bp_" + name),
+						"label": name.capitalize() + ("" if i == 0 else " · %d" % (i + 1)),
+						"foe": encounter.enemies[i]})
 	return out
 
 

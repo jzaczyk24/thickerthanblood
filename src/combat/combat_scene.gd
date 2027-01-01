@@ -2078,6 +2078,10 @@ func _initials(who: Combatant) -> String:
 	var short: String = who.state.data.display_name.trim_prefix("PLACEHOLDER ").strip_edges()
 	if not who.letter.is_empty():
 		return short.left(2).capitalize() + who.letter
+	# "Rowdy club crowd 1" to "4" have no letter: keep the number, or all four read alike.
+	var last: String = short.get_slice(" ", short.get_slice_count(" ") - 1)
+	if last.is_valid_int():
+		return short.left(3).capitalize() + " " + last
 	return short.left(3).capitalize()
 
 
