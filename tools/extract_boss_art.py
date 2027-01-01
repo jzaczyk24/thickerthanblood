@@ -7,13 +7,13 @@ and builds the battle sheets in assets/bosses/.
     godot --headless --path . --import
 
 Needs Pillow. Deterministic: the same sources give the same bytes. Everything
-under assets/bosses/ is derived; rerun this rather than editing it.
+under assets/bosses/ is derived, except assets/bosses/viktor/; rerun this rather
+than editing it. Viktor's sheets and frame resources are supplied finished
+(source/art/viktor_02, PR 132) and this script does not write them.
 
 Scale: one factor for every figure, so their heights stay relative to each
 other and to the 48x64 battle cells the party uses. All supplied renders face
-left and are never mirrored. Viktor's sheets keep the earlier battle frames for
-the actions the new renders don't cover; those faced right, so they alone are
-mirrored to face the same way.
+left and are never mirrored.
 """
 
 from pathlib import Path
@@ -22,7 +22,6 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "source/art/boss_review"
-OLD_VIKTOR = ROOT / "assets/combat/enemies/volkov"
 OUT = ROOT / "assets/bosses"
 
 SCALE = 12  # source pixels per battle pixel
@@ -30,15 +29,8 @@ CELL = (48, 64)
 ALPHA_CUT = 110  # battle sheets are hard-edged, like the party's
 CHAPTER = ["foreman", "boxer", "burgundy", "umbrella"]  # left to right
 CHAPTER_FEET = 63  # row under the soles, as the party sheets have it
-VIKTOR_FEET = 61  # the earlier Volkov frames stand here; no jump on a swap
 
-# Movement -> (cell names of the earlier sheet, cells the new render replaces).
-# The first replaced name is the render's own cell; the others share it.
-VIKTOR = [
-    ("volkov_i", ["idle", "guard", "strike", "hit", "tie", "beckon", "sleeves", "blood"], ["idle"]),
-    ("volkov_ii", ["idle", "guard", "strike", "hit", "crouch", "lunge", "winded", "point"], ["idle", "guard"]),
-    ("volkov_iii", ["idle", "guard", "strike", "hit", "shout", "lunge", "winded", "down"], ["idle", "winded"]),
-]
+VIKTOR = ["volkov_i", "volkov_ii", "volkov_iii"]  # left to right
 
 # Challenge 01 and 02: opponent id -> (battle height in pixels, head centre and size
 # for the turn-order face, as fractions of the figure's height). Each sheet was
@@ -172,7 +164,7 @@ def names_of(pose: str) -> list[str]:
 
 def main() -> None:
     full = OUT / "full"
-    for folder in [full, OUT / "chapter", OUT / "viktor"]:
+    for folder in [full, OUT / "chapter"]:
         folder.mkdir(parents=True, exist_ok=True)
     # Full-size crops are for reference and new art; the game doesn't load them.
     (full / ".gdignore").write_text("")
@@ -183,26 +175,9 @@ def main() -> None:
         battle_cell(figure, CHAPTER_FEET).save(png)
         write_frames(png, [(anim, (0, 0)) for anim in names_of("idle")])
 
-    renders = figures(SOURCES / "Viktor-Phases.png", 3)
-    for render, (movement, poses, replaced) in zip(renders, VIKTOR):
+    # Reference crops only: the sheets in assets/bosses/viktor/ are not ours to write.
+    for movement, render in zip(VIKTOR, figures(SOURCES / "Viktor-Phases.png", 3)):
         render.save(full / f"{movement}.png")
-        sheet = Image.open(OLD_VIKTOR / f"{movement}_battle.png").convert("RGBA")
-        new_cell = battle_cell(render, VIKTOR_FEET)
-        animations = []
-        for i, pose in enumerate(poses):
-            at = (i % 4, i // 4)
-            box = (at[0] * CELL[0], at[1] * CELL[1], (at[0] + 1) * CELL[0], (at[1] + 1) * CELL[1])
-            if pose in replaced:
-                at = (0, 0)
-                if pose != replaced[0]:
-                    sheet.paste(Image.new("RGBA", CELL, (0, 0, 0, 0)), box)
-            else:
-                sheet.paste(sheet.crop(box).transpose(Image.Transpose.FLIP_LEFT_RIGHT), box)
-            animations += [(anim, at) for anim in names_of(pose)]
-        sheet.paste(new_cell, (0, 0))
-        png = OUT / "viktor" / f"{movement}.png"
-        sheet.save(png)
-        write_frames(png, animations)
 
     challenge()
 

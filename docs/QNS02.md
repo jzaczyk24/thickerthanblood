@@ -42,9 +42,6 @@ Physical controller, macOS audio mix by ear, and frame rate with traffic on the 
 
 ## Art and audio requests for ChatGPT
 
-- Viktor I: guard, strike, hit, tie, beckon, sleeves, blood.
-- Viktor II: strike, hit, crouch, lunge, winded, point.
-- Viktor III: guard, strike, hit, shout, lunge, down.
 - Chapter bosses and all fourteen challenge opponents (idle only): guard, strike, hit, windup,
   winded, down. Guard-up idles are listed in [bosses/CHALLENGES_ART.md](bosses/CHALLENGES_ART.md).
 - Station interiors and a bag-work animation for the Astoria gym.

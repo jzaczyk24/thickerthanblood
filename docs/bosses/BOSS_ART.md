@@ -1,6 +1,7 @@
 # Boss art in battle
 
-James's approved renders are in `source/art/boss_review/` (never modified).
+James's approved renders are in `source/art/boss_review/` and `source/art/viktor_02/`
+(never modified).
 `python3 tools/extract_boss_art.py` cuts them into `assets/bosses/` (needs
 Pillow; then `godot --headless --path . --import`):
 
@@ -8,7 +9,7 @@ Pillow; then `godot --headless --path . --import`):
 |---|---|
 | `full/` | full-size transparent crops, for reference and new art (not imported) |
 | `chapter/` | the four chapter bosses at battle scale: foreman, boxer, burgundy, umbrella |
-| `viktor/` | one 4x2 sheet per movement: the new pose plus the earlier frames |
+| `viktor/` | one 4x2 sheet per movement, supplied finished (PR 132). The script does not write these |
 
 All figures use one scale (12 source pixels per battle pixel) in 48x64 cells,
 so they stand next to the party's sprites as drawn.
@@ -24,22 +25,18 @@ the boss overlay moves to the right. Other fights are unchanged.
 
 ## Viktor's movements
 
-| Movement | New render used for |
-|---|---|
-| I · Just Business | idle |
-| II · Collateral Damage | idle, guard |
-| III · His Father's Son | idle, winded |
+PR 132 supplies every pose of all three movements in 48x64 cells facing left; the idle
+cells are the earlier ones. Sources and the cell mapping: `source/art/viktor_02/README.md`.
+Mechanics, portraits, music and staging are unchanged, and the finale's storyboard still
+uses the earlier art. The override is by character id in `BossArt`; the data under
+`data/bosses/volkov/` is as before.
 
-Every other pose keeps the earlier frame, mirrored to face left. Mechanics,
-portraits, music and staging are unchanged, and the finale's storyboard still
-uses the earlier art. The override is by character id in `BossArt`; the data
-under `data/bosses/volkov/` is as before.
+The fight asks for guard, strike, hit, winded, down and (in the finale's staging) sleeves.
+Nothing asks for tie, beckon, blood, crouch, lunge, point or shout yet, so those frames
+are drawn but never shown.
 
 ## Frames still to draw (facing left, same design as the renders)
 
-- Viktor I: guard, strike, hit, tie, beckon, sleeves, blood
-- Viktor II: strike, hit, crouch, lunge, winded, point
-- Viktor III: guard, strike, hit, shout, lunge, down
 - Each chapter boss (idle only today): guard, strike, hit, windup, winded, down
 
 ## Boss Gallery
