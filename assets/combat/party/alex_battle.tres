@@ -4,43 +4,76 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
 atlas = ExtResource("1_frames")
-region = Rect2(0, 0, 48, 64)
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("1_frames")
-region = Rect2(48, 0, 48, 64)
+region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2"]
 atlas = ExtResource("1_frames")
-region = Rect2(96, 0, 48, 64)
+region = Rect2(128, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3"]
 atlas = ExtResource("1_frames")
-region = Rect2(144, 0, 48, 64)
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4"]
 atlas = ExtResource("1_frames")
-region = Rect2(0, 64, 48, 64)
+region = Rect2(0, 64, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5"]
 atlas = ExtResource("1_frames")
-region = Rect2(48, 64, 48, 64)
+region = Rect2(64, 64, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6"]
 atlas = ExtResource("1_frames")
-region = Rect2(96, 64, 48, 64)
+region = Rect2(128, 64, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7"]
 atlas = ExtResource("1_frames")
-region = Rect2(144, 64, 48, 64)
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8"]
+atlas = ExtResource("1_frames")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_9"]
+atlas = ExtResource("1_frames")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10"]
+atlas = ExtResource("1_frames")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11"]
+atlas = ExtResource("1_frames")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12"]
+atlas = ExtResource("1_frames")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13"]
+atlas = ExtResource("1_frames")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14"]
+atlas = ExtResource("1_frames")
+region = Rect2(128, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15"]
+atlas = ExtResource("1_frames")
+region = Rect2(192, 192, 64, 64)
 
 [resource]
-animations = [{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_0")}], "loop": 1, "name": &"idle_w", "speed": 5.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_0")}], "loop": 1, "name": &"idle_s", "speed": 5.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_1")}], "loop": 1, "name": &"pose_guard", "speed": 5.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_2")}], "loop": 1, "name": &"pose_strike", "speed": 5.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_3")}], "loop": 1, "name": &"pose_hit", "speed": 5.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_4")}], "loop": 1, "name": &"pose_call", "speed": 5.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_5")}], "loop": 1, "name": &"pose_command", "speed": 5.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_6")}], "loop": 1, "name": &"pose_winded", "speed": 5.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_7")}], "loop": 1, "name": &"pose_down", "speed": 5.0}]
+animations = [{"frames": [{"duration": 4.200, "texture": SubResource("AtlasTexture_0")}, {"duration": 3.400, "texture": SubResource("AtlasTexture_1")}, {"duration": 2.400, "texture": SubResource("AtlasTexture_0")}, {"duration": 1.800, "texture": SubResource("AtlasTexture_2")}], "loop": 1, "name": &"idle_w", "speed": 10.0},
+{"frames": [{"duration": 4.200, "texture": SubResource("AtlasTexture_0")}, {"duration": 3.400, "texture": SubResource("AtlasTexture_1")}, {"duration": 2.400, "texture": SubResource("AtlasTexture_0")}, {"duration": 1.800, "texture": SubResource("AtlasTexture_2")}], "loop": 1, "name": &"idle_s", "speed": 10.0},
+{"frames": [{"duration": 0.850, "texture": SubResource("AtlasTexture_2")}, {"duration": 1.650, "texture": SubResource("AtlasTexture_3")}], "loop": 0, "name": &"pose_guard", "speed": 10.0},
+{"frames": [{"duration": 0.650, "texture": SubResource("AtlasTexture_2")}, {"duration": 1.500, "texture": SubResource("AtlasTexture_4")}], "loop": 0, "name": &"pose_windup", "speed": 10.0},
+{"frames": [{"duration": 0.950, "texture": SubResource("AtlasTexture_4")}, {"duration": 1.600, "texture": SubResource("AtlasTexture_5")}, {"duration": 0.750, "texture": SubResource("AtlasTexture_4")}, {"duration": 0.950, "texture": SubResource("AtlasTexture_2")}, {"duration": 1.250, "texture": SubResource("AtlasTexture_0")}], "loop": 0, "name": &"pose_strike", "speed": 10.0},
+{"frames": [{"duration": 1.350, "texture": SubResource("AtlasTexture_6")}, {"duration": 1.400, "texture": SubResource("AtlasTexture_7")}, {"duration": 0.800, "texture": SubResource("AtlasTexture_12")}, {"duration": 0.850, "texture": SubResource("AtlasTexture_0")}], "loop": 0, "name": &"pose_hit", "speed": 10.0},
+{"frames": [{"duration": 4.000, "texture": SubResource("AtlasTexture_12")}, {"duration": 4.200, "texture": SubResource("AtlasTexture_13")}], "loop": 1, "name": &"pose_winded", "speed": 10.0},
+{"frames": [{"duration": 1.050, "texture": SubResource("AtlasTexture_7")}, {"duration": 1.850, "texture": SubResource("AtlasTexture_14")}, {"duration": 1.800, "texture": SubResource("AtlasTexture_15")}], "loop": 0, "name": &"pose_down", "speed": 10.0},
+{"frames": [{"duration": 1.300, "texture": SubResource("AtlasTexture_8")}, {"duration": 3.050, "texture": SubResource("AtlasTexture_9")}, {"duration": 0.950, "texture": SubResource("AtlasTexture_8")}, {"duration": 0.600, "texture": SubResource("AtlasTexture_0")}], "loop": 0, "name": &"pose_call", "speed": 10.0},
+{"frames": [{"duration": 1.000, "texture": SubResource("AtlasTexture_10")}, {"duration": 3.000, "texture": SubResource("AtlasTexture_11")}, {"duration": 0.800, "texture": SubResource("AtlasTexture_10")}, {"duration": 0.950, "texture": SubResource("AtlasTexture_0")}], "loop": 0, "name": &"pose_command", "speed": 10.0}]
