@@ -247,6 +247,8 @@ def flip(tracks, hall):
 def straight(key, tracks, hall):
     bpm, bpb, bars = {"A": (76, 4, 34), "C": (92, 3, 52)}[key]
     stems = {k: channel(k, v, hall) for k, v in tracks.items()}
+    if key == "A":  # the violins sit under the piano here; in C they carry the tune
+        stems["violins"] = stems["violins"] * db(-3)
     return stems, grid(bpm, bpb)(bars + 1)
 
 
