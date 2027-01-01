@@ -55,6 +55,7 @@ record; supersede it with a new one and update its status line.
 | [0050](0050-traveling-party.md) | The traveling party is its own ordered list | Proposed |
 | [0051](0051-malba-estate.md) | The Malba estate and its story-driven year | Proposed |
 | [0052](0052-gantry-plaza-screens-and-free-night-gate.md) | Gantry Plaza is eight fixed screens, gated by the four free nights | Proposed |
+| [0053](0053-qns02-runtime-additions.md) | QNS02 traffic, local sound and boss facing | Proposed |
 
 "Accepted" here means accepted for Milestone 0.1 by the implementer; all of these are
 open to review.
