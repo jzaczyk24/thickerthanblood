@@ -19,5 +19,4 @@ unchanged from [Transit 01](TRANSIT01.md).
 
 Not used: station halls are inserts, not walkable maps.
 
-For James: the plates show MetroCard machines (a real brand, against the
-fictional-brands rule) on `fare` and `jackson_hall`.
+Use TransitCard for fare machines. Keep the fare and jackson_hall plates identical to their source copies in source/art/transit02/Review/art/.
