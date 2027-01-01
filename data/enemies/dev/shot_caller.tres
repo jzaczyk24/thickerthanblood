@@ -8,6 +8,8 @@
 [ext_resource type="Resource" path="res://data/abilities/dev/stun.tres" id="6_3b8eo"]
 [ext_resource type="Resource" path="res://data/items/spark_cola.tres" id="7_sju22"]
 
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/street/dev_shot_caller.tres" id="90_frames"]
+
 [sub_resource type="Resource" id="Resource_d1kvu"]
 script = ExtResource("1_by8tj")
 max_health = 80
@@ -21,6 +23,8 @@ luck = 8
 [resource]
 script = ExtResource("2_2km7j")
 id = &"dev_shot_caller"
+battle_frames = ExtResource("90_frames")
+battle_sprite_height = 64
 display_name = "Shot caller"
 base_stats = SubResource("Resource_d1kvu")
 special = ExtResource("4_rxe27")

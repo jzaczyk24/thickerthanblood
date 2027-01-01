@@ -6,7 +6,7 @@
 [ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="4_krq7u"]
 [ext_resource type="Resource" path="res://data/items/candy_bar.tres" id="5_m8p4q"]
 [ext_resource type="Resource" path="res://data/abilities/street/big_swing.tres" id="6_swing"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/pt06/tough_guy_b.frames.tres" id="90_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/street/tough_guy_b.tres" id="90_frames"]
 [ext_resource type="Texture2D" path="res://assets/sprites/pt06/tough_guy_b_portrait.png" id="91_face"]
 
 [sub_resource type="Resource" id="Resource_tgb"]

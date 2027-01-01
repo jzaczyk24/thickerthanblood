@@ -221,6 +221,9 @@ func _enemies() -> void:
 		data.weaknesses = weak
 		data.steal_item = load(ITEMS + row[6] + ".tres")
 		data.is_boss = row[7]
+		if not data.is_boss:
+			data.battle_frames = load("res://assets/combat/enemies/street/%s.tres" % data.id)
+			data.battle_sprite_height = 64
 		_save(data, ENEMIES + row[0] + ".tres")
 
 
