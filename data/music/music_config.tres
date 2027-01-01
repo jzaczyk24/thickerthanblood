@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_config")
+title_cue = &"before_eleven_refinement"
 title_render = ""

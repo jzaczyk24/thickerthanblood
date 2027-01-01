@@ -35,11 +35,11 @@ case with underscores. The manager also accepts the cue number or the exact titl
 | 14 | `shouldve_been_home_by_now` | Game Over (plays once, then silence) |
 | 15 | `continue` | Continue confirmation |
 | 16 | `return_to_title` | Return to Title confirmation |
-| 17 | `before_eleven` | Title screen (-3.4 dB) |
+| 17 | `before_eleven` | The title theme until 2027-01-01; kept |
 
 Game-wide roles (title, regular battle, boss, Game Over, the two confirmations) and all
 fade times are in `data/music/music_config.tres` (`MusicConfig`). The title
-plays Before Eleven, Audio First B at -3.4 dB, and New Game fades it out over 1.5 s as the 1990 prologue
+plays cue 31, Before Eleven (Refinement), at -3.4 dB, and New Game fades it out over 1.5 s as the 1990 prologue
 opens; to change it, set `title_cue` and `title_volume_db` there
 (add a new composition to the manifest first). No code changes.
 
@@ -71,7 +71,10 @@ continues upstairs until the keys. The death-scene solo stays reserved.
 
 ## The title's opening
 
-The title plays the approved Audio First B performance directly from cue 17. Keep the 76 BPM, 24-bar loop from sample zero. The [old Logic mix](pt07/audio/Before-Eleven-Logic-Archive.ogg) is archived.
+The title plays cue 31, Before Eleven (Refinement), which James approved on 2027-01-01
+([manifest](../assets/music/title/cues.json), [composition](../source/music/title_alternatives/README.md)):
+34 bars at 76 BPM, looping from sample zero. Cue 17, Audio First B, stays in the files and the
+soundtrack list. The [old Logic mix](pt07/audio/Before-Eleven-Logic-Archive.ogg) is archived.
 `title_render` in `data/music/music_config.tres` can swap in another file; it is empty. The
 earlier derived drum opening (`assets/music/derived/`) is no longer used.
 

@@ -160,6 +160,7 @@ func _init(manifest_path: String = MusicManifest.DEFAULT_PATH) -> void:
 		manifest.include(MusicManifest.PT09_PATH)
 		manifest.include(MusicManifest.MARLOWES_PATH)
 		manifest.include(MusicManifest.LAMB_CHOP_PATH)
+		manifest.include(MusicManifest.TITLE_PATH)
 	for error: String in manifest.get_errors():
 		push_error("Music manifest: %s" % error)
 

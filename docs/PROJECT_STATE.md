@@ -8,6 +8,9 @@ _Last updated: 2026-12-31._
 
 ## Active work
 
+New title theme (James, 2027-01-01) on `claude/project-thread-7m8avb`: Before Eleven (Refinement),
+cue 31, replaces cue 17 on the title screen; cue 17 is kept. James merges.
+
 Soundtrack listening mode (James, 2026-12-31) on `claude/project-thread-0mlb5j`: Development
 Slices, Soundtrack, in the DEV build only. Lists every cue the game loads; White Label stays reserved. James merges.
 

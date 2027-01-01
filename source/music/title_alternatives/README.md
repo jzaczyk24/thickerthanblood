@@ -1,8 +1,8 @@
 # Title theme alternatives
 
 James asked (2026-12-31) for three alternatives to the title theme, cue 17 Before Eleven
-(Audio First B). **Nothing here is in the game.** The current theme stays until James approves
-a replacement, and no other music changes. Ettore's solo piano is not used or quoted.
+(Audio First B). James approved concept A, version 5, as the title theme (2027-01-01); see
+[Version 5 in the game](#version-5-in-the-game). B and C are not in the game. No other music changes. Ettore's solo piano is not used or quoted.
 
 ## What the current theme does
 
@@ -41,3 +41,15 @@ screen the reach is just a pretty leap. After Gantry it is his father's hand.
 
 `compose.py` writes `midi/`. [PATCHES.md](PATCHES.md) is the Logic and stem route, `mix.py`
 makes the masters, stems and reel. Audio stays out of Git.
+
+## Version 5 in the game
+
+Cue 31, Before Eleven (Refinement), `assets/music/title/before_eleven_refinement.ogg`: the loop
+master of A version 5, Ogg Vorbis quality 6, 5,153,684 frames (34 bars at 76 BPM) from sample
+zero, -16.8 LUFS. Cue 17 stays in the game's files and soundtrack list.
+
+- Composition: `compose.py` (`concept_a4`, then `regroove`), `midi/A5.mid`. Mix: `mix.py`.
+- Instruments: Logic Pro stock Library, no recorded players and no third-party samples;
+  see PATCHES.md, plus Mixed Boom Bap and Simple Foundation for the beat.
+- WAV masters, stems and the Logic package stay out of Git in James's archive
+  (`ChatGPT/Thicker Than Blood/Title Theme Alternatives`); checksums in `ARCHIVE-v5.sha256`.

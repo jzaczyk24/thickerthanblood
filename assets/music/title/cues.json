@@ -1,0 +1,16 @@
+[
+  {
+    "id": 31,
+    "title": "Before Eleven (Refinement)",
+    "scene": "Title screen",
+    "bpm": 76,
+    "bars": 34,
+    "loop": true,
+    "frames": 5153684,
+    "rate": 48000,
+    "beats_per_bar": 4,
+    "ogg": "before_eleven_refinement.ogg",
+    "key_signature": "B minor",
+    "sha256": "ec699da2fcbd9ad33ce5212419839c9cd1005808313f943233c309ff85103bac"
+  }
+]
