@@ -11,6 +11,9 @@ const SHORTEST: float = 160.0
 ## with the least in the way wins.
 const INSETS: Array[float] = [32.0, 40.0, 26.0, 48.0]
 const STAIR_SIZE := Vector2(80, 56)
+## Entrances and poles by cast. LIC keeps the underground 7.
+const STAIRS: Dictionary = {"astoria": "astoria", "jackson_heights": "jackson_heights", "jamaica": "jamaica"}
+const POLES: Dictionary = {"astoria": "blue", "jackson_heights": "blue", "jamaica": "green", "lic": "steel"}
 
 ## Ground with something standing on it.
 var blocked: Array[Rect2] = []
@@ -34,7 +37,8 @@ func build(Parts: GDScript, root: Node, world: Node2D, data: Dictionary, plan: D
 		stair.set_script(load("res://src/world/neighborhood/subway_stair.gd"))
 		stair.name = "Subway%d" % (i + 1)
 		stair.position = at
-		stair.set(&"unmarked", not crowd_data["cast"] in ["jackson_heights", "lic"])
+		if STAIRS.has(crowd_data["cast"]):
+			stair.set(&"art", load("res://assets/environment/%s/stair.png" % STAIRS[crowd_data["cast"]]))
 		Parts.own(root, world, stair)
 		assert(not _keep_clear[0].has_point(at), "%s: stair on the arrival" % data["id"])
 		subway.append(at + Vector2(0, 8))
@@ -47,7 +51,7 @@ func build(Parts: GDScript, root: Node, world: Node2D, data: Dictionary, plan: D
 		pole.set_script(load("res://src/world/props/bus_stop.gd"))
 		pole.name = "BusStop%d" % (i + 1)
 		pole.position = at
-		pole.set(&"texture", load("res://assets/placeholder/props/bus_stop.png"))
+		pole.set(&"texture", load("res://assets/environment/queens/stop_%s.png" % POLES[crowd_data["cast"]]))
 		pole.set(&"base", Vector2i(12, 84))
 		pole.set(&"footprint_radius", 3.0)
 		Parts.own(root, world, pole)
@@ -83,6 +87,8 @@ func build(Parts: GDScript, root: Node, world: Node2D, data: Dictionary, plan: D
 			if _stands(spot):
 				waits.append(spot)
 
+	_sounds(Parts, root, world, data, rects, subway, stops)
+
 	var crowd := Node2D.new()
 	crowd.set_script(load("res://src/world/pedestrians/pedestrian_director.gd"))
 	crowd.name = "Pedestrians"
@@ -100,6 +106,39 @@ func build(Parts: GDScript, root: Node, world: Node2D, data: Dictionary, plan: D
 	Parts.own(root, world, crowd)
 	print("  crowd: %d routes, %d doors, %d stairs, %d queue spots, %d groups, %d deliveries"
 			% [routes.size(), doors.size(), subway.size(), waits.size(), groups.size(), deliveries.size()])
+
+
+## The street's own sounds ([LocalSound]): along a street, along the west
+## shore, or at the first bus stop.
+func _sounds(Parts: GDScript, root: Node, world: Node2D, data: Dictionary, rects: Dictionary[String, Rect2i],
+		_subway: PackedVector2Array, stops: Array[Vector2]) -> void:
+	for entry: Dictionary in data.get("sounds", []):
+		var sound := Node2D.new()
+		sound.set_script(load("res://src/audio/local_sound.gd"))
+		sound.name = String(entry["id"]).to_pascal_case()
+		var from := Vector2.ZERO
+		var to := Vector2.ZERO
+		if entry.has("street"):
+			var road := Rect2(Vector2(rects[entry["street"]].position) * TILE, Vector2(rects[entry["street"]].size) * TILE)
+			var down: bool = road.size.y > road.size.x
+			from = Vector2(road.get_center().x, road.position.y) if down else Vector2(road.position.x, road.get_center().y)
+			to = Vector2(road.get_center().x, road.end.y) if down else Vector2(road.end.x, road.get_center().y)
+		elif entry.has("shore_x"):
+			from = Vector2(float(entry["shore_x"]) * TILE, 0.0)
+			to = Vector2(from.x, 100000.0)
+		else:
+			from = stops[0]
+			to = from
+		sound.set(&"id", StringName(String(entry["id"])))
+		sound.set(&"mode", entry.get("mode", "repeat"))
+		sound.set(&"from", from)
+		sound.set(&"to", to)
+		var every: Array = entry.get("every", [20.0, 40.0])
+		sound.set(&"every_min", float(every[0]))
+		sound.set(&"every_max", float(every[1]))
+		sound.set(&"volume_db", float(entry.get("db", -10.0)))
+		sound.set(&"reach", float(entry.get("reach", 520.0)))
+		Parts.own(root, world, sound)
 
 
 ## A place on a street's sidewalk, {street, at, dx, side}, as for the car.

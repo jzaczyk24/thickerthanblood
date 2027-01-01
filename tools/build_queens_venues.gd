@@ -9,6 +9,9 @@ extends "res://tools/build_whitestone.gd"
 
 const VENUES: String = "res://src/levels/queens/"
 const STOREFRONT_SCRIPT: String = "res://src/levels/queens/jamaica_storefront.gd"
+const CAST: String = "res://assets/characters/queens/%s_frames.tres"
+const LOOK_SCRIPT: String = "res://src/world/neighborhood/flag_look.gd"
+const SOUND_SCRIPT: String = "res://src/audio/local_sound.gd"
 const HAUL_SCRIPT: String = "res://src/world/neighborhood/box_haul.gd"
 const RING: Color = Color(0.7, 0.2, 0.2)
 const MAT: Color = Color(0.25, 0.3, 0.55)
@@ -50,6 +53,21 @@ func _venue(root_name: String, size: Vector2i, music: StringName, script_path: S
 	_room(root_name, size, WEST if hood == "" else String(car.HOOD_DIR) + hood + ".tscn",
 			&"car_west" if hood == "" else venue, script_path)
 	_root.set(&"music_cue", music)
+
+
+func _sound(id: StringName, mode: String, at: Vector2, every: Vector2, volume_db: float) -> void:
+	var sound := Node2D.new()
+	sound.set_script(load(SOUND_SCRIPT))
+	sound.name = String(id).to_pascal_case()
+	sound.set(&"id", id)
+	sound.set(&"mode", mode)
+	sound.set(&"from", at)
+	sound.set(&"to", at)
+	sound.set(&"every_min", every.x)
+	sound.set(&"every_max", every.y)
+	sound.set(&"volume_db", volume_db)
+	sound.set(&"reach", 420.0)
+	Parts.own(_root, _world, sound)
 
 
 ## Painted venues: the tile walls drop under the art, which would otherwise be
@@ -94,8 +112,11 @@ func _astoria_gym() -> void:
 	Parts.add_feet(_root, _world, "Ring", Rect2(208, 196, 224, 12))
 	Parts.add_feet(_root, _world, "HeavyBag", Rect2(87, 142, 18, 18))
 	Parts.add_feet(_root, _world, "SpeedBag", Rect2(153, 114, 14, 14))
-	_npc("Boxer", Vector2(6 * TILE, 7 * TILE), D + "queens_boxer.txt", 0, "PLACEHOLDER retired Astoria boxer")
-	_npc("SparringPartner", Vector2(10 * TILE, 6 * TILE), "", 0, "PLACEHOLDER sparring partner")
+	var boxer := _npc("Boxer", Vector2(6 * TILE, 7 * TILE), D + "queens_boxer.txt", 0, "PLACEHOLDER retired Astoria boxer")
+	boxer.set(&"frames", load(CAST % "astoria_coach"))
+	var partner := _npc("SparringPartner", Vector2(10 * TILE, 6 * TILE), "", 0, "PLACEHOLDER sparring partner")
+	partner.set(&"frames", load(CAST % "boxer_blue"))
+	_sound(&"gym_bag", "repeat", Vector2(96, 140), Vector2(8, 20), -12.0)
 	_art_over_walls()
 	_save(VENUES + "astoria_gym.tscn")
 
@@ -149,7 +170,7 @@ func _jackson_heights_restaurant() -> void:
 		Parts.add_feet(_root, _world, "Table%d" % (i + 1), Rect2(at - Vector2(32, 28), Vector2(64, 28)))
 	Parts.add_feet(_root, _world, "Counter", Rect2(240, 102, 160, 26))
 	var owner := _npc("Owner", Vector2(320, 120), D + "queens_restaurant_owner.txt", 0, "Restaurant owner", 32.0)
-	owner.set(&"frames", load(TOWNSFOLK % "deli_counter_guy"))
+	owner.set(&"frames", load(CAST % "jackson_owner"))
 	_art_over_walls()
 	_save(VENUES + "jackson_heights_restaurant.tscn")
 
@@ -201,7 +222,7 @@ func _jamaica_storefront() -> void:
 	darius.set(&"frames", load("res://assets/characters/darius/darius_frames.tres"))
 	_marker(darius, &"paid_in_full", [0, 5])
 	var tenant: Node2D = _npc("NextTenant", Vector2(8 * TILE, 5 * TILE), "", 0, "PLACEHOLDER next tenant")
-	tenant.set(&"frames", load(TOWNSFOLK % "electronics_clerk"))
+	tenant.set(&"frames", load(CAST % "next_tenant"))
 	var gate := Node.new()
 	gate.set_script(load(GATE_SCRIPT))
 	gate.name = "FlagGate"
@@ -209,7 +230,7 @@ func _jamaica_storefront() -> void:
 	gate.set(&"show_if_value", "5")
 	Parts.own(_root, tenant, gate)
 	var teacher := _npc("Teacher", Vector2(13 * TILE, 5 * TILE), D + "queens_jamaica_teacher.txt", 0, "PLACEHOLDER Jamaica teacher")
-	teacher.set(&"frames", load(TOWNSFOLK % "mechanic"))
+	teacher.set(&"frames", load(CAST % "jamaica_teacher"))
 	# The morning after: four boxes on the floor and Darius's truck out front.
 	var haul := Node2D.new()
 	haul.set_script(load(HAUL_SCRIPT))
@@ -253,13 +274,19 @@ func _lic_warehouse() -> void:
 	plan.set(&"art", board)
 	plan.set(&"art_rect", Rect2(-48, -74, 96, 74))
 	var tenant: Node2D = _npc("OlderTenant", Vector2(9 * TILE, 5 * TILE), D + "queens_lic_tenant.txt", 0, "PLACEHOLDER older tenant")
-	tenant.set(&"frames", load(TOWNSFOLK % "driveway_old_man"))
+	tenant.set(&"frames", load(CAST % "older_tenant"))
+	var empty := Node.new()
+	empty.name = "CaneLook"
+	empty.set_script(load(LOOK_SCRIPT))
+	empty.set(&"flag", &"quest_the_walking_stick")
+	empty.set(&"value", "2")
+	empty.set(&"look", load(CAST % "older_tenant_empty"))
+	Parts.own(_root, tenant, empty)
 	_marker(tenant, &"the_walking_stick", [0, 3])
 	for n: int in range(1, 4):
 		var mover := _npc("TenantMove%d" % n, Vector2((2 + n * 3) * TILE, 8 * TILE), D + "queens_lic_tenant_move_%d.txt" % n, 0,
 				"PLACEHOLDER tenant moving out %d" % n)
-		var look: String = ["neighbor_a", "neighbor_b", "mechanic"][n - 1]
-		mover.set(&"frames", load(TOWNSFOLK % look))
+		mover.set(&"frames", load(CAST % ("move%d" % n)))
 	_loot("DariusStock", Vector2(15 * TILE, 4 * TILE), &"darius_stock_pickup", "Darius's stock",
 			["res://data/items/quest/darius_stock.tres"])
 	var stock: Node = _world.get_node(^"DariusStock")
@@ -275,7 +302,8 @@ func _lic_warehouse() -> void:
 	gate.set(&"show_if_value", "2")
 	Parts.own(_root, stock, gate)
 	var teacher := _npc("Teacher", Vector2(15 * TILE, 8 * TILE), D + "queens_lic_teacher.txt", 0, "PLACEHOLDER LIC teacher")
-	teacher.set(&"frames", load(TOWNSFOLK % "driveway_man_1"))
+	teacher.set(&"frames", load(CAST % "lic_teacher"))
+	_sound(&"warehouse_fan", "loop", Vector2(17 * TILE, 3 * TILE), Vector2.ZERO, -14.0)
 	_art_over_walls()
 	_save(VENUES + "lic_warehouse.tscn")
 

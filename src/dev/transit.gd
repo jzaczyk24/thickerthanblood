@@ -109,6 +109,7 @@ static func ask(level: Level, choices: Dictionary) -> void:
 	box.closed.connect(func() -> void:
 		box.event_raised.disconnect(receive)
 		if not selected.is_empty():
+			LocalSound.arrived_by_bus = String(choices[selected[0]]).begins_with("Q44")
 			travel(level.get_tree(), selected[0]), CONNECT_ONE_SHOT)
 	box.play(DialogueScript.parse(prompt + "* Stay here. -> END\n" + sections))
 

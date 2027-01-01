@@ -182,5 +182,6 @@
    "text": "165 ST BUS TERMINAL"
   }
  ],
+	"sounds": [{"id": "jamaica_air_brakes", "mode": "bus_arrival", "db": -6}],
 	"crowd": {"cast": "jamaica", "crowding": 1.15, "subway": [{"street": "Archer Ave", "at": "Parsons Blvd", "dx": 4, "side": "south"}, {"street": "Archer Ave", "at": "Sutphin Blvd", "dx": 4, "side": "south"}], "bus_stops": [{"street": "Jamaica Ave", "at": "Parsons Blvd", "dx": -5, "side": "south"}, {"street": "Jamaica Ave", "at": "Merrick Blvd", "dx": -6, "side": "south"}, {"street": "Archer Ave", "at": "160th St", "dx": 5}]}
 }

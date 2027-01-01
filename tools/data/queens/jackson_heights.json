@@ -175,5 +175,6 @@
    "every": 14
   }
  ],
+	"sounds": [{"id": "roosevelt_7_pass", "street": "Roosevelt Ave", "every": [65, 115], "db": -8}],
 	"crowd": {"cast": "jackson_heights", "crowding": 1.25, "subway": [{"street": "Roosevelt Ave", "at": "74th St", "dx": 3, "side": "south"}, {"street": "Roosevelt Ave", "at": "82nd St", "dx": -4, "side": "south"}], "bus_stops": [{"street": "Roosevelt Ave", "at": "75th St", "dx": 5, "side": "south"}, {"street": "37th Ave", "at": "77th St", "dx": 5}]}
 }

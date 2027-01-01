@@ -144,5 +144,6 @@
  "gantry": {
   "street": "49th Ave"
  },
+	"sounds": [{"id": "lic_river", "mode": "loop", "shore_x": 16, "reach": 900, "db": -12}],
 	"crowd": {"cast": "lic", "crowding": 0.6, "subway": [{"street": "51st Ave", "at": "Vernon Blvd", "dx": 4, "side": "south"}], "bus_stops": [{"street": "49th Ave", "at": "Vernon Blvd", "dx": 5, "side": "south"}]}
 }
