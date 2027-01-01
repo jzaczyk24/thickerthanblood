@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://src/stats/character_data.gd" id="3_4rgn2"]
 [ext_resource type="Script" path="res://src/combat/ability_data.gd" id="4_4c73h"]
 
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/street/armed_thug.tres" id="90_frames"]
+
 [sub_resource type="Resource" id="Resource_sg0bk"]
 script = ExtResource("1_ox4g1")
 max_health = 70
@@ -18,6 +20,8 @@ luck = 4
 [resource]
 script = ExtResource("3_4rgn2")
 id = &"armed_thug"
+battle_frames = ExtResource("90_frames")
+battle_sprite_height = 64
 display_name = "Armed thug"
 base_stats = SubResource("Resource_sg0bk")
 carries_handgun = true

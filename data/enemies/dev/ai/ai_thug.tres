@@ -6,6 +6,8 @@
 [ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="4_7jugf"]
 [ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_haymaker.tres" id="5_xpdbr"]
 
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/street/tough_guy_b.tres" id="90_frames"]
+
 [sub_resource type="Resource" id="Resource_i71mw"]
 script = ExtResource("1_nehi7")
 max_health = 70
@@ -19,6 +21,8 @@ luck = 5
 [resource]
 script = ExtResource("2_t7y8k")
 id = &"ai_thug"
+battle_frames = ExtResource("90_frames")
+battle_sprite_height = 64
 display_name = "Thug (II)"
 base_stats = SubResource("Resource_i71mw")
 special = ExtResource("4_7jugf")

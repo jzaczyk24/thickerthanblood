@@ -176,6 +176,8 @@ var _cursor: Polygon2D
 var _sprites: Dictionary[Combatant, Node2D] = {}
 ## A pose someone holds at rest instead of idle (Sergio's guard in Gantry I).
 var _rest_poses: Dictionary[Combatant, StringName] = {}
+## Who -> the timer that returns them to rest.
+var _pose_timers: Dictionary[Combatant, Tween] = {}
 var _breaths: Dictionary[Combatant, Tween] = {}
 var _enemy_bars: Dictionary[Combatant, ProgressBar] = {}
 var _party_rows: Dictionary[Combatant, Dictionary] = {}
@@ -1522,7 +1524,10 @@ func _pose_action(action: BattleAction) -> void:
 	var actor: Combatant = action.actor
 	var offensive: bool = action.hits.any(func(h: BattleAction.Hit) -> bool:
 			return h.target.is_enemy_of(actor) and h.source(action) == actor)
-	match action.kind:
+	var drawn: StringName = &"" if actor.is_party() else EnemyPoses.for_action(action)
+	var signed: bool = drawn != &"" and _pose(actor, drawn)
+	# A signature replaces the generic pose below; nothing else changes.
+	match -1 if signed else int(action.kind):
 		BattleAction.Kind.GUARD:
 			_pose(actor, &"guard", 0.0)
 		BattleAction.Kind.ATTACK, BattleAction.Kind.SPECIAL, BattleAction.Kind.CALL, BattleAction.Kind.ULTIMATE:
@@ -1558,8 +1563,12 @@ func _pose(who: Combatant, pose: StringName, seconds: float = 0.6) -> bool:
 	var sprite: Node2D = _sprites.get(who)
 	if sprite == null or not sprite.call(&"set_pose", pose):
 		return false
+	# An earlier pose's timer must not cut this one short.
+	if _pose_timers.has(who) and _pose_timers[who].is_valid():
+		_pose_timers[who].kill()
 	if seconds > 0.0 and is_inside_tree():
 		var tween: Tween = create_tween()
+		_pose_timers[who] = tween
 		tween.tween_interval(maxf(seconds, turn_delay * 0.6))
 		tween.tween_callback(_rest.bind(who))
 	return true
@@ -2232,6 +2241,11 @@ func _build() -> void:
 		# The party's sheets face left; on the left they turn to face right.
 		if mirrored_field:
 			_sprites[member].scale.x = -1.0
+	# Names and health bars over every fighter, so the one in front never
+	# covers the name of the one beside them.
+	for enemy: Combatant in battle.enemies:
+		move_child(_enemy_bars[enemy], -1)
+		move_child(_enemy_names[enemy], -1)
 	_stage = CallStage.new()
 	_stage.name = "CallStage"
 	_stage.mirrored = mirrored_field

@@ -9,6 +9,8 @@
 [ext_resource type="Resource" path="res://data/abilities/dev/delay.tres" id="7_0t38j"]
 [ext_resource type="Resource" path="res://data/abilities/dev/flash.tres" id="8_g6ebw"]
 
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/street/tough_guy_a.tres" id="90_frames"]
+
 [sub_resource type="Resource" id="Resource_stapb"]
 script = ExtResource("1_fxvec")
 max_health = 120
@@ -22,6 +24,8 @@ luck = 8
 [resource]
 script = ExtResource("2_ebgh1")
 id = &"ai_professional"
+battle_frames = ExtResource("90_frames")
+battle_sprite_height = 64
 display_name = "Professional (V)"
 base_stats = SubResource("Resource_stapb")
 special = ExtResource("4_10pip")

@@ -43,14 +43,43 @@ Heights are set per figure (each sheet fills its own frame); the party is about 
   The four Flushing rows all start the four-on-one. Previews hold the bout's weapon rule
   (bare hands; improvised).
 
-## Frames still to draw (facing left)
+## Combat poses
 
-The supplied pose is idle only; none of these opponents had pose frames before.
+Each enemy has idle_e, idle_s and idle_w sharing one left-facing stance.
+Call DirectionalSprite.set_pose with guard, strike, hit, windup, winded or down.
+Use clear_pose to return to the stance. Each state holds a single keyframe.
+Seven extended-arm mastery renders now supply the strike, with a new ready stance.
+The other seven retain their original idles. Feet end one pixel above the bottom
+of each cell. All action cells are 128 pixels wide and keep the original height.
 
-- All fourteen: guard, strike, hit, windup, winded, down.
-- Several idles are punching or reaching poses (mastery_flushing_1, 3 and 4,
-  mastery_jamaica, mastery_lic, mastery_jackson_heights, mastery_whitestone): a
-  guard-up idle would read better, with the supplied pose kept as strike.
+The final cell on each sheet is an optional signature. These keys are for art
+selection only. They add no ability, damage or timing rules. Claude can bind them
+to existing actions where appropriate and keep strike as the fallback.
 
-Tests: `tests/unit/test_challenge_art.gd`. Screenshots:
-`tools/capture_challenge_art.gd` (command at its top).
+| Enemy | Signature key |
+|---|---|
+| mastery_flushing_1 | side_kick |
+| mastery_flushing_2 | body_hook |
+| mastery_flushing_3 | roundhouse |
+| mastery_flushing_4 | knee |
+| mastery_jackson_heights | hammer |
+| mastery_jamaica | uppercut |
+| mastery_lic | shove |
+| mastery_whitestone | overhand |
+| retired_boxer | hook |
+| sparring_partner | cross |
+| wrestler_1 | tackle |
+| wrestler_2 | clothesline |
+| wrestler_3 | elbow |
+| wrestling_champion | bear_hug |
+
+## Rebuilding and review
+
+After extracting base art, run `godot --headless -s build.gd` from
+`source/art/challenge_poses`. The builder reads the transparent masters and
+the original idle PNGs. From the project root run `godot --headless --import`
+then `godot --headless -s tests/run_tests.gd -- challenge`.
+For the lineup reel, pass an existing absolute output directory to
+`godot --headless -s source/art/challenge_poses/review.gd -- /tmp/chalreel`.
+Play the numbered PNGs at 2 fps. For actual combat staging see
+`tools/capture_challenge_art.gd`.

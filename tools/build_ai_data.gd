@@ -16,6 +16,13 @@ extends SceneTree
 
 const MOVES: String = "res://data/abilities/dev/ai/"
 const DEV: String = "res://data/abilities/dev/"
+const STREET_ART: Dictionary[String, String] = {
+	"ai_street_punk": "dev_punk",
+	"ai_thug": "tough_guy_b",
+	"ai_enforcer": "dev_heavy",
+	"ai_lieutenant": "dev_shot_caller",
+	"ai_professional": "tough_guy_a",
+}
 const ENEMIES: String = "res://data/enemies/dev/ai/"
 const ENCOUNTERS: String = "res://data/encounters/dev/"
 const ENRAGED: String = "res://data/statuses/dev/ai_enraged.tres"
@@ -82,6 +89,9 @@ func _enemy(id_: String, title: String, tier: int, job: StringName, traits: Arra
 		stats: StatBlock, moves: Array[AbilityData], special_chance: float = 0.0) -> CharacterData:
 	var data := CharacterData.new()
 	data.id = StringName(id_)
+	if STREET_ART.has(id_):
+		data.battle_frames = load("res://assets/combat/enemies/street/%s.tres" % STREET_ART[id_])
+		data.battle_sprite_height = 64
 	data.display_name = title
 	data.base_stats = stats
 	data.intelligence_tier = tier

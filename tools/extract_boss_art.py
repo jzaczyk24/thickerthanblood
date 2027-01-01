@@ -113,7 +113,8 @@ def challenge() -> None:
         cell.paste(small, (half - feet, 0))
         png = folder / f"{name}.png"
         cell.save(png)
-        write_frames(png, [(anim, (0, 0)) for anim in names_of("idle")], cell.size)
+        if not (folder / f"{name}_poses.png").exists():
+            write_frames(png, [(anim, (0, 0)) for anim in names_of("idle")], cell.size)
         side = head * pose.height
         left, top = head_x * pose.height - side / 2, max(0.0, head_y * pose.height - side / 2)
         face = pose.crop((round(left), round(top), round(left + side), round(top + side)))

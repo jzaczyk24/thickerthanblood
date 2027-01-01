@@ -6,6 +6,8 @@
 [ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="4_krq7u"]
 [ext_resource type="Resource" path="res://data/items/candy_bar.tres" id="5_m8p4q"]
 
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/street/dev_punk.tres" id="90_frames"]
+
 [sub_resource type="Resource" id="Resource_wgilr"]
 script = ExtResource("1_tw2o5")
 max_health = 45
@@ -19,6 +21,8 @@ luck = 6
 [resource]
 script = ExtResource("2_kx1pf")
 id = &"dev_punk"
+battle_frames = ExtResource("90_frames")
+battle_sprite_height = 64
 display_name = "Punk"
 base_stats = SubResource("Resource_wgilr")
 special = ExtResource("4_krq7u")
