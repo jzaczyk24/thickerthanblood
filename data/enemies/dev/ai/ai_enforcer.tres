@@ -8,6 +8,8 @@
 [ext_resource type="Resource" path="res://data/abilities/dev/stun.tres" id="6_d53ml"]
 [ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_guard_break.tres" id="7_b1jy7"]
 
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/street/dev_heavy.tres" id="90_frames"]
+
 [sub_resource type="Resource" id="Resource_jdqw3"]
 script = ExtResource("1_fk4ma")
 max_health = 90
@@ -21,6 +23,8 @@ luck = 6
 [resource]
 script = ExtResource("2_43kri")
 id = &"ai_enforcer"
+battle_frames = ExtResource("90_frames")
+battle_sprite_height = 64
 display_name = "Enforcer (III)"
 base_stats = SubResource("Resource_jdqw3")
 special = ExtResource("4_esixu")

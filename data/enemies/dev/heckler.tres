@@ -9,6 +9,8 @@
 [ext_resource type="Resource" path="res://data/abilities/dev/delay.tres" id="7_f1q8a"]
 [ext_resource type="Resource" path="res://data/items/chips.tres" id="8_qvelx"]
 
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/street/dev_heckler.tres" id="90_frames"]
+
 [sub_resource type="Resource" id="Resource_dertg"]
 script = ExtResource("1_njltk")
 max_health = 60
@@ -22,6 +24,8 @@ luck = 8
 [resource]
 script = ExtResource("2_x81cu")
 id = &"dev_heckler"
+battle_frames = ExtResource("90_frames")
+battle_sprite_height = 64
 display_name = "Heckler"
 base_stats = SubResource("Resource_dertg")
 special = ExtResource("4_3bb4k")

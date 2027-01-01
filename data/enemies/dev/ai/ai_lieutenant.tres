@@ -9,6 +9,8 @@
 [ext_resource type="Resource" path="res://data/abilities/dev/ai/ai_sweep.tres" id="7_vjuef"]
 [ext_resource type="Resource" path="res://data/abilities/dev/heal.tres" id="8_lwht6"]
 
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/street/dev_shot_caller.tres" id="90_frames"]
+
 [sub_resource type="Resource" id="Resource_2ndfe"]
 script = ExtResource("1_l2sqb")
 max_health = 110
@@ -22,6 +24,8 @@ luck = 7
 [resource]
 script = ExtResource("2_l6a0m")
 id = &"ai_lieutenant"
+battle_frames = ExtResource("90_frames")
+battle_sprite_height = 64
 display_name = "Lieutenant (IV)"
 base_stats = SubResource("Resource_2ndfe")
 special = ExtResource("4_scto3")

@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://src/combat/ability_data.gd" id="3_2ubdj"]
 [ext_resource type="Resource" path="res://data/abilities/dev/jab.tres" id="4_hhm0u"]
 
+[ext_resource type="SpriteFrames" path="res://assets/combat/enemies/street/dev_punk.tres" id="90_frames"]
+
 [sub_resource type="Resource" id="Resource_m3xbf"]
 script = ExtResource("1_qiska")
 max_health = 45
@@ -18,6 +20,8 @@ luck = 6
 [resource]
 script = ExtResource("2_awv5m")
 id = &"ai_street_punk"
+battle_frames = ExtResource("90_frames")
+battle_sprite_height = 64
 display_name = "Street punk (I)"
 base_stats = SubResource("Resource_m3xbf")
 special = ExtResource("4_hhm0u")
