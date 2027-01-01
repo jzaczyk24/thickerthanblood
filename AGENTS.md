@@ -83,6 +83,38 @@ Managing changes:
 - Run an independent continuity review at major narrative milestones.
 - Open questions and the development order live in the bible under "Decisions for the next pass". Don't implement ahead of them.
 
+## Temporary Files and Workspace Hygiene
+
+All agents are responsible for cleaning up their own temporary files and working directories. Workspace hygiene is mandatory.
+
+### Temporary File Management
+
+- Create uniquely named, task-specific temporary directories using `mktemp -d` or equivalent.
+- Keep intermediate renders, extracted archives, previews, asset conversions, test builds and disposable clones within these directories.
+- Reuse intermediate artifacts where practical and avoid redundant copies.
+- Do not use system temporary directories as persistent asset storage.
+- Use scoped cleanup handlers, such as shell `trap` or Python `try/finally`, where appropriate.
+
+### Mandatory Cleanup
+
+Before declaring a task complete:
+
+- Remove task-owned temporary directories, superseded intermediate art/audio/animation assets, disposable builds, test exports, temporary clones and unnecessary agent-created caches.
+- Verify that required deliverables are safely preserved and cleanup succeeded.
+- Attempt cleanup on failure, cancellation or interruption where execution permits.
+
+### Safety and Preservation
+
+Never indiscriminately purge `/tmp`, `$TMPDIR` or other shared temporary directories; delete another agent's files or active session files; delete approved source assets, uncommitted work or required deliverables; remove shared dependency caches without explicit authorization; or perform destructive cleanup outside the task's scope without approval.
+
+Diagnostic artifacts may be retained to investigate unresolved failures. Document their location, size, purpose and intended retention period in the handoff.
+
+### Storage Efficiency
+
+Minimize unnecessary duplication of large binary assets. Process assets in isolated working directories, stream or batch conversions where practical, preserve approved masters and required production derivatives, and discard superseded intermediate outputs after validation.
+
+**Leave the workspace at least as clean as you found it.** Temporary storage is a working resource, not an archive.
+
 ## Definition of Completion
 
 An engineering assignment is complete when:
@@ -92,3 +124,4 @@ An engineering assignment is complete when:
 4. Material architectural decisions are recorded as new ADRs in `docs/adr/`.
 5. `docs/PROJECT_STATE.md` is updated at milestones (PR opened/merged, blocker found/cleared, decision made).
 6. A pull request is opened using `.github/pull_request_template.md` with validation evidence and, if incomplete or transferring, a standardized handoff (`docs/engineering/handoff-template.md`).
+7. Agent-owned temporary files are removed, cleanup is verified, and intentionally retained diagnostic artifacts are documented.
