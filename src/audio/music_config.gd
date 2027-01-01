@@ -6,13 +6,13 @@ extends Resource
 ## music on [Level] and [EncounterData]; this is for everything else.
 
 @export_group("Roles")
-## Title theme: Before Eleven, cue 17 of James's V3 soundtrack, written for
-## the title screen. (Across the River played here before V3.)
-@export var title_cue: StringName = &"before_eleven"
-## Audio First B has the same master level as the street. Apply the
+## Title theme: Before Eleven (Refinement), cue 31, approved by James on
+## 2027-01-01. Cue 17, Before Eleven, played here before it.
+@export var title_cue: StringName = &"before_eleven_refinement"
+## The title master has the same level as the street. Apply the
 ## approved title trim once, including when returning from Game Over.
 @export var title_volume_db: float = -3.4
-## Optional title-only override. Empty selects the approved cue 17 master.
+## Optional title-only override. Empty selects the title cue's own master.
 @export_file("*.ogg") var title_render: String = ""
 ## Regular fights, unless the encounter names its own.
 @export var battle_cue: StringName = &"on_sight"

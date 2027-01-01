@@ -8,6 +8,9 @@ _Last updated: 2026-12-31._
 
 ## Active work
 
+New title theme (James, 2027-01-01) on `claude/project-thread-7m8avb`: Before Eleven (Refinement),
+cue 31, replaces cue 17 on the title screen; cue 17 is kept. James merges.
+
 QNS02 (James, 2026-12-31) on `claude/project-thread-3uru4q`: one integration branch with PRs
 117 to 124 and 126 (all fourteen challenge opponents), plus a signed DEV build for controller playtesting. Open choices and
 art requests: [QNS02.md](QNS02.md). James merges.

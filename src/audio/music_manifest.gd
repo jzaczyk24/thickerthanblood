@@ -16,6 +16,8 @@ const MARLOWES_PATH: String = "res://assets/music/marlowes/cues.json"
 ## Imported Goods and Market Price. [code]reserved.json[/code] beside it holds
 ## White Label, which stays unloaded until Hot Off the Burner and the car stereo exist.
 const LAMB_CHOP_PATH: String = "res://assets/music/lamb_chop/cues.json"
+## Title themes added after V3. Cue 17 stays in the V3 manifest.
+const TITLE_PATH: String = "res://assets/music/title/cues.json"
 const REQUIRED: PackedStringArray = ["id", "title", "bpm", "bars", "loop", "frames", "rate", "ogg"]
 
 var source_path: String = ""
