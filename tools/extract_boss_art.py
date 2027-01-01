@@ -6,10 +6,10 @@ and builds the battle sheets in assets/bosses/.
     python3 tools/extract_boss_art.py
     godot --headless --path . --import
 
-Needs Pillow. Deterministic: the same sources give the same bytes. Everything
-under assets/bosses/ is derived, except assets/bosses/viktor/; rerun this rather
-than editing it. Viktor's sheets and frame resources are supplied finished
-(source/art/viktor_02, PR 132) and this script does not write them.
+Needs Pillow. Deterministic: the same sources give the same bytes. Chapter pose
+sheets are built by source/art/chapter_poses/build.gd, and assets/bosses/viktor/ is
+supplied finished (source/art/viktor_02, PR 132); this script writes neither. Other
+art under assets/bosses/ is derived here; rerun this rather than editing it.
 
 Scale: one factor for every figure, so their heights stay relative to each
 other and to the 48x64 battle cells the party uses. All supplied renders face
@@ -28,7 +28,6 @@ SCALE = 12  # source pixels per battle pixel
 CELL = (48, 64)
 ALPHA_CUT = 110  # battle sheets are hard-edged, like the party's
 CHAPTER = ["foreman", "boxer", "burgundy", "umbrella"]  # left to right
-CHAPTER_FEET = 63  # row under the soles, as the party sheets have it
 
 VIKTOR = ["volkov_i", "volkov_ii", "volkov_iii"]  # left to right
 
@@ -171,9 +170,6 @@ def main() -> None:
 
     for name, figure in zip(CHAPTER, figures(SOURCES / "Chapter-Bosses.png", 4)):
         figure.save(full / f"{name}.png")
-        png = OUT / "chapter" / f"{name}.png"
-        battle_cell(figure, CHAPTER_FEET).save(png)
-        write_frames(png, [(anim, (0, 0)) for anim in names_of("idle")])
 
     # Reference crops only: the sheets in assets/bosses/viktor/ are not ours to write.
     for movement, render in zip(VIKTOR, figures(SOURCES / "Viktor-Phases.png", 3)):
