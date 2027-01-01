@@ -11,8 +11,8 @@ _Last updated: 2027-01-01._
 Full combat roster (James, 2027-01-01, "pull and merge"): PRs 136 (fourteen challenge opponents) and
 137 (fifteen street records) are integrated. Signature, guard and handgun poses are bound in
 `src/combat/enemy_poses.gd`; `tools/capture_roster.gd` plays every fight and checks the sprites. Signed DEV
-build for James's playtest. Art still wanted: Mastermind (VI) and the lab Boss have no drawn fighter,
-the chapter bosses only stand, and street enemies show initials in the turn order.
+build for James's playtest. Art still wanted: Mastermind (VI) and the lab Boss have no drawn fighter, and
+street enemies show initials in the turn order.
 
 New title theme (James, 2027-01-01) on `claude/project-thread-7m8avb`: Before Eleven (Refinement),
 cue 31, replaces cue 17 on the title screen; cue 17 is kept. James merges.
