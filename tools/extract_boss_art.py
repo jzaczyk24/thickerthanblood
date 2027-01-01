@@ -6,8 +6,8 @@ and builds the battle sheets in assets/bosses/.
     python3 tools/extract_boss_art.py
     godot --headless --path . --import
 
-Needs Pillow. Deterministic: the same sources give the same bytes. Everything
-under assets/bosses/ is derived; rerun this rather than editing it.
+Needs Pillow. Chapter pose sheets use source/art/chapter_poses/build.gd. Other art
+under assets/bosses/ follows the extraction steps below.
 
 Scale: one factor for every figure, so their heights stay relative to each
 other and to the 48x64 battle cells the party uses. All supplied renders face
@@ -29,7 +29,6 @@ SCALE = 12  # source pixels per battle pixel
 CELL = (48, 64)
 ALPHA_CUT = 110  # battle sheets are hard-edged, like the party's
 CHAPTER = ["foreman", "boxer", "burgundy", "umbrella"]  # left to right
-CHAPTER_FEET = 63  # row under the soles, as the party sheets have it
 VIKTOR_FEET = 61  # the earlier Volkov frames stand here; no jump on a swap
 
 # Movement -> (cell names of the earlier sheet, cells the new render replaces).
@@ -179,9 +178,6 @@ def main() -> None:
 
     for name, figure in zip(CHAPTER, figures(SOURCES / "Chapter-Bosses.png", 4)):
         figure.save(full / f"{name}.png")
-        png = OUT / "chapter" / f"{name}.png"
-        battle_cell(figure, CHAPTER_FEET).save(png)
-        write_frames(png, [(anim, (0, 0)) for anim in names_of("idle")])
 
     renders = figures(SOURCES / "Viktor-Phases.png", 3)
     for render, (movement, poses, replaced) in zip(renders, VIKTOR):
