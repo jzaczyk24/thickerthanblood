@@ -23,7 +23,7 @@ SR = 48000
 LOUDNESS = -16.8  # the level of the other V3 cues
 CEILING = -1.5
 rng = np.random.default_rng(2002)
-NAMES = {"A": "A-Refinement", "A2": "A-Refinement-v2", "A3": "A-Refinement-v3", "B": "B-Reinterpretation", "C": "C-Clean-Slate"}
+NAMES = {"A": "A-Refinement", "A2": "A-Refinement-v2", "A3": "A-Refinement-v3", "A4": "A-Refinement-v4", "AP": "A-Piano-alone", "B": "B-Reinterpretation", "C": "C-Clean-Slate"}
 
 
 def db(x):
@@ -59,6 +59,9 @@ def reverb(send, ir):
 MIX = {
     "piano_melody": (-19, -0.08, 0.20, 90, 14000),
     "piano_left": (-25, -0.18, 0.18, 55, 11000),
+    "flugelhorn_final": (-22, 0.20, 0.28, 160, 9000),
+    "piano_octave": (-26, 0.10, 0.24, 300, 12000),
+    "piano_solo": (-19, 0.0, 0.22, 35, 14000),
     "flugelhorn": (-19, 0.12, 0.26, 160, 11000),
     "solo_cello": (-21, 0.28, 0.24, 60, 10000),
     "violins": (-22, -0.35, 0.32, 220, 12000),
@@ -244,18 +247,49 @@ def flip(tracks, hall):
     return stems, at(total + 1)
 
 
+def shape_v4(stems, at):
+    """The bridge opens up, and the last statement arrives as an event."""
+    def gain(name, points):
+        """points: (bar, beat, dB or None for silence), joined by straight lines."""
+        x = stems[name]
+        t = [at(bar, beat) for bar, beat, _ in points]
+        g = [0.0 if v is None else db(v) for _, _, v in points]
+        stems[name] = x * np.interp(np.arange(len(x)), t, g)[:, None]
+
+    edge = 0.06  # beats
+    # Bars 17-20: the beat leaves. 21-22: it comes back from far off. 23-24: it opens.
+    for name in ("beat_drums", "beat_bass"):
+        x = stems[name]
+        n = np.arange(len(x))
+        wet = np.interp(n, [at(21), at(23), at(24, 3)], [1.0, 1.0, 0.0])
+        wet = np.where((n < at(21)) | (n >= at(25)), 0.0, wet)[:, None]
+        stems[name] = x * (1 - wet) + filt(x, "lowpass", 700) * wet
+    gain("beat_drums", [(16, 4 - edge, 0), (17, 0, None), (21, 0, None), (21, edge, -6),
+                        (23, 0, -3), (24, 2, 0), (25, 0, 0.5), (33, 0, 0.5)])
+    # A breath before the last statement: the low end stops on beat 3 of bar 24.
+    gain("beat_bass", [(16, 4 - edge, 0), (17, 0, None), (21, 0, None), (21, edge, -6),
+                       (23, 0, -3), (24, 2 - edge, 0), (24, 2, None), (25, 0 - edge, None),
+                       (25, 0, 0.5), (33, 0, 0.5)])
+    gain("upright_bass", [(16, 4, 0), (17, 0, -4), (22, 0, -4), (23, 0, 0), (24, 2 - edge, 0),
+                          (24, 2, None), (25, -edge, None), (25, 0, 0)])
+    gain("piano_left", [(16, 4, 0), (17, 0, -4), (23, 0, -4), (25, 0, 0)])
+    for name, lift in (("piano_melody", 1.0), ("violins", 2.5), ("violas", 3.0),
+                       ("cellos", 3.0), ("solo_cello", 1.0)):
+        gain(name, [(25, -edge, 0), (25, 0, lift), (32, 3, lift), (33, 0, 0)])
+
+
 def straight(key, tracks, hall):
-    bpm, bpb, bars = {"A": (76, 4, 34), "A2": (76, 4, 34), "A3": (76, 4, 34), "C": (92, 3, 52)}[key]
+    bpm, bpb, bars = {"A": (76, 4, 34), "A2": (76, 4, 34), "A3": (76, 4, 34), "A4": (76, 4, 34), "AP": (76, 4, 34), "C": (92, 3, 52)}[key]
     stems = {k: channel(k, v, hall) for k, v in tracks.items()}
-    if key in ("A", "A2", "A3"):  # the violins sit under the piano here; in C they carry the tune
+    if key in ("A", "A2", "A3", "A4"):  # the violins sit under the piano here; in C they carry the tune
         stems["violins"] = stems["violins"] * db(-3)
-    if key in ("A2", "A3"):
+    if key in ("A2", "A3", "A4"):
         # More bottom, and the beat fades up out of the opening sigh (bars 3-4).
         at = grid(bpm, bpb)
         stems["upright_bass"] *= db(1.5)
         stems["beat_drums"] *= db(-2)
         stems["beat_bass"] *= db(-2)
-        if key == "A3":  # harder: driven drums, a little more of both
+        if key in ("A3", "A4"):  # harder: driven drums, a little more of both
             x = stems["beat_drums"]
             driven = np.tanh(x * (2.5 / np.abs(x).max()))
             driven *= np.sqrt((x ** 2).mean() / (driven ** 2).mean())
@@ -266,6 +300,8 @@ def straight(key, tracks, hall):
             ramp = np.clip((np.arange(len(x)) - at(3)) / (at(5) - at(3)), 0, 1)[:, None]
             muffled = filt(x, "lowpass", 900)
             stems[name] = (muffled * (1 - ramp) + x * ramp) * np.sqrt(ramp)
+    if key == "A4":
+        shape_v4(stems, grid(bpm, bpb))
     return stems, grid(bpm, bpb)(bars + 1)
 
 

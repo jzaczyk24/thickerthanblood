@@ -165,6 +165,7 @@ def concept_a():
     s.chord("piano_left", 33, "G1 G2 F#3 B3", 42, dur=5.0, roll=0.06)
     s.chord("piano_left", 34, "F#2 C#3 B3", 36, beat=1.0, dur=3.0, roll=0.08)
     s.chord("cellos", 33, "G2", 40, dur=8.0)
+    s.theme, s.bridge, s.a_ch, s.b_ch = theme, bridge, a_ch, b_ch
     return s
 
 
@@ -193,6 +194,51 @@ def concept_a2():
             s.note("beat_bass", i * 4 + 2.5, 1.2, low, 90)
     for k, b in enumerate((3.0, 3.25, 3.5, 3.75)):  # into the last statement
         s.hits("beat_drums", 24, 38, [b], 56 + k * 12)
+    return s
+
+
+# ------------------------------------- A4: the last statement, and A on piano alone
+def concept_a4():
+    """A2 plus the parts that lift the last statement: horn below, piano above."""
+    s = concept_a2()
+    a = concept_a()
+    s.line("flugelhorn_final", 25, a.theme.replace("r:0.5 A#4:1", "r:0.5 A#4:1"), 84,
+           octave=-1, legato=1.0)
+    s.line("piano_octave", 25, a.theme, 68, octave=1)
+    return s
+
+
+def concept_ap():
+    """A for one pianist: the same melody, harmony and form, no production."""
+    a = concept_a()
+    s = Song(76, 4, 34, seed=12)
+    t = "piano_solo"
+    for bar, (lo, hi, up) in enumerate(a.a_ch, 1):  # the opening, as arranged
+        s.chord(t, bar, lo, 46)
+        for k, n in enumerate((hi + " " + up.replace("B3 C#4", "A#3 C#4")).split()):
+            s.note(t, (bar - 1) * 4 + 0.5 + k * 0.5, 3.4 - k * 0.5, pitch(n), 38 + k * 2)
+    s.line(t, 1, a.theme, 66)
+
+    def rolling(start, chords, vel):
+        """Left hand: bass, then the chord opening upward and back."""
+        for i, (lo, hi, up) in enumerate(chords):
+            beat = (start + i - 1) * 4
+            low, mid = pitch(lo.split()[0]) + 12, pitch(hi)
+            notes = [pitch(n) for n in up.replace("B3 C#4", "A#3 C#4").split()]
+            s.note(t, beat, 4.0, low, vel + 6)
+            for k, n in enumerate([mid] + notes + [notes[1], notes[0]]):
+                s.note(t, beat + 0.5 * (k + 1), min(1.5, 3.5 - 0.5 * k), n, vel - 4 + k % 3 * 2)
+
+    s.line(t, 9, a.theme, 74)
+    rolling(9, a.a_ch, 44)
+    s.line(t, 17, a.bridge, 78)
+    rolling(17, a.b_ch, 46)
+    s.line(t, 25, a.theme, 86)
+    s.line(t, 25, a.theme, 66, octave=1)
+    rolling(25, a.a_ch, 54)
+    s.line(t, 33, "F#5:1.5 C#5:0.5 D5:2 | r:4", 56)  # the sigh, unresolved
+    s.chord(t, 33, "G1 G2 F#3 B3", 40, dur=5.0, roll=0.06)
+    s.chord(t, 34, "F#2 C#3 B3", 34, beat=1.0, dur=3.0, roll=0.08)
     return s
 
 
@@ -326,7 +372,7 @@ def concept_c():
     return s
 
 
-CONCEPTS = {"A": concept_a, "A2": concept_a2, "B": concept_b, "C": concept_c}
+CONCEPTS = {"A": concept_a, "A2": concept_a2, "A4": concept_a4, "AP": concept_ap, "B": concept_b, "C": concept_c}
 
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent / "midi")
