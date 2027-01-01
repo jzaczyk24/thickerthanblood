@@ -88,7 +88,7 @@ func test_a_pad_reaches_a_boss_and_back_again() -> void:
 	await _pad(JOY_BUTTON_A)
 	var preview: Node = await _wait_for(Slices.PREVIEW_SCENE)
 	var combat: CombatScene = preview.get(&"combat")
-	assert_eq(combat.battle.enemies[0].get_display_name(), "PLACEHOLDER Boss 2")
+	assert_eq(combat.battle.enemies[0].get_display_name(), "Boss 2")
 	assert_true(combat.mirrored_field and combat._stage.mirrored, "the boss stands on the right")
 	assert_true(combat.battle.enemies[0].state.data.portrait != null)
 	var boss: AnimatedSprite2D = combat._sprites[combat.battle.enemies[0]]
