@@ -168,6 +168,34 @@ def concept_a():
     return s
 
 
+# ---------------------------------------------------- A2: A with a hip hop beat
+def concept_a2():
+    """A with more weight: the opening sigh fades into a slow boom bap beat."""
+    s = concept_a()
+    del s.tracks["drums"]
+    # Root of each bar from 5 to 32: the theme's second half, theme, bridge, theme.
+    theme = [35, 31, 30, 40, 40, 38, 31, 30]
+    bridge = [31, 33, 42, 35, 31, 33, 38, 30]
+    roots = theme[4:] + theme + bridge + theme
+    for bar in range(3, 33):
+        i = bar - 1
+        level = {3: 0.55, 4: 0.75}.get(bar, 1.0)  # creeping in under the sigh
+        kick = [0.0, 0.75, 2.5] if i % 2 == 0 else [0.0, 1.75, 2.25]
+        s.hits("beat_drums", bar, 36, kick, int(108 * level))
+        s.hits("beat_drums", bar, 38, [1.02, 3.02], int(104 * level))
+        for k in range(8):
+            s.hits("beat_drums", bar, 42, [k * 0.5 + (0.1 if k % 2 else 0)],
+                   int((66 if k % 2 == 0 else 42) * level))
+        if bar >= 5:
+            low = roots[bar - 5]
+            s.note("beat_bass", i * 4, 0.7, low, 100)
+            s.note("beat_bass", i * 4 + 0.75, 0.9, low, 82)
+            s.note("beat_bass", i * 4 + 2.5, 1.2, low, 90)
+    for k, b in enumerate((3.0, 3.25, 3.5, 3.75)):  # into the last statement
+        s.hits("beat_drums", 24, 38, [b], 56 + k * 12)
+    return s
+
+
 # ---------------------------------------------------------- B: Reinterpretation
 def concept_b():
     """The theme reheard as a 1970s soul record, then sampled from the $50 stereo.
@@ -298,7 +326,7 @@ def concept_c():
     return s
 
 
-CONCEPTS = {"A": concept_a, "B": concept_b, "C": concept_c}
+CONCEPTS = {"A": concept_a, "A2": concept_a2, "B": concept_b, "C": concept_c}
 
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent / "midi")

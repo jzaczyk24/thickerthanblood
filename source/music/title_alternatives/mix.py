@@ -23,7 +23,7 @@ SR = 48000
 LOUDNESS = -16.8  # the level of the other V3 cues
 CEILING = -1.5
 rng = np.random.default_rng(2002)
-NAMES = {"A": "A-Refinement", "B": "B-Reinterpretation", "C": "C-Clean-Slate"}
+NAMES = {"A": "A-Refinement", "A2": "A-Refinement-v2", "B": "B-Reinterpretation", "C": "C-Clean-Slate"}
 
 
 def db(x):
@@ -245,10 +245,21 @@ def flip(tracks, hall):
 
 
 def straight(key, tracks, hall):
-    bpm, bpb, bars = {"A": (76, 4, 34), "C": (92, 3, 52)}[key]
+    bpm, bpb, bars = {"A": (76, 4, 34), "A2": (76, 4, 34), "C": (92, 3, 52)}[key]
     stems = {k: channel(k, v, hall) for k, v in tracks.items()}
-    if key == "A":  # the violins sit under the piano here; in C they carry the tune
+    if key in ("A", "A2"):  # the violins sit under the piano here; in C they carry the tune
         stems["violins"] = stems["violins"] * db(-3)
+    if key == "A2":
+        # More bottom, and the beat fades up out of the opening sigh (bars 3-4).
+        at = grid(bpm, bpb)
+        stems["upright_bass"] *= db(1.5)
+        stems["beat_drums"] *= db(-2)
+        stems["beat_bass"] *= db(-2)
+        for name in ("beat_drums", "beat_bass"):
+            x = stems[name]
+            ramp = np.clip((np.arange(len(x)) - at(3)) / (at(5) - at(3)), 0, 1)[:, None]
+            muffled = filt(x, "lowpass", 900)
+            stems[name] = (muffled * (1 - ramp) + x * ramp) * np.sqrt(ramp)
     return stems, grid(bpm, bpb)(bars + 1)
 
 
