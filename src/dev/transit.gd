@@ -2,6 +2,9 @@ extends RefCounted
 ## Preview connections in an active DEV slice. Keep the original slice and
 ## save slot for the entire journey, including Continue at the far end.
 const STREET := "res://src/levels/queens/streets/"
+## Where the others stand beside the leader on arriving: the same spacing as
+## stepping off the Q14, so the four don't stack up against a building.
+const BESIDE: Array[Vector2] = FlushingStreet.BESIDE
 const STOPS := {
 	"whitestone": ["Whitestone / Q14", GameState.FIRST_LEVEL, &"q14"],
 	"flushing": ["Flushing / Q14", STREET + "flushing.tscn", &"q14"],
@@ -22,6 +25,10 @@ const TRAINS := {
 }
 
 
+## The stop a ride is on its way to, for that level to stand the party at.
+static var _arriving: String = ""
+
+
 static func active() -> bool:
 	return DevBuild.enabled() and DevBuild.in_session()
 
@@ -32,6 +39,9 @@ static func setup(level: Level) -> void:
 	for id: String in STOPS:
 		if level.scene_file_path != STOPS[id][1]:
 			continue
+		if _arriving != "" and STOPS[_arriving][1] == level.scene_file_path and not level.is_resuming():
+			level.ready.connect(_stand_beside.bind(level), CONNECT_ONE_SHOT)
+		_arriving = ""
 		var world := level.get_node(^"World")
 		if id == "flushing":
 			var spawn := SpawnPoint.new()
@@ -82,6 +92,12 @@ static func setup(level: Level) -> void:
 		return
 
 
+static func _stand_beside(level: Level) -> void:
+	if level.field_party != null:
+		level.player.facing = Vector2.DOWN
+		level.field_party.place(level.player.global_position, BESIDE)
+
+
 static func _wire(area: Interactable, level: Level, choices: Dictionary) -> void:
 	var board := func(by: Node2D) -> void:
 		if by == level.player:
@@ -110,12 +126,34 @@ static func ask(level: Level, choices: Dictionary) -> void:
 		box.event_raised.disconnect(receive)
 		if not selected.is_empty():
 			LocalSound.arrived_by_bus = String(choices[selected[0]]).begins_with("Q44")
-			travel(level.get_tree(), selected[0]), CONNECT_ONE_SHOT)
+			var here: String = stop_of(level.scene_file_path)
+			travel(level.get_tree(), selected[0], here, String(choices[selected[0]])), CONNECT_ONE_SHOT)
 	box.play(DialogueScript.parse(prompt + "* Stay here. -> END\n" + sections))
 
 
-static func travel(tree: SceneTree, id: String) -> bool:
-	if not active() or not STOPS.has(id):
+## The stop a street belongs to, "" for none. Flushing's street is "flushing".
+static func stop_of(scene_path: String) -> String:
+	for id: String in STOPS:
+		if STOPS[id][1] == scene_path:
+			return id
+	return ""
+
+
+## Which scenic insert goes with a choice: {trip, line}. Flushing is "main" to
+## the trains and "flushing" to the buses, for the art only.
+static func presentation(from: String, to: String, label: String) -> Dictionary:
+	var bus: bool = label.begins_with("Q44")
+	var name: Dictionary = {"main": "flushing"} if bus else {"flushing": "main"}
+	var line: String = "Q44" if bus else label.get_slice(" ", 0)
+	if not bus and not line in ["7", "N", "E"]:
+		line = "E"
+	return {"trip": "%s>%s" % [name.get(from, from), name.get(to, to)], "line": line}
+
+
+## Goes to stop [param id]. [param from] and the chosen [param label] only pick
+## the scenic insert; without them (the DEV menu's shortcuts) there is none.
+static func travel(tree: SceneTree, id: String, from: String = "", label: String = "") -> bool:
+	if not active() or not STOPS.has(id) or TransitInsert.running():
 		return false
 	var destination: Array = STOPS[id]
 	var scene := load(String(destination[1])) as PackedScene
@@ -129,5 +167,11 @@ static func travel(tree: SceneTree, id: String) -> bool:
 	GameState.seam_crossing.clear()
 	GameState.has_return_point = false
 	GameState.set_location(destination[1], destination[2])
-	tree.change_scene_to_packed.call_deferred(scene)
+	_arriving = id
+	var arrive: Callable = tree.change_scene_to_packed.bind(scene)
+	if from.is_empty():
+		arrive.call_deferred()
+	else:
+		var shown: Dictionary = presentation(from, id, label)
+		TransitInsert.depart(tree, shown["trip"], shown["line"], id, arrive)
 	return true

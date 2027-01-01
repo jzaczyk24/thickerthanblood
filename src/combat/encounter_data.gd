@@ -33,6 +33,9 @@ extends Resource
 @export_range(-100, 100) var escalation: int = 0
 
 @export var backdrop: Texture2D
+## How far below the usual spots the party stands, in pixels, for a backdrop
+## whose floor starts lower (the Stag Lodge ring).
+@export var party_drop: float = 0.0
 
 ## A dialogue file played in the level the player returns to after the first
 ## win (the lines "following victory"), once. Empty for none.

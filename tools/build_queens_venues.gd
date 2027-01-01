@@ -14,7 +14,11 @@ const LOOK_SCRIPT: String = "res://src/world/neighborhood/flag_look.gd"
 const SOUND_SCRIPT: String = "res://src/audio/local_sound.gd"
 const HAUL_SCRIPT: String = "res://src/world/neighborhood/box_haul.gd"
 const RING: Color = Color(0.7, 0.2, 0.2)
-const MAT: Color = Color(0.25, 0.3, 0.55)
+const LODGE_SCRIPT: String = "res://src/levels/queens/stag_lodge.gd"
+const EMS_EXIT_SCRIPT: String = "res://src/levels/queens/ems_exit.gd"
+const VIEW_SPOT_SCRIPT: String = "res://src/world/neighborhood/view_spot.gd"
+const LODGE_ART: String = "res://assets/environment/stag_lodge/%s.png"
+const EMS_ART: String = "res://assets/environment/ems_station/%s.png"
 const BOX: Color = Color(0.62, 0.48, 0.3)
 
 
@@ -32,6 +36,13 @@ func _initialize() -> void:
 		_jackson_heights_restaurant()
 		quit(0 if _ok else 1)
 		return
+	var only: Dictionary[String, Callable] = {"--lodge-only": _underground_venue,
+			"--club-only": _flushing_club, "--ems-only": _ems_station}
+	for flag: String in only:
+		if flag in OS.get_cmdline_user_args():
+			only[flag].call()
+			quit(0 if _ok else 1)
+			return
 	_astoria_gym()
 	if "--astoria-only" in OS.get_cmdline_user_args():
 		quit(0 if _ok else 1)
@@ -121,25 +132,91 @@ func _astoria_gym() -> void:
 	_save(VENUES + "astoria_gym.tscn")
 
 
-## Somewhere in Queens: the underground wrestling card (Fold the World).
+## A backdrop painting under everything in the room.
+func _backdrop(art_name: String, texture: String, at: Vector2) -> void:
+	var back := Sprite2D.new()
+	back.name = art_name
+	back.texture = load(texture)
+	back.centered = false
+	back.position = at
+	back.z_index = -8
+	back.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	Parts.own(_root, _root, back)
+
+
+## A prop standing on [param base] (its bottom centre), sorted with the people.
+func _standee(prop_name: String, texture: String, base: Vector2) -> void:
+	var sprite := Sprite2D.new()
+	sprite.name = prop_name
+	sprite.texture = load(texture)
+	sprite.offset.y = -sprite.texture.get_height() / 2.0
+	sprite.position = base
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	Parts.own(_root, _world, sprite)
+
+
+## Painted rooms wider than their tiles: drop the tile walls and move the
+## world edges to [param walk] (the walls the painting shows).
+func _open_room(walk: Rect2) -> void:
+	(_world.get_node(^"Buildings") as TileMapLayer).clear()
+	var edges: Array[Array] = [[Vector2(0, 1), walk.position.y], [Vector2(0, -1), -walk.end.y],
+			[Vector2(1, 0), walk.position.x], [Vector2(-1, 0), -walk.end.x]]
+	var bounds: Node = _root.get_node(^"Bounds")
+	for i: int in edges.size():
+		var shape := bounds.get_node("Edge%d" % i) as CollisionShape2D
+		var line := WorldBoundaryShape2D.new()
+		line.normal = edges[i][0]
+		line.distance = edges[i][1]
+		shape.shape = line
+
+
+func _camera_to(limits: Rect2i) -> void:
+	var camera := _root.get_node(^"GameCamera") as Camera2D
+	camera.limit_left = limits.position.x
+	camera.limit_top = limits.position.y
+	camera.limit_right = limits.end.x
+	camera.limit_bottom = limits.end.y
+
+
+## Somewhere in Queens: the Stag Lodge house show (Fold the World).
+## Layout from source/art/stag_lodge (docs/STAG_LODGE.md).
 func _underground_venue() -> void:
 	var size := Vector2i(16, 12)
-	_venue("UndergroundVenue", size, &"")
-	_block("Ring", Vector2(8 * TILE, 5.5 * TILE), Vector2(8 * TILE, 4 * TILE), 12.0, MAT)
+	_venue("UndergroundVenue", size, &"", LODGE_SCRIPT)
+	_open_room(Rect2(0, 108, 512, 272))
+	_camera_to(Rect2i(-64, -80, 640, 480))
+	_backdrop("Lodge", LODGE_ART % "staffed", Vector2(-64, -80))
+	_standee("Ring", LODGE_ART % "ring", Vector2(256, 204))
+	# A full barrier from the back wall down to the apron.
+	Parts.add_feet(_root, _world, "RingBarrier", Rect2(128, 78, 256, 126))
+	var chairs: Array[String] = ["chairs2", "chairs0", "chairs3", "pair"]
 	for i: int in 4:
-		_block("FoldingChairs%d" % (i + 1), Vector2((3 + i * 3.3) * TILE, 9 * TILE), Vector2(2 * TILE, 16), 16.0, STEEL)
-	_npc("Promoter", Vector2(3 * TILE, 7.5 * TILE), D + "queens_promoter.txt", 0, "PLACEHOLDER promoter")
-	_npc("Champion", Vector2(12 * TILE, 4 * TILE), "", 0, "PLACEHOLDER underground champion")
+		var x: float = [96.0, 202.0, 307.0, 413.0][i]
+		_standee("ChairArt%d" % (i + 1), LODGE_ART % chairs[i], Vector2(x, 288))
+		Parts.add_feet(_root, _world, "FoldingChairs%d" % (i + 1), Rect2((3 + i * 3.3) * TILE - TILE, 9 * TILE - 16, 2 * TILE, 16))
+	for i: int in 2:
+		var x: float = [25.0, 487.0][i]
+		_standee("PA%d" % (i + 1), LODGE_ART % "pa", Vector2(x, 154))
+		Parts.add_feet(_root, _world, "PASpeaker%d" % (i + 1), Rect2(x - 17, 142, 34, 12))
+	var promoter: Node2D = _npc("Promoter", Vector2(3 * TILE, 7.5 * TILE), D + "queens_promoter.txt", 0, "PLACEHOLDER promoter")
+	promoter.set(&"frames", load(CAST % "promoter"))
+	var champion: Node2D = _npc("Champion", Vector2(424, 148), "", 0, "PLACEHOLDER underground champion")
+	champion.set(&"frames", load(CAST % "tank"))
 	_save(VENUES + "underground_venue.tscn")
 
 
-## Flushing: the bouncer (crowd control).
+## Flushing: the bouncer (crowd control). The plate is a 640x360 view over
+## the 448x320 room (source/art/transit02).
 func _flushing_club() -> void:
 	var size := Vector2i(14, 10)
 	_venue("FlushingClub", size, &"cash_only", ROOM_SCRIPT, &"flushing_club")
-	_block("Bar", Vector2(9 * TILE, 4 * TILE), Vector2(7 * TILE, 28), 26.0, WOOD)
-	_block("DanceFloor", Vector2(5 * TILE, 6 * TILE), Vector2(5 * TILE, 3 * TILE), 2.0, Color(0.35, 0.2, 0.45))
+	_backdrop("Club", "res://assets/environment/flushing/club_interior.png", Vector2(-96, -40))
+	_camera_to(Rect2i(-96, -40, 640, 360))
+	# The painted bar and its stools; the DJ stage. The dance floor is open.
+	Parts.add_feet(_root, _world, "Bar", Rect2(32, 96, 134, 80))
+	Parts.add_feet(_root, _world, "Stage", Rect2(200, 96, 248, 26))
 	_npc("Bouncer", Vector2(3 * TILE, 7 * TILE), D + "queens_bouncer.txt", 0, "PLACEHOLDER Flushing bouncer")
+	_art_over_walls()
 	_save(VENUES + "flushing_club.tscn")
 
 
@@ -308,12 +385,51 @@ func _lic_warehouse() -> void:
 	_save(VENUES + "lic_warehouse.tscn")
 
 
-## Tina's EMS station (Night Shift).
+## Tina's EMS station (Night Shift). The 640x360 bay sits at (-128,-40)
+## around the old room (source/art/ems_station, docs/EMS_STATION.md).
 func _ems_station() -> void:
 	var size := Vector2i(12, 10)
 	_venue("EmsStation", size, &"")
-	_block("Ambulance", Vector2(8 * TILE, 5 * TILE), Vector2(4 * TILE, 2 * TILE), 40.0, Color(0.92, 0.92, 0.92))
-	_block("Lockers", Vector2(2.5 * TILE, 3 * TILE + 24), Vector2(3 * TILE, 20), 40.0, STEEL)
+	_open_room(Rect2(-126, 88, 637, 231))
+	_camera_to(Rect2i(-128, -40, 640, 360))
+	_backdrop("Bay", EMS_ART % "bay", Vector2(-128, -40))
+	_standee("LockerArt", EMS_ART % "lockers", Vector2(80, 120))
+	Parts.add_feet(_root, _world, "Lockers", Rect2(32, 90, 96, 30))
+	_standee("AmbulanceArt", EMS_ART % "ambulance", Vector2(256, 162))
+	Parts.add_feet(_root, _world, "Ambulance", Rect2(186, 82, 140, 80))
+	_standee("JumpBagArt", EMS_ART % "jump_bag", Vector2(375, 158))
+	Parts.add_feet(_root, _world, "JumpBag", Rect2(355, 140, 40, 18))
+	_standee("StretcherArt", EMS_ART % "stretcher", Vector2(-44, 245))
+	Parts.add_feet(_root, _world, "Stretcher", Rect2(-100, 202, 112, 43))
+	# Background crew, no lines.
+	var dispatcher := AtlasTexture.new()
+	dispatcher.atlas = load("res://assets/characters/queens/ems_dispatcher.png")
+	dispatcher.region = Rect2(0, 0, 48, 62)
+	var crew := Sprite2D.new()
+	crew.name = "Dispatcher"
+	crew.texture = dispatcher
+	crew.offset.y = -31.0
+	crew.position = Vector2(-58, 146)
+	crew.scale = Vector2.ONE * MapScale.CHARACTER
+	crew.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	Parts.own(_root, _world, crew)
+	Parts.add_feet(_root, _world, "DispatcherFeet", Rect2(-70, 130, 24, 16))
+	_view_spot("DispatchDesk", Vector2(-58, 146), EMS_ART % "dispatch")
+	_view_spot("CoffeeCounter", Vector2(457, 100), EMS_ART % "coffee")
 	var partner: Node2D = _npc("Partner", Vector2(4 * TILE, 6 * TILE), D + "queens_ems_partner.txt", 0, "PLACEHOLDER Tina's partner")
+	partner.set(&"frames", load(CAST % "ems_partner"))
 	_marker(partner, &"tina_personal_story", [0])
+	# The flashlight changes hands on the way out, once the story is done.
+	_world.get_node(^"ExitDoor").set_script(load(EMS_EXIT_SCRIPT))
+	_world.get_node(^"ExitDoor").set(&"target_level", WEST)
+	_world.get_node(^"ExitDoor").set(&"target_spawn", &"car_west")
 	_save(VENUES + "ems_station.tscn")
+
+
+func _view_spot(spot_name: String, at: Vector2, texture: String) -> void:
+	var spot := Node2D.new()
+	spot.set_script(load(VIEW_SPOT_SCRIPT))
+	spot.name = spot_name
+	spot.position = at
+	spot.set(&"art", load(texture))
+	Parts.own(_root, _world, spot)

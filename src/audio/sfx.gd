@@ -21,11 +21,20 @@ static func exists(cue: StringName) -> bool:
 
 ## Plays [param cue] once and cleans up after itself.
 static func play(tree: SceneTree, cue: StringName) -> void:
-	played.append(cue)
 	if tree == null or not exists(cue):
+		played.append(cue)
+		return
+	play_stream(tree, load(path_for(cue)) as AudioStream, cue)
+
+
+## Plays a sound that isn't a placeholder cue, recorded as [param cue]. The
+## player sits on the root, so it rings on through a scene change.
+static func play_stream(tree: SceneTree, stream: AudioStream, cue: StringName) -> void:
+	played.append(cue)
+	if tree == null:
 		return
 	var player := AudioStreamPlayer.new()
-	player.stream = load(path_for(cue)) as AudioStream
+	player.stream = stream
 	player.volume_db = VOLUME_DB
 	player.finished.connect(player.queue_free)
 	tree.root.add_child(player)

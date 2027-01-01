@@ -9,7 +9,7 @@ const DIM := Color("#afaec3")
 const OXBLOOD := Color("#a51c30")
 const GOLD := Color("#ffb36b")
 const TOP: int = 52
-const STEP: int = 17
+const STEP: int = 16
 const LEFT: int = 62
 
 ## Each {label, pick: Callable, note}
@@ -24,6 +24,8 @@ var _done: bool = false
 var _gantry: bool = false
 ## The Boss Gallery page open: &"bosses", &"bouts" or &"".
 var _gallery: StringName = &""
+## The scenic transit inserts' preview page is open.
+var _transit: bool = false
 ## The custom start being set up, &"" elsewhere: its neighborhood, who is
 ## ticked and who leads.
 var _custom: StringName = &""
@@ -59,6 +61,7 @@ func _show_list() -> void:
 			"pick": func() -> void: _go(SOUNDTRACK_SCENE)})
 	rows.append({"label": "Boss Gallery / Battle Preview", "note": "bosses, movements, bouts",
 			"pick": _show_gallery})
+	rows.append({"label": "Transit sequences", "note": "preview the ride inserts", "pick": _show_transit})
 	rows.append({"label": "Back", "note": "", "pick": _back})
 	_selected = 0
 	queue_redraw()
@@ -87,6 +90,39 @@ func _show_gantry() -> void:
 	rows.append({"label": "Back", "note": "", "pick": _back})
 	_selected = 0
 	queue_redraw()
+
+
+## Every scenic insert, played over this page. Nothing travels.
+func _show_transit() -> void:
+	_transit = true
+	rows = []
+	var places: Dictionary = TransitInsert.data()["places"]
+	var listed: Array[String] = []
+	for trip: String in TransitInsert.data()["trips"]:
+		var ends: PackedStringArray = trip.trim_prefix("q14:").split(">")
+		# One row a route; the ride back shows the same plates the other way.
+		if listed.has(trip.replace("%s>%s" % [ends[0], ends[1]], "%s>%s" % [ends[1], ends[0]])):
+			continue
+		listed.append(trip)
+		var line: String = _trip_line(trip)
+		rows.append({"label": "%s  %s > %s" % [line, places[ends[0]], places[ends[1]]], "note": "",
+				"pick": func() -> void: TransitInsert.depart(get_tree(), trip, line, ends[1], Callable())})
+	rows.append({"label": "Back", "note": "", "pick": _back})
+	_selected = 0
+	queue_redraw()
+
+
+static func _trip_line(trip: String) -> String:
+	if trip.begins_with("q14:"):
+		return "Q14"
+	var ends: PackedStringArray = trip.split(">")
+	if "whitestone" in ends or "flushing" in ends:
+		return "Q44"
+	if "jamaica" in ends:
+		return "E"
+	if "astoria" in ends:
+		return "7+N" if "main" in ends else "N"
+	return "7"
 
 
 func _show_gallery() -> void:
@@ -195,6 +231,11 @@ func _start_custom() -> void:
 
 
 func _back() -> void:
+	if _transit:
+		_transit = false
+		_show_list()
+		_selected = Slices.SLICES.size() + 4
+		return
 	if _gallery == &"bouts":
 		_show_gallery()
 		_selected = rows.size() - 2
@@ -292,6 +333,8 @@ func _draw() -> void:
 		title = "GANTRY PLAZA"
 	if _gallery != &"":
 		title = "BOSS GALLERY" if _gallery == &"bosses" else "CHALLENGE BOUTS"
+	if _transit:
+		title = "TRANSIT SEQUENCES"
 	if _custom != &"":
 		title = "CUSTOM PARTY · %s" % String(Slices.find(_custom)["label"]).to_upper()
 		draw_string(font, Vector2(43, size.y - 30), lineup_text(), 0, -1, 10, PAPER)

@@ -12,6 +12,9 @@ QNS02 (James, 2026-12-31) on `claude/project-thread-3uru4q`: one integration bra
 117 to 124 and 126 (all fourteen challenge opponents), plus a signed DEV build for controller playtesting. Open choices and
 art requests: [QNS02.md](QNS02.md). James merges.
 
+Queens integration and combat overhaul (James, 2027-01-01), same branch and PR 125: PRs 127 to 130
+(Stag Lodge, EMS station, Transit 02, 64x64 party battle sheets). Open items: [QUEENS03.md](QUEENS03.md).
+
 Malba estate (2026-12-31) on `claude/project-thread-bm2eps`: PR 117's thirteen places are in the game
 (ADR 0051). The drive list's Malba arrives at the estate gate; Alex's coupe drives back. The year follows
 the story; "after Ettore" waits on `story_ettore_dead`, which nothing sets yet. The DEV pause page can pick
@@ -207,8 +210,6 @@ Playtest 05 systems (#68), Whitestone to 12th Avenue (#70) and the production to
   (`Battle.realtime` off); a charged move lands later, so a test that needs its result must
   step the fight (see `_landed` in `tests/unit/test_kits.gd`).
 - Queens: exploration art, townspeople, shop data and encounters for the six areas.
-- `tools/build_queens_venues.gd` fails on `ROOM_LOOKS` (it did before ADR 0038); venue scenes are
-  edited in place until it is fixed.
 
 ## Known gotchas
 

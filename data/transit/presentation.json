@@ -1,0 +1,35 @@
+{
+	"_note": "Scenic inserts only (source/art/transit02/Review/routes.json). Never destination or save state.",
+	"places": {
+		"main": "Flushing / Main St", "flushing": "Flushing", "jackson": "Jackson Heights",
+		"lic": "Long Island City", "astoria": "Astoria", "jamaica": "Jamaica", "whitestone": "Whitestone"
+	},
+	"lines": {
+		"fare": ["7"], "main": ["7"], "jackson7": ["7"], "seven": ["7"], "jackson_hall": ["7", "E"],
+		"lic": ["7", "N"], "lic_hall": ["7", "N"], "transfer": ["7", "N"],
+		"n": ["N"], "astoria": ["N"], "astoria_hall": ["N"],
+		"jackson_e": ["E"], "e": ["E"], "jamaica": ["E"], "jamaica_hall": ["E"]
+	},
+	"trips": {
+		"main>jackson": ["seven", "jackson_hall"],
+		"jackson>main": ["seven", "fare"],
+		"main>lic": ["seven", "lic"],
+		"lic>main": ["seven", "main"],
+		"jackson>lic": ["seven", "lic_hall"],
+		"lic>jackson": ["seven", "jackson7"],
+		"lic>astoria": ["n", "astoria_hall"],
+		"astoria>lic": ["n", "lic_hall"],
+		"main>astoria": ["transfer", "n", "astoria"],
+		"astoria>main": ["n", "transfer", "main"],
+		"jackson>jamaica": ["jackson_e", "e", "jamaica_hall"],
+		"jamaica>jackson": ["jamaica", "e", "jackson_hall"],
+		"q14:whitestone>flushing": ["whitestone", "bus"],
+		"q14:flushing>whitestone": ["bus", "whitestone"],
+		"whitestone>flushing": ["bus"],
+		"flushing>whitestone": ["bus"],
+		"flushing>jamaica": ["bus", "q44"],
+		"jamaica>flushing": ["q44", "bus"],
+		"whitestone>jamaica": ["bus", "q44"],
+		"jamaica>whitestone": ["q44", "bus"]
+	}
+}

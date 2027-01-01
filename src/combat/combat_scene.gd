@@ -85,6 +85,11 @@ const RECOVER_COLOR := Color(0.38, 0.4, 0.5)
 const WINDUP_COLOR := Color(1.0, 0.55, 0.2)
 ## Most fixed steps one frame may run, so a long hitch can't snowball.
 const MAX_STEPS_PER_FRAME: int = 8
+## Party battle sheets drawn for the swapped field, where the usual sheet turns
+## to face right: Darius's jersey number would read backwards.
+const MIRRORED_SHEETS: Dictionary[StringName, SpriteFrames] = {
+	&"darius": preload("res://assets/combat/party/darius_mirrored_battle.tres"),
+}
 const PARTY_SPOTS: Array[Vector2] = [Vector2(470, 150), Vector2(530, 182), Vector2(458, 214), Vector2(518, 246)]
 
 ## Seconds each action's message stays up before the next turn. Tests set 0.
@@ -2147,6 +2152,8 @@ func _popup(target: Combatant, text: String, color: Color, raise: float = 0.0) -
 ## Where the party member in [param slot] stands.
 func party_spot(slot: int) -> Vector2:
 	var at: Vector2 = PARTY_SPOTS[slot]
+	if GameState.encounter != null:
+		at.y += GameState.encounter.party_drop
 	return Vector2(640.0 - at.x, at.y) if mirrored_field else at
 
 
@@ -2217,8 +2224,11 @@ func _build() -> void:
 			bar.position = at + Vector2(-15, 15)
 	for member: Combatant in battle.party:
 		var tint: Color = Color.WHITE if member.state.data.battle_frames != null else Color(0.7, 0.9, 1)
+		var sheet: SpriteFrames = member.state.data.battle_frames
+		if mirrored_field and MIRRORED_SHEETS.has(member.state.data.id):
+			sheet = MIRRORED_SHEETS[member.state.data.id]
 		_sprites[member] = _sprite(party_spot(member.slot), Direction8.WEST, tint,
-				member.state.data.battle_frames, member.state.data.battle_sprite_height)
+				sheet, member.state.data.battle_sprite_height)
 		# The party's sheets face left; on the left they turn to face right.
 		if mirrored_field:
 			_sprites[member].scale.x = -1.0
