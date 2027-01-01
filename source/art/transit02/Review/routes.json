@@ -1,0 +1,24 @@
+{
+  "7": {
+    "main>jackson": ["fare","main","seven","jackson7","jackson_hall"],
+    "main>lic": ["fare","main","seven","lic","lic_hall"],
+    "jackson>lic": ["jackson_hall","jackson7","seven","lic","lic_hall"]
+  },
+  "N": {
+    "lic>astoria": ["lic_hall","lic","n","astoria","astoria_hall"]
+  },
+  "7+N": {
+    "main>astoria": ["fare","main","seven","lic","transfer","n","astoria","astoria_hall"]
+  },
+  "E": {
+    "jackson>jamaica": ["jackson_hall","jackson_e","e","jamaica","jamaica_hall"]
+  },
+  "Q14": {
+    "whitestone>flushing": ["whitestone","bus"]
+  },
+  "Q44": {
+    "whitestone>flushing": ["bus"],
+    "flushing>jamaica": ["bus","q44"],
+    "whitestone>jamaica": ["bus","q44"]
+  }
+}
