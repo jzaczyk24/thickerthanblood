@@ -41,3 +41,23 @@ from bar 1 beat 1, with the tail. Name each file exactly `<track>.wav` under
 python3 -m venv venv && ./venv/bin/pip install -r ../lamb_chop/requirements.txt
 ./venv/bin/python mix.py <stems> <out> --reference <Before Eleven as 48 kHz WAV>
 ```
+
+## As rendered (2027-01-01, James's Mac)
+
+Several instruments above are not installed on that Mac, and nothing was downloaded.
+
+| Track | Used instead |
+|---|---|
+| `piano_melody`, `piano_left` | Vintage Upright |
+| `flugelhorn` | Studio Trumpet 1 |
+| `french_horn` | Studio Trombone 1 |
+| `solo_cello` | Studio Cellos (section, not solo) |
+| `violins_low` | Studio Violas: its F#3 is below the violin range and was silent on Studio Violins |
+| `src_horns` | Hell's Kitchen |
+| `src_flute` | Mellotron Flute |
+| `src_guitar` | Muted Clav |
+| `brushes` | SoCal, played with sticks (no brush kit) |
+
+Logic notes: a Bounce in Place of each track (`<track>_bip`, Overload Protection Only) stood in
+for Export All Tracks. A MIDI import can leave one track as External MIDI: move its region to a
+software instrument track. The source tracks are muted in the saved projects.
